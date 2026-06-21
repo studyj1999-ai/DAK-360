@@ -86,7 +86,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "SB-7", formName: "Withdrawal Slip", purpose: "Withdraw balance amount", where: "Available at all post offices" },
     ],
     relatedCirculars: [
-      { circularNo: "SB Order 17/2025", title: "Interest rate revision Q2 FY26" },
+      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
     ],
     eligibilityRules: [
       { field: "accountOpenDate", label: "Account Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "Account can be closed anytime" } : { valid: false, message: "Please enter account opening date" } },
@@ -128,7 +128,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "SB-7A", formName: "Closure Form", purpose: "Close the deceased's account", where: "Available at all post offices" },
     ],
     relatedCirculars: [
-      { circularNo: "SB Order 17/2025", title: "Interest rate revision Q2 FY26" },
+      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
     ],
     eligibilityRules: [
       { field: "hasNominee", label: "Is there a registered nominee?", type: "checkbox", validation: (v) => v ? { valid: true, message: "Nominee claim — fast track (same day)" } : { valid: true, message: "No nominee — succession certificate required (30-90 days)" } },
@@ -168,7 +168,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "RD Discharge", formName: "RD Maturity Discharge Form", purpose: "Discharge the RD on maturity", where: "Available at post office" },
     ],
     relatedCirculars: [
-      { circularNo: "SB Order 17/2025", title: "Interest rate revision Q2 FY26" },
+      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
     ],
     eligibilityRules: [
       { field: "accountOpenDate", label: "RD Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "Maturity date = opening date + 5 years" } : { valid: false, message: "Please enter RD opening date" } },
@@ -257,7 +257,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "TD Discharge", formName: "Discharge on TD Certificate", purpose: "Discharge the TD on maturity (signed on reverse of certificate)", where: "On the certificate itself" },
     ],
     relatedCirculars: [
-      { circularNo: "SB Order 17/2025", title: "Interest rate revision Q2 FY26" },
+      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
     ],
     eligibilityRules: [
       { field: "tdTenure", label: "TD Tenure", type: "select", options: ["1 year", "2 years", "3 years", "5 years"], validation: (v) => v ? { valid: true, message: `TD tenure: ${v}` } : { valid: false, message: "Please select TD tenure" } },
@@ -341,7 +341,7 @@ export const claimProcedures: ClaimProcedure[] = [
     timeline: "Automatic on maturity date (principal auto-returns to SB)",
     forms: [],
     relatedCirculars: [
-      { circularNo: "SB Order 17/2025", title: "Interest rate revision Q2 FY26" },
+      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
     ],
     eligibilityRules: [
       { field: "accountOpenDate", label: "MIS Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "MIS maturity = opening date + 5 years (principal auto-returns)" } : { valid: false, message: "Please enter MIS opening date" } },
@@ -425,7 +425,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "NC-Discharge", formName: "Discharge on NSC Certificate", purpose: "Discharge the NSC on maturity (signed on reverse)", where: "On the certificate itself" },
     ],
     relatedCirculars: [
-      { circularNo: "SB Order 17/2025", title: "Interest rate revision Q2 FY26" },
+      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
     ],
     eligibilityRules: [
       { field: "purchaseDate", label: "NSC Purchase Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "NSC maturity = purchase date + 5 years" } : { valid: false, message: "Please enter NSC purchase date" } },
@@ -508,7 +508,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "KVP Discharge", formName: "Discharge on KVP Certificate", purpose: "Discharge the KVP on maturity", where: "On the certificate itself" },
     ],
     relatedCirculars: [
-      { circularNo: "SB Order 17/2025", title: "Interest rate revision Q2 FY26" },
+      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
     ],
     eligibilityRules: [
       { field: "purchaseDate", label: "KVP Purchase Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
@@ -600,7 +600,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "NEFT Mandate", formName: "Bank Account Details Form", purpose: "Provide bank details for NEFT credit", where: "Available at post office" },
     ],
     relatedCirculars: [
-      { circularNo: "PLI Bonus 2024-25", title: "PLI Bonus Declaration 2024-25" },
+      { circularNo: "PLI Bonus 2025-26", title: "PLI Bonus Declaration 2024-25" },
     ],
     eligibilityRules: [
       { field: "policyType", label: "Policy Type", type: "select", options: ["Whole Life Assurance (WLA)", "Endowment Assurance (EA)", "Anticipated Endowment (AEA)", "Convertible Term (CTA)", "Children Policy"], validation: (v) => v ? { valid: true, message: `${v} — maturity claim applicable` } : { valid: false, message: "Please select policy type" } },
@@ -652,7 +652,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "NEFT Mandate", formName: "Bank Account Details Form", purpose: "Provide nominee's bank details for NEFT credit", where: "Available at post office" },
     ],
     relatedCirculars: [
-      { circularNo: "PLI Bonus 2024-25", title: "PLI Bonus Declaration 2024-25" },
+      { circularNo: "PLI Bonus 2025-26", title: "PLI Bonus Declaration 2024-25" },
     ],
     eligibilityRules: [
       { field: "policyInForce", label: "Was the policy in-force (premiums paid) at time of death?", type: "checkbox", validation: (v) => v ? { valid: true, message: "Policy was in-force — death claim eligible" } : { valid: false, message: "If policy was lapsed, claim may be denied or reduced. Check revival status." } },
@@ -741,7 +741,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "NEFT Mandate", formName: "Bank Details Form", purpose: "Nominee's bank account for NEFT", where: "Available at post office" },
     ],
     relatedCirculars: [
-      { circularNo: "RPLI Bonus 2024-25", title: "RPLI Bonus Declaration 2024-25" },
+      { circularNo: "RPLI Bonus 2025-26", title: "RPLI Bonus Declaration 2024-25" },
     ],
     eligibilityRules: [
       { field: "policyInForce", label: "Was the policy in-force at time of death?", type: "checkbox", validation: (v) => v ? { valid: true, message: "Policy in-force — claim eligible" } : { valid: false, message: "Lapsed policy — claim may be denied" } },
@@ -783,7 +783,7 @@ export const claimProcedures: ClaimProcedure[] = [
       { formNumber: "RPLI-89", formName: "RPLI Discharge Voucher", purpose: "Discharge RPLI policy on maturity", where: "Post office / GDS assists" },
     ],
     relatedCirculars: [
-      { circularNo: "RPLI Bonus 2024-25", title: "RPLI Bonus Declaration 2024-25" },
+      { circularNo: "RPLI Bonus 2025-26", title: "RPLI Bonus Declaration 2024-25" },
     ],
     eligibilityRules: [
       { field: "allPremiumsPaid", label: "All premiums paid?", type: "checkbox", validation: (v) => v ? { valid: true, message: "All premiums paid — eligible" } : { valid: false, message: "All premiums must be paid" } },
@@ -793,7 +793,7 @@ export const claimProcedures: ClaimProcedure[] = [
       } },
     ],
     notes: [
-      "Maturity amount = SA + Accrued Bonus (RPLI bonus rates: WLA ₹75, EA ₹70, AEA ₹65 per 1000 SA)",
+      "Maturity amount = SA + Accrued Bonus (RPLI bonus rates: WLA ₹80, EA ₹75, AEA ₹70 per 1000 SA)",
       "Tax-free under Section 10(10D)",
       "GDS provides doorstep assistance for document submission in rural areas",
     ],

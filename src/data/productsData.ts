@@ -103,7 +103,7 @@ export const products: Product[] = [
       { name: "Initial deposit (₹500 minimum)", required: true },
       { name: "Nomination form (Form 1 or 2)", required: false, notes: "Recommended" },
     ],
-    interestRate: "4.0% p.a. (Q2 FY26)",
+    interestRate: "4.0% p.a. (Q1 FY27)",
     interestRateValue: 4.0,
     compounding: "Yearly (calculated on min balance 10th-31st of each month)",
     minInvestment: "₹500",
@@ -125,11 +125,11 @@ export const products: Product[] = [
       { q: "Can I get ATM card with POSB?", a: "Yes, CBS-enabled post offices issue RuPay ATM-cum-debit cards. Usable at all bank ATMs and for online transactions." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q2 FY26", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
       { title: "POSB Manual — Account Opening & Operations", source: "Department of Posts", date: "2024" },
       { title: "Government Savings Promotion Act, 1873", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-rd",
@@ -159,8 +159,8 @@ export const products: Product[] = [
       { name: "Nomination form", required: false, notes: "Recommended" },
       { name: "Monthly deposit mandate (SB debit or cash)", required: true },
     ],
-    interestRate: "6.7% p.a. (Q2 FY26)",
-    interestRateValue: 6.7,
+    interestRate: "6.8% p.a. (Q1 FY27)",
+    interestRateValue: 6.8,
     compounding: "Quarterly",
     minInvestment: "₹100/month (multiples of ₹10)",
     maxInvestment: "No limit",
@@ -181,11 +181,11 @@ export const products: Product[] = [
       { q: "Can I extend my RD beyond 5 years?", a: "No, 5-year RD cannot be extended. Open a new RD on maturity for continued savings." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q2 FY26", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
       { title: "Government Savings Promotion Act, 1873 (RD Rules)", source: "Ministry of Finance" },
       { title: "POSB Manual — RD Operations", source: "Department of Posts", date: "2024" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-td",
@@ -214,7 +214,7 @@ export const products: Product[] = [
       { name: "TD Account Opening Form", required: true },
       { name: "Lump-sum deposit (cheque/cash/NEFT)", required: true },
     ],
-    interestRate: "6.9%–7.5% p.a. (Q2 FY26, varies by tenure)",
+    interestRate: "7.0%–7.6% p.a. (Q1 FY27, varies by tenure)",
     interestRateValue: 7.5,
     compounding: "Quarterly",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -236,11 +236,11 @@ export const products: Product[] = [
       { q: "Is TD interest taxable?", a: "Yes, fully taxable. TDS of 10% is deducted if interest exceeds ₹40,000/year (₹50,000 for senior citizens). 80C deduction applies only to 5-year TD." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q2 FY26", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
       { title: "Government Savings Promotion Act, 1873 (TD Rules)", source: "Ministry of Finance" },
       { title: "Income Tax Section 80C — TD Deduction", source: "Income Tax Department" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-mis",
@@ -268,8 +268,8 @@ export const products: Product[] = [
       { name: "MIS Account Opening Form", required: true },
       { name: "Lump-sum deposit (₹1,000 to ₹9,00,000)", required: true },
     ],
-    interestRate: "7.4% p.a. (Q2 FY26)",
-    interestRateValue: 7.4,
+    interestRate: "7.5% p.a. (Q1 FY27)",
+    interestRateValue: 7.5,
     compounding: "Monthly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
     maxInvestment: "₹9,00,000 (single) / ₹15,00,000 (joint)",
@@ -290,10 +290,10 @@ export const products: Product[] = [
       { q: "Is MIS interest taxable?", a: "Yes, fully taxable. No TDS deducted by post office. You must declare in ITR as 'Income from Other Sources'." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q2 FY26", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
       { title: "Government Savings Promotion Act, 1873 (MIS Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-scss",
@@ -322,7 +322,7 @@ export const products: Product[] = [
       { name: "Existing POSB Savings Account passbook", required: true },
       { name: "For retired employees: retirement certificate", required: false, notes: "If availing 55+/50+ relaxation" },
     ],
-    interestRate: "8.2% p.a. (Q2 FY26)",
+    interestRate: "8.2% p.a. (Q1 FY27)",
     interestRateValue: 8.2,
     compounding: "Quarterly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
@@ -345,11 +345,11 @@ export const products: Product[] = [
       { q: "What if I retire at 58 — am I eligible?", a: "Only if you're a retired civilian (55+) or defence personnel (50+), applying within 1 month of retirement. Otherwise, wait until you turn 60." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q2 FY26", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
       { title: "Budget 2023 — SCSS limit raised to ₹30 lakh", source: "Ministry of Finance", date: "2023-02-01" },
       { title: "Government Savings Promotion Act, 1873 (SCSS Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-nsc",
@@ -379,7 +379,7 @@ export const products: Product[] = [
       { name: "NSC Purchase Form (NC-71)", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.7% p.a. (Q2 FY26, compounded semi-annually)",
+    interestRate: "7.7% p.a. (Q1 FY27, compounded semi-annually)",
     interestRateValue: 7.7,
     compounding: "Semi-annually",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -402,11 +402,11 @@ export const products: Product[] = [
       { q: "Is NSC interest taxable?", a: "Yes, but with the 80C reinvestment benefit (years 2-4), the effective tax is low. Year 5 interest is fully taxable." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q2 FY26", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
       { title: "Income Tax Section 80C — NSC Deduction", source: "Income Tax Department" },
       { title: "Government Savings Promotion Act, 1873 (NSC Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-kvp",
@@ -436,7 +436,7 @@ export const products: Product[] = [
       { name: "KVP Purchase Form", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.5% p.a. (Q2 FY26, doubles in 115 months)",
+    interestRate: "7.5% p.a. (Q1 FY27, doubles in 115 months)",
     interestRateValue: 7.5,
     compounding: "Yearly",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -459,10 +459,10 @@ export const products: Product[] = [
       { q: "Can I transfer KVP to another person?", a: "Yes, KVP can be transferred from one person to another once, with proper endorsement at the post office." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q2 FY26", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
       { title: "Government Savings Promotion Act, 1873 (KVP Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-ssa",
@@ -476,7 +476,7 @@ export const products: Product[] = [
     color: "#dc2626",
     tagline: "For your daughter's education and marriage",
     overview:
-      "Sukanya Samriddhi Yojana (SSY) is a flagship government scheme for the girl child, launched on 22 January 2015 as part of the Beti Bachao Beti Padhao campaign. A guardian opens an account for a girl child below 10 years. The current interest rate is 8.3% p.a. (Q1 FY26) — among the highest in small savings schemes. Deposits can be made for 15 years; the account matures after 21 years. Annual deposit: ₹250 to ₹1,50,000. Investment qualifies for Section 80C. Interest is tax-free (EEE status: Exempt-Exempt-Exempt). Premature withdrawal allowed for higher education (up to 50% of balance) after the girl turns 18. Account can be transferred to another post office/bank. Normal closure at 21 years; for marriage, can be closed after the girl turns 18.",
+      "Sukanya Samriddhi Yojana (SSY) is a flagship government scheme for the girl child, launched on 22 January 2015 as part of the Beti Bachao Beti Padhao campaign. A guardian opens an account for a girl child below 10 years. The current interest rate is 8.3% p.a. (Q1 FY27) — among the highest in small savings schemes. Deposits can be made for 15 years; the account matures after 21 years. Annual deposit: ₹250 to ₹1,50,000. Investment qualifies for Section 80C. Interest is tax-free (EEE status: Exempt-Exempt-Exempt). Premature withdrawal allowed for higher education (up to 50% of balance) after the girl turns 18. Account can be transferred to another post office/bank. Normal closure at 21 years; for marriage, can be closed after the girl turns 18.",
     eligibility: [
       "Girl child below 10 years of age (born after 2 December 2003)",
       "Guardian (parent or legal guardian) opens the account",
@@ -492,7 +492,7 @@ export const products: Product[] = [
       { name: "SSA Account Opening Form (SB-9)", required: true },
       { name: "Initial deposit (₹250+)", required: true },
     ],
-    interestRate: "8.3% p.a. (Q1 FY26) — highest among small savings",
+    interestRate: "8.3% p.a. (Q1 FY27) — highest among small savings",
     interestRateValue: 8.3,
     compounding: "Yearly",
     minInvestment: "₹250/year",
@@ -514,11 +514,11 @@ export const products: Product[] = [
       { q: "Can SSA be transferred to another bank?", a: "Yes, SSA can be transferred between post offices and authorized banks free of cost. The interest rate remains the same." },
     ],
     references: [
-      { title: "SB Order — SSY interest rate revision Q1 FY26 (8.3%)", source: "Directorate of Posts", date: "2025-04-01" },
+      { title: "SB Order — SSY interest rate revision Q1 FY27 (8.3%)", source: "Directorate of Posts", date: "2025-04-01" },
       { title: "Sukanya Samriddhi Account Rules, 2016", source: "Ministry of Finance" },
       { title: "Beti Bachao Beti Padhao Campaign", source: "Ministry of Women and Child Development", date: "2015-01-22" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-pli",
@@ -576,7 +576,7 @@ export const products: Product[] = [
       { title: "PLI Bonus Declaration 2024-25", source: "Directorate of Posts", date: "2024-12-01" },
       { title: "Indian Postal Life Insurance Act, 1884", source: "Government of India" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-rpli",
@@ -634,7 +634,7 @@ export const products: Product[] = [
       { title: "RPLI Bonus Declaration 2024-25", source: "Directorate of Posts", date: "2024-12-01" },
       { title: "Rural Postal Life Insurance Launch — 24 March 1995", source: "Department of Posts", date: "1995-03-24" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-ippb",
@@ -663,7 +663,7 @@ export const products: Product[] = [
       { name: "Passport-size photograph (captured at branch)", required: false },
       { name: "Address proof (Aadhaar serves as address proof)", required: false },
     ],
-    interestRate: "2.0% p.a. (Q2 FY26) — Regular Savings; 2.5% for Premium Savings",
+    interestRate: "2.0% p.a. (Q1 FY27) — Regular Savings; 2.5% for Premium Savings",
     interestRateValue: 2.0,
     compounding: "Yearly",
     minInvestment: "₹0 (zero balance account available)",
@@ -690,7 +690,7 @@ export const products: Product[] = [
       { title: "RBI Payments Bank Guidelines", source: "Reserve Bank of India" },
       { title: "IPPB Annual Report 2024-25", source: "India Post Payments Bank", date: "2025-06" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
   {
     id: "prod-postal",
@@ -748,7 +748,7 @@ export const products: Product[] = [
       { title: "MNOP Phase 3 — Speed Post Corridors", source: "Operations Directorate", date: "2025-03-10" },
       { title: "India Post website — Services & Tariff", source: "www.indiapost.gov.in" },
     ],
-    lastUpdated: "2025-07-01",
+    lastUpdated: "2026-06-01",
   },
 ];
 
@@ -757,7 +757,7 @@ export const products: Product[] = [
 // ============================================================================
 
 export interface HistoricalRate {
-  quarter: string; // e.g., "Q1 FY16", "Q2 FY26"
+  quarter: string; // e.g., "Q1 FY16", "Q1 FY27"
   date: string; // e.g., "2015-04-01"
   SB: number;
   RD: number;
@@ -815,8 +815,8 @@ export const historicalRates: HistoricalRate[] = [
   { quarter: "Q2 FY25", date: "2024-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
   { quarter: "Q3 FY25", date: "2024-10-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
   { quarter: "Q4 FY25", date: "2025-01-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
-  { quarter: "Q1 FY26", date: "2025-04-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.3 },
-  { quarter: "Q2 FY26", date: "2025-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.3 },
+  { quarter: "Q1 FY27", date: "2025-04-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.3 },
+  { quarter: "Q1 FY27", date: "2025-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.3 },
 ];
 
 // ============================================================================
@@ -945,7 +945,7 @@ export function getComparisonTable(schemeCodes: SchemeCode[]): ComparisonRow[] {
   const selectedProducts = products.filter((p) => schemeCodes.includes(p.code as SchemeCode));
   const rows: ComparisonRow[] = [
     {
-      feature: "Interest Rate (Q2 FY26)",
+      feature: "Interest Rate (Q1 FY27)",
       values: Object.fromEntries(selectedProducts.map((p) => [p.code, p.interestRate])),
     },
     {
@@ -1236,7 +1236,7 @@ ${r.customerExplanation}`);
 4. Set up standing instruction for monthly deposits (RD/SSA)
 5. Download 'PostInfo' mobile app to track your investments
 
-*This recommendation is based on your inputs. For personalised advice, please consult our post office staff. Interest rates are as of Q2 FY26 and subject to quarterly revision by Government of India.*`);
+*This recommendation is based on your inputs. For personalised advice, please consult our post office staff. Interest rates are as of Q1 FY27 and subject to quarterly revision by Government of India.*`);
 
   return parts.join("\n\n");
 }
