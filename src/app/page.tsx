@@ -143,6 +143,7 @@ export default function Home() {
 
   const addXp = useCallback(
     (amount: number, reason?: string) => {
+      // Update XP state (pure updater — no side effects inside)
       setXp((prev) => {
         const next = prev + amount;
         try {
@@ -153,11 +154,17 @@ export default function Home() {
             JSON.stringify({ ...data, xp: next, streak: data.streak || 1 })
           );
         } catch {}
-        if (reason) {
-          toast({ title: `+${amount} XP earned`, description: reason });
-        }
         return next;
       });
+      // Defer toast to a microtask so it never fires during render.
+      // This prevents "Cannot update a component (Toaster) while rendering
+      // a different component (Home)" errors when addXp is called from
+      // a child component's render body or effect.
+      if (reason) {
+        queueMicrotask(() => {
+          toast({ title: `+${amount} XP earned`, description: reason });
+        });
+      }
     },
     [toast]
   );
