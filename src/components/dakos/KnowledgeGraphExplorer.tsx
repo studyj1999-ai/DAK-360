@@ -14,6 +14,9 @@ import {
   ZoomIn,
   ZoomOut,
   Maximize,
+  Package,
+  ShieldCheck,
+  Search,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +31,8 @@ const NODE_TYPE_CONFIG = {
   Question: { color: "#7c2d12", icon: Brain, size: 18 },
   Exam: { color: "#991b1b", icon: GraduationCap, size: 24 },
   Notification: { color: "#f59e0b", icon: Sparkles, size: 18 },
+  Product: { color: "#16a34a", icon: Package, size: 24 },
+  Claim: { color: "#7c3aed", icon: ShieldCheck, size: 22 },
 };
 
 const RELATION_COLORS: Record<string, string> = {
@@ -38,6 +43,11 @@ const RELATION_COLORS: Record<string, string> = {
   UPDATES: "#7c2d12",
   RELATED_TO: "#f59e0b",
   SIMILAR_TO: "#991b1b",
+  GOVERNED_BY: "#16a34a",
+  HAS_CLAIM: "#7c3aed",
+  AFFECTED_BY: "#0891b2",
+  REQUIRES: "#9333ea",
+  BASED_ON: "#6366f1",
 };
 
 // Layout: position nodes by type in concentric rings

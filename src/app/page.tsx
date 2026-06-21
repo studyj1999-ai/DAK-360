@@ -17,6 +17,7 @@ import {
   Sparkles,
   User,
   Settings,
+  ShieldCheck,
   Mail,
   Menu,
   X,
@@ -50,6 +51,7 @@ import ProductsServicesHub from "@/components/dakos/ProductsServicesHub";
 import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
 import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 import SettingsPage from "@/components/dakos/SettingsPage";
+import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 
 export type SectionId =
   | "dashboard"
@@ -64,6 +66,7 @@ export type SectionId =
   | "products"
   | "financial"
   | "advisory"
+  | "claims"
   | "settings"
   | "admin";
 
@@ -89,7 +92,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: "products", label: "Products & Services", shortLabel: "Products", icon: Package, desc: "12 products with overview, eligibility, docs, rates, FAQs", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge Universe" },
   { id: "financial", label: "Financial Intelligence", shortLabel: "Fin. Intel", icon: Sparkles, desc: "Advanced calculators, historical rates, growth charts, comparison", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Projection Engine" },
   { id: "advisory", label: "Advisory Intelligence", shortLabel: "Advisory", icon: User, desc: "Customer profiling, scheme recommendation, explainer mode", roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Advisory Engine" },
-  { id: "graph", label: "Knowledge Graph", shortLabel: "Graph", icon: Network, desc: "Visual graph explorer", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge Graph" },
+  { id: "claims", label: "Claim Intelligence", shortLabel: "Claims", icon: ShieldCheck, desc: "8 products, eligibility validation, documents, process, forms, timelines", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Claim Engine" },
+  { id: "graph", label: "Knowledge Graph", shortLabel: "Graph", icon: Network, desc: "Visual graph explorer with products, claims, manuals, rules, circulars", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge Graph" },
   { id: "settings", label: "Settings", shortLabel: "Settings", icon: Settings, desc: "About, developer, tech stack, credits", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Settings" },
   { id: "admin", label: "Admin Control", shortLabel: "Admin", icon: Shield, desc: "User, content & audit governance", roles: ["ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Admin Center" },
 ];
@@ -478,6 +482,7 @@ export default function Home() {
             )}
             {activeSection === "financial" && <FinancialIntelligence />}
             {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
+            {activeSection === "claims" && <ClaimIntelligence />}
             {activeSection === "graph" && <KnowledgeGraphExplorer />}
             {activeSection === "settings" && <SettingsPage />}
             {activeSection === "admin" && <AdminControlCenter />}

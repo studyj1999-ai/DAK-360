@@ -1922,7 +1922,7 @@ export const notifications: Notification[] = [
 
 export interface GraphNode {
   id: string;
-  type: "Manual" | "Rule" | "Circular" | "Topic" | "Question" | "Exam" | "Notification";
+  type: "Manual" | "Rule" | "Circular" | "Topic" | "Question" | "Exam" | "Notification" | "Product" | "Claim";
   label: string;
   refId?: string;
   x?: number;
@@ -1932,7 +1932,7 @@ export interface GraphNode {
 export interface GraphEdge {
   source: string;
   target: string;
-  relation: "CONTAINS" | "REFERENCED_IN" | "APPEARS_IN" | "BELONGS_TO" | "UPDATES" | "RELATED_TO" | "SIMILAR_TO";
+  relation: "CONTAINS" | "REFERENCED_IN" | "APPEARS_IN" | "BELONGS_TO" | "UPDATES" | "RELATED_TO" | "SIMILAR_TO" | "GOVERNED_BY" | "HAS_CLAIM" | "AFFECTED_BY" | "REQUIRES" | "BASED_ON";
 }
 
 export const graphNodes: GraphNode[] = [
@@ -1968,6 +1968,29 @@ export const graphNodes: GraphNode[] = [
   { id: "n-exam-ip", type: "Exam", label: "IP Exam" },
   { id: "n-exam-asp", type: "Exam", label: "ASP Exam" },
   { id: "n-exam-pa", type: "Exam", label: "PA Exam" },
+  // NEW: Product nodes
+  { id: "n-prod-sb", type: "Product", label: "Savings A/c" },
+  { id: "n-prod-rd", type: "Product", label: "RD" },
+  { id: "n-prod-td", type: "Product", label: "TD" },
+  { id: "n-prod-mis", type: "Product", label: "MIS" },
+  { id: "n-prod-scss", type: "Product", label: "SCSS" },
+  { id: "n-prod-nsc", type: "Product", label: "NSC" },
+  { id: "n-prod-kvp", type: "Product", label: "KVP" },
+  { id: "n-prod-ssa", type: "Product", label: "SSA" },
+  { id: "n-prod-pli", type: "Product", label: "PLI" },
+  { id: "n-prod-rpli", type: "Product", label: "RPLI" },
+  // NEW: Claim nodes
+  { id: "n-claim-sb-death", type: "Claim", label: "SB Death Claim" },
+  { id: "n-claim-rd-mat", type: "Claim", label: "RD Maturity" },
+  { id: "n-claim-td-mat", type: "Claim", label: "TD Maturity" },
+  { id: "n-claim-mis-mat", type: "Claim", label: "MIS Maturity" },
+  { id: "n-claim-nsc-mat", type: "Claim", label: "NSC Maturity" },
+  { id: "n-claim-nsc-death", type: "Claim", label: "NSC Death Claim" },
+  { id: "n-claim-kvp-mat", type: "Claim", label: "KVP Maturity" },
+  { id: "n-claim-pli-death", type: "Claim", label: "PLI Death Claim" },
+  { id: "n-claim-pli-mat", type: "Claim", label: "PLI Maturity" },
+  { id: "n-claim-pli-surr", type: "Claim", label: "PLI Surrender" },
+  { id: "n-claim-rpli-death", type: "Claim", label: "RPLI Death Claim" },
 ];
 
 export const graphEdges: GraphEdge[] = [
@@ -2005,6 +2028,40 @@ export const graphEdges: GraphEdge[] = [
   { source: "n-rule-38", target: "n-rule-fr22b", relation: "RELATED_TO" },
   // Circular to Exam
   { source: "n-cir-4", target: "n-exam-asp", relation: "RELATED_TO" },
+  // NEW: Product governed by Manual
+  { source: "n-prod-sb", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-rd", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-td", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-mis", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-scss", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-nsc", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-kvp", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-ssa", target: "n-manual-sb", relation: "GOVERNED_BY" },
+  { source: "n-prod-pli", target: "n-manual-pli", relation: "GOVERNED_BY" },
+  { source: "n-prod-rpli", target: "n-manual-pli", relation: "GOVERNED_BY" },
+  // NEW: Product affected by Circular
+  { source: "n-prod-sb", target: "n-cir-1", relation: "AFFECTED_BY" },
+  { source: "n-prod-rd", target: "n-cir-1", relation: "AFFECTED_BY" },
+  { source: "n-prod-ssa", target: "n-cir-1", relation: "AFFECTED_BY" },
+  // NEW: Product has Claim
+  { source: "n-prod-sb", target: "n-claim-sb-death", relation: "HAS_CLAIM" },
+  { source: "n-prod-rd", target: "n-claim-rd-mat", relation: "HAS_CLAIM" },
+  { source: "n-prod-td", target: "n-claim-td-mat", relation: "HAS_CLAIM" },
+  { source: "n-prod-mis", target: "n-claim-mis-mat", relation: "HAS_CLAIM" },
+  { source: "n-prod-nsc", target: "n-claim-nsc-mat", relation: "HAS_CLAIM" },
+  { source: "n-prod-nsc", target: "n-claim-nsc-death", relation: "HAS_CLAIM" },
+  { source: "n-prod-kvp", target: "n-claim-kvp-mat", relation: "HAS_CLAIM" },
+  { source: "n-prod-pli", target: "n-claim-pli-death", relation: "HAS_CLAIM" },
+  { source: "n-prod-pli", target: "n-claim-pli-mat", relation: "HAS_CLAIM" },
+  { source: "n-prod-pli", target: "n-claim-pli-surr", relation: "HAS_CLAIM" },
+  { source: "n-prod-rpli", target: "n-claim-rpli-death", relation: "HAS_CLAIM" },
+  // NEW: Claim requires Rule
+  { source: "n-claim-sb-death", target: "n-rule-sb", relation: "REQUIRES" },
+  { source: "n-claim-pli-death", target: "n-manual-pli", relation: "BASED_ON" },
+  { source: "n-claim-rpli-death", target: "n-manual-pli", relation: "BASED_ON" },
+  // NEW: Product related to Topic
+  { source: "n-prod-sb", target: "n-topic-sb", relation: "RELATED_TO" },
+  { source: "n-prod-ssa", target: "n-topic-sb", relation: "RELATED_TO" },
 ];
 
 // ============================================================================
