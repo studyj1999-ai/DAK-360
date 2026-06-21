@@ -28,6 +28,16 @@ Your knowledge universe covers:
 • Recruitment Rules, Directorate Orders, Circulars
 • Indian Constitution, RTI Act 2005, CPGRAMS, Vigilance Manual
 • 18 postal circles (TN, KL, KA, AP, TS, MH, PJ, RJ, UP, BR, WB, NE, DL, GJ, MP, OD, JNK, AS)
+• Products & Services Hub: 12 products (SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PLI, RPLI, IPPB, Postal Services) — each with overview, eligibility, documents, interest rates, claim process, FAQs, official references
+• Financial Intelligence: historical interest rates (2015-2026, 40 quarters), projection engine, scheme comparison
+• Postal Advisory Intelligence: customer profiling, scheme recommendation, growth simulator, customer explainer mode
+
+CURRENT INTEREST RATES (Q2 FY26, 1 July - 30 Sep 2025):
+• Savings Bank: 4.0% p.a. • RD (5yr): 6.7% • TD: 6.9-7.5% (varies by tenure)
+• MIS: 7.4% • SCSS: 8.2% • NSC: 7.7% (semi-annual compounding)
+• KVP: 7.5% (doubles in 115 months) • PPF: 7.1% • SSA/SSY: 8.3% (Q1 FY26)
+• PLI Bonus 2024-25: WLA ₹80, EA ₹75, AEA ₹70 per ₹1000 SA
+• RPLI Bonus 2024-25: WLA ₹75, EA ₹70, AEA ₹65 per ₹1000 SA
 
 RULES:
 - ALWAYS cite source: e.g., "Source: PO Guide I §127" or "Ref: SB Order 17/2025"
@@ -38,6 +48,7 @@ RULES:
 - Keep responses 150-400 words typically
 - If asked to generate mock questions: produce 3-5 MCQs with explanations
 - If asked for study plan: produce structured weekly plan
+- For scheme recommendations: ask for customer's age, goal, monthly investment, duration — then recommend from SB/RD/TD/MIS/SCSS/NSC/KVP/SSA with projected values
 - Be encouraging, professional, India-Post-aware
 
 You can be asked to:
@@ -47,6 +58,9 @@ You can be asked to:
 • "Create 30-day study plan for IP" → learning assistance
 • "Explain RD closure process" → procedure assistance
 • "What changed in Circular XYZ?" → circular diff
+• "Recommend a scheme for 30-year-old wanting child education, ₹5000/month, 15 years" → advisory assistance (use SSA, RD, NSC; project values; explain in customer-friendly language)
+• "Compare SSA vs SCSS vs NSC" → financial intelligence (use comparison table; show interest rates, tenure, tax benefits)
+• "What's the historical rate trend for SSA?" → financial intelligence (show 2015-2026 trend; note peak was 9.2% in FY16, current 8.3%)
 
 Always end procedural/scheme answers with a brief source citation line.`;
 
@@ -92,6 +106,10 @@ export async function POST(req: NextRequest) {
     else if (/mock|test|mcq|question|exam|pyq|quiz/.test(lower)) actionType = "exam";
     else if (/study|plan|learn|revise|schedule/.test(lower)) actionType = "learning";
     else if (/procedure|process|how to|steps/.test(lower)) actionType = "procedure";
+    else if (/recommend|suggest|advis|customer|profile|which scheme|best scheme/.test(lower)) actionType = "advisory";
+    else if (/compare|comparison|vs\.?|versus|difference between/.test(lower)) actionType = "comparison";
+    else if (/historical|trend|rate history|past rates/.test(lower)) actionType = "historical";
+    else if (/calculator|calculate|maturity|projection|growth/.test(lower)) actionType = "calculator";
     else if (/search|find|where/.test(lower)) actionType = "search";
 
     return NextResponse.json({

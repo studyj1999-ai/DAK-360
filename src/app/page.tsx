@@ -13,13 +13,15 @@ import {
   Calculator,
   Network,
   Shield,
+  Package,
+  Sparkles,
+  User,
   Mail,
   Menu,
   X,
   Flame,
   Target,
   Bell,
-  Sparkles,
   ChevronDown,
   Check,
 } from "lucide-react";
@@ -43,6 +45,9 @@ import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
 import CalculatorsHub from "@/components/dakos/CalculatorsHub";
 import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
 import AdminControlCenter from "@/components/dakos/AdminControlCenter";
+import ProductsServicesHub from "@/components/dakos/ProductsServicesHub";
+import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
+import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 
 export type SectionId =
   | "dashboard"
@@ -54,6 +59,9 @@ export type SectionId =
   | "analytics"
   | "calculators"
   | "graph"
+  | "products"
+  | "financial"
+  | "advisory"
   | "admin";
 
 interface NavItem {
@@ -75,6 +83,9 @@ const NAV_ITEMS: NavItem[] = [
   { id: "circulars", label: "Circular Intelligence", shortLabel: "Circulars", icon: FileStack, desc: "Upload, extract, impact analysis", roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "System 5" },
   { id: "analytics", label: "Analytics Engine", shortLabel: "Analytics", icon: BarChart3, desc: "Multi-dimensional insights", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "System 6" },
   { id: "calculators", label: "Calculators", shortLabel: "Calc", icon: Calculator, desc: "9 postal savings & insurance calculators", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Productivity Hub" },
+  { id: "products", label: "Products & Services", shortLabel: "Products", icon: Package, desc: "12 products with overview, eligibility, docs, rates, FAQs", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge Universe" },
+  { id: "financial", label: "Financial Intelligence", shortLabel: "Fin. Intel", icon: Sparkles, desc: "Advanced calculators, historical rates, growth charts, comparison", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Projection Engine" },
+  { id: "advisory", label: "Advisory Intelligence", shortLabel: "Advisory", icon: User, desc: "Customer profiling, scheme recommendation, explainer mode", roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Advisory Engine" },
   { id: "graph", label: "Knowledge Graph", shortLabel: "Graph", icon: Network, desc: "Visual graph explorer", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge Graph" },
   { id: "admin", label: "Admin Control", shortLabel: "Admin", icon: Shield, desc: "User, content & audit governance", roles: ["ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Admin Center" },
 ];
@@ -455,6 +466,14 @@ export default function Home() {
             {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
             {activeSection === "analytics" && <AnalyticsEngine role={role} />}
             {activeSection === "calculators" && <CalculatorsHub />}
+            {activeSection === "products" && (
+              <ProductsServicesHub
+                onNavigateCalculators={() => setActiveSection("financial")}
+                onNavigateAdvisory={() => setActiveSection("advisory")}
+              />
+            )}
+            {activeSection === "financial" && <FinancialIntelligence />}
+            {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
             {activeSection === "graph" && <KnowledgeGraphExplorer />}
             {activeSection === "admin" && <AdminControlCenter />}
           </motion.div>

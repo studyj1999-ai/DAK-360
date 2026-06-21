@@ -194,3 +194,70 @@ Stage Summary:
 - Audit trail (QuestionIntelligenceLog) tracks every scoring change with reason + trigger circular
 - All 20 existing questions backfilled with scores; schema pushed to DB successfully
 - Zero lint errors, all APIs return 200, all UI views render correctly
+
+---
+Task ID: 5
+Agent: Principal Architect (main)
+Task: Add 3 new integrated modules to DAK OS: (1) Products & Services Hub (12 products with overview/eligibility/docs/rates/claim/FAQs/references), (2) Financial Intelligence (advanced calculators with historical rates + growth charts + comparison), (3) Postal Advisory Intelligence (customer profiling + scheme recommendation + visual growth simulator + customer explainer mode). Integrate with DAK Assistant. Do not create duplicate systems.
+
+Work Log:
+- Created src/data/productsData.ts (~900 lines):
+  * 12 products: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PLI, RPLI, IPPB, Postal Services
+  * Each product has: overview (300+ words), eligibility, documents (with required/optional), interest rate, compounding, min/max investment, tenure, tax benefit, risk level, claim process (5 steps), FAQs (4 per product), official references (2-4 per product)
+  * 40 quarters of historical interest rates (Q1 FY16 - Q2 FY26) for all 8 savings schemes
+  * Projection engine (computeProjection function) — year-by-year growth calculation with proper compounding (quarterly for RD/TD, semi-annual for NSC, yearly for KVP/SSA/SB, payout for MIS)
+  * Scheme comparison engine (getComparisonTable function) — 8-feature side-by-side comparison
+  * Recommendation engine (recommendSchemes function) — rule-based scoring per scheme based on customer profile
+  * Customer profile interface (age, goal, monthly investment, duration, risk tolerance, tax bracket, girl child, senior citizen)
+  * Scheme recommendation interface (match score, reasons, projected value, monthly income, tax saving, customer explanation)
+  * generateAdvisorySummary function — combines top recommendations into customer-friendly text
+- Created src/components/dakos/ProductsServicesHub.tsx:
+  * 12-product grid with category filters and search
+  * Quick navigation cards to Financial Intelligence and Advisory Intelligence
+  * Product detail modal with 7 tabs: Overview, Eligibility, Documents, Interest & Terms, Claim Process, FAQs, References
+  * Each tab shows comprehensive content (overview text, eligibility list, document checklist, rate table, claim steps, expandable FAQs, reference list)
+- Created src/components/dakos/FinancialIntelligence.tsx:
+  * 3 sub-views: Calculator + Projection, Historical Rates, Scheme Comparison
+  * Calculator: 8-scheme selector, amount/duration inputs, results cards (Invested/Interest/Maturity), year-by-year growth area chart, detailed projection table
+  * Historical Rates: scheme selector (max 6), range selector (all/3yr/2yr), line chart of 40 quarters, rate change table (first vs latest quarter)
+  * Comparison: scheme selector (max 5), side-by-side feature table, interest rate bar chart
+- Created src/components/dakos/PostalAdvisoryIntelligence.tsx:
+  * Customer profile form: age slider, monthly investment, duration slider, goal dropdown, risk tolerance, tax bracket, girl child + age, senior citizen toggle
+  * Generate Recommendations button → rule-based scoring engine
+  * Recommendation cards: match score, projected value, interest, monthly income, tax saving, reasons, customer explanation
+  * Visual Growth Simulator: line chart comparing top 3 schemes year-by-year
+  * Customer Explainer Mode: "Generate AI Explanation" button calls /api/advisory/recommend, displays customer-friendly text with Copy button
+- Created src/app/api/advisory/recommend/route.ts:
+  * POST endpoint accepts customer profile + recommendations
+  * Uses z-ai-web-dev-sdk (GLM-4) to generate customer-friendly explanation
+  * Prompt asks for: greeting, top recommendation with projected value, 2-3 reasons, alternatives, next steps
+  * Fallback to local generateAdvisorySummary if AI fails
+- Updated src/app/page.tsx:
+  * Added 3 new SectionId types: products, financial, advisory
+  * Added 3 new NAV_ITEMS with role-based access (products: all roles; financial: aspirant/employee/trainer/super_admin; advisory: employee/trainer/administrator/super_admin)
+  * Added imports for ProductsServicesHub, FinancialIntelligence, PostalAdvisoryIntelligence
+  * Added render blocks with cross-navigation (Products → Financial, Products → Advisory)
+- Updated src/app/api/study-assistant/route.ts:
+  * Extended system prompt with Products & Services Hub, Financial Intelligence, Advisory Intelligence knowledge
+  * Added current interest rates (Q2 FY26) for all schemes
+  * Added advisory action type detection (recommend/suggest/advis/customer/profile/which scheme)
+  * Added comparison action type (compare/vs/versus/difference)
+  * Added historical action type (historical/trend/rate history)
+  * Added calculator action type (calculator/calculate/maturity/projection/growth)
+  * Added example queries for advisory, comparison, historical
+- ESLint passed with 0 errors
+- Verified with Agent Browser:
+  * Products & Services Hub: 12 products visible, SSA detail modal opens with all 7 tabs (Overview, Eligibility, Documents, Interest & Terms, Claim Process, FAQs, References)
+  * Financial Intelligence: Calculator shows RD/TD/MIS with growth chart; Historical Rates shows 40-quarter trend; Comparison shows side-by-side table + bar chart
+  * Advisory Intelligence: Customer profile form works, Generate Recommendations produces SSA (98% match) + RD as top 2, Visual Growth Simulator shows 15-year projection, AI Explanation generates customer-friendly text ("Good morning, Sir/Madam! I understand you're planning for your daughter's education...")
+  * AI explanation includes: greeting, top recommendation with projected ₹23.2L maturity, 3 reasons (8.3% rate, EEE tax-free, education withdrawal), alternative (RD ₹3.6L), next steps (documents needed)
+  * Zero browser errors, zero console errors
+
+Stage Summary:
+- 3 new modules fully integrated into DAK OS (no separate app, no duplicate systems)
+- Products & Services Hub: 12 products × 7 detail tabs = comprehensive knowledge base
+- Financial Intelligence: 3 views (Calculator, Historical, Comparison) with 40 quarters of rate history + projection engine + scheme comparison
+- Postal Advisory Intelligence: customer profiling → rule-based recommendations → visual growth simulator → AI-powered customer explainer
+- DAK Assistant integrated with advisory capability (action type detection + system prompt)
+- All 3 modules accessible via role-based nav (Products: all roles; Financial: aspirant+employee+trainer; Advisory: employee+trainer+admin)
+- Zero lint errors, zero browser errors, all features verified end-to-end
