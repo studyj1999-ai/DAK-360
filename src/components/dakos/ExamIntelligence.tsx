@@ -16,6 +16,7 @@ import {
   Hash,
   Calendar,
   Zap,
+  Activity,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -27,12 +28,13 @@ import {
   type Exam,
   type Question,
 } from "@/data/dakOSData";
+import QuestionIntelligence from "./QuestionIntelligence";
 
 interface Props {
   onXpEarn: (amount: number, reason?: string) => void;
 }
 
-type View = "exams" | "pyq" | "mock" | "analytics";
+type View = "exams" | "pyq" | "mock" | "analytics" | "intelligence";
 
 export default function ExamIntelligence({ onXpEarn }: Props) {
   const [view, setView] = useState<View>("exams");
@@ -63,6 +65,7 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
           { id: "pyq" as View, label: "PYQ Repository", icon: Trophy },
           { id: "mock" as View, label: "Mock Test", icon: Brain },
           { id: "analytics" as View, label: "Topic Analytics", icon: TrendingUp },
+          { id: "intelligence" as View, label: "Question Intelligence", icon: Activity },
         ].map((t) => {
           const Icon = t.icon;
           return (
@@ -103,6 +106,7 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
           {view === "pyq" && <PYQRepository />}
           {view === "mock" && <MockTestRunner onXpEarn={onXpEarn} />}
           {view === "analytics" && <TopicAnalytics />}
+          {view === "intelligence" && <QuestionIntelligence onXpEarn={onXpEarn} />}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -441,7 +445,48 @@ function PYQRepository() {
                           <strong>{q.referenceSource}</strong>
                           {q.sourceRuleId && <> · Rule ID: <code className="bg-muted px-1 rounded">{q.sourceRuleId}</code></>}
                           {q.sourceManualCode && <> · Manual: <code className="bg-muted px-1 rounded">{q.sourceManualCode}</code></>}
+                          {q.sourceCircularNo && (
+                            <>
+                              {" "}· <span className="text-primary">Source Circular: <code className="bg-primary/10 px-1 rounded text-primary">{q.sourceCircularNo}</code></span>
+                            </>
+                          )}
                         </p>
+                      </div>
+                      {/* NEW: Question Intelligence scores */}
+                      <div className="p-2.5 rounded-md bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20 border border-orange-200 dark:border-orange-900">
+                        <div className="text-[10px] uppercase font-bold text-orange-700 dark:text-orange-300 mb-1.5 flex items-center gap-1">
+                          <Sparkles className="h-3 w-3" /> Question Intelligence
+                          <span className="ml-auto text-[9px] font-normal text-muted-foreground">
+                            AI: <code className="font-mono">{q.scoringModel || "glm-4-2026-06"}</code>
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-4 gap-2">
+                          {[
+                            { label: "Difficulty", val: q.difficultyScore || 50, color: "bg-amber-500" },
+                            { label: "Frequency", val: q.frequencyScore, color: "bg-orange-500" },
+                            { label: "Importance", val: q.importanceScore, color: "bg-red-500" },
+                            { label: "Probability", val: q.examProbability, color: "bg-rose-500" },
+                          ].map((s) => (
+                            <div key={s.label}>
+                              <div className="flex justify-between text-[9px] mb-0.5">
+                                <span className="text-muted-foreground">{s.label}</span>
+                                <span className="font-mono font-bold">{s.val}</span>
+                              </div>
+                              <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+                                <div
+                                  className={`h-full rounded-full ${s.color}`}
+                                  style={{ width: `${s.val}%` }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        {q.lastScoredAt && (
+                          <div className="text-[9px] text-muted-foreground mt-1.5 flex items-center gap-1">
+                            <Calendar className="h-2.5 w-2.5" />
+                            Last scored: {q.lastScoredAt.slice(0, 10)}
+                          </div>
+                        )}
                       </div>
                       <div className="flex flex-wrap gap-1">
                         {q.tags.map((t) => (

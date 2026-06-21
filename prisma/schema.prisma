@@ -136,6 +136,9 @@ model Circular {
   uploadedById  String?
   uploadedBy    User?    @relation("CircularUploader", fields: [uploadedById], references: [id])
   relatedRules  Rule[]
+  // NEW: reverse relations for Question Intelligence
+  sourceQuestions      Question[]  @relation("QuestionSourceCircular")  // Questions whose topic was introduced/updated by this circular
+  intelligenceTriggers QuestionIntelligenceLog[]  @relation("IntelligenceTriggerCircular")  // Rescoring events triggered by this circular
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -206,6 +209,8 @@ model Question {
   sourceRuleId    String?
   sourceRule      Rule?    @relation(fields: [sourceRuleId], references: [id])
   sourceManualId  String?
+  sourceCircularId String?  // NEW: link to circular that introduced/updated this question's topic
+  sourceCircular  Circular? @relation("QuestionSourceCircular", fields: [sourceCircularId], references: [id])
   subjectId       String?
   topicId         String?
   topic           Topic?   @relation(fields: [topicId], references: [id])
@@ -213,12 +218,18 @@ model Question {
   exam            Exam?    @relation(fields: [examId], references: [id])
   circle          String?  // null = all circles
   year            Int?
-  difficulty      String   @default("medium")  // easy | medium | hard
+  difficulty      String   @default("medium")  // easy | medium | hard (categorical label)
+  // ─── Question Intelligence (AI-computed numeric scores, 0-100) ───
+  difficultyScore Float    @default(50)  // NEW: numeric difficulty 0-100 (vs categorical `difficulty`)
+  frequencyScore  Float    @default(0)   // how often asked in past exams (0-100)
+  importanceScore Float    @default(0)   // strategic importance for exam success (0-100)
+  examProbability Float    @default(0)   // AI-predicted probability of appearing in next exam (0-100)
+  lastScoredAt    DateTime?  // NEW: when AI last computed the scores
+  scoringModel    String?    // NEW: which AI model produced current scores (e.g., "glm-4-2026-06")
+  scoringVersion  Int        @default(1) // NEW: schema version of scoring (bumped when algorithm changes)
+  // ─── End Question Intelligence ───
   tags            String   // JSON array
   language        String   @default("en")
-  frequencyScore  Float    @default(0)  // how often asked in past
-  importanceScore Float    @default(0)
-  examProbability Float    @default(0)  // AI-predicted
   similarQuestionIds String // JSON
   contributedById String?
   contributedBy   User?    @relation("QuestionContributor", fields: [contributedById], references: [id])
@@ -226,14 +237,54 @@ model Question {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  attempts        MockAttempt[]
+  // NOTE: MockAttempt references questions via JSON `answers` field (no FK),
+  // so no direct relation. Use prisma.mockAttempt.findMany + JSON filter instead.
   bookmarks       Bookmark[]
   nodes           KnowledgeNode[]
+  intelligenceLogs QuestionIntelligenceLog[]  // NEW: audit trail of score changes
 
   @@index([examId])
   @@index([circle])
   @@index([year])
   @@index([difficulty])
+  // NEW: Intelligence indexes for filtering/sorting by scores
+  @@index([difficultyScore])
+  @@index([frequencyScore])
+  @@index([importanceScore])
+  @@index([examProbability])
+  @@index([sourceCircularId])
+  @@index([examId, importanceScore(sort: Desc)])  // Top-N per exam
+  @@index([circle, frequencyScore(sort: Desc)])   // Top-frequency per circle
+}
+
+// ============================================================================
+// QUESTION INTELLIGENCE — audit trail of AI scoring changes over time
+// ============================================================================
+
+model QuestionIntelligenceLog {
+  id              String   @id @default(cuid())
+  questionId      String
+  question        Question @relation(fields: [questionId], references: [id])
+  // Snapshot of scores at this point in time
+  difficultyScore Float
+  frequencyScore  Float
+  importanceScore Float
+  examProbability Float
+  // Scoring metadata
+  scoringModel    String
+  scoringVersion  Int
+  scoredAt        DateTime @default(now())
+  // Reason for rescore: "manual" | "scheduled" | "new_circular" | "exam_pattern_change" | "bulk_import"
+  reason          String   @default("scheduled")
+  // Optional: human-readable note (e.g., "Rescored after SB Order 17/2025 changed syllabus weightage")
+  note            String?
+  // Optional: trigger circular that caused rescore
+  triggerCircularId String?
+  triggerCircular Circular? @relation("IntelligenceTriggerCircular", fields: [triggerCircularId], references: [id])
+
+  @@index([questionId, scoredAt(sort: Desc)])  // Latest score per question
+  @@index([scoredAt(sort: Desc)])              // Recent scoring activity
+  @@index([reason])
 }
 
 // ============================================================================
@@ -272,6 +323,7 @@ model MockAttempt {
   createdAt   DateTime @default(now())
 
   @@index([userId])
+  @@index([mockTestId, createdAt])
 }
 
 model StudyPlan {

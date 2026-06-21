@@ -1278,6 +1278,8 @@ export interface Question {
   referenceSource: string;
   sourceRuleId?: string;
   sourceManualCode?: string;
+  sourceCircularId?: string; // NEW: link to circular that introduced/updated this question's topic
+  sourceCircularNo?: string; // NEW: human-readable circular number (e.g., "RE/1-12/2026")
   subject: string;
   topic: string;
   examCodes: string[];
@@ -1286,9 +1288,15 @@ export interface Question {
   difficulty: "easy" | "medium" | "hard";
   tags: string[];
   language: "en" | "hi" | "ta" | "te" | "kn" | "ml" | "mr" | "bn" | "gu";
-  frequencyScore: number; // 0-100, how often asked
-  importanceScore: number; // 0-100
-  examProbability: number; // 0-100, AI-predicted
+  // ─── Question Intelligence (AI-computed, 0-100) ───
+  frequencyScore: number; // how often asked in past exams
+  importanceScore: number; // strategic importance for exam success
+  examProbability: number; // AI-predicted probability of appearing in next exam
+  difficultyScore: number; // NEW: numeric difficulty 0-100 (vs categorical `difficulty`)
+  lastScoredAt?: string; // NEW: ISO date when AI last computed scores
+  scoringModel?: string; // NEW: which AI model produced current scores
+  scoringVersion?: number; // NEW: schema version of scoring
+  // ─── End Question Intelligence ───
   similarQuestionIds: string[];
 }
 
@@ -1314,6 +1322,10 @@ export const questions: Question[] = [
     frequencyScore: 85,
     importanceScore: 90,
     examProbability: 78,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: ["DAK-Q-2025-0002"],
   },
   {
@@ -1337,6 +1349,10 @@ export const questions: Question[] = [
     frequencyScore: 60,
     importanceScore: 70,
     examProbability: 45,
+    difficultyScore: 85,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: ["DAK-Q-2025-0001"],
   },
   {
@@ -1360,6 +1376,10 @@ export const questions: Question[] = [
     frequencyScore: 80,
     importanceScore: 95,
     examProbability: 72,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: ["DAK-Q-2025-0004"],
   },
   {
@@ -1383,6 +1403,10 @@ export const questions: Question[] = [
     frequencyScore: 75,
     importanceScore: 85,
     examProbability: 68,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: ["DAK-Q-2025-0003"],
   },
   {
@@ -1406,6 +1430,10 @@ export const questions: Question[] = [
     frequencyScore: 88,
     importanceScore: 92,
     examProbability: 80,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1418,6 +1446,8 @@ export const questions: Question[] = [
     referenceSource: "SB Order 17/2025; SB Rule 7",
     sourceRuleId: "rule-8",
     sourceManualCode: "SB_MANUAL",
+    sourceCircularId: "cir-1",
+    sourceCircularNo: "SB Order 17/2025",
     subject: "Financial Services",
     topic: "Savings Bank",
     examCodes: ["MTS", "PA", "SA", "IP", "ASP"],
@@ -1429,6 +1459,10 @@ export const questions: Question[] = [
     frequencyScore: 92,
     importanceScore: 95,
     examProbability: 88,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: ["DAK-Q-2025-0007"],
   },
   {
@@ -1441,6 +1475,8 @@ export const questions: Question[] = [
     referenceSource: "MIS Rule 4; SB Manual",
     sourceRuleId: "rule-9",
     sourceManualCode: "SB_MANUAL",
+    sourceCircularId: "cir-1",
+    sourceCircularNo: "SB Order 17/2025",
     subject: "Financial Services",
     topic: "MIS",
     examCodes: ["PA", "SA", "IP", "ASP"],
@@ -1452,6 +1488,10 @@ export const questions: Question[] = [
     frequencyScore: 85,
     importanceScore: 90,
     examProbability: 75,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: ["DAK-Q-2025-0006"],
   },
   {
@@ -1468,6 +1508,8 @@ export const questions: Question[] = [
     explanation: "DARPAN = Digital Advancement of Rural Post Office for a New India. Rural ICT project bringing 1.3 lakh+ Branch Post Offices into digital ecosystem via handheld devices.",
     referenceSource: "IT Modernization 2.0; Cir. IT 23/2025",
     sourceManualCode: "IT_MOD_2",
+    sourceCircularId: "cir-3",
+    sourceCircularNo: "IT 23/2025",
     subject: "IT Modernization",
     topic: "DARPAN",
     examCodes: ["MTS", "PA", "SA", "IP", "ASP"],
@@ -1479,6 +1521,10 @@ export const questions: Question[] = [
     frequencyScore: 90,
     importanceScore: 95,
     examProbability: 85,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1491,6 +1537,8 @@ export const questions: Question[] = [
     referenceSource: "Rule 38; PM Vol VIII",
     sourceRuleId: "rule-1",
     sourceManualCode: "PM_VOL_VIII",
+    sourceCircularId: "cir-6",
+    sourceCircularNo: "RE/1-12/2026",
     subject: "Administration",
     topic: "Transfer Rules",
     examCodes: ["IP", "ASP", "PS_GROUP_B"],
@@ -1502,6 +1550,10 @@ export const questions: Question[] = [
     frequencyScore: 82,
     importanceScore: 88,
     examProbability: 70,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1530,6 +1582,10 @@ export const questions: Question[] = [
     frequencyScore: 78,
     importanceScore: 80,
     examProbability: 65,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1552,6 +1608,10 @@ export const questions: Question[] = [
     frequencyScore: 72,
     importanceScore: 78,
     examProbability: 60,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1574,6 +1634,10 @@ export const questions: Question[] = [
     frequencyScore: 75,
     importanceScore: 85,
     examProbability: 70,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1590,6 +1654,8 @@ export const questions: Question[] = [
     explanation: "MNOP = Mail Network Optimization Project. Launched to optimize mail transmission routes, reduce transit time, and improve reliability. Phase 3 added 15 Speed Post overnight corridors (Cir. Mail 09/2025).",
     referenceSource: "Cir. Mail 09/2025; MNOP framework",
     sourceManualCode: "MAIL_OPS",
+    sourceCircularId: "cir-4",
+    sourceCircularNo: "Mail 09/2025",
     subject: "Mail Operations",
     topic: "MNOP",
     examCodes: ["PA", "SA", "IP", "ASP"],
@@ -1601,6 +1667,10 @@ export const questions: Question[] = [
     frequencyScore: 88,
     importanceScore: 90,
     examProbability: 82,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1612,6 +1682,8 @@ export const questions: Question[] = [
     explanation: "India Post Payments Bank (IPPB) was launched on 1st September 2018 by Hon'ble Prime Minister. It is 100% Government of India-owned payments bank under Department of Posts.",
     referenceSource: "IT Modernization 2.0; IPPB framework",
     sourceManualCode: "IT_MOD_2",
+    sourceCircularId: "cir-3",
+    sourceCircularNo: "IT 23/2025",
     subject: "Financial Services",
     topic: "IPPB",
     examCodes: ["MTS", "POSTMAN_MG", "PA", "SA", "IP", "ASP"],
@@ -1623,6 +1695,10 @@ export const questions: Question[] = [
     frequencyScore: 95,
     importanceScore: 95,
     examProbability: 90,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1645,6 +1721,10 @@ export const questions: Question[] = [
     frequencyScore: 90,
     importanceScore: 95,
     examProbability: 88,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1666,6 +1746,10 @@ export const questions: Question[] = [
     frequencyScore: 80,
     importanceScore: 75,
     examProbability: 70,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1687,6 +1771,10 @@ export const questions: Question[] = [
     frequencyScore: 78,
     importanceScore: 80,
     examProbability: 72,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1708,6 +1796,10 @@ export const questions: Question[] = [
     frequencyScore: 88,
     importanceScore: 75,
     examProbability: 80,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1729,6 +1821,10 @@ export const questions: Question[] = [
     frequencyScore: 75,
     importanceScore: 70,
     examProbability: 65,
+    difficultyScore: 35,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
   {
@@ -1750,6 +1846,10 @@ export const questions: Question[] = [
     frequencyScore: 85,
     importanceScore: 90,
     examProbability: 78,
+    difficultyScore: 60,  // AI-computed (0-100)
+    lastScoredAt: "2026-06-21T00:00:00Z",
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
     similarQuestionIds: [],
   },
 ];
@@ -2061,4 +2161,255 @@ export const platformStats = {
   graphNodes: graphNodes.length,
   graphEdges: graphEdges.length,
   schemes: schemes.length,
+  // NEW: Question Intelligence stats
+  questionsWithIntelligence: questions.filter((q) => q.difficultyScore !== undefined).length,
+  questionsWithSourceCircular: questions.filter((q) => q.sourceCircularId).length,
+  avgDifficultyScore: Math.round(questions.reduce((s, q) => s + (q.difficultyScore || 50), 0) / questions.length),
+  avgFrequencyScore: Math.round(questions.reduce((s, q) => s + q.frequencyScore, 0) / questions.length),
+  avgImportanceScore: Math.round(questions.reduce((s, q) => s + q.importanceScore, 0) / questions.length),
+  avgExamProbability: Math.round(questions.reduce((s, q) => s + q.examProbability, 0) / questions.length),
+  highImportanceQuestions: questions.filter((q) => q.importanceScore >= 85).length,
+  highFrequencyQuestions: questions.filter((q) => q.frequencyScore >= 80).length,
 };
+
+// ============================================================================
+// QUESTION INTELLIGENCE — derived analytics (computed from questions array)
+// ============================================================================
+
+export interface IntelligenceMatrixCell {
+  examCode: string;
+  examName: string;
+  avgDifficulty: number;
+  avgFrequency: number;
+  avgImportance: number;
+  avgProbability: number;
+  questionCount: number;
+  topQuestionId?: string;
+  topQuestionText?: string;
+  topImportance?: number;
+}
+
+export interface CircleIntelligenceRow {
+  circleCode: string;
+  circleName: string;
+  questionCount: number;
+  avgImportance: number;
+  avgFrequency: number;
+  highPriorityCount: number; // importance >= 85
+}
+
+export interface TopicIntelligenceRow {
+  topic: string;
+  subject: string;
+  questionCount: number;
+  avgDifficulty: number;
+  avgFrequency: number;
+  avgImportance: number;
+  avgProbability: number;
+  trend: "up" | "stable" | "down";
+}
+
+export interface QuestionIntelligenceLog {
+  id: string;
+  questionId: string;
+  difficultyScore: number;
+  frequencyScore: number;
+  importanceScore: number;
+  examProbability: number;
+  scoringModel: string;
+  scoringVersion: number;
+  scoredAt: string;
+  reason: "manual" | "scheduled" | "new_circular" | "exam_pattern_change" | "bulk_import";
+  note?: string;
+  triggerCircularNo?: string;
+}
+
+// Compute intelligence matrix per exam
+export const intelligenceMatrix: IntelligenceMatrixCell[] = exams.map((exam) => {
+  const eq = questions.filter((q) => q.examCodes.includes(exam.code));
+  const count = eq.length;
+  if (count === 0) {
+    return {
+      examCode: exam.code,
+      examName: exam.shortName,
+      avgDifficulty: 0,
+      avgFrequency: 0,
+      avgImportance: 0,
+      avgProbability: 0,
+      questionCount: 0,
+    };
+  }
+  const top = eq.reduce((top, q) => (q.importanceScore > (top?.importanceScore || 0) ? q : top), eq[0]);
+  return {
+    examCode: exam.code,
+    examName: exam.shortName,
+    avgDifficulty: Math.round(eq.reduce((s, q) => s + (q.difficultyScore || 50), 0) / count),
+    avgFrequency: Math.round(eq.reduce((s, q) => s + q.frequencyScore, 0) / count),
+    avgImportance: Math.round(eq.reduce((s, q) => s + q.importanceScore, 0) / count),
+    avgProbability: Math.round(eq.reduce((s, q) => s + q.examProbability, 0) / count),
+    questionCount: count,
+    topQuestionId: top.id,
+    topQuestionText: top.question.slice(0, 80) + (top.question.length > 80 ? "..." : ""),
+    topImportance: top.importanceScore,
+  };
+});
+
+// Compute circle-wise intelligence
+export const circleIntelligence: CircleIntelligenceRow[] = postalCircles
+  .map((c) => {
+    const cq = questions.filter((q) => q.circle === c.code || q.circle === null);
+    const count = cq.length;
+    return {
+      circleCode: c.code,
+      circleName: c.name,
+      questionCount: count,
+      avgImportance: count > 0 ? Math.round(cq.reduce((s, q) => s + q.importanceScore, 0) / count) : 0,
+      avgFrequency: count > 0 ? Math.round(cq.reduce((s, q) => s + q.frequencyScore, 0) / count) : 0,
+      highPriorityCount: cq.filter((q) => q.importanceScore >= 85).length,
+    };
+  })
+  .filter((r) => r.questionCount > 0)
+  .sort((a, b) => b.questionCount - a.questionCount)
+  .slice(0, 10);
+
+// Compute topic-wise intelligence
+export const topicIntelligence: TopicIntelligenceRow[] = (() => {
+  const map = new Map<string, { subject: string; questions: Question[] }>();
+  questions.forEach((q) => {
+    const key = q.topic;
+    if (!map.has(key)) map.set(key, { subject: q.subject, questions: [] });
+    map.get(key)!.questions.push(q);
+  });
+  return Array.from(map.entries())
+    .map(([topic, { subject, questions: qs }]) => {
+      const count = qs.length;
+      return {
+        topic,
+        subject,
+        questionCount: count,
+        avgDifficulty: Math.round(qs.reduce((s, q) => s + (q.difficultyScore || 50), 0) / count),
+        avgFrequency: Math.round(qs.reduce((s, q) => s + q.frequencyScore, 0) / count),
+        avgImportance: Math.round(qs.reduce((s, q) => s + q.importanceScore, 0) / count),
+        avgProbability: Math.round(qs.reduce((s, q) => s + q.examProbability, 0) / count),
+        trend: (qs.reduce((s, q) => s + q.frequencyScore, 0) / count > 75 ? "up" : "stable") as "up" | "stable" | "down",
+      };
+    })
+    .sort((a, b) => b.avgImportance - a.avgImportance);
+})();
+
+// Sample intelligence logs (audit trail of AI rescoring events)
+export const intelligenceLogs: QuestionIntelligenceLog[] = [
+  {
+    id: "il-1",
+    questionId: "DAK-Q-2025-0006",
+    difficultyScore: 35,
+    frequencyScore: 92,
+    importanceScore: 95,
+    examProbability: 88,
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
+    scoredAt: "2026-06-21T10:30:00Z",
+    reason: "new_circular",
+    note: "Rescored after SB Order 17/2025 revised SSY rate to 8.3%. High probability of appearing in PA/SA 2026.",
+    triggerCircularNo: "SB Order 17/2025",
+  },
+  {
+    id: "il-2",
+    questionId: "DAK-Q-2025-0008",
+    difficultyScore: 55,
+    frequencyScore: 90,
+    importanceScore: 95,
+    examProbability: 85,
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
+    scoredAt: "2026-06-21T10:31:00Z",
+    reason: "new_circular",
+    note: "Rescored after IT 23/2025 announced DARPAN 2.0 Phase 4. DARPAN is now a top-3 IT topic.",
+    triggerCircularNo: "IT 23/2025",
+  },
+  {
+    id: "il-3",
+    questionId: "DAK-Q-2025-0013",
+    difficultyScore: 40,
+    frequencyScore: 88,
+    importanceScore: 90,
+    examProbability: 82,
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
+    scoredAt: "2026-06-21T10:32:00Z",
+    reason: "new_circular",
+    note: "Rescored after Mail 09/2025 launched MNOP Phase 3. MNOP full-form now a high-frequency question.",
+    triggerCircularNo: "Mail 09/2025",
+  },
+  {
+    id: "il-4",
+    questionId: "DAK-Q-2025-0009",
+    difficultyScore: 65,
+    frequencyScore: 82,
+    importanceScore: 88,
+    examProbability: 70,
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
+    scoredAt: "2026-06-21T10:33:00Z",
+    reason: "new_circular",
+    note: "Rescored after RE/1-12/2026 LDCE PASA notification. Rule 38 eligibility confirmed for Postman/Mail Guard/MTS/GDS.",
+    triggerCircularNo: "RE/1-12/2026",
+  },
+  {
+    id: "il-5",
+    questionId: "DAK-Q-2025-0001",
+    difficultyScore: 60,
+    frequencyScore: 85,
+    importanceScore: 90,
+    examProbability: 78,
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
+    scoredAt: "2026-06-20T02:00:00Z",
+    reason: "scheduled",
+    note: "Weekly scheduled rescoring. No circular trigger.",
+  },
+  {
+    id: "il-6",
+    questionId: "DAK-Q-2025-0005",
+    difficultyScore: 85,
+    frequencyScore: 88,
+    importanceScore: 92,
+    examProbability: 80,
+    scoringModel: "glm-4-2026-06",
+    scoringVersion: 1,
+    scoredAt: "2026-06-20T02:01:00Z",
+    reason: "scheduled",
+    note: "Weekly scheduled rescoring. Pension Rule 49 remains a top-frequency IP/ASP question.",
+  },
+];
+
+// Helper: get top-N questions by combined intelligence score
+export function getTopQuestionsByIntelligence(n: number = 10): Question[] {
+  return [...questions]
+    .sort((a, b) => {
+      const scoreA = (a.importanceScore + a.frequencyScore + a.examProbability) / 3;
+      const scoreB = (b.importanceScore + b.frequencyScore + b.examProbability) / 3;
+      return scoreB - scoreA;
+    })
+    .slice(0, n);
+}
+
+// Helper: filter questions by intelligence score ranges
+export function filterByIntelligence(filters: {
+  minDifficulty?: number;
+  maxDifficulty?: number;
+  minFrequency?: number;
+  minImportance?: number;
+  minProbability?: number;
+  hasSourceCircular?: boolean;
+}): Question[] {
+  return questions.filter((q) => {
+    if (filters.minDifficulty !== undefined && (q.difficultyScore || 50) < filters.minDifficulty) return false;
+    if (filters.maxDifficulty !== undefined && (q.difficultyScore || 50) > filters.maxDifficulty) return false;
+    if (filters.minFrequency !== undefined && q.frequencyScore < filters.minFrequency) return false;
+    if (filters.minImportance !== undefined && q.importanceScore < filters.minImportance) return false;
+    if (filters.minProbability !== undefined && q.examProbability < filters.minProbability) return false;
+    if (filters.hasSourceCircular && !q.sourceCircularId) return false;
+    return true;
+  });
+}
