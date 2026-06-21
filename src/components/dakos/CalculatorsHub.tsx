@@ -329,7 +329,7 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
             {type === "PLI" ? "Postal Life Insurance" : "Rural PLI"} Premium Calculator
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Approximate premium · 2024-25 bonus rates · For exact premium use CEPT PLI calculator
+            Approximate premium · 2024-25 bonus rates · For exact premium use official PLI calculator
           </p>
         </div>
         <Badge variant="secondary" className="text-sm">

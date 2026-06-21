@@ -159,7 +159,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
                 {profile.tagline}
               </Badge>
               <Badge className="bg-yellow-400 text-red-700 border-yellow-300 hover:bg-yellow-300">
-                v1.0 · CEPT-Ready
+                v1.0 · Production-Ready
               </Badge>
             </div>
             <h1 className="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight">

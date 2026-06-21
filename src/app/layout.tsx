@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     "India Post",
     "Postal Intelligence",
     "Postal Exam",
-    "CEPT Mysore",
     "Knowledge Graph",
     "RAG",
     "Postal Manuals",
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
     "PLI",
     "IPPB",
   ],
-  authors: [{ name: "DAK OS Team" }],
+  authors: [{ name: "Shankar Jadhav" }],
 };
 
 export default function RootLayout({

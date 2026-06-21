@@ -16,6 +16,7 @@ import {
   Package,
   Sparkles,
   User,
+  Settings,
   Mail,
   Menu,
   X,
@@ -48,6 +49,7 @@ import AdminControlCenter from "@/components/dakos/AdminControlCenter";
 import ProductsServicesHub from "@/components/dakos/ProductsServicesHub";
 import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
 import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
+import SettingsPage from "@/components/dakos/SettingsPage";
 
 export type SectionId =
   | "dashboard"
@@ -62,6 +64,7 @@ export type SectionId =
   | "products"
   | "financial"
   | "advisory"
+  | "settings"
   | "admin";
 
 interface NavItem {
@@ -87,6 +90,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "financial", label: "Financial Intelligence", shortLabel: "Fin. Intel", icon: Sparkles, desc: "Advanced calculators, historical rates, growth charts, comparison", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Projection Engine" },
   { id: "advisory", label: "Advisory Intelligence", shortLabel: "Advisory", icon: User, desc: "Customer profiling, scheme recommendation, explainer mode", roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Advisory Engine" },
   { id: "graph", label: "Knowledge Graph", shortLabel: "Graph", icon: Network, desc: "Visual graph explorer", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge Graph" },
+  { id: "settings", label: "Settings", shortLabel: "Settings", icon: Settings, desc: "About, developer, tech stack, credits", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Settings" },
   { id: "admin", label: "Admin Control", shortLabel: "Admin", icon: Shield, desc: "User, content & audit governance", roles: ["ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Admin Center" },
 ];
 
@@ -475,6 +479,7 @@ export default function Home() {
             {activeSection === "financial" && <FinancialIntelligence />}
             {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
             {activeSection === "graph" && <KnowledgeGraphExplorer />}
+            {activeSection === "settings" && <SettingsPage />}
             {activeSection === "admin" && <AdminControlCenter />}
           </motion.div>
         </AnimatePresence>
@@ -496,7 +501,7 @@ export default function Home() {
               <Sparkles className="h-3 w-3" /> v1.0 MVP
             </span>
             <span>·</span>
-            <span>Designed for CEPT Mysore deployment</span>
+            <span>Independent project · v1.0 MVP</span>
             <span>·</span>
             <span className="flex items-center gap-1">
               <Check className="h-3 w-3 text-green-600" /> All systems operational

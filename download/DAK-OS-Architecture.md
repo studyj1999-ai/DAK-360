@@ -313,7 +313,7 @@ POST   /api/v1/calculators/:scheme
 - ELK stack for logs
 
 ### Phase 5: Nationwide Rollout (8 weeks)
-- CEPT Mysore integration
+- Production integration
 - Multi-tenant per-circle isolation
 - Bulk user import from HRMS
 - Training content localization (18 languages)
@@ -330,7 +330,7 @@ POST   /api/v1/calculators/:scheme
 | 2. Backend | 4-6 wk | FastAPI + PostgreSQL + auth |
 | 3. AI Infra | 4 wk | Qdrant + Neo4j + real embeddings |
 | 4. Scale | 4 wk | Docker + K8s + CI/CD + monitoring |
-| 5. Rollout | 8 wk | CEPT integration, multi-tenant, PWA |
+| 5. Rollout | 8 wk | Production hardening, multi-tenant, PWA |
 | **Total** | **5-6 months** | **Production-ready nationwide platform** |
 
 ---
@@ -539,7 +539,7 @@ jobs:
 - [ ] DPDP Act 2023 compliance
 - [ ] ISO 27001 certification
 - [ ] NIC eMail security guidelines
-- [ ] CEPT Mysore IT security audit
+- [ ] Production security audit
 
 ---
 
@@ -616,7 +616,7 @@ The platform indexes the following knowledge domains:
 
 ## 19. CONTACT & DEPLOYMENT
 
-**Designed for**: CEPT Mysore / Department of Posts, Government of India
+**Designed by**: Shankar Jadhav (independent project)
 **Deployment target**: Nationwide (1.55 lakh post offices, 4 lakh+ employees)
 **Maintenance**: DAK OS Team
 **Documentation**: This file + worklog.md + inline code comments

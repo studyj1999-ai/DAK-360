@@ -1,7 +1,7 @@
 /**
  * DAK OS — Postal Knowledge Universe
  * Comprehensive data store covering all India Post knowledge domains
- * Designed for nationwide deployment via CEPT Mysore
+ * Independent project by Shankar Jadhav
  */
 
 // ============================================================================

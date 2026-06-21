@@ -1,6 +1,6 @@
 // DAK OS — Postal Intelligence & Learning Operating System
 // Schema design for India Post knowledge infrastructure
-// Designed for nationwide deployment via CEPT Mysore
+// Independent project by Shankar Jadhav
 
 generator client {
   provider = "prisma-client-js"
@@ -62,7 +62,7 @@ enum UserRole {
   TRAINER         // Training academy staff
   ADMINISTRATOR   // Postal administrator
   KNOWLEDGE_MANAGER // Content/curator role
-  SUPER_ADMIN     // CEPT-level super admin
+  SUPER_ADMIN     // Super admin (project owner)
 }
 
 model Permission {

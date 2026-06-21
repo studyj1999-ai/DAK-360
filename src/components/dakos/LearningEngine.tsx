@@ -332,7 +332,7 @@ function AITutor() {
         {[
           { topic: "Postal Manual Volume VII — RMS Working", accuracy: 42, recommendation: "Read Manual Vol VII sections 1-3, then take 10 targeted MCQs", urgency: "high" },
           { topic: "PLI Policy Types & Bonus Calculation", accuracy: 56, recommendation: "Review PLI Rules + practice 5 numerical problems", urgency: "medium" },
-          { topic: "FR-SR Pay Fixation Rules", accuracy: 38, recommendation: "Study FR 22, 23, 27. Watch CEPT training video.", urgency: "high" },
+          { topic: "FR-SR Pay Fixation Rules", accuracy: 38, recommendation: "Study FR 22, 23, 27. Watch training video.", urgency: "high" },
         ].map((w, i) => (
           <motion.div
             key={i}
