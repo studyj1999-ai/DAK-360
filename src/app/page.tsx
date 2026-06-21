@@ -1,74 +1,82 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
-  GraduationCap,
-  BookOpen,
-  Brain,
-  Layers,
-  Video,
-  TrendingUp,
   Bot,
-  Newspaper,
-  Route,
-  Lightbulb,
+  Search,
+  GraduationCap,
+  Brain,
+  FileStack,
+  BarChart3,
+  Calculator,
+  Network,
+  Shield,
+  Mail,
   Menu,
   X,
-  Mail,
-  Trophy,
   Flame,
   Target,
+  Bell,
+  Sparkles,
+  ChevronDown,
+  Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { totalResources } from "@/data/postalData";
 import { useToast } from "@/hooks/use-toast";
-import HeroSection from "@/components/dak/HeroSection";
-import ExamHub from "@/components/dak/ExamHub";
-import ManualsLibrary from "@/components/dak/ManualsLibrary";
-import MockTest from "@/components/dak/MockTest";
-import Flashcards from "@/components/dak/Flashcards";
-import PYQBank from "@/components/dak/PYQBank";
-import VideoLibrary from "@/components/dak/VideoLibrary";
-import CareerPath from "@/components/dak/CareerPath";
-import CurrentAffairs from "@/components/dak/CurrentAffairs";
-import StudyAssistant from "@/components/dak/StudyAssistant";
-import StudyTipsSection from "@/components/dak/StudyTipsSection";
+import {
+  roleProfiles,
+  notifications,
+  type UserRole,
+} from "@/data/dakOSData";
 
-type SectionId =
-  | "home"
-  | "exams"
-  | "manuals"
-  | "mock-test"
-  | "flashcards"
-  | "pyq"
-  | "videos"
-  | "career"
-  | "affairs"
-  | "tips"
-  | "assistant";
+import RoleSwitcher from "@/components/dakos/RoleSwitcher";
+import DashboardHome from "@/components/dakos/DashboardHome";
+import DakAssistant from "@/components/dakos/DakAssistant";
+import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
+import ExamIntelligence from "@/components/dakos/ExamIntelligence";
+import LearningEngine from "@/components/dakos/LearningEngine";
+import CircularIntelligence from "@/components/dakos/CircularIntelligence";
+import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
+import CalculatorsHub from "@/components/dakos/CalculatorsHub";
+import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
+import AdminControlCenter from "@/components/dakos/AdminControlCenter";
+
+export type SectionId =
+  | "dashboard"
+  | "assistant"
+  | "knowledge"
+  | "exam"
+  | "learning"
+  | "circulars"
+  | "analytics"
+  | "calculators"
+  | "graph"
+  | "admin";
 
 interface NavItem {
   id: SectionId;
   label: string;
+  shortLabel: string;
   icon: React.ElementType;
   desc: string;
+  roles: UserRole[];
+  systemName: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "home", label: "Dashboard", icon: LayoutDashboard, desc: "Your study overview" },
-  { id: "exams", label: "Exam Hub", icon: GraduationCap, desc: "All 6 exams & syllabus" },
-  { id: "manuals", label: "Manuals", icon: BookOpen, desc: "Postal knowledge base" },
-  { id: "mock-test", label: "Mock Tests", icon: Brain, desc: "Practice MCQs" },
-  { id: "flashcards", label: "Flashcards", icon: Layers, desc: "Spaced repetition" },
-  { id: "pyq", label: "PYQ Bank", icon: Trophy, desc: "Previous year questions" },
-  { id: "videos", label: "Videos", icon: Video, desc: "Curated lectures" },
-  { id: "career", label: "Career Path", icon: Route, desc: "GDS → ASP journey" },
-  { id: "affairs", label: "Current Affairs", icon: Newspaper, desc: "Latest updates" },
-  { id: "tips", label: "Study Tips", icon: Lightbulb, desc: "Expert guidance" },
-  { id: "assistant", label: "AI DAK Mitra", icon: Bot, desc: "Ask anything" },
+  { id: "dashboard", label: "Dashboard", shortLabel: "Home", icon: LayoutDashboard, desc: "Role-aware command center", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "OS Shell" },
+  { id: "assistant", label: "DAK Assistant", shortLabel: "Assistant", icon: Bot, desc: "Unified AI command interface", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "System 1" },
+  { id: "knowledge", label: "Knowledge Engine", shortLabel: "Knowledge", icon: Search, desc: "Semantic search & rule lookup", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "System 2" },
+  { id: "exam", label: "Exam Intelligence", shortLabel: "Exams", icon: GraduationCap, desc: "PYQ, mock generation, 9 exams", roles: ["ASPIRANT", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "System 3" },
+  { id: "learning", label: "Learning Engine", shortLabel: "Learning", icon: Brain, desc: "Study planner, AI tutor, flashcards", roles: ["ASPIRANT", "TRAINER", "SUPER_ADMIN"], systemName: "System 4" },
+  { id: "circulars", label: "Circular Intelligence", shortLabel: "Circulars", icon: FileStack, desc: "Upload, extract, impact analysis", roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "System 5" },
+  { id: "analytics", label: "Analytics Engine", shortLabel: "Analytics", icon: BarChart3, desc: "Multi-dimensional insights", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "System 6" },
+  { id: "calculators", label: "Calculators", shortLabel: "Calc", icon: Calculator, desc: "9 postal savings & insurance calculators", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Productivity Hub" },
+  { id: "graph", label: "Knowledge Graph", shortLabel: "Graph", icon: Network, desc: "Visual graph explorer", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge Graph" },
+  { id: "admin", label: "Admin Control", shortLabel: "Admin", icon: Shield, desc: "User, content & audit governance", roles: ["ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Admin Center" },
 ];
 
 interface SavedProgress {
@@ -80,50 +88,73 @@ interface SavedProgress {
 function loadProgress(): SavedProgress {
   if (typeof window === "undefined") return { streak: 1, xp: 50 };
   try {
-    const saved = localStorage.getItem("dak-progress");
-    if (saved) {
-      const data = JSON.parse(saved) as SavedProgress;
-      return { streak: data.streak || 1, xp: data.xp || 50 };
-    }
-    const initData: SavedProgress = {
-      streak: 1,
-      xp: 50,
-      lastVisit: new Date().toDateString(),
-    };
-    localStorage.setItem("dak-progress", JSON.stringify(initData));
-    return initData;
+    const saved = localStorage.getItem("dakos-progress");
+    if (saved) return JSON.parse(saved) as SavedProgress;
+    const init: SavedProgress = { streak: 1, xp: 50, lastVisit: new Date().toDateString() };
+    localStorage.setItem("dakos-progress", JSON.stringify(init));
+    return init;
   } catch {
     return { streak: 1, xp: 50 };
   }
 }
 
+function loadRole(): UserRole {
+  if (typeof window === "undefined") return "ASPIRANT";
+  try {
+    const saved = localStorage.getItem("dakos-role");
+    if (saved) return saved as UserRole;
+    return "ASPIRANT";
+  } catch {
+    return "ASPIRANT";
+  }
+}
+
 export default function Home() {
-  const [activeSection, setActiveSection] = useState<SectionId>("home");
+  const [activeSection, setActiveSection] = useState<SectionId>("dashboard");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [roleSwitcherOpen, setRoleSwitcherOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
   const initial = useState(loadProgress)[0];
   const [streak, setStreak] = useState(initial.streak);
   const [xp, setXp] = useState(initial.xp);
+  const [role, setRole] = useState<UserRole>(useState(loadRole)[0]);
   const { toast } = useToast();
+
+  const changeRole = useCallback(
+    (newRole: UserRole) => {
+      setRole(newRole);
+      try {
+        localStorage.setItem("dakos-role", newRole);
+      } catch {}
+      const profile = roleProfiles.find((r) => r.id === newRole);
+      toast({
+        title: `Role: ${profile?.label}`,
+        description: profile?.tagline,
+      });
+      setRoleSwitcherOpen(false);
+      // If current section is not accessible, go to dashboard
+      const navItem = NAV_ITEMS.find((n) => n.id === activeSection);
+      if (navItem && !navItem.roles.includes(newRole)) {
+        setActiveSection("dashboard");
+      }
+    },
+    [activeSection, toast]
+  );
 
   const addXp = useCallback(
     (amount: number, reason?: string) => {
       setXp((prev) => {
         const next = prev + amount;
         try {
-          const saved = localStorage.getItem("dak-progress");
+          const saved = localStorage.getItem("dakos-progress");
           const data = saved ? JSON.parse(saved) : {};
           localStorage.setItem(
-            "dak-progress",
+            "dakos-progress",
             JSON.stringify({ ...data, xp: next, streak: data.streak || 1 })
           );
-        } catch {
-          // ignore
-        }
+        } catch {}
         if (reason) {
-          toast({
-            title: `+${amount} XP earned!`,
-            description: reason,
-          });
+          toast({ title: `+${amount} XP earned`, description: reason });
         }
         return next;
       });
@@ -132,6 +163,15 @@ export default function Home() {
   );
 
   const navigateTo = (section: SectionId) => {
+    const navItem = NAV_ITEMS.find((n) => n.id === section);
+    if (navItem && !navItem.roles.includes(role)) {
+      toast({
+        title: "Access restricted",
+        description: `${navItem.label} requires a different role.`,
+        variant: "destructive",
+      });
+      return;
+    }
     setActiveSection(section);
     setMobileNavOpen(false);
     if (typeof window !== "undefined") {
@@ -143,50 +183,144 @@ export default function Home() {
   const xpInLevel = xp % 200;
   const xpToNext = 200 - xpInLevel;
 
+  const visibleNav = useMemo(() => NAV_ITEMS.filter((n) => n.roles.includes(role)), [role]);
+  const currentProfile = roleProfiles.find((r) => r.id === role)!;
+  const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
+
+  const unreadNotifs = notifications.length;
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Top Header */}
       <header className="sticky top-0 z-40 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 lg:px-6">
+        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between px-3 lg:px-6 gap-2">
           {/* Logo */}
           <button
-            onClick={() => navigateTo("home")}
-            className="flex items-center gap-3 group"
+            onClick={() => navigateTo("dashboard")}
+            className="flex items-center gap-2.5 group flex-shrink-0"
           >
-            <div className="relative h-10 w-10 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
-              <Mail className="h-5 w-5 text-white" />
-              <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-yellow-400 ring-2 ring-card" />
+            <div className="relative h-9 w-9 rounded-lg dak-gradient flex items-center justify-center shadow-md shadow-primary/30">
+              <Mail className="h-4 w-4 text-white" />
+              <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-yellow-400 ring-2 ring-card" />
             </div>
             <div className="text-left hidden sm:block">
-              <div className="text-base font-bold leading-tight text-foreground">
-                DAK Platform
+              <div className="text-sm font-extrabold leading-tight tracking-tight">
+                DAK <span className="text-primary">OS</span>
               </div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                India Post Exam Hub
+              <div className="text-[9px] uppercase tracking-widest text-muted-foreground">
+                Postal Intelligence OS
               </div>
             </div>
           </button>
 
-          {/* Right: Stats + Mobile Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
-              <Flame className="h-4 w-4 text-orange-600" />
-              <span className="text-xs font-semibold text-orange-700 dark:text-orange-300">
-                {streak} day streak
-              </span>
+          {/* Center: Section indicator (desktop) */}
+          <div className="hidden md:flex items-center gap-2 text-xs">
+            <Badge variant="outline" className="font-mono text-[10px] py-0">
+              {currentNav?.systemName}
+            </Badge>
+            <span className="text-muted-foreground">/</span>
+            <span className="font-semibold">{currentNav?.label}</span>
+          </div>
+
+          {/* Right: Stats, Notifications, Role, Mobile toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* XP/Streak */}
+            <div className="hidden sm:flex items-center gap-1.5">
+              <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-900">
+                <Flame className="h-3 w-3 text-orange-600" />
+                <span className="text-[10px] font-bold text-orange-700 dark:text-orange-300">{streak}</span>
+              </div>
+              <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900">
+                <Target className="h-3 w-3 text-red-600" />
+                <span className="text-[10px] font-bold text-red-700 dark:text-red-300">L{level} · {xp}</span>
+              </div>
             </div>
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900">
-              <Target className="h-4 w-4 text-red-600" />
-              <span className="text-xs font-semibold text-red-700 dark:text-red-300">
-                Lvl {level} · {xp} XP
-              </span>
+
+            {/* Notifications */}
+            <div className="relative">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="relative h-9 w-9"
+                onClick={() => setNotifOpen((v) => !v)}
+              >
+                <Bell className="h-4 w-4" />
+                {unreadNotifs > 0 && (
+                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-card" />
+                )}
+              </Button>
+              <AnimatePresence>
+                {notifOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-40"
+                      onClick={() => setNotifOpen(false)}
+                    />
+                    <motion.div
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      className="absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-1rem)] bg-card border border-border rounded-xl shadow-2xl z-50 overflow-hidden"
+                    >
+                      <div className="p-3 border-b border-border flex items-center justify-between">
+                        <span className="font-bold text-sm">Notifications</span>
+                        <Badge variant="secondary" className="text-xs">{unreadNotifs} new</Badge>
+                      </div>
+                      <div className="max-h-96 overflow-y-auto dak-scroll">
+                        {notifications.map((n) => (
+                          <div
+                            key={n.id}
+                            className={`p-3 border-b border-border/50 hover:bg-muted/40 ${
+                              n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" :
+                              n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""
+                            }`}
+                          >
+                            <div className="flex items-start gap-2">
+                              <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${
+                                n.priority === "critical" ? "bg-red-500" :
+                                n.priority === "high" ? "bg-orange-500" :
+                                n.priority === "normal" ? "bg-blue-500" : "bg-slate-400"
+                              }`} />
+                              <div className="flex-1 min-w-0">
+                                <div className="font-semibold text-xs">{n.title}</div>
+                                <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
+                                <div className="text-[10px] text-muted-foreground mt-1">{n.publishedAt}</div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
             </div>
+
+            {/* Role Switcher */}
+            <div className="relative">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setRoleSwitcherOpen((v) => !v)}
+                className="h-9 gap-1.5 px-2"
+              >
+                <span className="text-base leading-none">{currentProfile.icon}</span>
+                <span className="hidden sm:inline text-xs font-semibold">{currentProfile.label}</span>
+                <ChevronDown className="h-3 w-3" />
+              </Button>
+              <RoleSwitcher
+                open={roleSwitcherOpen}
+                currentRole={role}
+                onSelect={changeRole}
+                onClose={() => setRoleSwitcherOpen(false)}
+              />
+            </div>
+
             <Button
               variant="ghost"
               size="icon"
               className="lg:hidden"
               onClick={() => setMobileNavOpen((v) => !v)}
-              aria-label="Toggle navigation"
             >
               {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
@@ -194,27 +328,25 @@ export default function Home() {
         </div>
 
         {/* Desktop horizontal nav */}
-        <nav className="hidden lg:flex border-t border-border bg-muted/30">
-          <div className="mx-auto flex max-w-7xl items-center gap-1 px-4 lg:px-6 overflow-x-auto dak-scroll">
-            {NAV_ITEMS.map((item) => {
+        <nav className="hidden lg:flex border-t border-border bg-muted/20">
+          <div className="mx-auto flex max-w-[1600px] items-center gap-0.5 px-4 lg:px-6 overflow-x-auto dak-scroll">
+            {visibleNav.map((item) => {
               const Icon = item.icon;
               const isActive = activeSection === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => navigateTo(item.id)}
-                  className={`relative flex items-center gap-2 px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors ${
-                    isActive
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
+                  className={`relative flex items-center gap-2 px-3 py-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                    isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-3.5 w-3.5" />
                   {item.label}
                   {isActive && (
                     <motion.div
                       layoutId="nav-active"
-                      className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-primary"
+                      className="absolute inset-x-1 bottom-0 h-0.5 rounded-full bg-primary"
                     />
                   )}
                 </button>
@@ -243,13 +375,13 @@ export default function Home() {
               className="lg:hidden fixed right-0 top-0 z-50 h-full w-72 bg-card border-l border-border overflow-y-auto dak-scroll"
             >
               <div className="p-4 border-b border-border flex items-center justify-between">
-                <div className="font-bold text-sm">Navigation</div>
+                <div className="font-bold text-sm">DAK OS Navigation</div>
                 <Button variant="ghost" size="icon" onClick={() => setMobileNavOpen(false)}>
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </Button>
               </div>
               <div className="p-2">
-                {NAV_ITEMS.map((item) => {
+                {visibleNav.map((item) => {
                   const Icon = item.icon;
                   const isActive = activeSection === item.id;
                   return (
@@ -257,15 +389,16 @@ export default function Home() {
                       key={item.id}
                       onClick={() => navigateTo(item.id)}
                       className={`w-full flex items-start gap-3 p-3 rounded-lg text-left transition-colors ${
-                        isActive
-                          ? "bg-primary/10 text-primary"
-                          : "hover:bg-muted"
+                        isActive ? "bg-primary/10 text-primary" : "hover:bg-muted"
                       }`}
                     >
-                      <Icon className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <div className="font-medium text-sm">{item.label}</div>
-                        <div className="text-xs text-muted-foreground">{item.desc}</div>
+                      <Icon className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="font-medium text-sm">{item.label}</span>
+                          <Badge variant="outline" className="text-[9px] py-0 px-1">{item.systemName}</Badge>
+                        </div>
+                        <div className="text-xs text-muted-foreground mt-0.5">{item.desc}</div>
                       </div>
                     </button>
                   );
@@ -274,12 +407,12 @@ export default function Home() {
               <div className="p-4 border-t border-border">
                 <div className="grid grid-cols-2 gap-2 text-center">
                   <div className="rounded-lg bg-orange-50 dark:bg-orange-950/30 p-3">
-                    <div className="text-2xl font-bold text-orange-600">{streak}</div>
-                    <div className="text-[10px] uppercase text-muted-foreground">Day Streak</div>
+                    <div className="text-xl font-bold text-orange-600">{streak}</div>
+                    <div className="text-[9px] uppercase text-muted-foreground">Day Streak</div>
                   </div>
                   <div className="rounded-lg bg-red-50 dark:bg-red-950/30 p-3">
-                    <div className="text-2xl font-bold text-red-600">{xp}</div>
-                    <div className="text-[10px] uppercase text-muted-foreground">Total XP</div>
+                    <div className="text-xl font-bold text-red-600">{xp}</div>
+                    <div className="text-[9px] uppercase text-muted-foreground">Total XP</div>
                   </div>
                 </div>
               </div>
@@ -289,17 +422,18 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 lg:px-6 py-6 lg:py-8">
+      <main className="flex-1 mx-auto w-full max-w-[1600px] px-3 lg:px-6 py-4 lg:py-6">
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeSection}
-            initial={{ opacity: 0, y: 8 }}
+            key={activeSection + role}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
           >
-            {activeSection === "home" && (
-              <HeroSection
+            {activeSection === "dashboard" && (
+              <DashboardHome
+                role={role}
                 onNavigate={navigateTo}
                 xp={xp}
                 level={level}
@@ -307,62 +441,40 @@ export default function Home() {
                 streak={streak}
               />
             )}
-            {activeSection === "exams" && <ExamHub onXpEarn={addXp} />}
-            {activeSection === "manuals" && <ManualsLibrary />}
-            {activeSection === "mock-test" && <MockTest onXpEarn={addXp} />}
-            {activeSection === "flashcards" && <Flashcards onXpEarn={addXp} />}
-            {activeSection === "pyq" && <PYQBank />}
-            {activeSection === "videos" && <VideoLibrary />}
-            {activeSection === "career" && <CareerPath />}
-            {activeSection === "affairs" && <CurrentAffairs />}
-            {activeSection === "tips" && <StudyTipsSection />}
-            {activeSection === "assistant" && <StudyAssistant onXpEarn={addXp} />}
+            {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
+            {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
+            {activeSection === "exam" && <ExamIntelligence onXpEarn={addXp} />}
+            {activeSection === "learning" && <LearningEngine onXpEarn={addXp} />}
+            {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
+            {activeSection === "analytics" && <AnalyticsEngine role={role} />}
+            {activeSection === "calculators" && <CalculatorsHub />}
+            {activeSection === "graph" && <KnowledgeGraphExplorer />}
+            {activeSection === "admin" && <AdminControlCenter />}
           </motion.div>
         </AnimatePresence>
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-border bg-muted/30">
-        <div className="mx-auto max-w-7xl px-4 lg:px-6 py-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-            <div className="col-span-2 md:col-span-2">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center">
-                  <Mail className="h-4 w-4 text-white" />
-                </div>
-                <span className="font-bold">DAK Platform</span>
-              </div>
-              <p className="text-xs text-muted-foreground max-w-md leading-relaxed">
-                An independent study companion for India Post employees preparing for departmental
-                exams (GDS to MTS, Postman, Mail Guard, PA/SA, IP, ASP). Not affiliated with the
-                Department of Posts. Verify all references with official manuals.
-              </p>
+      <footer className="mt-auto border-t border-border bg-muted/20">
+        <div className="mx-auto max-w-[1600px] px-4 lg:px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2">
+            <div className="h-6 w-6 rounded dak-gradient flex items-center justify-center">
+              <Mail className="h-3 w-3 text-white" />
             </div>
-            <div>
-              <div className="text-xs uppercase font-semibold text-muted-foreground mb-2">
-                Resources
-              </div>
-              <ul className="space-y-1 text-xs">
-                <li><Badge variant="secondary" className="mr-1">{totalResources.exams}</Badge> Exams</li>
-                <li><Badge variant="secondary" className="mr-1">{totalResources.manuals}</Badge> Manuals</li>
-                <li><Badge variant="secondary" className="mr-1">{totalResources.mcqs}</Badge> Mock MCQs</li>
-                <li><Badge variant="secondary" className="mr-1">{totalResources.pyqs}</Badge> PYQs</li>
-              </ul>
-            </div>
-            <div>
-              <div className="text-xs uppercase font-semibold text-muted-foreground mb-2">
-                More
-              </div>
-              <ul className="space-y-1 text-xs">
-                <li><Badge variant="secondary" className="mr-1">{totalResources.flashcards}</Badge> Flashcards</li>
-                <li><Badge variant="secondary" className="mr-1">{totalResources.videos}</Badge> Videos</li>
-                <li><Badge variant="secondary" className="mr-1">{totalResources.currentAffairs}</Badge> Affairs</li>
-                <li><Badge variant="secondary" className="mr-1">{totalResources.careerStages}</Badge> Career Stages</li>
-              </ul>
-            </div>
+            <span className="font-bold">DAK OS</span>
+            <span className="text-muted-foreground">·</span>
+            <span className="text-muted-foreground">Postal Intelligence & Learning Operating System</span>
           </div>
-          <div className="mt-6 pt-4 border-t border-border text-center text-xs text-muted-foreground">
-            Made for India Post aspirants · Stay focused, stay consistent · Jai Hind 🇮🇳
+          <div className="flex items-center gap-3 text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <Sparkles className="h-3 w-3" /> v1.0 MVP
+            </span>
+            <span>·</span>
+            <span>Designed for CEPT Mysore deployment</span>
+            <span>·</span>
+            <span className="flex items-center gap-1">
+              <Check className="h-3 w-3 text-green-600" /> All systems operational
+            </span>
           </div>
         </div>
       </footer>

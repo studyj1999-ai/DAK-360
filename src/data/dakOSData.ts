@@ -1,0 +1,1891 @@
+/**
+ * DAK OS — Postal Knowledge Universe
+ * Comprehensive data store covering all India Post knowledge domains
+ * Designed for nationwide deployment via CEPT Mysore
+ */
+
+// ============================================================================
+// USER ROLES
+// ============================================================================
+
+export type UserRole = "ASPIRANT" | "EMPLOYEE" | "TRAINER" | "ADMINISTRATOR" | "KNOWLEDGE_MANAGER" | "SUPER_ADMIN";
+
+export interface RoleProfile {
+  id: UserRole;
+  label: string;
+  icon: string;
+  tagline: string;
+  description: string;
+  capabilities: string[];
+  primarySystems: string[];
+  accentColor: string;
+}
+
+export const roleProfiles: RoleProfile[] = [
+  {
+    id: "ASPIRANT",
+    label: "Aspirant",
+    icon: "🎓",
+    tagline: "Crack the exam",
+    description: "Candidate preparing for postal departmental exams",
+    capabilities: ["Take mock tests", "Browse PYQs", "Build study plans", "Use flashcards", "Track analytics"],
+    primarySystems: ["exam-intelligence", "learning", "assistant", "analytics"],
+    accentColor: "#dc2626",
+  },
+  {
+    id: "EMPLOYEE",
+    label: "Employee",
+    icon: "🩺",
+    tagline: "Solve daily work",
+    description: "Working postal staff needing rule/SOP/circular lookup",
+    capabilities: ["Search rules", "View circulars", "Use calculators", "SOP guidance", "Knowledge search"],
+    primarySystems: ["knowledge", "circulars", "calculators", "assistant"],
+    accentColor: "#ea580c",
+  },
+  {
+    id: "TRAINER",
+    label: "Trainer",
+    icon: "👩‍🏫",
+    tagline: "Train & assess",
+    description: "Training academy staff creating content & assessments",
+    capabilities: ["Create mock tests", "View learning analytics", "Manage training content", "Track learner progress"],
+    primarySystems: ["exam-intelligence", "learning", "analytics", "admin"],
+    accentColor: "#d97706",
+  },
+  {
+    id: "ADMINISTRATOR",
+    label: "Administrator",
+    icon: "🏛️",
+    tagline: "Govern the system",
+    description: "Postal administrator managing users, content & analytics",
+    capabilities: ["User management", "Content governance", "Audit logs", "Analytics oversight", "AI configuration"],
+    primarySystems: ["admin", "analytics", "circulars", "knowledge"],
+    accentColor: "#b91c1c",
+  },
+  {
+    id: "KNOWLEDGE_MANAGER",
+    label: "Knowledge Manager",
+    icon: "📚",
+    tagline: "Curate knowledge",
+    description: "Curates manuals, circulars, and institutional knowledge",
+    capabilities: ["Upload circulars", "Manage manuals", "Build knowledge graph", "Link related content"],
+    primarySystems: ["knowledge", "circulars", "graph", "admin"],
+    accentColor: "#7c2d12",
+  },
+];
+
+// ============================================================================
+// POSTAL CIRCLES (All India)
+// ============================================================================
+
+export interface PostalCircle {
+  code: string;
+  name: string;
+  headquarters: string;
+  states: string[];
+  established: string;
+}
+
+export const postalCircles: PostalCircle[] = [
+  { code: "TN", name: "Tamil Nadu", headquarters: "Chennai", states: ["Tamil Nadu", "Puducherry"], established: "1854" },
+  { code: "KL", name: "Kerala", headquarters: "Thiruvananthapuram", states: ["Kerala", "Lakshadweep"], established: "1961" },
+  { code: "KA", name: "Karnataka", headquarters: "Bengaluru", states: ["Karnataka"], established: "1961" },
+  { code: "AP", name: "Andhra Pradesh", headquarters: "Vijayawada", states: ["Andhra Pradesh"], established: "2014" },
+  { code: "TS", name: "Telangana", headquarters: "Hyderabad", states: ["Telangana"], established: "2014" },
+  { code: "MH", name: "Maharashtra", headquarters: "Mumbai", states: ["Maharashtra", "Goa"], established: "1961" },
+  { code: "PJ", name: "Punjab", headquarters: "Chandigarh", states: ["Punjab", "Chandigarh", "Haryana", "Himachal Pradesh"], established: "1961" },
+  { code: "RJ", name: "Rajasthan", headquarters: "Jaipur", states: ["Rajasthan"], established: "1961" },
+  { code: "UP", name: "Uttar Pradesh", headquarters: "Lucknow", states: ["Uttar Pradesh", "Uttarakhand"], established: "1961" },
+  { code: "BR", name: "Bihar", headquarters: "Patna", states: ["Bihar", "Jharkhand"], established: "1961" },
+  { code: "WB", name: "West Bengal", headquarters: "Kolkata", states: ["West Bengal", "Sikkim", "Andaman & Nicobar"], established: "1961" },
+  { code: "NE", name: "North East", headquarters: "Shillong", states: ["Assam", "Meghalaya", "Manipur", "Mizoram", "Tripura", "Nagaland", "Arunachal Pradesh"], established: "1961" },
+  { code: "DL", name: "Delhi", headquarters: "New Delhi", states: ["Delhi"], established: "1961" },
+  { code: "GJ", name: "Gujarat", headquarters: "Ahmedabad", states: ["Gujarat", "Daman & Diu", "Dadra & Nagar Haveli"], established: "1961" },
+  { code: "MP", name: "Madhya Pradesh", headquarters: "Bhopal", states: ["Madhya Pradesh", "Chhattisgarh"], established: "1961" },
+  { code: "OD", name: "Odisha", headquarters: "Bhubaneswar", states: ["Odisha"], established: "1961" },
+  { code: "JNK", name: "Jammu & Kashmir", headquarters: "Srinagar", states: ["J&K", "Ladakh"], established: "1961" },
+  { code: "AS", name: "Assam", headquarters: "Guwahati", states: ["Assam"], established: "1961" },
+];
+
+// ============================================================================
+// POSTAL MANUALS (Knowledge Universe)
+// ============================================================================
+
+export interface ManualSection {
+  name: string;
+  description: string;
+}
+
+export interface Manual {
+  id: string;
+  code: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+  category: "PO Guide" | "Postal Manual" | "IT & Modernization" | "Rules & Acts" | "Savings Bank" | "PLI" | "Operations";
+  volume?: string;
+  sections: ManualSection[];
+  relevance: string[];
+  lastUpdated: string;
+  sourceUrl?: string;
+}
+
+export const manuals: Manual[] = [
+  {
+    id: "po-guide-part-1",
+    code: "PO_GUIDE_1",
+    title: "PO Guide Part I",
+    shortTitle: "PO Guide I",
+    description: "Authoritative compendium of rules relating to the inland post — acceptance, routing, delivery, retention.",
+    category: "PO Guide",
+    sections: [
+      { name: "Control & Supervision", description: "Authority, responsibilities, inspection of post offices" },
+      { name: "General Regulations", description: "Definitions, hours of business, holidays, exceptions" },
+      { name: "Letters & Postcards", description: "Classification, dimensions, postage rates" },
+      { name: "Parcels", description: "Inland parcel rules, weight limits (max 20 kg), prohibited articles" },
+      { name: "Registration", description: "Registered article procedures, compensation for loss (max ₹100 ordinary)" },
+      { name: "Insurance", description: "Insured postal articles, max sum, claim procedures" },
+      { name: "Value Payable Post (VP)", description: "VP articles, COD concept, remittance to sender" },
+      { name: "Air Mail Surcharges", description: "Inland air surcharge rules" },
+    ],
+    relevance: ["MTS", "POSTMAN", "MG", "PA", "SA", "IP", "ASP"],
+    lastUpdated: "2023 edition",
+  },
+  {
+    id: "po-guide-part-2",
+    code: "PO_GUIDE_2",
+    title: "PO Guide Part II",
+    shortTitle: "PO Guide II",
+    description: "Rules relating to the foreign post. International mail, customs, parcels, UPU regulations.",
+    category: "PO Guide",
+    sections: [
+      { name: "Foreign Post Definitions", description: "Terminology specific to international mail" },
+      { name: "Letter Post", description: "International letter post, aerogrammes, blind literature" },
+      { name: "Parcel Post", description: "Foreign parcels, weight, dimensions, customs declaration" },
+      { name: "Customs Control", description: "Customs examination, prohibited goods, duty assessment" },
+      { name: "Insured Foreign Articles", description: "International insurance, indemnity, claims" },
+      { name: "UPU & International Bodies", description: "Universal Postal Union membership, conventions" },
+    ],
+    relevance: ["PA", "SA", "IP", "ASP"],
+    lastUpdated: "2023 edition",
+  },
+  {
+    id: "postal-manual-vol-v",
+    code: "PM_VOL_V",
+    title: "Postal Manual Volume V",
+    shortTitle: "Manual Vol V",
+    description: "General regulations regarding the working of post offices. Foundational manual for daily operations.",
+    category: "Postal Manual",
+    volume: "Volume V",
+    sections: [
+      { name: "Definitions", description: "Standard terms used in postal operations" },
+      { name: "Miscellaneous Rules", description: "General rules applicable across cadres" },
+      { name: "Mails", description: "Mail handling, dispatch, transmission, delivery" },
+      { name: "Investigation", description: "Inquiries, irregular mail, lost mail procedures" },
+      { name: "Hours of Work", description: "Office hours, delivery hours, window hours" },
+      { name: "Returns & Records", description: "Daily, monthly, annual returns" },
+    ],
+    relevance: ["MTS", "POSTMAN", "MG", "PA", "SA", "IP", "ASP"],
+    lastUpdated: "2018 reprint",
+  },
+  {
+    id: "postal-manual-vol-vi",
+    code: "PM_VOL_VI",
+    title: "Postal Manual Volume VI (Parts I, II, III)",
+    shortTitle: "Manual Vol VI",
+    description: "Detailed rules relating to the working of Head, Sub and Branch Post Offices.",
+    category: "Postal Manual",
+    volume: "Volume VI",
+    sections: [
+      { name: "Money Orders", description: "MO booking, transmission, payment, repayment" },
+      { name: "Savings Bank (POSB)", description: "SB account opening, transactions, closures" },
+      { name: "Cash Certificates", description: "National Savings Certificates handled at POs" },
+      { name: "Mails Handling at BO/SO", description: "Bag opening/closing, dispatch, delivery" },
+      { name: "Branch Office Rules", description: "GDS BPM duties, BO accounts" },
+      { name: "Sub Office Working", description: "SPO/SO accounts, cash, stamps" },
+      { name: "Head Office Working", description: "HO procedures, monitoring of SOs/BOs" },
+    ],
+    relevance: ["MTS", "POSTMAN", "PA", "SA", "IP", "ASP"],
+    lastUpdated: "2020 reprint",
+  },
+  {
+    id: "postal-manual-vol-vii",
+    code: "PM_VOL_VII",
+    title: "Postal Manual Volume VII",
+    shortTitle: "Manual Vol VII",
+    description: "Rules relating to Railway Mail Service (RMS) — sorting, transit, mail offices, mail exchange.",
+    category: "Postal Manual",
+    volume: "Volume VII",
+    sections: [
+      { name: "RMS Working", description: "Mail offices, sorting offices, transit sections" },
+      { name: "Sorting", description: "Sorting schemes, sectional sorting, alphabets" },
+      { name: "Transit Sections", description: "Transit mail offices on trains, working" },
+      { name: "Mail Offices", description: "C/RMS, T/RMS, types of mail offices" },
+      { name: "Mail Exchange", description: "Exchange with railways, airports, foreign" },
+    ],
+    relevance: ["PA", "SA", "IP", "ASP"],
+    lastUpdated: "2017 reprint",
+  },
+  {
+    id: "postal-manual-vol-viii",
+    code: "PM_VOL_VIII",
+    title: "Postal Manual Volume VIII",
+    shortTitle: "Manual Vol VIII",
+    description: "Establishment, leave, conduct, and pension rules applicable to Department of Posts employees.",
+    category: "Postal Manual",
+    volume: "Volume VIII",
+    sections: [
+      { name: "Establishment Rules", description: "Recruitment, seniority, promotion, transfer" },
+      { name: "Leave Rules", description: "EL, HPL, CL, maternity, paternity leave" },
+      { name: "Conduct Rules", description: "CCS (Conduct) Rules 1964" },
+      { name: "CCS (Pension) Rules", description: "Pension, gratuity, family pension (min 20 yrs for full)" },
+      { name: "Departmental Proceedings", description: "Major and minor penalty proceedings" },
+    ],
+    relevance: ["IP", "ASP"],
+    lastUpdated: "2022 reprint",
+  },
+  {
+    id: "it-modernization-2",
+    code: "IT_MOD_2",
+    title: "IT Modernization Project 2.0",
+    shortTitle: "IT Modernization 2.0",
+    description: "Framework, operating procedures, and digital transformation initiatives — CSI, DARPAN, IPPB.",
+    category: "IT & Modernization",
+    sections: [
+      { name: "Core System Integrator (CSI)", description: "Single integrated platform for counter operations" },
+      { name: "DARPAN (Rural ICT)", description: "Digital Advancement of Rural Post Office for India" },
+      { name: "India Post Payments Bank (IPPB)", description: "Payments bank operations, AePS, doorstep banking" },
+      { name: "Track & Trace", description: "End-to-end mail tracking system" },
+      { name: "e-Post Office", description: "Online postal services portal" },
+      { name: "POS Devices", description: "Point of Sale device operations at counters" },
+    ],
+    relevance: ["MTS", "POSTMAN", "PA", "SA", "IP", "ASP"],
+    lastUpdated: "2024 ongoing",
+  },
+  {
+    id: "fr-sr-rules",
+    code: "FR_SR",
+    title: "FR-SR (Fundamental & Supplementary Rules)",
+    shortTitle: "FR-SR",
+    description: "Foundational financial and administrative rules governing central government employees.",
+    category: "Rules & Acts",
+    sections: [
+      { name: "Pay & Allowances", description: "Pay fixation, DA, HRA, transport allowance" },
+      { name: "Travelling Allowance", description: "TA/DA rules for official tours" },
+      { name: "Joining Time", description: "Joining time and joining pay rules" },
+      { name: "Provident Fund", description: "GPF, NPS rules" },
+      { name: "Leave Travel Concession", description: "LTC block year rules, hometown, anywhere in India" },
+    ],
+    relevance: ["IP", "ASP"],
+    lastUpdated: "7th CPC aligned",
+  },
+  {
+    id: "sb-manual",
+    code: "SB_MANUAL",
+    title: "Savings Bank Manual (POSB)",
+    shortTitle: "SB Manual",
+    description: "Comprehensive rules for Post Office Savings Bank operations and all small savings schemes.",
+    category: "Savings Bank",
+    sections: [
+      { name: "SB Account", description: "Savings Bank account opening, interest (4% p.a.), transactions" },
+      { name: "Recurring Deposit (RD)", description: "5-year RD, monthly deposit, 6.7% interest (Q2 FY26)" },
+      { name: "Time Deposit (TD)", description: "1/2/3/5-year TD, 6.9-7.5% interest" },
+      { name: "Monthly Income Scheme (MIS)", description: "5-year MIS, 7.4% interest, max ₹9 lakh" },
+      { name: "Senior Citizen SCSS", description: "5-year SCSS, 8.2% interest, max ₹30 lakh, age 60+" },
+      { name: "NSC", description: "5-year National Savings Certificate, 7.7% compounded semi-annually" },
+      { name: "KVP", description: "Kisan Vikas Patra, 7.5% (doubles in 115 months)" },
+      { name: "PPF", description: "15-year Public Provident Fund, 7.1%, tax-free" },
+      { name: "Sukanya Samriddhi", description: "Girl child scheme, 8.3% (Q1 FY26), min ₹250 max ₹1.5L/yr" },
+    ],
+    relevance: ["MTS", "PA", "SA", "IP", "ASP"],
+    lastUpdated: "Q1 FY26 rates",
+  },
+  {
+    id: "pli-rules",
+    code: "PLI_RULES",
+    title: "PLI & RPLI Rules",
+    shortTitle: "PLI Rules",
+    description: "Postal Life Insurance (est. 1884) and Rural PLI — policies, premiums, claims, surrenders.",
+    category: "PLI",
+    sections: [
+      { name: "PLI Policies", description: "Whole Life Assurance (WLA), Endowment Assurance (EA), Anticipated EA, Convertible TA, Children Policy" },
+      { name: "RPLI Policies", description: "Rural PLI: WLA, EA, AEA for rural population" },
+      { name: "Premium Calculation", description: "Age-based premium tables, bonus rates" },
+      { name: "Claim Settlement", description: "Death claim, maturity claim, surrender procedures" },
+      { name: "Bonus Rates", description: "Latest bonus declarations for PLI/RPLI policies" },
+    ],
+    relevance: ["PA", "SA", "IP", "ASP"],
+    lastUpdated: "2024 bonus rates",
+  },
+  {
+    id: "mail-ops-manual",
+    code: "MAIL_OPS",
+    title: "Mail Operations Manual",
+    shortTitle: "Mail Ops",
+    description: "Procedures for mail handling, sorting, dispatch, delivery, and exception management.",
+    category: "Operations",
+    sections: [
+      { name: "Mail Classification", description: "1st class, 2nd class, registration, insurance categories" },
+      { name: "Sorting Procedures", description: "Sectional sorting, alphabets, scheme updates" },
+      { name: "Dispatch & Transmission", description: "Bag making, dispatch lists, transit" },
+      { name: "Delivery Operations", description: "Beat system, delivery exceptions, accountables" },
+      { name: "Exception Handling", description: "Lost mail, damaged mail, mis-sent articles" },
+      { name: "MNOP Alignment", description: "Mail Network Optimization Project alignment" },
+    ],
+    relevance: ["POSTMAN", "MG", "PA", "SA", "IP", "ASP"],
+    lastUpdated: "2023 edition",
+  },
+  {
+    id: "parcel-ops-manual",
+    code: "PARCEL_OPS",
+    title: "Parcel Operations & Logistics Post",
+    shortTitle: "Parcel Ops",
+    description: "Parcel booking, transmission, delivery; Logistics Post and Business Parcel operations.",
+    category: "Operations",
+    sections: [
+      { name: "Parcel Booking", description: "Weight, dimensions, packaging, prohibited articles" },
+      { name: "Speed Post Operations", description: "Express mail, tracking, delivery confirmation" },
+      { name: "Business Parcel", description: "B2B parcel logistics, contracts, pricing" },
+      { name: "Logistics Post", description: "3PL services, distribution, warehousing" },
+      { name: "e-Commerce Integration", description: "Pickup, packaging, last-mile for e-commerce" },
+      { name: "Dak Niryat Kendras", description: "Export facilitation, customs, DNK operations" },
+    ],
+    relevance: ["PA", "SA", "IP", "ASP"],
+    lastUpdated: "2024 edition",
+  },
+];
+
+// ============================================================================
+// POSTAL RULES (Linked to manuals)
+// ============================================================================
+
+export interface Rule {
+  id: string;
+  ruleNumber: string;
+  title: string;
+  manualCode: string;
+  content: string;
+  summary: string;
+  tags: string[];
+  relatedRuleIds: string[];
+}
+
+export const rules: Rule[] = [
+  {
+    id: "rule-1",
+    ruleNumber: "Rule 38",
+    title: "Transfer of officials on own request",
+    manualCode: "PM_VOL_VIII",
+    content: "Transfer of officials from one circle/region to another on own request shall be considered subject to certain conditions: (1) The official must have completed minimum 5 years of regular service; (2) No disciplinary proceedings pending; (3) The transfer shall be at the official's own cost; (4) Seniority shall be fixed at the bottom in the new unit; (5) Pay protection as per FR 22-B applicable.",
+    summary: "Own-request transfers require 5 years service, clean record, and reset seniority.",
+    tags: ["transfer", "establishment", "seniority"],
+    relatedRuleIds: ["rule-2"],
+  },
+  {
+    id: "rule-2",
+    ruleNumber: "FR 22-B",
+    title: "Pay protection on transfer",
+    manualCode: "FR_SR",
+    content: "When a government servant is transferred to a lower post on own request, pay shall be fixed at the minimum of the lower post. If transferred to same post in different cadre, pay protection is given for 2 years. After 2 years, pay is refixed at the lower stage if needed.",
+    summary: "Pay protection on transfer: 2 years for same-level, none for lower post on own request.",
+    tags: ["pay", "transfer", "fixation"],
+    relatedRuleIds: ["rule-1"],
+  },
+  {
+    id: "rule-3",
+    ruleNumber: "PO Guide I §127",
+    title: "Registration of articles — procedure",
+    manualCode: "PO_GUIDE_1",
+    content: "Any letter, parcel, or other article intended for transmission by post may be registered at any post office providing registration service. The registration fee (currently ₹45 for first 500g) is payable in addition to postage. A receipt bearing the registration number is issued to the sender. Registered articles are entered in the Registered Article Register (RPR) and dispatched in sealed registered bags.",
+    summary: "Registration fee ₹45; receipt issued; entered in RPR; dispatched in sealed bags.",
+    tags: ["registration", "mail", "procedure"],
+    relatedRuleIds: ["rule-4"],
+  },
+  {
+    id: "rule-4",
+    ruleNumber: "PO Guide I §195",
+    title: "Compensation for loss of registered article",
+    manualCode: "PO_GUIDE_1",
+    content: "Compensation for loss of ordinary registered article is limited to ₹100 plus refund of registration fee. For insured articles, compensation up to the insured value. Claim must be filed within 1 year of posting with original receipt and proof of value. Indemnity bond on stamp paper required for claims exceeding ₹500.",
+    summary: "Loss compensation: ₹100 (ordinary registered); insured value (insured); claim within 1 year.",
+    tags: ["compensation", "registration", "claim"],
+    relatedRuleIds: ["rule-3"],
+  },
+  {
+    id: "rule-5",
+    ruleNumber: "PO Guide I §168",
+    title: "Maximum weight of inland parcel",
+    manualCode: "PO_GUIDE_1",
+    content: "The maximum weight of an inland parcel that can be booked at any post office is 20 kg. Articles exceeding 20 kg but not exceeding 35 kg may be accepted with prior approval of the Head of the Circle, subject to availability of suitable transmission mode.",
+    summary: "Inland parcel max weight: 20 kg (35 kg with special approval).",
+    tags: ["parcel", "weight", "limit"],
+    relatedRuleIds: [],
+  },
+  {
+    id: "rule-6",
+    ruleNumber: "CCS Pension Rule 49",
+    title: "Minimum qualifying service for full pension",
+    manualCode: "PM_VOL_VIII",
+    content: "As per the revised CCS (Pension) Rules, 1972 (amended post-6th CPC), the minimum qualifying service for full pension is 20 years. Officials with less than 20 years but more than 10 years qualify for proportionate pension. Pension amount is 50% of last pay (or average of last 10 months' pay, whichever is higher) for 20+ years service.",
+    summary: "Full pension requires 20 years service; proportionate for 10-20 years; 50% of last pay.",
+    tags: ["pension", "retirement", "service"],
+    relatedRuleIds: [],
+  },
+  {
+    id: "rule-7",
+    ruleNumber: "CCS Conduct Rule 5",
+    title: "Taking part in politics and elections",
+    manualCode: "PM_VOL_VIII",
+    content: "No government servant shall be member of or be otherwise associated with any political party or any organisation which takes part in politics, nor shall take part in, subscribe in aid of, or assist in any manner, any political movement or activity. Restrictions also apply to voting in certain elections and to public demonstrations.",
+    summary: "Government servants cannot join political parties or participate in political activities.",
+    tags: ["conduct", "politics", "restriction"],
+    relatedRuleIds: [],
+  },
+  {
+    id: "rule-8",
+    ruleNumber: "SB Rule 7",
+    title: "Interest on Savings Bank account",
+    manualCode: "SB_MANUAL",
+    content: "Interest on Post Office Savings Bank account is calculated at 4% per annum, credited annually. Interest is computed on the minimum balance between 10th and last day of each month. Accounts can be opened with ₹500 minimum; cheque book facility available; no TDS deduction on SB interest.",
+    summary: "POSB interest: 4% p.a., annual credit, calculated on min balance 10th-31st.",
+    tags: ["savings bank", "interest", "scheme"],
+    relatedRuleIds: [],
+  },
+  {
+    id: "rule-9",
+    ruleNumber: "MIS Rule 4",
+    title: "Monthly Income Scheme — maturity & payout",
+    manualCode: "SB_MANUAL",
+    content: "MIS has 5-year tenure. Interest (currently 7.4% p.a.) is paid monthly into the linked SB account. Maximum investment: ₹9 lakh (single) / ₹15 lakh (joint). On maturity, principal is returned. Premature closure allowed after 1 year with 2% deduction (1-3 years) or 1% deduction (3-5 years).",
+    summary: "MIS: 5-year, 7.4% monthly interest, max ₹9L single, premature closure penalty 1-2%.",
+    tags: ["MIS", "scheme", "interest"],
+    relatedRuleIds: [],
+  },
+  {
+    id: "rule-10",
+    ruleNumber: "RD Rule 7",
+    title: "Recurring Deposit — maturity & penalty",
+    manualCode: "SB_MANUAL",
+    content: "RD has 5-year tenure with monthly deposits. Interest rate 6.7% p.a. (Q2 FY26), compounded quarterly. Min deposit ₹100/month, multiples of ₹10. Default fee ₹1 per ₹100 per month. After 3 defaults, account becomes discontinued; can be revived within 2 months. Loan up to 50% available after 1 year.",
+    summary: "RD: 5-year, 6.7% Q2 FY26, ₹100/mo min, ₹1 default fee, 50% loan after 1 year.",
+    tags: ["RD", "scheme", "deposit"],
+    relatedRuleIds: [],
+  },
+];
+
+// ============================================================================
+// CIRCULARS & NOTIFICATIONS (Circular Intelligence)
+// ============================================================================
+
+export interface Circular {
+  id: string;
+  circularNo: string;
+  title: string;
+  issueDate: string;
+  subject: string;
+  category: "SB Order" | "PLI" | "Establishment" | "IT" | "Mail Operations" | "Parcel" | "Recruitment" | "Training";
+  circle: string | null;
+  content: string;
+  summary: string;
+  impactAnalysis: {
+    affectedRules: string[];
+    affectedManuals: string[];
+    keyChanges: string[];
+    actionRequired: string[];
+  };
+  relatedRuleIds: string[];
+  uploadedBy: string;
+}
+
+export const circulars: Circular[] = [
+  {
+    id: "cir-1",
+    circularNo: "SB Order 17/2025",
+    title: "Revision of interest rates for Small Savings Schemes for Q2 FY26",
+    issueDate: "2025-06-30",
+    subject: "Interest rate revision effective 1st July 2025",
+    category: "SB Order",
+    circle: null,
+    content: "Government of India has revised interest rates for small savings schemes for the second quarter of FY 2025-26. The new rates effective from 1st July 2025 to 30th September 2025 are: SB 4.0%, RD 6.7% (5yr), TD 6.9-7.5%, MIS 7.4%, SCSS 8.2%, NSC 7.7%, KVP 7.5%, PPF 7.1%, SSY 8.3%. All post offices to update CBS and CSI systems by 30th June 2025 EOD.",
+    summary: "Q2 FY26 small savings interest rates announced. SSY revised to 8.3%, others largely unchanged.",
+    impactAnalysis: {
+      affectedRules: ["SB Rule 7", "MIS Rule 4", "RD Rule 7"],
+      affectedManuals: ["SB_MANUAL"],
+      keyChanges: [
+        "SSY interest increased from 8.2% to 8.3%",
+        "Other scheme rates maintained at Q1 FY26 levels",
+        "CBS system update required by 30 June 2025",
+      ],
+      actionRequired: [
+        "Update CSI/CBS with new rates by 30 June EOD",
+        "Display revised rates at all post office counters",
+        "Inform all SB counter officials",
+        "Verify MIS monthly interest payout calculations",
+      ],
+    },
+    relatedRuleIds: ["rule-8", "rule-9", "rule-10"],
+    uploadedBy: "DIRECTORATE",
+  },
+  {
+    id: "cir-2",
+    circularNo: "Estt. 12/2025",
+    title: "Implementation of NPS Lite for new GDS engagements post 1 April 2025",
+    issueDate: "2025-05-15",
+    subject: "Pension scheme for new GDS recruits",
+    category: "Establishment",
+    circle: null,
+    content: "It has been decided that all GDS engaged on or after 1 April 2025 shall be enrolled under NPS Lite (Swavalamban) scheme in addition to existing Service Discharge Benefit Scheme (SDBS). The Department shall contribute ₹1000 per month per GDS to NPS Lite. Existing GDS may opt to migrate to NPS Lite within 6 months.",
+    summary: "New GDS recruits get NPS Lite + SDBS from 1 April 2025. Existing GDS may opt to migrate.",
+    impactAnalysis: {
+      affectedRules: ["CCS Pension Rule 49"],
+      affectedManuals: ["PM_VOL_VIII", "FR_SR"],
+      keyChanges: [
+        "NPS Lite enrollment mandatory for new GDS",
+        "Department contribution ₹1000/month",
+        "Voluntary migration window: 6 months for existing GDS",
+      ],
+      actionRequired: [
+        "Update GDS engagement letters template",
+        "Inform all BPMs and Divisional Offices",
+        "Coordinate with PFRDA for enrollment kits",
+        "Training for SPOs on NPS Lite procedures",
+      ],
+    },
+    relatedRuleIds: ["rule-6"],
+    uploadedBy: "DIRECTORATE",
+  },
+  {
+    id: "cir-3",
+    circularNo: "IT 23/2025",
+    title: "DARPAN 2.0 device rollout — Phase 4 expansion",
+    issueDate: "2025-04-20",
+    subject: "Upgraded DARPAN devices for 50,000 new Branch Post Offices",
+    category: "IT",
+    circle: null,
+    content: "Phase 4 of DARPAN 2.0 rollout commences from 1 May 2025. 50,000 new Branch Post Offices will receive upgraded handheld devices with biometric authentication, 4G connectivity, and integrated IPPB banking application. The new devices also support offline-first transactions with auto-sync when connectivity is restored.",
+    summary: "DARPAN 2.0 Phase 4: 50,000 BOs get upgraded handhelds with biometric, 4G, offline-first.",
+    impactAnalysis: {
+      affectedRules: [],
+      affectedManuals: ["IT_MOD_2"],
+      keyChanges: [
+        "Biometric authentication on DARPAN devices",
+        "4G connectivity replacing 2G/3G",
+        "Offline-first transaction support",
+        "Integrated IPPB banking application",
+      ],
+      actionRequired: [
+        "Identify 50,000 BOs for Phase 4 (by 25 April)",
+        "Train 50,000 BPMs on new device (CEPT modules)",
+        "Schedule device distribution via SPOs",
+        "Set up grievance redressal for device issues",
+      ],
+    },
+    relatedRuleIds: [],
+    uploadedBy: "IT DIRECTORATE",
+  },
+  {
+    id: "cir-4",
+    circularNo: "Mail 09/2025",
+    title: "MNOP Phase 3 — Realigning mail corridors for Speed Post",
+    issueDate: "2025-03-10",
+    subject: "Optimization of Speed Post transmission routes",
+    category: "Mail Operations",
+    circle: null,
+    content: "Under MNOP Phase 3, 15 new Speed Post corridors have been identified for overnight transmission between major cities. Target delivery time reduced to 24 hours (was 36-48 hours). Effective 1 April 2025. Sorting schemes at originating and transit RMS to be updated by 25 March 2025.",
+    summary: "MNOP Phase 3: 15 new Speed Post overnight corridors; 24-hour delivery target.",
+    impactAnalysis: {
+      affectedRules: ["PO Guide I §127"],
+      affectedManuals: ["MAIL_OPS", "PM_VOL_VII"],
+      keyChanges: [
+        "15 new Speed Post overnight corridors",
+        "24-hour delivery target (down from 36-48h)",
+        "Sorting scheme updates required",
+      ],
+      actionRequired: [
+        "RMS to update sorting schemes by 25 March",
+        "Train mail sorters on new routing",
+        "Monitor delivery TAT for first 30 days",
+        "Publish revised Speed Post delivery schedule",
+      ],
+    },
+    relatedRuleIds: ["rule-3"],
+    uploadedBy: "OPERATIONS DIRECTORATE",
+  },
+  {
+    id: "cir-5",
+    circularNo: "TN/PLI/05/2025",
+    title: "PLI bonus rate revision — 2024-25 declaration",
+    issueDate: "2025-02-28",
+    subject: "Bonus rates for PLI policies maturing in 2025-26",
+    category: "PLI",
+    circle: "TN",
+    content: "Tamil Nadu Circle declares PLI bonus rates for 2024-25: WLA ₹80 per ₹1000 SA, EA ₹75 per ₹1000 SA, AEA ₹70 per ₹1000 SA (each installment). RPLI: WLA ₹75, EA ₹70, AEA ₹65. Rates effective for policies in-force as on 31 March 2025. All CPMs to update their PLI calculation sheets accordingly.",
+    summary: "TN PLI bonus 2024-25: WLA ₹80, EA ₹75, AEA ₹70 per ₹1000 SA. RPLI slightly lower.",
+    impactAnalysis: {
+      affectedRules: [],
+      affectedManuals: ["PLI_RULES"],
+      keyChanges: [
+        "PLI bonus rates declared for 2024-25",
+        "WLA: ₹80, EA: ₹75, AEA: ₹70 per ₹1000 SA",
+        "RPLI: ₹75, ₹70, ₹65 respectively",
+      ],
+      actionRequired: [
+        "Update PLI calculation tools",
+        "Inform all PLI holders via SMS/email",
+        "Train counter officials on new bonus rates",
+        "Update maturity claim payout procedures",
+      ],
+    },
+    relatedRuleIds: [],
+    uploadedBy: "CPMG TN",
+  },
+];
+
+// ============================================================================
+// EXAMS (Exam Intelligence Engine)
+// ============================================================================
+
+export interface Exam {
+  id: string;
+  code: string; // MTS, POSTMAN, MG, PA, SA, IP, PS_GROUP_B, AAO, ASP
+  name: string;
+  fullName: string;
+  shortName: string;
+  icon: string;
+  color: string;
+  description: string;
+  eligibility: string;
+  examPattern: {
+    papers: string;
+    questions: string;
+    duration: string;
+    maxMarks: string;
+    qualifying: string;
+    negativeMarking: string;
+  };
+  syllabus: {
+    paper: string;
+    weightage: string;
+    topics: { name: string; subtopics: string[]; weightagePercent: number }[];
+  }[];
+  salary: string;
+  careerNext: string;
+  difficulty: "Beginner" | "Intermediate" | "Advanced" | "Highly Competitive";
+  vacancies2025: string;
+  topicWeightage: { topic: string; weightage: number; trend: "up" | "stable" | "down" }[];
+}
+
+export const exams: Exam[] = [
+  {
+    id: "exam-mts",
+    code: "MTS",
+    name: "MTS / GDS to MTS",
+    fullName: "Multi-Tasking Staff (Direct & GDS to MTS)",
+    shortName: "MTS",
+    icon: "📦",
+    color: "#dc2626",
+    description: "First rung of regular departmental cadre. GDS to MTS is departmental; MTS direct recruitment also conducted.",
+    eligibility: "GDS with 3+ years service (departmental); 10th pass for direct (age 18-25).",
+    examPattern: {
+      papers: "Single Paper",
+      questions: "100 MCQs",
+      duration: "120 minutes",
+      maxMarks: "100 marks",
+      qualifying: "40% General, 35% SC/ST/OBC",
+      negativeMarking: "None",
+    },
+    syllabus: [
+      {
+        paper: "Paper I",
+        weightage: "60 marks",
+        topics: [
+          { name: "Postal Knowledge", subtopics: ["PO Guide I", "Manual Vol V", "Manual Vol VI", "Registration", "Money Order", "POSB"], weightagePercent: 35 },
+          { name: "General Knowledge", subtopics: ["Geography", "Polity", "History", "Science", "Current Affairs"], weightagePercent: 15 },
+          { name: "Mathematics", subtopics: ["Number System", "Percentages", "Interest", "Time & Work", "Ratio"], weightagePercent: 10 },
+        ],
+      },
+      {
+        paper: "Paper II",
+        weightage: "40 marks",
+        topics: [
+          { name: "Local Language", subtopics: ["Grammar", "Vocabulary", "Comprehension", "Translation"], weightagePercent: 25 },
+          { name: "Computer Knowledge", subtopics: ["MS Office", "Internet", "Hardware", "OS"], weightagePercent: 15 },
+        ],
+      },
+    ],
+    salary: "₹19,900 - ₹63,200 (Level 1)",
+    careerNext: "Postman / Mail Guard / PA-SA",
+    difficulty: "Beginner",
+    vacancies2025: "≈ 4,500+",
+    topicWeightage: [
+      { topic: "PO Guide I", weightage: 22, trend: "stable" },
+      { topic: "Postal Manual Vol V", weightage: 13, trend: "up" },
+      { topic: "General Knowledge", weightage: 15, trend: "stable" },
+      { topic: "Mathematics", weightage: 10, trend: "stable" },
+      { topic: "Local Language", weightage: 25, trend: "up" },
+      { topic: "Computer Knowledge", weightage: 15, trend: "up" },
+    ],
+  },
+  {
+    id: "exam-postman",
+    code: "POSTMAN",
+    name: "Postman",
+    fullName: "Postman / Postwoman Direct Recruitment",
+    shortName: "POSTMAN",
+    icon: "✉️",
+    color: "#ea580c",
+    description: "Front-line delivery staff responsible for last-mile mail delivery.",
+    eligibility: "10th pass. Age 18-27 (relaxations apply). Local language mandatory.",
+    examPattern: {
+      papers: "Single Paper (CBT)",
+      questions: "100 MCQs",
+      duration: "90 minutes",
+      maxMarks: "100 marks",
+      qualifying: "Circle-wise cut-off",
+      negativeMarking: "None (most circles)",
+    },
+    syllabus: [
+      {
+        paper: "Single Paper",
+        weightage: "100 marks",
+        topics: [
+          { name: "General Knowledge", subtopics: ["Geography", "Polity", "History", "Current Affairs"], weightagePercent: 25 },
+          { name: "Mathematics", subtopics: ["Arithmetic", "Mensuration", "Time & Work", "Speed"], weightagePercent: 25 },
+          { name: "English", subtopics: ["Grammar", "Vocabulary", "Comprehension"], weightagePercent: 25 },
+          { name: "Regional Language", subtopics: ["Grammar", "Vocabulary", "Comprehension", "Letter Writing"], weightagePercent: 25 },
+        ],
+      },
+    ],
+    salary: "₹21,700 - ₹69,100 (Level 3)",
+    careerNext: "Postal Assistant / Sorting Assistant",
+    difficulty: "Intermediate",
+    vacancies2025: "≈ 9,800+",
+    topicWeightage: [
+      { topic: "General Knowledge", weightage: 25, trend: "stable" },
+      { topic: "Mathematics", weightage: 25, trend: "stable" },
+      { topic: "English", weightage: 25, trend: "up" },
+      { topic: "Regional Language", weightage: 25, trend: "stable" },
+    ],
+  },
+  {
+    id: "exam-mg",
+    code: "MG",
+    name: "Mail Guard",
+    fullName: "Mail Guard Recruitment Examination",
+    shortName: "MAIL GUARD",
+    icon: "🛡️",
+    color: "#d97706",
+    description: "Mail Guards ensure safe custody and transit of mail between mail offices and post offices.",
+    eligibility: "10th pass. Age 18-27. Local language mandatory. Physical fitness required.",
+    examPattern: {
+      papers: "Single Paper",
+      questions: "100 MCQs",
+      duration: "90 minutes",
+      maxMarks: "100 marks",
+      qualifying: "Circle-wise cut-off",
+      negativeMarking: "None",
+    },
+    syllabus: [
+      {
+        paper: "Single Paper",
+        weightage: "100 marks",
+        topics: [
+          { name: "General Awareness", subtopics: ["Static GK", "Current Affairs"], weightagePercent: 25 },
+          { name: "Mathematics", subtopics: ["Arithmetic", "Quantitative Aptitude"], weightagePercent: 25 },
+          { name: "English", subtopics: ["Grammar", "Vocabulary", "Comprehension"], weightagePercent: 25 },
+          { name: "Regional Language + Postal", subtopics: ["Local Language", "Mail Handling", "Sorting", "RMS"], weightagePercent: 25 },
+        ],
+      },
+    ],
+    salary: "₹21,700 - ₹69,100 (Level 3)",
+    careerNext: "Postal Assistant (via departmental exam)",
+    difficulty: "Intermediate",
+    vacancies2025: "≈ 1,400+",
+    topicWeightage: [
+      { topic: "General Awareness", weightage: 25, trend: "stable" },
+      { topic: "Mathematics", weightage: 25, trend: "stable" },
+      { topic: "English", weightage: 25, trend: "stable" },
+      { topic: "Postal Knowledge", weightage: 25, trend: "up" },
+    ],
+  },
+  {
+    id: "exam-pa",
+    code: "PA",
+    name: "Postal Assistant",
+    fullName: "Postal Assistant Recruitment",
+    shortName: "PA",
+    icon: "📋",
+    color: "#b91c1c",
+    description: "PAs work at counters, accounts, and administration in post offices.",
+    eligibility: "12th pass. Age 18-27. Local language + English mandatory.",
+    examPattern: {
+      papers: "Single CBT",
+      questions: "100 MCQs",
+      duration: "90 minutes",
+      maxMarks: "100 marks",
+      qualifying: "Merit list",
+      negativeMarking: "0.25 per wrong answer",
+    },
+    syllabus: [
+      {
+        paper: "Single Paper",
+        weightage: "100 marks",
+        topics: [
+          { name: "General Knowledge", subtopics: ["Polity", "Geography", "History", "Current Affairs"], weightagePercent: 25 },
+          { name: "Mathematics", subtopics: ["Quantitative Aptitude", "Commercial Maths"], weightagePercent: 25 },
+          { name: "English", subtopics: ["Grammar", "Vocabulary", "Comprehension"], weightagePercent: 25 },
+          { name: "Reasoning", subtopics: ["Verbal", "Non-Verbal", "Logical"], weightagePercent: 25 },
+        ],
+      },
+    ],
+    salary: "₹25,500 - ₹81,100 (Level 4)",
+    careerNext: "Inspector of Posts (IP)",
+    difficulty: "Highly Competitive",
+    vacancies2025: "≈ 1,200+",
+    topicWeightage: [
+      { topic: "General Knowledge", weightage: 25, trend: "stable" },
+      { topic: "Mathematics", weightage: 25, trend: "stable" },
+      { topic: "English", weightage: 25, trend: "up" },
+      { topic: "Reasoning", weightage: 25, trend: "up" },
+    ],
+  },
+  {
+    id: "exam-sa",
+    code: "SA",
+    name: "Sorting Assistant",
+    fullName: "Sorting Assistant Recruitment",
+    shortName: "SA",
+    icon: "📂",
+    color: "#a01818",
+    description: "SAs handle mail sorting in RMS/Mail Offices. Same paper as PA.",
+    eligibility: "12th pass. Age 18-27.",
+    examPattern: {
+      papers: "Single CBT (same as PA)",
+      questions: "100 MCQs",
+      duration: "90 minutes",
+      maxMarks: "100 marks",
+      qualifying: "Merit list",
+      negativeMarking: "0.25 per wrong answer",
+    },
+    syllabus: [
+      {
+        paper: "Single Paper",
+        weightage: "100 marks",
+        topics: [
+          { name: "General Knowledge", subtopics: ["Polity", "Geography", "History"], weightagePercent: 25 },
+          { name: "Mathematics", subtopics: ["Quant", "Commercial Maths"], weightagePercent: 25 },
+          { name: "English", subtopics: ["Grammar", "Vocab", "Comprehension"], weightagePercent: 25 },
+          { name: "Reasoning", subtopics: ["Verbal", "Non-Verbal", "Logical"], weightagePercent: 25 },
+        ],
+      },
+    ],
+    salary: "₹25,500 - ₹81,100 (Level 4)",
+    careerNext: "Inspector of Posts (IP)",
+    difficulty: "Highly Competitive",
+    vacancies2025: "≈ 800+",
+    topicWeightage: [
+      { topic: "Reasoning", weightage: 25, trend: "up" },
+      { topic: "Mathematics", weightage: 25, trend: "stable" },
+      { topic: "English", weightage: 25, trend: "stable" },
+      { topic: "GK", weightage: 25, trend: "stable" },
+    ],
+  },
+  {
+    id: "exam-ip",
+    code: "IP",
+    name: "Inspector of Posts",
+    fullName: "Inspector of Posts (IP) Departmental Examination",
+    shortName: "IP",
+    icon: "🎖️",
+    color: "#991b1b",
+    description: "Group-B Gazetted officer supervising post offices in a subdivision.",
+    eligibility: "PA/SA with 5+ years regular service. LSG/HSG eligible. Age <50.",
+    examPattern: {
+      papers: "Paper I + Paper II",
+      questions: "Descriptive + Objective",
+      duration: "3 hours each paper",
+      maxMarks: "300 marks total",
+      qualifying: "Circle-wise cut-off; merit-cum-seniority",
+      negativeMarking: "Not applicable (descriptive)",
+    },
+    syllabus: [
+      {
+        paper: "Paper I: Postal Operations",
+        weightage: "150 marks",
+        topics: [
+          { name: "PO Guide I & II", subtopics: ["Inland", "Foreign", "Registration", "Insurance", "VP", "Air Surcharge"], weightagePercent: 40 },
+          { name: "Manual Vol V & VI", subtopics: ["General Regs", "HO/SO/BO Working", "MO", "POSB", "Cash & Stamps"], weightagePercent: 30 },
+          { name: "Manual Vol VII", subtopics: ["RMS", "Sorting", "Transit", "Mail Offices"], weightagePercent: 15 },
+          { name: "IT Modernization 2.0", subtopics: ["CSI", "DARPAN", "IPPB", "POS"], weightagePercent: 15 },
+        ],
+      },
+      {
+        paper: "Paper II: Administration & Finance",
+        weightage: "150 marks",
+        topics: [
+          { name: "Manual Vol VIII", subtopics: ["Establishment", "Leave", "Conduct", "Pension", "Proceedings"], weightagePercent: 30 },
+          { name: "Financial Procedure", subtopics: ["Budget", "Audit", "Cash Book", "Stock"], weightagePercent: 25 },
+          { name: "PLI & RPLI", subtopics: ["Policies", "Premium", "Claims"], weightagePercent: 20 },
+          { name: "Administration", subtopics: ["FR-SR", "Disciplinary", "RTI", "Vigilance"], weightagePercent: 25 },
+        ],
+      },
+    ],
+    salary: "₹44,900 - ₹1,42,400 (Level 7)",
+    careerNext: "Assistant Superintendent of Posts (ASP)",
+    difficulty: "Advanced",
+    vacancies2025: "≈ 200+",
+    topicWeightage: [
+      { topic: "PO Guide I & II", weightage: 30, trend: "stable" },
+      { topic: "Manual Vol V & VI", weightage: 22, trend: "up" },
+      { topic: "Manual Vol VII", weightage: 11, trend: "stable" },
+      { topic: "IT Modernization", weightage: 11, trend: "up" },
+      { topic: "Manual Vol VIII", weightage: 13, trend: "stable" },
+      { topic: "PLI & RPLI", weightage: 8, trend: "up" },
+      { topic: "Administration & FR-SR", weightage: 5, trend: "stable" },
+    ],
+  },
+  {
+    id: "exam-ps-group-b",
+    code: "PS_GROUP_B",
+    name: "PS Group B",
+    fullName: "Postal Service Group B (Section Officer Grade)",
+    shortName: "PS Gr B",
+    icon: "🏛️",
+    color: "#7c2d12",
+    description: "Group B Gazetted promotion grade — Section Officer level in Directorate/Circle offices.",
+    eligibility: "IPs with 5+ years service OR General Line officials with required seniority.",
+    examPattern: {
+      papers: "Paper I + Paper II + Interview",
+      questions: "Descriptive",
+      duration: "3 hours each",
+      maxMarks: "500 (400+100 interview)",
+      qualifying: "Merit-cum-seniority",
+      negativeMarking: "N/A",
+    },
+    syllabus: [
+      {
+        paper: "Paper I",
+        weightage: "200 marks",
+        topics: [
+          { name: "Postal Operations Comprehensive", subtopics: ["All manuals", "MNOP", "Speed Post", "Logistics"], weightagePercent: 50 },
+          { name: "IPPB & Financial Services", subtopics: ["IPPB", "POSB", "Small Savings"], weightagePercent: 30 },
+          { name: "Digital India & e-Gov", subtopics: ["e-Post", "Track & Trace", "CSI 2.0"], weightagePercent: 20 },
+        ],
+      },
+      {
+        paper: "Paper II",
+        weightage: "200 marks",
+        topics: [
+          { name: "Indian Postal Service Rules", subtopics: ["Recruitment", "Seniority", "Probation"], weightagePercent: 25 },
+          { name: "Public Administration", subtopics: ["Reforms", "Citizen Charter", "CPGRAMS", "RTI"], weightagePercent: 25 },
+          { name: "Financial Management", subtopics: ["Accounting", "Budget", "Audit"], weightagePercent: 25 },
+          { name: "HR & Leadership", subtopics: ["APAR", "Training", "Disciplinary", "Vigilance"], weightagePercent: 25 },
+        ],
+      },
+    ],
+    salary: "₹47,600 - ₹1,51,100 (Level 8)",
+    careerNext: "Senior PS Group B / ASP",
+    difficulty: "Highly Competitive",
+    vacancies2025: "≈ 100+",
+    topicWeightage: [
+      { topic: "Postal Operations", weightage: 40, trend: "stable" },
+      { topic: "IPPB & Finance", weightage: 24, trend: "up" },
+      { topic: "Administration", weightage: 20, trend: "stable" },
+      { topic: "Financial Mgmt", weightage: 16, trend: "stable" },
+    ],
+  },
+  {
+    id: "exam-aao",
+    code: "AAO",
+    name: "AAO (Postal)",
+    fullName: "Assistant Audit Officer (Postal Accounts)",
+    shortName: "AAO",
+    icon: "🧮",
+    color: "#831818",
+    description: "Assistant Audit Officer in Postal Accounts Offices — accounting & audit specialization.",
+    eligibility: "Graduate. PA/SA with 5+ years service for departmental. Age <30 (direct).",
+    examPattern: {
+      papers: "Paper I + Paper II",
+      questions: "Objective + Descriptive",
+      duration: "2 hours each",
+      maxMarks: "400 marks",
+      qualifying: "Departmental + Direct merit",
+      negativeMarking: "0.25 per wrong answer (objective)",
+    },
+    syllabus: [
+      {
+        paper: "Paper I: Accounts",
+        weightage: "200 marks",
+        topics: [
+          { name: "Government Accounting", subtopics: ["CGA Rules", "Receipts & Payments", "Classification"], weightagePercent: 40 },
+          { name: "Postal Accounts", subtopics: ["POSB Accounts", "Cash Book", "Monthly Accounts"], weightagePercent: 35 },
+          { name: "Audit Procedures", subtopics: ["Internal Audit", "Statutory Audit", "Inspection"], weightagePercent: 25 },
+        ],
+      },
+      {
+        paper: "Paper II: Finance & IT",
+        weightage: "200 marks",
+        topics: [
+          { name: "Financial Rules", subtopics: ["GFR 2017", "DFPR", "Delegation"], weightagePercent: 40 },
+          { name: "Budget & Appropriation", subtopics: ["Budget Formulation", "Appropriation Accounts"], weightagePercent: 30 },
+          { name: "CBS & IT Systems", subtopics: ["CBS Procedures", "Reconciliation"], weightagePercent: 30 },
+        ],
+      },
+    ],
+    salary: "₹47,600 - ₹1,51,100 (Level 8)",
+    careerNext: "AO / Sr. AAO",
+    difficulty: "Advanced",
+    vacancies2025: "≈ 60+",
+    topicWeightage: [
+      { topic: "Government Accounting", weightage: 25, trend: "stable" },
+      { topic: "Postal Accounts", weightage: 22, trend: "up" },
+      { topic: "Audit Procedures", weightage: 15, trend: "stable" },
+      { topic: "GFR & DFPR", weightage: 20, trend: "up" },
+      { topic: "Budget & Appropriation", weightage: 10, trend: "stable" },
+      { topic: "CBS & IT", weightage: 8, trend: "up" },
+    ],
+  },
+  {
+    id: "exam-asp",
+    code: "ASP",
+    name: "ASP",
+    fullName: "Assistant Superintendent of Posts Limited Departmental",
+    shortName: "ASP",
+    icon: "🏅",
+    color: "#6b1111",
+    description: "Group-A (JTS) Gazetted — heads subdivisions, supervises IPs, reports to SP.",
+    eligibility: "IP with 3-5 years service OR PS Group B. Clean CRs 5 years. Age <56.",
+    examPattern: {
+      papers: "Paper I + Paper II + Interview",
+      questions: "Descriptive (Essay, Precis, Drafting)",
+      duration: "3 hours per paper",
+      maxMarks: "500 (400+100 interview)",
+      qualifying: "Merit-cum-seniority",
+      negativeMarking: "N/A",
+    },
+    syllabus: [
+      {
+        paper: "Paper I: Postal System & Modernization",
+        weightage: "200 marks",
+        topics: [
+          { name: "All Manuals Comprehensive", subtopics: ["PO Guide", "V-VIII", "MNOP", "Speed Post", "Logistics"], weightagePercent: 40 },
+          { name: "DNK & e-Commerce", subtopics: ["Dak Niryat", "Customs", "3PL"], weightagePercent: 15 },
+          { name: "IPPB & Finance", subtopics: ["IPPB", "AePS", "DBT", "POSB", "SSY"], weightagePercent: 25 },
+          { name: "Digital India", subtopics: ["e-Post", "e-Post Office", "Track & Trace", "CSI 2.0"], weightagePercent: 20 },
+        ],
+      },
+      {
+        paper: "Paper II: Admin, Finance & HR",
+        weightage: "200 marks",
+        topics: [
+          { name: "Indian Postal Service Rules", subtopics: ["Recruitment", "Seniority", "Probation", "Transfer"], weightagePercent: 25 },
+          { name: "Public Administration", subtopics: ["Reforms", "Charter", "CPGRAMS", "RTI"], weightagePercent: 25 },
+          { name: "Financial Management", subtopics: ["Accounting", "Budget", "Audit"], weightagePercent: 25 },
+          { name: "HR & Leadership", subtopics: ["APAR", "Training", "Discipline", "Vigilance"], weightagePercent: 25 },
+        ],
+      },
+    ],
+    salary: "₹56,100 - ₹1,77,500 (Level 10)",
+    careerNext: "Superintendent of Posts (SP)",
+    difficulty: "Highly Competitive",
+    vacancies2025: "≈ 80-120",
+    topicWeightage: [
+      { topic: "Postal Operations", weightage: 32, trend: "stable" },
+      { topic: "IPPB & Finance", weightage: 20, trend: "up" },
+      { topic: "Digital Initiatives", weightage: 16, trend: "up" },
+      { topic: "Public Administration", weightage: 20, trend: "stable" },
+      { topic: "HR & Leadership", weightage: 12, trend: "stable" },
+    ],
+  },
+];
+
+// ============================================================================
+// QUESTION BANK (Enterprise-grade schema)
+// ============================================================================
+
+export interface Question {
+  id: string; // DAK-Q-2025-0001
+  question: string;
+  questionType: "mcq" | "true_false" | "fill_blank" | "descriptive";
+  options: string[];
+  correctAnswer: number; // index, -1 for descriptive
+  correctText?: string;
+  explanation: string;
+  referenceSource: string;
+  sourceRuleId?: string;
+  sourceManualCode?: string;
+  subject: string;
+  topic: string;
+  examCodes: string[];
+  circle: string | null;
+  year: number | null;
+  difficulty: "easy" | "medium" | "hard";
+  tags: string[];
+  language: "en" | "hi" | "ta" | "te" | "kn" | "ml" | "mr" | "bn" | "gu";
+  frequencyScore: number; // 0-100, how often asked
+  importanceScore: number; // 0-100
+  examProbability: number; // 0-100, AI-predicted
+  similarQuestionIds: string[];
+}
+
+export const questions: Question[] = [
+  {
+    id: "DAK-Q-2025-0001",
+    question: "Under PO Guide Part I, the maximum weight of an inland parcel that can be booked at a post office is:",
+    questionType: "mcq",
+    options: ["10 kg", "20 kg", "30 kg", "35 kg"],
+    correctAnswer: 1,
+    explanation: "As per PO Guide Part I §168, the maximum weight of an inland parcel is 20 kg. Up to 35 kg may be accepted with prior approval for special items.",
+    referenceSource: "PO Guide I §168",
+    sourceRuleId: "rule-5",
+    sourceManualCode: "PO_GUIDE_1",
+    subject: "Postal Knowledge",
+    topic: "Parcels",
+    examCodes: ["MTS", "POSTMAN", "PA", "SA", "IP"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["parcel", "weight", "PO Guide"],
+    language: "en",
+    frequencyScore: 85,
+    importanceScore: 90,
+    examProbability: 78,
+    similarQuestionIds: ["DAK-Q-2025-0002"],
+  },
+  {
+    id: "DAK-Q-2025-0002",
+    question: "With prior approval of which authority can inland parcels exceeding 20 kg be accepted?",
+    questionType: "mcq",
+    options: ["Sub Postmaster", "Head of the Circle", "Superintendent of Posts", "Director General"],
+    correctAnswer: 1,
+    explanation: "Per PO Guide I §168, parcels exceeding 20 kg but not exceeding 35 kg may be accepted with prior approval of the Head of the Circle, subject to transmission availability.",
+    referenceSource: "PO Guide I §168",
+    sourceRuleId: "rule-5",
+    sourceManualCode: "PO_GUIDE_1",
+    subject: "Postal Knowledge",
+    topic: "Parcels",
+    examCodes: ["IP", "ASP"],
+    circle: null,
+    year: 2023,
+    difficulty: "hard",
+    tags: ["parcel", "approval", "circle"],
+    language: "en",
+    frequencyScore: 60,
+    importanceScore: 70,
+    examProbability: 45,
+    similarQuestionIds: ["DAK-Q-2025-0001"],
+  },
+  {
+    id: "DAK-Q-2025-0003",
+    question: "The compensation payable for loss of an ordinary registered article (without insurance) is limited to:",
+    questionType: "mcq",
+    options: ["₹50", "₹100", "₹500", "₹1000"],
+    correctAnswer: 1,
+    explanation: "Per PO Guide I §195, compensation for loss of ordinary registered article is limited to ₹100 plus refund of registration fee. For insured articles, compensation up to insured value.",
+    referenceSource: "PO Guide I §195",
+    sourceRuleId: "rule-4",
+    sourceManualCode: "PO_GUIDE_1",
+    subject: "Postal Knowledge",
+    topic: "Registration & Compensation",
+    examCodes: ["PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["registration", "compensation", "claim"],
+    language: "en",
+    frequencyScore: 80,
+    importanceScore: 95,
+    examProbability: 72,
+    similarQuestionIds: ["DAK-Q-2025-0004"],
+  },
+  {
+    id: "DAK-Q-2025-0004",
+    question: "Within what time period must a claim for loss of registered article be filed?",
+    questionType: "mcq",
+    options: ["3 months", "6 months", "1 year", "2 years"],
+    correctAnswer: 2,
+    explanation: "Per PO Guide I §195, claim for loss of registered article must be filed within 1 year of posting, with original receipt and proof of value. Indemnity bond required for claims exceeding ₹500.",
+    referenceSource: "PO Guide I §195",
+    sourceRuleId: "rule-4",
+    sourceManualCode: "PO_GUIDE_1",
+    subject: "Postal Knowledge",
+    topic: "Registration & Compensation",
+    examCodes: ["PA", "SA", "IP"],
+    circle: null,
+    year: 2023,
+    difficulty: "easy",
+    tags: ["claim", "time limit", "registration"],
+    language: "en",
+    frequencyScore: 75,
+    importanceScore: 85,
+    examProbability: 68,
+    similarQuestionIds: ["DAK-Q-2025-0003"],
+  },
+  {
+    id: "DAK-Q-2025-0005",
+    question: "The minimum qualifying service for full pension under CCS (Pension) Rules is:",
+    questionType: "mcq",
+    options: ["10 years", "20 years", "25 years", "33 years"],
+    correctAnswer: 1,
+    explanation: "Post-6th CPC revision, minimum qualifying service for full pension is 20 years. Officials with 10-20 years qualify for proportionate pension. Full pension = 50% of last 10 months' average pay.",
+    referenceSource: "CCS Pension Rule 49",
+    sourceRuleId: "rule-6",
+    sourceManualCode: "PM_VOL_VIII",
+    subject: "Administration",
+    topic: "Pension",
+    examCodes: ["IP", "ASP", "PS_GROUP_B"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["pension", "service", "retirement"],
+    language: "en",
+    frequencyScore: 88,
+    importanceScore: 92,
+    examProbability: 80,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0006",
+    question: "What is the current interest rate on Post Office Savings Bank account (Q2 FY26)?",
+    questionType: "mcq",
+    options: ["3.5%", "4.0%", "4.5%", "5.0%"],
+    correctAnswer: 1,
+    explanation: "As per SB Order 17/2025, the POSB interest rate is 4.0% per annum, calculated on minimum balance between 10th and last day of each month, credited annually.",
+    referenceSource: "SB Order 17/2025; SB Rule 7",
+    sourceRuleId: "rule-8",
+    sourceManualCode: "SB_MANUAL",
+    subject: "Financial Services",
+    topic: "Savings Bank",
+    examCodes: ["MTS", "PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2025,
+    difficulty: "easy",
+    tags: ["SB", "interest rate", "scheme"],
+    language: "en",
+    frequencyScore: 92,
+    importanceScore: 95,
+    examProbability: 88,
+    similarQuestionIds: ["DAK-Q-2025-0007"],
+  },
+  {
+    id: "DAK-Q-2025-0007",
+    question: "What is the maximum investment limit in Monthly Income Scheme (MIS) for a single account?",
+    questionType: "mcq",
+    options: ["₹4.5 lakh", "₹9 lakh", "₹15 lakh", "₹30 lakh"],
+    correctAnswer: 1,
+    explanation: "Per MIS Rule 4, maximum investment is ₹9 lakh for single account and ₹15 lakh for joint account. Interest 7.4% p.a. paid monthly into linked SB account. 5-year tenure.",
+    referenceSource: "MIS Rule 4; SB Manual",
+    sourceRuleId: "rule-9",
+    sourceManualCode: "SB_MANUAL",
+    subject: "Financial Services",
+    topic: "MIS",
+    examCodes: ["PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2025,
+    difficulty: "easy",
+    tags: ["MIS", "scheme", "limit"],
+    language: "en",
+    frequencyScore: 85,
+    importanceScore: 90,
+    examProbability: 75,
+    similarQuestionIds: ["DAK-Q-2025-0006"],
+  },
+  {
+    id: "DAK-Q-2025-0008",
+    question: "DARPAN project in the context of India Post stands for:",
+    questionType: "mcq",
+    options: [
+      "Digital Application for Rural Post offices And Network",
+      "Digital Advancement of Rural Post Office for a New India",
+      "Digital Application of Rural Postal Account Network",
+      "Direct Advancement of Rural Postal Accounting Network",
+    ],
+    correctAnswer: 1,
+    explanation: "DARPAN = Digital Advancement of Rural Post Office for a New India. Rural ICT project bringing 1.3 lakh+ Branch Post Offices into digital ecosystem via handheld devices.",
+    referenceSource: "IT Modernization 2.0; Cir. IT 23/2025",
+    sourceManualCode: "IT_MOD_2",
+    subject: "IT Modernization",
+    topic: "DARPAN",
+    examCodes: ["MTS", "PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["DARPAN", "rural ICT", "modernization"],
+    language: "en",
+    frequencyScore: 90,
+    importanceScore: 95,
+    examProbability: 85,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0009",
+    question: "Under Rule 38, the minimum service required for transfer on own request is:",
+    questionType: "mcq",
+    options: ["3 years", "5 years", "7 years", "10 years"],
+    correctAnswer: 1,
+    explanation: "Per Rule 38 (Postal Manual Vol VIII), officials must have completed 5 years of regular service to be eligible for transfer on own request. No disciplinary proceedings pending; seniority reset to bottom in new unit.",
+    referenceSource: "Rule 38; PM Vol VIII",
+    sourceRuleId: "rule-1",
+    sourceManualCode: "PM_VOL_VIII",
+    subject: "Administration",
+    topic: "Transfer Rules",
+    examCodes: ["IP", "ASP", "PS_GROUP_B"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["transfer", "Rule 38", "establishment"],
+    language: "en",
+    frequencyScore: 82,
+    importanceScore: 88,
+    examProbability: 70,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0010",
+    question: "As per CCS (Conduct) Rules, government servants are prohibited from:",
+    questionType: "mcq",
+    options: [
+      "Voting in elections",
+      "Taking part in politics or joining political parties",
+      "Holding SB account in private banks",
+      "Working overtime",
+    ],
+    correctAnswer: 1,
+    explanation: "Per CCS Conduct Rule 5, no government servant shall be member of or associated with any political party, nor take part in any political movement. Voting in some elections also restricted.",
+    referenceSource: "CCS Conduct Rule 5; PM Vol VIII",
+    sourceRuleId: "rule-7",
+    sourceManualCode: "PM_VOL_VIII",
+    subject: "Administration",
+    topic: "Conduct Rules",
+    examCodes: ["IP", "ASP", "PS_GROUP_B", "AAO"],
+    circle: null,
+    year: 2024,
+    difficulty: "easy",
+    tags: ["conduct", "politics", "restriction"],
+    language: "en",
+    frequencyScore: 78,
+    importanceScore: 80,
+    examProbability: 65,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0011",
+    question: "The headquarters of Universal Postal Union (UPU) is at:",
+    questionType: "mcq",
+    options: ["Geneva", "Vienna", "Bern", "Brussels"],
+    correctAnswer: 2,
+    explanation: "UPU, a specialized agency of UN, is headquartered at Bern, Switzerland. India is a member since 1876. India was elected to UPU Council of Administration for 2025-2029.",
+    referenceSource: "PO Guide II; International Affairs",
+    sourceManualCode: "PO_GUIDE_2",
+    subject: "International Post",
+    topic: "UPU",
+    examCodes: ["PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["UPU", "international", "Bern"],
+    language: "en",
+    frequencyScore: 72,
+    importanceScore: 78,
+    examProbability: 60,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0012",
+    question: "Postal Life Insurance (PLI) was introduced in India in the year:",
+    questionType: "mcq",
+    options: ["1884", "1895", "1904", "1911"],
+    correctAnswer: 0,
+    explanation: "PLI was introduced on 1st February 1884 during British era, originally for postal employees. It is the oldest life insurance scheme in India, predating LIC.",
+    referenceSource: "PLI Rules; PLI Manual",
+    sourceManualCode: "PLI_RULES",
+    subject: "Financial Services",
+    topic: "PLI History",
+    examCodes: ["PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2023,
+    difficulty: "medium",
+    tags: ["PLI", "history", "1884"],
+    language: "en",
+    frequencyScore: 75,
+    importanceScore: 85,
+    examProbability: 70,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0013",
+    question: "MNOP, a transformational project of India Post, expands to:",
+    questionType: "mcq",
+    options: [
+      "Mail Network Optimization Project",
+      "Modern Network Operations Project",
+      "Mail Network Operations Programme",
+      "Mobile Network Optimization Project",
+    ],
+    correctAnswer: 0,
+    explanation: "MNOP = Mail Network Optimization Project. Launched to optimize mail transmission routes, reduce transit time, and improve reliability. Phase 3 added 15 Speed Post overnight corridors (Cir. Mail 09/2025).",
+    referenceSource: "Cir. Mail 09/2025; MNOP framework",
+    sourceManualCode: "MAIL_OPS",
+    subject: "Mail Operations",
+    topic: "MNOP",
+    examCodes: ["PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2025,
+    difficulty: "easy",
+    tags: ["MNOP", "mail", "optimization"],
+    language: "en",
+    frequencyScore: 88,
+    importanceScore: 90,
+    examProbability: 82,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0014",
+    question: "IPPB was launched in the year:",
+    questionType: "mcq",
+    options: ["2016", "2017", "2018", "2019"],
+    correctAnswer: 2,
+    explanation: "India Post Payments Bank (IPPB) was launched on 1st September 2018 by Hon'ble Prime Minister. It is 100% Government of India-owned payments bank under Department of Posts.",
+    referenceSource: "IT Modernization 2.0; IPPB framework",
+    sourceManualCode: "IT_MOD_2",
+    subject: "Financial Services",
+    topic: "IPPB",
+    examCodes: ["MTS", "POSTMAN", "MG", "PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2024,
+    difficulty: "easy",
+    tags: ["IPPB", "payments bank", "launch"],
+    language: "en",
+    frequencyScore: 95,
+    importanceScore: 95,
+    examProbability: 90,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0015",
+    question: "Sukanya Samriddhi Yojana interest rate for Q1 FY26 is:",
+    questionType: "mcq",
+    options: ["7.5%", "8.0%", "8.3%", "8.5%"],
+    correctAnswer: 2,
+    explanation: "SSY interest rate revised to 8.3% for Q1 FY26. Account can be opened at any post office for girl child below 10 years; min ₹250 and max ₹1.5 lakh annual deposit; 21-year tenure.",
+    referenceSource: "SB Manual; Govt notification Q1 FY26",
+    sourceManualCode: "SB_MANUAL",
+    subject: "Financial Services",
+    topic: "SSY",
+    examCodes: ["PA", "SA", "IP", "ASP"],
+    circle: null,
+    year: 2025,
+    difficulty: "easy",
+    tags: ["SSY", "interest", "girl child"],
+    language: "en",
+    frequencyScore: 90,
+    importanceScore: 95,
+    examProbability: 88,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0016",
+    question: "A postman walks at 5 km/h and covers a beat in 2 hours. If he increases speed to 6 km/h, time taken for same beat is:",
+    questionType: "mcq",
+    options: ["1h 30m", "1h 40m", "1h 50m", "1h 45m"],
+    correctAnswer: 1,
+    explanation: "Distance = 5 × 2 = 10 km. New time = 10/6 hours = 5/3 hours = 1 hour 40 minutes. (Speed and time are inversely proportional.)",
+    referenceSource: "Mathematics; Time-Speed-Distance",
+    subject: "Mathematics",
+    topic: "Time & Distance",
+    examCodes: ["MTS", "POSTMAN", "MG", "PA", "SA"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["maths", "speed", "distance"],
+    language: "en",
+    frequencyScore: 80,
+    importanceScore: 75,
+    examProbability: 70,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0017",
+    question: "If POSTAL is coded as QPTUBM, the code for LETTER is:",
+    questionType: "mcq",
+    options: ["MFUUFS", "MFUVFS", "MEUUFS", "MFUUFT"],
+    correctAnswer: 0,
+    explanation: "Each letter shifted by +1: P→Q, O→P, S→T, T→U, A→B, L→M. So LETTER → L+1=M, E+1=F, T+1=U, T+1=U, E+1=F, R+1=S = MFUUFS.",
+    referenceSource: "Reasoning; Coding-Decoding",
+    subject: "Reasoning",
+    topic: "Coding-Decoding",
+    examCodes: ["PA", "SA"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["reasoning", "coding"],
+    language: "en",
+    frequencyScore: 78,
+    importanceScore: 80,
+    examProbability: 72,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0018",
+    question: "The shortcut key to copy selected text in MS Windows is:",
+    questionType: "mcq",
+    options: ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
+    correctAnswer: 2,
+    explanation: "Ctrl+C copies, Ctrl+V pastes, Ctrl+X cuts, Ctrl+Z undoes. These are universal Windows shortcuts used across MS Office and most applications.",
+    referenceSource: "Computer Knowledge; MS Office",
+    subject: "Computer Knowledge",
+    topic: "Shortcuts",
+    examCodes: ["MTS", "POSTMAN", "PA", "SA"],
+    circle: null,
+    year: 2023,
+    difficulty: "easy",
+    tags: ["computer", "shortcut", "MS Office"],
+    language: "en",
+    frequencyScore: 88,
+    importanceScore: 75,
+    examProbability: 80,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0019",
+    question: "Choose the correct synonym of 'DILIGENT':",
+    questionType: "mcq",
+    options: ["Lazy", "Hardworking", "Careless", "Slow"],
+    correctAnswer: 1,
+    explanation: "'Diligent' means showing care and conscientious effort in work or duties — hence 'Hardworking'. Synonyms: industrious, assiduous, meticulous.",
+    referenceSource: "English Vocabulary",
+    subject: "English",
+    topic: "Vocabulary",
+    examCodes: ["POSTMAN", "PA", "SA"],
+    circle: null,
+    year: 2024,
+    difficulty: "easy",
+    tags: ["english", "vocabulary", "synonym"],
+    language: "en",
+    frequencyScore: 75,
+    importanceScore: 70,
+    examProbability: 65,
+    similarQuestionIds: [],
+  },
+  {
+    id: "DAK-Q-2025-0020",
+    question: "Article 32 of the Indian Constitution deals with:",
+    questionType: "mcq",
+    options: ["Right to Equality", "Right to Freedom", "Right against Exploitation", "Right to Constitutional Remedies"],
+    correctAnswer: 3,
+    explanation: "Article 32 — called 'heart and soul of Constitution' by Dr. B.R. Ambedkar — provides Right to Constitutional Remedies, i.e., right to approach Supreme Court for enforcement of Fundamental Rights.",
+    referenceSource: "Polity; Constitution of India",
+    subject: "General Knowledge",
+    topic: "Polity",
+    examCodes: ["MTS", "POSTMAN", "MG", "PA", "SA"],
+    circle: null,
+    year: 2024,
+    difficulty: "medium",
+    tags: ["polity", "constitution", "Article 32"],
+    language: "en",
+    frequencyScore: 85,
+    importanceScore: 90,
+    examProbability: 78,
+    similarQuestionIds: [],
+  },
+];
+
+// ============================================================================
+// NOTIFICATIONS
+// ============================================================================
+
+export interface Notification {
+  id: string;
+  title: string;
+  body: string;
+  category: "exam" | "circular" | "training" | "system" | "announcement";
+  priority: "low" | "normal" | "high" | "critical";
+  publishedAt: string;
+  audience: "all" | "employees" | "aspirants";
+}
+
+export const notifications: Notification[] = [
+  {
+    id: "n-1",
+    title: "IP Exam 2025 notification released",
+    body: "Departmental exam for Inspector of Posts 2025 — applications open from 1 July 2025. Last date: 31 July 2025. Exam: September 2025.",
+    category: "exam",
+    priority: "high",
+    publishedAt: "2025-06-15",
+    audience: "employees",
+  },
+  {
+    id: "n-2",
+    title: "SB Order 17/2025 — Interest rate revision Q2 FY26",
+    body: "New small savings interest rates effective 1 July 2025. SSY revised to 8.3%. All CBS to be updated by 30 June EOD.",
+    category: "circular",
+    priority: "critical",
+    publishedAt: "2025-06-30",
+    audience: "employees",
+  },
+  {
+    id: "n-3",
+    title: "PA/SA Recruitment 2025 results declared",
+    body: "Results for PA/SA 2024 recruitment declared. 1,247 candidates selected across 17 circles. Check India Post website.",
+    category: "exam",
+    priority: "high",
+    publishedAt: "2025-05-20",
+    audience: "aspirants",
+  },
+  {
+    id: "n-4",
+    title: "CEPT training on DARPAN 2.0 Phase 4",
+    body: "Online training for 50,000 BPMs on new DARPAN devices. Modules available on CEPT portal from 25 April 2025.",
+    category: "training",
+    priority: "normal",
+    publishedAt: "2025-04-22",
+    audience: "employees",
+  },
+];
+
+// ============================================================================
+// KNOWLEDGE GRAPH (sample graph data for visualization)
+// ============================================================================
+
+export interface GraphNode {
+  id: string;
+  type: "Manual" | "Rule" | "Circular" | "Topic" | "Question" | "Exam" | "Notification";
+  label: string;
+  refId?: string;
+  x?: number;
+  y?: number;
+}
+
+export interface GraphEdge {
+  source: string;
+  target: string;
+  relation: "CONTAINS" | "REFERENCED_IN" | "APPEARS_IN" | "BELONGS_TO" | "UPDATES" | "RELATED_TO" | "SIMILAR_TO";
+}
+
+export const graphNodes: GraphNode[] = [
+  { id: "n-manual-po1", type: "Manual", label: "PO Guide I" },
+  { id: "n-manual-po2", type: "Manual", label: "PO Guide II" },
+  { id: "n-manual-vol5", type: "Manual", label: "Manual Vol V" },
+  { id: "n-manual-vol6", type: "Manual", label: "Manual Vol VI" },
+  { id: "n-manual-vol7", type: "Manual", label: "Manual Vol VII" },
+  { id: "n-manual-vol8", type: "Manual", label: "Manual Vol VIII" },
+  { id: "n-manual-it", type: "Manual", label: "IT Modernization 2.0" },
+  { id: "n-manual-sb", type: "Manual", label: "SB Manual" },
+  { id: "n-manual-pli", type: "Manual", label: "PLI Rules" },
+  { id: "n-rule-38", type: "Rule", label: "Rule 38" },
+  { id: "n-rule-fr22b", type: "Rule", label: "FR 22-B" },
+  { id: "n-rule-reg", type: "Rule", label: "PO Guide I §127" },
+  { id: "n-rule-comp", type: "Rule", label: "PO Guide I §195" },
+  { id: "n-rule-pen", type: "Rule", label: "CCS Pen. R.49" },
+  { id: "n-rule-sb", type: "Rule", label: "SB Rule 7" },
+  { id: "n-cir-1", type: "Circular", label: "SB Order 17/2025" },
+  { id: "n-cir-2", type: "Circular", label: "Estt. 12/2025" },
+  { id: "n-cir-3", type: "Circular", label: "IT 23/2025" },
+  { id: "n-cir-4", type: "Circular", label: "Mail 09/2025" },
+  { id: "n-topic-parcel", type: "Topic", label: "Parcels" },
+  { id: "n-topic-reg", type: "Topic", label: "Registration" },
+  { id: "n-topic-pension", type: "Topic", label: "Pension" },
+  { id: "n-topic-sb", type: "Topic", label: "Savings Bank" },
+  { id: "n-topic-mnop", type: "Topic", label: "MNOP" },
+  { id: "n-q-1", type: "Question", label: "Q: Parcel weight" },
+  { id: "n-q-3", type: "Question", label: "Q: Compensation" },
+  { id: "n-q-5", type: "Question", label: "Q: Pension service" },
+  { id: "n-q-6", type: "Question", label: "Q: SB interest rate" },
+  { id: "n-q-13", type: "Question", label: "Q: MNOP full form" },
+  { id: "n-exam-ip", type: "Exam", label: "IP Exam" },
+  { id: "n-exam-asp", type: "Exam", label: "ASP Exam" },
+  { id: "n-exam-pa", type: "Exam", label: "PA Exam" },
+];
+
+export const graphEdges: GraphEdge[] = [
+  // Manual contains Rule
+  { source: "n-manual-vol8", target: "n-rule-38", relation: "CONTAINS" },
+  { source: "n-manual-vol8", target: "n-rule-pen", relation: "CONTAINS" },
+  { source: "n-manual-po1", target: "n-rule-reg", relation: "CONTAINS" },
+  { source: "n-manual-po1", target: "n-rule-comp", relation: "CONTAINS" },
+  { source: "n-manual-sb", target: "n-rule-sb", relation: "CONTAINS" },
+  // Rule referenced in Circular
+  { source: "n-cir-1", target: "n-rule-sb", relation: "UPDATES" },
+  { source: "n-cir-2", target: "n-rule-pen", relation: "UPDATES" },
+  // Rule appears in Question
+  { source: "n-rule-reg", target: "n-q-3", relation: "APPEARS_IN" },
+  { source: "n-rule-pen", target: "n-q-5", relation: "APPEARS_IN" },
+  { source: "n-rule-sb", target: "n-q-6", relation: "APPEARS_IN" },
+  // Topic relates to Manual
+  { source: "n-manual-po1", target: "n-topic-parcel", relation: "CONTAINS" },
+  { source: "n-manual-po1", target: "n-topic-reg", relation: "CONTAINS" },
+  { source: "n-manual-vol8", target: "n-topic-pension", relation: "CONTAINS" },
+  { source: "n-manual-sb", target: "n-topic-sb", relation: "CONTAINS" },
+  { source: "n-manual-it", target: "n-topic-mnop", relation: "RELATED_TO" },
+  // Question belongs to Topic
+  { source: "n-q-1", target: "n-topic-parcel", relation: "BELONGS_TO" },
+  { source: "n-q-3", target: "n-topic-reg", relation: "BELONGS_TO" },
+  { source: "n-q-5", target: "n-topic-pension", relation: "BELONGS_TO" },
+  { source: "n-q-6", target: "n-topic-sb", relation: "BELONGS_TO" },
+  { source: "n-q-13", target: "n-topic-mnop", relation: "BELONGS_TO" },
+  // Question belongs to Exam
+  { source: "n-q-3", target: "n-exam-ip", relation: "BELONGS_TO" },
+  { source: "n-q-5", target: "n-exam-ip", relation: "BELONGS_TO" },
+  { source: "n-q-6", target: "n-exam-pa", relation: "BELONGS_TO" },
+  { source: "n-q-13", target: "n-exam-asp", relation: "BELONGS_TO" },
+  // Rule-rule relations
+  { source: "n-rule-38", target: "n-rule-fr22b", relation: "RELATED_TO" },
+  // Circular to Exam
+  { source: "n-cir-4", target: "n-exam-asp", relation: "RELATED_TO" },
+];
+
+// ============================================================================
+// SAVINGS SCHEMES & CALCULATOR CONFIG
+// ============================================================================
+
+export interface SchemeConfig {
+  code: string;
+  name: string;
+  interestRate: number;
+  compounding: "yearly" | "half-yearly" | "quarterly" | "monthly";
+  minAmount: number;
+  maxAmount: number;
+  minTenureMonths: number;
+  maxTenureMonths: number;
+  taxBenefit: boolean;
+  notes: string;
+}
+
+export const schemes: SchemeConfig[] = [
+  { code: "SB", name: "Savings Bank", interestRate: 4.0, compounding: "yearly", minAmount: 500, maxAmount: 0, minTenureMonths: 0, maxTenureMonths: 0, taxBenefit: false, notes: "No max limit. Interest calculated on min balance 10th-31st." },
+  { code: "RD", name: "Recurring Deposit", interestRate: 6.7, compounding: "quarterly", minAmount: 100, maxAmount: 0, minTenureMonths: 60, maxTenureMonths: 60, taxBenefit: false, notes: "5-year fixed. Monthly deposits. Default fee ₹1 per ₹100/month." },
+  { code: "TD", name: "Time Deposit", interestRate: 7.5, compounding: "quarterly", minAmount: 1000, maxAmount: 0, minTenureMonths: 12, maxTenureMonths: 60, taxBenefit: true, notes: "1/2/3/5 yr options. 5-yr TD qualifies for 80C." },
+  { code: "MIS", name: "Monthly Income Scheme", interestRate: 7.4, compounding: "monthly", minAmount: 1000, maxAmount: 900000, minTenureMonths: 60, maxTenureMonths: 60, taxBenefit: false, notes: "5-yr. Max ₹9L single / ₹15L joint. Monthly interest payout." },
+  { code: "SCSS", name: "Senior Citizen Savings Scheme", interestRate: 8.2, compounding: "quarterly", minAmount: 1000, maxAmount: 3000000, minTenureMonths: 60, maxTenureMonths: 60, taxBenefit: true, notes: "Age 60+. Max ₹30 lakh. Quarterly interest payout. 80C eligible." },
+  { code: "NSC", name: "National Savings Certificate", interestRate: 7.7, compounding: "half-yearly", minAmount: 1000, maxAmount: 0, minTenureMonths: 60, maxTenureMonths: 60, taxBenefit: true, notes: "5-yr. 80C eligible. Compounded semi-annually, payable on maturity." },
+  { code: "KVP", name: "Kisan Vikas Patra", interestRate: 7.5, compounding: "yearly", minAmount: 1000, maxAmount: 0, minTenureMonths: 115, maxTenureMonths: 115, taxBenefit: false, notes: "Doubles in 115 months (9 years 7 months). No 80C." },
+  { code: "PPF", name: "Public Provident Fund", interestRate: 7.1, compounding: "yearly", minAmount: 500, maxAmount: 150000, minTenureMonths: 180, maxTenureMonths: 180, taxBenefit: true, notes: "15-yr extendable in 5-yr blocks. 80C. Tax-free interest." },
+  { code: "SSY", name: "Sukanya Samriddhi Yojana", interestRate: 8.3, compounding: "yearly", minAmount: 250, maxAmount: 150000, minTenureMonths: 252, maxTenureMonths: 252, taxBenefit: true, notes: "Girl child <10 yr. 21-yr tenure. Deposit for 15 yrs. 80C. Tax-free." },
+];
+
+// PLI/RPLI approximate premium rates (per ₹1000 SA per year) by age band
+export interface PLIRate {
+  ageBand: string;
+  WLA: number; // Whole Life Assurance
+  EA: number; // Endowment Assurance
+  AEA: number; // Anticipated Endowment Assurance
+}
+
+export const pliRateTable: PLIRate[] = [
+  { ageBand: "20-25", WLA: 18, EA: 50, AEA: 56 },
+  { ageBand: "26-30", WLA: 20, EA: 53, AEA: 59 },
+  { ageBand: "31-35", WLA: 23, EA: 57, AEA: 63 },
+  { ageBand: "36-40", WLA: 27, EA: 62, AEA: 68 },
+  { ageBand: "41-45", WLA: 32, EA: 68, AEA: 74 },
+  { ageBand: "46-50", WLA: 38, EA: 76, AEA: 82 },
+];
+
+// ============================================================================
+// ADMIN STATS
+// ============================================================================
+
+export const adminStats = {
+  totalUsers: 12450,
+  activeUsers: 8932,
+  totalQuestions: 4827,
+  approvedQuestions: 3921,
+  pendingQuestions: 906,
+  totalManuals: manuals.length,
+  totalCirculars: circulars.length,
+  totalMockAttempts: 28456,
+  aiQueriesToday: 3421,
+  aiQueriesThisMonth: 89234,
+  topCircles: [
+    { code: "TN", users: 1842 },
+    { code: "MH", users: 1620 },
+    { code: "UP", users: 1480 },
+    { code: "KA", users: 1290 },
+    { code: "AP", users: 1150 },
+  ] as { code: string; users: number }[],
+  systemHealth: {
+    apiLatency: "142ms",
+    uptime: "99.97%",
+    errorRate: "0.03%",
+    activeSessions: 842,
+  },
+  recentAuditLogs: [
+    { id: "a1", user: "Admin CP", action: "circular.publish", resource: "SB Order 17/2025", ts: "2025-06-30 14:23" },
+    { id: "a2", user: "KM Ramesh", action: "question.create", resource: "DAK-Q-2025-0020", ts: "2025-06-30 13:48" },
+    { id: "a3", user: "Admin CP", action: "user.role_change", resource: "emp_32891 → TRAINER", ts: "2025-06-30 11:15" },
+    { id: "a4", user: "Trainer Anu", action: "mocktest.publish", resource: "IP Mock Test #42", ts: "2025-06-30 10:02" },
+    { id: "a5", user: "System", action: "ai.config_update", resource: "RAG temperature 0.6→0.5", ts: "2025-06-30 09:30" },
+  ],
+};
+
+// ============================================================================
+// FLASHCARDS
+// ============================================================================
+
+export interface Flashcard {
+  id: string;
+  category: string;
+  front: string;
+  back: string;
+  difficulty: "Easy" | "Medium" | "Hard";
+  source: string;
+}
+
+export const flashcards: Flashcard[] = [
+  { id: "fc-1", category: "Postal Operations", front: "Max weight of an inland parcel (PO Guide I)?", back: "20 kg (up to 35 kg with Circle Head approval)", difficulty: "Easy", source: "PO Guide I §168" },
+  { id: "fc-2", category: "Postal Operations", front: "Expand MNOP.", back: "Mail Network Optimization Project — optimizes mail routes, reduces transit time.", difficulty: "Medium", source: "Cir. Mail 09/2025" },
+  { id: "fc-3", category: "IT Modernization", front: "What does DARPAN stand for?", back: "Digital Advancement of Rural Post Office for a New India — rural ICT project.", difficulty: "Medium", source: "IT Modernization 2.0" },
+  { id: "fc-4", category: "IT Modernization", front: "When was IPPB launched?", back: "1 September 2018. 100% GoI-owned payments bank under DoP.", difficulty: "Easy", source: "IT Modernization 2.0" },
+  { id: "fc-5", category: "Financial Services", front: "What is AePS?", back: "Aadhaar Enabled Payment System — basic banking via Aadhaar + biometric, at IPPB.", difficulty: "Medium", source: "IPPB framework" },
+  { id: "fc-6", category: "Financial Services", front: "When was PLI introduced?", back: "1 February 1884 — oldest life insurance scheme in India.", difficulty: "Hard", source: "PLI Rules" },
+  { id: "fc-7", category: "Financial Services", front: "List small savings schemes at POs.", back: "SB, RD, TD, MIS, SCSS, NSC, KVP, PPF, SSY — 9 schemes operated by DoP.", difficulty: "Hard", source: "SB Manual" },
+  { id: "fc-8", category: "Administration", front: "Minimum service for full pension?", back: "20 years (post-6th CPC). 10-20 yrs: proportionate. 50% of last 10 mo avg pay.", difficulty: "Hard", source: "CCS Pen. R.49" },
+  { id: "fc-9", category: "Administration", front: "Expand CPGRAMS.", back: "Centralized Public Grievance Redress and Monitoring System.", difficulty: "Medium", source: "Public Administration" },
+  { id: "fc-10", category: "Administration", front: "Which Act enables seeking info from India Post?", back: "Right to Information (RTI) Act, 2005. APIO at every PO.", difficulty: "Easy", source: "RTI Act 2005" },
+  { id: "fc-11", category: "International Post", front: "Where is UPU HQ?", back: "Bern, Switzerland. India member since 1876.", difficulty: "Medium", source: "PO Guide II" },
+  { id: "fc-12", category: "International Post", front: "Role of CSI in IT Modernization?", back: "Core System Integrator — single integrated counter/back-office/finance platform.", difficulty: "Hard", source: "IT Modernization 2.0" },
+  { id: "fc-13", category: "Savings Bank", front: "SSY interest rate Q1 FY26?", back: "8.3% p.a. (revised). Min ₹250, max ₹1.5L/yr. 21-yr tenure.", difficulty: "Easy", source: "SB Manual" },
+  { id: "fc-14", category: "Savings Bank", front: "MIS max investment (single)?", back: "₹9 lakh single / ₹15 lakh joint. 7.4% monthly payout. 5-yr tenure.", difficulty: "Medium", source: "MIS Rule 4" },
+  { id: "fc-15", category: "Mail Operations", front: "Rule 38 — minimum service for own-request transfer?", back: "5 years regular service. No discipline cases. Seniority reset to bottom.", difficulty: "Medium", source: "Rule 38, PM Vol VIII" },
+];
+
+// ============================================================================
+// STUDY TIPS
+// ============================================================================
+
+export interface StudyTip {
+  id: string;
+  exam: string;
+  category: "Preparation Strategy" | "Time Management" | "Subject Mastery" | "Exam Day Tips";
+  tip: string;
+}
+
+export const studyTips: StudyTip[] = [
+  { id: "t1", exam: "All", category: "Preparation Strategy", tip: "Start with PO Guide Part I — highest weightage across all postal exams. Foundation for all postal knowledge." },
+  { id: "t2", exam: "All", category: "Preparation Strategy", tip: "Maintain a 'Postal Diary' — note every rule, manual reference, circular. Hand-written notes improve retention by 40%." },
+  { id: "t3", exam: "MTS", category: "Time Management", tip: "Allocate 60% time to Postal Knowledge, 25% to GK, 15% to Maths. Postal syllabus is your scoring edge." },
+  { id: "t4", exam: "PA", category: "Subject Mastery", tip: "Practice 50 reasoning questions daily. Coding-decoding, syllogism, series are highest-scoring." },
+  { id: "t5", exam: "IP", category: "Preparation Strategy", tip: "Master Manual Vol V, VI, VII, VIII. Read each 3 times — understanding, noting, revision." },
+  { id: "t6", exam: "IP", category: "Subject Mastery", tip: "For descriptive papers: Introduction → Main Content → Conclusion. Use diagrams/flowcharts." },
+  { id: "t7", exam: "ASP", category: "Preparation Strategy", tip: "ASP tests administrative aptitude. Read Indian Polity (Laxmikanth) + 2nd ARC reports." },
+  { id: "t8", exam: "All", category: "Exam Day Tips", tip: "Reach centre 60 min early. Carry 2 photos, Aadhaar, admit card, blue/black pen. Avoid last-minute discussion." },
+  { id: "t9", exam: "All", category: "Exam Day Tips", tip: "Attempt easy questions first. Mark doubtful ones for review. Don't spend >90s on a question in first pass." },
+  { id: "t10", exam: "All", category: "Time Management", tip: "Pomodoro: 25 min focus + 5 min break. After 4 cycles, take 30-min break. Maximizes retention." },
+];
+
+// ============================================================================
+// AGGREGATE STATS
+// ============================================================================
+
+export const platformStats = {
+  exams: exams.length,
+  manuals: manuals.length,
+  rules: rules.length,
+  circulars: circulars.length,
+  questions: questions.length,
+  flashcards: flashcards.length,
+  circles: postalCircles.length,
+  studyTips: studyTips.length,
+  graphNodes: graphNodes.length,
+  graphEdges: graphEdges.length,
+  schemes: schemes.length,
+};

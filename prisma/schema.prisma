@@ -1,8 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// DAK OS — Postal Intelligence & Learning Operating System
+// Schema design for India Post knowledge infrastructure
+// Designed for nationwide deployment via CEPT Mysore
 
 generator client {
   provider = "prisma-client-js"
@@ -13,20 +11,389 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ============================================================================
+// SYSTEM FOUNDATION: Users, Roles, Permissions
+// ============================================================================
+
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id            String   @id @default(cuid())
+  employeeCode  String?  @unique  // India Post employee code (optional for aspirants)
+  email         String   @unique
+  phone         String?
+  name          String
+  passwordHash  String
+  avatar        String?
+
+  role          UserRole @default(ASPIRANT)
+  circle        String?  // TN, KL, KA, AP, TS, MH, PJ, RJ, UP, BR, WB, NE, etc.
+  region        String?
+  division      String?
+  office        String?
+  cadre         String?  // GDS, MTS, Postman, PA, IP, ASP, SP, IPoS
+
+  // Learning state
+  xp            Int      @default(0)
+  level         Int      @default(1)
+  streak        Int      @default(0)
+  lastVisit     DateTime?
+
+  // Status
+  isActive      Boolean  @default(true)
+  isVerified    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  mockAttempts       MockAttempt[]
+  bookmarks          Bookmark[]
+  studyPlans         StudyPlan[]
+  aiConversations    AIConversation[]
+  auditLogs          AuditLog[]
+  circularUploads    Circular[]      @relation("CircularUploader")
+  contentContributions Question[]    @relation("QuestionContributor")
+
+  @@index([role])
+  @@index([circle])
 }
 
-model Post {
+enum UserRole {
+  ASPIRANT        // Exam candidate
+  EMPLOYEE        // Working postal staff
+  TRAINER         // Training academy staff
+  ADMINISTRATOR   // Postal administrator
+  KNOWLEDGE_MANAGER // Content/curator role
+  SUPER_ADMIN     // CEPT-level super admin
+}
+
+model Permission {
+  id          String   @id @default(cuid())
+  name        String   @unique  // e.g., "questions.create", "circulars.publish"
+  description String?
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  roleId      String
+  permissionId String
+  role        UserRole
+  permission  Permission @relation(fields: [permissionId], references: [id])
+  @@id([roleId, permissionId])
+}
+
+// ============================================================================
+// POSTAL KNOWLEDGE UNIVERSE
+// ============================================================================
+
+model Manual {
+  id           String   @id @default(cuid())
+  code         String   @unique  // e.g., "PO_GUIDE_1", "PM_VOL_V"
+  title        String
+  shortTitle   String
+  description  String
+  category     String   // PO Guide | Postal Manual | IT & Modernization | Rules & Acts
+  volume       String?
+  lastUpdated  String?
+  sections     String   // JSON array of {name, description}
+  relevance    String   // JSON array of exam codes
+  sourceUrl    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  rules        Rule[]
+  nodes        KnowledgeNode[]
+}
+
+model Rule {
+  id           String   @id @default(cuid())
+  ruleNumber   String   // e.g., "Rule 38", "PO Guide I §127"
+  title        String
+  manualId     String
+  manual       Manual   @relation(fields: [manualId], references: [id])
+  content      String
+  summary      String
+  tags         String   // JSON array
+  relatedRuleIds String // JSON array of rule IDs
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  circulars    Circular[]
+  questions    Question[]
+  nodes        KnowledgeNode[]
+}
+
+model Circular {
+  id            String   @id @default(cuid())
+  circularNo    String   @unique
+  title         String
+  issueDate     DateTime
+  subject       String
+  category      String   // SB Order, PLI, Establishment, IT, etc.
+  circle        String?  // null = all India
+  content       String
+  summary       String?
+  impactAnalysis String? // JSON: { affectedRules: [], affectedManuals: [] }
+  fileUrl       String?
+  uploadedById  String?
+  uploadedBy    User?    @relation("CircularUploader", fields: [uploadedById], references: [id])
+  relatedRules  Rule[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([category])
+  @@index([issueDate])
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  title       String
+  body        String
+  category    String
+  priority    String   @default("normal")  // low | normal | high | critical
+  publishedAt DateTime @default(now())
+  expiresAt   DateTime?
+  audience    String   @default("all")  // all | employees | aspirants | circle:TN
+}
+
+// ============================================================================
+// EXAM INTELLIGENCE ENGINE
+// ============================================================================
+
+model Exam {
+  id           String   @id @default(cuid())
+  code         String   @unique  // MTS, POSTMAN, MG, PA, SA, IP, PS_GROUP_B, AAO, ASP
+  name         String
+  fullName     String
+  description  String
+  eligibility  String
+  pattern      String   // JSON
+  syllabus     String   // JSON
+  salary       String
+  difficulty   String
+  createdAt    DateTime @default(now())
+
+  questions    Question[]
+  mockTests    MockTest[]
+}
+
+model Subject {
   id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  name      String   @unique  // Postal Knowledge, GK, Maths, English, Reasoning, etc.
+  exams     String   // JSON array of exam codes
+  topics    Topic[]
+}
+
+model Topic {
+  id          String   @id @default(cuid())
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id])
+  name        String
+  description String?
+  weightage   String?  // "high" | "medium" | "low"
+  questions   Question[]
+  nodes       KnowledgeNode[]
+}
+
+model Question {
+  id              String   @id @default(cuid())
+  questionId      String   @unique  // DAK-Q-2024-0001
+  question        String
+  questionType    String   @default("mcq")  // mcq | true_false | fill_blank | descriptive
+  options         String   // JSON array (for MCQ)
+  correctAnswer   Int      // index for MCQ; -1 for descriptive
+  correctText     String?  // for descriptive
+  explanation     String
+  referenceSource String?  // e.g., "PO Guide I §127"
+  sourceRuleId    String?
+  sourceRule      Rule?    @relation(fields: [sourceRuleId], references: [id])
+  sourceManualId  String?
+  subjectId       String?
+  topicId         String?
+  topic           Topic?   @relation(fields: [topicId], references: [id])
+  examId          String?
+  exam            Exam?    @relation(fields: [examId], references: [id])
+  circle          String?  // null = all circles
+  year            Int?
+  difficulty      String   @default("medium")  // easy | medium | hard
+  tags            String   // JSON array
+  language        String   @default("en")
+  frequencyScore  Float    @default(0)  // how often asked in past
+  importanceScore Float    @default(0)
+  examProbability Float    @default(0)  // AI-predicted
+  similarQuestionIds String // JSON
+  contributedById String?
+  contributedBy   User?    @relation("QuestionContributor", fields: [contributedById], references: [id])
+  isApproved      Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  attempts        MockAttempt[]
+  bookmarks       Bookmark[]
+  nodes           KnowledgeNode[]
+
+  @@index([examId])
+  @@index([circle])
+  @@index([year])
+  @@index([difficulty])
+}
+
+// ============================================================================
+// LEARNING ENGINE
+// ============================================================================
+
+model MockTest {
+  id          String   @id @default(cuid())
+  title       String
+  examId      String?
+  exam        Exam?    @relation(fields: [examId], references: [id])
+  questionIds String   // JSON array
+  duration    Int      // minutes
+  maxMarks    Int
+  negativeMarking Float @default(0)
+  isGenerated Boolean  @default(false)  // AI-generated vs curated
+  createdAt   DateTime @default(now())
+
+  attempts    MockAttempt[]
+}
+
+model MockAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  mockTestId  String
+  mockTest    MockTest @relation(fields: [mockTestId], references: [id])
+  answers     String   // JSON: [{questionId, selectedOption, timeSpent}]
+  score       Int
+  maxScore    Int
+  accuracy    Float
+  timeTaken   Int      // seconds
+  startedAt   DateTime
+  completedAt DateTime?
+  weakTopics  String?  // JSON array of weak topic IDs
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+}
+
+model StudyPlan {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  title       String
+  targetExam  String?
+  startDate   DateTime
+  endDate     DateTime
+  dailyHours  Float    @default(2)
+  milestones  String   // JSON array
+  progress    Float    @default(0)  // 0-100
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model Bookmark {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  questionId  String?
+  question    Question? @relation(fields: [questionId], references: [id])
+  manualId    String?
+  circularId  String?
+  note        String?
+  tags        String?  // JSON array
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ============================================================================
+// KNOWLEDGE GRAPH
+// ============================================================================
+
+model KnowledgeNode {
+  id          String   @id @default(cuid())
+  type        String   // Manual | Rule | Circular | Topic | Question | Exam | Notification | Video | Notes
+  refId       String   // ID of the referenced entity
+  label       String
+  properties  String   // JSON
+  manualId    String?
+  manual      Manual?  @relation(fields: [manualId], references: [id])
+  ruleId      String?
+  rule        Rule?    @relation(fields: [ruleId], references: [id])
+  topicId     String?
+  topic       Topic?   @relation(fields: [topicId], references: [id])
+  questionId  String?
+  question    Question? @relation(fields: [questionId], references: [id])
+  createdAt   DateTime @default(now())
+
+  outgoingEdges KnowledgeEdge[] @relation("EdgeSource")
+  incomingEdges KnowledgeEdge[] @relation("EdgeTarget")
+
+  @@index([type])
+}
+
+model KnowledgeEdge {
+  id          String   @id @default(cuid())
+  sourceId    String
+  source      KnowledgeNode @relation("EdgeSource", fields: [sourceId], references: [id])
+  targetId    String
+  target      KnowledgeNode @relation("EdgeTarget", fields: [targetId], references: [id])
+  relation    String   // CONTAINS | REFERENCED_IN | APPEARS_IN | BELONGS_TO | UPDATES | RELATED_TO | SIMILAR_TO
+  weight      Float    @default(1)
+  createdAt   DateTime @default(now())
+
+  @@index([sourceId])
+  @@index([targetId])
+}
+
+// ============================================================================
+// AI CONVERSATIONS & AUDIT
+// ============================================================================
+
+model AIConversation {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  title       String?
+  messages    String   // JSON array of {role, content, ts, sources[]}
+  actionType  String?  // search | exam | rule | circular | learning | general
+  sourceCitations String? // JSON
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  action      String   // e.g., "question.create", "circular.publish", "user.role_change"
+  resource    String?
+  resourceId  String?
+  metadata    String?  // JSON
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+// ============================================================================
+// CALCULATOR CONFIGURATIONS (Postal savings & insurance schemes)
+// ============================================================================
+
+model SchemeConfig {
+  id          String   @id @default(cuid())
+  code        String   @unique  // RD, TD, MIS, SCSS, NSC, KVP, PPF, SSY, PLI, RPLI
+  name        String
+  interestRate Float
+  minAmount   Float
+  maxAmount   Float
+  minTenure   Int      // months
+  maxTenure   Int      // months
+  compounding String   @default("quarterly")
+  taxBenefit  Boolean  @default(false)
+  effectiveFrom DateTime @default(now())
+  notes       String?
 }

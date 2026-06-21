@@ -14,23 +14,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DAK Platform — India Post Exam Preparation Hub",
+  title: "DAK OS — Postal Intelligence & Learning Operating System",
   description:
-    "Comprehensive exam preparation platform for India Post employees. Covers GDS to MTS, Postman, Mail Guard, Postal Assistant, Inspector of Posts (IP), and ASP exams with manuals, mock tests, flashcards, PYQs, and AI study assistant.",
+    "The Digital Brain of India Post. Unified platform for postal aspirants, employees, trainers, administrators, and knowledge managers. AI-powered knowledge engine, exam intelligence, learning suite, circular intelligence, analytics, calculators, and knowledge graph.",
   keywords: [
+    "DAK OS",
     "India Post",
-    "DAK Platform",
+    "Postal Intelligence",
     "Postal Exam",
-    "GDS to MTS",
-    "Postman Exam",
-    "Mail Guard",
-    "Postal Assistant",
-    "Inspector of Posts",
-    "ASP Exam",
+    "CEPT Mysore",
+    "Knowledge Graph",
+    "RAG",
+    "Postal Manuals",
     "PO Guide",
-    "Postal Manual",
+    "SB Orders",
+    "PLI",
+    "IPPB",
   ],
-  authors: [{ name: "DAK Platform Team" }],
+  authors: [{ name: "DAK OS Team" }],
 };
 
 export default function RootLayout({
