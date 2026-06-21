@@ -133,11 +133,27 @@ export default function Home() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [roleSwitcherOpen, setRoleSwitcherOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const initial = useState(loadProgress)[0];
-  const [streak, setStreak] = useState(initial.streak);
-  const [xp, setXp] = useState(initial.xp);
-  const [role, setRole] = useState<UserRole>(useState(loadRole)[0]);
+  // Initialize with fixed defaults — MUST match between server and client
+  // to prevent hydration mismatch. Load actual values from localStorage
+  // in useEffect after hydration completes.
+  const [streak, setStreak] = useState(1);
+  const [xp, setXp] = useState(50);
+  const [role, setRole] = useState<UserRole>("ASPIRANT");
+  const [hydrated, setHydrated] = useState(false);
   const { toast } = useToast();
+
+  // Load persisted state AFTER hydration to prevent SSR mismatch
+  useEffect(() => {
+    // Defer to microtask so setState doesn't fire synchronously in effect
+    queueMicrotask(() => {
+      const saved = loadProgress();
+      setStreak(saved.streak);
+      setXp(saved.xp);
+      const savedRole = loadRole();
+      setRole(savedRole);
+      setHydrated(true);
+    });
+  }, []);
 
   const changeRole = useCallback(
     (newRole: UserRole) => {
