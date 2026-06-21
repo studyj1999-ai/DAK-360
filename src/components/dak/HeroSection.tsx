@@ -106,7 +106,7 @@ export default function HeroSection({ onNavigate, xp, level, xpToNext, streak }:
             </h1>
             <p className="text-white/90 text-base md:text-lg max-w-2xl leading-relaxed">
               One unified platform for all India Post internal exams —{" "}
-              <strong>GDS to MTS, Postman, Mail Guard, Postal Assistant, Inspector of Posts, and ASP</strong>.
+              <strong>GDS to MTS, Postman/Mail Guard (combined), Postal Assistant, Inspector of Posts, and ASP</strong>.
               Manuals, mock tests, PYQs, flashcards, AI guidance — all in one place.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">

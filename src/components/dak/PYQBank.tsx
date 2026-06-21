@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { pyqBank } from "@/data/postalData";
 
-const examFilters = ["All", "GDS-MTS", "Postman", "Mail Guard", "PA-SA", "IP", "ASP"];
+const examFilters = ["All", "GDS-MTS", "Postman / Mail Guard", "PA-SA", "IP", "ASP"];
 
 export default function PYQBank() {
   const [filter, setFilter] = useState("All");

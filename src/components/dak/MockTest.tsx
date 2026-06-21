@@ -28,7 +28,7 @@ interface Props {
 
 type TestPhase = "setup" | "active" | "result";
 
-const examFilters = ["All", "GDS-MTS", "Postman", "Mail Guard", "PA-SA", "IP", "ASP"];
+const examFilters = ["All", "GDS-MTS", "Postman / Mail Guard", "PA-SA", "IP", "ASP"];
 
 export default function MockTest({ onXpEarn }: Props) {
   const [phase, setPhase] = useState<TestPhase>("setup");

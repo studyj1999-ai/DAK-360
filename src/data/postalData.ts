@@ -126,220 +126,129 @@ export const postalExams: PostalExam[] = [
     vacancies2024: "≈ 3,500+",
   },
   {
-    id: "postman",
-    code: "PM",
-    name: "Postman",
-    fullName: "Postman / Postwoman Direct Recruitment",
-    shortName: "POSTMAN",
+    id: "postman-mailguard",
+    code: "PM-MG",
+    name: "Postman / Mail Guard",
+    fullName: "Postman & Mail Guard (Combined Examination)",
+    shortName: "POSTMAN / MG",
     icon: "✉️",
     color: "#ea580c",
     description:
-      "Direct recruitment examination for the post of Postman in Department of Posts. Postmen are the front-line delivery staff responsible for last-mile mail delivery.",
+      "Combined recruitment examination for both Postman and Mail Guard cadres — both share the same exam (Annexure B, DoP letter 17-08/2018-SPB-I dated 10-05-2019). " +
+      "Candidates appear for one common exam; cadre allotment is on marks-cum-preference basis. " +
+      "Reference: LDCE PASA 2026 notification (No. R&E/1-12/2026 dated 11-05-2026, Karnataka Circle). " +
+      "Paper I structure is shared with MTS Paper I (Annexure A) — Postal Manual Volume V + General Awareness + Basic Arithmetic.",
     eligibility:
-      "Matriculation (10th pass) from a recognized board. Age: 18-27 years (relaxation: SC/ST +5, OBC +3, PwD +10). Local language knowledge mandatory.",
+      "Matriculation (10th pass) from a recognized board. Age: 18-27 years (relaxation: SC/ST +5, OBC +3, PwD +10). Local language of the concerned circle mandatory. Physical fitness required for Mail Guard duties.",
     examPattern: {
-      papers: "Single Paper (Computer Based)",
-      questions: "100 MCQs",
-      duration: "90 minutes",
-      maxMarks: "100 marks",
-      qualifying: "Category-wise cut-off, no negative marking in some circles",
+      papers: "Paper I (Competitive) + Paper II (Qualifying) + Paper III (DEST, Qualifying)",
+      questions: "Paper I: 75 MCQs · Paper II: subjective · Paper III: 1000 key depressions",
+      duration: "Paper I: 90 min · Paper II: 60 min · Paper III: 15 min",
+      maxMarks: "Paper I: 150 marks · Paper II: 50 marks · Paper III: 25 marks",
+      qualifying: "33% SC/ST, 35% OBC, 40% Others in each paper. Merit on Paper I only.",
     },
     syllabus: [
       {
-        paper: "Section A: General Knowledge",
-        weightage: "25 marks",
+        paper: "Paper I — Competitive (90 min, 150 marks)",
+        weightage: "150 marks (merit-deciding)",
         topics: [
           {
-            name: "Indian Geography",
+            name: "Part A: Postal Manual Volume V",
             subtopics: [
-              "Physical Geography",
-              "Rivers & Mountains",
-              "States & Capitals",
-              "Union Territories",
+              "Organization of the Department",
+              "Types of Post Offices",
+              "Business Hours",
+              "Payment of postage, stamps and stationery",
+              "General rules as to packing, sealing and posting",
+              "Methods of address",
+              "Post boxes and Post bags",
+              "Delivery of mails",
+              "Refusal of articles",
+              "Payment of e-Money Order",
+              "Redirection",
+              "Articles addressed to deceased persons",
+              "Facilities provided by Postmen in rural areas",
+              "Products and Services: Mails, Banking & Remittances, Insurance, Stamps and Business",
+              "Official Postal Articles",
+              "Definitions: Head, Sub and Branch Office, Mail Bag, Beat, Camp",
             ],
           },
           {
-            name: "Polity & History",
+            name: "Part A (cont.): Head Postman & Mail Guard duties",
             subtopics: [
-              "Constitution of India",
-              "Fundamental Rights & Duties",
-              "Freedom Struggle",
-              "Important Battles & Treaties",
+              "Head Postman duties",
+              "Knowledge of Postal Business",
+              "Postman's Book",
+              "Damaged articles to be noticed",
+              "Instructions for delivery",
+              "Realization of postage before delivery",
+              "Delivery to illiterate addressees, pardanashin women, minors, lunatics",
+              "Payment of e-Money Orders",
+              "Duties of Village Postman",
+              "Postal Manual Vol VII: Stamps and Seals, Portfolio, Stationery, Daily report, Mail Abstract, Exchange of Mails, Bags, Disposal of Mails, Closing of transit bags, Duties of Mail Guard/Agent, 'A' and 'B' order",
             ],
           },
           {
-            name: "Current Affairs",
+            name: "Part B: General Awareness / Knowledge",
             subtopics: [
-              "National Events (last 12 months)",
-              "International News",
-              "Sports",
-              "Government Schemes",
-            ],
-          },
-        ],
-      },
-      {
-        paper: "Section B: Mathematics",
-        weightage: "25 marks",
-        topics: [
-          {
-            name: "Arithmetic",
-            subtopics: [
-              "Number System",
-              "LCM & HCF",
-              "Decimals & Fractions",
-              "Percentages",
-              "Profit, Loss & Discount",
-              "Simple & Compound Interest",
+              "Indian Geography",
+              "Civics",
+              "General knowledge",
+              "Indian culture & freedom struggle",
+              "Ethics and morale study",
             ],
           },
           {
-            name: "Mensuration & Time",
+            name: "Part C: Basic Arithmetic",
             subtopics: [
-              "Time & Work",
-              "Speed, Time & Distance",
-              "Ratio & Proportion",
+              "BODMAS",
+              "Percentage",
+              "Profit and loss",
+              "Simple interest",
               "Average",
-              "Mensuration (2D, 3D)",
+              "Time and work",
+              "Time and distance",
+              "Unitary method",
             ],
+          },
+          {
+            name: "Reasoning & Analytical Ability (Non-Verbal)",
+            subtopics: ["Series completion", "Analogy", "Classification", "Pattern recognition"],
           },
         ],
       },
       {
-        paper: "Section C: English",
-        weightage: "25 marks",
-        topics: [
-          {
-            name: "Grammar",
-            subtopics: [
-              "Articles & Prepositions",
-              "Tenses",
-              "Voice & Narration",
-              "Synonyms & Antonyms",
-              "Sentence Correction",
-            ],
-          },
-          {
-            name: "Comprehension",
-            subtopics: ["Reading Passages", "Vocabulary", "Sentence Rearrangement"],
-          },
-        ],
-      },
-      {
-        paper: "Section D: Regional Language",
-        weightage: "25 marks",
+        paper: "Paper II — Qualifying (60 min, 50 marks)",
+        weightage: "50 marks (qualifying only)",
         topics: [
           {
             name: "Local Language Proficiency",
             subtopics: [
-              "Grammar",
-              "Vocabulary",
-              "Comprehension",
-              "Letter Writing",
+              "Translation of words English ↔ Local Language (30 MCQs, 1 mark each)",
+              "Letter writing in local language (40-50 words, 10 marks)",
+              "Paragraph / short essay in local language (40-50 words, 10 marks)",
+            ],
+          },
+        ],
+      },
+      {
+        paper: "Paper III — DEST (15 min, 25 marks)",
+        weightage: "25 marks (qualifying only)",
+        topics: [
+          {
+            name: "Data Entry Skill Test",
+            subtopics: [
+              "Skill test of data entry for 15 minutes on computer",
+              "1000 key depressions (+5% tolerance)",
             ],
           },
         ],
       },
     ],
-    salary: "₹21,700 - ₹69,100 (Level 3)",
-    careerNext: "Postal Assistant / Sorting Assistant",
+    salary: "₹21,700 - ₹69,100 (Level 3) — same for both Postman and Mail Guard",
+    careerNext: "Postal Assistant / Sorting Assistant (via LDCE PASA — Notification RE/1-12/2026)",
     difficulty: "Intermediate",
-    vacancies2024: "≈ 9,800+",
-  },
-  {
-    id: "mail-guard",
-    code: "MG",
-    name: "Mail Guard",
-    fullName: "Mail Guard Recruitment Examination",
-    shortName: "MAIL GUARD",
-    icon: "🛡️",
-    color: "#d97706",
-    description:
-      "Recruitment for Mail Guard post. Mail Guards are responsible for safe custody and transit of mail between mail offices and post offices.",
-    eligibility:
-      "Matriculation pass. Age: 18-27 years (relaxations applicable). Local language of the concerned circle mandatory. Good physical fitness required.",
-    examPattern: {
-      papers: "Single Paper",
-      questions: "100 MCQs",
-      duration: "90 minutes",
-      maxMarks: "100 marks",
-      qualifying: "Circle-wise cut-off",
-    },
-    syllabus: [
-      {
-        paper: "General Awareness",
-        weightage: "25 marks",
-        topics: [
-          {
-            name: "Static GK",
-            subtopics: [
-              "Indian Geography",
-              "Constitution & Polity",
-              "History",
-              "General Science",
-            ],
-          },
-          {
-            name: "Current Affairs",
-            subtopics: ["Last 1 year events", "Sports", "Awards", "Government Schemes"],
-          },
-        ],
-      },
-      {
-        paper: "Mathematics",
-        weightage: "25 marks",
-        topics: [
-          {
-            name: "Quantitative Aptitude",
-            subtopics: [
-              "Number System",
-              "Percentages & Averages",
-              "Profit & Loss",
-              "Time & Work",
-              "Time, Speed, Distance",
-            ],
-          },
-        ],
-      },
-      {
-        paper: "English",
-        weightage: "25 marks",
-        topics: [
-          {
-            name: "English Language",
-            subtopics: [
-              "Grammar",
-              "Vocabulary",
-              "Comprehension",
-              "Sentence Structure",
-            ],
-          },
-        ],
-      },
-      {
-        paper: "Regional Language + Postal Knowledge",
-        weightage: "25 marks",
-        topics: [
-          {
-            name: "Regional Language",
-            subtopics: ["Grammar", "Vocabulary", "Comprehension"],
-          },
-          {
-            name: "Basic Postal Operations",
-            subtopics: [
-              "Mail Handling",
-              "Sorting Procedures",
-              "Safety of Mail",
-              "RMS Functions",
-            ],
-          },
-        ],
-      },
-    ],
-    salary: "₹21,700 - ₹69,100 (Level 3)",
-    careerNext: "Postal Assistant (through departmental exam)",
-    difficulty: "Intermediate",
-    vacancies2024: "≈ 1,400+",
+    vacancies2024: "≈ 11,200+ combined (Postman 9,800 + Mail Guard 1,400)",
   },
   {
     id: "pa-sa",
@@ -722,7 +631,7 @@ export const postalManuals: PostalManual[] = [
       { name: "Value Payable Post (VP)", description: "VP articles, COD concept, remittance to sender" },
       { name: "Air Mail Surcharges", description: "Inland air surcharge rules" },
     ],
-    relevance: ["GDS-MTS", "Postman", "Mail Guard", "PA-SA", "IP", "ASP"],
+    relevance: ["GDS-MTS", "Postman / Mail Guard", "PA-SA", "IP", "ASP"],
     lastUpdated: "2023 edition",
   },
   {
@@ -758,7 +667,7 @@ export const postalManuals: PostalManual[] = [
       { name: "Hours of Work", description: "Office hours, delivery hours, window hours" },
       { name: "Returns & Records", description: "Daily, monthly, annual returns" },
     ],
-    relevance: ["GDS-MTS", "Postman", "Mail Guard", "PA-SA", "IP", "ASP"],
+    relevance: ["GDS-MTS", "Postman / Mail Guard", "PA-SA", "IP", "ASP"],
     lastUpdated: "2018 reprint",
   },
   {
@@ -919,7 +828,7 @@ export const mockTestQuestions: MCQ[] = [
   },
   {
     id: "mcq-5",
-    exam: "Postman",
+    exam: "Postman / Mail Guard",
     section: "General Knowledge",
     question: "Which Article of the Indian Constitution deals with the Right to Constitutional Remedies?",
     options: ["Article 14", "Article 19", "Article 21", "Article 32"],
@@ -930,7 +839,7 @@ export const mockTestQuestions: MCQ[] = [
   },
   {
     id: "mcq-6",
-    exam: "Postman",
+    exam: "Postman / Mail Guard",
     section: "Mathematics",
     question: "A postman walks at 5 km/h and covers a delivery beat in 2 hours. If he increases his speed to 6 km/h, how long will the same beat take?",
     options: ["1 hour 30 minutes", "1 hour 40 minutes", "1 hour 50 minutes", "1 hour 45 minutes"],
@@ -941,7 +850,7 @@ export const mockTestQuestions: MCQ[] = [
   },
   {
     id: "mcq-7",
-    exam: "Postman",
+    exam: "Postman / Mail Guard",
     section: "English",
     question: "Choose the correct synonym of 'DILIGENT':",
     options: ["Lazy", "Hardworking", "Careless", "Slow"],
@@ -1086,7 +995,7 @@ export const mockTestQuestions: MCQ[] = [
   },
   {
     id: "mcq-18",
-    exam: "Mail Guard",
+    exam: "Postman / Mail Guard",
     section: "General Awareness",
     question: "India Post Payments Bank (IPPB) was launched in the year:",
     options: ["2016", "2017", "2018", "2019"],
@@ -1097,7 +1006,7 @@ export const mockTestQuestions: MCQ[] = [
   },
   {
     id: "mcq-19",
-    exam: "Mail Guard",
+    exam: "Postman / Mail Guard",
     section: "Mathematics",
     question: "Find the average of first 10 odd natural numbers:",
     options: ["9", "10", "11", "12"],
@@ -1257,7 +1166,7 @@ export const pyqBank: PreviousYearQuestion[] = [
   },
   {
     id: "pyq-4",
-    exam: "Postman",
+    exam: "Postman / Mail Guard",
     year: 2023,
     question: "A postman delivers mail to 4/5 of his beat in 2 hours 30 minutes. How long will he take to deliver the entire beat at the same speed?",
     answer:
@@ -1267,7 +1176,7 @@ export const pyqBank: PreviousYearQuestion[] = [
   },
   {
     id: "pyq-5",
-    exam: "Postman",
+    exam: "Postman / Mail Guard",
     year: 2023,
     question: "Choose the correct antonym for 'TRANSPARENT': (a) Clear (b) Opaque (c) Visible (d) Open",
     answer: "(b) Opaque — 'transparent' means allowing light to pass through clearly; the opposite is 'opaque' which blocks light.",
@@ -1373,7 +1282,7 @@ export const videoResources: VideoResource[] = [
     id: "vid-4",
     title: "General Knowledge Top 100 MCQs for Postal Exams",
     channel: "Smart GDS Study",
-    exam: "Postman",
+    exam: "Postman / Mail Guard",
     topic: "General Awareness",
     duration: "40m",
     url: "https://www.youtube.com/results?search_query=General+Knowledge+MCQs+Postal+Exams",

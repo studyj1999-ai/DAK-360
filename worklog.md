@@ -83,3 +83,44 @@ Stage Summary:
 - Scale verdict: Schema WILL hold at 100K/10K/50K with recommended changes; WILL FAIL without AuditLog partitioning + JSON extraction
 - Readiness scorecard: current 4.3/10 → target 9.0/10 after full plan
 - Architecture NOT rewritten — all recommendations additive and reversible
+
+---
+Task ID: 3
+Agent: Principal Architect (main)
+Task: Merge Postman + Mail Guard into one exam designation (since both offer one exam, marks-based selection); make MTS Exam 1 same as Mail Guard/Postman Exam 1. Reference LDCE PASA 2026 notification PDF (RE-1-12/2026 dated 11-05-2026).
+
+Work Log:
+- Extracted text from RE-1-12/2026 LDCE PASA 2026 notification PDF (79 pages)
+- Found Annexure A (MTS exam) and Annexure B (Postman + Mail Guard combined exam) confirming:
+  * Postman and Mail Guard share ONE exam — cadre allotment on marks-cum-preference basis
+  * MTS Paper I and Postman/Mail Guard Paper I share same structure (Postal Manual Vol V + General Awareness + Basic Arithmetic)
+  * Both follow DoP letter 17-08/2018-SPB-I dated 10-05-2019
+- Updated src/data/dakOSData.ts:
+  * Removed separate "exam-postman" and "exam-mg" entries
+  * Added combined "exam-postman-mg" entry with code "POSTMAN_MG"
+  * Updated MTS exam to reflect shared Paper I structure (Annexure A)
+  * Updated all relevance/examCodes arrays: "POSTMAN" + "MG" → "POSTMAN_MG"
+  * Added new circular "cir-6": LDCE PASA 2026 notification (RE/1-12/2026, KA Circle)
+  * Added new notification "n-5": LDCE PASA 2026 critical exam notification
+- Updated src/data/postalData.ts (legacy) for consistency:
+  * Merged postman + mail-guard exams into combined "postman-mailguard" entry
+  * Updated all exam filter references
+- Updated 4 legacy dak/ components to use "Postman / Mail Guard" filter instead of separate Postman and Mail Guard buttons:
+  * VideoLibrary.tsx, StudyTipsSection.tsx, MockTest.tsx, PYQBank.tsx
+  * Updated HeroSection.tsx hero text
+- ESLint passed with 0 errors
+- Verified with Agent Browser:
+  * Exam catalog shows 8 exams (down from 9) — POSTMAN / MG combined entry visible
+  * MTS exam description explicitly states "same structure as Postman/Mail Guard Paper I"
+  * MTS Paper I title: "Paper I — Competitive (60 min, 100 marks) — same structure as Postman/Mail Guard Paper I"
+  * Postman/Mail Guard combined exam shows 3 papers (I, II, III), Annexure B reference, LDCE PASA 2026 citation
+  * Circular Intelligence library shows RE/1-12/2026 circular with full impact analysis
+  * All cadre-specific data preserved (vacancies combined: 11,200+, salary same Level 3)
+
+Stage Summary:
+- Postman and Mail Guard merged into ONE exam entry (POSTMAN_MG) — confirms DoP's combined examination pattern
+- MTS Paper I now explicitly shares structure with Postman/Mail Guard Paper I (Annexure A vs B)
+- LDCE PASA 2026 notification (RE/1-12/2026) added as circular + notification, referenced in both exam descriptions
+- Both dakOSData.ts (active) and postalData.ts (legacy) updated for consistency
+- 4 legacy dak/ components updated with combined filter
+- Zero lint errors, page renders 200 OK, all merged details display correctly

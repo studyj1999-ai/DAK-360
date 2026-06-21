@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { studyTips } from "@/data/postalData";
 
 const categoryFilters = ["All", "Preparation Strategy", "Time Management", "Subject Mastery", "Exam Day Tips"];
-const examFilters = ["All", "GDS-MTS", "Postman", "Mail Guard", "PA-SA", "IP", "ASP"];
+const examFilters = ["All", "GDS-MTS", "Postman / Mail Guard", "PA-SA", "IP", "ASP"];
 
 const categoryColors: Record<string, string> = {
   "Preparation Strategy": "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300",
