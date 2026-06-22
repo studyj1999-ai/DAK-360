@@ -129,27 +129,25 @@ function ExamsCatalog({ activeExam, setActiveExam, expandedPaper, setExpandedPap
   onXpEarn: (amount: number, reason?: string) => void;
 }) {
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+    <div className="space-y-2">
+      <div className="grid grid-cols-4 md:grid-cols-8 gap-1">
         {exams.map((exam, i) => (
           <motion.button
             key={exam.id}
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.04 }}
+            transition={{ delay: i * 0.03 }}
             onClick={() => {
               setActiveExam(exam.id);
               setExpandedPaper(null);
               onXpEarn(3, `Viewed ${exam.shortName} details`);
             }}
-            className={`text-left transition-all ${activeExam === exam.id ? "ring-2 ring-primary/40" : ""}`}
+            className={`text-left transition-all ${activeExam === exam.id ? "ring-1 ring-primary/40" : ""}`}
           >
-            <Card className="p-3 h-full dak-card-hover relative overflow-hidden">
-              <div className="absolute top-0 right-0 h-12 w-12 rounded-bl-full opacity-15" style={{ backgroundColor: exam.color }} />
-              <div className="text-xl mb-1">{exam.icon}</div>
-              <div className="font-bold text-xs leading-tight">{exam.shortName}</div>
-              <div className="text-[9px] text-muted-foreground mt-0.5 line-clamp-1">{exam.fullName.slice(0, 35)}...</div>
-              <Badge variant="outline" className="text-[9px] mt-1 py-0">{exam.difficulty}</Badge>
+            <Card className="p-1.5 h-full dak-card-hover relative overflow-hidden">
+              <div className="text-base mb-0.5">{exam.icon}</div>
+              <div className="font-bold text-[10px] leading-tight">{exam.shortName}</div>
+              <div className="text-[8px] text-muted-foreground line-clamp-1">{exam.difficulty}</div>
             </Card>
           </motion.button>
         ))}
@@ -158,63 +156,59 @@ function ExamsCatalog({ activeExam, setActiveExam, expandedPaper, setExpandedPap
       {activeExam && (() => {
         const exam = exams.find((e) => e.id === activeExam) as Exam;
         return (
-          <Card className="overflow-hidden border-2 border-primary/30">
-            <div className="p-5 text-white" style={{ background: `linear-gradient(135deg, ${exam.color}, ${exam.color}cc)` }}>
-              <div className="flex items-start gap-3 flex-wrap">
-                <div className="h-12 w-12 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center text-3xl">{exam.icon}</div>
+          <Card className="overflow-hidden border border-primary/20">
+            <div className="p-2.5 text-white" style={{ background: `linear-gradient(135deg, ${exam.color}, ${exam.color}cc)` }}>
+              <div className="flex items-center gap-2">
+                <div className="h-8 w-8 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center text-lg flex-shrink-0">{exam.icon}</div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <Badge variant="outline" className="bg-white/20 text-white border-white/30">{exam.code}</Badge>
-                    <Badge variant="outline" className="bg-white/20 text-white border-white/30">{exam.difficulty}</Badge>
-                    <Badge variant="outline" className="bg-white/20 text-white border-white/30">Vacancies: {exam.vacancies2025}</Badge>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <Badge variant="outline" className="bg-white/20 text-white border-white/30 text-[8px] py-0">{exam.code}</Badge>
+                    <Badge variant="outline" className="bg-white/20 text-white border-white/30 text-[8px] py-0">{exam.difficulty}</Badge>
+                    <Badge variant="outline" className="bg-white/20 text-white border-white/30 text-[8px] py-0">Vac: {exam.vacancies2025}</Badge>
                   </div>
-                  <h2 className="text-xl font-bold">{exam.fullName}</h2>
-                  <p className="text-white/90 text-xs mt-1.5">{exam.description}</p>
+                  <h2 className="text-sm font-bold leading-tight">{exam.fullName}</h2>
                 </div>
               </div>
             </div>
-            <div className="p-5 space-y-4">
+            <div className="p-2.5 space-y-2">
               {/* Exam Pattern */}
               <div>
-                <h3 className="font-bold text-xs uppercase tracking-wide text-muted-foreground mb-2 flex items-center gap-1.5">
-                  <Target className="h-3.5 w-3.5 text-primary" /> Exam Pattern
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+                <h3 className="font-bold text-[10px] uppercase tracking-wide text-muted-foreground mb-1.5">Exam Pattern</h3>
+                <div className="grid grid-cols-5 gap-1">
                   {[
                     { label: "Papers", value: exam.examPattern.papers },
                     { label: "Questions", value: exam.examPattern.questions },
                     { label: "Duration", value: exam.examPattern.duration },
-                    { label: "Max Marks", value: exam.examPattern.maxMarks },
-                    { label: "Negative", value: exam.examPattern.negativeMarking },
+                    { label: "Marks", value: exam.examPattern.maxMarks },
+                    { label: "Neg", value: exam.examPattern.negativeMarking },
                   ].map((p) => (
-                    <div key={p.label} className="rounded-lg border border-border bg-muted/30 p-2.5">
-                      <div className="text-[9px] uppercase tracking-wide text-muted-foreground">{p.label}</div>
-                      <div className="text-xs font-bold mt-0.5">{p.value}</div>
+                    <div key={p.label} className="rounded-md border border-border bg-muted/20 p-1.5">
+                      <div className="text-[8px] uppercase text-muted-foreground">{p.label}</div>
+                      <div className="text-[10px] font-bold mt-0.5">{p.value}</div>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Eligibility & Salary */}
-              <div className="grid sm:grid-cols-3 gap-2">
-                <div className="rounded-lg border border-border p-3 sm:col-span-1">
-                  <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1">Eligibility</div>
-                  <p className="text-xs leading-relaxed">{exam.eligibility}</p>
+              <div className="grid grid-cols-3 gap-1">
+                <div className="rounded-md border border-border p-1.5">
+                  <div className="text-[8px] uppercase font-semibold text-muted-foreground">Eligibility</div>
+                  <p className="text-[10px] leading-snug line-clamp-3">{exam.eligibility}</p>
                 </div>
-                <div className="rounded-lg border-2 border-green-300 dark:border-green-900/50 bg-green-50/50 dark:bg-green-950/20 p-3">
-                  <div className="text-[10px] uppercase font-semibold text-green-700 dark:text-green-300 mb-1">Salary</div>
-                  <div className="font-bold text-sm text-green-900 dark:text-green-100">{exam.salary}</div>
+                <div className="rounded-md border border-green-300 dark:border-green-900/50 bg-green-50/50 dark:bg-green-950/20 p-1.5">
+                  <div className="text-[8px] uppercase font-semibold text-green-700 dark:text-green-300">Salary</div>
+                  <div className="font-bold text-[10px] text-green-900 dark:text-green-100">{exam.salary}</div>
                 </div>
-                <div className="rounded-lg border-2 border-blue-300 dark:border-blue-900/50 bg-blue-50/50 dark:bg-blue-950/20 p-3">
-                  <div className="text-[10px] uppercase font-semibold text-blue-700 dark:text-blue-300 mb-1">Next Career Step</div>
-                  <div className="font-bold text-sm text-blue-900 dark:text-blue-100">{exam.careerNext}</div>
+                <div className="rounded-md border border-blue-300 dark:border-blue-900/50 bg-blue-50/50 dark:bg-blue-950/20 p-1.5">
+                  <div className="text-[8px] uppercase font-semibold text-blue-700 dark:text-blue-300">Next Step</div>
+                  <div className="font-bold text-[10px] text-blue-900 dark:text-blue-100">{exam.careerNext}</div>
                 </div>
               </div>
 
               {/* Syllabus */}
               <div>
-                <h3 className="font-bold text-xs uppercase tracking-wide text-muted-foreground mb-2 flex items-center gap-1.5">
-                  <Award className="h-3.5 w-3.5 text-primary" /> Detailed Syllabus ({exam.syllabus.length} papers)
+                <h3 className="font-bold text-[10px] uppercase tracking-wide text-muted-foreground mb-1.5">Syllabus ({exam.syllabus.length} papers)
                 </h3>
                 <div className="space-y-2">
                   {exam.syllabus.map((paper, pIdx) => {

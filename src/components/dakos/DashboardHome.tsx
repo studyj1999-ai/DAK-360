@@ -234,62 +234,27 @@ export default function DashboardHome({ role, onNavigate }: Props) {
         </div>
       </div>
 
-      {/* Two-column — compact */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
-        {/* Recent Notifications */}
-        <Card className="p-3 lg:col-span-2">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="font-bold text-xs flex items-center gap-1.5">
-              <Bell className="h-3.5 w-3.5 text-primary" /> Recent Updates
-            </h3>
-          </div>
-          <div className="space-y-1.5 max-h-48 overflow-y-auto dak-scroll">
-            {notifications.slice(0, 4).map((n) => (
-              <div
-                key={n.id}
-                className={`flex items-start gap-2 p-2 rounded-md border ${
-                  n.priority === "critical" ? "border-red-300 bg-red-50/50 dark:bg-red-950/20" :
-                  n.priority === "high" ? "border-orange-300 bg-orange-50/50 dark:bg-orange-950/20" :
-                  "border-border"
-                }`}
-              >
-                <div className={`h-1.5 w-1.5 rounded-full mt-1 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-[11px] leading-tight">{n.title}</div>
-                  <div className="text-[10px] text-muted-foreground line-clamp-1 mt-0.5">{n.body}</div>
-                  <div className="text-[9px] text-muted-foreground mt-0.5">{n.publishedAt}</div>
-                </div>
+      {/* Platform Stats — single row, compact */}
+      <Card className="p-2">
+        <div className="flex items-center gap-3 flex-wrap">
+          {[
+            { label: "Exams", value: platformStats.exams, icon: GraduationCap },
+            { label: "Questions", value: platformStats.questions, icon: Trophy },
+            { label: "Manuals", value: platformStats.manuals, icon: BookOpen },
+            { label: "Products", value: 12, icon: Package },
+            { label: "Graph", value: platformStats.graphNodes, icon: Network },
+          ].map((s) => {
+            const Icon = s.icon;
+            return (
+              <div key={s.label} className="flex items-center gap-1">
+                <Icon className="h-3 w-3 text-primary" />
+                <span className="text-xs font-bold">{s.value}</span>
+                <span className="text-[8px] text-muted-foreground uppercase">{s.label}</span>
               </div>
-            ))}
-          </div>
-        </Card>
-
-        {/* Platform Stats */}
-        <Card className="p-3">
-          <h3 className="font-bold text-xs flex items-center gap-1.5 mb-2">
-            <BarChart3 className="h-3.5 w-3.5 text-primary" /> Knowledge Base
-          </h3>
-          <div className="grid grid-cols-3 gap-1.5">
-            {[
-              { label: "Exams", value: platformStats.exams, icon: GraduationCap },
-              { label: "Manuals", value: platformStats.manuals, icon: BookOpen },
-              { label: "Rules", value: platformStats.rules, icon: Search },
-              { label: "Circulars", value: platformStats.circulars, icon: FileStack },
-              { label: "Questions", value: platformStats.questions, icon: Trophy },
-              { label: "Graph", value: platformStats.graphNodes, icon: Network },
-            ].map((s) => {
-              const Icon = s.icon;
-              return (
-                <div key={s.label} className="rounded-md border border-border p-1.5 text-center">
-                  <Icon className="h-3 w-3 mx-auto mb-0.5 text-primary" />
-                  <div className="text-sm font-bold leading-tight">{s.value}</div>
-                  <div className="text-[8px] uppercase text-muted-foreground">{s.label}</div>
-                </div>
-              );
-            })}
-          </div>
-        </Card>
-      </div>
+            );
+          })}
+        </div>
+      </Card>
 
       {/* Recommended Action */}
       <Card className="p-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-amber-200 dark:border-amber-900">
