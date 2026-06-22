@@ -8,13 +8,9 @@ import {
   Brain,
   FileStack,
   BarChart3,
-  Calculator,
   Network,
   Shield,
   ArrowRight,
-  Flame,
-  Target,
-  Zap,
   TrendingUp,
   BookOpen,
   Trophy,
@@ -31,13 +27,8 @@ import {
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import {
   roleProfiles,
-  exams,
-  manuals,
-  circulars,
-  questions,
   platformStats,
   notifications,
   type UserRole,
@@ -47,7 +38,7 @@ type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "calculators" | "graph"
   | "products" | "financial" | "advisory" | "claims"
-  | "settings" | "admin";
+  | "settings" | "github" | "admin";
 
 interface Props {
   role: UserRole;
@@ -58,21 +49,21 @@ interface Props {
   streak: number;
 }
 
-export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, streak }: Props) {
+export default function DashboardHome({ role, onNavigate }: Props) {
   const profile = roleProfiles.find((r) => r.id === role)!;
 
   const roleCards: Record<UserRole, Array<{ id: SectionId; label: string; desc: string; icon: any; color: string }>> = {
     ASPIRANT: [
-      { id: "exam", label: "Exam Intelligence", desc: "PYQs, mock tests, weightage", icon: GraduationCap, color: "from-red-500 to-orange-500" },
+      { id: "exam", label: "Exam Intelligence", desc: "PYQs, mock tests, 8 exams, study materials", icon: GraduationCap, color: "from-red-500 to-orange-500" },
       { id: "learning", label: "Learning Engine", desc: "Study planner, flashcards, AI tutor", icon: Brain, color: "from-orange-500 to-amber-500" },
-      { id: "assistant", label: "DAK Assistant", desc: "Ask anything, generate mocks", icon: Bot, color: "from-amber-500 to-yellow-500" },
-      { id: "analytics", label: "My Analytics", desc: "Performance, weak topics, trends", icon: BarChart3, color: "from-rose-500 to-red-500" },
+      { id: "assistant", label: "DAK Assistant", desc: "AI-powered exam queries", icon: Bot, color: "from-amber-500 to-yellow-500" },
+      { id: "analytics", label: "Analytics", desc: "Performance tracking", icon: BarChart3, color: "from-rose-500 to-red-500" },
     ],
     EMPLOYEE: [
-      { id: "knowledge", label: "Knowledge Engine", desc: "Search rules, SOPs, manuals", icon: Search, color: "from-orange-500 to-red-500" },
-      { id: "circulars", label: "Circular Intelligence", desc: "Latest circulars, impact analysis", icon: FileStack, color: "from-red-500 to-rose-500" },
+      { id: "knowledge", label: "Knowledge Engine", desc: "Search rules, manuals, SOPs", icon: Search, color: "from-orange-500 to-red-500" },
+      { id: "circulars", label: "Circular Intelligence", desc: "Latest circulars & impact analysis", icon: FileStack, color: "from-red-500 to-rose-500" },
       { id: "products", label: "Products & Services", desc: "12 products with full details", icon: Package, color: "from-amber-500 to-orange-500" },
-      { id: "financial", label: "Financial Intelligence", desc: "Calculators, rates, projections", icon: Sparkles, color: "from-yellow-500 to-amber-500" },
+      { id: "claims", label: "Claim Intelligence", desc: "Claim procedures & validation", icon: ShieldCheck, color: "from-yellow-500 to-amber-500" },
     ],
     TRAINER: [
       { id: "exam", label: "Manage Questions", desc: "Create MCQs, mock tests", icon: GraduationCap, color: "from-orange-500 to-red-500" },
@@ -93,7 +84,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
       { id: "assistant", label: "DAK Assistant", desc: "Summaries, change detection", icon: Bot, color: "from-rose-500 to-red-500" },
     ],
     SUPER_ADMIN: [
-      { id: "admin", label: "Super Admin", desc: "Full system control, AI config", icon: Shield, color: "from-red-700 to-rose-900" },
+      { id: "admin", label: "Super Admin", desc: "Full system control", icon: Shield, color: "from-red-700 to-rose-900" },
       { id: "analytics", label: "Master Analytics", desc: "All circles, system health", icon: BarChart3, color: "from-orange-700 to-red-700" },
       { id: "graph", label: "Knowledge Graph", desc: "Full institutional memory", icon: Network, color: "from-amber-600 to-orange-700" },
       { id: "knowledge", label: "Knowledge Engine", desc: "Full corpus search", icon: Search, color: "from-rose-700 to-red-800" },
@@ -104,40 +95,40 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
 
   const heroStats: Record<UserRole, Array<{ label: string; value: string; icon: any; color: string }>> = {
     ASPIRANT: [
-      { label: "Mocks", value: "12", icon: Brain, color: "text-orange-600" },
-      { label: "Avg Score", value: "78%", icon: Trophy, color: "text-red-600" },
-      { label: "Weak Topics", value: "3", icon: Target, color: "text-amber-600" },
-      { label: "Streak", value: `${streak}d`, icon: Flame, color: "text-yellow-600" },
+      { label: "Questions", value: "60", icon: Trophy, color: "text-orange-600" },
+      { label: "Exams", value: "8", icon: GraduationCap, color: "text-red-600" },
+      { label: "Flashcards", value: "30", icon: Brain, color: "text-amber-600" },
+      { label: "Study Notes", value: "4", icon: BookOpen, color: "text-yellow-600" },
     ],
     EMPLOYEE: [
-      { label: "Rules Searched", value: "47", icon: Search, color: "text-orange-600" },
-      { label: "Circulars Read", value: "23", icon: FileStack, color: "text-red-600" },
-      { label: "Calculators", value: "18", icon: Calculator, color: "text-amber-600" },
-      { label: "Bookmarks", value: "31", icon: BookOpen, color: "text-yellow-600" },
+      { label: "Products", value: "12", icon: Package, color: "text-orange-600" },
+      { label: "Manuals", value: "12", icon: BookOpen, color: "text-red-600" },
+      { label: "Claim Procedures", value: "15", icon: ShieldCheck, color: "text-amber-600" },
+      { label: "Circulars", value: "7", icon: FileStack, color: "text-yellow-600" },
     ],
     TRAINER: [
-      { label: "Questions", value: "156", icon: Trophy, color: "text-orange-600" },
-      { label: "Mock Tests", value: "24", icon: Brain, color: "text-red-600" },
-      { label: "Learners", value: "89", icon: TrendingUp, color: "text-amber-600" },
-      { label: "Avg Score", value: "72%", icon: Target, color: "text-yellow-600" },
+      { label: "Questions", value: "60", icon: Trophy, color: "text-orange-600" },
+      { label: "Mock Tests", value: "Unlimited", icon: Brain, color: "text-red-600" },
+      { label: "Study Materials", value: "4", icon: BookOpen, color: "text-amber-600" },
+      { label: "Flashcards", value: "30", icon: Brain, color: "text-yellow-600" },
     ],
     ADMINISTRATOR: [
       { label: "Total Users", value: "12,450", icon: TrendingUp, color: "text-orange-600" },
-      { label: "Active Today", value: "8,932", icon: Zap, color: "text-red-600" },
-      { label: "Pending", value: "23", icon: FileStack, color: "text-amber-600" },
+      { label: "Active Today", value: "8,932", icon: TrendingUp, color: "text-red-600" },
+      { label: "Content Items", value: "1,200+", icon: FileStack, color: "text-amber-600" },
       { label: "AI Queries", value: "3,421", icon: Bot, color: "text-yellow-600" },
     ],
     KNOWLEDGE_MANAGER: [
       { label: "Circulars", value: "127", icon: FileStack, color: "text-orange-600" },
-      { label: "Manuals", value: `${platformStats.manuals}`, icon: BookOpen, color: "text-red-600" },
-      { label: "Graph Edges", value: `${platformStats.graphEdges}`, icon: Network, color: "text-amber-600" },
-      { label: "Pending", value: "8", icon: Target, color: "text-yellow-600" },
+      { label: "Manuals", value: "12", icon: BookOpen, color: "text-red-600" },
+      { label: "Graph Nodes", value: "58", icon: Network, color: "text-amber-600" },
+      { label: "Graph Edges", value: "55", icon: Network, color: "text-yellow-600" },
     ],
     SUPER_ADMIN: [
       { label: "Users", value: "12,450", icon: TrendingUp, color: "text-orange-600" },
       { label: "Uptime", value: "99.97%", icon: CheckCircle2, color: "text-green-600" },
-      { label: "Latency", value: "142ms", icon: Zap, color: "text-amber-600" },
-      { label: "AI/Mo", value: "89,234", icon: Bot, color: "text-yellow-600" },
+      { label: "API Latency", value: "142ms", icon: TrendingUp, color: "text-amber-600" },
+      { label: "Data Models", value: "21", icon: Network, color: "text-yellow-600" },
     ],
   };
 
@@ -145,7 +136,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
 
   return (
     <div className="space-y-3">
-      {/* Compact Hero Banner */}
+      {/* Professional Hero Banner */}
       <motion.div
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -154,30 +145,36 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-yellow-300 blur-3xl" />
         </div>
-        <div className="relative p-4 md:p-5 flex items-center gap-4">
-          <div className="h-12 w-12 rounded-lg bg-white/15 backdrop-blur flex items-center justify-center flex-shrink-0">
-            <Mail className="h-6 w-6 text-white" />
+        <div className="relative p-4 md:p-6">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
+            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
+              {profile.label} Mode
+            </Badge>
+            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
+              v1.0
+            </Badge>
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
-              <Badge className="bg-white/20 text-white border-white/30 text-[9px] py-0">
-                {profile.label} Mode
-              </Badge>
-              <Badge className="bg-yellow-400/90 text-red-700 border-0 text-[9px] py-0">
-                v1.0
-              </Badge>
-            </div>
-            <h1 className="text-lg md:text-xl font-extrabold leading-tight">
-              Welcome to <span className="text-yellow-300">DAK OS</span>
-            </h1>
-            <p className="text-white/80 text-[11px] leading-snug mt-0.5 line-clamp-2">
-              {profile.description}
-            </p>
+          <h1 className="text-xl md:text-2xl font-extrabold leading-tight mb-2">
+            DAK OS — Postal Intelligence & Learning Operating System
+          </h1>
+          <p className="text-white/80 text-xs md:text-sm leading-relaxed max-w-3xl">
+            An enterprise-grade platform that transforms India Post's scattered knowledge into searchable,
+            explainable, intelligent digital infrastructure. Features AI-powered rule search, exam intelligence
+            with question scoring, circular impact analysis, financial projections, customer advisory engine,
+            and institutional knowledge graph — serving aspirants, employees, trainers, and administrators
+            across 18 postal circles nationwide.
+          </p>
+          <div className="flex flex-wrap gap-1.5 mt-3">
+            {profile.capabilities.slice(0, 5).map((cap) => (
+              <span key={cap} className="text-[10px] bg-white/15 backdrop-blur px-2 py-0.5 rounded-full border border-white/20">
+                {cap}
+              </span>
+            ))}
           </div>
         </div>
       </motion.div>
 
-      {/* Compact Stats Row — smaller boxes */}
+      {/* Stats Row — compact */}
       <div className="grid grid-cols-4 gap-2">
         {stats.map((stat, i) => {
           const Icon = stat.icon;
@@ -204,23 +201,9 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
         })}
       </div>
 
-      {/* XP Progress — compact */}
-      {(role === "ASPIRANT" || role === "TRAINER") && (
-        <Card className="p-3 border border-primary/20 bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20">
-          <div className="flex items-center justify-between mb-1.5">
-            <div className="flex items-center gap-1.5">
-              <Trophy className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs font-semibold">Level {level} - {xp} XP</span>
-            </div>
-            <span className="text-[10px] text-muted-foreground">{xpToNext} XP to next</span>
-          </div>
-          <Progress value={(200 - xpToNext) / 200 * 100} className="h-1.5" />
-        </Card>
-      )}
-
-      {/* Quick Actions — compact grid, smaller cards */}
+      {/* Quick Actions — compact */}
       <div>
-        <h2 className="text-xs font-bold mb-2 flex items-center gap-1.5 uppercase tracking-wide text-muted-foreground">
+        <h2 className="text-xs font-bold mb-2 uppercase tracking-wide text-muted-foreground">
           {role === "ASPIRANT" && "Continue Learning"}
           {role === "EMPLOYEE" && "Daily Productivity"}
           {role === "TRAINER" && "Trainer Toolkit"}
@@ -257,7 +240,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
 
       {/* Two-column — compact */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
-        {/* Recent Notifications — compact */}
+        {/* Recent Notifications */}
         <Card className="p-3 lg:col-span-2">
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-bold text-xs flex items-center gap-1.5">
@@ -274,10 +257,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
                   "border-border"
                 }`}
               >
-                <div className={`h-1.5 w-1.5 rounded-full mt-1 flex-shrink-0 ${
-                  n.priority === "critical" ? "bg-red-500" :
-                  n.priority === "high" ? "bg-orange-500" : "bg-blue-500"
-                }`} />
+                <div className={`h-1.5 w-1.5 rounded-full mt-1 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
                 <div className="flex-1 min-w-0">
                   <div className="font-semibold text-[11px] leading-tight">{n.title}</div>
                   <div className="text-[10px] text-muted-foreground line-clamp-1 mt-0.5">{n.body}</div>
@@ -288,7 +268,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
           </div>
         </Card>
 
-        {/* Platform Stats — compact */}
+        {/* Platform Stats */}
         <Card className="p-3">
           <h3 className="font-bold text-xs flex items-center gap-1.5 mb-2">
             <BarChart3 className="h-3.5 w-3.5 text-primary" /> Knowledge Base
@@ -315,7 +295,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
         </Card>
       </div>
 
-      {/* Recommended Action — compact */}
+      {/* Recommended Action */}
       <Card className="p-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-amber-200 dark:border-amber-900">
         <div className="flex items-start gap-2">
           <div className="h-8 w-8 rounded-md bg-amber-100 dark:bg-amber-950/50 flex items-center justify-center flex-shrink-0">
@@ -326,12 +306,12 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
               Recommended
             </Badge>
             <p className="text-xs leading-relaxed">
-              {role === "ASPIRANT" && <><strong>Take today's mock test</strong> - 10 MCQs on PO Guide Part I. Earn up to 200 XP.</>}
-              {role === "EMPLOYEE" && <><strong>Read SB Order 09/2026</strong> - Q1 FY27 interest rate revision. RD 6.8%, MIS 7.5%.</>}
-              {role === "TRAINER" && <><strong>Review 5 pending questions</strong> awaiting approval. Use AI to generate explanations.</>}
-              {role === "ADMINISTRATOR" && <><strong>Audit log review</strong> - 5 critical actions logged today.</>}
+              {role === "ASPIRANT" && <><strong>Take a mock test</strong> — 10 MCQs on PO Guide Part I. Test your preparation level.</>}
+              {role === "EMPLOYEE" && <><strong>Read SB Order 09/2026</strong> — Q1 FY27 interest rate revision. RD 6.8%, MIS 7.5%.</>}
+              {role === "TRAINER" && <><strong>Review pending questions</strong> awaiting approval. Use AI to generate explanations.</>}
+              {role === "ADMINISTRATOR" && <><strong>Audit log review</strong> — 5 critical actions logged today.</>}
               {role === "KNOWLEDGE_MANAGER" && <><strong>8 circulars pending</strong> metadata extraction & rule-linking.</>}
-              {role === "SUPER_ADMIN" && <><strong>System health check</strong> - API latency 142ms. All systems operational.</>}
+              {role === "SUPER_ADMIN" && <><strong>System health check</strong> — API latency 142ms. All systems operational.</>}
             </p>
             <Button
               size="sm"
