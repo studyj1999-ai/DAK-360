@@ -18,6 +18,8 @@ import {
   ShieldCheck,
   Settings,
   Github,
+  Calculator,
+  Calendar,
   Mail,
   Menu,
   X,
@@ -57,6 +59,7 @@ export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "graph"
   | "products" | "financial" | "advisory" | "claims"
+  | "calendar"
   | "settings" | "github" | "admin";
 
 interface NavItem {
@@ -83,10 +86,12 @@ const NAV_ITEMS: NavItem[] = [
   // Products & Finance
   { id: "products", label: "Products & Services", icon: Package, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
   { id: "financial", label: "Financial Intelligence", icon: Sparkles, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"] },
+  { id: "calculators", label: "Calculators", icon: Calculator, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
 
   // Advisory & Claims
   { id: "advisory", label: "Advisory Intelligence", icon: User, roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
   { id: "claims", label: "Claim Intelligence", icon: ShieldCheck, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
+  { id: "calendar", label: "Postal Calendar", icon: Calendar, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
 
   // Analytics
   { id: "analytics", label: "Analytics", icon: BarChart3, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
