@@ -18,6 +18,7 @@ import {
   User,
   Settings,
   ShieldCheck,
+  Github,
   Mail,
   Menu,
   X,
@@ -52,6 +53,7 @@ import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
 import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 import SettingsPage from "@/components/dakos/SettingsPage";
 import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
+import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 
 export type SectionId =
   | "dashboard"
@@ -68,6 +70,7 @@ export type SectionId =
   | "advisory"
   | "claims"
   | "settings"
+  | "github"
   | "admin";
 
 interface NavItem {
@@ -107,6 +110,7 @@ const NAV_ITEMS: NavItem[] = [
 
   // System
   { id: "settings", label: "Settings", shortLabel: "Settings", icon: Settings, desc: "About, developer, credits", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Settings" },
+  { id: "github", label: "Push to GitHub", shortLabel: "GitHub", icon: Github, desc: "Upload project to GitHub", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "GitHub" },
   { id: "admin", label: "Admin Control", shortLabel: "Admin", icon: Shield, desc: "User & content governance", roles: ["ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Admin" },
 ];
 
@@ -513,6 +517,7 @@ export default function Home() {
             {activeSection === "claims" && <ClaimIntelligence />}
             {activeSection === "graph" && <KnowledgeGraphExplorer />}
             {activeSection === "settings" && <SettingsPage />}
+            {activeSection === "github" && <GitHubPushPage />}
             {activeSection === "admin" && <AdminControlCenter />}
           </motion.div>
         </AnimatePresence>
