@@ -432,6 +432,35 @@ model AuditLog {
 }
 
 // ============================================================================
+// KNOWLEDGE MEMORY — Backend storage for all postal content
+// Stores manuals, rules, notes, syllabus content permanently in the database
+// AI agent retrieves from this memory (RAG-style)
+// ============================================================================
+
+model KnowledgeMemory {
+  id          String   @id @default(cuid())
+  manual      String   // e.g., "Postal Manual Volume VII", "PO Guide Part I"
+  chapter     String   // e.g., "Chapter 1: Miscellaneous Rules"
+  topic       String   // e.g., "Departments of Sorting Mail Office"
+  ruleNumber  String?  // e.g., "Rule 1" (if applicable)
+  content     String   // Full text content of this section
+  summary     String?  // AI-generated summary (future)
+  keyPoints   String?  // JSON array of key points
+  examCodes   String   // JSON array of exam codes
+  difficulty  String   @default("Intermediate") // Basic | Intermediate | Advanced
+  sourceType  String   @default("manual") // manual | notes | circular | guide
+  tags        String?  // JSON array of tags for search
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([manual])
+  @@index([chapter])
+  @@index([topic])
+  @@index([sourceType])
+  @@index([createdAt])
+}
+
+// ============================================================================
 // CALCULATOR CONFIGURATIONS (Postal savings & insurance schemes)
 // ============================================================================
 

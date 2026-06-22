@@ -75,12 +75,57 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // ─── RAG: Query knowledge memory for relevant context ───
+    let memoryContext = "";
+    let memorySources: string[] = [];
+    try {
+      const { db } = await import("@/lib/db");
+      // Extract meaningful keywords (length > 3)
+      const keywords = message.toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length > 3)
+        .slice(0, 5);
+
+      if (keywords.length > 0) {
+        // Build OR conditions for each keyword
+        const conditions = keywords.flatMap((kw) => [
+          { content: { contains: kw } },
+          { topic: { contains: kw } },
+          { summary: { contains: kw } },
+        ]);
+
+        const memoryResults = await db.knowledgeMemory.findMany({
+          where: { OR: conditions },
+          take: 3,
+          orderBy: { createdAt: "desc" },
+          select: { manual: true, chapter: true, topic: true, content: true, summary: true, ruleNumber: true },
+        });
+
+        if (memoryResults.length > 0) {
+          memoryContext = "\n\n=== RETRIEVED FROM KNOWLEDGE MEMORY ===\n";
+          memoryResults.forEach((r, i) => {
+            const excerpt = r.content.substring(0, 500);
+            memoryContext += `\n[Source ${i + 1}: ${r.manual} — ${r.topic}]\n${excerpt}...\n`;
+            memorySources.push(`${r.manual} — ${r.topic}${r.ruleNumber ? ` (${r.ruleNumber})` : ""}`);
+          });
+          memoryContext += "=== END KNOWLEDGE MEMORY ===\n";
+        }
+      }
+    } catch (e) {
+      // If DB not seeded yet, continue without memory context
+      console.log("[DAK Mitra] Knowledge memory not available, using system prompt only");
+    }
+
     const zai = await ZAI.create();
 
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused, EMPLOYEE needs operational, TRAINER needs pedagogical, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
+    const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
+      (memoryContext ? `\n\nYou have access to the following retrieved knowledge from the backend memory. Use this information to answer the user's question with accurate, source-cited responses:${memoryContext}` : "");
+
     const messages = [
-      { role: "system", content: SYSTEM_PROMPT + "\n\n" + roleContext },
+      { role: "system", content: systemContent },
       ...history.slice(-10).map((h: { role: string; content: string }) => ({
         role: h.role,
         content: h.content,
@@ -117,6 +162,7 @@ export async function POST(req: NextRequest) {
       role: "assistant",
       actionType,
       ts: Date.now(),
+      memorySources: memorySources.length > 0 ? memorySources : undefined,
     });
   } catch (error) {
     console.error("[DAK Mitra API] Error:", error);
