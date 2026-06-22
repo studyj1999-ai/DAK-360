@@ -11,34 +11,23 @@ import {
   Network,
   Shield,
   ArrowRight,
-  TrendingUp,
   BookOpen,
   Trophy,
-  Sparkles,
-  Mail,
-  Calendar,
-  CheckCircle2,
-  Bell,
   Package,
-  User,
   ShieldCheck,
-  Settings,
+  Calculator,
+  User,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  roleProfiles,
-  platformStats,
-  notifications,
-  type UserRole,
-} from "@/data/dakOSData";
+import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
 type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "calculators" | "graph"
   | "products" | "financial" | "advisory" | "claims"
-  | "settings" | "github" | "admin";
+  | "calendar" | "settings" | "github" | "admin";
 
 interface Props {
   role: UserRole;
@@ -52,155 +41,64 @@ interface Props {
 export default function DashboardHome({ role, onNavigate }: Props) {
   const profile = roleProfiles.find((r) => r.id === role)!;
 
-  const roleCards: Record<UserRole, Array<{ id: SectionId; label: string; desc: string; icon: any; color: string }>> = {
+  // Compact role-specific navigation - no oversized cards
+  const roleNav: Record<UserRole, Array<{ id: SectionId; label: string; desc: string; icon: any }>> = {
     ASPIRANT: [
-      { id: "exam", label: "Exam Intelligence", desc: "PYQs, mock tests, 8 exams, study materials", icon: GraduationCap, color: "from-red-500 to-orange-500" },
-      { id: "learning", label: "Learning Engine", desc: "Study planner, flashcards, AI tutor", icon: Brain, color: "from-orange-500 to-amber-500" },
-      { id: "assistant", label: "DAK Assistant", desc: "AI-powered exam queries", icon: Bot, color: "from-amber-500 to-yellow-500" },
-      { id: "analytics", label: "Analytics", desc: "Performance tracking", icon: BarChart3, color: "from-rose-500 to-red-500" },
+      { id: "exam", label: "Digital Academy", desc: "Study chapters, PYQs, mock tests", icon: GraduationCap },
+      { id: "learning", label: "Learning Engine", desc: "Plans, flashcards, AI tutor", icon: Brain },
+      { id: "assistant", label: "DAK Assistant", desc: "Ask any postal question", icon: Bot },
+      { id: "analytics", label: "Performance", desc: "Track your progress", icon: BarChart3 },
     ],
     EMPLOYEE: [
-      { id: "knowledge", label: "Knowledge Engine", desc: "Search rules, manuals, SOPs", icon: Search, color: "from-orange-500 to-red-500" },
-      { id: "circulars", label: "Circular Intelligence", desc: "Latest circulars & impact analysis", icon: FileStack, color: "from-red-500 to-rose-500" },
-      { id: "products", label: "Products & Services", desc: "12 products with full details", icon: Package, color: "from-amber-500 to-orange-500" },
-      { id: "claims", label: "Claim Intelligence", desc: "Claim procedures & validation", icon: ShieldCheck, color: "from-yellow-500 to-amber-500" },
+      { id: "knowledge", label: "Knowledge Engine", desc: "Search rules & manuals", icon: Search },
+      { id: "products", label: "Products & Services", desc: "12 products, full details", icon: Package },
+      { id: "advisory", label: "Smart Advisor", desc: "Recommend schemes to customers", icon: User },
+      { id: "claims", label: "Claim Intelligence", desc: "Claim procedures & validation", icon: ShieldCheck },
     ],
     TRAINER: [
-      { id: "exam", label: "Manage Questions", desc: "Create MCQs, mock tests", icon: GraduationCap, color: "from-orange-500 to-red-500" },
-      { id: "learning", label: "Learning Content", desc: "Study plans, flashcards", icon: Brain, color: "from-red-500 to-rose-500" },
-      { id: "analytics", label: "Learner Analytics", desc: "Track performance", icon: BarChart3, color: "from-amber-500 to-orange-500" },
-      { id: "assistant", label: "Content Assistant", desc: "AI question generation", icon: Bot, color: "from-yellow-500 to-amber-500" },
+      { id: "exam", label: "Question Bank", desc: "Create MCQs, manage mock tests", icon: GraduationCap },
+      { id: "learning", label: "Learning Content", desc: "Study plans & flashcards", icon: Brain },
+      { id: "analytics", label: "Learner Analytics", desc: "Track student performance", icon: BarChart3 },
+      { id: "assistant", label: "Content Assistant", desc: "AI question generation", icon: Bot },
     ],
     ADMINISTRATOR: [
-      { id: "admin", label: "Control Center", desc: "Users, roles, audit logs", icon: Shield, color: "from-red-600 to-rose-700" },
-      { id: "analytics", label: "Platform Analytics", desc: "Usage, trends, health", icon: BarChart3, color: "from-orange-600 to-red-600" },
-      { id: "circulars", label: "Circular Governance", desc: "Approve, publish, track", icon: FileStack, color: "from-amber-600 to-orange-600" },
-      { id: "knowledge", label: "Knowledge Oversight", desc: "Manuals, rules, citations", icon: Search, color: "from-rose-600 to-red-700" },
+      { id: "admin", label: "Control Center", desc: "Users, roles, audit logs", icon: Shield },
+      { id: "analytics", label: "Platform Analytics", desc: "Usage & system health", icon: BarChart3 },
+      { id: "circulars", label: "Circular Governance", desc: "Approve, publish, track", icon: FileStack },
+      { id: "knowledge", label: "Knowledge Oversight", desc: "Manuals & citations", icon: Search },
     ],
     KNOWLEDGE_MANAGER: [
-      { id: "circulars", label: "Circular Intake", desc: "Upload PDFs, AI-extract", icon: FileStack, color: "from-red-500 to-orange-500" },
-      { id: "knowledge", label: "Manual Curation", desc: "Manage manuals, sections", icon: Search, color: "from-orange-500 to-amber-500" },
-      { id: "graph", label: "Knowledge Graph", desc: "Visualize connections", icon: Network, color: "from-amber-500 to-yellow-500" },
-      { id: "assistant", label: "DAK Assistant", desc: "Summaries, change detection", icon: Bot, color: "from-rose-500 to-red-500" },
+      { id: "circulars", label: "Circular Intake", desc: "Upload PDFs, AI-extract", icon: FileStack },
+      { id: "knowledge", label: "Manual Curation", desc: "Manage manuals & sections", icon: Search },
+      { id: "graph", label: "Knowledge Graph", desc: "Visualize connections", icon: Network },
+      { id: "assistant", label: "DAK Assistant", desc: "Summaries & change detection", icon: Bot },
     ],
     SUPER_ADMIN: [
-      { id: "admin", label: "Super Admin", desc: "Full system control", icon: Shield, color: "from-red-700 to-rose-900" },
-      { id: "analytics", label: "Master Analytics", desc: "All circles, system health", icon: BarChart3, color: "from-orange-700 to-red-700" },
-      { id: "graph", label: "Knowledge Graph", desc: "Full institutional memory", icon: Network, color: "from-amber-600 to-orange-700" },
-      { id: "knowledge", label: "Knowledge Engine", desc: "Full corpus search", icon: Search, color: "from-rose-700 to-red-800" },
+      { id: "admin", label: "Super Admin", desc: "Full system control", icon: Shield },
+      { id: "analytics", label: "Master Analytics", desc: "All circles, system health", icon: BarChart3 },
+      { id: "graph", label: "Knowledge Graph", desc: "Full institutional memory", icon: Network },
+      { id: "knowledge", label: "Knowledge Engine", desc: "Full corpus search", icon: Search },
     ],
   };
 
-  const cards = roleCards[role];
-
-  const heroStats: Record<UserRole, Array<{ label: string; value: string; icon: any; color: string }>> = {
-    ASPIRANT: [
-      { label: "Questions", value: "60", icon: Trophy, color: "text-orange-600" },
-      { label: "Exams", value: "8", icon: GraduationCap, color: "text-red-600" },
-      { label: "Flashcards", value: "30", icon: Brain, color: "text-amber-600" },
-      { label: "Study Notes", value: "4", icon: BookOpen, color: "text-yellow-600" },
-    ],
-    EMPLOYEE: [
-      { label: "Products", value: "12", icon: Package, color: "text-orange-600" },
-      { label: "Manuals", value: "12", icon: BookOpen, color: "text-red-600" },
-      { label: "Claim Procedures", value: "15", icon: ShieldCheck, color: "text-amber-600" },
-      { label: "Circulars", value: "7", icon: FileStack, color: "text-yellow-600" },
-    ],
-    TRAINER: [
-      { label: "Questions", value: "60", icon: Trophy, color: "text-orange-600" },
-      { label: "Mock Tests", value: "Unlimited", icon: Brain, color: "text-red-600" },
-      { label: "Study Materials", value: "4", icon: BookOpen, color: "text-amber-600" },
-      { label: "Flashcards", value: "30", icon: Brain, color: "text-yellow-600" },
-    ],
-    ADMINISTRATOR: [
-      { label: "Total Users", value: "12,450", icon: TrendingUp, color: "text-orange-600" },
-      { label: "Active Today", value: "8,932", icon: TrendingUp, color: "text-red-600" },
-      { label: "Content Items", value: "1,200+", icon: FileStack, color: "text-amber-600" },
-      { label: "AI Queries", value: "3,421", icon: Bot, color: "text-yellow-600" },
-    ],
-    KNOWLEDGE_MANAGER: [
-      { label: "Circulars", value: "127", icon: FileStack, color: "text-orange-600" },
-      { label: "Manuals", value: "12", icon: BookOpen, color: "text-red-600" },
-      { label: "Graph Nodes", value: "58", icon: Network, color: "text-amber-600" },
-      { label: "Graph Edges", value: "55", icon: Network, color: "text-yellow-600" },
-    ],
-    SUPER_ADMIN: [
-      { label: "Users", value: "12,450", icon: TrendingUp, color: "text-orange-600" },
-      { label: "Uptime", value: "99.97%", icon: CheckCircle2, color: "text-green-600" },
-      { label: "API Latency", value: "142ms", icon: TrendingUp, color: "text-amber-600" },
-      { label: "Data Models", value: "21", icon: Network, color: "text-yellow-600" },
-    ],
-  };
-
-  const stats = heroStats[role];
+  const nav = roleNav[role];
 
   return (
-    <div className="space-y-3">
-      {/* Professional Hero Banner */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="relative overflow-hidden rounded-xl dak-gradient text-white shadow-lg shadow-primary/30"
-      >
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-yellow-300 blur-3xl" />
-        </div>
-        <div className="relative p-4 md:p-6">
-          <div className="flex items-center gap-2 mb-2 flex-wrap">
-            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
-              {profile.label} Mode
-            </Badge>
-            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
-              v1.0
-            </Badge>
-          </div>
-          <h1 className="text-xl md:text-2xl font-extrabold leading-tight mb-1">
-            The Digital Brain of India Post
-          </h1>
-          <p className="text-white/70 text-xs">
-            Learn. Search. Prepare. Serve.
-          </p>
-          <div className="flex flex-wrap gap-1.5 mt-3">
-            {profile.capabilities.slice(0, 5).map((cap) => (
-              <span key={cap} className="text-[10px] bg-white/15 backdrop-blur px-2 py-0.5 rounded-full border border-white/20">
-                {cap}
-              </span>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Stats Row — compact */}
-      <div className="grid grid-cols-4 gap-2">
-        {stats.map((stat, i) => {
-          const Icon = stat.icon;
-          return (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.03 }}
-            >
-              <Card className="p-2 dak-card-hover">
-                <div className="flex items-center gap-1.5">
-                  <div className={`h-6 w-6 rounded bg-muted/40 flex items-center justify-center ${stat.color} flex-shrink-0`}>
-                    <Icon className="h-3 w-3" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold leading-tight">{stat.value}</div>
-                    <div className="text-[8px] uppercase tracking-wide text-muted-foreground truncate">{stat.label}</div>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-          );
-        })}
+    <div className="space-y-4">
+      {/* Single-line tagline header (per user requirement) */}
+      <div>
+        <h1 className="text-xl md:text-2xl font-bold tracking-tight">
+          The Digital Brain of India Post
+        </h1>
+        <p className="text-xs text-muted-foreground mt-1">
+          Learn. Search. Prepare. Serve. — {profile.label} mode
+        </p>
       </div>
 
-      {/* Quick Actions — compact */}
+      {/* Quick Navigation - compact grid */}
       <div>
         <h2 className="text-xs font-bold mb-2 uppercase tracking-wide text-muted-foreground">
-          {role === "ASPIRANT" && "Continue Learning"}
+          {role === "ASPIRANT" && "Start Learning"}
           {role === "EMPLOYEE" && "Daily Productivity"}
           {role === "TRAINER" && "Trainer Toolkit"}
           {role === "ADMINISTRATOR" && "Admin Actions"}
@@ -208,25 +106,26 @@ export default function DashboardHome({ role, onNavigate }: Props) {
           {role === "SUPER_ADMIN" && "Super Admin Tools"}
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          {cards.map((card, i) => {
-            const Icon = card.icon;
+          {nav.map((item, i) => {
+            const Icon = item.icon;
             return (
               <motion.button
-                key={card.id}
-                initial={{ opacity: 0, y: 6 }}
+                key={item.id}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.03 }}
-                onClick={() => onNavigate(card.id)}
+                onClick={() => onNavigate(item.id)}
                 className="group text-left"
               >
-                <Card className="p-2.5 h-full dak-card-hover border-border hover:border-primary/40 relative overflow-hidden">
+                <Card className="p-3 h-full dak-card-hover border-border hover:border-primary/40">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <div className={`h-7 w-7 rounded-md bg-gradient-to-br ${card.color} flex items-center justify-center flex-shrink-0`}>
-                      <Icon className="h-3.5 w-3.5 text-white" />
+                    <div className="h-7 w-7 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
+                      <Icon className="h-3.5 w-3.5 text-primary" />
                     </div>
-                    <h3 className="font-bold text-xs leading-tight">{card.label}</h3>
+                    <h3 className="font-bold text-xs leading-tight">{item.label}</h3>
+                    <ArrowRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity ml-auto" />
                   </div>
-                  <p className="text-[10px] text-muted-foreground line-clamp-1">{card.desc}</p>
+                  <p className="text-[10px] text-muted-foreground line-clamp-2">{item.desc}</p>
                 </Card>
               </motion.button>
             );
@@ -234,61 +133,69 @@ export default function DashboardHome({ role, onNavigate }: Props) {
         </div>
       </div>
 
-      {/* Platform Stats — single row, compact */}
-      <Card className="p-2">
-        <div className="flex items-center gap-3 flex-wrap">
+      {/* Secondary quick links */}
+      <div>
+        <h2 className="text-xs font-bold mb-2 uppercase tracking-wide text-muted-foreground">
+          All Modules
+        </h2>
+        <div className="flex items-center gap-1.5 flex-wrap">
           {[
-            { label: "Exams", value: platformStats.exams, icon: GraduationCap },
-            { label: "Questions", value: platformStats.questions, icon: Trophy },
-            { label: "Manuals", value: platformStats.manuals, icon: BookOpen },
-            { label: "Products", value: 12, icon: Package },
-            { label: "Graph", value: platformStats.graphNodes, icon: Network },
-          ].map((s) => {
-            const Icon = s.icon;
+            { id: "assistant" as SectionId, label: "DAK Assistant", icon: Bot },
+            { id: "knowledge" as SectionId, label: "Knowledge", icon: Search },
+            { id: "exam" as SectionId, label: "Academy", icon: GraduationCap },
+            { id: "learning" as SectionId, label: "Learning", icon: Brain },
+            { id: "circulars" as SectionId, label: "Circulars", icon: FileStack },
+            { id: "products" as SectionId, label: "Products", icon: Package },
+            { id: "advisory" as SectionId, label: "Advisor", icon: User },
+            { id: "financial" as SectionId, label: "Financial", icon: Calculator },
+            { id: "claims" as SectionId, label: "Claims", icon: ShieldCheck },
+            { id: "graph" as SectionId, label: "Graph", icon: Network },
+            { id: "analytics" as SectionId, label: "Analytics", icon: BarChart3 },
+            { id: "admin" as SectionId, label: "Admin", icon: Shield },
+          ].map((m) => {
+            const Icon = m.icon;
             return (
-              <div key={s.label} className="flex items-center gap-1">
-                <Icon className="h-3 w-3 text-primary" />
-                <span className="text-xs font-bold">{s.value}</span>
-                <span className="text-[8px] text-muted-foreground uppercase">{s.label}</span>
-              </div>
+              <button
+                key={m.id}
+                onClick={() => onNavigate(m.id)}
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-muted/50 hover:bg-primary/10 hover:text-primary text-xs font-medium transition-colors"
+              >
+                <Icon className="h-3 w-3" />
+                {m.label}
+              </button>
             );
           })}
         </div>
-      </Card>
+      </div>
 
-      {/* Recommended Action */}
+      {/* Recommended next action - single line */}
       <Card className="p-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-amber-200 dark:border-amber-900">
-        <div className="flex items-start gap-2">
-          <div className="h-8 w-8 rounded-md bg-amber-100 dark:bg-amber-950/50 flex items-center justify-center flex-shrink-0">
-            <Calendar className="h-4 w-4 text-amber-600" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <Badge variant="outline" className="mb-1 border-amber-300 text-amber-700 dark:text-amber-300 text-[9px] py-0">
-              Recommended
-            </Badge>
-            <p className="text-xs leading-relaxed">
-              {role === "ASPIRANT" && <><strong>Take a mock test</strong> — 10 MCQs on PO Guide Part I. Test your preparation level.</>}
-              {role === "EMPLOYEE" && <><strong>Read SB Order 09/2026</strong> — Q1 FY27 interest rate revision. RD 6.8%, MIS 7.5%.</>}
-              {role === "TRAINER" && <><strong>Review pending questions</strong> awaiting approval. Use AI to generate explanations.</>}
-              {role === "ADMINISTRATOR" && <><strong>Audit log review</strong> — 5 critical actions logged today.</>}
-              {role === "KNOWLEDGE_MANAGER" && <><strong>8 circulars pending</strong> metadata extraction & rule-linking.</>}
-              {role === "SUPER_ADMIN" && <><strong>System health check</strong> — API latency 142ms. All systems operational.</>}
-            </p>
-            <Button
-              size="sm"
-              variant="outline"
-              className="mt-1.5 h-6 text-[10px]"
-              onClick={() => onNavigate(
-                role === "ASPIRANT" ? "exam" :
-                role === "EMPLOYEE" ? "circulars" :
-                role === "TRAINER" ? "exam" :
-                role === "ADMINISTRATOR" ? "admin" :
-                role === "KNOWLEDGE_MANAGER" ? "circulars" : "analytics"
-              )}
-            >
-              Go <ArrowRight className="h-2.5 w-2.5 ml-0.5" />
-            </Button>
-          </div>
+        <div className="flex items-center gap-2">
+          <Badge variant="outline" className="border-amber-300 text-amber-700 dark:text-amber-300 text-[9px] py-0 flex-shrink-0">
+            Recommended
+          </Badge>
+          <p className="text-xs flex-1">
+            {role === "ASPIRANT" && <>Start with <strong>Digital Academy</strong> — read the first chapter on Organization of the Department</>}
+            {role === "EMPLOYEE" && <>Use <strong>Smart Advisor</strong> to recommend schemes to walk-in customers — just enter DOB and amount</>}
+            {role === "TRAINER" && <>Review <strong>pending questions</strong> awaiting approval</>}
+            {role === "ADMINISTRATOR" && <>5 critical admin actions <strong>logged today</strong> — review audit trail</>}
+            {role === "KNOWLEDGE_MANAGER" && <>8 circulars <strong>pending metadata extraction</strong></>}
+            {role === "SUPER_ADMIN" && <>System health check — API latency 142ms, all systems operational</>}
+          </p>
+          <Button
+            size="sm"
+            variant="outline"
+            className="h-6 text-[10px] flex-shrink-0"
+            onClick={() => onNavigate(
+              role === "ASPIRANT" ? "exam" :
+              role === "EMPLOYEE" ? "advisory" :
+              role === "TRAINER" ? "exam" :
+              role === "ADMINISTRATOR" ? "admin" :
+              role === "KNOWLEDGE_MANAGER" ? "circulars" : "analytics"
+            )}
+          >
+            Go <ArrowRight className="h-2.5 w-2.5 ml-0.5" />
+          </Button>
         </div>
       </Card>
     </div>

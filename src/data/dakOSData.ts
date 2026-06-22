@@ -2590,58 +2590,214 @@ export interface Notification {
   id: string;
   title: string;
   body: string;
-  category: "exam" | "circular" | "training" | "system" | "announcement";
+  category: "latest" | "recruitment" | "department_order" | "circle" | "archive";
   priority: "low" | "normal" | "high" | "critical";
   publishedAt: string;
   audience: "all" | "employees" | "aspirants";
+  source?: string;
+  circle?: string;
+  url?: string;
 }
 
 export const notifications: Notification[] = [
+  // LATEST (last 30 days)
   {
-    id: "n-1",
-    title: "IP Exam 2026 notification released",
-    body: "Departmental exam for Inspector of Posts 2026 — applications open from 1 July 2026. Last date: 31 July 2026. Exam: September 2026.",
-    category: "exam",
-    priority: "high",
-    publishedAt: "2026-05-15",
-    audience: "employees",
-  },
-  {
-    id: "n-2",
-    title: "SB Order 17/2025 — Interest rate revision Q1 FY27",
-    body: "New small savings interest rates effective 1 July 2025. SSY revised to 8.3%. All CBS to be updated by 30 June EOD.",
-    category: "circular",
-    priority: "critical",
-    publishedAt: "2026-03-31",
-    audience: "employees",
-  },
-  {
-    id: "n-3",
-    title: "PA/SA Recruitment 2026 results declared",
-    body: "Results for PA/SA 2025 recruitment declared. 1,247 candidates selected across 17 circles. Check India Post website.",
-    category: "exam",
-    priority: "high",
-    publishedAt: "2026-04-20",
-    audience: "aspirants",
-  },
-  {
-    id: "n-4",
-    title: "DARPAN 2.0 Phase 5 — AI-powered mail tracking",
-    body: "Phase 5 expands to remaining 30,000 BOs with AI-powered mail tracking, voice-assisted transactions, and offline UPI payments.",
-    category: "training",
-    priority: "normal",
-    publishedAt: "2026-02-15",
-    audience: "employees",
-  },
-  {
-    id: "n-5",
+    id: "n-latest-1",
     title: "LDCE PASA 2026 — Karnataka Circle notification released",
-    body: "Notification No. RE/1-12/2026 dated 11-05-2026 issued by CPMG Karnataka Circle. Exam on 21-06-2026 (Sunday). Last date for applications: 29-05-2026. Eligibility: Postman / Mail Guard / MTS / GDS with requisite service. Confirms Postman + Mail Guard combined examination (Annexure B) and shared Paper I with MTS (Annexure A).",
-    category: "exam",
+    body: "Notification No. RE/1-12/2026 dated 11-05-2026 issued by CPMG Karnataka Circle. Exam on 21-06-2026 (Sunday). Last date for applications: 29-05-2026. Eligibility: Postman/Mail Guard/MTS/GDS with requisite service.",
+    category: "latest",
     priority: "critical",
     publishedAt: "2026-05-11",
     audience: "employees",
+    source: "CPMG Karnataka Circle",
+    circle: "Karnataka",
   },
+  {
+    id: "n-latest-2",
+    title: "SB Order 17/2025 — Interest rate revision Q1 FY27",
+    body: "New small savings interest rates effective 1 July 2025. SSY revised to 8.3%, SCSS 8.2%, NSC 7.7%. All CBS to be updated by 30 June EOD.",
+    category: "latest",
+    priority: "critical",
+    publishedAt: "2026-03-31",
+    audience: "employees",
+    source: "Directorate SB Section",
+  },
+  {
+    id: "n-latest-3",
+    title: "Q1 FY27 Quarterly Interest Rate Revision",
+    body: "All post offices to update CBS/Finacle with new rates effective 1 July. SB: 2.5%, RD: 6.7%, TD 2yr: 7.0%, MIS: 7.4%, SCSS: 8.2%, PPF: 7.1%, NSC: 7.7%, KVP: 7.5%, SSA: 8.3%.",
+    category: "latest",
+    priority: "high",
+    publishedAt: "2026-06-15",
+    audience: "employees",
+    source: "Directorate",
+  },
+  // RECRUITMENT
+  {
+    id: "n-recruit-1",
+    title: "IP Exam 2026 notification released",
+    body: "Departmental exam for Inspector of Posts 2026 — applications open from 1 July 2026. Last date: 31 July 2026. Exam: September 2026.",
+    category: "recruitment",
+    priority: "high",
+    publishedAt: "2026-05-15",
+    audience: "employees",
+    source: "DE Section, Directorate",
+  },
+  {
+    id: "n-recruit-2",
+    title: "PA/SA Recruitment 2026 results declared",
+    body: "Results for PA/SA 2025 recruitment declared. 1,247 candidates selected across 17 circles. Check India Post website.",
+    category: "recruitment",
+    priority: "high",
+    publishedAt: "2026-04-20",
+    audience: "aspirants",
+    source: "Recruitment Cell",
+  },
+  {
+    id: "n-recruit-3",
+    title: "MTS Recruitment 2026 — applications open",
+    body: "Direct recruitment for MTS in 17 circles. Total vacancies: 4,885. Last date: 15 August 2026. Application fee: ₹100. Age limit: 18-25 years (relaxation as per rules).",
+    category: "recruitment",
+    priority: "high",
+    publishedAt: "2026-06-01",
+    audience: "aspirants",
+    source: "DE Section, Directorate",
+  },
+  {
+    id: "n-recruit-4",
+    title: "GDS Recruitment 2026 — Cycle 4 notification",
+    body: "Gramin Dak Sevak recruitment notification for 21,213 vacancies across all circles. Online application portal opens 1 June 2026.",
+    category: "recruitment",
+    priority: "high",
+    publishedAt: "2026-05-25",
+    audience: "aspirants",
+    source: "GDS Online Engagement Portal",
+  },
+  // DEPARTMENT ORDERS
+  {
+    id: "n-order-1",
+    title: "DARPAN 2.0 Phase 5 — AI-powered mail tracking",
+    body: "Phase 5 expands to remaining 30,000 BOs with AI-powered mail tracking, voice-assisted transactions, and offline UPI payments.",
+    category: "department_order",
+    priority: "normal",
+    publishedAt: "2026-02-15",
+    audience: "employees",
+    source: "IT Modernization Division",
+  },
+  {
+    id: "n-order-2",
+    title: "Transfer & Posting Policy Amendment 2026",
+    body: "Order No. 9-23/2026-SPB-II — Amendments to existing transfer policy. Hard station tenure reduced from 5 to 3 years. Effective immediately.",
+    category: "department_order",
+    priority: "high",
+    publishedAt: "2026-06-08",
+    audience: "employees",
+    source: "SPB-II Section, Directorate",
+  },
+  {
+    id: "n-order-3",
+    title: "Annual Property Return — Last date 31 July 2026",
+    body: "All Group A, B, C officials to file Annual Property Return for FY 2025-26 by 31 July 2026. Online submission via HRMS portal mandatory.",
+    category: "department_order",
+    priority: "high",
+    publishedAt: "2026-06-10",
+    audience: "employees",
+    source: "Vigilance Section",
+  },
+  {
+    id: "n-order-4",
+    title: "PLI/RPLI New Policy Launch — Whole Life Assurance Plus",
+    body: "New policy variant WLA-Plus launched effective 1 June 2026. Enhanced sum assured up to ₹15 lakh. Agent commission revised.",
+    category: "department_order",
+    priority: "normal",
+    publishedAt: "2026-05-28",
+    audience: "employees",
+    source: "PLI Directorate",
+  },
+  // CIRCLE NOTIFICATIONS
+  {
+    id: "n-circle-1",
+    title: "Maharashtra Circle — Local Body Holiday List 2026",
+    body: "CPMG Maharashtra has notified additional local holidays for specific districts. Srinagar (Pune): 28 Aug (Ganesh Chaturthi). Nagpur: 14 Oct (Dussehra). Verify circle office circular.",
+    category: "circle",
+    priority: "normal",
+    publishedAt: "2026-06-12",
+    audience: "employees",
+    source: "CPMG Maharashtra",
+    circle: "Maharashtra",
+  },
+  {
+    id: "n-circle-2",
+    title: "Kerala Circle — Cyclone Warning Protocol Activated",
+    body: "All post offices in coastal Kerala (Trivandrum, Kollam, Alappuzha, Ernakulam) to follow monsoon emergency protocol. Mail dispatch suspended during Red Alert.",
+    category: "circle",
+    priority: "critical",
+    publishedAt: "2026-06-18",
+    audience: "employees",
+    source: "CPMG Kerala",
+    circle: "Kerala",
+  },
+  {
+    id: "n-circle-3",
+    title: "Delhi Circle — New POSB Cash Limit Revised",
+    body: "Single transaction cash limit at HO counters raised to ₹2,00,000. SPM/ASPM authorized to approve transactions up to ₹50,000.",
+    category: "circle",
+    priority: "normal",
+    publishedAt: "2026-06-05",
+    audience: "employees",
+    source: "CPMG Delhi",
+    circle: "Delhi",
+  },
+  // ARCHIVES (older)
+  {
+    id: "n-arch-1",
+    title: "SB Order 09/2026 — Interest rate revision Q4 FY26",
+    body: "Earlier revision effective 1 April 2026. SSY was 8.2% (now 8.3%). SCSS was 8.1% (now 8.2%). For historical records.",
+    category: "archive",
+    priority: "low",
+    publishedAt: "2026-03-15",
+    audience: "employees",
+    source: "Directorate SB Section",
+  },
+  {
+    id: "n-arch-2",
+    title: "PO Guide Part I — Updated Edition Released 2025",
+    body: "Latest edition (2025) of Post Office Guide Part I released. All officials to update their copies. Available on India Post website.",
+    category: "archive",
+    priority: "low",
+    publishedAt: "2025-12-01",
+    audience: "employees",
+    source: "Publications Division",
+  },
+  {
+    id: "n-arch-3",
+    title: "Foundation Day — 1 October 2025 (170 years of India Post)",
+    body: "India Post celebrated 170 years of service on 1 October 2025. Special cancellations issued. CPMG addresses to staff across circles.",
+    category: "archive",
+    priority: "low",
+    publishedAt: "2025-10-01",
+    audience: "all",
+    source: "Directorate",
+  },
+];
+
+// Helper: notifications sorted newest first
+export const sortedNotifications = [...notifications].sort(
+  (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+);
+
+// Helper: filter by category
+export function getNotificationsByCategory(cat: Notification["category"]): Notification[] {
+  return sortedNotifications.filter((n) => n.category === cat);
+}
+
+// Helper: category metadata
+export const notificationCategories: Array<{ id: Notification["category"]; label: string; description: string }> = [
+  { id: "latest", label: "Latest Notifications", description: "Last 30 days · critical updates" },
+  { id: "recruitment", label: "Recruitment Notifications", description: "Exam notifications & results" },
+  { id: "department_order", label: "Department Orders", description: "Policy & procedural orders" },
+  { id: "circle", label: "Circle Notifications", description: "Circle-specific updates" },
+  { id: "archive", label: "Archives", description: "Historical records" },
 ];
 
 // ============================================================================

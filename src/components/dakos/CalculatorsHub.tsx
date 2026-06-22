@@ -98,12 +98,18 @@ export default function CalculatorsHub() {
 
 function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" | "RPLI"> }) {
   const scheme = schemes.find((s) => s.code === schemeCode) as SchemeConfig;
-  const [principal, setPrincipal] = useState(scheme?.minAmount > 0 ? scheme.minAmount : 1000);
+  // Use empty string state to avoid forced 0 prefix bug
+  const [principalStr, setPrincipalStr] = useState<string>(String(scheme?.minAmount > 0 ? scheme.minAmount : 1000));
+  const [monthlyDepositStr, setMonthlyDepositStr] = useState<string>(scheme?.code === "RD" ? "1000" : "0");
   const [months, setMonths] = useState(scheme?.minTenureMonths > 0 ? scheme.minTenureMonths : 12);
-  const [monthlyDeposit, setMonthlyDeposit] = useState(scheme?.code === "RD" ? 1000 : 0);
+
+  const principal = parseInt(principalStr) || 0;
+  const monthlyDeposit = parseInt(monthlyDepositStr) || 0;
 
   const result = useMemo(() => {
     if (!scheme) return null;
+    if (scheme.code === "RD" && monthlyDeposit <= 0) return null;
+    if (scheme.code !== "RD" && principal <= 0) return null;
     const rate = scheme.interestRate / 100;
     let maturityValue = 0;
     let interestEarned = 0;
@@ -171,7 +177,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
     };
   }, [scheme, principal, months, monthlyDeposit]);
 
-  if (!scheme || !result) return null;
+  if (!scheme) return null;
 
   return (
     <Card className="p-5">
@@ -196,8 +202,14 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               <Label className="text-xs">Monthly Deposit (₹)</Label>
               <Input
                 type="number"
-                value={monthlyDeposit}
-                onChange={(e) => setMonthlyDeposit(Math.max(scheme.minAmount, parseInt(e.target.value) || 0))}
+                inputMode="numeric"
+                placeholder="Enter amount"
+                value={monthlyDepositStr}
+                onChange={(e) => {
+                  // Allow empty string, no forced 0
+                  const v = e.target.value.replace(/[^0-9]/g, "");
+                  setMonthlyDepositStr(v);
+                }}
                 className="mt-1"
               />
               <p className="text-[10px] text-muted-foreground mt-0.5">Min: ₹{scheme.minAmount}/month</p>
@@ -207,8 +219,14 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               <Label className="text-xs">Principal / Deposit Amount (₹)</Label>
               <Input
                 type="number"
-                value={principal}
-                onChange={(e) => setPrincipal(Math.max(scheme.minAmount, parseInt(e.target.value) || 0))}
+                inputMode="numeric"
+                placeholder="Enter amount"
+                value={principalStr}
+                onChange={(e) => {
+                  // Allow empty string, no forced 0
+                  const v = e.target.value.replace(/[^0-9]/g, "");
+                  setPrincipalStr(v);
+                }}
                 className="mt-1"
               />
               <p className="text-[10px] text-muted-foreground mt-0.5">
@@ -249,6 +267,15 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
 
         {/* Results */}
         <div className="space-y-3">
+          {(!result || (scheme.code === "RD" ? monthlyDeposit <= 0 : principal <= 0)) && (
+            <div className="p-6 rounded-lg bg-muted/40 border border-dashed border-border text-center">
+              <p className="text-xs text-muted-foreground">
+                Enter an amount above to see maturity value, interest earned, and visual breakdown.
+              </p>
+            </div>
+          )}
+          {result && (
+            <>
           <div className="p-4 rounded-lg dak-gradient text-white">
             <div className="text-[10px] uppercase font-bold text-white/70 mb-1">
               {scheme.code === "MIS" || scheme.code === "SCSS" ? "Principal (returned at maturity)" : "Maturity Value"}
@@ -300,6 +327,8 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded bg-green-500" /> Interest</span>
             </div>
           </div>
+            </>
+          )}
         </div>
       </div>
     </Card>
@@ -308,16 +337,17 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
 
 function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
   const [ageBand, setAgeBand] = useState(pliRateTable[1].ageBand);
-  const [sumAssured, setSumAssured] = useState(100000);
+  const [sumAssuredStr, setSumAssuredStr] = useState<string>("100000");
   const [policyType, setPolicyType] = useState<"WLA" | "EA" | "AEA">("EA");
 
+  const sumAssured = parseInt(sumAssuredStr) || 0;
   const rate = pliRateTable.find((r) => r.ageBand === ageBand) || pliRateTable[0];
   const isRPLI = type === "RPLI";
   // RPLI rates ~ 5% higher
   const baseRate = isRPLI ? rate[policyType] * 1.05 : rate[policyType];
-  const annualPremium = Math.round((sumAssured / 1000) * baseRate);
+  const annualPremium = sumAssured > 0 ? Math.round((sumAssured / 1000) * baseRate) : 0;
   const bonusRate = isRPLI ? 70 : 75; // per 1000 SA per year (EA example)
-  const bonusAtMaturity = Math.round((sumAssured / 1000) * bonusRate * 20); // 20-yr EA policy
+  const bonusAtMaturity = sumAssured > 0 ? Math.round((sumAssured / 1000) * bonusRate * 20) : 0; // 20-yr EA policy
   const maturityValue = sumAssured + bonusAtMaturity;
 
   return (
@@ -373,10 +403,15 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
             <Label className="text-xs">Sum Assured (₹)</Label>
             <Input
               type="number"
-              value={sumAssured}
-              onChange={(e) => setSumAssured(Math.max(10000, parseInt(e.target.value) || 0))}
+              inputMode="numeric"
+              placeholder="Enter sum assured"
+              value={sumAssuredStr}
+              onChange={(e) => {
+                // Allow empty state, no forced 0 prefix
+                const v = e.target.value.replace(/[^0-9]/g, "");
+                setSumAssuredStr(v);
+              }}
               className="mt-1"
-              step={10000}
             />
             <p className="text-[10px] text-muted-foreground mt-0.5">Min ₹10,000 · multiples of ₹10,000</p>
           </div>
@@ -393,6 +428,15 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
         </div>
 
         <div className="space-y-3">
+          {sumAssured <= 0 && (
+            <div className="p-6 rounded-lg bg-muted/40 border border-dashed border-border text-center">
+              <p className="text-xs text-muted-foreground">
+                Enter sum assured above to see premium, monthly payment, and maturity value.
+              </p>
+            </div>
+          )}
+          {sumAssured > 0 && (
+            <>
           <div className="p-4 rounded-lg dak-gradient text-white">
             <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Annual Premium</div>
             <div className="text-3xl font-extrabold flex items-center gap-1">
@@ -429,6 +473,8 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
               SA + Bonus ({bonusRate}/1000/yr × 20 yrs)
             </div>
           </div>
+            </>
+          )}
         </div>
       </div>
     </Card>

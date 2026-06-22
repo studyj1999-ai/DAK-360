@@ -33,6 +33,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   roleProfiles,
   notifications,
+  sortedNotifications,
   type UserRole,
 } from "@/data/dakOSData";
 
@@ -57,7 +58,7 @@ import PostalCalendar from "@/components/dakos/PostalCalendar";
 
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
-  | "circulars" | "analytics" | "graph"
+  | "circulars" | "analytics" | "graph" | "calculators"
   | "products" | "financial" | "advisory" | "claims"
   | "calendar"
   | "settings" | "github" | "admin";
@@ -280,25 +281,46 @@ export default function Home() {
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
-                      className="absolute right-0 top-full mt-2 w-80 max-w-[calc(100vw-1rem)] bg-card border border-border rounded-xl shadow-2xl z-50 overflow-hidden"
+                      className="absolute right-0 top-full mt-2 w-96 max-w-[calc(100vw-1rem)] bg-card border border-border rounded-xl shadow-2xl z-50 overflow-hidden"
                     >
                       <div className="p-3 border-b border-border flex items-center justify-between">
                         <span className="font-bold text-sm">Notifications</span>
-                        <Badge variant="secondary" className="text-xs">{notifications.length} new</Badge>
+                        <Badge variant="secondary" className="text-xs">{sortedNotifications.length} total</Badge>
                       </div>
-                      <div className="max-h-96 overflow-y-auto dak-scroll">
-                        {notifications.map((n) => (
-                          <div key={n.id} className={`p-3 border-b border-border/50 hover:bg-muted/40 ${n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" : n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""}`}>
-                            <div className="flex items-start gap-2">
-                              <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
-                              <div className="flex-1 min-w-0">
-                                <div className="font-semibold text-xs">{n.title}</div>
-                                <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
-                                <div className="text-[10px] text-muted-foreground mt-1">{n.publishedAt}</div>
+                      <div className="max-h-[70vh] overflow-y-auto dak-scroll">
+                        {(() => {
+                          const recent = sortedNotifications.slice(0, 8);
+                          return recent.map((n) => (
+                            <div key={n.id} className={`p-3 border-b border-border/50 hover:bg-muted/40 ${n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" : n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""}`}>
+                              <div className="flex items-start gap-2">
+                                <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center gap-1.5 mb-0.5">
+                                    <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
+                                    {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
+                                  </div>
+                                  <div className="font-semibold text-xs">{n.title}</div>
+                                  <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
+                                  <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+                                    <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
+                                    {n.source && <span>· {n.source}</span>}
+                                  </div>
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        ))}
+                          ));
+                        })()}
+                        <div className="p-2 text-center bg-muted/30">
+                          <button
+                            onClick={() => {
+                              setNotifOpen(false);
+                              navigateTo("circulars");
+                            }}
+                            className="text-[11px] text-primary hover:underline font-medium"
+                          >
+                            View all notifications by category →
+                          </button>
+                        </div>
                       </div>
                     </motion.div>
                   </>
