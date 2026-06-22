@@ -154,15 +154,11 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               v1.0
             </Badge>
           </div>
-          <h1 className="text-xl md:text-2xl font-extrabold leading-tight mb-2">
-            DAK OS — Postal Intelligence & Learning Operating System
+          <h1 className="text-xl md:text-2xl font-extrabold leading-tight mb-1">
+            The Digital Brain of India Post
           </h1>
-          <p className="text-white/80 text-xs md:text-sm leading-relaxed max-w-3xl">
-            An enterprise-grade platform that transforms India Post's scattered knowledge into searchable,
-            explainable, intelligent digital infrastructure. Features AI-powered rule search, exam intelligence
-            with question scoring, circular impact analysis, financial projections, customer advisory engine,
-            and institutional knowledge graph — serving aspirants, employees, trainers, and administrators
-            across 18 postal circles nationwide.
+          <p className="text-white/70 text-xs">
+            Learn. Search. Prepare. Serve.
           </p>
           <div className="flex flex-wrap gap-1.5 mt-3">
             {profile.capabilities.slice(0, 5).map((cap) => (

@@ -126,18 +126,36 @@ function AboutTab() {
           <Info className="h-4 w-4 text-primary" /> What is DAK OS?
         </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          <strong className="text-foreground">DAK OS</strong> is an independent, ambitious project — a Postal
-          Intelligence Operating System that transforms scattered postal knowledge into searchable, explainable,
-          intelligent digital infrastructure. It is <strong>not</strong> an exam website, <strong>not</strong> a PDF
-          repository, and <strong>not</strong> a notes portal. It is a complete operating system for India Post
-          knowledge — covering examination preparation, rule discovery, circular intelligence, employee productivity,
-          institutional memory, learning, and decision support.
+          <strong className="text-foreground">DAK OS</strong> is an enterprise-grade Postal Intelligence &
+          Learning Operating System that transforms India Post's scattered knowledge into searchable,
+          explainable, intelligent digital infrastructure. The platform integrates AI-powered knowledge
+          search, exam intelligence with question scoring, circular impact analysis, financial projection
+          engines, customer advisory systems, and an institutional knowledge graph — serving aspirants,
+          employees, trainers, and administrators across 18 postal circles nationwide.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mt-3">
-          The platform serves <strong>5 user roles</strong>: Aspirants (exam candidates), Employees (working postal
-          staff), Trainers (content creators), Administrators (system governors), and Knowledge Managers (content
-          curators). Each role gets a customized experience with role-aware dashboards, navigation, and AI responses.
+          Built with Next.js 16, TypeScript, Prisma ORM, and GLM-4 AI, DAK OS demonstrates product
+          thinking, system design, domain expertise, and full-stack engineering capability across 26,000+
+          lines of code, 21 database models, 18 React components, 6 API endpoints, and 60+ AI-scored
+          questions with source traceability.
         </p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+          {[
+            { label: "Knowledge Management", desc: "Semantic search across 12 manuals, 10 rules, all circulars" },
+            { label: "AI Search", desc: "GLM-4 powered DAK Mitra with action routing" },
+            { label: "Exam Intelligence", desc: "60 PYQs with 4-dimensional AI scoring" },
+            { label: "Learning Platform", desc: "Study planner, flashcards, AI tutor, study materials" },
+            { label: "Products Intelligence", desc: "12 products with 7-tab detail + claim procedures" },
+            { label: "Advisory System", desc: "Customer profiling + AI scheme recommendation" },
+            { label: "Administrative Hub", desc: "Users, audit logs, AI config, system health" },
+            { label: "Digital Memory", desc: "58-node knowledge graph with 12 relationship types" },
+          ].map((item) => (
+            <div key={item.label} className="p-2.5 rounded-md border border-border bg-muted/20">
+              <div className="text-xs font-bold text-primary">{item.label}</div>
+              <div className="text-[10px] text-muted-foreground mt-0.5">{item.desc}</div>
+            </div>
+          ))}
+        </div>
       </Card>
 
       <Card className="p-5">

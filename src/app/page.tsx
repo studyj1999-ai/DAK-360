@@ -51,6 +51,7 @@ import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelli
 import SettingsPage from "@/components/dakos/SettingsPage";
 import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
+import PostalCalendar from "@/components/dakos/PostalCalendar";
 
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
