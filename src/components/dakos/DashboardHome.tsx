@@ -23,6 +23,18 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
+// Per-card gradient colors (cycled) — restored colored look on quick-nav cards
+const navGradients = [
+  "from-red-500 to-orange-500",
+  "from-orange-500 to-amber-500",
+  "from-amber-500 to-yellow-500",
+  "from-rose-500 to-red-500",
+  "from-red-500 to-rose-500",
+  "from-yellow-500 to-amber-500",
+  "from-amber-600 to-orange-600",
+  "from-orange-600 to-red-600",
+];
+
 type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "calculators" | "graph"
@@ -85,17 +97,41 @@ export default function DashboardHome({ role, onNavigate }: Props) {
 
   return (
     <div className="space-y-4">
-      {/* Single-line tagline header (per user requirement) */}
-      <div>
-        <h1 className="text-xl md:text-2xl font-bold tracking-tight">
-          The Digital Brain of India Post
-        </h1>
-        <p className="text-xs text-muted-foreground mt-1">
-          Learn. Search. Prepare. Serve. — {profile.label} mode
-        </p>
-      </div>
+      {/* Hero banner — restored gradient (compact, no oversized hero) */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="relative overflow-hidden rounded-xl dak-gradient text-white shadow-lg shadow-primary/30"
+      >
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-yellow-300 blur-3xl" />
+        </div>
+        <div className="relative p-4 md:p-5">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
+            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
+              {profile.label} Mode
+            </Badge>
+            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
+              v1.0
+            </Badge>
+          </div>
+          <h1 className="text-xl md:text-2xl font-extrabold leading-tight mb-1">
+            The Digital Brain of India Post
+          </h1>
+          <p className="text-white/80 text-xs">
+            Learn. Search. Prepare. Serve.
+          </p>
+          <div className="flex flex-wrap gap-1.5 mt-3">
+            {profile.capabilities.slice(0, 5).map((cap) => (
+              <span key={cap} className="text-[10px] bg-white/15 backdrop-blur px-2 py-0.5 rounded-full border border-white/20">
+                {cap}
+              </span>
+            ))}
+          </div>
+        </div>
+      </motion.div>
 
-      {/* Quick Navigation - compact grid */}
+      {/* Quick Navigation - compact grid with per-card gradient icons */}
       <div>
         <h2 className="text-xs font-bold mb-2 uppercase tracking-wide text-muted-foreground">
           {role === "ASPIRANT" && "Start Learning"}
@@ -108,6 +144,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {nav.map((item, i) => {
             const Icon = item.icon;
+            const gradient = navGradients[i % navGradients.length];
             return (
               <motion.button
                 key={item.id}
@@ -117,10 +154,10 @@ export default function DashboardHome({ role, onNavigate }: Props) {
                 onClick={() => onNavigate(item.id)}
                 className="group text-left"
               >
-                <Card className="p-3 h-full dak-card-hover border-border hover:border-primary/40">
+                <Card className="p-3 h-full dak-card-hover border-border hover:border-primary/40 relative overflow-hidden">
                   <div className="flex items-center gap-2 mb-1.5">
-                    <div className="h-7 w-7 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Icon className="h-3.5 w-3.5 text-primary" />
+                    <div className={`h-7 w-7 rounded-md bg-gradient-to-br ${gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                      <Icon className="h-3.5 w-3.5 text-white" />
                     </div>
                     <h3 className="font-bold text-xs leading-tight">{item.label}</h3>
                     <ArrowRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity ml-auto" />
