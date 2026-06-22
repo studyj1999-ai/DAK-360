@@ -67,8 +67,8 @@ function getSchemeInfo(): SchemeInfo[] {
       isMonthly,
       minAmount: code === "SB" ? 500 : code === "SSA" ? 250 : code === "RD" ? 100 : 1000,
       maxAmount: code === "MIS" ? 900000 : code === "SCSS" ? 3000000 : code === "SSA" ? 150000 : 0,
-      minYears: code === "RD" ? 5 : code === "SSA" ? 15 : code === "TD" ? 1 : 1,
-      maxYears: code === "RD" ? 5 : code === "SSA" ? 21 : code === "TD" ? 5 : code === "KVP" ? 10 : 5,
+      minYears: code === "RD" ? 5 : code === "SSA" ? 15 : code === "TD" ? 1 : code === "KVP" ? 1 : code === "NSC" ? 5 : code === "SCSS" ? 5 : code === "MIS" ? 5 : code === "SB" ? 1 : 1,
+      maxYears: code === "RD" ? 5 : code === "SSA" ? 21 : code === "TD" ? 5 : code === "KVP" ? 10 : code === "NSC" ? 5 : code === "SCSS" ? 5 : code === "MIS" ? 5 : code === "SB" ? 10 : 5,
       compounding: p.compounding,
       taxBenefit: p.taxBenefit,
     };
