@@ -72,7 +72,7 @@ export default function DashboardHome({ role, onNavigate, xp, level, xpToNext, s
       { id: "knowledge", label: "Knowledge Engine", desc: "Search rules, SOPs, manuals", icon: Search, color: "from-orange-500 to-red-500" },
       { id: "circulars", label: "Circular Intelligence", desc: "Latest circulars, impact analysis", icon: FileStack, color: "from-red-500 to-rose-500" },
       { id: "products", label: "Products & Services", desc: "12 products with full details", icon: Package, color: "from-amber-500 to-orange-500" },
-      { id: "assistant", label: "DAK Assistant", desc: "Procedure guidance, rule help", icon: Bot, color: "from-yellow-500 to-amber-500" },
+      { id: "financial", label: "Financial Intelligence", desc: "Calculators, rates, projections", icon: Sparkles, color: "from-yellow-500 to-amber-500" },
     ],
     TRAINER: [
       { id: "exam", label: "Manage Questions", desc: "Create MCQs, mock tests", icon: GraduationCap, color: "from-orange-500 to-red-500" },

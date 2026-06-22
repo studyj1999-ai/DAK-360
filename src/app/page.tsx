@@ -82,29 +82,28 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   // Core
-  { id: "dashboard", label: "Dashboard", shortLabel: "Home", icon: LayoutDashboard, desc: "Command center", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "OS Shell" },
-  { id: "assistant", label: "DAK Assistant", shortLabel: "Assistant", icon: Bot, desc: "AI command interface", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "System 1" },
+  { id: "dashboard", label: "Dashboard", shortLabel: "Home", icon: LayoutDashboard, desc: "Command center", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Home" },
+  { id: "assistant", label: "DAK Assistant", shortLabel: "Assistant", icon: Bot, desc: "AI chat interface", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "AI Assistant" },
 
   // Knowledge
-  { id: "knowledge", label: "Knowledge Engine", shortLabel: "Knowledge", icon: Search, desc: "Search rules & manuals", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "System 2" },
-  { id: "circulars", label: "Circular Intelligence", shortLabel: "Circulars", icon: FileStack, desc: "Circular ingestion & analysis", roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "System 5" },
+  { id: "knowledge", label: "Knowledge Engine", shortLabel: "Knowledge", icon: Search, desc: "Search rules & manuals", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Knowledge" },
+  { id: "circulars", label: "Circular Intelligence", shortLabel: "Circulars", icon: FileStack, desc: "Circular analysis", roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Circulars" },
   { id: "graph", label: "Knowledge Graph", shortLabel: "Graph", icon: Network, desc: "Visual graph explorer", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Graph" },
 
   // Exams & Learning
-  { id: "exam", label: "Exam Intelligence", shortLabel: "Exams", icon: GraduationCap, desc: "PYQs, mock tests, 8 exams", roles: ["ASPIRANT", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "System 3" },
-  { id: "learning", label: "Learning Engine", shortLabel: "Learning", icon: Brain, desc: "Study planner, flashcards", roles: ["ASPIRANT", "TRAINER", "SUPER_ADMIN"], systemName: "System 4" },
+  { id: "exam", label: "Exam Intelligence", shortLabel: "Exams", icon: GraduationCap, desc: "PYQs, mock tests, 8 exams", roles: ["ASPIRANT", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Exams" },
+  { id: "learning", label: "Learning Engine", shortLabel: "Learning", icon: Brain, desc: "Study planner, flashcards", roles: ["ASPIRANT", "TRAINER", "SUPER_ADMIN"], systemName: "Learning" },
 
   // Products & Finance
   { id: "products", label: "Products & Services", shortLabel: "Products", icon: Package, desc: "12 products with details", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Products" },
-  { id: "financial", label: "Financial Intelligence", shortLabel: "Finance", icon: Sparkles, desc: "Calculators, rates, comparison", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Finance" },
-  { id: "calculators", label: "Calculators", shortLabel: "Calc", icon: Calculator, desc: "11 postal calculators", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Calc" },
+  { id: "financial", label: "Financial Intelligence", shortLabel: "Finance", icon: Sparkles, desc: "Projections, rates, comparison", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"], systemName: "Finance" },
 
   // Advisory & Claims
-  { id: "advisory", label: "Advisory Intelligence", shortLabel: "Advisory", icon: User, desc: "Scheme recommendation engine", roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Advisory" },
+  { id: "advisory", label: "Advisory Intelligence", shortLabel: "Advisory", icon: User, desc: "Scheme recommendations", roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Advisory" },
   { id: "claims", label: "Claim Intelligence", shortLabel: "Claims", icon: ShieldCheck, desc: "Claim procedures & validation", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Claims" },
 
   // Analytics
-  { id: "analytics", label: "Analytics Engine", shortLabel: "Analytics", icon: BarChart3, desc: "Multi-dimensional insights", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "System 6" },
+  { id: "analytics", label: "Analytics", shortLabel: "Analytics", icon: BarChart3, desc: "Insights & trends", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"], systemName: "Analytics" },
 
   // System
   { id: "settings", label: "Settings", shortLabel: "Settings", icon: Settings, desc: "About, developer, credits", roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"], systemName: "Settings" },

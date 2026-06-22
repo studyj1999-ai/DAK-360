@@ -847,41 +847,46 @@ export function computeProjection(params: ProjectionParams): ProjectionRow[] {
   const rate = annualRate / 100;
 
   if (isMonthlyDeposit) {
-    // RD/SSA: monthly deposits, compounded
-    // Determine compounding per scheme
-    let n: number; // compounding periods per year
-    if (scheme === "RD") n = 4; // quarterly
-    else if (scheme === "SSA") n = 1; // yearly
-    else n = 1;
-
+    // RD/SSA: monthly deposits, compounded quarterly (RD) or yearly (SSA)
+    // Use month-by-month simulation for accuracy
     let balance = 0;
     let cumulativePrincipal = 0;
     let cumulativeInterest = 0;
     const monthlyDeposit = principal;
+    const quarterlyRate = rate / 4; // RD compounds quarterly
+    const isRD = scheme === "RD";
+    const yearlyRate = rate; // SSA compounds yearly
+
     for (let year = 1; year <= years; year++) {
-      const yearStartBalance = balance;
-      const yearPrincipal = monthlyDeposit * 12;
-      cumulativePrincipal += yearPrincipal;
-      // Compute interest for this year
-      // Simplified: assume deposits are made evenly throughout the year
-      // For RD (quarterly compounding): FV = P * (((1+i)^n - 1) / i) * (1+i)
-      // where i = rate/n, n = number of quarters
-      const i = rate / n;
-      const totalQuarters = 4;
-      // Calculate balance at end of year with monthly deposits
-      // Approximate: treat monthly deposits as quarterly deposits of 3×monthly
-      const quarterlyDeposit = monthlyDeposit * 3;
-      let yearEndBalance = yearStartBalance;
-      for (let q = 0; q < totalQuarters; q++) {
-        yearEndBalance = yearEndBalance * (1 + i) + quarterlyDeposit * (1 + i);
+      let yearInterest = 0;
+
+      for (let month = 1; month <= 12; month++) {
+        // Deposit at start of month
+        balance += monthlyDeposit;
+        cumulativePrincipal += monthlyDeposit;
+
+        // Interest is computed quarterly (every 3 months) for RD
+        // For SSA, interest is computed yearly (at end of year)
+        if (isRD && month % 3 === 0) {
+          // Quarterly compounding: interest on balance for the quarter
+          const quarterInterest = balance * quarterlyRate;
+          balance += quarterInterest;
+          yearInterest += quarterInterest;
+        }
       }
-      const yearInterest = yearEndBalance - yearStartBalance - yearPrincipal;
-      balance = yearEndBalance;
+
+      // For SSA: yearly compounding at end of year
+      if (!isRD) {
+        const yearEndInterest = balance * yearlyRate;
+        balance += yearEndInterest;
+        yearInterest += yearEndInterest;
+      }
+
       cumulativeInterest += yearInterest;
       rows.push({
         year,
         principal: cumulativePrincipal,
-        interest: yearInterest,
+        interest: Math.round(yearInterest),
         balance: Math.round(balance),
         totalInterest: Math.round(cumulativeInterest),
       });
