@@ -7,19 +7,10 @@ import {
   Bot,
   Search,
   GraduationCap,
-  Brain,
-  FileStack,
-  BarChart3,
-  Network,
-  Shield,
-  Package,
-  Sparkles,
-  User,
-  ShieldCheck,
+  Briefcase,
+  Users,
+  Globe,
   Settings,
-  Github,
-  Calculator,
-  Calendar,
   Mail,
   Menu,
   X,
@@ -39,6 +30,7 @@ import {
 
 import RoleSwitcher from "@/components/dakos/RoleSwitcher";
 import DashboardHome from "@/components/dakos/DashboardHome";
+import CinematicIntro from "@/components/dakos/CinematicIntro";
 import DakAssistant from "@/components/dakos/DakAssistant";
 import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
 import ExamIntelligence from "@/components/dakos/ExamIntelligence";
@@ -70,37 +62,16 @@ interface NavItem {
   roles: UserRole[];
 }
 
+// Simplified mission-based sidebar (per V2 design)
+// Sidebar groups: Dashboard, Academy, Office, Business, Citizen, DAK AI, Settings
 const NAV_ITEMS: NavItem[] = [
-  // Core
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "assistant", label: "DAK Assistant", icon: Bot, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-
-  // Knowledge
-  { id: "knowledge", label: "Knowledge Engine", icon: Search, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "circulars", label: "Circular Intelligence", icon: FileStack, roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "graph", label: "Knowledge Graph", icon: Network, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-
-  // Exams & Learning
-  { id: "exam", label: "Exam Intelligence", icon: GraduationCap, roles: ["ASPIRANT", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
-  { id: "learning", label: "Learning Engine", icon: Brain, roles: ["ASPIRANT", "TRAINER", "SUPER_ADMIN"] },
-
-  // Products & Finance
-  { id: "products", label: "Products & Services", icon: Package, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "financial", label: "Financial Intelligence", icon: Sparkles, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "SUPER_ADMIN"] },
-  { id: "calculators", label: "Calculators", icon: Calculator, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-
-  // Advisory & Claims
-  { id: "advisory", label: "Advisory Intelligence", icon: User, roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
-  { id: "claims", label: "Claim Intelligence", icon: ShieldCheck, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
-  { id: "calendar", label: "Postal Calendar", icon: Calendar, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-
-  // Analytics
-  { id: "analytics", label: "Analytics", icon: BarChart3, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
-
-  // System
+  { id: "exam", label: "Academy", icon: GraduationCap, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
+  { id: "circulars", label: "Office", icon: Briefcase, roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
+  { id: "advisory", label: "Business", icon: Users, roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
+  { id: "products", label: "Citizen", icon: Globe, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
+  { id: "assistant", label: "DAK AI", icon: Bot, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
   { id: "settings", label: "Settings", icon: Settings, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "github", label: "Push to GitHub", icon: Github, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "admin", label: "Admin Control", icon: Shield, roles: ["ADMINISTRATOR", "SUPER_ADMIN"] },
 ];
 
 function loadRole(): UserRole {
@@ -121,13 +92,28 @@ export default function Home() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
+  const [showIntro, setShowIntro] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
     queueMicrotask(() => {
       setRole(loadRole());
       setHydrated(true);
+      // Show cinematic intro only on first launch
+      try {
+        const seen = localStorage.getItem("dakos-intro-seen");
+        if (!seen) {
+          setShowIntro(true);
+          localStorage.setItem("dakos-intro-seen", "1");
+        }
+      } catch {
+        // localStorage unavailable, skip intro
+      }
     });
+  }, []);
+
+  const replayIntro = useCallback(() => {
+    setShowIntro(true);
   }, []);
 
   const addXp = useCallback(
@@ -157,6 +143,8 @@ export default function Home() {
   );
 
   const navigateTo = (section: SectionId) => {
+    // Allow hidden sections (knowledge, learning, graph, calculators, financial, claims, calendar, analytics, github, admin)
+    // to be navigated via dashboard quick links even though they're not in the sidebar
     const navItem = NAV_ITEMS.find((n) => n.id === section);
     if (navItem && !navItem.roles.includes(role)) {
       toast({ title: "Access restricted", description: `${navItem.label} requires a different role.`, variant: "destructive" });
@@ -172,6 +160,21 @@ export default function Home() {
   const visibleNav = useMemo(() => NAV_ITEMS.filter((n) => n.roles.includes(role)), [role]);
   const currentProfile = roleProfiles.find((r) => r.id === role)!;
   const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
+
+  // Friendly title for hidden sections (not in sidebar but accessible via dashboard)
+  const HIDDEN_TITLES: Partial<Record<SectionId, string>> = {
+    knowledge: "Knowledge Engine",
+    learning: "Learning Engine",
+    graph: "Knowledge Graph",
+    calculators: "Calculators",
+    financial: "Financial Intelligence",
+    claims: "Claim Intelligence",
+    calendar: "Postal Calendar",
+    analytics: "Analytics",
+    github: "Push to GitHub",
+    admin: "Admin Control",
+  };
+  const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK OS";
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">
@@ -261,7 +264,7 @@ export default function Home() {
             <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8" onClick={() => setMobileNavOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
-            <span className="text-sm font-semibold">{currentNav?.label}</span>
+            <span className="text-sm font-semibold">{currentTitle}</span>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -367,13 +370,23 @@ export default function Home() {
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}
               {activeSection === "graph" && <KnowledgeGraphExplorer />}
-              {activeSection === "settings" && <SettingsPage />}
+              {activeSection === "settings" && <SettingsPage onReplayIntro={replayIntro} />}
               {activeSection === "github" && <GitHubPushPage />}
               {activeSection === "admin" && <AdminControlCenter />}
             </motion.div>
           </AnimatePresence>
         </main>
       </div>
+
+      {/* CINEMATIC INTRO OVERLAY — shows on first launch or replay from Settings */}
+      <AnimatePresence>
+        {showIntro && (
+          <CinematicIntro
+            onComplete={() => setShowIntro(false)}
+            forceReplay={showIntro}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

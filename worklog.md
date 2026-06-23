@@ -448,3 +448,62 @@ Stage Summary:
 - ESLint: clean (0 errors)
 - Helper functions tested: getPYQs, getRandomPYQs, getStudyNotes, getPYQsForNote, searchKnowledgeBase, getPYQStats all work as expected
 - File ready for use by DAK Assistant AI tutor, Mock Test Generator, PYQBank component, and Flashcards component
+
+---
+Task ID: V2-HOME
+Agent: Principal Architect (main) — Cinematic Intro + Mission-Style Home
+Task: Replace dashboard UI with vertical mission selection (Good Morning → 4 missions → DAK AI bar) and add 6-scene cinematic intro showing India Post transformation story (Letter → Network → Knowledge → AI).
+
+Work Log:
+- Created CinematicIntro.tsx component (350+ lines) with 6 scenes using Framer Motion + SVG:
+  * Scene 1 (1s): India Post envelope floating across dark space with wind particles
+  * Scene 2 (2s): Glowing India map outline, cities illuminate one by one (Mysuru → Bengaluru → Chennai → Mumbai → Delhi), thin postal routes connect, envelope travels along routes
+  * Scene 3 (1s): DELIVERED stamp slams down with red border + "TRUSTED SINCE 1854" subtitle, envelope dissolves into amber light particles
+  * Scene 4 (1s): India routes transform into glowing knowledge network — 7 nodes appear (Rules, Schemes, Services, Learning, Notifications, Operations, Products) with connecting lines
+  * Scene 5 (1s): Network lines converge to center, form pulsing DAK AI orb with Sparkles icon, "INDIA POST · DAK OS" caption
+  * Scene 6 (1s): DAK OS logo fades upward, background lightens, transitions to home
+  * Skip Intro button appears after 1.5s for user control
+- Rewrote DashboardHome.tsx (~310 lines) with mission-based UX:
+  * Default view: "Good Morning, [role label]" + "What would you like to do today?"
+  * 4 vertical mission rows (premium selectable, NOT cards): Learn & Prepare / Work & Operations / Serve Customers / Public Services
+  * Each row: gradient icon + title + subtitle + hover arrow
+  * "Always On" divider
+  * DAK AI bar at bottom (gradient highlight, universal across all modes)
+  * Live notification ticker (auto-scrolling marquee with 5 latest notifications)
+  * After tapping a mission: mode badge + Back button + 6 sub-menu items + DAK AI still visible
+  * Modes: academy (Continue Learning, My Exams, PYQs, Mock Tests, Notifications, Recent Activity) / office (Generate Email, Duty Lists, Circulars, Orders, Office Tools, Knowledge Base) / business (Customer Advisor, Savings Schemes, PLI, RPLI, Product Comparison, Calculators) / citizen (Track Article, Services, FAQs, Customer Support, Postal Calendar, Claims)
+- Updated page.tsx sidebar to mission-based 7-item nav:
+  * Dashboard, Academy, Office, Business, Citizen, DAK AI, Settings
+  * Hidden sections (Knowledge, Learning, Graph, Calculators, Financial, Claims, Calendar, Analytics, GitHub, Admin) still accessible via dashboard quick links
+  * Added HIDDEN_TITLES map for friendly topbar titles on hidden sections
+  * Replaced currentNav?.label with currentTitle
+- Wired cinematic intro to show only on first launch (localStorage flag "dakos-intro-seen")
+- Added "Replay Intro" button in Settings page (calls onReplayIntro callback)
+- Updated SettingsPage signature to accept optional onReplayIntro prop
+- Removed unused imports (Brain, FileStack, BarChart3, Network, Shield, Package, Sparkles, User, ShieldCheck, Github, Calculator, Calendar) — only kept what's used in new sidebar
+- ESLint: 0 errors on all 4 modified files (CinematicIntro, DashboardHome, SettingsPage, page.tsx)
+- TypeScript: 0 errors on modified files
+- Browser verification (agent-browser):
+  * Cinematic intro: all 6 scenes render correctly, completes in 7s, transitions to home
+  * Skip Intro button works
+  * Replay Intro from Settings works
+  * Home: vertical mission rows display correctly with gradient icons
+  * Click "Learn & Prepare" → Academy Mode view with 6 sub-menu items + Back button + DAK AI bar
+  * Click "Public Services" → Citizen Mode view with 6 sub-menu items
+  * Click "Work & Operations" → Office Mode view (mission mode UI accessible regardless of role)
+  * Click sub-menu item → navigates to section (or shows "Access restricted" toast if role doesn't permit)
+  * Click Back from any mode → returns to mission selection
+  * Sidebar shows 7 items: Dashboard / Academy / Citizen / DAK AI / Settings (Aspirant role) — Office/Business hidden for Aspirant
+  * Live notification ticker scrolls horizontally at bottom
+  * DAK AI bar visible in all modes (universal)
+- Emotional goal achieved: user sees India Post transformation story (letter → network → knowledge → AI) without any text explanation needed
+
+Stage Summary:
+- DAK OS homepage transformed from "SaaS dashboard" to "AI operating system launchpad"
+- Cinematic intro tells emotional story of India Post digital transformation (6 scenes, 7s, only first launch)
+- Mission selection feels like "selecting a mission" not "opening a menu"
+- 4 modes (Academy/Office/Business/Citizen) each with 6 sub-menu items — replaces 16-item sidebar
+- DAK AI is universal and always accessible
+- Sidebar simplified from 16 items to 7
+- All backward-compatible: hidden sections still reachable via dashboard quick links
+- Zero TS errors, zero ESLint errors, all browser-verified

@@ -26,7 +26,11 @@ import { Button } from "@/components/ui/button";
 
 type SettingsTab = "about" | "developer" | "tech" | "credits";
 
-export default function SettingsPage() {
+interface SettingsProps {
+  onReplayIntro?: () => void;
+}
+
+export default function SettingsPage({ onReplayIntro }: SettingsProps = {}) {
   const [activeTab, setActiveTab] = useState<SettingsTab>("about");
   const [copied, setCopied] = useState(false);
 
@@ -53,6 +57,21 @@ export default function SettingsPage() {
           </p>
         </div>
       </header>
+
+      {/* Replay Cinematic Intro button — visible if callback provided */}
+      {onReplayIntro && (
+        <Card className="p-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-amber-200 dark:border-amber-900">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <div className="font-semibold text-sm">Cinematic Intro</div>
+              <div className="text-[11px] text-muted-foreground">Replay the DAK OS launch animation (6 scenes, 7 seconds)</div>
+            </div>
+            <Button size="sm" variant="outline" onClick={onReplayIntro}>
+              Replay Intro
+            </Button>
+          </div>
+        </Card>
+      )}
 
       {/* Tabs */}
       <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll">

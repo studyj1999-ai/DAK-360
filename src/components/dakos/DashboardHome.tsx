@@ -1,39 +1,34 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Bot,
-  Search,
   GraduationCap,
-  Brain,
-  FileStack,
-  BarChart3,
-  Network,
-  Shield,
+  Briefcase,
+  Users,
+  Globe,
+  Bot,
   ArrowRight,
   BookOpen,
   Trophy,
-  Package,
-  ShieldCheck,
-  Calculator,
+  FileStack,
+  Bell,
+  Clock,
+  Mail,
+  FileCheck,
+  ListChecks,
+  Wrench,
   User,
+  PiggyBank,
+  Shield,
+  Scale,
+  Search,
+  HelpCircle,
+  Headphones,
+  ChevronRight,
 } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { roleProfiles, type UserRole } from "@/data/dakOSData";
-
-// Per-card gradient colors (cycled) — restored colored look on quick-nav cards
-const navGradients = [
-  "from-red-500 to-orange-500",
-  "from-orange-500 to-amber-500",
-  "from-amber-500 to-yellow-500",
-  "from-rose-500 to-red-500",
-  "from-red-500 to-rose-500",
-  "from-yellow-500 to-amber-500",
-  "from-amber-600 to-orange-600",
-  "from-orange-600 to-red-600",
-];
+import { roleProfiles, notifications, type UserRole } from "@/data/dakOSData";
 
 type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
@@ -44,197 +39,295 @@ type SectionId =
 interface Props {
   role: UserRole;
   onNavigate: (s: SectionId) => void;
-  xp: number;
-  level: number;
-  xpToNext: number;
-  streak: number;
+  // Optional legacy props (ignored — kept for backward compatibility)
+  xp?: number;
+  level?: number;
+  xpToNext?: number;
+  streak?: number;
 }
 
+type Mode = "select" | "academy" | "office" | "business" | "citizen";
+
+// ============================================================
+// MISSION DEFINITIONS
+// ============================================================
+
+const MISSIONS: Array<{
+  id: Mode;
+  emoji: string;
+  title: string;
+  subtitle: string;
+  gradient: string;
+  icon: any;
+}> = [
+  {
+    id: "academy",
+    emoji: "📚",
+    title: "Learn & Prepare",
+    subtitle: "Study chapters, PYQs, mock tests",
+    gradient: "from-orange-500 to-red-500",
+    icon: GraduationCap,
+  },
+  {
+    id: "office",
+    emoji: "🏢",
+    title: "Work & Operations",
+    subtitle: "Office tools, circulars, duty lists",
+    gradient: "from-blue-500 to-indigo-500",
+    icon: Briefcase,
+  },
+  {
+    id: "business",
+    emoji: "💼",
+    title: "Serve Customers",
+    subtitle: "Schemes, advisory, PLI/RPLI",
+    gradient: "from-emerald-500 to-teal-500",
+    icon: Users,
+  },
+  {
+    id: "citizen",
+    emoji: "🌐",
+    title: "Public Services",
+    subtitle: "Track articles, FAQs, support",
+    gradient: "from-purple-500 to-pink-500",
+    icon: Globe,
+  },
+];
+
+// Mode sub-menus — what shows AFTER user taps a mission
+const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
+  label: string;
+  description: string;
+  icon: any;
+  section: SectionId;
+}>> = {
+  academy: [
+    { label: "Continue Learning", description: "Pick up where you left off", icon: BookOpen, section: "exam" },
+    { label: "My Exams", description: "MTS, Postman, PA/SA, IP, PS Gr B", icon: GraduationCap, section: "exam" },
+    { label: "PYQs", description: "Previous year questions bank", icon: Trophy, section: "exam" },
+    { label: "Mock Tests", description: "Practice tests with AI scoring", icon: FileCheck, section: "exam" },
+    { label: "Notifications", description: "Recruitment & exam alerts", icon: Bell, section: "circulars" },
+    { label: "Recent Activity", description: "Your study history", icon: Clock, section: "analytics" },
+  ],
+  office: [
+    { label: "Generate Email", description: "AI-drafted official emails", icon: Mail, section: "assistant" },
+    { label: "Duty Lists", description: "Generate duty rosters", icon: ListChecks, section: "assistant" },
+    { label: "Circulars", description: "Latest circulars & orders", icon: FileStack, section: "circulars" },
+    { label: "Orders", description: "Departmental orders", icon: FileCheck, section: "circulars" },
+    { label: "Office Tools", description: "Calculators & references", icon: Wrench, section: "calculators" },
+    { label: "Knowledge Base", description: "Search manuals & rules", icon: Search, section: "knowledge" },
+  ],
+  business: [
+    { label: "Customer Advisor", description: "Recommend schemes from DOB + amount", icon: User, section: "advisory" },
+    { label: "Savings Schemes", description: "12 products with full details", icon: PiggyBank, section: "products" },
+    { label: "PLI", description: "Postal Life Insurance plans", icon: Shield, section: "products" },
+    { label: "RPLI", description: "Rural Postal Life Insurance", icon: Shield, section: "products" },
+    { label: "Product Comparison", description: "Compare schemes side by side", icon: Scale, section: "financial" },
+    { label: "Calculators", description: "Maturity & premium calculators", icon: PiggyBank, section: "calculators" },
+  ],
+  citizen: [
+    { label: "Track Article", description: "Track speed post & parcels", icon: Search, section: "assistant" },
+    { label: "Services", description: "Browse all postal services", icon: Globe, section: "products" },
+    { label: "FAQs", description: "Common questions answered", icon: HelpCircle, section: "knowledge" },
+    { label: "Customer Support", description: "Ask DAK AI for help", icon: Headphones, section: "assistant" },
+    { label: "Postal Calendar", description: "Holidays & events 2026", icon: FileStack, section: "calendar" },
+    { label: "Claims", description: "Claim procedures & status", icon: FileCheck, section: "claims" },
+  ],
+};
+
+const MODE_LABELS: Record<Exclude<Mode, "select">, { emoji: string; label: string }> = {
+  academy: { emoji: "📚", label: "Academy Mode" },
+  office: { emoji: "🏢", label: "Office Mode" },
+  business: { emoji: "💼", label: "Business Mode" },
+  citizen: { emoji: "🌐", label: "Citizen Mode" },
+};
+
+// ============================================================
+// MAIN COMPONENT
+// ============================================================
+
 export default function DashboardHome({ role, onNavigate }: Props) {
-  const profile = roleProfiles.find((r) => r.id === role)!;
+  const [mode, setMode] = useState<Mode>("select");
 
-  // Compact role-specific navigation - no oversized cards
-  const roleNav: Record<UserRole, Array<{ id: SectionId; label: string; desc: string; icon: any }>> = {
-    ASPIRANT: [
-      { id: "exam", label: "Digital Academy", desc: "Study chapters, PYQs, mock tests", icon: GraduationCap },
-      { id: "learning", label: "Learning Engine", desc: "Plans, flashcards, AI tutor", icon: Brain },
-      { id: "assistant", label: "DAK Assistant", desc: "Ask any postal question", icon: Bot },
-      { id: "analytics", label: "Performance", desc: "Track your progress", icon: BarChart3 },
-    ],
-    EMPLOYEE: [
-      { id: "knowledge", label: "Knowledge Engine", desc: "Search rules & manuals", icon: Search },
-      { id: "products", label: "Products & Services", desc: "12 products, full details", icon: Package },
-      { id: "advisory", label: "Smart Advisor", desc: "Recommend schemes to customers", icon: User },
-      { id: "claims", label: "Claim Intelligence", desc: "Claim procedures & validation", icon: ShieldCheck },
-    ],
-    TRAINER: [
-      { id: "exam", label: "Question Bank", desc: "Create MCQs, manage mock tests", icon: GraduationCap },
-      { id: "learning", label: "Learning Content", desc: "Study plans & flashcards", icon: Brain },
-      { id: "analytics", label: "Learner Analytics", desc: "Track student performance", icon: BarChart3 },
-      { id: "assistant", label: "Content Assistant", desc: "AI question generation", icon: Bot },
-    ],
-    ADMINISTRATOR: [
-      { id: "admin", label: "Control Center", desc: "Users, roles, audit logs", icon: Shield },
-      { id: "analytics", label: "Platform Analytics", desc: "Usage & system health", icon: BarChart3 },
-      { id: "circulars", label: "Circular Governance", desc: "Approve, publish, track", icon: FileStack },
-      { id: "knowledge", label: "Knowledge Oversight", desc: "Manuals & citations", icon: Search },
-    ],
-    KNOWLEDGE_MANAGER: [
-      { id: "circulars", label: "Circular Intake", desc: "Upload PDFs, AI-extract", icon: FileStack },
-      { id: "knowledge", label: "Manual Curation", desc: "Manage manuals & sections", icon: Search },
-      { id: "graph", label: "Knowledge Graph", desc: "Visualize connections", icon: Network },
-      { id: "assistant", label: "DAK Assistant", desc: "Summaries & change detection", icon: Bot },
-    ],
-    SUPER_ADMIN: [
-      { id: "admin", label: "Super Admin", desc: "Full system control", icon: Shield },
-      { id: "analytics", label: "Master Analytics", desc: "All circles, system health", icon: BarChart3 },
-      { id: "graph", label: "Knowledge Graph", desc: "Full institutional memory", icon: Network },
-      { id: "knowledge", label: "Knowledge Engine", desc: "Full corpus search", icon: Search },
-    ],
-  };
+  // Compute greeting + username inline — no effects needed
+  const hr = typeof window !== "undefined" ? new Date().getHours() : 8;
+  const greeting = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : hr < 21 ? "Good Evening" : "Good Night";
+  const profile = roleProfiles.find((r) => r.id === role);
+  const userName = profile?.label || "";
 
-  const nav = roleNav[role];
+  // ============================================================
+  // MODE SELECTION VIEW (default home)
+  // ============================================================
+  if (mode === "select") {
+    return (
+      <div className="min-h-full flex flex-col">
+        <div className="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full px-4 py-6">
+          {/* Greeting */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="mb-6"
+          >
+            <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
+              {greeting}{userName && <span className="text-muted-foreground">, {userName}</span>}
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              What would you like to do today?
+            </p>
+          </motion.div>
+
+          {/* Vertical mission selection — premium rows */}
+          <div className="space-y-2">
+            {MISSIONS.map((m, i) => {
+              const Icon = m.icon;
+              return (
+                <motion.button
+                  key={m.id}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.1 + i * 0.05 }}
+                  onClick={() => setMode(m.id)}
+                  className="group w-full flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all text-left"
+                >
+                  {/* Icon — small, gradient */}
+                  <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${m.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                    <Icon className="h-4 w-4 text-white" />
+                  </div>
+
+                  {/* Title + subtitle */}
+                  <div className="flex-1 min-w-0">
+                    <div className="font-semibold text-sm">{m.title}</div>
+                    <div className="text-[11px] text-muted-foreground">{m.subtitle}</div>
+                  </div>
+
+                  {/* Arrow */}
+                  <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {/* Divider */}
+          <div className="my-4 flex items-center gap-3">
+            <div className="flex-1 h-px bg-border" />
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Always On</span>
+            <div className="flex-1 h-px bg-border" />
+          </div>
+
+          {/* DAK AI — universal bar */}
+          <motion.button
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+            onClick={() => onNavigate("assistant")}
+            className="group w-full flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/30 hover:border-primary/60 transition-all text-left"
+          >
+            <div className="h-9 w-9 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
+              <Bot className="h-4 w-4 text-white" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="font-semibold text-sm">Ask DAK AI Anything</div>
+              <div className="text-[11px] text-muted-foreground">Type your question — postal rules, exam prep, scheme advice</div>
+            </div>
+            <ChevronRight className="h-4 w-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
+          </motion.button>
+
+          {/* Live notification ticker */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="mt-4 flex items-center gap-2 text-[10px] text-muted-foreground overflow-hidden"
+          >
+            <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse flex-shrink-0" />
+            <motion.div
+              animate={{ x: [0, -200, -400, -600, 0] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="flex gap-4 whitespace-nowrap"
+            >
+              {notifications.slice(0, 5).map((n, i) => (
+                <span key={n.id} className="flex items-center gap-1">
+                  <span className="text-primary font-semibold">●</span>
+                  {n.title}
+                  {i < 4 && <span className="text-border">·</span>}
+                </span>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    );
+  }
+
+  // ============================================================
+  // ACTIVE MODE VIEW (after selecting a mission)
+  // ============================================================
+  const menu = MODE_MENUS[mode];
+  const modeLabel = MODE_LABELS[mode];
 
   return (
-    <div className="space-y-4">
-      {/* Hero banner — restored gradient (compact, no oversized hero) */}
+    <div className="min-h-full max-w-3xl mx-auto px-4 py-4">
+      {/* Mode header with back button */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="relative overflow-hidden rounded-xl dak-gradient text-white shadow-lg shadow-primary/30"
+        initial={{ opacity: 0, y: -5 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center gap-2 mb-4"
       >
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-yellow-300 blur-3xl" />
-        </div>
-        <div className="relative p-4 md:p-5">
-          <div className="flex items-center gap-2 mb-2 flex-wrap">
-            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
-              {profile.label} Mode
-            </Badge>
-            <Badge className="bg-white/20 text-white border-white/30 text-[10px] py-0">
-              v1.0
-            </Badge>
-          </div>
-          <h1 className="text-xl md:text-2xl font-extrabold leading-tight mb-1">
-            The Digital Brain of India Post
-          </h1>
-          <p className="text-white/80 text-xs">
-            Learn. Search. Prepare. Serve.
-          </p>
-          <div className="flex flex-wrap gap-1.5 mt-3">
-            {profile.capabilities.slice(0, 5).map((cap) => (
-              <span key={cap} className="text-[10px] bg-white/15 backdrop-blur px-2 py-0.5 rounded-full border border-white/20">
-                {cap}
-              </span>
-            ))}
-          </div>
-        </div>
+        <button
+          onClick={() => setMode("select")}
+          className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+        >
+          ← Back
+        </button>
+        <Badge variant="outline" className="text-[10px] py-0 border-primary/40 text-primary">
+          {modeLabel.emoji} {modeLabel.label}
+        </Badge>
       </motion.div>
 
-      {/* Quick Navigation - compact grid with per-card gradient icons */}
-      <div>
-        <h2 className="text-xs font-bold mb-2 uppercase tracking-wide text-muted-foreground">
-          {role === "ASPIRANT" && "Start Learning"}
-          {role === "EMPLOYEE" && "Daily Productivity"}
-          {role === "TRAINER" && "Trainer Toolkit"}
-          {role === "ADMINISTRATOR" && "Admin Actions"}
-          {role === "KNOWLEDGE_MANAGER" && "Curator Workspace"}
-          {role === "SUPER_ADMIN" && "Super Admin Tools"}
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          {nav.map((item, i) => {
-            const Icon = item.icon;
-            const gradient = navGradients[i % navGradients.length];
-            return (
-              <motion.button
-                key={item.id}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.03 }}
-                onClick={() => onNavigate(item.id)}
-                className="group text-left"
-              >
-                <Card className="p-3 h-full dak-card-hover border-border hover:border-primary/40 relative overflow-hidden">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <div className={`h-7 w-7 rounded-md bg-gradient-to-br ${gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                      <Icon className="h-3.5 w-3.5 text-white" />
-                    </div>
-                    <h3 className="font-bold text-xs leading-tight">{item.label}</h3>
-                    <ArrowRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity ml-auto" />
-                  </div>
-                  <p className="text-[10px] text-muted-foreground line-clamp-2">{item.desc}</p>
-                </Card>
-              </motion.button>
-            );
-          })}
-        </div>
+      {/* Mode menu — vertical premium rows */}
+      <div className="space-y-1.5">
+        {menu.map((item, i) => {
+          const Icon = item.icon;
+          return (
+            <motion.button
+              key={item.label}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.04 }}
+              onClick={() => onNavigate(item.section)}
+              className="group w-full flex items-center gap-3 p-3 rounded-lg border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all text-left"
+            >
+              <div className="h-8 w-8 rounded-md bg-muted/60 flex items-center justify-center flex-shrink-0">
+                <Icon className="h-3.5 w-3.5 text-foreground/70" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="font-semibold text-sm">{item.label}</div>
+                <div className="text-[11px] text-muted-foreground">{item.description}</div>
+              </div>
+              <ChevronRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </motion.button>
+          );
+        })}
       </div>
 
-      {/* Secondary quick links */}
-      <div>
-        <h2 className="text-xs font-bold mb-2 uppercase tracking-wide text-muted-foreground">
-          All Modules
-        </h2>
-        <div className="flex items-center gap-1.5 flex-wrap">
-          {[
-            { id: "assistant" as SectionId, label: "DAK Assistant", icon: Bot },
-            { id: "knowledge" as SectionId, label: "Knowledge", icon: Search },
-            { id: "exam" as SectionId, label: "Academy", icon: GraduationCap },
-            { id: "learning" as SectionId, label: "Learning", icon: Brain },
-            { id: "circulars" as SectionId, label: "Circulars", icon: FileStack },
-            { id: "products" as SectionId, label: "Products", icon: Package },
-            { id: "advisory" as SectionId, label: "Advisor", icon: User },
-            { id: "financial" as SectionId, label: "Financial", icon: Calculator },
-            { id: "claims" as SectionId, label: "Claims", icon: ShieldCheck },
-            { id: "graph" as SectionId, label: "Graph", icon: Network },
-            { id: "analytics" as SectionId, label: "Analytics", icon: BarChart3 },
-            { id: "admin" as SectionId, label: "Admin", icon: Shield },
-          ].map((m) => {
-            const Icon = m.icon;
-            return (
-              <button
-                key={m.id}
-                onClick={() => onNavigate(m.id)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-muted/50 hover:bg-primary/10 hover:text-primary text-xs font-medium transition-colors"
-              >
-                <Icon className="h-3 w-3" />
-                {m.label}
-              </button>
-            );
-          })}
+      {/* DAK AI still visible at bottom — universal */}
+      <motion.button
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+        onClick={() => onNavigate("assistant")}
+        className="group mt-6 w-full flex items-center gap-3 p-3 rounded-lg bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/30 hover:border-primary/60 transition-all text-left"
+      >
+        <div className="h-9 w-9 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
+          <Bot className="h-4 w-4 text-white" />
         </div>
-      </div>
-
-      {/* Recommended next action - single line */}
-      <Card className="p-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-amber-200 dark:border-amber-900">
-        <div className="flex items-center gap-2">
-          <Badge variant="outline" className="border-amber-300 text-amber-700 dark:text-amber-300 text-[9px] py-0 flex-shrink-0">
-            Recommended
-          </Badge>
-          <p className="text-xs flex-1">
-            {role === "ASPIRANT" && <>Start with <strong>Digital Academy</strong> — read the first chapter on Organization of the Department</>}
-            {role === "EMPLOYEE" && <>Use <strong>Smart Advisor</strong> to recommend schemes to walk-in customers — just enter DOB and amount</>}
-            {role === "TRAINER" && <>Review <strong>pending questions</strong> awaiting approval</>}
-            {role === "ADMINISTRATOR" && <>5 critical admin actions <strong>logged today</strong> — review audit trail</>}
-            {role === "KNOWLEDGE_MANAGER" && <>8 circulars <strong>pending metadata extraction</strong></>}
-            {role === "SUPER_ADMIN" && <>System health check — API latency 142ms, all systems operational</>}
-          </p>
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-6 text-[10px] flex-shrink-0"
-            onClick={() => onNavigate(
-              role === "ASPIRANT" ? "exam" :
-              role === "EMPLOYEE" ? "advisory" :
-              role === "TRAINER" ? "exam" :
-              role === "ADMINISTRATOR" ? "admin" :
-              role === "KNOWLEDGE_MANAGER" ? "circulars" : "analytics"
-            )}
-          >
-            Go <ArrowRight className="h-2.5 w-2.5 ml-0.5" />
-          </Button>
+        <div className="flex-1 min-w-0">
+          <div className="font-semibold text-sm">Ask DAK AI Anything</div>
+          <div className="text-[11px] text-muted-foreground">Available in all modes — ask anything, anytime</div>
         </div>
-      </Card>
+        <ChevronRight className="h-4 w-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
+      </motion.button>
     </div>
   );
 }
