@@ -19,26 +19,36 @@ import {
   BookOpen,
   Award,
   Calendar,
+  Lock,
+  AlertCircle,
+  Upload,
+  Activity,
+  FileText,
+  Wrench,
+  RefreshCw,
+  Bot,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-type SettingsTab = "about" | "developer" | "tech" | "credits";
+type SettingsTab = "about" | "developer_info" | "tech" | "credits" | "admin";
 
 interface SettingsProps {
   onReplayIntro?: () => void;
+  onNavigate?: (s: any) => void;
 }
 
-export default function SettingsPage({ onReplayIntro }: SettingsProps = {}) {
+export default function SettingsPage({ onReplayIntro, onNavigate }: SettingsProps = {}) {
   const [activeTab, setActiveTab] = useState<SettingsTab>("about");
   const [copied, setCopied] = useState(false);
 
   const tabs = [
     { id: "about" as SettingsTab, label: "About DAK OS", icon: Info },
-    { id: "developer" as SettingsTab, label: "Developer", icon: User },
+    { id: "developer_info" as SettingsTab, label: "Developer", icon: User },
     { id: "tech" as SettingsTab, label: "Tech Stack", icon: Code },
     { id: "credits" as SettingsTab, label: "Credits & License", icon: Shield },
+    { id: "admin" as SettingsTab, label: "Admin Login", icon: Shield },
   ];
 
   return (
@@ -103,9 +113,10 @@ export default function SettingsPage({ onReplayIntro }: SettingsProps = {}) {
           exit={{ opacity: 0, y: -6 }}
         >
           {activeTab === "about" && <AboutTab />}
-          {activeTab === "developer" && <DeveloperTab copied={copied} setCopied={setCopied} />}
+          {activeTab === "developer_info" && <DeveloperTab copied={copied} setCopied={setCopied} />}
           {activeTab === "tech" && <TechTab />}
           {activeTab === "credits" && <CreditsTab />}
+          {activeTab === "admin" && <AdminTab onNavigate={onNavigate} />}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -522,6 +533,77 @@ function CreditsTab() {
           </span>
         </div>
       </Card>
+    </div>
+  );
+}
+
+// ============================================================================
+// ADMIN TAB — entry point to Developer Console
+// ============================================================================
+
+function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
+  return (
+    <div className="space-y-3">
+      <Card className="p-4 bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-950/40 dark:to-slate-900/40 border-slate-300 dark:border-slate-700">
+        <div className="flex items-start gap-3">
+          <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center flex-shrink-0">
+            <Shield className="h-5 w-5 text-white" />
+          </div>
+          <div className="flex-1">
+            <h3 className="font-bold text-sm">Developer Console</h3>
+            <p className="text-xs text-muted-foreground mt-1">
+              Admin-only area for GitHub sync, knowledge upload (PDF ingestion), vector DB status,
+              provider health, API configuration, deployment logs, system diagnostics, self-repair tools,
+              feature builder, AI discussion, and knowledge reindexing.
+            </p>
+            {onNavigate && (
+              <Button
+                size="sm"
+                className="mt-3"
+                onClick={() => onNavigate("developer")}
+              >
+                <Lock className="h-3.5 w-3.5 mr-1.5" /> Open Developer Console
+              </Button>
+            )}
+          </div>
+        </div>
+      </Card>
+
+      <Card className="p-3 bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900">
+        <div className="flex items-start gap-2">
+          <AlertCircle className="h-3.5 w-3.5 text-amber-600 flex-shrink-0 mt-0.5" />
+          <div className="text-xs text-muted-foreground">
+            <strong className="text-amber-700 dark:text-amber-300">Admin access required.</strong> The Developer Console requires admin authentication (demo password: <code className="bg-muted px-1 rounded">dakos-admin-2026</code>). In production, this would be JWT-based with role-based access control.
+          </div>
+        </div>
+      </Card>
+
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+        {[
+          { label: "GitHub Sync", icon: Github, desc: "Push code to repository" },
+          { label: "Knowledge Upload", icon: Upload, desc: "PDF ingestion + OCR + chunking" },
+          { label: "Vector DB Status", icon: Database, desc: "Document & chunk counts" },
+          { label: "Provider Health", icon: Activity, desc: "AI provider availability" },
+          { label: "API Configuration", icon: Settings, desc: "Endpoint documentation" },
+          { label: "Deployment Logs", icon: FileText, desc: "Server activity log" },
+          { label: "System Diagnostics", icon: Wrench, desc: "Build & health checks" },
+          { label: "Self-Repair", icon: RefreshCw, desc: "Cache reset & reindex" },
+          { label: "Feature Builder", icon: Sparkles, desc: "AI-assisted feature specs" },
+          { label: "AI Discussion", icon: Bot, desc: "Direct DAK AI chat" },
+          { label: "Reindex Knowledge", icon: Database, desc: "Rebuild search index" },
+        ].map((f, i) => {
+          const Icon = f.icon;
+          return (
+            <div key={i} className="p-2 rounded-md border border-border bg-card">
+              <div className="flex items-center gap-1.5 mb-0.5">
+                <Icon className="h-3 w-3 text-primary" />
+                <span className="font-semibold text-[10px]">{f.label}</span>
+              </div>
+              <p className="text-[9px] text-muted-foreground">{f.desc}</p>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

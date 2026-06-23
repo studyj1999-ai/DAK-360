@@ -34,7 +34,8 @@ type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "calculators" | "graph"
   | "products" | "financial" | "advisory" | "claims"
-  | "calendar" | "settings" | "github" | "admin";
+  | "calendar" | "settings" | "github" | "admin"
+  | "academy" | "office" | "business" | "citizen" | "developer";
 
 interface Props {
   role: UserRole;
@@ -102,34 +103,34 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
   section: SectionId;
 }>> = {
   academy: [
-    { label: "Continue Learning", description: "Pick up where you left off", icon: BookOpen, section: "exam" },
-    { label: "My Exams", description: "MTS, Postman, PA/SA, IP, PS Gr B", icon: GraduationCap, section: "exam" },
-    { label: "PYQs", description: "Previous year questions bank", icon: Trophy, section: "exam" },
-    { label: "Mock Tests", description: "Practice tests with AI scoring", icon: FileCheck, section: "exam" },
+    { label: "Continue Learning", description: "Pick up where you left off", icon: BookOpen, section: "academy" },
+    { label: "My Exams", description: "MTS, Postman, PA/SA, IP, PS Gr B", icon: GraduationCap, section: "academy" },
+    { label: "PYQs", description: "Previous year questions bank", icon: Trophy, section: "academy" },
+    { label: "Mock Tests", description: "Practice tests with AI scoring", icon: FileCheck, section: "academy" },
     { label: "Notifications", description: "Recruitment & exam alerts", icon: Bell, section: "circulars" },
     { label: "Recent Activity", description: "Your study history", icon: Clock, section: "analytics" },
   ],
   office: [
-    { label: "Generate Email", description: "AI-drafted official emails", icon: Mail, section: "assistant" },
-    { label: "Duty Lists", description: "Generate duty rosters", icon: ListChecks, section: "assistant" },
-    { label: "Circulars", description: "Latest circulars & orders", icon: FileStack, section: "circulars" },
-    { label: "Orders", description: "Departmental orders", icon: FileCheck, section: "circulars" },
-    { label: "Office Tools", description: "Calculators & references", icon: Wrench, section: "calculators" },
-    { label: "Knowledge Base", description: "Search manuals & rules", icon: Search, section: "knowledge" },
+    { label: "Generate Email", description: "AI-drafted official emails", icon: Mail, section: "office" },
+    { label: "Duty Lists", description: "Generate duty rosters", icon: ListChecks, section: "office" },
+    { label: "Circulars", description: "Latest circulars & orders", icon: FileStack, section: "office" },
+    { label: "Orders", description: "Departmental orders", icon: FileCheck, section: "office" },
+    { label: "Office Tools", description: "Calculators & references", icon: Wrench, section: "office" },
+    { label: "Knowledge Base", description: "Search manuals & rules", icon: Search, section: "office" },
   ],
   business: [
-    { label: "Customer Advisor", description: "Recommend schemes from DOB + amount", icon: User, section: "advisory" },
-    { label: "Savings Schemes", description: "12 products with full details", icon: PiggyBank, section: "products" },
-    { label: "PLI", description: "Postal Life Insurance plans", icon: Shield, section: "products" },
-    { label: "RPLI", description: "Rural Postal Life Insurance", icon: Shield, section: "products" },
-    { label: "Product Comparison", description: "Compare schemes side by side", icon: Scale, section: "financial" },
-    { label: "Calculators", description: "Maturity & premium calculators", icon: PiggyBank, section: "calculators" },
+    { label: "Customer Advisor", description: "Recommend schemes from DOB + amount", icon: User, section: "business" },
+    { label: "Savings Schemes", description: "12 products with full details", icon: PiggyBank, section: "business" },
+    { label: "PLI", description: "Postal Life Insurance plans", icon: Shield, section: "business" },
+    { label: "RPLI", description: "Rural Postal Life Insurance", icon: Shield, section: "business" },
+    { label: "Product Comparison", description: "Compare schemes side by side", icon: Scale, section: "business" },
+    { label: "Calculators", description: "Maturity & premium calculators", icon: PiggyBank, section: "business" },
   ],
   citizen: [
-    { label: "Track Article", description: "Track speed post & parcels", icon: Search, section: "assistant" },
-    { label: "Services", description: "Browse all postal services", icon: Globe, section: "products" },
-    { label: "FAQs", description: "Common questions answered", icon: HelpCircle, section: "knowledge" },
-    { label: "Customer Support", description: "Ask DAK AI for help", icon: Headphones, section: "assistant" },
+    { label: "Track Article", description: "Track speed post & parcels", icon: Search, section: "citizen" },
+    { label: "Services", description: "Browse all postal services", icon: Globe, section: "citizen" },
+    { label: "FAQs", description: "Common questions answered", icon: HelpCircle, section: "citizen" },
+    { label: "Customer Support", description: "Ask DAK AI for help", icon: Headphones, section: "citizen" },
     { label: "Postal Calendar", description: "Holidays & events 2026", icon: FileStack, section: "calendar" },
     { label: "Claims", description: "Claim procedures & status", icon: FileCheck, section: "claims" },
   ],

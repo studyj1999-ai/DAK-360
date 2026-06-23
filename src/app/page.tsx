@@ -47,13 +47,19 @@ import SettingsPage from "@/components/dakos/SettingsPage";
 import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
+import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
+import OfficeWorkspace from "@/components/dakos/OfficeWorkspace";
+import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
+import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
+import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "graph" | "calculators"
   | "products" | "financial" | "advisory" | "claims"
   | "calendar"
-  | "settings" | "github" | "admin";
+  | "settings" | "github" | "admin"
+  | "academy" | "office" | "business" | "citizen" | "developer";
 
 interface NavItem {
   id: SectionId;
@@ -62,14 +68,15 @@ interface NavItem {
   roles: UserRole[];
 }
 
-// Simplified mission-based sidebar (per V2 design)
-// Sidebar groups: Dashboard, Academy, Office, Business, Citizen, DAK AI, Settings
+// V2 Sidebar — Mode-driven architecture
+// Dashboard → Academy → Office → Business → Citizen → DAK AI → Settings
+// Push to GitHub + Developer Console moved under Settings (Admin Login)
 const NAV_ITEMS: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "exam", label: "Academy", icon: GraduationCap, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "circulars", label: "Office", icon: Briefcase, roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "advisory", label: "Business", icon: Users, roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
-  { id: "products", label: "Citizen", icon: Globe, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
+  { id: "academy", label: "Academy", icon: GraduationCap, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
+  { id: "office", label: "Office", icon: Briefcase, roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
+  { id: "business", label: "Business", icon: Users, roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
+  { id: "citizen", label: "Citizen", icon: Globe, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
   { id: "assistant", label: "DAK AI", icon: Bot, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
   { id: "settings", label: "Settings", icon: Settings, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
 ];
@@ -165,6 +172,7 @@ export default function Home() {
   const HIDDEN_TITLES: Partial<Record<SectionId, string>> = {
     knowledge: "Knowledge Engine",
     learning: "Learning Engine",
+    exam: "Exam Intelligence",
     graph: "Knowledge Graph",
     calculators: "Calculators",
     financial: "Financial Intelligence",
@@ -173,6 +181,10 @@ export default function Home() {
     analytics: "Analytics",
     github: "Push to GitHub",
     admin: "Admin Control",
+    advisory: "Advisory Intelligence",
+    products: "Products & Services",
+    circulars: "Circular Intelligence",
+    developer: "Developer Console",
   };
   const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK OS";
 
@@ -353,6 +365,11 @@ export default function Home() {
                   streak={1}
                 />
               )}
+              {activeSection === "academy" && <AcademyWorkspace role={role} onXpEarn={addXp} />}
+              {activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
+              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
+              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
+              {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
               {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
               {activeSection === "exam" && <ExamIntelligence onXpEarn={addXp} />}
@@ -370,7 +387,7 @@ export default function Home() {
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}
               {activeSection === "graph" && <KnowledgeGraphExplorer />}
-              {activeSection === "settings" && <SettingsPage onReplayIntro={replayIntro} />}
+              {activeSection === "settings" && <SettingsPage onReplayIntro={replayIntro} onNavigate={navigateTo} />}
               {activeSection === "github" && <GitHubPushPage />}
               {activeSection === "admin" && <AdminControlCenter />}
             </motion.div>

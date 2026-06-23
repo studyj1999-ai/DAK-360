@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-06-23T09:01:57.252Z",
+  "totalDocuments": 0,
+  "totalChunks": 0,
+  "documents": [],
+  "categories": {
+    "postal-guides": {
+      "count": 0,
+      "description": "PO Guide Part I & II"
+    },
+    "manuals": {
+      "count": 0,
+      "description": "Postal Manual Vol II, III, V, VI Part III, VII"
+    },
+    "circulars": {
+      "count": 0,
+      "description": "SB Orders, Directorate Orders, Circle circulars"
+    },
+    "rules": {
+      "count": 0,
+      "description": "FR-SR, PLI Rules, SB Manual rules"
+    },
+    "examinations": {
+      "count": 0,
+      "description": "PYQ PDFs, syllabus docs, answer keys"
+    },
+    "operations": {
+      "count": 0,
+      "description": "SOPs, mail operations, parcel operations"
+    },
+    "business": {
+      "count": 0,
+      "description": "Product specs, scheme details"
+    },
+    "citizen-services": {
+      "count": 0,
+      "description": "Service guides, FAQ docs"
+    },
+    "analytics": {
+      "count": 0,
+      "description": "Performance metrics, trend reports"
+    },
+    "knowledge-graph": {
+      "count": 0,
+      "description": "Graph node/edge definitions"
+    }
+  }
+}
