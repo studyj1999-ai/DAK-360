@@ -33,6 +33,11 @@ interface Message {
   content: string;
   ts: number;
   actionType?: string;
+  knowledgeBankHits?: {
+    notes: number;
+    pyqs: number;
+  };
+  memorySources?: string[];
 }
 
 const ACTION_CARDS = [
@@ -44,39 +49,39 @@ const ACTION_CARDS = [
     type: "rule",
   },
   {
-    icon: FileStack,
-    label: "Circular Lookup",
-    prompt: "Show latest SB Orders and summarize what changed in interest rates",
-    color: "from-orange-500 to-amber-500",
-    type: "circular",
-  },
-  {
     icon: GraduationCap,
     label: "Generate Mock Test",
-    prompt: "Generate 5 MCQs on PO Guide Part I registration procedures with explanations",
+    prompt: "Generate a mock test of 10 MCQs from the PYQ bank on Postal Manual Vol VII and RMS operations. Provide questions first, then an answer key with explanations and source citations.",
     color: "from-amber-500 to-yellow-500",
     type: "exam",
   },
   {
-    icon: Brain,
-    label: "Study Plan",
-    prompt: "Create a 30-day study plan for Inspector of Posts (IP) exam covering both papers",
-    color: "from-rose-500 to-red-500",
-    type: "learning",
-  },
-  {
     icon: BookOpen,
-    label: "Procedure Help",
-    prompt: "Explain the RD closure process step by step with required documents",
-    color: "from-yellow-500 to-orange-500",
-    type: "procedure",
+    label: "Define: Transit Bag",
+    prompt: "What is a Transit Bag? Define it with source, give a real postal example, and tell me if it appeared in any 2025 PYQs.",
+    color: "from-orange-500 to-amber-500",
+    type: "definition",
   },
   {
     icon: Quote,
-    label: "Scheme Compare",
-    prompt: "Compare POSB vs IPPB — features, interest rates, regulatory framework",
+    label: "PYQ Lookup",
+    prompt: "Show me Telangana 2025 Q44 — question, options, correct answer, explanation, and source citation.",
+    color: "from-rose-500 to-red-500",
+    type: "exam",
+  },
+  {
+    icon: Brain,
+    label: "Arithmetic Help",
+    prompt: "Solve this PYQ step-by-step: The cost price of 20 articles is the same as the selling price of x articles. If the profit is 25%, find x. Show the full formula and calculation.",
+    color: "from-yellow-500 to-orange-500",
+    type: "arithmetic",
+  },
+  {
+    icon: FileStack,
+    label: "Study Plan",
+    prompt: "Create a 30-day study plan for the Postman/Mail Guard exam covering Paper I (PO Guide, Vol V, Vol VII) and Paper II (postal operations). Include daily topics and high-yield PYQ topics.",
     color: "from-red-500 to-rose-500",
-    type: "search",
+    type: "learning",
   },
 ];
 
@@ -84,25 +89,28 @@ export default function DakAssistant({ role, onXpEarn }: Props) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: `**Namaste! 🙏 I am DAK Mitra** — the central intelligence of DAK OS.
+      content: `**Namaste! I am the DAK OS Postal Intelligence Engine & Exam Tutor** — your strict source-adherent AI assistant for India Post MTS, Postman, Mail Guard, PA/SA, IP, and PS Group B exams.
 
-I serve all **5 user roles**: Aspirant, Employee, Trainer, Administrator, Knowledge Manager. Currently you're in **${role}** mode.
+**My Knowledge Base:**
+- PO Guide Part I (verified clause numbers)
+- Postal Manual Vol II, V, VI Part III, VII (verified rule numbers)
+- 95 PYQs from Telangana, West Bengal, Delhi, Maharashtra, Kerala, Odisha, AP 2025 exams
+- 34 study notes mapping syllabus topics to rules and PYQ examples
 
-**What I can do:**
-• 🔍 Search postal rules & manuals (with source citations)
-• 📚 Explain circulars & detect changes
-• 🎓 Generate mock tests & PYQ-style questions
-• 🧠 Build personalized study plans
-• 📋 Guide you through procedures step-by-step
-• 🧮 Calculate scheme maturities & PLI premiums
+**How I answer:**
+- Strict source adherence — I never invent rule numbers or dates
+- Every answer cites its source (manual + rule, or PYQ ID + circle/year)
+- I explain the **why**, not just the answer letter
+- For arithmetic, I show full step-by-step working
+- For contested PYQs, I show both the official key and the correct answer
 
 **Try asking:**
-- "Explain Rule 38"
-- "Generate mock test on parcels"
-- "What changed in SB Order 17/2025?"
-- "Create 30-day IP exam study plan"
+- "What is a Transit Bag?"
+- "Generate a mock test of 10 MCQs on RMS operations"
+- "Telangana 2025 Q44" (PYQ lookup)
+- "Profit and loss: CP of 20 = SP of x at 25% profit, find x"
 
-Every answer is traceable to its source. Let's begin!`,
+Currently in **${role}** mode. Let's begin!`,
       ts: Date.now(),
       actionType: "general",
     },
@@ -142,12 +150,14 @@ Every answer is traceable to its source. Let's begin!`,
       const data = await res.json();
       const reply = data.reply || "I couldn't process that. Please try again.";
       const actionType = data.actionType || "general";
+      const knowledgeBankHits = data.knowledgeBankHits;
+      const memorySources = data.memorySources;
 
       setMessages((m) => [
         ...m,
-        { role: "assistant", content: reply, ts: Date.now(), actionType },
+        { role: "assistant", content: reply, ts: Date.now(), actionType, knowledgeBankHits, memorySources },
       ]);
-      onXpEarn(10, `DAK Mitra query · ${actionType} action`);
+      onXpEarn(10, `DAK Tutor query · ${actionType} action`);
     } catch (error) {
       console.error("Chat error:", error);
       toast({
@@ -170,7 +180,7 @@ Every answer is traceable to its source. Let's begin!`,
     setMessages([
       {
         role: "assistant",
-        content: "Chat cleared. How can I help with your postal work or exam prep today?",
+        content: "Chat cleared. Ask me anything about postal exams, rules, or PYQs — every answer will be source-cited.",
         ts: Date.now(),
         actionType: "general",
       },
@@ -302,11 +312,26 @@ Every answer is traceable to its source. Let's begin!`,
                     <>
                       {renderContent(msg.content)}
                       {msg.actionType && msg.actionType !== "general" && (
-                        <div className="mt-2 pt-2 border-t border-border/50 flex items-center gap-1.5">
+                        <div className="mt-2 pt-2 border-t border-border/50 flex items-center gap-1.5 flex-wrap">
                           <Sparkles className="h-3 w-3 text-primary" />
                           <span className="text-[10px] text-muted-foreground uppercase tracking-wide">
                             Action: {msg.actionType}
                           </span>
+                          {msg.knowledgeBankHits && (msg.knowledgeBankHits.notes > 0 || msg.knowledgeBankHits.pyqs > 0) && (
+                            <Badge variant="outline" className="text-[9px] py-0 ml-auto bg-primary/5 text-primary border-primary/30">
+                              KB: {msg.knowledgeBankHits.notes} notes · {msg.knowledgeBankHits.pyqs} PYQs
+                            </Badge>
+                          )}
+                        </div>
+                      )}
+                      {msg.memorySources && msg.memorySources.length > 0 && (
+                        <div className="mt-1.5 flex items-center gap-1 flex-wrap">
+                          <span className="text-[9px] text-muted-foreground">Sources:</span>
+                          {msg.memorySources.slice(0, 3).map((src, i) => (
+                            <Badge key={i} variant="outline" className="text-[8px] py-0 max-w-[200px] truncate">
+                              {src}
+                            </Badge>
+                          ))}
                         </div>
                       )}
                     </>
