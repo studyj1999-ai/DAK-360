@@ -16,6 +16,7 @@ import {
   X,
   Bell,
   Check,
+  ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -67,15 +68,17 @@ interface NavItem {
 
 // V2 Sidebar — Mode-driven architecture
 // Dashboard → Academy → Office → Business → Citizen → DAK AI → Settings
+// ALL 5 modes visible to ALL roles (per V2 spec — modes are universal)
 // Push to GitHub + Developer Console moved under Settings (Admin Login)
+const ALL_ROLES: UserRole[] = ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"];
 const NAV_ITEMS: NavItem[] = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "academy", label: "Academy", icon: GraduationCap, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "office", label: "Office", icon: Briefcase, roles: ["EMPLOYEE", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "business", label: "Business", icon: Users, roles: ["EMPLOYEE", "TRAINER", "ADMINISTRATOR", "SUPER_ADMIN"] },
-  { id: "citizen", label: "Citizen", icon: Globe, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "assistant", label: "DAK AI", icon: Bot, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
-  { id: "settings", label: "Settings", icon: Settings, roles: ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"] },
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ALL_ROLES },
+  { id: "academy", label: "Academy", icon: GraduationCap, roles: ALL_ROLES },
+  { id: "office", label: "Office", icon: Briefcase, roles: ALL_ROLES },
+  { id: "business", label: "Business", icon: Users, roles: ALL_ROLES },
+  { id: "citizen", label: "Citizen", icon: Globe, roles: ALL_ROLES },
+  { id: "assistant", label: "DAK AI", icon: Bot, roles: ALL_ROLES },
+  { id: "settings", label: "Settings", icon: Settings, roles: ALL_ROLES },
 ];
 
 function loadRole(): UserRole {
@@ -203,15 +206,22 @@ export default function Home() {
               <button
                 key={item.id}
                 onClick={() => navigateTo(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-colors text-left ${
+                className={`group w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all text-left relative ${
                   isActive
-                    ? "bg-primary/10 text-primary"
+                    ? "bg-primary/10 text-primary shadow-sm"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
-                <Icon className="h-4 w-4 flex-shrink-0" />
+                {/* Active left border accent */}
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
+                )}
+                <Icon className={`h-4 w-4 flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
                 <span className="truncate">{item.label}</span>
-                {isActive && <div className="ml-auto h-1.5 w-1.5 rounded-full bg-primary" />}
+                {/* Active arrow indicator */}
+                {isActive && (
+                  <ChevronRight className="ml-auto h-4 w-4 text-primary flex-shrink-0" />
+                )}
               </button>
             );
           })}

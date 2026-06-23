@@ -48,15 +48,15 @@ export default function BusinessWorkspace({ role, onXpEarn }: Props) {
   const [tab, setTab] = useState<BusinessTab>("overview");
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-md">
-          <Users className="h-5 w-5 text-white" />
+        <div className="h-7 w-7 rounded-md bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+          <Users className="h-3.5 w-3.5 text-white" />
         </div>
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Business Mode</h1>
-          <p className="text-[10px] text-muted-foreground">
-            Customer advisory, products, financial, claims — customer-facing workspace
+          <h1 className="text-sm font-bold tracking-tight">Business Mode</h1>
+          <p className="text-[9px] text-muted-foreground">
+            Customer advisory, products, financial, claims
           </p>
         </div>
       </div>
@@ -68,7 +68,7 @@ export default function BusinessWorkspace({ role, onXpEarn }: Props) {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`flex items-center gap-1 px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors ${
                 tab === t.id ? "text-primary border-b-2 border-primary" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -118,40 +118,39 @@ function BusinessOverview({ onNavigate }: { onNavigate: (t: BusinessTab) => void
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+    <div className="grid grid-cols-3 md:grid-cols-6 gap-1">
       {cards.map((c) => {
         const Icon = c.icon;
         return (
           <button key={c.id} onClick={() => onNavigate(c.id)} className="group text-left">
-            <div className="p-3 rounded-lg border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all h-full">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className={`h-7 w-7 rounded-md bg-gradient-to-br ${c.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                  <Icon className="h-3.5 w-3.5 text-white" />
+            <div className="p-1 rounded border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all h-full">
+              <div className="flex items-center gap-1 mb-0.5">
+                <div className={`h-4 w-4 rounded bg-gradient-to-br ${c.gradient} flex items-center justify-center flex-shrink-0`}>
+                  <Icon className="h-2 w-2 text-white" />
                 </div>
-                <h3 className="font-bold text-xs leading-tight">{c.label}</h3>
-                <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity ml-auto" />
+                <h3 className="font-bold text-[10px] leading-tight">{c.label}</h3>
               </div>
-              <p className="text-[10px] text-muted-foreground line-clamp-2">{c.desc}</p>
+              <p className="text-[8px] text-muted-foreground line-clamp-1 leading-tight">{c.desc}</p>
             </div>
           </button>
         );
       })}
 
       {/* PLI/RPLI quick cards */}
-      <div className="col-span-2 md:col-span-4 grid grid-cols-2 gap-2 mt-2">
-        <button onClick={() => onNavigate("products")} className="p-3 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20 hover:border-rose-400 transition-colors text-left">
-          <div className="flex items-center gap-2 mb-1">
-            <Heart className="h-4 w-4 text-rose-600" />
-            <span className="font-semibold text-xs">Postal Life Insurance (PLI)</span>
+      <div className="col-span-3 md:col-span-6 grid grid-cols-2 gap-0.5 mt-0.5">
+        <button onClick={() => onNavigate("products")} className="p-1 rounded border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20 hover:border-rose-400 transition-colors text-left">
+          <div className="flex items-center gap-1 mb-0">
+            <Heart className="h-2.5 w-2.5 text-rose-600" />
+            <span className="font-semibold text-[10px]">Postal Life Insurance (PLI)</span>
           </div>
-          <p className="text-[10px] text-muted-foreground">Since 1884 · 4 policy types · Bonus ₹75-85/1000 SA/year</p>
+          <p className="text-[8px] text-muted-foreground">Since 1884 · 4 policy types · Bonus ₹75-85/1000 SA/year</p>
         </button>
-        <button onClick={() => onNavigate("products")} className="p-3 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/20 hover:border-amber-400 transition-colors text-left">
-          <div className="flex items-center gap-2 mb-1">
-            <Heart className="h-4 w-4 text-amber-600" />
-            <span className="font-semibold text-xs">Rural PLI (RPLI)</span>
+        <button onClick={() => onNavigate("products")} className="p-1 rounded border border-amber-200 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/20 hover:border-amber-400 transition-colors text-left">
+          <div className="flex items-center gap-1 mb-0">
+            <Heart className="h-2.5 w-2.5 text-amber-600" />
+            <span className="font-semibold text-[10px]">Rural PLI (RPLI)</span>
           </div>
-          <p className="text-[10px] text-muted-foreground">For rural residents · +5% loading · Bonus ₹70-80/1000 SA/year</p>
+          <p className="text-[8px] text-muted-foreground">For rural residents · +5% loading · Bonus ₹70-80/1000 SA/year</p>
         </button>
       </div>
     </div>

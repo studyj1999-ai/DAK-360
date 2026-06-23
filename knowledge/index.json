@@ -1,20 +1,241 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-06-23T09:01:57.252Z",
-  "totalDocuments": 0,
-  "totalChunks": 0,
-  "documents": [],
+  "lastUpdated": "2026-06-23T10:28:45.518Z",
+  "totalDocuments": 22,
+  "totalChunks": 8576,
+  "documents": [
+    {
+      "id": "examinations-AP_pa-sa_paper_2025-1782210309244",
+      "filename": "AP_pa-sa_paper_2025.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:09.244Z",
+      "chunkCount": 0,
+      "size": 44,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-DELHI_2025_PA_SA_PAPER_-1782210310807",
+      "filename": "DELHI_2025_PA_SA_PAPER_.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:10.807Z",
+      "chunkCount": 77,
+      "size": 30840,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "postal-guides-Important_PO_Guide_1_-2-1782210314961",
+      "filename": "Important_PO_Guide_1_-2.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-23T10:25:14.961Z",
+      "chunkCount": 173,
+      "size": 68924,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-International_Questions_with_Key-1782210316805",
+      "filename": "International_Questions_with_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:16.805Z",
+      "chunkCount": 124,
+      "size": 49534,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-Kerala_PA_SA_Aug_17_2025-1782210318063",
+      "filename": "Kerala_PA_SA_Aug_17_2025.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:18.063Z",
+      "chunkCount": 91,
+      "size": 36271,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-Kerala_Key_by_Postal_Career-1782210319304",
+      "filename": "Kerala_Key_by_Postal_Career.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:19.304Z",
+      "chunkCount": 91,
+      "size": 36271,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-Maharashtra_Key-1782210319381",
+      "filename": "Maharashtra_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:19.381Z",
+      "chunkCount": 0,
+      "size": 6,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-Odisha_Key-1782210319705",
+      "filename": "Odisha_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:19.705Z",
+      "chunkCount": 15,
+      "size": 5957,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-Odisha_circle_PA_SA_2025_-1782210320000",
+      "filename": "Odisha_circle_PA_SA_2025_.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:25:20.000Z",
+      "chunkCount": 0,
+      "size": 40,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "postal-guides-PO_Guide_for_LGO_Exam_-_SAPOST-1782210323034",
+      "filename": "PO_Guide_for_LGO_Exam_-_SAPOST.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-23T10:25:23.034Z",
+      "chunkCount": 178,
+      "size": 71205,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "postal-guides-PO_guide_part_1_-_Notes-1782210324475",
+      "filename": "PO_guide_part_1_-_Notes.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-23T10:25:24.475Z",
+      "chunkCount": 103,
+      "size": 41199,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "postal-guides-POST_OFFICE_GUIDE_PART_l-1782210334427",
+      "filename": "POST_OFFICE_GUIDE_PART_l.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-23T10:25:34.427Z",
+      "chunkCount": 886,
+      "size": 354194,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_V-1782210346103",
+      "filename": "POSTAL_MANUAL_VOLUME_V.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-23T10:25:46.103Z",
+      "chunkCount": 1111,
+      "size": 444105,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_VI_PART_lll-1782210352623",
+      "filename": "POSTAL_MANUAL_VOLUME_VI_PART_lll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-23T10:25:52.623Z",
+      "chunkCount": 460,
+      "size": 183770,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_VII-1782210360644",
+      "filename": "POSTAL_MANUAL_VOLUME_VII.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-23T10:26:00.644Z",
+      "chunkCount": 778,
+      "size": 310980,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_lI-1782210370799",
+      "filename": "POSTAL_MANUAL_VOLUME_lI.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-23T10:26:10.799Z",
+      "chunkCount": 912,
+      "size": 364746,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_ll-1782210394929",
+      "filename": "POSTAL_MANUAL_VOLUME_ll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-23T10:26:34.929Z",
+      "chunkCount": 2389,
+      "size": 955616,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_lll-1782210403694",
+      "filename": "POSTAL_MANUAL_VOLUME_lll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-23T10:26:43.694Z",
+      "chunkCount": 778,
+      "size": 310980,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "circulars-RE-1-12-2026_dated_11-05-2026-Notification_for_LDCE_PASA_2026-1782210411578",
+      "filename": "RE-1-12-2026_dated_11-05-2026-Notification_for_LDCE_PASA_2026.txt",
+      "category": "circulars",
+      "uploadedAt": "2026-06-23T10:26:51.578Z",
+      "chunkCount": 400,
+      "size": 159689,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-Telangana_Key-1782210411799",
+      "filename": "Telangana_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:26:51.799Z",
+      "chunkCount": 0,
+      "size": 24,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-WB-1782210411994",
+      "filename": "WB.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:26:51.994Z",
+      "chunkCount": 10,
+      "size": 3658,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-maharashtra-1782210525518",
+      "filename": "maharashtra.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-23T10:28:45.518Z",
+      "chunkCount": 0,
+      "size": 40,
+      "extracted": true,
+      "source": "PDF ingestion from upload/ folder"
+    }
+  ],
   "categories": {
     "postal-guides": {
-      "count": 0,
+      "count": 4,
       "description": "PO Guide Part I & II"
     },
     "manuals": {
-      "count": 0,
+      "count": 6,
       "description": "Postal Manual Vol II, III, V, VI Part III, VII"
     },
     "circulars": {
-      "count": 0,
+      "count": 1,
       "description": "SB Orders, Directorate Orders, Circle circulars"
     },
     "rules": {
@@ -22,7 +243,7 @@
       "description": "FR-SR, PLI Rules, SB Manual rules"
     },
     "examinations": {
-      "count": 0,
+      "count": 11,
       "description": "PYQ PDFs, syllabus docs, answer keys"
     },
     "operations": {

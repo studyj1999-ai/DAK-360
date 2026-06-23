@@ -180,7 +180,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
   if (!scheme) return null;
 
   return (
-    <Card className="p-5">
+    <Card className="p-3">
       <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
         <div>
           <h3 className="font-bold text-base flex items-center gap-2">
@@ -194,7 +194,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
         </Badge>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {/* Inputs */}
         <div className="space-y-3">
           {scheme.code === "RD" ? (
@@ -276,7 +276,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
           )}
           {result && (
             <>
-          <div className="p-4 rounded-lg dak-gradient text-white">
+          <div className="p-3 rounded-md dak-gradient text-white">
             <div className="text-[10px] uppercase font-bold text-white/70 mb-1">
               {scheme.code === "MIS" || scheme.code === "SCSS" ? "Principal (returned at maturity)" : "Maturity Value"}
             </div>
@@ -351,7 +351,7 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
   const maturityValue = sumAssured + bonusAtMaturity;
 
   return (
-    <Card className="p-5">
+    <Card className="p-3">
       <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
         <div>
           <h3 className="font-bold text-base flex items-center gap-2">
@@ -367,7 +367,7 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
         </Badge>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="space-y-3">
           <div>
             <Label className="text-xs">Age Band</Label>
@@ -437,7 +437,7 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
           )}
           {sumAssured > 0 && (
             <>
-          <div className="p-4 rounded-lg dak-gradient text-white">
+          <div className="p-3 rounded-md dak-gradient text-white">
             <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Annual Premium</div>
             <div className="text-3xl font-extrabold flex items-center gap-1">
               <IndianRupee className="h-6 w-6" />

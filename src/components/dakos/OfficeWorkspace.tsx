@@ -51,16 +51,16 @@ export default function OfficeWorkspace({ role, onXpEarn, onNavigate }: Props) {
   const [tab, setTab] = useState<OfficeTab>("overview");
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {/* Mode header */}
       <div className="flex items-center gap-2">
-        <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-md">
-          <Briefcase className="h-5 w-5 text-white" />
+        <div className="h-7 w-7 rounded-md bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center">
+          <Briefcase className="h-3.5 w-3.5 text-white" />
         </div>
         <div>
-          <h1 className="text-lg font-bold tracking-tight">Office Mode</h1>
-          <p className="text-[10px] text-muted-foreground">
-            Rule search, circulars, knowledge graph, references — operational workspace
+          <h1 className="text-sm font-bold tracking-tight">Office Mode</h1>
+          <p className="text-[9px] text-muted-foreground">
+            Rule search, circulars, knowledge graph, references
           </p>
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function OfficeWorkspace({ role, onXpEarn, onNavigate }: Props) {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`flex items-center gap-1 px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors ${
                 tab === t.id ? "text-primary border-b-2 border-primary" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -134,20 +134,19 @@ function OfficeOverview({ onNavigate }: { onNavigate: (t: OfficeTab) => void }) 
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+    <div className="grid grid-cols-3 md:grid-cols-6 gap-1">
       {cards.map((c) => {
         const Icon = c.icon;
         return (
           <button key={c.id} onClick={() => onNavigate(c.id)} className="group text-left">
-            <div className="p-3 rounded-lg border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all h-full">
-              <div className="flex items-center gap-2 mb-1.5">
-                <div className={`h-7 w-7 rounded-md bg-gradient-to-br ${c.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                  <Icon className="h-3.5 w-3.5 text-white" />
+            <div className="p-1 rounded border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all h-full">
+              <div className="flex items-center gap-1 mb-0.5">
+                <div className={`h-4 w-4 rounded bg-gradient-to-br ${c.gradient} flex items-center justify-center flex-shrink-0`}>
+                  <Icon className="h-2 w-2 text-white" />
                 </div>
-                <h3 className="font-bold text-xs leading-tight">{c.label}</h3>
-                <ChevronRight className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity ml-auto" />
+                <h3 className="font-bold text-[10px] leading-tight">{c.label}</h3>
               </div>
-              <p className="text-[10px] text-muted-foreground line-clamp-2">{c.desc}</p>
+              <p className="text-[8px] text-muted-foreground line-clamp-1 leading-tight">{c.desc}</p>
             </div>
           </button>
         );
@@ -175,24 +174,26 @@ function ReferenceLibrary() {
   ];
 
   return (
-    <div className="space-y-2">
-      <div className="text-[10px] uppercase tracking-wide text-muted-foreground font-semibold mb-1">
+    <div className="space-y-0.5">
+      <div className="text-[9px] uppercase tracking-wide text-muted-foreground font-semibold mb-0.5">
         Official Reference Library · 12 manuals indexed
       </div>
-      {refs.map((r, i) => (
-        <div key={i} className="p-3 rounded-lg border border-border bg-card hover:border-primary/30 transition-colors">
-          <div className="flex items-start gap-3">
-            <div className="h-8 w-8 rounded-md bg-muted/40 flex items-center justify-center flex-shrink-0">
-              <BookOpen className="h-4 w-4 text-primary" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="font-semibold text-xs">{r.name}</div>
-              <p className="text-[10px] text-muted-foreground mt-0.5">{r.desc}</p>
-              <div className="text-[9px] text-muted-foreground mt-1">{r.size}</div>
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-0.5">
+        {refs.map((r, i) => (
+          <div key={i} className="p-1 rounded border border-border bg-card hover:border-primary/30 transition-colors">
+            <div className="flex items-start gap-1">
+              <div className="h-4 w-4 rounded bg-muted/40 flex items-center justify-center flex-shrink-0">
+                <BookOpen className="h-2 w-2 text-primary" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="font-semibold text-[10px] leading-tight">{r.name}</div>
+                <p className="text-[8px] text-muted-foreground mt-0.5 line-clamp-1">{r.desc}</p>
+                <div className="text-[8px] text-muted-foreground">{r.size}</div>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
