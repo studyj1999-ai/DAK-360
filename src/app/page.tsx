@@ -15,20 +15,17 @@ import {
   Menu,
   X,
   Bell,
-  ChevronDown,
   Check,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import {
-  roleProfiles,
   notifications,
   sortedNotifications,
   type UserRole,
 } from "@/data/dakOSData";
 
-import RoleSwitcher from "@/components/dakos/RoleSwitcher";
 import DashboardHome from "@/components/dakos/DashboardHome";
 import CinematicIntro from "@/components/dakos/CinematicIntro";
 import DakAssistant from "@/components/dakos/DakAssistant";
@@ -95,7 +92,6 @@ function loadRole(): UserRole {
 export default function Home() {
   const [activeSection, setActiveSection] = useState<SectionId>("dashboard");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [roleSwitcherOpen, setRoleSwitcherOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
@@ -134,21 +130,6 @@ export default function Home() {
     [toast]
   );
 
-  const changeRole = useCallback(
-    (newRole: UserRole) => {
-      setRole(newRole);
-      try { localStorage.setItem("dakos-role", newRole); } catch {}
-      const profile = roleProfiles.find((r) => r.id === newRole);
-      toast({ title: `Role: ${profile?.label}`, description: profile?.tagline });
-      setRoleSwitcherOpen(false);
-      const navItem = NAV_ITEMS.find((n) => n.id === activeSection);
-      if (navItem && !navItem.roles.includes(newRole)) {
-        setActiveSection("dashboard");
-      }
-    },
-    [activeSection, toast]
-  );
-
   const navigateTo = (section: SectionId) => {
     // Allow hidden sections (knowledge, learning, graph, calculators, financial, claims, calendar, analytics, github, admin)
     // to be navigated via dashboard quick links even though they're not in the sidebar
@@ -165,7 +146,6 @@ export default function Home() {
   };
 
   const visibleNav = useMemo(() => NAV_ITEMS.filter((n) => n.roles.includes(role)), [role]);
-  const currentProfile = roleProfiles.find((r) => r.id === role)!;
   const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
 
   // Friendly title for hidden sections (not in sidebar but accessible via dashboard)
@@ -237,29 +217,16 @@ export default function Home() {
           })}
         </nav>
 
-        {/* Role switcher at bottom */}
-        <div className="p-2 border-t border-border relative">
-          <button
-            onClick={() => setRoleSwitcherOpen((v) => !v)}
-            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-md hover:bg-muted transition-colors"
-          >
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold" style={{ backgroundColor: `${currentProfile.accentColor}20`, color: currentProfile.accentColor }}>
-                {currentProfile.label.charAt(0)}
-              </div>
-              <div className="text-left">
-                <div className="text-xs font-semibold">{currentProfile.label}</div>
-                <div className="text-[9px] text-muted-foreground">{currentProfile.tagline}</div>
-              </div>
+        {/* Sidebar footer — DAK OS brand watermark (role switcher UI removed per V2 cleanup) */}
+        <div className="p-3 border-t border-border">
+          <div className="flex items-center justify-between gap-2 px-1">
+            <div className="text-[9px] text-muted-foreground uppercase tracking-widest">
+              v1.0.0
             </div>
-            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
-          </button>
-          <RoleSwitcher
-            open={roleSwitcherOpen}
-            currentRole={role}
-            onSelect={changeRole}
-            onClose={() => setRoleSwitcherOpen(false)}
-          />
+            <div className="text-[9px] text-muted-foreground">
+              DAK OS
+            </div>
+          </div>
         </div>
       </aside>
 
