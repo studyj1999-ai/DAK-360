@@ -606,7 +606,7 @@ export default function PostalAdvisoryIntelligence() {
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <User className="h-6 w-6 text-white" />
         </div>
         <div>

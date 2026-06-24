@@ -126,7 +126,7 @@ export default function KnowledgeGraphExplorer() {
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <Network className="h-6 w-6 text-white" />
         </div>
         <div>
@@ -339,7 +339,7 @@ export default function KnowledgeGraphExplorer() {
             })()
           ) : (
             <div className="text-center py-8">
-              <Network className="h-10 w-10 mx-auto text-muted-foreground mb-2 opacity-50" />
+              <Network className="h-7 w-7 mx-auto text-muted-foreground mb-2 opacity-50" />
               <p className="text-xs text-muted-foreground">
                 Click any node to explore its relationships. Use the filter buttons to focus on a specific entity type.
               </p>

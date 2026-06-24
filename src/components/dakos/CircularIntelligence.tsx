@@ -88,7 +88,7 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <FileStack className="h-6 w-6 text-white" />
         </div>
         <div>
@@ -283,7 +283,7 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
           )}
 
           {view === "upload" && (
-            <Card className="p-6">
+            <Card className="p-4">
               <div className="flex items-center gap-2 mb-3">
                 <Upload className="h-5 w-5 text-primary" />
                 <h3 className="font-bold text-sm">Circular Ingestion Pipeline</h3>
@@ -297,7 +297,7 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
                   onClick={simulateUpload}
                   className="border-2 border-dashed border-primary/40 rounded-xl p-10 text-center cursor-pointer hover:bg-primary/5 transition-colors"
                 >
-                  <Upload className="h-10 w-10 mx-auto text-primary mb-2 opacity-70" />
+                  <Upload className="h-7 w-7 mx-auto text-primary mb-2 opacity-70" />
                   <p className="font-semibold text-sm">Click to simulate PDF upload</p>
                   <p className="text-xs text-muted-foreground mt-1">
                     Supports: PDF, DOCX, PPT, scanned images · OCR with Indic language pack
@@ -311,7 +311,7 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
                     <motion.div
                       animate={{ rotate: 360 }}
                       transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-                      className="h-12 w-12 rounded-full border-4 border-primary border-t-transparent"
+                      className="h-9 w-9 rounded-full border-4 border-primary border-t-transparent"
                     />
                   </div>
                   <div className="text-center text-sm font-semibold">{uploadStage}</div>

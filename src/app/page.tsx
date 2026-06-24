@@ -197,16 +197,16 @@ export default function Home() {
           </Button>
         </div>
 
-        {/* Nav items */}
+        {/* Nav items — Settings pushed to bottom via flex layout */}
         <nav className="flex-1 overflow-y-auto dak-scroll p-2 space-y-0.5">
-          {visibleNav.map((item) => {
+          {visibleNav.filter((item) => item.id !== "settings").map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => navigateTo(item.id)}
-                className={`group w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all text-left relative ${
+                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
                   isActive
                     ? "bg-primary/10 text-primary shadow-sm"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -216,7 +216,7 @@ export default function Home() {
                 {isActive && (
                   <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
                 )}
-                <Icon className={`h-4 w-4 flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
+                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
                 <span className="truncate">{item.label}</span>
                 {/* Active arrow indicator */}
                 {isActive && (
@@ -227,15 +227,35 @@ export default function Home() {
           })}
         </nav>
 
-        {/* Sidebar footer — DAK OS brand watermark (role switcher UI removed per V2 cleanup) */}
-        <div className="p-3 border-t border-border">
-          <div className="flex items-center justify-between gap-2 px-1">
-            <div className="text-[9px] text-muted-foreground uppercase tracking-widest">
-              v1.0.0
-            </div>
-            <div className="text-[9px] text-muted-foreground">
-              DAK OS
-            </div>
+        {/* Settings pinned at bottom of sidebar */}
+        <div className="p-2 border-t border-border">
+          {(() => {
+            const settingsItem = visibleNav.find((n) => n.id === "settings");
+            if (!settingsItem) return null;
+            const Icon = settingsItem.icon;
+            const isActive = activeSection === "settings";
+            return (
+              <button
+                onClick={() => navigateTo("settings")}
+                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
+                  isActive
+                    ? "bg-primary/10 text-primary shadow-sm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {isActive && (
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
+                )}
+                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
+                <span className="truncate">{settingsItem.label}</span>
+                {isActive && <ChevronRight className="ml-auto h-4 w-4 text-primary flex-shrink-0" />}
+              </button>
+            );
+          })()}
+          {/* Version watermark below Settings */}
+          <div className="flex items-center justify-between gap-2 px-2 mt-1">
+            <div className="text-[9px] text-muted-foreground uppercase tracking-widest">v1.0.0</div>
+            <div className="text-[9px] text-muted-foreground">DAK OS</div>
           </div>
         </div>
       </aside>

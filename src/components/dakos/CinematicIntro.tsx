@@ -392,7 +392,7 @@ export default function CinematicIntro({ onComplete, forceReplay }: Props) {
             >
               {/* AI orb */}
               <div className="relative h-24 w-24 rounded-full bg-gradient-to-br from-red-500 via-orange-500 to-amber-400 flex items-center justify-center shadow-2xl">
-                <Sparkles className="h-10 w-10 text-white" />
+                <Sparkles className="h-7 w-7 text-white" />
                 {/* Pulsing rings */}
                 <motion.div
                   className="absolute inset-0 rounded-full border-2 border-orange-300"

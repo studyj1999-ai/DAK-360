@@ -100,7 +100,7 @@ export default function OfficeWorkspace({ role, onXpEarn, onNavigate }: Props) {
           {tab === "tools" && <CalculatorsHub />}
           {tab === "analytics" && <AnalyticsEngine role={role as any} />}
           {tab === "assistant" && onNavigate && (
-            <div className="p-6 text-center">
+            <div className="p-4 text-center">
               <HelpCircle className="h-10 w-10 mx-auto text-muted-foreground mb-2" />
               <p className="text-sm font-semibold mb-1">Procedure Assistant</p>
               <p className="text-xs text-muted-foreground mb-3">

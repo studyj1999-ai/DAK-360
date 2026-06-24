@@ -49,7 +49,7 @@ export default function CalculatorsHub() {
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <Calculator className="h-6 w-6 text-white" />
         </div>
         <div>
@@ -268,7 +268,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
         {/* Results */}
         <div className="space-y-3">
           {(!result || (scheme.code === "RD" ? monthlyDeposit <= 0 : principal <= 0)) && (
-            <div className="p-6 rounded-lg bg-muted/40 border border-dashed border-border text-center">
+            <div className="p-4 rounded-md bg-muted/40 border border-dashed border-border text-center">
               <p className="text-xs text-muted-foreground">
                 Enter an amount above to see maturity value, interest earned, and visual breakdown.
               </p>
@@ -280,7 +280,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
             <div className="text-[10px] uppercase font-bold text-white/70 mb-1">
               {scheme.code === "MIS" || scheme.code === "SCSS" ? "Principal (returned at maturity)" : "Maturity Value"}
             </div>
-            <div className="text-3xl font-extrabold flex items-center gap-1">
+            <div className="text-2xl font-extrabold flex items-center gap-1">
               <IndianRupee className="h-6 w-6" />
               {result.maturityValue.toLocaleString("en-IN")}
             </div>
@@ -429,7 +429,7 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
 
         <div className="space-y-3">
           {sumAssured <= 0 && (
-            <div className="p-6 rounded-lg bg-muted/40 border border-dashed border-border text-center">
+            <div className="p-4 rounded-md bg-muted/40 border border-dashed border-border text-center">
               <p className="text-xs text-muted-foreground">
                 Enter sum assured above to see premium, monthly payment, and maturity value.
               </p>
@@ -439,7 +439,7 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
             <>
           <div className="p-3 rounded-md dak-gradient text-white">
             <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Annual Premium</div>
-            <div className="text-3xl font-extrabold flex items-center gap-1">
+            <div className="text-2xl font-extrabold flex items-center gap-1">
               <IndianRupee className="h-6 w-6" />
               {annualPremium.toLocaleString("en-IN")}
             </div>
