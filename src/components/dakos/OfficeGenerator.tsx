@@ -66,7 +66,7 @@ Format as a table with columns: Day | Staff Name | Shift | Duties. Include 7 day
         body: JSON.stringify({ message: prompt, role: "EMPLOYEE" }),
       });
       const data = await res.json();
-      setResult(data.response || "No response generated");
+      setResult(data.reply || "No response generated");
     } catch (e: unknown) {
       setResult(`Error: ${e instanceof Error ? e.message : "generation failed"}`);
     } finally {

@@ -859,7 +859,7 @@ function FeatureBuilderPanel() {
         }),
       });
       const data = await res.json();
-      setResponse(data.response || "No response");
+      setResponse(data.reply || "No response");
     } catch (err: unknown) {
       setResponse(`Error: ${err instanceof Error ? err.message : "generation failed"}`);
     } finally {
@@ -921,7 +921,7 @@ function AIDiscussionPanel() {
         }),
       });
       const data = await res.json();
-      setMessages([...messages, { role: "user", content: userMsg }, { role: "ai", content: data.response || "No response" }]);
+      setMessages([...messages, { role: "user", content: userMsg }, { role: "ai", content: data.reply || "No response" }]);
     } catch {
       setMessages([...messages, { role: "user", content: userMsg }, { role: "ai", content: "Error: Could not reach DAK AI" }]);
     } finally {
