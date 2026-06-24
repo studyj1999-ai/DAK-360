@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-06-23T10:28:45.518Z",
-  "totalDocuments": 22,
-  "totalChunks": 8576,
+  "lastUpdated": "2026-06-24T20:26:04.801Z",
+  "totalDocuments": 62,
+  "totalChunks": 25862,
   "documents": [
     {
       "id": "examinations-AP_pa-sa_paper_2025-1782210309244",
@@ -223,19 +223,419 @@
       "size": 40,
       "extracted": true,
       "source": "PDF ingestion from upload/ folder"
+    },
+    {
+      "id": "examinations-AP_pa-sa_paper_2025-1782332536251",
+      "filename": "AP_pa-sa_paper_2025.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:22:16.251Z",
+      "chunkCount": 1,
+      "size": 405,
+      "extracted": true,
+      "source": "Extracted from AP pa-sa paper 2025.pdf"
+    },
+    {
+      "id": "examinations-DELHI_2025_PA_SA_PAPER_-1782332537882",
+      "filename": "DELHI_2025_PA_SA_PAPER_.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:22:17.882Z",
+      "chunkCount": 78,
+      "size": 31185,
+      "extracted": true,
+      "source": "Extracted from DELHI 2025 PA SA PAPER .pdf"
+    },
+    {
+      "id": "postal-guides-Important_PO_Guide_1_-2-1782332541928",
+      "filename": "Important_PO_Guide_1_-2.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:22:21.928Z",
+      "chunkCount": 174,
+      "size": 69509,
+      "extracted": true,
+      "source": "Extracted from Important PO Guide 1 -2.pdf"
+    },
+    {
+      "id": "examinations-International_Questions_with_Key-1782332543692",
+      "filename": "International_Questions_with_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:22:23.692Z",
+      "chunkCount": 126,
+      "size": 50263,
+      "extracted": true,
+      "source": "Extracted from International_Questions_with_Key.pdf"
+    },
+    {
+      "id": "examinations-Kerala_PA_SA_Aug_17_2025-1782332544897",
+      "filename": "Kerala_PA_SA_Aug_17_2025.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:22:24.897Z",
+      "chunkCount": 92,
+      "size": 36472,
+      "extracted": true,
+      "source": "Extracted from Kerala PA SA Aug 17 2025.pdf"
+    },
+    {
+      "id": "examinations-Kerala_Key_by_Postal_Career-1782332546108",
+      "filename": "Kerala_Key_by_Postal_Career.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:22:26.108Z",
+      "chunkCount": 92,
+      "size": 36472,
+      "extracted": true,
+      "source": "Extracted from Kerala_Key by Postal Career.pdf"
+    },
+    {
+      "id": "examinations-Odisha_Key-1782332546438",
+      "filename": "Odisha_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:22:26.438Z",
+      "chunkCount": 16,
+      "size": 6064,
+      "extracted": true,
+      "source": "Extracted from Odisha Key.pdf"
+    },
+    {
+      "id": "examinations-Odisha_circle_PA_SA_2025_-1782332546785",
+      "filename": "Odisha_circle_PA_SA_2025_.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:22:26.785Z",
+      "chunkCount": 1,
+      "size": 369,
+      "extracted": true,
+      "source": "Extracted from Odisha circle PA SA 2025 .pdf"
+    },
+    {
+      "id": "postal-guides-PO_Guide_for_LGO_Exam_-_SAPOST-1782332549701",
+      "filename": "PO_Guide_for_LGO_Exam_-_SAPOST.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:22:29.701Z",
+      "chunkCount": 180,
+      "size": 71694,
+      "extracted": true,
+      "source": "Extracted from PO Guide for LGO Exam - SAPOST.pdf"
+    },
+    {
+      "id": "postal-guides-PO_guide_part_1_-_Notes-1782332550986",
+      "filename": "PO_guide_part_1_-_Notes.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:22:30.986Z",
+      "chunkCount": 104,
+      "size": 41576,
+      "extracted": true,
+      "source": "Extracted from PO guide part 1 - Notes.pdf"
+    },
+    {
+      "id": "postal-guides-POST_OFFICE_GUIDE_PART_l-1782332561191",
+      "filename": "POST_OFFICE_GUIDE_PART_l.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:22:41.191Z",
+      "chunkCount": 893,
+      "size": 357012,
+      "extracted": true,
+      "source": "Extracted from POST OFFICE GUIDE PART l.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_V-1782332572610",
+      "filename": "POSTAL_MANUAL_VOLUME_V.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:22:52.610Z",
+      "chunkCount": 1118,
+      "size": 447178,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME V.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_VI_PART_lll-1782332579191",
+      "filename": "POSTAL_MANUAL_VOLUME_VI_PART_lll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:22:59.191Z",
+      "chunkCount": 462,
+      "size": 184851,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME VI PART lll.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_VII-1782332587034",
+      "filename": "POSTAL_MANUAL_VOLUME_VII.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:23:07.035Z",
+      "chunkCount": 786,
+      "size": 314087,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME VII.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_lI-1782332596921",
+      "filename": "POSTAL_MANUAL_VOLUME_lI.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:23:16.921Z",
+      "chunkCount": 919,
+      "size": 367394,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME lI.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_ll-1782332620723",
+      "filename": "POSTAL_MANUAL_VOLUME_ll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:23:40.723Z",
+      "chunkCount": 2401,
+      "size": 960389,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME ll.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_lll-1782332629314",
+      "filename": "POSTAL_MANUAL_VOLUME_lll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:23:49.314Z",
+      "chunkCount": 786,
+      "size": 314087,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME lll.pdf"
+    },
+    {
+      "id": "circulars-RE-1-12-2026_dated_11-05-2026-Notification_for_LDCE_PASA_2026-1782332636752",
+      "filename": "RE-1-12-2026_dated_11-05-2026-Notification_for_LDCE_PASA_2026.txt",
+      "category": "circulars",
+      "uploadedAt": "2026-06-24T20:23:56.752Z",
+      "chunkCount": 403,
+      "size": 160946,
+      "extracted": true,
+      "source": "Extracted from RE-1-12-2026 dated 11-05-2026-Notification for LDCE PASA 2026.pdf"
+    },
+    {
+      "id": "examinations-Telangana_Key-1782332636939",
+      "filename": "Telangana_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:23:56.939Z",
+      "chunkCount": 1,
+      "size": 225,
+      "extracted": true,
+      "source": "Extracted from Telangana Key.pdf"
+    },
+    {
+      "id": "examinations-WB-1782332637432",
+      "filename": "WB.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:23:57.432Z",
+      "chunkCount": 10,
+      "size": 3705,
+      "extracted": true,
+      "source": "Extracted from WB.pdf"
+    },
+    {
+      "id": "examinations-AP_pa-sa_paper_2025-1782332663785",
+      "filename": "AP_pa-sa_paper_2025.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:24:23.785Z",
+      "chunkCount": 1,
+      "size": 405,
+      "extracted": true,
+      "source": "Extracted from AP pa-sa paper 2025.pdf"
+    },
+    {
+      "id": "examinations-DELHI_2025_PA_SA_PAPER_-1782332665064",
+      "filename": "DELHI_2025_PA_SA_PAPER_.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:24:25.064Z",
+      "chunkCount": 78,
+      "size": 31185,
+      "extracted": true,
+      "source": "Extracted from DELHI 2025 PA SA PAPER .pdf"
+    },
+    {
+      "id": "postal-guides-Important_PO_Guide_1_-2-1782332669119",
+      "filename": "Important_PO_Guide_1_-2.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:24:29.119Z",
+      "chunkCount": 174,
+      "size": 69509,
+      "extracted": true,
+      "source": "Extracted from Important PO Guide 1 -2.pdf"
+    },
+    {
+      "id": "examinations-International_Questions_with_Key-1782332670858",
+      "filename": "International_Questions_with_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:24:30.858Z",
+      "chunkCount": 126,
+      "size": 50263,
+      "extracted": true,
+      "source": "Extracted from International_Questions_with_Key.pdf"
+    },
+    {
+      "id": "examinations-Kerala_PA_SA_Aug_17_2025-1782332671873",
+      "filename": "Kerala_PA_SA_Aug_17_2025.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:24:31.873Z",
+      "chunkCount": 92,
+      "size": 36472,
+      "extracted": true,
+      "source": "Extracted from Kerala PA SA Aug 17 2025.pdf"
+    },
+    {
+      "id": "examinations-Kerala_Key_by_Postal_Career-1782332672889",
+      "filename": "Kerala_Key_by_Postal_Career.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:24:32.889Z",
+      "chunkCount": 92,
+      "size": 36472,
+      "extracted": true,
+      "source": "Extracted from Kerala_Key by Postal Career.pdf"
+    },
+    {
+      "id": "examinations-Odisha_Key-1782332673165",
+      "filename": "Odisha_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:24:33.165Z",
+      "chunkCount": 16,
+      "size": 6064,
+      "extracted": true,
+      "source": "Extracted from Odisha Key.pdf"
+    },
+    {
+      "id": "examinations-Odisha_circle_PA_SA_2025_-1782332673276",
+      "filename": "Odisha_circle_PA_SA_2025_.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:24:33.276Z",
+      "chunkCount": 1,
+      "size": 369,
+      "extracted": true,
+      "source": "Extracted from Odisha circle PA SA 2025 .pdf"
+    },
+    {
+      "id": "postal-guides-PO_Guide_for_LGO_Exam_-_SAPOST-1782332676206",
+      "filename": "PO_Guide_for_LGO_Exam_-_SAPOST.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:24:36.206Z",
+      "chunkCount": 180,
+      "size": 71694,
+      "extracted": true,
+      "source": "Extracted from PO Guide for LGO Exam - SAPOST.pdf"
+    },
+    {
+      "id": "postal-guides-PO_guide_part_1_-_Notes-1782332677501",
+      "filename": "PO_guide_part_1_-_Notes.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:24:37.501Z",
+      "chunkCount": 104,
+      "size": 41576,
+      "extracted": true,
+      "source": "Extracted from PO guide part 1 - Notes.pdf"
+    },
+    {
+      "id": "postal-guides-POST_OFFICE_GUIDE_PART_l-1782332686999",
+      "filename": "POST_OFFICE_GUIDE_PART_l.txt",
+      "category": "postal-guides",
+      "uploadedAt": "2026-06-24T20:24:46.999Z",
+      "chunkCount": 893,
+      "size": 357012,
+      "extracted": true,
+      "source": "Extracted from POST OFFICE GUIDE PART l.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_V-1782332698657",
+      "filename": "POSTAL_MANUAL_VOLUME_V.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:24:58.657Z",
+      "chunkCount": 1118,
+      "size": 447178,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME V.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_VI_PART_lll-1782332705140",
+      "filename": "POSTAL_MANUAL_VOLUME_VI_PART_lll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:25:05.140Z",
+      "chunkCount": 462,
+      "size": 184851,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME VI PART lll.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_VII-1782332713331",
+      "filename": "POSTAL_MANUAL_VOLUME_VII.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:25:13.331Z",
+      "chunkCount": 786,
+      "size": 314087,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME VII.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_lI-1782332723835",
+      "filename": "POSTAL_MANUAL_VOLUME_lI.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:25:23.835Z",
+      "chunkCount": 919,
+      "size": 367394,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME lI.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_ll-1782332747663",
+      "filename": "POSTAL_MANUAL_VOLUME_ll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:25:47.663Z",
+      "chunkCount": 2401,
+      "size": 960389,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME ll.pdf"
+    },
+    {
+      "id": "manuals-POSTAL_MANUAL_VOLUME_lll-1782332756606",
+      "filename": "POSTAL_MANUAL_VOLUME_lll.txt",
+      "category": "manuals",
+      "uploadedAt": "2026-06-24T20:25:56.606Z",
+      "chunkCount": 786,
+      "size": 314087,
+      "extracted": true,
+      "source": "Extracted from POSTAL MANUAL VOLUME lll.pdf"
+    },
+    {
+      "id": "circulars-RE-1-12-2026_dated_11-05-2026-Notification_for_LDCE_PASA_2026-1782332764266",
+      "filename": "RE-1-12-2026_dated_11-05-2026-Notification_for_LDCE_PASA_2026.txt",
+      "category": "circulars",
+      "uploadedAt": "2026-06-24T20:26:04.266Z",
+      "chunkCount": 403,
+      "size": 160946,
+      "extracted": true,
+      "source": "Extracted from RE-1-12-2026 dated 11-05-2026-Notification for LDCE PASA 2026.pdf"
+    },
+    {
+      "id": "examinations-Telangana_Key-1782332764304",
+      "filename": "Telangana_Key.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:26:04.304Z",
+      "chunkCount": 1,
+      "size": 225,
+      "extracted": true,
+      "source": "Extracted from Telangana Key.pdf"
+    },
+    {
+      "id": "examinations-WB-1782332764801",
+      "filename": "WB.txt",
+      "category": "examinations",
+      "uploadedAt": "2026-06-24T20:26:04.801Z",
+      "chunkCount": 10,
+      "size": 3705,
+      "extracted": true,
+      "source": "Extracted from WB.pdf"
     }
   ],
   "categories": {
     "postal-guides": {
-      "count": 4,
+      "count": 12,
       "description": "PO Guide Part I & II"
     },
     "manuals": {
-      "count": 6,
+      "count": 18,
       "description": "Postal Manual Vol II, III, V, VI Part III, VII"
     },
     "circulars": {
-      "count": 1,
+      "count": 3,
       "description": "SB Orders, Directorate Orders, Circle circulars"
     },
     "rules": {
@@ -243,7 +643,7 @@
       "description": "FR-SR, PLI Rules, SB Manual rules"
     },
     "examinations": {
-      "count": 11,
+      "count": 29,
       "description": "PYQ PDFs, syllabus docs, answer keys"
     },
     "operations": {

@@ -1,8 +1,11 @@
+
+=== PAGE 1 ===
 POSTAL MANUAL
 VOLUME VII
 RAILWAY MAIL SERVICE
 NINTH EDITION
 
+=== PAGE 2 ===
 CONTENTS
 CHAPTER NO. SUBJECT
 1. Miscellaneous Rules
@@ -24,6 +27,7 @@ APPENDIX-C List of work-papers issued to sections and
 Mail
 Offices
 
+=== PAGE 3 ===
 CONTENTS OF CHAPTER 1
 MISCELLANEOUS RULES
 RULE
@@ -42,6 +46,7 @@ Offices
 12. Knowledge of sorting list and “List of Indian Post
 Offices”
 
+=== PAGE 4 ===
 13. Supply of sorting list to Sorting Assistants
 14. Metal Tokens
 15. Relaxation of work on Sundays and P.O holidays
@@ -70,6 +75,7 @@ Sorting Assistant and in sets consisting of only two Sorting
 Assistants, the Head Sorting Assistant performs, in addition to
 his own work, all the duties of the sorting department and the
 
+=== PAGE 5 ===
 Sorting Assistant, the duties of the registration and parcel
 departments.
 (4) In sets in charge of a selection grade Head Sorting
@@ -112,6 +118,7 @@ after departure from the station, when the articles so
 received should be treated as under Paragraph (2) exactly
 as though posted in the van letter-box.
 
+=== PAGE 6 ===
 (4) The regular mail vans of sections will have the following
 notice painted at the letter box :-
 “ Letters, Post Cards and Packets posted here must carry
@@ -143,6 +150,7 @@ NOTE : - This rule will not apply to camp articles for high
 officers which are to be dealt with in accordance with the
 instruction given in Appendix.A.
 
+=== PAGE 7 ===
 5. Information not to be made public. - No person not belonging
 to the Department may be permitted to examine any article passing
 through the post, even though the articles may have been posted by
@@ -185,6 +193,7 @@ second part should be delivered up at the station to which the extra
 accommodation is reserved, and one part of carbon copy should be
 sent to the Superintendent attached to the daily report and the
 
+=== PAGE 8 ===
 remaining part should be retained by the Record Officer or mail
 Agent/Mail Guard for record. In his daily report, the Record
 Officer or Mail Agent/Mail Guard must explain the circumstances
@@ -225,6 +234,7 @@ after three years, counted from the month of April following the
 close of the official year in which they were issued. If it is found
 necessary to preserve or repeat the instructions contained in such
 
+=== PAGE 9 ===
 circulars , Heads of Circles will either incorporate them in the
 circle orders or reproduce them in a new circular before the
 previous circular is due to be destroyed.
@@ -264,6 +274,7 @@ write down from memory the names of the Sub and Branch
 Offices in account with each such Head Office, and of the
 Branch Office in account with each such Sub-Office.
 
+=== PAGE 10 ===
 (3) Every Sorting Assistant should be conversant with the PIN
 CODE of all Pin Sorting Districts in India and should be
 able to readily repeat or write down from memory the PIN
@@ -302,6 +313,7 @@ to____________________________
 Date_____________
 Designation_____________
 
+=== PAGE 11 ===
 (2) It will be the duty and responsibility of each Sorting
 Assistant to keep his personal copy of the sorting list
 corrected up to date and the Record Officer will see
@@ -343,6 +355,7 @@ offices. They each hear the name of the Division
 and a serial number and are treated as part of the
 stock of Record offices. Every official to whom a
 
+=== PAGE 12 ===
 token is issued, is required to grant a receipt for it
 in the following form:-
 Received from the Head/Sub Record Officer at ----------
@@ -380,6 +393,7 @@ who does not hold a token, the former’s token
 should be transferred to the latter who should be
 required to grant a receipt.
 
+=== PAGE 13 ===
 (4) If the holder loses his metal token, he must
 immediately report the fact to the Record Officer
 who will issue a new token to him and submit a
@@ -420,6 +434,7 @@ will be no dispatches to the Post Offices.
 offices on Post Office holidays should be
 reduced to the minimum compatible with
 
+=== PAGE 14 ===
 the due discharge of the work,
 arrangements being made in large offices to
 relieve as many of the staff as possible
@@ -462,6 +477,7 @@ particular portion or portions of the vehicle. The
 particulars of cage TBs prescribed should also be
 specified.
 
+=== PAGE 15 ===
 (5) Copies of memorandum will be furnished by the
 Superintendent to the Record Office, Mail Office or
 Section, and Inspector concerned.
@@ -502,6 +518,7 @@ Financial Hand Book, Vol I.
 ix) Arrangement Register, Eighteen months (In cases where
 Attendance Register and Daily the Department is likely to be
 
+=== PAGE 16 ===
 Report involved in some loss, they should
 be preserved till the monetary
 responsibility is fixed.
@@ -538,6 +555,7 @@ Sorting Assistant or, in the case of a transit Mail Office,
 the Mail Agent or Mail Guard is responsible that a
 sufficient stock of postage stamps of all kinds in
 
+=== PAGE 17 ===
 demand is maintained in the office. Any stamps or
 embossed article ordinarily in demand must be
 obtained, at once, if asked for by any one, out of the
@@ -580,6 +598,7 @@ intended for the stamps, etc. required for a day’s or half-
 a-day’s sales, and the outer box marked “Reserve
 Stock”, for the remainder of the supply held by the
 
+=== PAGE 18 ===
 office. The former alone should be kept out during
 working hours, and replenished as needed from the
 latter, which must always remain inside the safe. When
@@ -620,6 +639,7 @@ will be supplied with an office safe. Each Record or
 Sub-Record Office will be supplied with either, a cash
 safe or a cash chest at the discretion of the Head of the
 
+=== PAGE 19 ===
 Circle. No private money, property belonging to any
 person may be kept in the safe or chest.
 2. The best possible arrangements must be made to
@@ -658,6 +678,7 @@ in connection with the joint custody of cash and valuables, the Head of
 Circle may as a special case exempt the Sorting Assistant from the joint
 custody of cash and valuables after office hours.
 
+=== PAGE 20 ===
 (5) During the working hours of the office, the safe or chest may be
 secured with only one lock- the key of which is in the custody of the
 Accountant in the Head Record Office and the Sub Record Officer or
@@ -684,6 +705,7 @@ RULE
 26. Attendance at Record Office
 27. Checking and submission of work-papers
 
+=== PAGE 21 ===
 28. Preparation of daily report
 29. Important irregularities etc. to be mentioned in Daily Report
 30. Delivery of empty bags from Record Office
@@ -698,6 +720,7 @@ lights or entry of unauthorized persons in Mail Vans
 38. Sudden or serious illness of an official on duty
 39. Mail abstract
 
+=== PAGE 22 ===
 40. Exchange of mails
 41. Cage T.B
 42. Disposal of mails addressed to a section or a mail office
@@ -706,6 +729,7 @@ lights or entry of unauthorized persons in Mail Vans
 45. Closing of transit bags
 46. Completion of mail abstract
 
+=== PAGE 23 ===
 CHAPTER 2
 GENERAL RULES FOR TRANSIT SECTION AND MAIL
 OFFICES
@@ -743,6 +767,7 @@ an official other than the Head Sorting Assistant. Also ‘Detained Late
 Fee Note Paid’ stamp is supplied to mail offices/sections which deal with
 letter box clearance.
 
+=== PAGE 24 ===
 21 Books – (1) The following books are supplied to each set :
 (a) Sorting list (to be supplied to Sorting Mail Offices)
 (b) Guidance book (not supplied to transit mail offices/sections)
@@ -779,6 +804,7 @@ Stamps & seals ; Memo of distribution of work
 Writing materials; Error book;
 Box of ‘safety’ matches Carbolic Soap Cake/Cakes;
 
+=== PAGE 25 ===
 First Aid Box; Order Book;
 Duster; Book of service message
 forms;
@@ -817,6 +843,7 @@ of the articles should be kept under lock and key.
 (3) The Head sorting Assistant of each set of the various sections
 attached to a Record Office will be supplied by the Record
 
+=== PAGE 26 ===
 Officer, on the Ist of every month, with a month’s supply of
 stationery, for which he will give a receipt in the stationery
 register. He should keep this stock in a spare bag which, after
@@ -856,6 +883,7 @@ exempted from Record Office attendance, attend punctually at the
 record or sub record office to which they are attached during
 attendance hours, and sign the attendance book. Any such official
 
+=== PAGE 27 ===
 failing to attend will be treated as absent without leave, unless he
 produces a medical certificate or obtains leave due before hand. If
 any official applies for and is granted casual leave for the day, he
@@ -895,6 +923,7 @@ with entry in the mail list to the Record Office.
 (2) Each Sorting Assistant should have the work papers, for
 which he is responsible or which relate to him, examined in his
 
+=== PAGE 28 ===
 presence by the Record Officer, and should assist the latter in
 the work of examination.
 NOTE: The checking of the work papers and the preparation of
@@ -934,6 +963,7 @@ report, the action (if any) taken on them being stated in the
 report. If the Head Sorting Assistant is empowered to apply for
 extra train accommodation, he should forward with his daily
 
+=== PAGE 29 ===
 report a carbon copy of the requisition made by him for such
 accommodation.
 (2)The entries in the daily report should be numbered in one
@@ -972,6 +1002,7 @@ f) rceipt of a bag in damaged condition, or
 insecurely fastened, or with the fastening or seal
 defective, or showing signs of tampering;
 
+=== PAGE 30 ===
 g) loss, over carriage, mis-sending or mis-delivery
 of a bag, registered, bundle, press packet,
 registered article, or parcel mail article;
@@ -1015,6 +1046,7 @@ only to mail offices);
 t) insufficient light in the van, the cause being
 stated (applies only to sections).
 
+=== PAGE 31 ===
 u) non supply of a mail van, or its removal during a
 trip by the Railway authorities or an accident
 occurring to the train and resulting in the detention
@@ -1054,6 +1086,7 @@ out, and then enter them on the receipt side of the
 mail abstract against the head “Received from
 Record Office”. He should see that suitable
 
+=== PAGE 32 ===
 lengths of string are attached to the labels, and that
 care is taken to avoid waste in cutting up the string
 intended to fasten the bags.
@@ -1094,6 +1127,7 @@ telegraphed.
 35 - Staff not in leave the van or mail office- Except under special
 circumstance and with the permission of the Head sorting Assistant or the
 
+=== PAGE 33 ===
 Superintendent or Inspector, no official may leave the mail van at any
 intermediate station during the trip, nor may any official of mail office
 leave the office at any period during the working hours except that the
@@ -1133,6 +1167,7 @@ take such measures as they may deem necessary for the disinfection of
 the van and its contents. Should the illness be cholera or other infectious
 disease, it is imperative to remove the sufferer from the van and to
 
+=== PAGE 34 ===
 fumigate the mails; it may even be necessary to vacate the van and to
 occupy such other accommodation as the Railway authorities may
 provide.
@@ -1173,6 +1208,7 @@ bundles) are given on the reverse of the form.
 (4) The mail abstract also shows in what cases due mails, opened or
 closed by the section or office, or forward bags which are not
 
+=== PAGE 35 ===
 accompanied by mail lists are received for dispatched short or in
 excess of the number due, with an explanation in each case of the
 cause of the difference, and in what cases the description of bags
@@ -1211,6 +1247,7 @@ those of the office.
 EXCEPTION - At important stations where a large number of bags is
 exchanged, the Head of Circle may authorize the Mail Agent/Mail Guard
 
+=== PAGE 36 ===
 of a section to deliver his mails before receiving those for onward
 transmission, in order to make room in the mail van.
 (3) The carrier (Head Sorting Assistant, Mail Agent, Mail Peon, or other
@@ -1248,6 +1285,7 @@ such offices and sections, the official concerned and the Head Sorting
 Assistant must enter in the mail lists exchanged from time to time
 every bag or article transferred from one official to another, the
 
+=== PAGE 37 ===
 signature of the receiving officer being taken in the mail lists
 concerned.
 41. Cage T.B – If the Case TB of a mail van is addressed to the mail
@@ -1283,6 +1321,7 @@ stations at which they are to be delivered.
 (b) those to be delivered at the terminal station should be
 hung up together on the hooks at one end of the van;
 
+=== PAGE 38 ===
 © sacks addressed to the Record office to which the section
 is attached should be placed in the bag provided for the
 purpose.
@@ -1322,6 +1361,7 @@ containing surplus unusual bags should also be entered in the body
 of the list. When the list is complete, both copies of it should be
 detached, the lower (or carbonic) copy being forwarded to the
 
+=== PAGE 39 ===
 section or office to which it is addressed and the upper (or original)
 copy being kept on record by the section or mail office. If more
 than one page of a mail list is used, each page should be numbered
@@ -1360,6 +1400,7 @@ NOTE: If on any occasion bags are used by an office as covering
 or paid station or registered bundles, the Sorting Assistant or
 Registration Sorting Assistant, as the case may, will inform the
 
+=== PAGE 40 ===
 Head Sorting Assistant, who should write the number of bags used,
 in words and figures on the mail list for the offices concerned.
 45. Closing of transit bags – (1) When a transit bag is to be made
@@ -1398,6 +1439,7 @@ dispatched to and from all sources should agree after adding
 to the dispatches the bags in hand, which should be entered
 opposite head “returned to Record Office”, but in the case of
 
+=== PAGE 41 ===
 sections, care should be taken verify the balance of bags in
 hand at the end of the out-trip by deducting from the receipts
 (including the supply received from the Record Office) the
@@ -1406,6 +1448,7 @@ number of bags dispatched during the trips.
 in which they were received or dispatched, and attached to the
 mail abstract.
 
+=== PAGE 42 ===
 CONTENTS OF CHAPTER 2
 GENERAL RULES FOR TRANSIT SECTIONS AND MAIL
 OFFICES
@@ -1428,11 +1471,13 @@ RULE
 62. Staff not to leave the van or mail office
 63. Windows of van to be closed when at Platform
 
+=== PAGE 43 ===
 64. Prohibition against smoking, cooking and the use of naked
 lights or entry of unauthorized persons in Mail Vans
 65. Sudden or serious illness of an official on duty
 66. Mail abstract
 
+=== PAGE 44 ===
 67. Exchange of mails
 68. Cage T.B
 69. Disposal of mails addressed to a section or a mail office
@@ -1441,6 +1486,7 @@ lights or entry of unauthorized persons in Mail Vans
 72. Closing of transit bags
 73. Completion of mail abstract
 
+=== PAGE 45 ===
 CHAPTER 2
 GENERAL RULES FOR TRANSIT SECTION AND MAIL
 OFFICES
@@ -1478,6 +1524,7 @@ an official other than the Head Sorting Assistant. Also ‘Detained Late
 Fee Note Paid’ stamp is supplied to mail offices/sections which deal with
 letter box clearance.
 
+=== PAGE 46 ===
 21 Books – (1) The following books are supplied to each set :
 (l) Sorting list (to be supplied to Sorting Mail Offices)
 (m) Guidance book (not supplied to transit mail offices/sections)
@@ -1514,6 +1561,7 @@ Stamps & seals ; Memo of distribution of work
 Writing materials; Error book;
 Box of ‘safety’ matches Carbolic Soap Cake/Cakes;
 
+=== PAGE 47 ===
 First Aid Box; Order Book;
 Duster; Book of service message
 forms;
@@ -1552,6 +1600,7 @@ of the articles should be kept under lock and key.
 (7) The Head sorting Assistant of each set of the various sections
 attached to a Record Office will be supplied by the Record
 
+=== PAGE 48 ===
 Officer, on the Ist of every month, with a month’s supply of
 stationery, for which he will give a receipt in the stationery
 register. He should keep this stock in a spare bag which, after
@@ -1591,6 +1640,7 @@ exempted from Record Office attendance, attend punctually at the
 record or sub record office to which they are attached during
 attendance hours, and sign the attendance book. Any such official
 
+=== PAGE 49 ===
 failing to attend will be treated as absent without leave, unless he
 produces a medical certificate or obtains leave due before hand. If
 any official applies for and is granted casual leave for the day, he
@@ -1630,6 +1680,7 @@ with entry in the mail list to the Record Office.
 (2) Each Sorting Assistant should have the work papers, for
 which he is responsible or which relate to him, examined in his
 
+=== PAGE 50 ===
 presence by the Record Officer, and should assist the latter in
 the work of examination.
 NOTE: The checking of the work papers and the preparation of
@@ -1669,6 +1720,7 @@ report, the action (if any) taken on them being stated in the
 report. If the Head Sorting Assistant is empowered to apply for
 extra train accommodation, he should forward with his daily
 
+=== PAGE 51 ===
 report a carbon copy of the requisition made by him for such
 accommodation.
 (2)The entries in the daily report should be numbered in one
@@ -1707,6 +1759,7 @@ f) rceipt of a bag in damaged condition, or
 insecurely fastened, or with the fastening or seal
 defective, or showing signs of tampering;
 
+=== PAGE 52 ===
 g) loss, over carriage, mis-sending or mis-delivery
 of a bag, registered, bundle, press packet,
 registered article, or parcel mail article;
@@ -1750,6 +1803,7 @@ only to mail offices);
 t) insufficient light in the van, the cause being
 stated (applies only to sections).
 
+=== PAGE 53 ===
 u) non supply of a mail van, or its removal during a
 trip by the Railway authorities or an accident
 occurring to the train and resulting in the detention
@@ -1789,6 +1843,7 @@ out, and then enter them on the receipt side of the
 mail abstract against the head “Received from
 Record Office”. He should see that suitable
 
+=== PAGE 54 ===
 lengths of string are attached to the labels, and that
 care is taken to avoid waste in cutting up the string
 intended to fasten the bags.
@@ -1829,6 +1884,7 @@ telegraphed.
 35 - Staff not in leave the van or mail office- Except under special
 circumstance and with the permission of the Head sorting Assistant or the
 
+=== PAGE 55 ===
 Superintendent or Inspector, no official may leave the mail van at any
 intermediate station during the trip, nor may any official of mail office
 leave the office at any period during the working hours except that the
@@ -1868,6 +1924,7 @@ take such measures as they may deem necessary for the disinfection of
 the van and its contents. Should the illness be cholera or other infectious
 disease, it is imperative to remove the sufferer from the van and to
 
+=== PAGE 56 ===
 fumigate the mails; it may even be necessary to vacate the van and to
 occupy such other accommodation as the Railway authorities may
 provide.
@@ -1908,6 +1965,7 @@ bundles) are given on the reverse of the form.
 (8) The mail abstract also shows in what cases due mails, opened or
 closed by the section or office, or forward bags which are not
 
+=== PAGE 57 ===
 accompanied by mail lists are received for dispatched short or in
 excess of the number due, with an explanation in each case of the
 cause of the difference, and in what cases the description of bags
@@ -1946,6 +2004,7 @@ those of the office.
 EXCEPTION - At important stations where a large number of bags is
 exchanged, the Head of Circle may authorize the Mail Agent/Mail Guard
 
+=== PAGE 58 ===
 of a section to deliver his mails before receiving those for onward
 transmission, in order to make room in the mail van.
 (3) The carrier (Head Sorting Assistant, Mail Agent, Mail Peon, or other
@@ -1983,6 +2042,7 @@ such offices and sections, the official concerned and the Head Sorting
 Assistant must enter in the mail lists exchanged from time to time
 every bag or article transferred from one official to another, the
 
+=== PAGE 59 ===
 signature of the receiving officer being taken in the mail lists
 concerned.
 41. Cage T.B – If the Case TB of a mail van is addressed to the mail
@@ -2018,6 +2078,7 @@ stations at which they are to be delivered.
 (b) those to be delivered at the terminal station should be
 hung up together on the hooks at one end of the van;
 
+=== PAGE 60 ===
 © sacks addressed to the Record office to which the section
 is attached should be placed in the bag provided for the
 purpose.
@@ -2057,6 +2118,7 @@ containing surplus unusual bags should also be entered in the body
 of the list. When the list is complete, both copies of it should be
 detached, the lower (or carbonic) copy being forwarded to the
 
+=== PAGE 61 ===
 section or office to which it is addressed and the upper (or original)
 copy being kept on record by the section or mail office. If more
 than one page of a mail list is used, each page should be numbered
@@ -2095,6 +2157,7 @@ NOTE: If on any occasion bags are used by an office as covering
 or paid station or registered bundles, the Sorting Assistant or
 Registration Sorting Assistant, as the case may, will inform the
 
+=== PAGE 62 ===
 Head Sorting Assistant, who should write the number of bags used,
 in words and figures on the mail list for the offices concerned.
 45. Closing of transit bags – (1) When a transit bag is to be made
@@ -2133,6 +2196,7 @@ dispatched to and from all sources should agree after adding
 to the dispatches the bags in hand, which should be entered
 opposite head “returned to Record Office”, but in the case of
 
+=== PAGE 63 ===
 sections, care should be taken verify the balance of bags in
 hand at the end of the out-trip by deducting from the receipts
 (including the supply received from the Record Office) the
@@ -2141,6 +2205,7 @@ number of bags dispatched during the trips.
 in which they were received or dispatched, and attached to the
 mail abstract.
 
+=== PAGE 64 ===
 CONTENTS OF CHAPTER 3
 SORTING MAIL OFFICES
 Part-I-Mail Department
@@ -2164,6 +2229,7 @@ RULE
 63. Parcel and packed bags for despatch
 64. Examination and arrangement of work-papers
 
+=== PAGE 65 ===
 RULE
 65. Custody of stamps, seals, keys and blank forms
 66. Final duties before quitting office
@@ -2185,6 +2251,7 @@ Part-II-Sorting Department
 Part-III-Registration Department
 80. Duties and responsibilities of registration Sorting Assistant
 
+=== PAGE 66 ===
 RULE
 81. Registered abstract
 82. Preliminary work
@@ -2207,6 +2274,7 @@ Part-III-Registration Department
 95. Documents accompanying parcel mail articles
 96. No. of slips affixed to parcel mail articles
 
+=== PAGE 67 ===
 97. Parcel abstract
 RULE
 98. Preliminary work
@@ -2219,8 +2287,10 @@ Sorting Assistant
 103. Completion of parcel abstract
 104. Delivery of work-papers, etc. to Head Sorting Assistant
 
+=== PAGE 68 ===
 
 
+=== PAGE 69 ===
 CHAPER 3
 SORTING MAIL OFFICES
 Part-1 Mail Department
@@ -2247,6 +2317,7 @@ received by him from the departments concerned are placed in the
 proper bags; that the mail is properly packed, that the contents of
 transit bags made up are correct that
 
+=== PAGE 70 ===
 the bags closed by the set are securely fastened and properly labeled
 and sealed; that torn or otherwise unserviceable bags are not used, that
 all irregularities and unusual occurrences with the mail department are
@@ -2287,6 +2358,7 @@ books as noted in Rule 137.
 Sorting Assistant or LSG Supervisor is immediately and specially
 answerable for the correct performance of the work done in the
 
+=== PAGE 71 ===
 sorting department. He is required not only to supervise it
 carefully and diligently but also to assist in the sorting of
 unregistered articles when not engaged in supervision.
@@ -2326,6 +2398,7 @@ of first. He must have every mail bag, after being emptied,
 turned inside out and carefully examined to see that none of the
 contents remain in it.
 
+=== PAGE 72 ===
 EXCEPTION – The Postmaster-General may relax the
 provision of this in the case of any sorting office in which he
 considers such relaxation to be necessary.
@@ -2365,6 +2438,7 @@ condition and that the cord, label and both seals are intact.
 (2)The Head Sorting Assistant/SG Supervisor must see that
 each insured bag received and opened in sorting offices is also
 
+=== PAGE 73 ===
 weighed by the parcel sorting assistant in his presence that the
 number of insured parcels taken out is correct and that they are
 at once examined and, in a sorting office, weighed by the parcel
@@ -2403,6 +2477,7 @@ bundles are made up for all Post Offices for which there are
 more than fifteen paid or unpaid and insufficiently paid station
 articles of the unregistered letter mail, and that express bundles
 
+=== PAGE 74 ===
 and deferred bundles are prepared when prescribed. He should
 also see that the bundles are securely tied round the middle, and
 that a check slip properly filled in and is placed on the top of
@@ -2443,6 +2518,7 @@ in a bundle.
 (2) The examination of the work papers is an important duty,
 and must be performed by the Head Sorting Assistant
 
+=== PAGE 75 ===
 personally before the Sorting Assistant leave the Railway
 station or office.
 65. Custody of stamps, seals, keys and blank forms – (1) The
@@ -2482,6 +2558,7 @@ When there is a succeeding set, he should hand over the charge
 of the office and also the deposit mails to the Head Sorting
 Assistant of the succeeding set by entry in the mail list.
 
+=== PAGE 76 ===
 Part II – Sorting Department
 67. Duties and responsibilities of sorting assistant – (1) the
 duties of the Sorting Assistant comprise the work connected
@@ -2519,6 +2596,7 @@ reduction to a lower grade.
 69. Preliminary duties – The Sorting Assistant should, before the
 work of sorting is commenced, attend to the following duties :
 
+=== PAGE 77 ===
 a) the sorting list, the Pin Code Directory and the list of
 Indian Post Offices should be placed on the ledger of the
 sorting case for ready reference;
@@ -2558,6 +2636,7 @@ contained in the mail bags will be found in station and sorting bundles.
 The station and territorial bundles (if any) for onward transmission should
 be placed unopened in the bags in which they are to be forwarded, and
 
+=== PAGE 78 ===
 then the sorting bundles should be opened and their contents dealt with.
 At the time of untying the sorting bundles, care should be taken not to
 disturb the facing of the articles.
@@ -2596,6 +2675,7 @@ disposed of in the usual way.
 (4) In all cases where there is any doubt or difficulty in ascertaining the
 destination of an article, reference should be made to the Heads Sorting
 
+=== PAGE 79 ===
 Assistant or to the List of Indian Post Offices which contains special
 instruction for sorting to cases of doubtful addresses.
 NOTE: - RLO station closed bundles addressed to a sub-office should be
@@ -2629,6 +2709,7 @@ there is time to do so, see that the post-towns of destination, as written by
 the senders and underlined by the offices of posting, have been correctly
 transcribed in English by the latter.
 
+=== PAGE 80 ===
 (3) After the articles have been examined and separated, they should be
 put in labelled bundles of suitable sizes, and tied tightly with thin twine.
 78. Sorting Assistant to help one another when necessary - In the
@@ -2668,6 +2749,7 @@ screen in front of a bar coder/ The official operating at the desk
 who has been trained to convert the pin coded articles into bar-
 coded articles presses buttons by which process the bar-coded
 
+=== PAGE 81 ===
 mark in red printing ink is imprinted on the article at the address
 portion at the bottom of the article just below the pin code. Once
 the article is bar-coded, it moves away from the screen and the
@@ -2706,6 +2788,7 @@ separated into machinable and non-machinable mails.
 identify machinable articles so that they are able to pick them at
 a glance from the non-machinable mails and separate them out.
 
+=== PAGE 82 ===
 (6) Establishment handling AMPCs - The AMPC is headed
 by a Manager who is familiar with the operations of the centre.
 He is assisted by Assistant Managers who help him in framing
@@ -2746,6 +2829,7 @@ where considered absolutely necessary authorize the
 performance of the general duties referred to in this rule by the
 Senior Sorting Assistant and by his assistants. The particulars
 
+=== PAGE 83 ===
 of bags to be opened and closed each of them should be
 prescribed in the memo of distribution of work and separate
 registered abstracts for each should also be maintained. In
@@ -2786,6 +2870,7 @@ Sorting Assistant should explain to the person tendering the article
 the advantage of adding these particulars in the proper place. A
 receipt for the sender should then be prepared in the registered
 
+=== PAGE 84 ===
 journal, in which the name of the addressee, the Post Office of
 destination, and, if the article is a packet or letter above the
 minimum weight, the value of postage stamps affixed to it, should
@@ -2823,6 +2908,7 @@ number slips should be affixed on the labels and not on the covers.
 Registration Sorting Assistant himself by the minimum number of
 impressions of the date-stamp.
 
+=== PAGE 85 ===
 (3)The acknowledgement (if any) to accompany a registered article
 should be fastened with the side containing the sender’s name and
 address to the back of the article by means of thread or fine twine
@@ -2861,6 +2947,7 @@ the money order check-slip placed at the top of the bundle.
 sorting lists and dispatched to the offices concerned in money order
 bundles. The total number of money orders in each bundle should
 
+=== PAGE 86 ===
 be clearly written on the money order check slip placed at the top
 of the bundle.
 (4) When money order bundles are made up for a Post Office, the
@@ -2898,6 +2985,7 @@ bundle on which the words, “HVMO………” followed by the number
 of MOs contained in it should be noted. If there are two or more
 H.V.M.Os containing the same number, the name of the office of
 
+=== PAGE 87 ===
 destination should be written below the words “HVMO……….”.
 Thus:-
 H.V.M.O. Bundle H.V.M.O. Bundle
@@ -2935,6 +3023,7 @@ abstract.
 88. Sorting of registered articles - (i) The registered articles
 received, including those posted in a mail office, should be
 
+=== PAGE 88 ===
 sorted into the several compartments of the registration sorting-
 case in accordance with the diagram prescribed the destination of
 each article being carefully ready before it is sorted. Forward
@@ -2971,6 +3060,7 @@ name of the office of destination below it, thus : -
 I.B. – 5 I.B. – 6 etc.
 Delhi GPO Lucknow GPO
 
+=== PAGE 89 ===
 These entries should be similarly repeated by all intervening
 offices. If two insured bundles bearing the same distinguishing
 mark pass through the same office at the same time, the names of
@@ -3008,6 +3098,7 @@ RECEIPT DISPATCHES
 S.N. No.of insured O/o Office O/o Office to Signature of
 Ins.
 
+=== PAGE 90 ===
 Letter/IB/ posting from destina which Sorting Assis-
 Parcel which tion dispatched tant
 received
@@ -3044,6 +3135,7 @@ work for each set such as set details, staff details, service details,
 opening bag details, closing bag details, mail agency details, bulk
 addressee details, best details, set-wise /RSA-wise allocation of closing
 
+=== PAGE 91 ===
 bags. Due receipt/Due dispatch details, Pin code details, transit office
 details and sorting district master details, etc.
 ( c ) He will be responsible for the generation of MIS (Management
@@ -3081,6 +3173,7 @@ as per schedule.
 g) He will ensure equitable distribution of article
 among RSAs by periodical watch.
 
+=== PAGE 92 ===
 h) He will generate all reports assigned such as
 attendance list, opening bags allocation list,
 due bags not opened list, extra bags opened
@@ -3122,6 +3215,7 @@ option (sorted/unsorted/detailed option). He will ensure that the
 articles transferred are acknowledged through acknowledge transfer
 option.
 
+=== PAGE 93 ===
 e) He will, in time, acknowledge articles transferred to him by other
 RSAs through the above option so that all the articles transferred to
 him by other RSAs through the system are incorporated in the
@@ -3162,6 +3256,7 @@ NOTE: Wherever there are no exclusive ISAs, the concerned sorter
 designate will observe the above functions along with the functions of
 RSA.
 
+=== PAGE 94 ===
 5. Definitions relating to CRC Operations :-
 Set Master .- It contains the number of each working Set in the CRC.
 For example 1,2 etc.
@@ -3194,6 +3289,7 @@ known institutes/places. For example Bank, Cinema Halls,
 Hospitals, etc. These are used while finding the delivery office for
 an institute/place with incomplete address.
 
+=== PAGE 95 ===
 Pincode Help – It contains delivery office pincode of known
 institutes. It is to assist an RSA to find out a delivery office and
 article with incomplete address. For example, for Safdarjung
@@ -3230,6 +3326,7 @@ considered absolutely necessary authorize the performance of the
 general duties referred to in this rule by the Senior Sorting
 Assistant and by
 
+=== PAGE 96 ===
 his assistants. The particulars of bags to be opened and closed
 by each of them should be prescribed in the memo of distribution
 of work and separate parcel abstract for each should be
@@ -3267,6 +3364,7 @@ each parcel list.
 (2) The totals of both sides of the abstract should agree and the
 abstract should be signed by the Parcel Sorting Assistant.
 
+=== PAGE 97 ===
 98. Preliminary work. – The Parcel Sorting Assistant should,
 preparatory to commencing work, take over from the Head
 Sorting Assistant the empty bags, articles of stationery, parcel
@@ -3307,6 +3405,7 @@ with the acknowledgements, if any, appertaining to them, should
 be sorted into the several compartments of the parcel sorting case
 in accordance with the sorting list.
 
+=== PAGE 98 ===
 (2) The parcel sorting case must always be kept locked when the
 work of sorting is not going on, and the key of it must remain
 during working hours in the custody of the Parcel Sorting
@@ -3344,6 +3443,7 @@ RECEIPT DESPATCHES
 S.No. No.of Office of Office o/o Office Signature of
 Ins.letters/ posting from desti- to which Ins.Sorting
 
+=== PAGE 99 ===
 IB/Parcel which nation dispatched Assistant
 Received
 1 2 3 4 5 6 7
@@ -3365,6 +3465,7 @@ Sorting Assistant to whom should also be given the articles of stationery
 etc., which are to be replaced in the portfolio and, in the case of a sorting
 mail office, the key of the parcel sorting case.
 
+=== PAGE 100 ===
 CONTENTS OF CHAPTER 4
 TRANSIT SECTIONS AND TRANSIT MAIL OFFICES
 RULE
@@ -3383,6 +3484,7 @@ Or a Mail Agent
 115. Final duties before quitting van or office
 115-A. Computerized Transit Mail Office
 
+=== PAGE 101 ===
 CHAPTER 4
 TRANSIT SECTIONS AND TRANSIT MAIL OFFICES
 105. Duties and responsibilities of the Mail Guard or Mail
@@ -3421,6 +3523,7 @@ mails or any other unforeseen causes, a separate memo will be issued to
 the Mail Agent/Mail Guard, of the set in question as an authority,
 therefore. In case the extra staff so deputed is required to work with the
 
+=== PAGE 102 ===
 set for more than one trip, the memo should be filed with the daily report
 of the last day for which the additional trip is required to work with it.
 (3) In sets working is running sections, where no attendance
@@ -3459,6 +3562,7 @@ preparation of the forms connected therewith, in so far as they apply to a
 transit section or a transit mail office, must be strictly complied with by
 the Mail Guard or Mail Agent, as the case may be. In transit sections, the
 
+=== PAGE 103 ===
 exchange of mails should be done at both the doorways of the mail van,
 i.e., at the main entrance and at the storage position of the van to avoid
 detention of mails.
@@ -3494,6 +3598,7 @@ transit section, or the hour fixed for the dispatch of a mail by a transit
 mail office, the bags for delivery or dispatch, as the case may be, should
 be sorted, those which are not be forwarded loose being sorting according
 
+=== PAGE 104 ===
 to the transit bags in which they are to be enclosed; and the Mail Guard or
 Mail Agent must satisfy himself and the number of bags for delivery or
 dispatch is correct.
@@ -3532,6 +3637,7 @@ work of each set such as set details, staff details, transport
 sector and route schedules, mail agency profiles, due bags, due
 transfer bags, etc.
 
+=== PAGE 105 ===
 (3) He will be responsible for the generation of MIS reports,
 sorting-wise, set-wise, PO-wise, class-wise, sector-wise, mail-
 wise, total weight-wise etc.
@@ -3564,6 +3670,7 @@ TBs before closing of sets.
 ensure that necessary remarks are recorded with reference to
 excess/short receipts or dispatches of bags.
 
+=== PAGE 106 ===
 (9) He will make available more empty bags if needed by the Mail
 Agent for closing of TBs.
 (10) He will ensure timely closing of the set and submit necessary
@@ -3594,6 +3701,7 @@ receipt/dispatches of bags will be brought to the notice of HMA
 and see that necessary remarks are recorded by the HMA when
 the forced day close option is to be enforced.
 
+=== PAGE 107 ===
 (11) He will generate all the mandatory reports prescribed under
 reports column and hand over the mail agency summary to the
 HMA along with the due bags not dispatched and bags received
@@ -3603,6 +3711,7 @@ regulations relating to TMOs hitherto done manually will continue
 except to the extent of computerization discussed above.
 CONTENTS OF CHAPTER 5
 
+=== PAGE 108 ===
 RECORD OFFICES
 General Rules
 RULE
@@ -3627,6 +3736,7 @@ Duties during Attendance Hours of Sets
 131. Inspection of work-papers prepared
 132. Deleted
 
+=== PAGE 109 ===
 133. Deleted
 RULE
 134. Deleted
@@ -3645,6 +3755,7 @@ Records, Returns and Correspondence
 146. Filing of acquittance rolls and other documents
 146-A. Computerization of the HRO
 
+=== PAGE 110 ===
 CHAPTER 5
 RECORD OFFICES
 General Rules
@@ -3681,6 +3792,7 @@ rules.
 papers, or when complaints are made against Sorting Assistants, he
 should warn them, and, if his warnings are disregarded, report them to the
 
+=== PAGE 111 ===
 Superintendent. He should encourage Sorting Assistants to practise
 sorting on rest days. He should inspect, from time to time, the articles
 supplied to sets, to see that they are correct and that care is taken of them.
@@ -3720,6 +3832,7 @@ in the serial order of their Nos. with the roll. All the unissued metal
 tokens in the Record Office must always be kept locked up in the office
 safe.
 
+=== PAGE 112 ===
 122. Register of sorting lists.- The Record Officer must keep a
 register (prepared in manuscript) of the sorting lists received. A separate
 page of the register should be assigned to each sorting list where the
@@ -3755,6 +3868,7 @@ and with the sanction of the Head of the Circle be deputed on duty in
 connection with camp mails for high officers on tour.
 Duties during Attendance Hours of Sets
 
+=== PAGE 113 ===
 126. Work to be done during attendance hours.- The work to be
 done by the Record Officer during the attendance hours of a set
 comprises the following duties-
@@ -3790,6 +3904,7 @@ the documents included in the work-papers, bundles are received from the
 Head Sorting Assistant/Mail Agent, and that no correction is made in any
 documents where it is forbidden. All permissible corrections in the
 
+=== PAGE 114 ===
 documents are duly and properly attested, and that the work-papers are
 complete and neatly prepared. The Record Officer should check whether
 the registered/parcel/MO/mail abstract are tallied or not. If they are not
@@ -3828,6 +3943,7 @@ bags are closed by the set are in serviceable condition.
 131. Inspection of work-papers prepared.- When the work-
 papers for its next trips or working hours have been prepared by a set and
 
+=== PAGE 115 ===
 submitted to the Record Officer, the latter should carefully examine them
 to see that they have been properly and neatly filled in and that the
 documents (including labels for mail and transit bags to be used) are duly
@@ -3860,6 +3976,7 @@ recorded.
 NOTE- In case of the Head Record Office, the communications,
 orders, etc., for Sorting Assistants will not be numbered; they will be
 
+=== PAGE 116 ===
 made over the Head Record Officer under receipt and should be retimed
 by him to the Superintendent in the same manner.
 (2) The Record Officer should make over to the Sorting Assistants
@@ -3898,6 +4015,7 @@ Nos.
 Office or section the staff of which have been exempted from Record
 Office attendance; provided, that the Mail Office is not located in the
 
+=== PAGE 117 ===
 same building as the R.O. or has different working hours from the R.O.
 Even in that case, only one guard file of T.B. Orders should be mainlined
 for use of all the sets of mail office and the guard file should rotate from
@@ -3935,6 +4053,7 @@ filed in separate monthly bundles, a label being attached to each bundle
 bearing the designation of the transit section or office and the name of the
 month.
 
+=== PAGE 118 ===
 (4) After the work-papers have been filed, they should on no
 account be allowed out of the Record Office, unless they are required by
 Supervising Officers nor should any Sorting Assistant or Mail Guard be
@@ -3973,6 +4092,7 @@ Description of return To whom Period Date of submission
 day.
 2. Indent for -do- Half-yearly So as to reach the
 
+=== PAGE 119 ===
 stationery Superintendent not
 later than the 10th
 February and 10th
@@ -4010,6 +4130,7 @@ also be shown in the daily report;
 (b) Non-attendance or late attendance of a Sorting Assistant
 on the attendance day at the Record Office;
 
+=== PAGE 120 ===
 (c) Negligence on the part of a Sorting Assistant, as
 evidence by the number of complaints received against
 him, or by careless preparation of work-papers;
@@ -4043,6 +4164,7 @@ instructions regarding the preparation of the Record Officer’s daily report
 also apply to daily reports submitted to the Superintendent of another
 Division.
 
+=== PAGE 121 ===
 142. Corrected copies of sorting lists.- The Record Officer must
 submit to the Superintendent as well as the Principal of the Training
 Centre concerned on the day of revision of train timings, corrected copies
@@ -4080,6 +4202,7 @@ this register once a week, say every Saturday evening to ensure that all
 references received have been promptly answered. The Head of the
 Office should also carry out frequent checks to satisfy himself that all
 
+=== PAGE 122 ===
 references of the categories mentioned above, received in the Dak, are
 duly entered in the Register.
 145. Monthly account bundle.-
@@ -4114,6 +4237,7 @@ as the case may be, any instance in which the stamp has been omitted.
 Office in a consecutive series for each month. No. 1 being assigned to
 the roll for the head Record Office.
 
+=== PAGE 123 ===
 (2) Acquittance rolls and memoranda of disbursement of salaries
 and traveling allowances, should be kept loose and unfolded in cardboard
 covers until the end of the calendar year, when the acquittance rolls and
@@ -4149,8 +4273,10 @@ approval of the Divisional Superintendent can be accorded through a
 network. In this system, the Head Record Officer functions as the
 Systems Administrator.
 
+=== PAGE 124 ===
 
 
+=== PAGE 125 ===
 CONTENTS OF CHAPTER 6
 MAILMEN AND VAN ATTENDANTS
 Mailmen
@@ -4163,6 +4289,7 @@ Van Attendants
 151. Duties in Records Office
 152. Duties in the mail van
 
+=== PAGE 126 ===
 CHAPTER 6
 MAILMAN AND VAN ATTENDANTS
 Mailman
@@ -4195,6 +4322,7 @@ bags with facility and dispatch.
 NOTE- In Mail offices, the duties laid down in this rule will be
 performed by one of the porters.
 
+=== PAGE 127 ===
 151. Duties in the Record Office.- The Van Attendants must
 attend the Record Office with the set to which he is attached on its
 attendance days. He should assist the Head Sorting Assistants in taking
@@ -4212,6 +4340,7 @@ the purpose, assist in packing, tying and sealing bags and facing articles
 posted in the van letter box for further disposal and perform any other
 work of a general nature that may be required of him.
 
+=== PAGE 128 ===
 CONTENTS OF CHAPTER 7
 MAIL OPERATIONS
 RULE
@@ -4227,6 +4356,7 @@ RULE
 159. Sorting Equipment
 160. Miscellaneous
 
+=== PAGE 129 ===
 CHAPTER 7
 MAIL OPERATIONS
 153. Introduction.- (1) Mail Operations or the system of mail
@@ -4267,6 +4397,7 @@ quantum of articles going in Circle bundles has to be not more than 20%
 to 30% in TD or District bundles between 40% and 50% and between
 20% to 40% in station bundles. High percentage of disposal in station
 
+=== PAGE 130 ===
 bundles for outward mail would normally not be possible in the
 originating Mail Office. Hence the need of maximizing TD and District
 selections and of minimizing circle selections. This would be possible
@@ -4307,6 +4438,7 @@ analysis of mail. In case, the quantum is less than 500, no detailed
 sorting for that Circle should be done unless the mail is concentrated for a
 particular area/city and labeled bundles can be taken out for them.
 
+=== PAGE 131 ===
 (2) Selections to be based on statistics.- All the selections
 provided on the sorting cases should be based on the actual traffic pattern
 of the last two years.
@@ -4346,6 +4478,7 @@ other Circles. Within the same Mail Office, inward and outward mails
 should be handled separately. In case the same equipment is utilized for
 inward and outward sorting, then care should be taken not to mix up the
 
+=== PAGE 132 ===
 two sets of mails. Opening of mails should be done on a separate table
 for at different times.
 (8) Opening of TTBs by mail offices.- TTBs prepared by Post
@@ -4378,6 +4511,7 @@ effort.
 on the linked Mail Office.- The effort in the Post Office sorting has to be
 aimed at minimizing the rehandling of the mail in the linked Mail Office.
 
+=== PAGE 133 ===
 This can be achieved by designing the sorting pattern in the Post
 Office in a manner that the largest number of solutions of the preliminary
 table in the linked mail office are included in the sorting case diagram of
@@ -4414,6 +4548,7 @@ detention if consigned to the local sorting Mail Office.
 154-A. Sorting in an Automatic Mail Process Centre (AMPC).-
 The regulations prescribed in respect of manual sorting, pertaining to the
 
+=== PAGE 134 ===
 norms and the preliminary and detailed sorting arrangements do not hold
 good in the case of an Automatic Mail Processing Centre.
 The concept of the number of selections for preliminary and
@@ -4448,6 +4583,7 @@ be closed strictly as per their statistical justification which is as follows:
 (c) Air Mail PC: Between 50 to 150 articles.
 (d) Air mail bags: More than 150 articles.
 
+=== PAGE 135 ===
 (e) Air mail registered bag: As provided for in note 3 to Rule 26-A
 of Postal Manual, Volume-V.
 (2) Exceptions.- Exceptions to the above rule will be in the
@@ -4484,6 +4620,7 @@ procedure of sending mail in the account bag will be in cases where the
 transmission through the RMS is faster than from the Head Office to
 Sub-Office.
 
+=== PAGE 136 ===
 (5) Bags for EDBOs/EDSOs.- A Sorting Office should not close
 any bags for any EDBOs/EDSOs. EDBOs will be served by their
 account office, EDSOs through the sorting sub-offices.
@@ -4518,6 +4655,7 @@ system of Post Office sorting in their jurisdiction..
 check a minimum of three sorting bags and five stations bags
 received and dispatched daily, so that, all the bags received and
 
+=== PAGE 137 ===
 closed are covered within a cycle of 28 days. Apart from this, a
 minimum of two bags closed for the local Head Office or
 delivery TSO should be checked by the Head Sorting Assistant
@@ -4553,6 +4691,7 @@ should be selected for the survey.
 Post Office and the Sub-Post Offices. The Sub-Post Offices
 selected should have a reasonable quantity of mail.
 
+=== PAGE 138 ===
 (v) 25% of the total mail received in the Post Offices is to be
 studied.
 (vi) The list of the Post Offices where the survey has been
@@ -4582,6 +4721,7 @@ report in pro forma Form D.
 (i) The survey is to be conducted in one delivery Post office in
 each Postal Division.
 
+=== PAGE 139 ===
 (ii) The Post Office to be selected should have a reasonable
 quantity of mail for study.
 (iii)The survey is to be conducted personally by the
@@ -4608,6 +4748,7 @@ Mail No. of articles emanated from
 Transit Home Home Neighbouring Distant Total
 Time District State State State
 
+=== PAGE 140 ===
 D+1
 D+2
 D+3
@@ -4618,6 +4759,7 @@ Total
 Name and Designation and Signature of
 the officer who conducted the survey
 
+=== PAGE 141 ===
 ALL INDIA SURVEY
 FORM B:
 Circle-wise Consolidation
@@ -4647,6 +4789,7 @@ in standard transit norms.
 3. Percentage of Neighbouring State mails delivered in
 Rural areas in standard transit norms.
 
+=== PAGE 142 ===
 4. Percentage of Distant State mails delivered in Rural areas
 in standard transit norms.
 5. Percentage of All Mails delivered in Rural areas in
@@ -4682,6 +4825,7 @@ Chennai
 Kolkata
 Delhi
 
+=== PAGE 143 ===
 Hyderabad
 Mumbai
 Percentage
@@ -4720,6 +4864,7 @@ the festival. Adequate arrangements for staff, equipment, bags, etc.,
 should be made by the Circle to ensure that this mail is dealt with
 expeditiously.
 
+=== PAGE 144 ===
 3. Normal second class mail.- Within a Circle, PSOs and separate
 sets of PSOs dealing with inward second class mail should close bags for
 each Mail Office within the Circle to avoid delay and rehandling of such
@@ -4757,6 +4902,7 @@ for another Circle should not be sent to or dealt with by a third Circle.
 2. On long distance transit sections cage, TBs should be closed
 from the originating station for the terminal station. These cage TBs
 
+=== PAGE 145 ===
 should be locked and sealed at the originating station and key handed
 over to the Head Sorting Assistant with entry in the mail list as a due
 document. This key along with the mail list should be transmitted from
@@ -4778,9 +4924,11 @@ as the revenue district.
 CONTENTS OF CHAPTER 8
 BAG ACCOUNTING
 
+=== PAGE 146 ===
 RULE
 161. Bag Accounting
 
+=== PAGE 147 ===
 CHAPTER 8
 BAG ACCOUNTING
 161. The new system of bag accounting was introduced with effect
@@ -4816,6 +4964,7 @@ Central Bag Office once a month. Each bag office will show the details
 of bags received and dispatched from and to other UBOs/DBOs/CBOs
 under the linking arrangements.
 
+=== PAGE 148 ===
 4. The main function of the DBO/CBO is to regulate the movement
 of bags between various UBOs/DBOs. The daily bag balance reports
 received will be scrutinized in the DBO/CBO to see that regular
@@ -4848,6 +4997,7 @@ which
 dispatched
 with date
 
+=== PAGE 149 ===
 SUMMARY
 A. Receipts
 (i) Opening balance .. …
@@ -4876,6 +5026,7 @@ o. office from of Bags
 which bags
 received with
 
+=== PAGE 150 ===
 date
 Mai Reg A/ P Regd. Ins. Bag Pkt. Bag
 l d.ba c L Pkt.
@@ -4903,6 +5054,7 @@ other offices (under linking arrangement) …….
 (iv) Total ……. ……
 B. Despatches
 
+=== PAGE 151 ===
 (i) Despatched with mails …….. …….
 (ii) Despatched to Unit Bag Offices
 (under linking arrangement) ……… ……..
@@ -4931,6 +5083,7 @@ A. Receipts
 mails …… …..
 (iii) Received from DBO/other offices
 
+=== PAGE 152 ===
 (under linking arrangement) …… ……
 (iv) Total …… ……
 B. Despatches
@@ -4960,6 +5113,7 @@ exchanged within the circle. Part-B will contain particulars of bags
 exchanged with offices in other Circles. Copies of the list should be sent
 to the concerned DBOs and CBO.
 
+=== PAGE 153 ===
 10. Memo of authorized bag balances.-
 10.1 The minimum and maximum number of bags, which an office
 will be authorized to keep will generally be determined in the following
@@ -4993,6 +5147,7 @@ ADJUSTMENT OF SURPLUS BAGS
 Daily Receipts bags to be received from ------------
 Daily Despatches bags to be dispatched to----------
 
+=== PAGE 154 ===
 III. SPECIAL INSTRUCTIONS
 Emergent demands to be obtained from--------------------------
 ----
@@ -5029,6 +5184,7 @@ ge) (averag or
 Signature of the Divisional Had/
 Asstt.Postmaster-General (Mails)
 
+=== PAGE 155 ===
 NOTE- The figures pertaining to the bags received with mails and
 required for dispatch with mails daily by branch post
 offices/EDBOs/EDSOs will be incorporated in the figures of their
@@ -5059,6 +5215,7 @@ unserviceable bags and their disposal will be done by a committee
 comprising of Director of Postal Services, one APMG/ADPS of Circle
 Office and the Superintendent, Postal Stores Depot concerned. The
 
+=== PAGE 156 ===
 unserviceable and irreparable bags will be torn into shreds before disposal
 by sale and certified as such by the committee.
 15. Register of bags exchanged with other circles.
@@ -5092,6 +5249,7 @@ date of counting and received/opened,
 afterwards (seven days watch may be kept) ….. ……
 …..
 
+=== PAGE 157 ===
 7. Total [ Except 1 (b) ]
 (16.2) The information will be compiled in the pro forma given
 below by the Divisional Heads and sent to the Circle Office with a copy
@@ -5125,6 +5283,7 @@ C. For CBO
 -------------------
 Canvas Airmail
 
+=== PAGE 158 ===
 -----------------------------------------------------------------------------------------
 -------------------
 1. Total No. of serviceable bags in stock
@@ -5158,6 +5317,7 @@ the correct number of surplus or deficit bags of each Circle. The annual
 exercise centrally ordered by the Directorate is done after the completion
 of the cross-verification of inter-circle accounts by each circle on the
 
+=== PAGE 159 ===
 basis of Part-B of the due bag list to be issued in every November as
 prescribed in Paras. 9 and 15.
 (17.2) The average number of bags received or dispatched by
@@ -5193,6 +5353,7 @@ number of operative working days in a year will form the
 average.
 (g) Foreign post will function as a DBO so far as bag accounts are
 
+=== PAGE 160 ===
 concerned. The inter-circle transactions should be reflected in
 the
 statements of CBO concerned. The canvas bags and the airmail
@@ -5228,6 +5389,7 @@ Postal Stores Depots.
 detail for any four days (one day of each week) by the Inspector RMS
 or ASRM who is Incharge of the office.
 
+=== PAGE 161 ===
 (ii) Check of bags remaining over from previous trips or
 working hours with mail abstract.- The Record Officer should count
 the bags of each description over from the previous trips or working
@@ -5264,6 +5426,7 @@ Postmaster personally.
 Director of Postal Services should physically verify the stock of bags
 in the Circle Bag Office with the help of inspectors, etc.
 
+=== PAGE 162 ===
 (ii) The ASRM (Bags) attached to the Circle Bag Office will
 inspect at least 10% of the District Bag Offices every month. The
 offices once inspected should not be repeated till all the DBOs have
@@ -5304,6 +5467,7 @@ completed by 20th of every month and result incorporated in the
 second fortnightly report of the month submitted to Member
 (Operations) by Heads of Circles.
 
+=== PAGE 163 ===
 22. Applicability to foreign post.- This system will apply to
 the Foreign Post Office as far as internal circulation of bags is
 concerned. The Foreign Post Office will function like a District Bag
@@ -5342,6 +5506,7 @@ from various DBOs in the Circle and send a consolidated claim to the
 CBO, Delhi Circle which will settle the claim with 1 CBPO, New
 Delhi.
 
+=== PAGE 164 ===
 27. Accounting of Bags in Circle Stamps Depots.- A separate
 stock of sufficient number of sound bags should be provided for each
 Circle Stamp Depot by the Circle Bag Office. Once the stock has
@@ -5376,6 +5541,7 @@ years
 7. Due bag lists …. ….
 Two years
 
+=== PAGE 165 ===
 8. Register showing the bags exchanged
 with mails between Circles …. ….
 Two years
@@ -5394,6 +5560,7 @@ addressing correspondence “Camp” without the addition of any
 post-town, when such correspondence is intended for high
 officers on tour, is to allow of its being delivered without delay
 
+=== PAGE 166 ===
 at any place where the addressee is at the time. To enable this to
 be done, it is necessary that the Railway Mail Service should
 have exact information of the dates on which the officers
@@ -5434,6 +5601,7 @@ Chief of Army Director-General All Heads of
 Staff Circles. (The
 programme will be
 
+=== PAGE 167 ===
 communicated by
 the Heads of
 Circles to officers
@@ -5477,6 +5645,7 @@ Governors of CPMG, Bhopal -do-
 Madhya Pradesh &
 Chandigarh
 
+=== PAGE 168 ===
 Governor of CPMG, Ambala All other Heads of
 Haryana Circles, all
 SSRMs & SRMs.
@@ -5520,6 +5689,7 @@ Jammu & Kashmir
 Lt.-Governor of CPMG, New -do-
 Delhi Delhi
 
+=== PAGE 169 ===
 General Officer, CPMG, Kolkatta / All SRMs,
 Commanding-in- Patna/ Shillong / Director (GPO),
 Chief, Eastern Bhubaneshwar PPMs, Director
@@ -5564,6 +5734,7 @@ Udampur Srinagar
 General Officer, CPMG, Lucknow / -do-
 Commanding-in- Patna
 
+=== PAGE 170 ===
 Chief Central
 Command
 Director-General, All Heads of -do-
@@ -5601,6 +5772,7 @@ camp articles and special bags during their next trips, out and in. Tour
 orders should be signed by the Record Officer and made over to the
 officials in charge of the sets. The Record Officer is personally
 
+=== PAGE 171 ===
 responsible that the tour orders are correct and that they are thoroughly
 understood by all the Sorting Assistants of the set.
 NOTE 1 – See Notes below Rule 3.
@@ -5638,6 +5810,7 @@ Superintendent of the RMS Division concerned.
 party in his T.B. order and instruct the sections which are to close special
 bags on the following lines:-
 
+=== PAGE 172 ===
 (a) If the Camp Post Office accompanies the Head of the Local
 Government – All articles for the tour party addressed “Camp” or “Camp
 Post Office” should be enclosed in the mail bag for the Camp Post Office,
@@ -5675,6 +5848,7 @@ where special bags are to be delivered, and the Superintendent will be
 guided by these instructions in preparing his T.B. order under Rule 3.
 Ordinarily, special bags should not be delivered late in night i.e. after 21
 
+=== PAGE 173 ===
 hours, or very early in the morning i.e. before 6 hours, or at small road-
 side stations.
 (2) When delivery of a special bag is to be made direct to the
@@ -5713,6 +5887,7 @@ whom the tour programme was received.
 President halts at any station on the Railway line, the Superintendent
 should likewise halt, in order to be able to attend personally to the correct
 
+=== PAGE 174 ===
 delivery of correspondence. If the President’s halt at any station on or off
 the line of Railway extends over several days, the Superintendent should
 remain in the neighborhood of the Railway Station at which the
@@ -5744,6 +5919,7 @@ conveyed to the Divisional Superintendents who should attend
 personally to the safe transit of both the inward and outward mails
 through their respective Divisions.
 
+=== PAGE 175 ===
 APPENDIX – B
 Rules governing the relations between Railway administrations and
 the Post Office in regard to train timings.
@@ -5776,6 +5952,7 @@ services, at stations where mails are received or delivered. If the
 proposed alterations affect or are likely to affect other Railways,
 the latter should also be notified at the same time.
 
+=== PAGE 176 ===
 NOTE – Special attention is directed to the N.B. at the head of
 the accompanying statement.
 3. The Post Office may propose the introduction of a new mail
@@ -5811,6 +5988,7 @@ proposals at least three months before they are to have effect to all
 the Railways affected or likely to be affected and also to the Postal
 Officers concerned.
 
+=== PAGE 177 ===
 NOTE – Proposals relating to any other change which it may be
 desired to make in an existing through service may at the option of
 the proposers be made in accordance either with Rules 5 to 8
@@ -5845,6 +6023,7 @@ affected, and to the Heads of Circle, concerned.
 10. The Railways and Postal Officers shall, within a week of the
 receipt of the notification referred to in the preceding rule, reply to
 
+=== PAGE 178 ===
 the Railway Administration either accepting or suggesting such
 modifications as their interest may require.
 11. The instructions in the two preceding rules apply also,
@@ -5880,6 +6059,7 @@ extension to the Head of the local postal Circle and to the Director-
 General of Posts, New Delhi. The names of the other Postal
 Officers, who have been notified should be mentioned in the notice
 
+=== PAGE 179 ===
 sent to the Director-General of Posts under this rule. The notice
 shall be issued six weeks in advance of the expected date of the
 opening of the line and shall contain information, as to the date, the
@@ -5904,6 +6084,7 @@ months viz. from the 1st April, 1st July, 1st October or 1st
 January; and
 (c) In the case of other services – from the first day of a month.
 
+=== PAGE 180 ===
 APPENDIX – C
 List of work-papers issued to sections and Mail Offices, showing
 the change to be impressed and the entries to be made during
@@ -5945,6 +6126,7 @@ during the
 working hours
 of the set, or
 
+=== PAGE 181 ===
 and is written
 up by the Head
 Sorting
@@ -5985,6 +6167,7 @@ entered in
 pencil below
 the due Mail
 
+=== PAGE 182 ===
 Lists at the
 time of receipt
 or dispatch.
@@ -6020,6 +6203,7 @@ Date Stamp of the
 of sections to “for the” at of --
 of both the the head of prescribed
 
+=== PAGE 183 ===
 Out and in the form. parcel
 T.S., S.M.O., trips). Under the bags.**
 T.M.O. heads
@@ -6060,6 +6244,7 @@ T.S., S.M.O.
 T.M.O.
 Office or
 
+=== PAGE 184 ===
 section for
 which
 intended.
@@ -6076,6 +6261,7 @@ destination.
 --
 10.Plain
 
+=== PAGE 185 ===
 manilla S.M.O. T.M.O. Name -do- --
 Stamp
 Date Stamp
@@ -6101,6 +6287,7 @@ Name and
 S.M.O. T.M.O. Date Stamp -- Office or
 (authorized to Section for
 
+=== PAGE 186 ===
 book which
 registered intended
 articles)
@@ -6130,6 +6317,7 @@ label
 -- --
 S.M.O.
 
+=== PAGE 187 ===
 --
 18.Money
 Order Check
@@ -6147,6 +6335,7 @@ T.S. M.O. and the
 T.M.O. Railway
 Station
 
+=== PAGE 188 ===
 * The stamp should be impressed on each form separately,
 before the book of forms is inserted in the Acme cover.
 @ The stamp should be impressed on each form separately, the
@@ -6154,4 +6343,6 @@ carbonic paper being previously moved out of the way, so as not
 to be damaged during the act of stamping
 ** The entries should be made on both forms at one process by
 means of carbonic paper.
+
+=== PAGE 189 ===
 

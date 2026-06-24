@@ -135,6 +135,34 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // ─── RAG Layer 0: Search Knowledge Layer (uploaded PDF text files) ───
+    // This searches the extracted text from all uploaded PDFs (manuals, guides, circulars, PYQs)
+    // Fast word-matching on text files — no PDF parsing needed at query time
+    let knowledgeLayerContext = "";
+    const knowledgeLayerSources: string[] = [];
+    try {
+      const klResponse = await fetch(`http://localhost:${process.env.PORT || 3000}/api/knowledge/query`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: message, maxResults: 5 }),
+      });
+      if (klResponse.ok) {
+        const klData = await klResponse.json();
+        if (klData.status === "success" && klData.data && klData.data.length > 0) {
+          knowledgeLayerContext = "\n\n=== KNOWLEDGE LAYER — EXTRACTED FROM UPLOADED PDFs ===\n";
+          klData.data.forEach((result: any, i: number) => {
+            knowledgeLayerContext += `\n[Source ${i + 1}: ${result.category}/${result.filename} (chunk ${result.chunkId}, relevance: ${(result.score * 100).toFixed(1)}%)]\n`;
+            knowledgeLayerContext += `${result.text}\n`;
+            knowledgeLayerSources.push(`${result.category}/${result.filename}`);
+          });
+          knowledgeLayerContext += "\n=== END KNOWLEDGE LAYER ===\n";
+          knowledgeLayerContext += "\nIMPORTANT: The above text was extracted from official India Post PDFs uploaded to DAK OS. Use this as primary source material. Cite the category and filename when answering.";
+        }
+      }
+    } catch (e) {
+      // Knowledge layer unavailable — continue without it
+    }
+
     // ─── RAG Layer 1: Search Exam Knowledge Bank (PYQs + Study Notes) ───
     const kbResults = searchKnowledgeBase(message);
     let knowledgeBankContext = "";
@@ -266,10 +294,11 @@ export async function POST(req: NextRequest) {
 
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
-    const allSources = [...knowledgeBankSources, ...memorySources];
+    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources];
 
     const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
-      (knowledgeBankContext ? `\n\nYou have access to the following retrieved context from the DAK OS Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals Vol II/V/VI Part III/VII). USE THIS CONTEXT AS YOUR PRIMARY SOURCE — always cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
+      (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK OS Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
+      (knowledgeBankContext ? `\n\nYou also have context from the DAK OS Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
       (memoryContext ? `\n\nAdditional backend knowledge memory (use as supplementary context):${memoryContext}` : "") +
       (allSources.length > 0 ? `\n\nAVAILABLE SOURCES for citation: ${allSources.join(" | ")}` : "");
 

@@ -50,6 +50,7 @@ import OfficeWorkspace from "@/components/dakos/OfficeWorkspace";
 import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
+import GlobalSearch from "@/components/dakos/GlobalSearch";
 
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
@@ -99,6 +100,7 @@ export default function Home() {
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
   const [showIntro, setShowIntro] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -116,6 +118,18 @@ export default function Home() {
         // localStorage unavailable, skip intro
       }
     });
+  }, []);
+
+  // Global search keyboard shortcut (Ctrl+K / Cmd+K)
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
   }, []);
 
   const replayIntro = useCallback(() => {
@@ -277,6 +291,12 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-1.5">
+            {/* Global Search button */}
+            <Button variant="ghost" size="sm" className="h-8 text-xs text-muted-foreground" onClick={() => setSearchOpen(true)}>
+              <Search className="h-3.5 w-3.5 mr-1" />
+              <span className="hidden sm:inline">Search</span>
+              <Badge variant="outline" className="ml-1 text-[8px] py-0">⌘K</Badge>
+            </Button>
             {/* Notifications */}
             <div className="relative">
               <Button variant="ghost" size="icon" className="relative h-8 w-8" onClick={() => setNotifOpen((v) => !v)}>
@@ -401,6 +421,13 @@ export default function Home() {
           />
         )}
       </AnimatePresence>
+
+      {/* GLOBAL SEARCH OVERLAY — Ctrl+K / Cmd+K */}
+      <GlobalSearch
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onNavigate={navigateTo}
+      />
     </div>
   );
 }

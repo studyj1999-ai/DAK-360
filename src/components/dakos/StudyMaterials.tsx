@@ -18,6 +18,7 @@ import {
   Workflow,
   Sparkles,
   Clock,
+  CheckCircle2,
   AlignLeft,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -80,6 +81,29 @@ export default function StudyMaterials() {
   const [selectedId, setSelectedId] = useState<string>(academyChapters[0].id);
   const [activeSection, setActiveSection] = useState<string>("intro");
   const readerRef = useRef<HTMLDivElement | null>(null);
+
+  // ─── Progress tracking (localStorage) ───
+  const [readChapters, setReadChapters] = useState<Set<string>>(() => {
+    try {
+      const saved = localStorage.getItem("dakos-read-chapters");
+      return saved ? new Set(JSON.parse(saved)) : new Set();
+    } catch { return new Set(); }
+  });
+
+  const markAsRead = (chapterId: string) => {
+    const next = new Set(readChapters);
+    next.add(chapterId);
+    setReadChapters(next);
+    try { localStorage.setItem("dakos-read-chapters", JSON.stringify([...next])); } catch {}
+  };
+
+  const markAllRead = () => {
+    const all = new Set(academyChapters.map(c => c.id));
+    setReadChapters(all);
+    try { localStorage.setItem("dakos-read-chapters", JSON.stringify([...all])); } catch {}
+  };
+
+  const progressPct = Math.round((readChapters.size / academyChapters.length) * 100);
 
   // ---------------------------------------------------------------
   // Derived data
@@ -217,6 +241,25 @@ export default function StudyMaterials() {
           <div className="text-[8px] uppercase text-muted-foreground">Words</div>
         </Card>
       </div>
+
+      {/* ===== Progress Bar ===== */}
+      <Card className="p-2.5 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 border-green-200 dark:border-green-900">
+        <div className="flex items-center justify-between gap-2 mb-1.5">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />
+            <span className="text-xs font-semibold">Your Progress: {readChapters.size}/{academyChapters.length} chapters read</span>
+          </div>
+          <span className="text-xs font-bold text-green-700 dark:text-green-300">{progressPct}%</span>
+        </div>
+        <div className="h-2 rounded-full bg-muted/40 overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: `${progressPct}%` }}
+            transition={{ duration: 0.5 }}
+            className="h-full rounded-full bg-gradient-to-r from-green-500 to-emerald-500"
+          />
+        </div>
+      </Card>
 
       {/* ===== Search & Filters ===== */}
       <div className="space-y-2">
@@ -643,6 +686,18 @@ export default function StudyMaterials() {
 
               {/* Footer navigation */}
               <div className="border-t border-border p-3 flex items-center justify-between gap-2 bg-card">
+                <Button
+                  variant={readChapters.has(selected.id) ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => markAsRead(selected.id)}
+                  className="h-8 text-[11px]"
+                >
+                  {readChapters.has(selected.id) ? (
+                    <><CheckCircle2 className="h-3 w-3 mr-1" /> Read</>
+                  ) : (
+                    <>Mark as Read</>
+                  )}
+                </Button>
                 <Button
                   variant="outline"
                   size="sm"

@@ -1,9 +1,12 @@
+
+=== PAGE 1 ===
 POSTAL MANUAL
 VOLUME V
 POST OFFICE AND RAILWAY MAIL SERVICE GENERAL
 REGULATIONS
 FIFTH EDITION
 
+=== PAGE 2 ===
 CONTENTS
 CHAPTER NO. SUBJECT
 1. Definitions
@@ -15,6 +18,7 @@ and RMS Offices
 APPENDIX-II Issue of Due Mail and Sorting Lists and Conventions
 ANNEXURE-A Period of Preservation of Records
 
+=== PAGE 3 ===
 CONTENTS OF CHAPTER I
 Definitions
 RULE
@@ -39,6 +43,7 @@ RULE
 11-A. Nodal PO Sorting Offices
 11-B. Kendriya Bag Unit (KBU)
 
+=== PAGE 4 ===
 12. Returned Letter Office
 12-A. Transcription Centre
 13. Office of foreign exchange, offices of exchange of transit
@@ -65,6 +70,7 @@ foreign Post Offices and sub-foreign Post Offices
 26-A. Airmail bag
 27. Registered bundle
 
+=== PAGE 5 ===
 27-A. Regd. Bundles from Customers
 28. Registered bag
 28-A. Speed Post Bag
@@ -90,6 +96,7 @@ foreign Post Offices and sub-foreign Post Offices
 46. ‘A’ orders
 47. ‘B’ orders
 
+=== PAGE 6 ===
 48. Deleted
 49. Work-papers
 50. Deleted
@@ -116,6 +123,7 @@ collection and distribution of mails received from Post Offices by Mail Offices 
 sections.
 NOTE- The abbreviation RMS is used for Railway Mail Service.
 
+=== PAGE 7 ===
 3. Deleted.
 4. Superintendent.- Superintendent of Post Offices is the Chief Officer in
 charge of a Postal Division and Superintendent of RMS is the Officer holding a
@@ -155,6 +163,7 @@ He reports to Sr. Superintendent of Post Offices.
 with a Head Office and its monetary transaction are incorporated in the accounts of
 the latter office. The officer in-charge of a sub-office is designated a Sub-Postmaster.
 
+=== PAGE 8 ===
 (2) A sub-office situated in a town or its suburbs where there is also a Head
 Office is termed a town sub-office.
 8. Branch Office.- (1) A Brach Office is a Post Office of lower status than a
@@ -194,6 +203,7 @@ carried on mails lines.
 traffic is high, sorting machine have been provided which have high speed of sorting.
 At present, these machines are functioning in Mumbai and Chennai.
 
+=== PAGE 9 ===
 10-B. Computerized Registration Centres.- The Registration Branch of the
 Mail Office, where the processing of registration work is done on computers, is called
 Computerized Registration Sorting Centre (CRC). A CRC can be situated in the Mail
@@ -237,6 +247,7 @@ office of exchange from another country. The term “outward office of exchange�
 as both inward and outward offices of exchange may function in one of the capacities
 only for certain countries.
 
+=== PAGE 10 ===
 (b) An Office of Exchange on the border which only receives and dispatches
 closed bags addressed to or received from other offices of exchange in India is known
 as an “Office of Exchange of transit”. Such an office will not close bags for foreign
@@ -279,6 +290,7 @@ duplicate and brought to Bulk Mail Centre. The officer in-charge of the center
 verifies bundles received from each bulk mailers with reference to invoice received
 and group them destination-wise for further despatch.
 
+=== PAGE 11 ===
 15-B. Mass mailing Centre (MMC).- In order to help the customers who are
 regularly posting maximum number of letters, Department of Posts started assistance
 centres which are called Mass Mailing Centres in bigger cities. The responsibility of
@@ -322,6 +334,7 @@ Office: the office handling it as under:-
 (1) Unit Bag Office (UBO).- Every Post Office other than Branch Post
 Offices and EDSOs is identified as Unit Bag Office. This office is given a
 
+=== PAGE 12 ===
 minimum/maximum bag balances once in a year by the Superintendent of
 Post Offices concerned preferably on 1st July. Each office will maintain a
 day bag book and submit a daily bag balance report to its District Bag
@@ -360,6 +373,7 @@ set of a section are determined on the basis of weekly working hours.
 which is on duty at the same time in Mail Office is termed a set. The sets of Mail
 Offices are numbered in a consecutive series, Set No. 1 commencing at or
 
+=== PAGE 13 ===
 immediately after zero hours. Thus, Nagpur RMS/1 denotes the first set of Nagpur
 RMS working in the morning.
 Unlike the sets of a section, each set of a Mail Office has different working
@@ -398,6 +412,7 @@ unpaid articles bundle consisting of only unpaid articles. Station
 bundles are prepared, ordinarily, when the number of articles – either
 paid or unpaid – for any office exceeds fourteen.
 
+=== PAGE 14 ===
 (ii) A sorting bundle contains both paid and unpaid unregistered articles
 which are not included in station bundles. Sorting bundles may be of
 two kinds, viz., express bundles and deferred bundles. An express
@@ -441,6 +456,7 @@ exchanged between a Branch office and a Post Office other than its accounts offi
 mail office or section, with which it is in direct communication contains all fully
 prepaid articles except V.P. and insured articles and those on which customs duty is to
 
+=== PAGE 15 ===
 be realized. There are three kinds of mail bags, viz., station mail bags, sorting mail
 bags and combined mail bags, Mail Bags are due bags.
 (2) Mail bags exchanged between a cash office and the sub-office which it
@@ -482,6 +498,7 @@ uninsured registered articles of the letter mail placed, together with a registe
 a prescribed form of envelope, carefully gummed and sealed, or if necessary, in a
 dosuti bag, tied and sealed in the ordinary way, with the label showing distinctly that
 
+=== PAGE 16 ===
 it is a “registered bundle” and not a ‘registered bag’. Registered bundles are not due,
 but are made up, ordinary, when the number of registered articles to be enclosed
 exceeds two; they are treated in sorting as single registered articles.
@@ -523,6 +540,7 @@ not come under the category either of due or unusual bags nor do they contain an
 of their contents, these being detailed in the ordinary parcel list. An insured bag is
 never dispatched loose, but is always enclosed in a parcel bag or mail bag. It is
 
+=== PAGE 17 ===
 placed inside the parcel bag when a parcel bag is made up for the office or section to
 which it is addressed; when a parcel bag is not made up, it is placed inside the mail
 bag. However, in large parcel sorting offices, when insured parcel bags are closed
@@ -565,6 +583,7 @@ privilege, and the correspondence of the Director-General of Posts when on tour.
 special bag contains unregistered and registered articles of the letter mail, the latter
 being tied in a separate bundle with the registered list in which they are entered placed
 
+=== PAGE 18 ===
 on top. Special bags are not due bags, but when dispatched they are treated as
 unusual mails.
 37-A. Camp bag.- A camp bag is used to enclose the office files and other
@@ -606,6 +625,7 @@ can load all the bags in a partition in the Mail Van of the train (TP-16-OUT) an
 the partition so that TP-16-OUT and other intervening sections need not handle these
 bags. This partition which is locked sealed and labeled by Chennai Central Station
 
+=== PAGE 19 ===
 TMO can be opened only by the Mail Agent at Howrah Station TMO after N-2-IN
 reaches Howrah Station. Cage TB facility avoids unnecessary handling of bags by
 intermediate sections.
@@ -644,6 +664,7 @@ telegraph bags and any other bags not included in the term “due mail”.
 written. The terms ‘facing’ means the arrangement of articles with the address-side
 upwards and the addresses turned in the same direction.
 
+=== PAGE 20 ===
 55. Beat.- The term beat used in relation to a RMS section means the portion
 of a Railway or Steamer line over which the section works. When used in relation to
 postal overseers and delivery agents, such as, postmen, village postmen, etc., it
@@ -678,6 +699,7 @@ delivery of the card before the same is returned in a service cover to the offic
 whom it was issued. The card should be forwarded by the route if any, marked
 therein and should not be included in any station bundle.
 
+=== PAGE 21 ===
 CONTENTS OF CHAPTER 2
 MISCELLANEOUT RULES
 MAIL AND SORTING DEPARTMENTS
@@ -698,6 +720,7 @@ RULE
 65. Deleted
 66. Articles with undecipherable or incomplete addresses
 
+=== PAGE 22 ===
 67. Preparation of labeled bundles
 68. Deleted
 69. Contents of a station mail bag for a head or sub office
@@ -725,6 +748,7 @@ and “parcel mail articles”
 85. Distinguishing letters placed before numbers
 86. Number slips printed with names of offices of posting
 
+=== PAGE 23 ===
 87. Acknowledgements for registered articles and enquiries
 regarding foreign registered articles of the letter mail and
 foreign parcels
@@ -751,6 +775,7 @@ GENERAL
 101. Deleted
 102. Use of the term “Unpaid articles”
 
+=== PAGE 24 ===
 103. Book of postmarks
 103-A. Cleansing of seals and stamps
 104. Letter-boxes
@@ -779,6 +804,7 @@ is compulsory
 19. Articles addressed “Camp”
 120. Correspondence of certain officers when on tour
 
+=== PAGE 25 ===
 120-A. Disposal of Naval Mails
 120-B. Airmail correspondence posted on ships
 121. Facing of articles
@@ -804,6 +830,7 @@ is compulsory
 138. Examination and opening of bags
 139. Bags to be turned inside out
 
+=== PAGE 26 ===
 139-A. Trial Cards
 140. Treatment of mis-sent and mis-directed articles of the
 unregistered letter mail and labeled bundles
@@ -832,6 +859,7 @@ found in letter-boxes or on a counter
 159. Transmission by Post Office files for and from certain high officers
 of Government while on tour
 
+=== PAGE 27 ===
 160. Deleted
 160-A. Realization of Indian Post Office bag used for closing bulk bags
 booked in India
@@ -852,6 +880,7 @@ stations where there are Mail Offices should, as far as possible, be fixed by
 Superintendents of RMS sometime after the hour fixed for clearance at the local Post
 Office. Mails which are to be forwarded by Railway should ordinarily reach the
 
+=== PAGE 28 ===
 Railway station ten minutes before the arrival of the train by which they are to be
 sent.
 58-A. Posting of registered newspapers.- (1) Newspapers registered by
@@ -889,6 +918,7 @@ Licence No.
 Licenced to Post under Cash Payment system
 Postage paid
 
+=== PAGE 29 ===
 Post payee
 ( c) that are handled in with a proper invoice as indicated in the next sub-
 rule
@@ -922,6 +952,7 @@ Signature of Manager
 Proprietor or Publisher of
 Registered Newspaper
 
+=== PAGE 30 ===
 Signature of
 receiving
 Postmaster
@@ -957,6 +988,7 @@ cancelled.
 official and private) ay, under a licence issued by the Head of the Circle, be paid by
 means of impressions of franking machines, which will be of a bright red colour and
 
+=== PAGE 31 ===
 be made as far as possible on the right-hand top corner of the address side of the
 postal article itself or an address wrapper or an address label firmly attached to it.
 The franks recorded by each machine will bear an impression or impressions showing
@@ -995,6 +1027,7 @@ will maintain the Register of Daily Docket and the Mail Office will sent the Dai
 Docket to that Post Office. The Head of the Circle will also prescribe which office
 will maintain the Register of Window Delivery Ticket issued.
 
+=== PAGE 32 ===
 The main office of posting will record in the prescribed register of Daily
 Dockets the metre reading shown in the Daily Docket submitted by the licensee. A
 separate page will be allotted to each licensee of the franking machine. The entries in
@@ -1032,6 +1065,7 @@ to be affixed on such postal articles.
 wrapper, the impressions should not overlap nor be more than 1 cm
 apart. In such cases, the impressions of the stamp bearing the name of
 
+=== PAGE 33 ===
 the firm, the license number, the date and any slogan used should
 appear only once and should not overlap any frank impression.
 3. The cut-out label should be securely posted to the postal articles on the
@@ -1067,6 +1101,7 @@ change to the Divisional Superintendent, etc., concerned.
 58-C. Accounts with licensees of franking machines.- (1) An account will
 be maintained in the prescribed record book in duplicate with each licensee of
 
+=== PAGE 34 ===
 franking machine and payments will be made by him on account of postage, in
 accordance with the procedure laid down in the Rule 185 of the Posts and Telegraphs
 Financial Handbook, Volume-I.
@@ -1104,6 +1139,7 @@ of the franking machines. The impressions made by the pliers on the lead seals
 should be examined by the Postmaster or in the case of GPO at Mumbai and Kolkata
 by the Dy. Director to see whether they are clear and distinct.
 
+=== PAGE 35 ===
 59. Clearance of letter-boxes.- (1) The letter-box of a Post Office or Mail
 Office should be opened and cleared by the postal or Sorting Assistant, as the case
 may be, at convenient intervals during the day, so as to expedite the preparation of the
@@ -1141,6 +1177,7 @@ attend the Railway Stations for the exchange of mails, they are forbidden from
 accepting any loose letters from any member of the public. Heads of Circles may
 however, use their own discretion in regulating acceptance of articles by Mail Peon or
 
+=== PAGE 36 ===
 other officials deputed to exchange mails where local conditions demand it, keeping
 in view principles underlying the rules on the subject.
 (2) The keys and the changeable hour-plates of the letter-boxes
@@ -1175,6 +1212,7 @@ insufficiently prepaid articles for foreign countries should be disposed of as l
 in Rules 110-A, 111 and 111-A. Contents of book packets (air-surcharged and
 ordinary) would be carefully scrutinized with a view to see whether they fulfil the
 
+=== PAGE 37 ===
 conditions for transmission (by air or by surface route, as the case may be) at book
 packet rates.
 The result of the security should be noted daily by the assistant concerned
@@ -1216,6 +1254,7 @@ forwarded.
 by air and bearing the address of senders should be disposed of in
 accordance with the instructions contained in Rule 110-A (3).
 
+=== PAGE 38 ===
 ( c) Any privately manufactured aerogramme with does not conform to
 the specifications, should be treated as an air mail letter and dealt
 with accordingly.
@@ -1252,6 +1291,7 @@ examined in order to ascertain whether they fulfil the conditions prescribed in 
 Rules. Those which fulfil the prescribed conditions should be stamped and removed
 at once to the ledge of the sorting case: those which do not, should be charged with
 
+=== PAGE 39 ===
 postage at letter or parcel rates, whichever may be less, according to the rules and
 then disposed of in the same manner as other packets.
 (2) Book packets containing documents wholly or partly printed in
@@ -1286,6 +1326,7 @@ EXCEPTION.- See however Rule 110-A.
 fond in the course of sorting with destinations that are illegible or imperfect or written
 in an unknown character, or without envelopes or wrappers so that the destination
 
+=== PAGE 40 ===
 cannot be ascertained, should be placed in the compartment of the sorting case labeled
 “Undecipherable”. When the sorting is competed, these articles should be examined
 and every endeavour should be made to decipher the addresses; if necessary, the
@@ -1329,6 +1370,7 @@ or Naval Station to which the ship attached or to the ship itself, without the a
 of the name of a post town. Such articles should be disposed of in accordance with
 instructions in Appendix.
 
+=== PAGE 41 ===
 EXCEPTION 3. - A telegram bearing an incomplete or undecipherable
 address found in the course of sorting should be sent to the Post Office of the place
 where it was posted. When the office of posting cannot be determined owing to
@@ -1367,6 +1409,7 @@ The TD bundles will be opened by the offices that perform town delivery sorting
 work for the town or those that prepare direct bags for the Town Delivery Offices in
 the particular towns.
 
+=== PAGE 42 ===
 (4) Separate labeled bundles should be closed for Foreign Air Mail book
 packets, sample packets, printed papers, newspapers, etc., whenever the number of
 such articles is not less than five. A blue check slip should be tied to each bundle
@@ -1401,6 +1444,7 @@ Registered articles including insured and V.P. parcel and mail articles
 entered in the parcel list; and unregistered parcels;
 It must always contain a registered bag. It may also contain account bag.
 
+=== PAGE 43 ===
 NOTE 1.- This rule does not apply to sorting mail bags closed by a Post
 Office at the headquarters of a circle for the local R.L.O.
 NOTE 2.- In case bag is routed through weighment system, the
@@ -1439,6 +1483,7 @@ post such bags. He will hand over the bags to the Post Office with an invoice in
 duplicate in the prescribed form, one copy of which will be returned to him after due
 verification. On the basis of such invoices relating to a month, a bill will be sent to
 
+=== PAGE 44 ===
 him on the 10th of each succeeding month which he has to settle within seven days of
 the date of receipt. In the event of the non-payment of the bill as aforesaid, his
 licence shall be cancelled immediately and the amount due shall be recovered from
@@ -1481,6 +1526,7 @@ and containing a registered bag must be dispatched.
 sorting and mail departments, the Sorting Assistant should use the sorting-seal in
 sealing bags closed by him.
 
+=== PAGE 45 ===
 (3) When, in exceptional circumstances, a telegraph cover is forwarded
 in a mail bag, the words “Telegraph Cover” should be conspicuously written in red
 ink on the label of the mail bag.
@@ -1514,6 +1560,7 @@ desirable to limit the size and weight of the bags to be carried.
 75. Extra mail bags.- Whenever, owing to the unusual bulk of the
 correspondence to be dispatched to an office or section, it is necessary to use one or
 
+=== PAGE 46 ===
 more bags in excess of the number entered in the due mail list, the words “Extra bag”
 should be written on the label of each additional mail bag and, in Post Offices, the
 Mail Assistant’s attention should be drawn to the circumstance. Extra bags should
@@ -1557,6 +1604,7 @@ any defects in the condition of the bag seal, card, label or any discrepancy in 
 number of bags and obtain a suitable endorsement on the mail list when prescribed or
 on a separate memo. The discrepancies and defects should also be brought to the
 
+=== PAGE 47 ===
 notice of the official in charge of the Post Office or Railway Mail Service or the Mail
 Motor Organization on his arrival at the office.
 (6) Mail list in normally prepared in duplicate. But when a non-postal
@@ -1597,6 +1645,7 @@ kept as office records. A receipt for the mails should also be given by the rece
 officer to the air carriers on their copy of the delivery bill at the space provided for the
 purpose in the form.
 
+=== PAGE 48 ===
 (4) No corrections may, on any account be made in the delivery bills
 prepared. If any incorrect total has been made, the delivery bill should be destroyed,
 and a fresh one prepared.
@@ -1634,6 +1683,7 @@ made up. Each extra transit bag closed should contain its separate mail list sho
 the particulars of bags enclosed therein.
 79. Deleted.
 
+=== PAGE 49 ===
 89. Water-proof bags.- (1) When the use of water-proof bags by a Post
 Office or for mails conveyed by boat or runners, during the rainy season, is ordered
 by the Superintendent, the Mail Assistant concerned will be responsible that such
@@ -1674,6 +1724,7 @@ Head Sorting Assistant, to whom the duty of receiving mails has been delegated a
 case may be, who may hen put them aside and at his leisure, stamp them and place
 them or record, provided that this is done before the close of the working hours, in the
 
+=== PAGE 50 ===
 case of Post Offices and Mail Offices or before arrival at the terminal station, in the
 case of Transit Sections.
 REGISTRATION AND PARCEL DEPARTMENTS
@@ -1708,6 +1759,7 @@ article should, however, be prepared only if the prescribed fee for such an
 acknowledgement is paid by means of stamps affixed to the article in addition to the
 postage and the fees for registration and insurance.
 
+=== PAGE 51 ===
 NOTE.- “The name and address of the sender of a foreign insured letter
 should be recorded in the space provided for the purpose on the receipt in the
 registered journal”.
@@ -1747,6 +1799,7 @@ sender wants the article to be sent by air. The same entry should also be made o
 dispatch note in the case of foreign parcels which are required to be accompanied by
 dispatch notes. The articles should then be forwarded to the office of exchange
 
+=== PAGE 52 ===
 concerned accompanied by the special form of acknowledgement of receipt in
 postcard size. The form should be duly filled in by the office of origin.
 (4) The sender of a Foreign Registered Article can also express his desire
@@ -1786,6 +1839,7 @@ addressed to a place in any other country belonging to that Union, desires to ha
 enquiry made regarding the disposal of the article, he should be required to pay the
 prescribed fee and present a written application. The fee should be converted into
 
+=== PAGE 53 ===
 stamps of equivalent value. The stamp should then be loosely affixed to the
 application and should thereafter be forwarded to the Head of the Circle.
 NOTE 2.- If the sender or addressee of a foreign parcel desires to have an
@@ -1830,6 +1884,7 @@ more than one communication of such nature or having such character which was no
 contained therein when the file was received in the office from which it is being
 dispatch.
 
+=== PAGE 54 ===
 89. Preparation of registered bundles.- (1) Whenever there are more than
 two uninsured registered articles of the letter mail for any Post Office for which a
 direct mail bag is not closed, the Registration Assistant or Sorting Assistant as the
@@ -1871,6 +1926,7 @@ the address of the registered bundles for all places shown in Appendix-8 of the
 Classified List of Indian Post Offices, Pt. II for which town delivery sorting is done
 by the RMS except by those sections which perform this work.
 
+=== PAGE 55 ===
 NOTE.- All offices and RMS sections performing T.D. work which do
 not close direct T.D. Bags should close direct registered bundle for the town delivery
 offices of all places shown in Appentix-3 of the Classified List of Indian Post Offices,
@@ -1906,6 +1962,7 @@ the number of letters it contains, preceded by the distinguishing letters “I.B
 name of the office of destination below it, thus:-
 I.B. 5 I.B. 6, etc.
 
+=== PAGE 56 ===
 Delhi GPO Lucknow 1
 These entries should be similarly repeated by all intervening offices. If two insured
 bundles bearing the same distinguishing mark pass through the same office at the
@@ -1947,6 +2004,7 @@ dispatch items should be totaled and tallied separately in respect of ordinary r
 (including V.P.) and insured articles booked and registered and insured bundles
 prepared.
 
+=== PAGE 57 ===
 (3) In the case of inland parcels charged with postage, customs duty or
 registration or other fee, or dues, the amount due should be noted against the entry of
 the parcel in the parcel list. The distinguishing letters prescribed for the different
@@ -1986,6 +2044,7 @@ stamp, with the date-stamp of the treasury branch and where there is no separate
 stamp for the treasury, with the round money order stamp of the sub-Postmaster. The
 registered list should bear the details of the remittances made as prescribed in Rule 59
 
+=== PAGE 58 ===
 (2) of the Postal Manual, Volume-VI, Part III, the entries of which should be signed
 by the sub-Postmaster or treasurer. In the event of these being no remittance, there
 should nevertheless be an
@@ -2025,6 +2084,7 @@ Registration Sorting Assistant, as the case may be, and he will be held responsi
 the correctness of their contents. Registered bags containing cash bag should be
 closed and sealed in the
 
+=== PAGE 59 ===
 immediate presence of the supervisor or the sub-postmaster ass the case may be, and
 sealed with insurance seal. The Registration Assistant will also be present during the
 process of inclusion of the cash bag and the sealing of the registered bag. Registered
@@ -2067,6 +2127,7 @@ particular delivery PO, a direct parcel bag is to be closed.
 (7) When all the parcels are addressed to the same addressee, three copies
 of the parcel lists are to be kept in the bag.
 
+=== PAGE 60 ===
 92. Closing insured bag.- (1) When an insured bag is to be closed, the
 insured parcels for despatch should, after entry on the issue side of the parcel abstract,
 be shown along with parcel list in which they are entered, to the Postmaster or Head
@@ -2105,6 +2166,7 @@ be tied tightly round the neck of the bag and knotted in two places opposite eac
 other; the ends of the card should then be passed through the holes of a tin seal-holder
 and again
 
+=== PAGE 61 ===
 fastened in a knot. The insurance seal should be impressed of good sealing-wax
 applied over the knot of the cord in the hollow of the tin seal holder and also over the
 knot at the point opposite, under which a price of paper should be first placed in order
@@ -2149,6 +2211,7 @@ Office or from branch offices in account which are not authorized to perform
 registration work independently should be preserved until the addressees’ receipts
 have been obtained. Those appertaining to letters which are redirected or sent for
 
+=== PAGE 62 ===
 delivery to branch offices authorized to perform registration work independently
 need not be preserved.
 (2) All registered bags and registered packet bags received in any Airport
@@ -2193,6 +2256,7 @@ intact.
 (4) The sealed cash bags received in the registere3d bags should, after
 careful examination of the outward condition of the bag and seal, be handed over by
 
+=== PAGE 63 ===
 the Registration Assistant immediately under receipt to the Treasurer or the Sub-
 Postmaster, as the case may be.
 (5) Insured envelopes and registered and insured bundles should be
@@ -2238,6 +2302,7 @@ received. The Head Sorting Assistant’ Supervisors will tick off these entries 
 check-sheet when insured articles bearing these numbers are actually dispatched after
 due verification. The check-sheet will be finally signed in fully by the Registration
 
+=== PAGE 64 ===
 Sorting Assistant/Parcel Sorting Assistant and the Head Sorting Assistant or
 Supervisor as the case may be, and will form part of the work papers of the Set. The
 Head of a Circle may relax the provisions of this note in case of sets of Mail Offices
@@ -2277,6 +2342,7 @@ there is no rent concealed by the fold of the bag.
 of the Postmaster or Head Sorting Assistant and t6he ascertained weight should be
 checked with the weight (if any) record on the insured label. The ascertained weight
 
+=== PAGE 65 ===
 should also be entered in the parcel list against the particular entry and the entry
 should be initialed by the Postmaster or Head Sorting Assistant. If these weights
 differ, the bag should be given unopened to the Postmaster or Head Sorting Assistant
@@ -2315,6 +2381,7 @@ added to the parcel: total number of seals (number)” and that this number corr
 with the number of seals borne by the parcel. If the note has not been entered on the
 parcel, the Parcel Assistant or Parcel Sorting Assistant should himself add it.
 
+=== PAGE 66 ===
 99. Deficiency in fees or postage on registered articles and unregistered
 parcels:- (1) If the postage including the registration or other fee, on a registered
 article o f the letter mail or insured letter received in a Post Office for delivery is
@@ -2353,6 +2420,7 @@ whom the office of posting is subordinate, the report being accompanied in the c
 inland articles of the letter mail, by the cover obtained from the addressee. In all such
 cases, the official at fault in the office of posting will be required by the
 
+=== PAGE 67 ===
 Superintendent concerned to pay a sum equal to the deficiency. The amount
 recovered should be converted into postage stamps which should be affixed to the
 Superintendent’s letter ordering the recovery and defaced with the date-stamp of the
@@ -2392,6 +2460,7 @@ the terms are used to differentiate one from the other.
 103. Book of postmarks.- (1) A book in the prescribed from must kept in
 every Post Office, in each set of a Mail Office and Transit Section and in every record
 
+=== PAGE 68 ===
 office in the which impressions of all the stamps and seals holding date or other
 movable type should be taken daily before they are brought into use. The impressions
 of the round and oblong money order stamps and the unpaid stamp should, however,
@@ -2436,6 +2505,7 @@ clearance on letter-boxes should be restricted to (1) the letter-boxes in Post O
 a very limited number of important outside letter-boxes at the discretion of the Head
 of the Circle (3) outside wall or other letter-boxes not equipped with movable hour
 
+=== PAGE 69 ===
 plates. In fixing the hours of clearance of outside letter-boxes which are cleared for
 daily dispatches or local deliveries, the time actually occupied by the letter-box peon
 in going on his rounds must be ascertained as the first step, and so this purpose, an
@@ -2478,6 +2548,7 @@ are gfiven below: Postage stamps found unobliterated on station
 articles received for delivery or on articles passing a sorting should
 be defaced in the same manner.
 
+=== PAGE 70 ===
 Fig. 1 Seal NEW DELHI Fig. 2 Seal NEW
 DELHI
 Fig. 3 Seal NEW DELHI Fig. 4 Seal NEW
@@ -2513,6 +2584,7 @@ with the date-stamp in other Post Offices. Care should be taken not
 to affix the stamp (delivery or date-stamp) on written portion of the
 articles.
 
+=== PAGE 71 ===
 NOTE 1.- Articles for delivery by a village Postman, if not made over to
 him immediately after receipt, and all deposit articles should again be stamped with
 the delivery or date-stamp when issued for delivery.
@@ -2548,6 +2620,7 @@ deposit, should be impressed with the deposit stamp. Other articles
 for despatch to branch offices received as station articles in the
 account office should be similarly treated.
 
+=== PAGE 72 ===
 (k) Article for despatch by sea by non-contract vessels should be
 impressed by the Post Office at the seaport of embarkation with the
 date-stamp of he date on which they are dispatched on board; and
@@ -2584,6 +2657,7 @@ be impressed with the date and delivery stamps on the “economy”
 labels.
 (t) Deleted.
 
+=== PAGE 73 ===
 (2) Black stamping ink must always be used for stamping articles.,
 documents, etc., except in cases where another colour is specified.
 (3) Instructions for the stamping of other documents, money orders, etc.,
@@ -2625,6 +2699,7 @@ into English just as on articles posted in letter-boxes attached to it.
 should be sent for transcription to the nearest transcription centre in a paper cover or
 in a small bnag bearing the superscription “For transcription”, if necessary. If the
 
+=== PAGE 74 ===
 center is unable to transcribe the address being ignorant of the language of the
 address, it will sent the article to the nearest R.L.O. for transcription. No article
 should be sent direct to the R.L.O. by any office, for this purpose.
@@ -2660,6 +2735,7 @@ disposing of these articles in the normal manner.
 (b) Unpaid and insufficiently paid articles other than letters and
 postcards, received in posting, should be returned to the senders for
 
+=== PAGE 75 ===
 delivery on recovery of an amount equal to double the deficiency at
 inland rate, if any, similar articles of the appropriate category.
 Articles so returned can be reposted only on payment of fresh
@@ -2696,6 +2772,7 @@ known, the office concerned should paste a slip on the article stating
 slip and repost”. The article along with the slip should be dispatched
 to the sender in a service cover, with the remark “Unpaid/Underpaid,
 
+=== PAGE 76 ===
 returned for making up the deficiency”. Such articles should be
 accepted when reposted after affixing the deficient postage.
 (4) Articles intended for transmission by air not bearing the names and
@@ -2736,6 +2813,7 @@ the office of exchange concerned for onward transmission by
 surface route in a separate bundle after making an appropriate
 remark on the check-slip.
 
+=== PAGE 77 ===
 (z) Letter and single postcard bearing postage less than that
 required to be paid for similar articles of surface mail should be
 forwarded to the office of exchange concerned for onward
@@ -2770,6 +2848,7 @@ which inadmissible words, formerly printed, have been erased, provided that the
 words have been so erased as to remove them altogether, and not merely struck out by
 drawing a line through them.
 
+=== PAGE 78 ===
 113. Unpaid articles addressed by the public to officials of the
 Department.- (1) Unpaid articles addressed to officials of the Indian Postal
 Department, as such, should be taxed with postage in the usual way, treated as refused
@@ -2805,6 +2884,7 @@ or repaired before it is issued for delivery and, if necessary, enclosed in an e
 by the delivery assistant who should note on it the condition in which it was received
 and obtained the Postmaster’s initials to the remark.
 
+=== PAGE 79 ===
 (4) If a damaged article is received enclosed in an envelope to the
 Postmaster’s address, the envelope should be opened and its enclosure dealt with in
 the manner described above.
@@ -2845,6 +2925,7 @@ Assistant or Sorting Assistant detecting the irregularity. In Post Offices, the 
 should be posted in the Error Book against the entry concerned, while in Mail Offices,
 it should be attached to the Head Sorting Assistant’s Mail Agent’s Daily Report. In a
 
+=== PAGE 80 ===
 section or in a Mail Office not authorized to perform registration work, the article
 should be forwarded in a protecting cover or bag, as the case may
 require, addressed to the Postmaster of the Office of destination after having a note
@@ -2885,6 +2966,7 @@ to the office of destination as usual, provided that the prescribed fee for
 acknowledgement has been prepaid. If the fee for acknowledgement has not been
 prepaid, the form of
 
+=== PAGE 81 ===
 acknowledgement, if any, should be kept in the Error Book where the entry of the
 incident is made and should not be forwarded with the article nor should any charge
 be made for the same. If the form of acknowledgement is not found along with the
@@ -2923,6 +3005,7 @@ sender.
 (d) The fee when recovered should be converted into postage stamps
 which should be affixed to the Error Book against the entry relating
 
+=== PAGE 82 ===
 to the irregularity and then defaced with the date-stamp of the Post
 Office concerned.
 NOTE.- If a foreign parcel, the insurance of which is compulsory,, is
@@ -2966,6 +3049,7 @@ section, the detecting official should, after noting the irregularity in the man
 described above, transfer the article to the parcel department where it should be dealt
 with as follows:-
 
+=== PAGE 83 ===
 (a) In Post Offices, the procedure laid down in Rule 148 of Postal
 Manual, Volume – VI, Pt. MI should be followed.
 (b) In the RMS, the article should in every case be forwarded to the
@@ -3001,6 +3085,7 @@ under mentioned officers, viz.-
 (iii) Secretary, Postal Services Board
 (iv) Deputy Director-General
 
+=== PAGE 84 ===
 (v) Director
 (vi) Asst. Director-General.
 (b) Heads of Circles
@@ -3027,6 +3112,7 @@ at Headquarters or by himself in camp, as the case may be- in sealed bags which 
 in every instance, be addressed to a specified post town of destination or Mail
 Offices, except in the case of camp bags for the Director-General which may be
 
+=== PAGE 85 ===
 addressed C/o RMS also. These bags should be sent loose (i.e., without being
 enclosed in any mail or transit bag) and treated as unusual mails./ The are to be
 treated as special bas for the purpose of entry in the mail list (M.1).
@@ -3066,6 +3152,7 @@ Airport Sorting Office, Chennai
 121. Facing articles.- With a view to facilitate the handling of
 unregistered articles of the letter mail, they should be faced before they are stamped,
 
+=== PAGE 86 ===
 sorted, distributed to the Postmen for delivery, or made up into labeled bundles for
 despatch. When labeled bundles are untied, care should be taken not to disturb the
 facing done by the office which made up the bundles.
@@ -3108,6 +3195,7 @@ Mail Office, the article should be detained and an immediate
 report submitted to the Head of he Circle or Region or the case
 may be.
 
+=== PAGE 87 ===
 NOTE.- A leaky article would come under the operation of this clause
 except that the report in such cases should be made at once to the Superintendent of
 Post Offices or a First Class Postmaster instead of to the Head of the Circle. When
@@ -3149,6 +3237,7 @@ under the initial of the Head Sorting Assistant or Mail Agent and sent for dispo
 the Circle R.L.O. enclosed in a protecting cover. The value fore the purposes of this
 sub-rule shall be the market value on the date and at the place of posting.
 
+=== PAGE 88 ===
 (4) In Post Offices, the following action should be taken in respect of
 articles, which on being opened or otherwise, are actually found to contain prohibited
 goods of the kinds mentioned in the preceding paragraph:-
@@ -3188,6 +3277,7 @@ or obscene character or of a character falling under the other heads of
 the category given in the Sections 19adn 20 of the IPO Act., 1898
 and Rules 44 & 45 of IPO Rules, 1933 as corrected from time to
 
+=== PAGE 89 ===
 time, it should be forwarded to the R.L.O. with a remark drawing
 attention to the irregularity. This power should not be exercised in
 respect of advertisements without the express order of the Head of
@@ -3231,6 +3321,7 @@ a bag) marked “Doubtful” addressed to the Postmaster of the office of destin
 with a note explaining the reasons for suspecting the article. Special case should be
 exercised in the examination of bulky artic les of the inward foreign letter mail.
 
+=== PAGE 90 ===
 EXCEPTION 1.- Any article of the class referred to in (b) detected at the
 offices of exchange of Mumbai, Kolkata, Chennai, Delhi and at the sub-exchange
 offices alt Ahmedabad, Bangalore, cochin and Jaipur should be made over to the
@@ -3273,6 +3364,7 @@ Postmaster should at once take steps, in accordance with the
 procedure laid down in the Postal Manual, Volume-VI, to forward
 the article to the chief post of the state nearest to the office of
 
+=== PAGE 91 ===
 delivery to be made over to the Customs authorities for any action
 that may be considered necessary. In cases where an article is found
 to contain explosives, the Postmaster should act on the instructions
@@ -3314,6 +3406,7 @@ they are intelligible or recognized by ordinary usage. Official articles should 
 changed with postage merely on the ground of some irregularity in the frank; such as
 the omission on the part of the sender to add his official designation to his signature,
 
+=== PAGE 92 ===
 unless there is reason to suspect fraud, or because the frank extends beyond the center
 of a postcard, but any office which observes any irregularity in regard to the manner
 in which an article is franked should bring it to the notice of the office of posting, so
@@ -3354,6 +3447,7 @@ in the registered list of the due registered bag.
 NOTE.- When ever there are on any day, five or morel surface station
 registered packets for any Post Office for which a direct mail bag or a direct
 
+=== PAGE 93 ===
 registered packet bag is not closed, the Registration Assistant or the Registration
 Sorting Assistant, as the case may be, should prepare a direct registered packet bag for
 that Post Office: Mkumkbai GPO, Kolkata RMS and Chennai Sorting will close
@@ -3393,6 +3487,7 @@ are no such articles for despatch to an office or section for which a parcel bag
 prescribed, no parcel bag need be made up, but a blank parcel list should be made
 over to the official concerned in the manner described above for transmission in a
 
+=== PAGE 94 ===
 cover, superscribed “Blank Parcel List” duly entered in the mail-list in which the
 prescribed parcel bag is ordinarily entered.
 (5) Uninsured parcels which from their size, shape or mode of packing
@@ -3430,6 +3525,7 @@ balance will represent the weight of LC mails or LC and AO mails,
 as the case may be and both should be indicated separately on the
 label and in the way bill.
 
+=== PAGE 95 ===
 ( c) Even the Mail Offices which do not perform parcel work should
 handle air parcels as a special case and observe the procedure laid
 down above.
@@ -3465,6 +3561,7 @@ should not be used when dosuti bags are prescribed and vice versa.
 (3) All the bags received every day should be examined by the Assistants
 or Sorting Assistants concerned, and if any misuse of bags is detected, a report should
 
+=== PAGE 96 ===
 be made to the Superintendent. In the RMS, the irregularity should also be noted by
 the Head Sorting Assistant in the space provided for the purpose in the mail abstract.
 (4) If form any cause, a bag not of he prescribed description has to be
@@ -3501,6 +3598,7 @@ applied only over the former. The impression of the seal hard down on the wax an
 keeping it there till the wax gets cold. Only enough sealing wax should be used to
 obtain a distinct impression, as the use of too great a quality facilitates tampering.
 
+=== PAGE 97 ===
 Both ends of the cord to the bag should be cut close to the single knot over the
 “clove-hitch” before the sealing wax is applied.
 NOTE 1.- If the bag is provided with the side lops, both rounds of the
@@ -3542,6 +3640,7 @@ bag, if the bag is returned as surplus.
 133. Due despatch of registered bags.- (1) registered bag should be
 placed in every mail bag dispatched, except “plural” and “extra” mail bags.
 
+=== PAGE 98 ===
 (2) Registered bags for despatch should be handed by the Registration
 Assistant of Post Offices, and the Registration Sorting Assistant in Sorting Mail
 Offices, to the Sorting Assistant or Head Sorting Assistant as the case may be, who
@@ -3583,6 +3682,7 @@ empty bag is recovered, that the registered list “along with signed registered
 (acknowledgement of delivery) if any” contained in the bag is obtained, and that the
 list is signed by or on behalf of the officer concerned in toke of receipt of he
 
+=== PAGE 99 ===
 registered articles detailed in it. The mail-list and registered list should be filed in
 Post Offices with the ordinary daily bundle, and in the RMS with the work-papers of
 the set which delivered the special bag. The empty bag should be returned to the Post
@@ -3621,6 +3721,7 @@ which can ordinarily be printed or prepared in manuscript as the case may requir
 a single page of the prescribed form-the list for the Out and In trips of sections being
 kept separate. These lists are prepared and supplied as follows:-
 
+=== PAGE 100 ===
 (a) For Post Offices and Mail Offices in communication with offices in
 more than one RMS Division – By the Head of the Circle. The lists
 for Post Offices being prepared in manuscript and supplied direct to
@@ -3655,6 +3756,7 @@ whom the list was supplied, any alterations; (whether affecting his own office o
 office or section) in sorting or transit arrangements that may appear to be necessary
 or desirable,
 
+=== PAGE 101 ===
 owing to alternations in Railway time tables or similar causes. When the transmission
 of articles can be expedited by adopting a new route or by forwarding them through
 an office or section other than the one through which they were being forwarded or by
@@ -3697,6 +3799,7 @@ label, cord and lock, if any, should be preserved with the bag until it has been
 ascertained that the contents of the bag are correct. The official who is responsible for
 the opening of a bag is also responsible for its examination.
 
+=== PAGE 102 ===
 139. Bags to be turned inside out.- So long as bags are not in actual use,
 they should be kept reversed, i.e., turned inside out. In every case, after a bag has
 been opened and emptied of its contents, it should be turned inside out and carefully
@@ -3742,6 +3845,7 @@ slip should be disposed of in accordance with the instructions contained in Rule
 (3) When a mis-sent or mis-directed article or labeled bundle is found
 among the station articles, the delivery assistant should put it aside until the
 
+=== PAGE 103 ===
 distribution is over. The article or bundle should then be transferred to the sorting
 department, where it will be dealt with I the manner prescribed in the preceding
 paragraphs in respect of those received in sorting.
@@ -3780,6 +3884,7 @@ the mail. If the crew are prevented from doing so, the Post Office/RMS Office, o
 being informed of the accident or hearing about the accident, must take over the mails
 without delay.
 
+=== PAGE 104 ===
 (ii) When the accident is fatal and the air craft is rendered a wreckage
 and/or the crew are the victims of the mishap, the officer incharge of Post Office
 /RMS Office nearest to the place of accident on being informed of the accident or on
@@ -3818,6 +3923,7 @@ articles
 sub-item (i) above should be disposed of without any loss
 of time through the first available despatch.
 
+=== PAGE 105 ===
 (b) Those mentioned in sub-para. (ii) above should be
 properly repaired or protected and be properly impressed
 with a stamp bearing the inscription :Damaged in air
@@ -3859,6 +3965,7 @@ destination by the nearest Post Office and by the most repaid means. The
 Administration whose service took part in the re-forwarding should notify this fact to
 the Administrations of origin of the mails.
 
+=== PAGE 106 ===
 (xii) The expenditure incurred by the Postal Department in affording any
 relief in bringing the mails from the landed plan or accident site to the Head or Sub-
 Post Office should be reported to the Head of the Circle, who in turn will
@@ -3897,6 +4004,7 @@ number entered.
 (d) A due mail, registered or parcel list not received or received mis-
 sent.
 
+=== PAGE 107 ===
 (e) A mail registered, parcel or Speed Post articles list (i) bearing
 corrections in the entries without attestation or corrections in totals
 even if attested (ii) with wrong totals or (iii) without entry of totals.
@@ -3934,6 +4042,7 @@ immediate report by telegraph should be made to he account office and to the
 Inspector of Post Offices concerned, a copy of the telegram being sent by post to the
 Superintendent of Post Offices of the Division.
 
+=== PAGE 108 ===
 (3) In the case of irregularities coming under Items (b) and (m) above, a
 copy of the telegraphic report should also be made to the Superintendent of Post
 Offices or RMS concerned.
@@ -3977,6 +4086,7 @@ recorded at the time, as briefly as possible, in one or other of these books by 
 official noticing the irregularity, special care being taken to bring to notice by this
 means, cases of mis-sending and mis-direction of articles.
 
+=== PAGE 109 ===
 NOTRE.- In the RMS, the rough notebook should also be used for the
 purpose of recording unusual incidents noticed and the entries in the books should
 subsequently8 be used by the Head Sorting Assistant in writing up the daily report of
@@ -4015,6 +4125,7 @@ rules of the Department, a person is required to sign a receipt or an acknowledg
 for a postal article delivered, or to affix his signature to any other document in
 connection with the posting or delivery a postal article, or to a postal article itself, the
 
+=== PAGE 110 ===
 facsimile impression of his signature on the document or article, made by means of a
 stamp, should be accepted as a sufficient compliance with the rule; provided, of
 course that there is no reason to suspect that the stamp has been misused.
@@ -4055,6 +4166,7 @@ NOTE.- In the case of official letters and articles, the prescribed fee will
 be realized by means of service postage stamps which should be affixed to the
 application for he re-delivery of the postal article or alteration or correction thereon.
 
+=== PAGE 111 ===
 (b) The Postmaster/Head Sorting Assistant has to search for the letter in
 his office. If it is traced, a remark “recalled article for re-delivery to
 the sender” is to be made and is to be dispatched to the delivery P.O.
@@ -4095,6 +4207,7 @@ office of delivery should send back the article with a
 forwarding letter, enclosed in a service registered cover, which
 should be addressed t the Postmaster of the office of posting. If
 
+=== PAGE 112 ===
 the article is a registered one, the cover in which it is placed
 should not be separately registered, but the number and date of
 the registered article should be noted on the cover, which
@@ -4134,6 +4247,7 @@ application for the re-delivery of the postal article.
 take possession of it and place it in a cover superscribed
 :recalled article addressed to (name and address). Sanction
 
+=== PAGE 113 ===
 applied for on (date)”. If the article has already been
 dispatched, the Postmaster should at once ask the office of
 destination or, in the case of a foreign article, the office of
@@ -4173,6 +4287,7 @@ should be addressed as above.
 should be delivered to the sender or his authorized agent in the
 manner described in the Clause ( c) above.
 
+=== PAGE 114 ===
 (g) The application for the recall of articles with the fee converted
 into postage stamps and affixed to them should be kept on
 record for one year and then destroyed.
@@ -4210,6 +4325,7 @@ circular, none is issued that month.
 number from a consecutive annual series of number. Each item of the circular will
 bear in heavy type, at the upper; right hand corner, the name of the department which
 
+=== PAGE 115 ===
 it concerns. Items which relate to miscellaneous matters, or which concern more than
 one department, will be headed “General File”.
 (3) In the case of postal officials, circulars will be sent direct to Head
@@ -4252,6 +4368,7 @@ must make it over to his successor in the presence of the Head
 Postmaster, who should make a note of the transaction in the
 Postmaster’s order book.
 
+=== PAGE 116 ===
 (g) For sub-offices, ordinarily only one copy of each circular will
 be supplied and all the circulars received by each office should
 be kept together in a single guard-book after being signed by
@@ -4292,6 +4409,7 @@ regarding any points on which they are not clear, particularly when changes are
 ordered. On receipt of a circular, the Postmaster or Record Officer must explain its
 meaning to the officials mentioned above and then require each one of them to place
 
+=== PAGE 117 ===
 his signature below the following certificate which should be written on the circular
 of it is not already printed thereon:
 “This circular has been thoroughly explained to me by the
@@ -4333,6 +4451,7 @@ available to them.
 (2) When the information asked for by a Police or an Excise Officer is not
 available in the records of the office concerned, he Police or Excise Officer should be
 
+=== PAGE 118 ===
 informed accordingly, irrespective of the question whether the information, if
 available, might or might not be given.
 153. Prohibited matters relating to lotteries.- (1) The following
@@ -4369,6 +4488,7 @@ enumerate flowers, etc., in the order of popularity which is determined by a maj
 of votes cast for any particular flower, is not a lottery, as in winning the prize the
 winner must exercise some skill or knowledge in placing the flowers, etc., in the most
 
+=== PAGE 119 ===
 popular order in the list and the result does not, as in the case of a lottery, depend
 entirely on chance.
 (4) As to what constitutes a ticket, proposal, advertisement relating to a
@@ -4405,6 +4525,7 @@ advertisement, it is a prohibited matter, irrespective of whether
 the advertisement appears in the body of the paper or on a
 supplement accompanying it.
 
+=== PAGE 120 ===
 (d) A lottery ticket or a raffle ticket, or a book of such tickets, is a
 prohibited matter whether or not it is accompanied by a
 communication or advertisement of any kind relating to the
@@ -4448,6 +4569,7 @@ duly advised in his daily’ report. The Record Officer should
 transfer such articles under receipt to the local Postmaster for
 disposal in the manner indicated in Para. (c ) above. If they
 
+=== PAGE 121 ===
 cannot be disposed of on the same day, they should remain in the
 personal custody of the Head Sorting Assistant or Record Officer
 as the case may require until they can be transferred to the
@@ -4489,6 +4611,7 @@ may be out on duty should not be shown in the Enumeration
 Return until the village postman returns to office and the articles
 have been handed over to him.
 
+=== PAGE 122 ===
 (2) Single and reply postcards should be counted together and he
 daily total should be entered under the head “Postcard”. For this
 purpose, a whole reply postcard should be counted as one article.
@@ -4527,6 +4650,7 @@ the increase or decrease, the fact should be stated.
 The Return should be submitted the day after the last date for which
 the enumeration is taken.
 
+=== PAGE 123 ===
 The name stamp of the office should be impressed on each Return
 which should be docketed.
 Two copies of the Enumeration Return should be filled in and
@@ -4561,6 +4685,7 @@ the value of the enumeration depends upon the intelligence and accuracy with whi
 it is made. Postmasters and Head Sorting Assistants are therefore, required to give
 personal attention to this work.
 
+=== PAGE 124 ===
 156. Arrangement and inspection of records.- (1) The records of an
 office must be arranged systematically in almirahs or on shelves, the records of each
 class of business being kept separate. Books accounts, journals, bundles of lists, etc.,
@@ -4602,6 +4727,7 @@ Book will be maintained. Orders and remarks passed in this Order Book will be
 recorded under the different headings “Mail Office”, “Sub-Record Office”.
 158. Deleted.
 
+=== PAGE 125 ===
 159. Transmission by Post Office files for and from certain High Officers
 of Government while on tour.- (1)
 (i) The President and his Transmission by post of camp bags for
@@ -4637,6 +4763,7 @@ Date-Stamp of PO of
 posting
 * (to be filled in by the Post Office)
 
+=== PAGE 126 ===
 The booking as parcel or air parcel or letter mail may be shown by striking
 out the items not required on this tag label by the sender. The service postage stamps
 should be affixed on the right hand upper corner of this tag label. This camp bag will,
@@ -4674,6 +4801,7 @@ postage affixed is correct. Any deficiency in postage should be reported to the 
 of booking which should take suitable steps to recover the deficiency in postage from
 the sender.
 
+=== PAGE 127 ===
 160. Deleted.
 160-A. Realization of Indian Post Office bag used for closing bulk bags
 booked in India.- The offices of booking of bulk bags wile dispatching those bags
@@ -4704,6 +4832,7 @@ INVESTIGATIONS
 RULE
 GENERAL RULES
 
+=== PAGE 128 ===
 167. Nature of investigations
 168. Cooperation of Supervising Officers
 169. Employment of the telegraph, telephone and fax
@@ -4750,6 +4879,7 @@ contents of articles
 209. Deleted
 209-A. Deleted
 
+=== PAGE 129 ===
 210. Search Bills
 210-A. Deleted
 211. Deleted
@@ -4781,6 +4911,7 @@ INVESTIGATIONS
 GENERAL RULES
 These rules apply to both Postal and RMS Divisions.
 
+=== PAGE 130 ===
 167. Nature of Investigations—(1) The instructions in this chapter deal with
 investigations into cases of:-
 (a) highway robber of the mail;
@@ -4826,6 +4957,7 @@ any person, whether belonging to the Post Office or not, who may be in
 a position to afford help or supply valuable information. At the same
 time officers who send service telegrams will be held responsible that
 
+=== PAGE 131 ===
 they do so only when the circumstances of the case render such action
 advisable, and that an express telegram is not dispatched when an
 ordinary message would answer the purpose. The telegrams should be
@@ -4871,6 +5003,7 @@ report to the Head of the Region. If such complaints are made in the first insta
 direct to the Head of the Circle/Region he will transfer them to the Superintendent or
 Postmaster for disposal, or if necessary, for report.
 
+=== PAGE 132 ===
 171. Disposal of cases by Postmasters.—(1) All serious cases coming to a
 Postmaster’s knowledge should be reported without delay to the Head of Region or
 Superintendent through the proper channel; but minor irregularities, whether
@@ -4916,6 +5049,7 @@ The local officer of the Department should however, keep in a close personal tou
 with the progress of the enquiry and should render the Police every possible
 assistance. There are, however, cognizable cases, in which a prosecution may not be
 
+=== PAGE 133 ===
 desirable and the orders of the Superintendent of Post Offices or Railway Mail
 Service, Chief Postmasters, first class Postmasters, as the case may be, should be
 obtained before information is laid against the offender, except in cases of urgency
@@ -4961,6 +5095,7 @@ officer appointed by Director-General or higher authority, under no circumstance
 should information be laid against him either before a Magistrate or with the Police
 without the previous sanction of the Diretor-General. All such cases should be
 
+=== PAGE 134 ===
 reported to the Head of the Circle with a view to the orders of the Director-General
 being obtained.
 Institution of ciriminal proceedings
@@ -5004,6 +5139,7 @@ enquiring into the offences will be 14 days from the institution of the case.
 172-B. 4.—The officer conducting the prosecution should remember that
 though there may be several cases against the same accused person, he can at one trial
 
+=== PAGE 135 ===
 be charged with three charges only of the same kind, and the three charges can be
 tried together only if the three offences were committed within a period of 12 months
 from the first to the last. Offences are of the same kind when they are punishable with
@@ -5049,6 +5185,7 @@ giving the information and such assistance as will lead to a successful prosecut
 When the case comes on for hearing an Inspector of Post Offices or Railway Mail
 Service, or a Superintendent, or any other officer should ordinarily be instructed to be
 
+=== PAGE 136 ===
 present in Court to represent the Department and to give information on any matters
 of departmental procedure, but in important cases the Superintendent of Post Offices
 or Railway Mail Service, an officer deputed by Head of the Circle, as the case may
@@ -5093,6 +5230,7 @@ the Department. It is in the discretion of the Court to grant or refuse the clai
 NOTE—The expenses of the prosecution include traveling allowance paid to
 official witnesses attending the Court but do not include Travelling Allowance paid
 
+=== PAGE 137 ===
 either to the official deputed to relieve them or to the investigating officers, who
 watch the proceedings in Court.
 172. Action to be taken regarding absconders—(1) When a warrant issued
@@ -5135,6 +5273,7 @@ NOTE—The Superintendent or First Class Postmaster (including Presidency
 Postmaster) should also ascertain from the Superintendent of Police at the time of the
 annual enquiry whether the records relating to any of the absconders have been
 
+=== PAGE 138 ===
 destroyed by the Police. If so, the names of such absconders should be expunged
 from their records.
 174. Limits of Superintendent’s jurisdiction – As a General Rule, a
@@ -5180,6 +5319,7 @@ extends should, from time to time, communicate to the Heads of the
 Regions/Circles to whom they are subordinate particulars of the progress
 made by them.
 
+=== PAGE 139 ===
 (c) The Superintendent in whose division the enquiry is completed and closed
 should submit a final report to the Head of the Region/Circle.
 (2) When reporting cases of loss of, or tampering with registered and parcel
@@ -5223,6 +5363,7 @@ particulars should be given :-
 (ii) Law and section of the law under which the trial, if any, was instituted and
 the accused was convicted.
 
+=== PAGE 140 ===
 (5) When reporting convictions in criminal cases, the Superintendent should
 specify the designation of the officer who tried the case, and information under the
 following heads should accompany the report:-
@@ -5258,6 +5399,7 @@ exceeds Rs. 50,000.
 (j) Cases which for special reasons, the Head of a Circle is of opinion, should
 be reported.
 
+=== PAGE 141 ===
 (2) A statement in the prescribed pro forma should be submitted to the
 Directorate by the 20th of the month following the month to which it relates in respect
 of all cases of loss of, damage to, or tampering with inland registered articles
@@ -5299,6 +5441,7 @@ made to arrive at an agreement and if this cannot be secured, the orders of the
 Director-General should be obtained before any compensation is paid. In cases of
 loss or abstraction involving the staff of more than one Circle where a joint enquiry is
 
+=== PAGE 142 ===
 held and no unanimous or definite finding is arrived at, the Heads of the Circles
 concerned should meet personally as soon as possible after receipt of the joint report,
 consider jointly the conclusions arrived at and submit to the Director-General a joint
@@ -5336,6 +5479,7 @@ Cases of Highway Robbery
 177. Highway robbery to be reported—(1) When a robbery of the mail is
 committed on the high road, the postal official of whatever grade who first receives
 
+=== PAGE 143 ===
 information of the robbery should communicate it at once to the local Police and to
 his immediate superior.
 (2) The Superintendent, or Inspector, or Postmaster should as soon as he
@@ -5379,6 +5523,7 @@ necessary, also to the Inspector.
 who were conveying the mail when it was plundered, should be carefully taken down
 in writing. The evidence of other postal officials, whether belonging to their own
 
+=== PAGE 144 ===
 establishment or to the neighbouring Post Offices, who may be able to furnish any
 information, should also be recorded by the officer conducting the investigation.
 184. Inventory of recovered articles—If the entire mail was not carried off by
@@ -5423,6 +5568,7 @@ Region/Circle commencing with the following information, viz:-
 (c) a description of the locality, i.e., the distances from the nearest stages and
 Post Offices on either side, and also from the terminal offices of the line;
 
+=== PAGE 145 ===
 (d) the name of the district and State in which the robbery was committed;
 (e) the nature of injuries (if any) received by the mail carriers;
 (f) a statement in the form below giving particulars of the bags and their
@@ -5500,6 +5646,7 @@ Head Sorting Assistant, as the case may be, must be performed by him personally.
 The term “Postmaster” includes Sub-Postmasters and the term “Head Sorting
 Assistants” includes Mail Agents and Mail Guards.
 
+=== PAGE 146 ===
 191. Negligence resulting in loss to be punished—The investigation of cases
 of theft or loss, or of tampering with Registered/Speed Post articles of the letter mail
 and parcel mail articles, etc. in transit through the post, will be facilitated or hindered
@@ -5538,6 +5685,7 @@ in protecting bags;
 envelope, insured bundle or registered bundle bearing any sign of damage
 or tampering should be scrutinized by the Postmaster or Head Sorting
 
+=== PAGE 147 ===
 Assistant and opened by him taking the following precautions :
 (a) In the case of B.O bags, insured envelopes, insured bundles,
 insured bags and cash bags for the office itself, opening should be
@@ -5580,6 +5728,7 @@ Daily Account, S.O or B.O slip, as the case may be.
 The name of the office of issue and the number and date should be quoted on
 the cover of I.Bs, R.Bs, SPB and Insured Envelopes used for reclosing.
 
+=== PAGE 148 ===
 The bags, seals, cords, labels and covers found damaged need not be preserved
 in such cases.
 NOTE—In all cases in which a bag for onward transmission is found torn, a
@@ -5622,6 +5771,7 @@ purpose of the preliminary investigation and should take the same action on repo
 received from Departments concerned of his office, which a Superintendent is
 required to take in respect of offices under him. No report to Regional/Circle Office
 
+=== PAGE 149 ===
 need be sent by a Presidency or First Class Post Office unless enquiry shows or it is
 alleged that the contents of the articles have been damaged or tampered with.
 196. Delivery of damaged articles—When an article is received bearing signs
@@ -5667,6 +5817,7 @@ neck of the bag. The assistance of the Magistrate and Police should be obtained
 where required. If it is thought necessary to search the house of a suspected official,
 care should be taken that the procedure required by law is strictly adhered to.
 
+=== PAGE 150 ===
 205. Steps to be taken if any of the contents of a transit mail bag is missing—
 (1) If on opening a transit, parcel or mail bag received, whether addressed to the
 officer or section or not, any bag or any document which should be contained in it or
@@ -5712,6 +5863,7 @@ article should have been received, with its label cord and seal or seals, and al
 other bags(if any) in which that bag or bundle was enclosed, with their cord, label and
 seals, should be preserved. If the bags or bundles which are to be preserved were not
 
+=== PAGE 151 ===
 addressed to the office, their contents should be forwarded to destination enclosed in
 other bags or bundles, which should be enclosed and sealed with the insurance seal or,
 where this seal is not available, with the date seal, a note being made on the label of
@@ -5758,6 +5910,7 @@ In other cases, if the Superintendent is unable to be present, an Inspector may 
 deputed to carry on the enquiry. The latter should keep the Superintendent informed
 of its progress.
 
+=== PAGE 152 ===
 208. Complaints by addressees—(1) If the addressee of a Registered
 Article/Speed Post article of the letter mail or of registered parcel which he knows or
 has reason to believe was posted, complaints of not having received it, the
@@ -5802,6 +5955,7 @@ be filed with the copies of the remarks made by the officers through whose hands
 passed.
 210-A Deleted.
 
+=== PAGE 153 ===
 211-A Deleted.
 212. Loss of Government promissory notes— In the event of loss of
 Government promissory notes or any other form of Government security while
@@ -5842,6 +5996,7 @@ stamps balance. A report from Police should also be sought in the matter. Detail
 lost stamps, seals, saving certificates, IPOs should be circulated to all circles by the
 Circle Heads.
 
+=== PAGE 154 ===
 213-B. Loss/Theft of Savings Certificates—Loss or theft of savings
 certificates in transit between two Post Offices from a Post Office should be reported
 to Divisional Superintendent. An inventory of the loss should be made by proceeding
@@ -5885,6 +6040,7 @@ do so, fully cooperate with those of the Post Office in carrying out these tests
 any length of time in an office, it will often be a proof that the supervising officer to
 whom that office is subordinate has neglected his duty.
 
+=== PAGE 155 ===
 216. Temporary misappropriation of money—Fraud is sometimes committed
 by officials in respect of money received in the execution of their duties which is
 misappropriated for a time, the amount being afterwards made good and credited in
@@ -5930,6 +6086,7 @@ bank, money order, or any other department , or when any branch of Post Office
 business has been utilized by the public for the commission of fraud, the report of the
 Superintendent, besides stating the result of the enquiry, the action taken, and the
 
+=== PAGE 156 ===
 conclusions drawn by him, should set forth in detail the manner in which the fraud
 was committed, and point out any defects in, or breaches of the rules by which it was
 facilitated. The Superintendent should also in such cases submit, either in his report
@@ -5975,6 +6132,7 @@ fraudulently issued money orders are received, the name of the purposed Post Off
 whose ablong is being used should be circulated across the country by Circle Heads
 where the money orders are being received for payments by confirming the
 
+=== PAGE 157 ===
 genuineness from the Post Office whose name appears on the money orders. Efforts
 should be made to locate the Post Office/Mail Office from which these are being
 introduced in the system by making enquiries. FIRs should also be lodged with the
@@ -6018,6 +6176,7 @@ former case, the Head of the Region/Circle should order the amount, including
 commission, to be refunded; in the latter case, the commission will be retained by the
 Post Office.
 
+=== PAGE 158 ===
 (3) Where a report or statement is required to be submitted to the Director-
 General under Rule 176(1), the Head of the Region/Circle should in cases of the kind
 referred to in Paragraphs (1) and (2) mention particulars of refunds that may have
@@ -6051,6 +6210,7 @@ date-stamps where the delay took place or the mistake in mis-sending, overcarria
 mis-delivery occurred. If the cover cannot be produced, no enquiry can be made, and
 the complainant should be informed accordingly.
 
+=== PAGE 159 ===
 CONTENTS OF CHAPTER 4
 TRANSMISSIOIN OF MAILS UNDER THE WEIGHMENT
 SYSTEM
@@ -6081,6 +6241,7 @@ DESPATCH UNDER SYSTEM OF OCCASIONAL DESPATCHES
 RECEIPT UNDER SYSTEM OF OCCASIONAL DESPATCHES
 243. Receipt of mails from stationmaster.
 
+=== PAGE 160 ===
 CHAPTER 4
 TRANSMISSIION OF MAILS UNDER THE WEIGHMENT SYSTEM
 N.B—In these rules, the expression “Despatching Officer” means the officer
@@ -6124,6 +6285,7 @@ course is found advantageous.
 dispatches is the system in force on Indian Railways under which the Post Office is
 empowered to forward mails by any train, even though such trains may not ordinarily
 
+=== PAGE 161 ===
 be employed for the conveyance of mails. The provision of Rule 226 apply to these
 dispatches.
 230. Cases in which the system of occasional dispatches may be adopted—
@@ -6166,6 +6328,7 @@ stationmaster. The statement in Form No. M-105 should be prepared in quadruplica
 by means of a carbon paper on the statement by the same process. If any part of the
 mail is to be sent by special messenger under Rule 235, it should also be weighed, and
 
+=== PAGE 162 ===
 included in the total weight on which the half-yearly charge is calculated. After all
 the bags have been weighed, the officer deputed by the Post Office and the
 stationmaster should sign all the copies of the statement by the carbon process, in
@@ -6212,6 +6375,7 @@ for the bags on the railway way-bill. In the event of a bag having a damaged sea
 being in a torn or otherwise suspicious condition, it should be opened immediately by
 the receiving officer in the presence of the stationmaster. The contents should be
 
+=== PAGE 163 ===
 examined and noted in a list, a remark being made as to whether anything is missing,
 and the list should then be signed by both the receiving officer and the stationmaster.
 Despatch under System of Occasional Despatches
@@ -6253,6 +6417,7 @@ stationmaster’s signature on the duplicate of the requisition.
 241. Intimation to be given by telegraph/fax to receiving office—Whenever
 mails are forwarded as occasional, the dispatching office should intimate the fact by
 
+=== PAGE 164 ===
 telegraph/fax to each receiving office concerned so as to ensure a receiving officer
 being present on the Railway platform to take delivery of the mails. The telegram
 should be framed in accordance with the code message given in the Telegraphic
@@ -6273,6 +6438,7 @@ received as occasional dispatches, and after counting and examining the seals, c
 labels and the conditions of the bags in the stationmaster’s presence, grant a receipt
 for the bags on the Railway way-bill.
 
+=== PAGE 165 ===
 APPENDIX-I
 RULES RELATING TO TREATMENT OF NAVAL MAILS BY POST AND
 RMS OFFICES
@@ -6318,6 +6484,7 @@ another point. Redirection may be requested either by the Postal Administration 
 origin, by the Commanding Officer of the Naval Division or Ship of address or the
 Air Squadron of address or finally by a Consul of the same nationality. Even those
 
+=== PAGE 166 ===
 mails which have been delivered at the Consulate indicated may be received back at
 the request of the Consul and redirected to the place of origin or another address.
 6. Receipt for Naval Mails—A receipt should be granted to the Commander
@@ -6326,6 +6493,7 @@ to foreign Naval Divisions or Ships of War or War-planes for all Naval Mails
 received. Similarly, a receipt should be obtained from the Commander of a vessel or
 Naval Division, etc., for all mails delivered to him.
 
+=== PAGE 167 ===
 APPENDIX – II
 ISSUE OF DUE MAIL AND SORTING LISTS AND CONVENTIONS
 (1) The Due Mail and Sorting List consists of the following
@@ -6360,6 +6528,7 @@ particular RMS Division itself, will be compiled and supplied by
 the Supdt. of RMS of that Division. The Due Mail and Sorting
 Lists of Post Offices, Mail offices and Sections in
 
+=== PAGE 168 ===
 communication with offices and Sections of more than one RMS
 Division are compiled and supplied by the Circle Office. (In
 case of a Minor Circle, all Due Mail and Sorting Lists may be
@@ -6403,6 +6572,7 @@ supplied by the Circle Office.
 Superintendents) should prepare and supply the Due Mail and
 sorting Lists to all Head, Sub and Branch offices except those in
 
+=== PAGE 169 ===
 direct communication with RMS and to all Transit under his
 control.
 (f) The Superintendents, RMS should supply Due Mail and Sorting
@@ -6441,6 +6611,7 @@ Name of the office or Disposal of Unregistered Disposal of Regd. V.P.
 Circle articles and M.Os.
 I class II Class
 
+=== PAGE 170 ===
 An additional column for parcels can be inserted in the case of
 Sections and mail offices doing parcel work.
 The usual conventions used in the compilation of the Sorting lists
@@ -6477,6 +6648,7 @@ depatched daily to a Post Office, Mail Office or sorting section in advance
 exceeds 200 (a labeled bundle counting as one article), a direct mail bag may
 be closed for it provided that this will –
 
+=== PAGE 171 ===
 (i) reduce the work of the intervening section and thus secure material
 advantages, such as, relief to an over-burdened section or curtailment
 of reserved accommodation, and
@@ -6518,6 +6690,7 @@ of which do not know English, will be translated into the proper
 vernacular. When a Mail List is prescribed for use by a branch office, the
 branch Postmaster will also be supplied with a specimen form of mail list
 
+=== PAGE 172 ===
 having the printed entries of the standard English form translated in
 vernacular.
 NOTE1.- Sorting List question are matters for fair discussions between
@@ -6564,6 +6737,7 @@ require them to initial the order in evidence of their having thoroughly
 understood it and should also, if necessary, see that the work-papers are
 prepared in accordance with the changes prescribed. Sorting Orders should
 
+=== PAGE 173 ===
 be filed in separate bundles. In Record Offices, the weekly sorting orders and
 A orders for each year should be filed separately in guard book in the
 consecutive order of their number.
@@ -6607,6 +6781,7 @@ April each year.
 be issued in the W.S.Os. A orders, Air Mail Orders and Sorting Memos, in
 one or more of the following pro formas:
 
+=== PAGE 174 ===
 (i) Statt. A. Introduction of Bags Mail, etc.
 From for Class Transit.
 (ii) Statt. B. Discontinuance of Bags Mail Lists, etc.
@@ -6621,6 +6796,7 @@ dispose of articles for places mentioned in Column
 II as shown in Column III instead of as at present
 I. II. III.
 
+=== PAGE 175 ===
 Annexure – A to Appendix – II
 Standard conventions used in sorting list
 DELHI CIRCLE denotes Delhi Circle.
@@ -6660,11 +6836,13 @@ Allur B.O. Teppakulum S.O. with all its Branch Offices
 ………….(2) except those shown in big bracket. The No.
 of
 
+=== PAGE 176 ===
 ………….(2) the bag to which these exceptions are to be
 consigned should be written against these
 exceptions in a small bracket.
 Sanganner B..O. ….. denotes Sanganer B.O. only.
 
+=== PAGE 177 ===
 Annexure B to Appendix-II
 Standard convention of sorting list (type copy)
 Convention for Description of the convention An instance of
@@ -6704,6 +6882,7 @@ These names should be
 underlined and followed by
 the Nos. assigned to the
 
+=== PAGE 178 ===
 ______________________________________________________________
 __
 Convention for Description of the convention An instance of
@@ -6749,6 +6928,7 @@ type with first letter in
 ______________________________________________________________
 __
 
+=== PAGE 179 ===
 Convention for Description of the convention An instance of
 the
 convention
@@ -6757,6 +6937,7 @@ __
 capital, the word B.O. to be
 added after it.
 
+=== PAGE 180 ===
 Annexure – C to Appendix – II
 The list of Conventions used in Compilation of
 Due Mail List.
@@ -6786,8 +6967,10 @@ W/S stands for … Weighment System
 SD … …. Bag closed by an Army Post Office
 containing official mail of the Armed
 
+=== PAGE 181 ===
 Forces addressed to another APO.
 
+=== PAGE 182 ===
 Annexure- D to Appendix-II
 Sorting list of F-13 in (Bhusawal-Nagpur) By 1 Down
 Mumbai-Howrah Mail Central Rly.
@@ -6824,6 +7007,7 @@ Balaghat F-19 Out F-19 Out -do
 Betul Nagpur RMS/1 Nagpur RMS/1 -do-
 Bilaspur F-19 Out F-19 Out -do-
 
+=== PAGE 183 ===
 PART –‘B’
 Name of the office or Circle Disposal of unregistered articles Disposal of
 Regd. V.Ps. &
@@ -6845,6 +7029,7 @@ Saugar Cantt: R.T. and R.T. and -do-
 Nagpur RMS/1 Nagpur RMS/1
 (For other offices in Central Circle see List ‘B’)
 
+=== PAGE 184 ===
 PART – ‘B’ –contd.
 1. 2. 3. 4.
 Delhi Circle Nagpur R.T. & Nagpur RMS/1 Same as registered
@@ -6880,6 +7065,7 @@ Circle
 Except:
 Midnapore F-19 Out F-19 Out -do-
 
+=== PAGE 185 ===
 PART- ‘B’ contd.
 1. 2. 3. 4.
 Except: In Edl. Bags for Same as Ist Class Same as unregistered.
@@ -6894,6 +7080,7 @@ RMS/1
 (So on and so forth in respect of Amraoti, Buldana, Chanda, Nagpur,
 Wardha, Yeotmal H.O.s)
 
+=== PAGE 186 ===
 ANNEXURE-“A”
 PERIOD OF PRESERVATION OF RECRODS
 Details of records Period
@@ -6930,6 +7117,7 @@ which it is finally
 closed.
 (j) Register of destruction of records Permanent
 
+=== PAGE 187 ===
 Details of records Period
 (2) REGISTRATION AND PARCEL
 (a) All records of registration and parcel 1 year

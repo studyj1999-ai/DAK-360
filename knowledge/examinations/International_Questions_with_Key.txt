@@ -1,3 +1,5 @@
+
+=== PAGE 1 ===
 Sl No Question Option A Option B Option C Option D Key Answer
 What is the maximum weight limit for an
 1 1 kg 2 kg 5 kg 10 kg B
@@ -22,6 +24,7 @@ specified?
 9 What type of item is an aerogramme? Parcel item Registered article Priority letter item Surface mail item C
 Page 1 of 46
 
+=== PAGE 2 ===
 Are privately manufactured aerogrammes allowed Only for domestic
 10 Yes always Yes with approval No not allowed C
 for transmission? post
@@ -52,6 +55,7 @@ Which service is discontinued for outward letter post Surface Letter Mail
 items? Service
 Page 2 of 46
 
+=== PAGE 3 ===
 Which service involving goods in letter post is Registered Outward small EMS document
 20 Postcard service B
 discontinued? document service packet service service
@@ -80,6 +84,7 @@ What is the maximum weight of each additional
 content item inside an M-Bag?
 Page 3 of 46
 
+=== PAGE 4 ===
 M-Bag is primarily used for sending items to how
 30 Multiple addressees Different countries Same addressee Random addressees C
 many addressees?
@@ -116,6 +121,7 @@ blind literature? transmission
 for the blind
 Page 4 of 46
 
+=== PAGE 5 ===
 What is the maximum weight limit for literature for
 40 5 kg 7 kg 10 kg 15 kg B
 the blind?
@@ -148,6 +154,7 @@ The weight limit of an international air parcel is Sender declaration Destinatio
 subject to what condition? only limit
 Page 5 of 46
 
+=== PAGE 6 ===
 What is the maximum length allowed for an
 50 1 metre 1.2 metre 1.5 metre 2 metre C
 international air parcel?
@@ -180,6 +187,7 @@ What is the maximum combined size (length + girth)
 for EMS?
 Page 6 of 46
 
+=== PAGE 7 ===
 What is the maximum limit for any one dimension in
 60 1 metre 1.2 metre 1.5 metre 2 metre C
 EMS?
@@ -212,6 +220,7 @@ Bilateral or
 agreements
 Page 7 of 46
 
+=== PAGE 8 ===
 70 Which form is used if value ≤ 300 SDR? CN21 CN22 CN23 CN24 B
 71 Which form is used if value > 300 SDR? CN21 CN22 CN23 CN24 C
 72 Who specifies CN22 and CN23 forms? India Post UPU Circle Head Customs Officer B
@@ -232,6 +241,7 @@ elements
 79 Which is part of 7+1 dataset? Delivery slip Consignee address Booking ID Sorting code B
 Page 8 of 46
 
+=== PAGE 9 ===
 What does inward accountable item require before
 80 Fee payment only Signature receipt Weight check only Customs clearance B
 delivery?
@@ -250,6 +260,7 @@ addressee
 89 Demurrage for Poste Restante applies after? Arrival date Booking date Dispatch date Customs date A
 Page 9 of 46
 
+=== PAGE 10 ===
 When can delivery address of an international item
 90 Before booking After booking During transit Never after booking D
 be changed?
@@ -274,6 +285,7 @@ months? TPS/Parcel
 99 Complaint period for EMS is? 2 months 3 months 4 months 6 months C
 Page 10 of 46
 
+=== PAGE 11 ===
 100 When does complaint period start? Date of dispatch Date of booking Date of delivery Date of sorting B
 101 Which instruction applies for compensation cases? 2020 order 2021 order 2022 order 2023 order C
 All departmental
@@ -290,6 +302,7 @@ dimensions
 109 Complaint for parcel can be filed within? 3 months 4 months 6 months 1 year C
 Page 11 of 46
 
+=== PAGE 12 ===
 110 Complaint for EMS must be filed within? 6 months 5 months 4 months 3 months C
 Weight &
 111 ITPS follows which conditions? Customs only Address rules Insurance rules B
@@ -314,6 +327,7 @@ Written request with
 fee
 Page 12 of 46
 
+=== PAGE 13 ===
 Domestic mail
 120 Redirection fee is equivalent to what? International tariff EMS charges Parcel rate C
 charges
@@ -334,6 +348,7 @@ dimensions
 129 What must sender ensure before sending? Proper packing No prohibited items Correct address All of these B
 Page 13 of 46
 
+=== PAGE 14 ===
 130 Can prohibited items be returned? Yes always Only if not seized Never returned Only on request B
 131 Who can request redirection? Sender only Addressee Postmaster Customs officer B
 132 Redirection applies within which country? Foreign country India only Any country UPU countries B
@@ -354,6 +369,7 @@ What must the customer submit for third-party Insurance policy
 insured items? copy
 Page 14 of 46
 
+=== PAGE 15 ===
 140 When should the insurance copy be presented? At delivery time After loss At booking time During transit C
 Compensation
 141 What may DoP provide after loss and investigation? Refund Replacement Loss certificate C
@@ -382,6 +398,7 @@ What must the customer submit for third-party Insurance policy
 insured items? copy
 Page 15 of 46
 
+=== PAGE 16 ===
 150 When should the insurance copy be presented? At delivery time After loss At booking time During transit C
 Compensation
 151 What may DoP provide after loss and investigation? Refund Replacement Loss certificate C
@@ -410,6 +427,7 @@ What is the additional 50 gms tariff for Great
 Britain?
 Page 16 of 46
 
+=== PAGE 17 ===
 What is the maximum weight limit for ITPS to
 160 1 kg 2 kg 3 kg 5 kg B
 France?
@@ -426,6 +444,7 @@ Registered/Insured/ITPS/Parcel?
 169 Compensation is processed if article is? Delivered Returned Lost or not delivered Delayed only C
 Page 17 of 46
 
+=== PAGE 18 ===
 Divisional
 170 Who pays compensation in booking office cases? Postman Customer Airline B
 Superintendent
@@ -442,6 +461,7 @@ paid
 179 Which code is used for EMS compensation? GL code ITPS code Parcel code Registered code A
 Page 18 of 46
 
+=== PAGE 19 ===
 180 Who sanctions compensation amount? Postman Customer Head of office Customs officer C
 Senior
 181 Full powers for compensation given to whom? Clerk Postman Customer C
@@ -468,6 +488,7 @@ Foreign postal articles are broadly divided into how
 many categories?
 Page 19 of 46
 
+=== PAGE 20 ===
 Which are the two categories of foreign postal Letter post and Registered and
 190 EMS and Parcel Air and Surface B
 articles? Parcel post Unregistered
@@ -490,6 +511,7 @@ agreements
 199 Money orders exchange is governed by? UPU only Bilateral agreements Domestic rules EMS rules B
 Page 20 of 46
 
+=== PAGE 21 ===
 Bhutan Bangladesh
 200 Special arrangements exist with which countries? USA UK China D
 Nepal
@@ -512,6 +534,7 @@ Where are postage rates for foreign letter post
 given?
 Page 21 of 46
 
+=== PAGE 22 ===
 Surface charge plus
 210 What does postage for foreign article consist of? Only surface charge Only air charge Only registration fee C
 additional charges
@@ -538,6 +561,7 @@ Cotton or wood
 shavings
 Page 22 of 46
 
+=== PAGE 23 ===
 Leak-proof
 220 Liquids should be packed in? Open containers Paper bags Cloth covers B
 containers
@@ -570,6 +594,7 @@ Domestic inland
 rules also
 Page 23 of 46
 
+=== PAGE 24 ===
 Articles other than letters should be packed to Protection and easy
 230 Only safety Only appearance Low cost C
 ensure? verification
@@ -598,6 +623,7 @@ edges?
 239 Can panel have coloured border? Yes always Only red colour No Only blue C
 Page 24 of 46
 
+=== PAGE 25 ===
 Transparent Open panel
 240 Which envelopes are not admitted in foreign post? Single panel All of these D
 envelopes envelopes
@@ -622,6 +648,7 @@ address
 249 Where should postage stamp be affixed? Bottom left Center Top right corner Back side C
 Page 25 of 46
 
+=== PAGE 26 ===
 What is the reserved area for stamp (approx
 250 20 mm 30 mm 40 mm 50 mm C
 height)?
@@ -642,6 +669,7 @@ What is minimum number of packets for cash
 prepayment in big cities?
 Page 26 of 46
 
+=== PAGE 27 ===
 What is minimum number of packets for small
 260 100 150 200 250 D
 towns?
@@ -668,6 +696,7 @@ postage stamps
 269 If posted in Indian port which stamps are used? Foreign stamps Indian stamps No stamps required EMS labels B
 Page 27 of 46
 
+=== PAGE 28 ===
 If posted on high seas stamps of which country are
 270 India only Destination country Vessel’s country Any country C
 used?
@@ -692,6 +721,7 @@ registered articles?
 279 How are withdrawal requests normally forwarded? By air By surface By EMS By courier B
 Page 28 of 46
 
+=== PAGE 29 ===
 280 If sender wants air forwarding what is required? Free service Extra air surcharge Customs fee No charge B
 281 Telegraph charges are based on? Weight Distance Fifteen-word basis Flat rate C
 If satisfied with
@@ -712,6 +742,7 @@ modifications
 289 What is required for delivery at office of exchange? Fee only ID proof Receipt only Customs form B
 Page 29 of 46
 
+=== PAGE 30 ===
 290 After how many days warehousing charges start? 5 days 7 days 8th day 10 days C
 Refuses or does not
 291 An article is undeliverable if addressee? Accepts it Changes address Is present B
@@ -742,6 +773,7 @@ Treated as
 insufficient postage
 Page 30 of 46
 
+=== PAGE 31 ===
 300 Tax for insufficient postage is? Double amount Equal amount Half amount No tax B
 When redirected by
 301 When is additional charge applied? Always Only for EMS When surface mail C
@@ -770,6 +802,7 @@ Free after removing
 air label
 Page 31 of 46
 
+=== PAGE 32 ===
 What must be done before surface redirection of air
 310 Add label Remove air label Add surcharge Stamp again B
 mail?
@@ -792,6 +825,7 @@ rules
 319 Deficient postage on redirected mail is recovered? At booking At dispatch At delivery Not recovered C
 Page 32 of 46
 
+=== PAGE 33 ===
 Country of origin or
 320 Undeliverable correspondence is returned to? Sender only Customs office Sorting office B
 sender
@@ -818,6 +852,7 @@ Immediately or within
 prescribed time
 Page 33 of 46
 
+=== PAGE 34 ===
 330 Internal undelivered items are returned if? Always On request only Conditions satisfied Customs permits C
 Private
 331 Official postal articles follow rules of? EMS only Customs only Parcel only A
@@ -844,6 +879,7 @@ sender details
 339 The green label is used for articles valued up to? ₹ 2,000 ₹ 3,000 ₹ 3,400 ₹ 5,000 C
 Page 34 of 46
 
+=== PAGE 35 ===
 340 Which forms are used for higher value articles? C-1 only C-2 and CP-3 CN22 only CN23 only B
 341 Insured letters must be accompanied by? C-1 only C-2/CP-3 forms No form Invoice only B
 342 Where can detailed declaration forms be placed? Only outside Only inside Inside or attached Both B and C D
@@ -864,6 +900,7 @@ Exchange Control
 Act
 Page 35 of 46
 
+=== PAGE 36 ===
 Surface mail
 350 Airmail articles should follow rules of? Parcel post EMS only Customs only B
 category
@@ -888,6 +925,7 @@ language language
 359 What is recommended for airmail marking? Handwritten note Official label use No marking Sticker only B
 Page 36 of 46
 
+=== PAGE 37 ===
 360 Unpaid airmail articles with sender address are? Destroyed Returned to sender Delivered free Sent to customs B
 Reposting after
 361 Returned articles are for? Cancellation Storage Disposal B
@@ -914,6 +952,7 @@ surface article
 369 Aerogrammes are treated as? Parcels Letters EMS items Printed papers B
 Page 37 of 46
 
+=== PAGE 38 ===
 For other articles minimum surcharge required for
 370 50% 60% 75% 80% C
 air?
@@ -936,6 +975,7 @@ registration
 379 Address composed of initials can be? Registered Not registered Converted to EMS Forwarded B
 Page 38 of 46
 
+=== PAGE 39 ===
 Items except
 380 Copying ink pencil can be used on? All items Only parcels transparent panel Only EMS C
 envelopes
@@ -960,6 +1000,7 @@ Destination country
 rules
 Page 39 of 46
 
+=== PAGE 40 ===
 Registered airmail
 390 Perishable biological substances are accepted as? Ordinary mail Parcel only EMS only C
 items
@@ -984,6 +1025,7 @@ tests
 399 If dry ice is used outer packaging must? Be sealed airtight Allow CO2 release Be waterproof Be metal B
 Page 40 of 46
 
+=== PAGE 41 ===
 400 What shape is the label for infectious substances? Circular Square Diamond Rectangular C
 401 What is the size of the infectious substance label? 5x5 cm or 10x10 cm 3x3 cm 8x8 cm 15x15 cm A
 402 What colour combination is used for the label? Red on white Black on white Blue on white Green on white B
@@ -1006,6 +1048,7 @@ Be sealed and
 pressure-resistant
 Page 41 of 46
 
+=== PAGE 42 ===
 Declared value or 30 Declared value or 30
 410 Compensation for loss of a Registered international item is? Fixed 30 SDR only Only postage paid B
 SDR whichever is higher SDR whichever is less
@@ -1034,6 +1077,7 @@ Limits applicable in case
 of loss
 Page 42 of 46
 
+=== PAGE 43 ===
 420 For International Parcel loss compensation also includes? Customs duty Insurance amount Postage paid Handling charges C
 Declared value or 130
 421 Compensation for EMS Merchandise includes? Only SDR value SDR whichever is less Only declared value Only postage B
@@ -1056,6 +1100,7 @@ exceed? limits
 429 If postage is insufficiently prepaid amount charged is? Double prepaid rate Double deficiency Half deficiency Fixed fee B
 Page 43 of 46
 
+=== PAGE 44 ===
 Demurrage charges for international air parcel start from
 430 5th day 7th day 8th day 10th day C
 which day?
@@ -1072,6 +1117,7 @@ is?
 439 Demurrage is collected from? Sender Addressee Post office Customs B
 Page 44 of 46
 
+=== PAGE 45 ===
 440 Custom clearance fee is recoverable from? Sender Addressee Post office Customs officer B
 After levying customs
 441 Custom clearance fee applies when? Before booking After delivery During transit C
@@ -1090,6 +1136,7 @@ is charged?
 449 Insurance fee for EMS up to ₹200 is? ₹ 5 ₹ 10 ₹ 15 ₹ 20 B
 Page 45 of 46
 
+=== PAGE 46 ===
 450 For EMS additional ₹100 or part thereof is? ₹ 5 ₹ 6 ₹ 8 ₹ 10 B
 451 Insurance fee is charged in addition to? Customs duty Postage Demurrage Handling charges B
 452 For EMS base insurance value slab is? ₹ 100 ₹ 200 ₹ 300 ₹ 500 B

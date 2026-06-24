@@ -1,8 +1,11 @@
+
+=== PAGE 1 ===
 POST OFFICE
 SAVINGS BANK MANUAL
 (VOLUME - II)
 Compilation of POSB Manual Vol‐II 31 Post Office Savings Certificates‐General
 
+=== PAGE 2 ===
 Chapter-1
 POST OFFICE SAVINGS CERTIFICATES-GENREL
 The rules in this Chapter apply mutatis mutandis to :-
@@ -42,6 +45,7 @@ Certificates (First Issue) Rules, 1965, National Savings Certificates (Fourth Is
 1970, National Savings Certificates (V Issue) Rules, 1973, National Savings Certificates (VI
 Compilation of POSB Manual Vol‐II 32 Post Office Savings Certificates‐General
 
+=== PAGE 3 ===
 & VII Issue) Rules, 1981, Social Security Certificates Rules, 1982, 12-Year NSAC Rules
 1976, 5-Year National Development Bonds, 1977, Indira Vikas Patra Rules, 1986, Kisan
 Vikas Patra Rules, 1988 and National Savings Certificates (VIII Issue) Rules, 1989.
@@ -75,6 +79,7 @@ last quarter. on hand Required Difference Between columns 3 & 4
 1 2 3 4 5 6
 Compilation of POSB Manual Vol‐II 33 Post Office Savings Certificates‐General
 
+=== PAGE 4 ===
 In order to avoid wastage of certificates and also consequent work involved in their destruction
 every time a change in series takes place, care must be taken to see that excessive stocks are
 not held by Post Office. If for any reason, extra supply is found necessary, timely action should be
@@ -107,6 +112,7 @@ bareminimum requirement. The Heads of Circles may withdraw stock of Savings Cert
 from EDSOs and Single Handed Post Offices where there is no sale or at their discretion.
 Compilation of POSB Manual Vol‐II 34 Post Office Savings Certificates‐General
 
+=== PAGE 5 ===
 The work relating to the stock and supply of Savings Certificates etc. was earlier done by the
 Postal Stores Depots in each circle. With effect from 1-3-1987, the work of stocking and supply of
 certificates was transferred from the Postal Stores Depot to the Circle Stamp Depot. The
@@ -143,6 +149,7 @@ Designation……………….…….
 Circle Stamp Depot……………..
 Compilation of POSB Manual Vol‐II 35 Post Office Savings Certificates‐General
 
+=== PAGE 6 ===
 CUSTODY OF CERTIFICATES
 4(1) Certificate, not actually required for issue to the public must be kept in the custody of the
 Postmaster.He will issue certificates to the counter Assistant for issue as soon as an
@@ -170,6 +177,7 @@ date in the registers in the column provided for the purpose in token of having 
 check.
 Compilation of POSB Manual Vol‐II 36 Post Office Savings Certificates‐General
 
+=== PAGE 7 ===
 SPECIMEN OF FORM
 NC-12
 Denomination Rs…………….........................................…
@@ -208,6 +216,7 @@ statement in token of having carried out the check and keep the statement in sep
 guard file for each SO. These statements will be preserved for a period of 3 years.
 Compilation of POSB Manual Vol‐II 37 Post Office Savings Certificates‐General
 
+=== PAGE 8 ===
 SPECIMEN OF FORM
 NC-12(a)
 DEPARTMENT OF POSTS
@@ -246,6 +255,7 @@ Before destroying the certificates it should be ensured that none of the unissue
 is missing.
 Compilation of POSB Manual Vol‐II 38 Post Office Savings Certificates‐General
 
+=== PAGE 9 ===
 (ii) The amount realized by sale may be credited to Government under the head
 "unclassified receipts".
 (iii) A suitable note of destruction of the certificates may be made in the respective stock
@@ -283,6 +293,7 @@ No. denomination denomination
 Note :- For joint certificates in the series, reasonable number may be found within this total limit.
 Compilation of POSB Manual Vol‐II 39 Post Office Savings Certificates‐General
 
+=== PAGE 10 ===
 YEARLY LISTS OF UNSOLD CERTIFICATES
 7(1) A statement in manuscript giving the total number along with the first and last serial numbers
 ofcertificates of each denomination and of each different series remaining unsold on 31st
@@ -318,6 +329,7 @@ not already destroyed, with its authority for payment which will show the amount
 principal and interest. On receipt of this authority, payment will be made to the holder or his
 Compilation of POSB Manual Vol‐II 40 Post Office Savings Certificates‐General
 
+=== PAGE 11 ===
 agent or messenger in the manner laid down in Rules 23, 27, 28 and 50.
 (4) The Postal Accounts Offices will furnish the yearly list referred to in para (1) above
 containing particulars of the unclaimed Savings Certificates due for destruction at the end of
@@ -352,6 +364,7 @@ it is drawn should be indicated in the application for purchase.
 APPLICATION ON BEHALF OF MINORS
 Compilation of POSB Manual Vol‐II 41 Post Office Savings Certificates‐General
 
+=== PAGE 12 ===
 10(1) When an application is received for the purchase of a certificate on behalf of a minor, the
 certificateshould be issued in the name of the minor. The word 'Minor' and the date of birth
 should be added after the entry of the name in the certificate. The application should be
@@ -387,6 +400,7 @@ credit to the appropriate head under Post Office Certificates.
 (3) Payment by cheque :-
 Compilation of POSB Manual Vol‐II 42 Post Office Savings Certificates‐General
 
+=== PAGE 13 ===
 (i) Payment may be made for purchase of certificate(s) by crossed or open local cheque
 drawn. The cheque should be drawn in favour of the Postmaster to whom the
 application is presented. The cheque drawn in favour of the Postmaster by the applicant
@@ -429,6 +443,7 @@ where payment for Certificate is made by cheque, pay order or demand draft, the 
 issue of such Certificate will be the date of encashment of the cheque. The date of
 Compilation of POSB Manual Vol‐II 43 Post Office Savings Certificates‐General
 
+=== PAGE 14 ===
 encashment would mean the date on which the proceeds of the cheque, etc. are
 credited into the Government account. The procedure prescribed for clearance of SB
 cheques should be adopted mutatis mutandis for clearance of cheques in payment for
@@ -468,6 +483,7 @@ Purchase of NSCs Remittance to Head Office
 (.......Issue)
 Compilation of POSB Manual Vol‐II 44 Post Office Savings Certificates‐General
 
+=== PAGE 15 ===
 SUB OFFICE SUMMARY
 and the amount shown in red ink against the office in the remarks column will be cleared
 with corresponding adjustment in the balance at the bottom of the Summary on the day.
@@ -503,6 +519,7 @@ aggregate value of the proceeds of the matured certificate. If certificate of th
 denomination cannot be issued to cover the full matured value of the certificate, the
 Compilation of POSB Manual Vol‐II 45 Post Office Savings Certificates‐General
 
+=== PAGE 16 ===
 residual amount will be paid in cash to the investor. Where reinvestment is desired at a
 post office other than the office of issue of the certificate and no identity slip is produced,
 the particulars of the certificate (and not the certificate) along with a specimen signature
@@ -536,6 +553,7 @@ correctly filled in or scored out if not relevant to the case;
 (f) The maximum limit of holding wherever prescribed in the Rules is noted in the space
 Compilation of POSB Manual Vol‐II 46 Post Office Savings Certificates‐General
 
+=== PAGE 17 ===
 provided for the purpose.
 (g) The investor has correctly indicated whether he requires an identity slip or not. If he
 wants the identity slip and the certificates are being purchased through an authorised
@@ -569,6 +587,7 @@ except in the following cases where date of issue will be as shown against each:
 (a) In case of cheques, drafts, pay orders etc. the date of encashment of the instrument.
 Compilation of POSB Manual Vol‐II 47 Post Office Savings Certificates‐General
 
+=== PAGE 18 ===
 (b) By surrender of a matured certificate, the date of presentation of certificate duly
 discharged.
 (c) By Money Order remittance from the field the date of issue of the M.O. from the field
@@ -605,6 +624,7 @@ letter, the certificate should be delivered to the agent or messenger on his sig
 receipt on the application in the space provided for the purpose.
 Compilation of POSB Manual Vol‐II 48 Post Office Savings Certificates‐General
 
+=== PAGE 19 ===
 Note :-The affixing of the date and oblong stamp with legible impression on the applicationfor
 purchase and savings certificates may be got done by the Postmaster in his presence.
 (5) If payment for the purchase of a certificate is made by means of a cheque, pay order or
@@ -647,6 +667,7 @@ the continuity of the serial Nos. of the receipt issued. Receipt Books in tripli
 in BO. The duplicate copy will be submitted to the Accounts Office along with the application
 Compilation of POSB Manual Vol‐II 49 Post Office Savings Certificates‐General
 
+=== PAGE 20 ===
 duly entered at the back of the daily account. The Account Office will see that the receipt
 has been correctly prepared in accordance with the particulars viz., the name of the
 investor, and the amount tendered for purchase of certificate noted on the application for
@@ -686,6 +707,7 @@ Description of Sl. No. of Number of
 series Certificates Denomination Certificates(s) Office of Issue
 Compilation of POSB Manual Vol‐II 50 Post Office Savings Certificates‐General
 
+=== PAGE 21 ===
 Details of Post Office Savings Certificates
 15. DELETED.
 SALE OF CERTIFICATES INDEPENDENTLY BY SELECTED BRANCH POST OFFICES
@@ -720,6 +742,7 @@ Postmaster concerned. Intimation of cancellation of agencies must always be sent
 Head Post Office concerned and to the post offices with which the agent is attached.
 Compilation of POSB Manual Vol‐II 51 Post Office Savings Certificates‐General
 
+=== PAGE 22 ===
 (2) Scope of the Agency:- The agency at present is confined to canvass for the sale of Kisan
 Vikas Patras,National Savings Certificate (VIII-Issue), deposits in Time Deposit Accounts,
 Monthly Income Scheme Accounts and Sr. Citizen Savings Scheme-2004 Accounts. It may
@@ -760,6 +783,7 @@ agent.
 the partially used and unused receipt books forthwith to the post office concerned. Non
 Compilation of POSB Manual Vol‐II 52 Post Office Savings Certificates‐General
 
+=== PAGE 23 ===
 compliance of this rule by the authorized agent by the date fixed by the Appointing
 Authority in the order terminating the agency shall be reported to the Appointing
 Authority by the post office.
@@ -798,6 +822,7 @@ can be used both for cash transactions as well as for crossed cheque transaction
 receipt books for crossed cheque are exhausted with the agent.
 Compilation of POSB Manual Vol‐II 53 Post Office Savings Certificates‐General
 
+=== PAGE 24 ===
 (vi) The agents will be given the choice to select the denominations of receipt books, and
 how many of each denomination they would like to have, subject to the condition that
 the overall maximum limit prescribed is not exceeded.
@@ -834,6 +859,7 @@ he is attached, an application for purchase duly signed by the purchaser togethe
 the issue price and the receipt book containing the counterfoil of the receipt the foil of
 Compilation of POSB Manual Vol‐II 54 Post Office Savings Certificates‐General
 
+=== PAGE 25 ===
 which was handed over to the investor.
 (ii) The post office will verify the identity of the agent by reference to the specimen signature
 in the Certificate of Authority on record in the post office or one available with the agent,
@@ -874,6 +900,7 @@ signed on the back by the investor. The depositor/investor will write on the app
 deposit/certificates is being reinvested through the agent.............. ( name of agent and C.A.
 Compilation of POSB Manual Vol‐II 55 Post Office Savings Certificates‐General
 
+=== PAGE 26 ===
 Number). The agent will submit the documents at the post office. Since handling of cash is
 not involved in such cases, the agent will issue receipt of the documents from the cheque
 receipt book with suitable remark and hand it over to the investor as per normal procedure.
@@ -915,6 +942,7 @@ paper with postage stamp of Re. 1/- duly affixed which will be defaced by the da
 post office.
 Compilation of POSB Manual Vol‐II 56 Post Office Savings Certificates‐General
 
+=== PAGE 27 ===
 (16) Facilities to be provided to agents by the Post Office :- The Postmaster should fix
 separate businesshours for agents after close of the business hours of Savings Bank so
 that the agents can come and transact their business during these hours. The agents
@@ -949,6 +977,7 @@ Note 5 :-The form of receipt ACG-17 should be supplied to the agents for their u
 PROCEDURE IN HEAD OFFICES
 Compilation of POSB Manual Vol‐II 57 Post Office Savings Certificates‐General
 
+=== PAGE 28 ===
 (a) When any certificate is sold through an agent, the application for purchase is accompanied
 by the required amount either in cash or by cheque. The following entries will be made at
 the top of the application for purchase under the signature of the agent.
@@ -987,6 +1016,7 @@ cheques to the HO for their realisation alongwith receipt ACG-17. The sub office
 dealing with the bank directly or branch offices in direct account will send the cheques and
 Compilation of POSB Manual Vol‐II 58 Post Office Savings Certificates‐General
 
+=== PAGE 29 ===
 receipt ACG-17 to the head offices for their realisation. After the cheques received from sub
 offices are realised and accounted for, the intimation of the date of realisation of the
 cheques and their accounting in the HO and the receipt ACG-17 bearing "pay order" of the
@@ -1029,6 +1059,7 @@ each scheme. There are three agency systems at present with which the post offic
 dealing viz. (i) SAS Agents (ii) MPKBY Agents and (iii) PRSG Leaders. For the purpose of
 Compilation of POSB Manual Vol‐II 59 Post Office Savings Certificates‐General
 
+=== PAGE 30 ===
 posting the figures of payment of commission to agents in the cash book of the HO and
 other account records, the figures from various schedules will be consolidated agency wise
 and posted in the cash book etc. Thus only these entries will be made in cash book and
@@ -1064,6 +1095,7 @@ PROCEDURE IN SUB AND BRANCH OFFICES
 in para 1(1) and (2) above will be followed and the receipts ACG-17 attached to the list of
 Compilation of POSB Manual Vol‐II 60 Post Office Savings Certificates‐General
 
+=== PAGE 31 ===
 commission paid to agents will be sent to the Head/Account Office in support of the charge.
 The agent will write his name and Authority Number below the signature on the receipt
 ACG-17. The list will be prepared in the form given below in duplicate scheme-wise
@@ -1104,6 +1136,7 @@ cheques at the sub/branch offices in order to keep the records of receipts ACG-1
 payment of commission to agents against these receipts. The serial number of the register
 Compilation of POSB Manual Vol‐II 61 Post Office Savings Certificates‐General
 
+=== PAGE 32 ===
 will run on annual basis from April to March each year. A single register for all the SB/SC
 schemes for various agents will be maintained in the Sub/Branch Offices.
 SPECIMEN OF FORM
@@ -1144,6 +1177,7 @@ will be saved.
 (ii) The register for keeping accounts of sales of certificates for each authorised agent (NC-49)
 Compilation of POSB Manual Vol‐II 62 Post Office Savings Certificates‐General
 
+=== PAGE 33 ===
 series wise and denomination wise in the HO will not be maintained.
 (24) A separate issue Journal for savings certificates sold through agents in sub offices and
 Head offices in form NC-47 and NC-48 respectively will not be prepared. Now all the
@@ -1180,6 +1214,7 @@ purchase of the old series: - “New Series of certificatesissued from..........
 of application for this series is.............." A fresh serial number should be given to application
 Compilation of POSB Manual Vol‐II 63 Post Office Savings Certificates‐General
 
+=== PAGE 34 ===
 for purchase received thereafter. A suitable remark about the date of introduction of the new
 series should also be made in the stock Register.
 DISPOSAL OF APPLICATIONS RECEIVED AT BRANC OFFICES
@@ -1216,6 +1251,7 @@ distinctly and that the index letter and No. prefixed to the serial No. are inva
 without these it will be difficult for Postal Accounts Office to write up their records correctly.
 Compilation of POSB Manual Vol‐II 64 Post Office Savings Certificates‐General
 
+=== PAGE 35 ===
 (ii) In HOs and SOs where the counter work is done by an Assistant, the Postmaster or
 Supervising Officer, who holds the stock of certificates, should check and initial the Journal of
 certificates issued daily in order to ensure that the value of every certificate taken out of stock
@@ -1251,6 +1287,7 @@ Account Office
 Note 5 :-In S.Os. for each day on which certificates are issued, daily journals will be preparedin
 Compilation of POSB Manual Vol‐II 65 Post Office Savings Certificates‐General
 
+=== PAGE 36 ===
 triplicates and the second sheet of the triplicate form signed by the S.P.M. cut off
 immediatelybelow the total for the day and sent to the H.O. entered on reverse of the
 daily account in the placefor remarks. The original copies of the journals of certificates
@@ -1278,6 +1315,7 @@ DEPARTMENT OF POSTS
 S.O. Journal of Post Office National Savings Certificates (……..issue)
 Compilation of POSB Manual Vol‐II 66 Post Office Savings Certificates‐General
 
+=== PAGE 37 ===
 Issued on …………………………...........................................……………...
 ( A separate sheet to be used for each denomination)
 Entry No. I in Date of issue No. of Serial No. of Name of Issue price Remarks 9
@@ -1315,6 +1353,7 @@ and if the application has been received through an agent or messenger he will c
 specimen signature of the purchaser furnished in the application form and firmly paste it on
 Compilation of POSB Manual Vol‐II 67 Post Office Savings Certificates‐General
 
+=== PAGE 38 ===
 the back of the form of the identity slip in the space provided for the purpose. The marks of
 identification if furnished by the purchaser will also be noted in the proper place in the
 identity slip. The Postmaster will then verify the entries in the Identity slip and its counterfoil,
@@ -1357,6 +1396,7 @@ the identity slip and the application for purchase.
 Note 1:- Whenever an identity slip is to be issued to the holder of a certificate it should not be
 Compilation of POSB Manual Vol‐II 68 Post Office Savings Certificates‐General
 
+=== PAGE 39 ===
 prepared tillthe actual time of the delivery of the certificate to the purchaser so that the
 risk of the loss of the identity slip in the office is avoided.
 Note 2:- Under the existing rules the savings certificates accompanied by Identity slip can be
@@ -1397,6 +1437,7 @@ in the application or the identity slip, corresponds with the entries on the cer
 from Post Offices in the Postmaster General's Circulars;
 Compilation of POSB Manual Vol‐II 69 Post Office Savings Certificates‐General
 
+=== PAGE 40 ===
 (d) That the certificate has not been attached by a Court of law;
 (e) That the identity slip if issued to the holder is surrendered, and it is in prescribed form. In
 case the identity slip is one on which the specimen signature of the holder is pasted, it
@@ -1435,6 +1476,7 @@ In case the signature of the holder below the endorsement does not agree with th
 payment will be made only after the holder has been identified and his signature has been
 Compilation of POSB Manual Vol‐II 70 Post Office Savings Certificates‐General
 
+=== PAGE 41 ===
 attested by the identifier (other than the agent or messenger of the holder) who is known to the
 post office or by anyone of the following indicated at items (i) to (v) below with whose signature
 and seal of office the post office is familiar or on production of any proof mentioned in item (vi)
@@ -1474,6 +1516,7 @@ cases,the first bank, will, in addition to the endorsement referred to above, fu
 furtherendorsement in the form of an authority to the latter bank for collection only.
 Compilation of POSB Manual Vol‐II 71 Post Office Savings Certificates‐General
 
+=== PAGE 42 ===
 Payment in suchcases would be made to the collecting bank in the same manner as for
 the agent bank.
 Note 3 :-Special care should be taken to identify the holder if payment is desired through a
@@ -1516,6 +1559,7 @@ will be allowed from the date of purchase of the certificate which constitutes t
 holding. If any interest has been paid on the excess or irregular holding, it should be
 Compilation of POSB Manual Vol‐II 72 Post Office Savings Certificates‐General
 
+=== PAGE 43 ===
 recovered from the holder forthwith and if the holder refused to refund the interest irregularly
 paid, this fact will be reported to the Head of the Circle for recovery from any money
 payable by the Government to the investor or as an arrear of land revenue. If the holder has
@@ -1554,6 +1598,7 @@ issued from………………..Post Office on……………..in respect of the 
 certificates…………..has/have been lost from my custody.
 Compilation of POSB Manual Vol‐II 73 Post Office Savings Certificates‐General
 
+=== PAGE 44 ===
 Station…………………..
 Date……………………. Signature of holder
 (b) The certificate can also be discharged at the office other than the office of registration,
@@ -1591,6 +1636,7 @@ ofinterest in such cases will be the date on which the certificate is actually d
 afterverification from the office of registration and not the date of submission of application by
 Compilation of POSB Manual Vol‐II 74 Post Office Savings Certificates‐General
 
+=== PAGE 45 ===
 theholder.
 (11) Issue of certificate of discharge:- If the holder of a certificate desires to have a certificate
 ofdischarge, the same should be granted to him on realising fees as prescribed in the
@@ -1624,6 +1670,7 @@ Postmaster should satisfy himself about the identity of the person claiming paym
 The relationship of the claimant should be noted below his signature.
 Compilation of POSB Manual Vol‐II 75 Post Office Savings Certificates‐General
 
+=== PAGE 46 ===
 (ii) After the minor has attained majority:- The payment will be made to him after the
 Postmasterhas, with reference to the date of birth as recorded on the application,
 satisfied himself that the ex-minor has attained the age of 18 years and that he is not a
@@ -1659,6 +1706,7 @@ entertained and payment should be made in normal course to the “either or surv
 whichever present the savings instrument i.e passbook or certificate unless there is stay from
 Compilation of POSB Manual Vol‐II 76 Post Office Savings Certificates‐General
 
+=== PAGE 47 ===
 any competent court..
 (D.G.Posts Letter No. 116-27/2008-SB dated 18.3.2009, SB order No.6/2009)
 ENCASHMENT OF CERTIFICATES AT BRANCH POST OFFICES
@@ -1696,6 +1744,7 @@ purchase against the entry of the certificate. The verified application will the
 registered post to the office from which it was received within 3 days.
 Compilation of POSB Manual Vol‐II 77 Post Office Savings Certificates‐General
 
+=== PAGE 48 ===
 D.G.Posts Instruction
 Checking of Post Office Savings Certificates with reference to the relevant records in post
 offices viz. Negative list, register of lost/stolen certificates before allowing their
@@ -1740,6 +1789,7 @@ Postmaster after consulting the Negative list or the Register of Within 24 hours
 lost/stolen certificates and after his satisfaction will send such receipt of the application in
 Compilation of POSB Manual Vol‐II 78 Post Office Savings Certificates‐General
 
+=== PAGE 49 ===
 applications with details received from the holder to the the Post Office.
 concerned Divisional Office.
 The concerned Divisional Office will forward the application to Within 48 hours of the
@@ -1779,6 +1829,7 @@ reconciliation work on priority and check whether returns are properly received 
 number of vouchers.
 Compilation of POSB Manual Vol‐II 79 Post Office Savings Certificates‐General
 
+=== PAGE 50 ===
 (2) In case the specimen signature of the holder does not agree with that on record in the post
 office of registration of the certificate and in the case of an illiterate holder where only thumb-
 impression will be available, the Postmaster of the office of registration will record a qualified
@@ -1816,6 +1867,7 @@ certificate was last registered.
 certificate, an intimation will be sent to the office of registration that the holder has not taken
 Compilation of POSB Manual Vol‐II 80 Post Office Savings Certificates‐General
 
+=== PAGE 51 ===
 payment. On receipt of such intimation in the office of registration a note of the cancellation
 of verification shall be made in the remarks column of the application against the entry
 relating to the certificate. The verified application will, however, be kept in a separate guard
@@ -1848,6 +1900,7 @@ No. of Savings Denomination Date of issue Date of last Name of Remarks
 Certificate transfer holder
 Compilation of POSB Manual Vol‐II 81 Post Office Savings Certificates‐General
 
+=== PAGE 52 ===
 HO* and paid at……….........……Head/Sub Post Office under………………..HO*………..on the
 ………20……..
 No……….. Date………………..
@@ -1884,6 +1937,7 @@ office of registration for verification.
 (ii) On receipt of the application at the office of registration, it should be examined in the light of
 Compilation of POSB Manual Vol‐II 82 Post Office Savings Certificates‐General
 
+=== PAGE 53 ===
 the instructions contained in Rule 23 above. If the specimen signature agrees and the
 particulars of the certificate are correct, the Postmaster shall endorse on the application
 itself "verified, pay to holder * Identity slip was/* was not issued" (* scored out which is not
@@ -1926,6 +1980,7 @@ in the application.
 (4) The following endorsement shall be made on the fresh certificate issued on partial
 Compilation of POSB Manual Vol‐II 83 Post Office Savings Certificates‐General
 
+=== PAGE 54 ===
 discharge of a "declaration in lieu".
 "Issue in lieu of declaration No.............Dated................ on partial discharge thereof. Not
 encashable without verification from the Office of issue".
@@ -1964,6 +2019,7 @@ certificates. The vouchers relating to annual/six monthly interest paid should b
 see that they are in order in all respects.
 Compilation of POSB Manual Vol‐II 84 Post Office Savings Certificates‐General
 
+=== PAGE 55 ===
 (3) Deleted.
 (4) In Head Offices, the discharged certificates along with the respective identity slips, if any,
 and vouchers on account of payment of annual/six monthly interest should remain in the custody
@@ -1994,6 +2050,7 @@ Entry No. Date of Serial No. of Date of Name of Amount of Amount of Remarks
 series) transfer of
 Compilation of POSB Manual Vol‐II 85 Post Office Savings Certificates‐General
 
+=== PAGE 56 ===
 certificate
 Rs. P. Rs. P.
 1 2 3 4 5 6 7 8
@@ -2025,6 +2082,7 @@ prescribed in sub para (1) above :-
 NOMINATION
 Compilation of POSB Manual Vol‐II 86 Post Office Savings Certificates‐General
 
+=== PAGE 57 ===
 35(1) Nomination of a successor by holder of a Single type certificate:- An individual holder
 (an adult only)of a single type certificate may nominate either at the time of purchase or later
 but before the date of maturity or extended date of maturity of the certificate, any person,
@@ -2067,6 +2125,7 @@ certificates and the relevant application for purchase under the dated signature
 Postmaster. In case nomination is to be registered in respect of some of the certificates only
 Compilation of POSB Manual Vol‐II 87 Post Office Savings Certificates‐General
 
+=== PAGE 58 ===
 the stamp will be affixed against the entry relating to these certificates. The
 acknowledgement portion of the application for nomination duly completed will be handed
 over to the holder or his agent or messenger.
@@ -2108,6 +2167,7 @@ on the relevant application for purchase under the dated signature of the Postma
 The acknowledgment portion of the application for the nomination duly completed will be
 Compilation of POSB Manual Vol‐II 88 Post Office Savings Certificates‐General
 
+=== PAGE 59 ===
 handed over to the holder or his agent or messenger.
 (ii) For writing numerical digits against the registration number, automatic numbering stamp
 should be used on certificate as well as on the relevant application for purchase.
@@ -2135,6 +2195,7 @@ of my /our death during the minority of the nominee(s).
 Sl. No. of Certificates Denomination Date of Issue Office of issue
 Compilation of POSB Manual Vol‐II 89 Post Office Savings Certificates‐General
 
+=== PAGE 60 ===
 Address:-
 (In case of illiterate holder(s)
 Father's name should be
@@ -2167,6 +2228,7 @@ Date Stamp of Post Office ignature of the Head/Sub
 Postmaster
 Compilation of POSB Manual Vol‐II 90 Post Office Savings Certificates‐General
 
+=== PAGE 61 ===
 SPECIMEN OF FORM
 NC-53
 DEARTMENT OF POSTS
@@ -2195,6 +2257,7 @@ Date of birth of nominee in case of
 Sl.No. Name of Nominee Full Address minor
 Compilation of POSB Manual Vol‐II 91 Post Office Savings Certificates‐General
 
+=== PAGE 62 ===
 As the nominee(s) ar serial No…………………….above is/are minor(s), I/We appoint
 Shri……………….. (name and full address) as the person to receive the sum due thereon in
 the event of my /our death during the minority of the nominee(s).
@@ -2223,6 +2286,7 @@ Signature of Head/Sub Postmaster
 ACKNOWLEDGMENT
 Compilation of POSB Manual Vol‐II 92 Post Office Savings Certificates‐General
 
+=== PAGE 63 ===
 To
 ……………………………….
 ……………………………….
@@ -2254,6 +2318,7 @@ cancellation,
 nominee (Date of birth Section 6 (3) of Government Postmaster variation,
 Compilation of POSB Manual Vol‐II 93 Post Office Savings Certificates‐General
 
+=== PAGE 64 ===
 Savings Certificate Act, 1959 transfer, issue of
 in case of minor in sanction
 nominee should be case of minor. Name to be for payment, date of
@@ -2292,6 +2357,7 @@ in theoffice of registration either direct or through the office to which transf
 Postmaster of the office of registration must satisfy himself that the certificate sought to be
 Compilation of POSB Manual Vol‐II 94 Post Office Savings Certificates‐General
 
+=== PAGE 65 ===
 transferred actually stands in the applicant's name and that the particulars of the certificate
 as well as serial Number and the date of the original application for purchase of the
 certificate have been correctly entered in the application for transfer. If the applicant is
@@ -2335,6 +2401,7 @@ transfer his certificate from one post office to another, he should mention in t
 form whether a nomination has already been made. The Postmaster while sending the
 Compilation of POSB Manual Vol‐II 95 Post Office Savings Certificates‐General
 
+=== PAGE 66 ===
 application to the new office will also send an extract from the register of nomination
 keeping a note of the fact of transfer on the original application for nomination and the
 register of nominations. In the receiving Post Office the same procedure will be followed as
@@ -2378,6 +2445,7 @@ above. On receipt back of the application of transfer from the office of registr
 holder will be requested to present the original certificate and the letter of authority
 Compilation of POSB Manual Vol‐II 96 Post Office Savings Certificates‐General
 
+=== PAGE 67 ===
 releasing the certificate issued by the pledgee. The transferee office will then make the
 following endorsement on the certificate “Retransferred to ………… (name of the holder)”.
 The letter of authority will be pasted to the application for transfer (NC-32). The
@@ -2401,6 +2469,7 @@ The Postmaster
 I/We…………………………………………..request that the undermentioned Certificate
 Compilation of POSB Manual Vol‐II 97 Post Office Savings Certificates‐General
 
+=== PAGE 68 ===
 (s) in my/our name/the name of minor(Name……………………………………………) which
 is/are registered in the books of your office may be transferred to the books of
 the…………………………………………….Post Office.
@@ -2437,6 +2506,7 @@ Signature ( or thumb impression, if illiterate) of holder/applicant
 TRANSFER OF CERTIFICATE FROM ONE HOLDER TO ANOTHER
 Compilation of POSB Manual Vol‐II 98 Post Office Savings Certificates‐General
 
+=== PAGE 69 ===
 38(1) A certificate may be transferred from one person to another after the expiry of one year
 from thedate of issue of the certificate on the holder making an application in the prescribed
 form (NC-34) at the office of registration. Transfer can be applied only once from date of
@@ -2469,6 +2539,7 @@ case of transfer, name of previous holder shall be rounded and name of new holde
 written under the dated signature of the authorized Postmaster along with his designation and
 Compilation of POSB Manual Vol‐II 99 Post Office Savings Certificates‐General
 
+=== PAGE 70 ===
 date stamp of the post office. The application for transfer shall be attached with the original
 application for purchase.
 (3) In case the holder of a certificate, who had made a nomination, transfers the certificate,
@@ -2506,6 +2577,7 @@ sought..........................…………………………………………
 ………………………………..............
 Compilation of POSB Manual Vol‐II 100 Post Office Savings Certificates‐General
 
+=== PAGE 71 ===
 2. Particulars of Savings Certificates/Duplicate Certificates
 Series and Sl. No. of
 Certificates Denomination Date of Issue
@@ -2542,6 +2614,7 @@ purchase.
 (2) A certificate purchased on behalf of a minor can be transferred as security only if the
 Compilation of POSB Manual Vol‐II 101 Post Office Savings Certificates‐General
 
+=== PAGE 72 ===
 purchaser of the certificate certifies that the minor is alive and the transfer is for the benefit
 of the minor.
 Note 1:- Tenders for contracts in any Department of Government will not be treated as
@@ -2585,6 +2658,7 @@ the same from the HO which will keep a watch over the return of the original one
 remarks "Cancelled. Fresh certificate No......... ..dated........... .issued in lieu" will be made
 Compilation of POSB Manual Vol‐II 102 Post Office Savings Certificates‐General
 
+=== PAGE 73 ===
 on the face of the original certificate.
 (6) Pledging or releasing of pledge constitutes a transfer for the purpose of charging fee where
 so prescribed in the rules governing the series.
@@ -2625,6 +2699,7 @@ are re-transferred or released to me/us, be deemed to be the holder of the certi
 also agreethat the certificate(s) shall be encashable by the pledgee when the security has been
 Compilation of POSB Manual Vol‐II 103 Post Office Savings Certificates‐General
 
+=== PAGE 74 ===
 forfeited.
 Particulars of Certificates/Duplicate Certificate(s)
 No. & date of Serial No. of Date of issue Name of office Registration Denomination
@@ -2660,6 +2735,7 @@ Signature of the transferee (Pledgee)
 Official designation of the officer
 Compilation of POSB Manual Vol‐II 104 Post Office Savings Certificates‐General
 
+=== PAGE 75 ===
 accepting the pledge on behalf
 of the pledgee (Stamp and Seal)
 Address……………………
@@ -2689,6 +2765,7 @@ the security (To be deleted if not applicable)
 DISPOSAL OF UNCLAIMED AND UNDELIVERABLE CERTIFICATES
 Compilation of POSB Manual Vol‐II 105 Post Office Savings Certificates‐General
 
+=== PAGE 76 ===
 40. When a certificate is unclaimed or remains undelivered at a H.O. or S.O. for any reason and
 all efforts to deliver the same to the holders have failed, the same will be sent by the H.O.
 for safe custody to the Postal Accounts Office alongwith the monthly returns. The H.O. or
@@ -2732,6 +2809,7 @@ slip.
 (2) (i) If the loss theft or destruction of a certificate takes place either before issue or after
 Compilation of POSB Manual Vol‐II 106 Post Office Savings Certificates‐General
 
+=== PAGE 77 ===
 issue but before delivery to the depositor, the serial number of the certificate(s) will be
 entered in the Head or Sub Office in the stock register as issued with appropriate
 remarks.
@@ -2775,6 +2853,7 @@ Office, the Divisional Supdt. should furnish an extract from this Register for t
 the new Sub Office.
 Compilation of POSB Manual Vol‐II 107 Post Office Savings Certificates‐General
 
+=== PAGE 78 ===
 (iii) The Register should be maintained by the Postmaster/Supervisor who should check that
 the certificates presented for encashment, transfer etc., are not those which have been reported
 as lost or stolen; otherwise action should be taken as laid down in Note below Sub- Rule (2) of
@@ -2815,6 +2894,7 @@ been responsible for the loss of the certificate and they should not be given he
 monetary responsibility.
 Compilation of POSB Manual Vol‐II 108 Post Office Savings Certificates‐General
 
+=== PAGE 79 ===
 (vi) In all such cases duplicate certificate will be issued without the payment of the
 prescribed in Sub-Rule (1) of Rule 43.
 (vii)In cases where Indemnity Bond cannot be obtained promptly, the duplicate certificate(s)
@@ -2855,6 +2935,7 @@ Post Office will be made on the application for purchase. A guard book shall be 
 for the purpose of keeping the Indemnity bonds which shall be preserved in the personal
 Compilation of POSB Manual Vol‐II 109 Post Office Savings Certificates‐General
 
+=== PAGE 80 ===
 custody of the Head Postmaster for the period specified in Appendix No. VII. He will also
 certify that the applicant is known to him or that he has been identified by a person known to
 the Post Office. In SOs, the application of the holder and the identity slip, if any, will be
@@ -2894,6 +2975,7 @@ If, payment is claimed at any other post office, the Postmaster of the office of
 registration will, on receipt of the application for verification, inform, the Postmaster of
 Compilation of POSB Manual Vol‐II 110 Post Office Savings Certificates‐General
 
+=== PAGE 81 ===
 the office from which the application was received that the certificate had been reported
 as lost/stolen/destroyed and ask that office to make an immediate report to the police
 and the Head of the Circle. This information will be given by letter, if the office at which
@@ -2936,6 +3018,7 @@ case of lose of certificate(s) from the custody of an officer of the State Gover
 as a pledgee, Indemnity Bond will be got executed without any approved sureties. Stamp
 Compilation of POSB Manual Vol‐II 111 Post Office Savings Certificates‐General
 
+=== PAGE 82 ===
 duty can also be exempted with prior approval of the State Government. In cases of loss of
 certificate(s) from the custody of Panchayat, execution of Indemnity Bond is necessary.
 (6) (i) In case where a certificate held by a District Savings Officer/ Regional Director of
@@ -2970,6 +3053,7 @@ competent to issue Duplicate Certificates pertaining to post offices under its j
 including HPO.
 Compilation of POSB Manual Vol‐II 112 Post Office Savings Certificates‐General
 
+=== PAGE 83 ===
 (DG Posts Letter No. 77-2/83-SB dated 25.8.1984)
 (3) After the duplicate certificate(s) is/are issued, the Head Office will prepare separate issue
 Journals for the duplicate certificate(s) issued by it. Such Issue Journals should indicate,
@@ -3011,6 +3095,7 @@ authority which shall be pasted to the application for purchase.
 (8) A duplicate certificate will be treated as equivalent to the original certificate for all purposes
 Compilation of POSB Manual Vol‐II 113 Post Office Savings Certificates‐General
 
+=== PAGE 84 ===
 except that it is encashable at an office other than the office of registration only after prior
 verification by the office of registration. No identity slip shall be issued in respect of a
 duplicate certificate. If a declaration has been issued by the Director/Deputy Director of
@@ -3049,6 +3134,7 @@ DEPARTMENT OF POSTS
 PERSONAL BOND OF INDEMENITY
 Compilation of POSB Manual Vol‐II 114 Post Office Savings Certificates‐General
 
+=== PAGE 85 ===
 [To be executed by the Postal Official(s) responsible for the loss of certificate(s) at the
 time of issue of a Duplicate Certificate(s) in favour of the holder of National Savings
 Certificates]
@@ -3089,6 +3175,7 @@ his/their heirs, executors, administrators, representatives , shall and do from 
 all time hereafter well and sufficiently save, defend , keep harmless and indemnified the
 Compilation of POSB Manual Vol‐II 115 Post Office Savings Certificates‐General
 
+=== PAGE 86 ===
 President , his successors and assigns and officers and servants of the Government and each
 and every of them from and against all claims made by any person whatsoever and all manner of
 action and actions, suit and suits and other legal proceedings, costs , charges, damages and
@@ -3125,6 +3212,7 @@ in the presence of_________________
 2.______________________________
 Compilation of POSB Manual Vol‐II 116 Post Office Savings Certificates‐General
 
+=== PAGE 87 ===
 ACCEPTED
 ……………………………………………………..
 *(Signature and designation of the officer for and on behalf of the President of India)
@@ -3152,6 +3240,7 @@ information which is true to the best of my/our knowledge and belief :-
 (C) Date of issue :
 Compilation of POSB Manual Vol‐II 117 Post Office Savings Certificates‐General
 
+=== PAGE 88 ===
 (D) Denominations :
 (E) Name of the office of issue :
 (F) Type (Single/Joint-A/Joint-B):
@@ -3185,6 +3274,7 @@ full. (In Block Capitals)
 2. Serial No. of P.O. Certificate(s).
 Compilation of POSB Manual Vol‐II 118 Post Office Savings Certificates‐General
 
+=== PAGE 89 ===
 3. Denomination.
 4. Office of Issue.
 5. Date of Issue.
@@ -3219,6 +3309,7 @@ the………………………………and (B)……………………………�
 unto the President of India (hereinafter called the President ) in the sum of Rs. ………………
 Compilation of POSB Manual Vol‐II 119 Post Office Savings Certificates‐General
 
+=== PAGE 90 ===
 together with all costs, charges and damages as hereinafter mentioned, to be paid to the
 President, his certain attorneys, successors or assigns for which payment well and truly to be
 made we bind ourselves, our heirs, executors and administrators and representatives jointly
@@ -3263,6 +3354,7 @@ or whatsoever against or happen or be occasioned to the President, his successor
 any of the officers or servants of the Government for or on account of in respect of aforesaid
 Compilation of POSB Manual Vol‐II 120 Post Office Savings Certificates‐General
 
+=== PAGE 91 ===
 Certificates (s) being issued. THEN the above written bond shall be void and of no effect
 otherwise the same shall be and remain in full force and virtue PROVIDED ALWAYS and it is
 hereby expressly declared and agreed by the said(A)…………………………and
@@ -3300,6 +3392,7 @@ Date…………………...................………..
 *Designation………….............…………
 Compilation of POSB Manual Vol‐II 121 Post Office Savings Certificates‐General
 
+=== PAGE 92 ===
 For and on behalf of the President of India
 *Under clause (i) of item 4 of Part XXIII of the Government of India in the Ministry of Law
 Notification No.GSR 585 dated 1.2.1966, Postmaster (Gazetted)/Senior Supdt. of Post Offices/
@@ -3336,6 +3429,7 @@ Postmaster ………………………………..Head Post Office……………
 aforesaid certificate (s) and identity slip (s) have not been transferred ,sold, pledged or deposited
 Compilation of POSB Manual Vol‐II 122 Post Office Savings Certificates‐General
 
+=== PAGE 93 ===
 or otherwise parted with by way of security or otherwise; and
 Whereas the said (A) …………………………….declares that he/they is /are solely entitled to
 receive the money due on the above certificates and has/have applied for the issue of a Duplicate
@@ -3378,6 +3472,7 @@ above-named (A).….……………in the
 presence of (Two witnesses to sign
 Compilation of POSB Manual Vol‐II 123 Post Office Savings Certificates‐General
 
+=== PAGE 94 ===
 here)
 1. ……………………………………..
 2. ……………………………………..
@@ -3409,6 +3504,7 @@ Notification No. GSR 585 dated 1.2.1966, Postmaster (Gazetted)/Senior Supdt. of 
 Supdt. of Post Offices is competent to sign this bond for and on behalf of the President of India.
 Compilation of POSB Manual Vol‐II 124 Post Office Savings Certificates‐General
 
+=== PAGE 95 ===
 SPECIMEN OF FORM
 NC-61
 ISSUE OF DUPLICATE CERTIFICATES
@@ -3446,6 +3542,7 @@ whereas the Postmaster (Gazetted)_________________________________________/Head 
 the Postal Division has on behalf of the president acceded to the said application on condition of
 Compilation of POSB Manual Vol‐II 125 Post Office Savings Certificates‐General
 
+=== PAGE 96 ===
 the said
 (A)___________________________has agreed to execute the said bond with such condition as
 is hereunder written.
@@ -3486,6 +3583,7 @@ here)
 1. ……………………………………..
 Compilation of POSB Manual Vol‐II 126 Post Office Savings Certificates‐General
 
+=== PAGE 97 ===
 2. ……………………………………..
 ACCEPTED
 Station………………………………………….
@@ -3515,6 +3613,7 @@ Sl.No. Date of issue
 8 9 10 11 12 13
 Compilation of POSB Manual Vol‐II 127 Post Office Savings Certificates‐General
 
+=== PAGE 98 ===
 Register of certificates lost from the custody of the Post
 Office
 Sl.No. Name of post Name of Date of loss Particulars of Sl. No. of
@@ -3541,6 +3640,7 @@ executors and administrators and representatives firmly by these presents.
 *To be inserted where executed by more than one person.
 Compilation of POSB Manual Vol‐II 128 Post Office Savings Certificates‐General
 
+=== PAGE 99 ===
 Whereas on ……………………day of ……………19…..the said ………………………………..
 was/were entrusted with the custody of a National Savings Certificate(s) (-Issue)
 numbered………...........…..of the denomination of Rs…………………….(respectively) issued in
@@ -3582,6 +3682,7 @@ _________________ with and to the president, his successors or assigns that in t
 prosecution of any action, suit or other legal proceedings referred to in the foregoing clause for
 Compilation of POSB Manual Vol‐II 129 Post Office Savings Certificates‐General
 
+=== PAGE 100 ===
 indemnity or maintained in virtue thereof the President, his successors or assigns shall not be
 responsible or accountable to the said………………………………………his/ their heirs, executor,
 administrators and representatives for any act, omission or mistake in the defence or prosecution
@@ -3614,6 +3715,7 @@ Postmaster/ Senior Superintendent of post offices/ Superintendent of Post Office
 Note:-The above bond has been prescribed by the D.G. Posts vide his letter No.15-10/59-F/KW
 Compilation of POSB Manual Vol‐II 130 Post Office Savings Certificates‐General
 
+=== PAGE 101 ===
 dated6.9.1961 and further amended vide letter No. 27-1/74-SS dated 9.9.1974.
 ISSUE OF DUPLICATE CERTIFICATES
 BOND OF INDEMENITY
@@ -3652,6 +3754,7 @@ figures)…………..(in words)together with all costs as between attorney and 
 President, his successor or assigns or any of the officers and servants of the Government by
 Compilation of POSB Manual Vol‐II 131 Post Office Savings Certificates‐General
 
+=== PAGE 102 ===
 reason or consequent upon a Duplicate Certificate(s) of the aforesaid NSCs /KVPs being issued,
 and further if the obliger(s) his/ their heirs, executors, administrators, representatives , shall and
 do from time to time and at all time hereafter well and sufficiently save, defend , keep harmless
@@ -3687,6 +3790,7 @@ _________________________ Signature(s)_____________________
 2.______________________________________
 Compilation of POSB Manual Vol‐II 132 Post Office Savings Certificates‐General
 
+=== PAGE 103 ===
 ACCEPTED
 Accepted for and on behalf of the President of India
 *(Signature and designation of the
@@ -3724,6 +3828,7 @@ holder, he must, on receipt of an order of attachment at once take steps to asce
 whether the holder is alive or not.
 Compilation of POSB Manual Vol‐II 133 Post Office Savings Certificates‐General
 
+=== PAGE 104 ===
 (3) If the Court orders payment of the certificate attached, payment should be made to the
 Court and the courts receipt obtained for the payment. It is not necessary to insist that the
 court should produce the original certificate duly discharged on the reverse. In the case of a
@@ -3762,6 +3867,7 @@ such authority in case the original certificate is not presented. If the origina
 presented, receipt be obtained as usual on the certificate. The notice/order received from
 Compilation of POSB Manual Vol‐II 134 Post Office Savings Certificates‐General
 
+=== PAGE 105 ===
 the authority shall be attached with the original certificate/receipt. In respect of a certificate
 issued with Identity Slip, the procedure laid down in Rule 45 will apply mutatis mutandis.
 If the certificate in respect of which the notice/order has been received for payment stands
@@ -3788,6 +3894,7 @@ others instead of in the name of individuals in the sanction regularizing the ir
 contravention of Rules. kept with the purchase application.
 Compilation of POSB Manual Vol‐II 135 Post Office Savings Certificates‐General
 
+=== PAGE 106 ===
 3. Wrong filling up of the name in the Fresh application for purchase may be obtained
 application for purchase by the investor in from the investor and pasted to the original
 cases where certificate stands un- application.
@@ -3820,6 +3927,7 @@ contravention of Rule 19 of the Rules. as security to............' as required u
 Rules may be given on the certificate by the
 Compilation of POSB Manual Vol‐II 136 Post Office Savings Certificates‐General
 
+=== PAGE 107 ===
 Postmaster. The old certificate may be treated
 as 'spoiled' adopting the procedure laid down
 in respect of item (1) above.
@@ -3860,6 +3968,7 @@ PAYMENT OF THE VALUE OF CERTIFICATE IN THE NAME OF DECEASED HOLDERS
 50(1) A claim to the value of a certificate standing in the name of a deceased holder may be
 Compilation of POSB Manual Vol‐II 137 Post Office Savings Certificates‐General
 
+=== PAGE 108 ===
 made onAdjustment as the case may be can encash the certificate standing in the name of
 deceased or
 the basis of :-
@@ -3899,6 +4008,7 @@ other nominee, who may have also died intimating at the same time his choice at 
 FORMAT
 Compilation of POSB Manual Vol‐II 138 Post Office Savings Certificates‐General
 
+=== PAGE 109 ===
 Claim application form for settlement of Savings Certificates of the deceased holder who
 diedon................... where nomination has been registered with Post Office.
 To
@@ -3936,6 +4046,7 @@ expiry of three months for payment of the value to the nominee(s) after keeping 
 suitable note in the Register of nomination as well as on the application for
 Compilation of POSB Manual Vol‐II 139 Post Office Savings Certificates‐General
 
+=== PAGE 110 ===
 nomination and application for purchase. In case of more than one nominee, all the
 nominees shall have to give a joint discharge. No further enquiries are necessary once
 the claimant is identified through two witnesses and ID as well as Address proof.
@@ -3972,6 +4083,7 @@ The Postmaster,
 ……………………
 Compilation of POSB Manual Vol‐II 140 Post Office Savings Certificates‐General
 
+=== PAGE 111 ===
 Sir
 In connection with the settlement of claim of Post Office Certificate(s) standing in the name
 (deceased). . . ……... .. . . . . .. . . . . . . . in the books of.. .. . .. .. .. .. .. .. .. (name of Post Office)
@@ -4006,6 +4118,7 @@ case of Extra-Departmental Sub Offices and claims for amount exceeding Rs.1000/-
 case of Time Scale Sub Offices, though supported by the legal evidence of heirship, will be
 Compilation of POSB Manual Vol‐II 141 Post Office Savings Certificates‐General
 
+=== PAGE 112 ===
 forwarded to the Superintendent of Post Offices for issue of necessary sanction. The
 branch postmasters will send the claim to the account office for further necessary action.
 (iii) Claims supported by legal evidence can be sanctioned even before the expiry of three
@@ -4044,6 +4157,7 @@ savings Certificates detailed below:-
 Sl.No. Scheme Registration No.& Office of issie Amount
 Compilation of POSB Manual Vol‐II 142 Post Office Savings Certificates‐General
 
+=== PAGE 113 ===
 Date of issue
 In support of the claim, I hereby submit :-
 (i) Proof of Death of the deceased issued by appropriate authority in original.
@@ -4077,6 +4191,7 @@ ourselves and our heirs, legal representatives, executors and administrators joi
 undertake and agree to indemnify you and your successors and assigns against all claims,
 Compilation of POSB Manual Vol‐II 143 Post Office Savings Certificates‐General
 
+=== PAGE 114 ===
 demands, proceedings, losses, damages, charges and expenses which may be raised against or
 incurred by you by reason or in consequence of having agreed to pay/or paying me/us the sum
 as aforesaid.
@@ -4109,6 +4224,7 @@ at…………………………….. on…………………………………�
 estate of Shri/Smt……………………………………………………............................
 Compilation of POSB Manual Vol‐II 144 Post Office Savings Certificates‐General
 
+=== PAGE 115 ===
 2. That the deceased…………………………………………………….did not leave any Will and
 therefore I / We
 are the only successor(s) to the estate of the said deceased.
@@ -4139,6 +4255,7 @@ leaving behind us……………………………………..………..his/her 
 for ourselves and on behalf of our heirs, executors, representatives and assigns to hereby
 Compilation of POSB Manual Vol‐II 145 Post Office Savings Certificates‐General
 
+=== PAGE 116 ===
 relinquish our claims to the NSC/KVPs with maturity value of
 Rs………………………………………………………in issued by
 ………………………………(name of post office) in the name of the estate of the
@@ -4172,6 +4289,7 @@ Note 2:- The claimant will be requested to submit the following documents alongw
 claimapplication and three annexures:-
 Compilation of POSB Manual Vol‐II 146 Post Office Savings Certificates‐General
 
+=== PAGE 117 ===
 (a) The savings certificate or receipt of the certificate.
 (b) Proof of Death issued by appropriate authority in original.
 (c) A guardianship certificate on behalf of the minor relatives of the deceased depositor (if the
@@ -4208,6 +4326,7 @@ under hisjurisdiction which are beyond the powers of the S.P. Ms. The Divisional
 Superintendent concerned will sanction the deceased claim cases of sub offices functioning
 Compilation of POSB Manual Vol‐II 147 Post Office Savings Certificates‐General
 
+=== PAGE 118 ===
 under his jurisdiction which are beyond the powers of the Sub-Postmasters.
 (iii) In case the certificates stand registered at different offices, the claim may be preferred to
 anyone of the Head Postmasters under whose jurisdiction, at least one of the certificates
@@ -4244,6 +4363,7 @@ Dated................
 Dear Sir/Madam,
 Compilation of POSB Manual Vol‐II 148 Post Office Savings Certificates‐General
 
+=== PAGE 119 ===
 1. Sanction of the undersigned is hereby accorded to the payment to you of the amount due
 on the Postal Savings Certificate(s) detailed below standing in the name of........................... who
 is reported to have died on...................................................
@@ -4276,6 +4396,7 @@ beendorsed by the sanctioning authority: -
 "The value of post office certificate(s) including interest accrued up to the last completed year
 Compilation of POSB Manual Vol‐II 149 Post Office Savings Certificates‐General
 
+=== PAGE 120 ===
 or half year, as the case may be, prior to death of the deceased holder does not exceed Rs.
 1000, 2000, 5000, 10,000, 20,000/50,000/75,000/100,000 as the case may be, as per the
 claimant's statement in the claim application".
@@ -4313,6 +4434,7 @@ application for purchase.
 (ii) If the claimant desires the certificate to be transferred to his name, the particulars of the
 Compilation of POSB Manual Vol‐II 150 Post Office Savings Certificates‐General
 
+=== PAGE 121 ===
 certificate to be transferred should be noted on the application for transfer from one person to
 another (Form NC-34) quoting the number and date of the authority admitting the claim. The
 recognized heir should then be required to sign the declaration on the reverse of the form of
@@ -4347,6 +4469,7 @@ credited and the fresh certificates issued in the orders sanctioning the claims 
 (9) Cases where some claimants are desirous of encashing their share while others
 Compilation of POSB Manual Vol‐II 151 Post Office Savings Certificates‐General
 
+=== PAGE 122 ===
 desire to have fresh certificate issued in their names :-
 (a) The paying postmaster will make the following endorsement on the reverse of the certificate
 under the dated signature : -
@@ -4381,6 +4504,7 @@ Date of receipt of request………………………………..................
 Time of receipt of request……………………………….....................
 Compilation of POSB Manual Vol‐II 152 Post Office Savings Certificates‐General
 
+=== PAGE 123 ===
 Name of Holder………………………………………………
 NSC/KVP Registration No……………………………………………….
 Name of scheme…………….(NSC/KVP)
@@ -4412,6 +4536,7 @@ Register for watching expeditious settlement of claims relating to Savings Certi
 standing in thenames of deceased persons
 Compilation of POSB Manual Vol‐II 153 Post Office Savings Certificates‐General
 
+=== PAGE 124 ===
 Name of
 Name and address of deceased
 claimant with particulars holder and
@@ -4455,6 +4580,7 @@ Under the HAGUE APOSTITLE CONVENTION, reciprocal arrangement with following coun
 in place:-
 Compilation of POSB Manual Vol‐II 154 Post Office Savings Certificates‐General
 
+=== PAGE 125 ===
 Albania Argentina Australia Austria Belarus Belgium
 Bosnia Bulgaria China Costa Rica Croatia Cyprus
 Czech Denmark Ecuador Finland France Georgia
@@ -4495,6 +4621,7 @@ declaring the facts supported by documentary evidence(s) if any and two wittness
 and Address proof. Head of the Postal Divisional /Head of the GPO/Gazetted HO, after satisfying
 Compilation of POSB Manual Vol‐II 155 Post Office Savings Certificates‐General
 
+=== PAGE 126 ===
 himself through the documantry evidence(s) submitted or after conducting any inquiry, which he
 deems necessary, shall issue Reconciliation Certificate in the following format:-
 Reconciliation certificate in case of a difference in name of deceased depositor/investor
@@ -4530,6 +4657,7 @@ ______________Head Post Office and its Sub Offices for the month ending________2
 Name Rs.100 Rs.500 Rs.1000 Rs.5000 Rs.10000 Rs.50000 Remarks
 Compilation of POSB Manual Vol‐II 156 Post Office Savings Certificates‐General
 
+=== PAGE 127 ===
 of
 HO/SO
 No. Value No. Value No. Value No. Value No. Value No. Value
@@ -4562,6 +4690,7 @@ Issue Price Interest
 Rs. P. Rs. P.
 Compilation of POSB Manual Vol‐II 157 Post Office Savings Certificates‐General
 
+=== PAGE 128 ===
 STATISTICAL REGISTER
 (3) A statistical register in form EST-88(a) is required to be maintained both in the Head and
 Sub Post offices in order to keep the statistics relating to savings certificates transactions.
@@ -4587,6 +4716,7 @@ General
 17 18 19 20
 Compilation of POSB Manual Vol‐II 158 Post Office Savings Certificates‐General
 
+=== PAGE 129 ===
 CERTIFICATES VOUCHER LIST
 52(1) In Head Offices:- The certificate documents and vouchers for despatch to the Postal
 Accounts Officeshould be entered in the voucher list Form NC-31(A), in accordance with the
@@ -4611,6 +4741,7 @@ missing voucher of document.
 55. DELETED
 Compilation of POSB Manual Vol‐II 159 Post Office Savings Certificates‐General
 
+=== PAGE 130 ===
 Chapter-2
 KISAN VIKAS PATRAS ( Discontinued from 1-12-2011) (Re-introduced from 23.9.2014)
 56(1) A new series of saving certificates known as Kisan Vikas Patras was put on sale through
@@ -4643,6 +4774,7 @@ Date of Issue Maturity Period Maturity Value
 (viii) The certificate may be encashed at any time after expiry of 2 years and 6 months from
 Compilation of POSB Manual Vol‐II 131 Kisan Vikas Patras (KVP)
 
+=== PAGE 131 ===
 the date of purchase of certificate. The certificates can also be encashed before 2 ½
 years at anytime under conditions laid down in rule 13 of the K. V.P. Rules.
 (ix) For matters, on which on provision has been made in the KVP Rules, the
@@ -4675,6 +4807,7 @@ Government Officer to whom the KVPs are pledged can take premature encashment be
 expiry of 2½ years on forfeiture of the pledge.
 Compilation of POSB Manual Vol‐II 132 Kisan Vikas Patras (KVP)
 
+=== PAGE 132 ===
 (3) Fee for various transactions in Kisan Vikas Patras:- The fee for Kisan Vikas Patra in
 respect oftransactions pertaining to transfer of certificate from one person to another,
 including pledging, issue of duplicate certificate, issue of certificate of discharge and
@@ -4719,6 +4852,7 @@ On maturity i.e on 8 Years and 4 Months 2000
 Note:- KVPs will be issued through New Account Opening Form introduced with Annexure_i and II asapplicable.
 Compilation of POSB Manual Vol‐II 133 Kisan Vikas Patras (KVP)
 
+=== PAGE 133 ===
 (10) Following will be discharge value of KVPs issued from 01.04.2016 onwards:-
 After Amount payable
 (1) (2)
@@ -4740,6 +4874,7 @@ After Amount payable
 Note:- KVPs will be issued through New Account Opening Form introduced with Annexure_i and II asapplicable.
 Compilation of POSB Manual Vol‐II 134 Kisan Vikas Patras (KVP)
 
+=== PAGE 134 ===
 FORM C
 DEPARTMENT OF POSTS
 Serial No………………….
@@ -4769,6 +4904,7 @@ No. of Certificates Denomination Date of Issue Office of Issue
 Signature (or thumb impression, ifIlliterate) of holder(s)
 Compilation of POSB Manual Vol‐II 135 Kisan Vikas Patras (KVP)
 
+=== PAGE 135 ===
 Address…………………………….
 ..………………………………………
 (in case of illiterate holder, father's name should
@@ -4804,6 +4940,7 @@ month shall be ignored.
 (iii) The interest shall be paid to the depositor in lump sum at the time of repayment of
 Compilation of POSB Manual Vol‐II 136 Kisan Vikas Patras (KVP)
 
+=== PAGE 136 ===
 amount due.
 (13) Payment of maturity value when becomes Rs.20,000/- or above:- The payment of
 maturity value orpremature encashment of KVPs inclusive of interest if becomes Rs.20,000/- or
@@ -4817,6 +4954,7 @@ by using rubber stamp.
 57. DELETED.
 Compilation of POSB Manual Vol‐II 137 Kisan Vikas Patras (KVP)
 
+=== PAGE 137 ===
 Chapter-3 :
 NATIONAL SAVINGS CERTIFICATES (VIII-ISSUE)
 58.(1)A new series of Savings Certificates known as National Savings Certificates (VIII-Issue)
@@ -4850,6 +4988,7 @@ time of payment of discharge value. The facility of nomination has been provided
 this new series.
 Compilation of POSB Manual Vol‐II 138 10 Year NSC
 
+=== PAGE 138 ===
 (x) The NSCs (VIII-Issue) issued will carry interest at the rate notified from time to time .
 (xi) The facility for pledging of the certificate will be available for these certificates.
 (xii) The certificate can be discharged only after the expiry of six years except in
@@ -4884,6 +5023,7 @@ denomination
 Annexures will be used or purchase for these certificate(s).
 Compilation of POSB Manual Vol‐II 139 10 Year NSC
 
+=== PAGE 139 ===
 (ii) Heads of Accounts:- Separate account heads for issue and discharge of these
 certificates, asdetailed below, will be opened in the accounts of the post office.
 Receipt Side Payment Side
@@ -4912,6 +5052,7 @@ This facility is also available to holders of National Savings Certificate VIII-
 of the certificate to be issued is also enclosed.
 Compilation of POSB Manual Vol‐II 140 10 Year NSC
 
+=== PAGE 140 ===
 PROFORMA
 From To
 _____________________ _____________________
@@ -4948,6 +5089,7 @@ accruing annually but deemed to be reinvested for first 5 years will also qualif
 deduction under Section 80C of IT Act.
 Compilation of POSB Manual Vol‐II 141 10 Year NSC
 
+=== PAGE 141 ===
 (ii) Application for registration of nomination after purchase of certificates.
 FORM 2
 DEPARTMENT OF POSTS
@@ -4984,6 +5126,7 @@ Address (1)
 Name
 Compilation of POSB Manual Vol‐II 142 10 Year NSC
 
+=== PAGE 142 ===
 Address (2)
 NB : In the case of illiterate holders, the witnesses shall be persons whose signature are known
 to the Post Office.
@@ -5020,6 +5163,7 @@ receive the sum due thereon in the event of my/our death during the minority of 
 nominee(s).
 Compilation of POSB Manual Vol‐II 143 10 Year NSC
 
+=== PAGE 143 ===
 3. The certificates detailed below are enclosed :-
 Sl.No. of Denomination Date of issue Office of issue
 certificates
@@ -5043,6 +5187,7 @@ Min.of Finance, Department of Economic Affairs has decided to replace the existi
 NSC(VIII-Issue) with 5 Years NSC(VIII-Issue) with effect from 1.12.2011.
 Compilation of POSB Manual Vol‐II 144 10 Year NSC
 
+=== PAGE 144 ===
 Chapter 4
 10 years National Savings Certificates (IX-Issue)( Discontinued from 20.12.2015)
 60(1) A new series of savings certificates known as 10 Years National Savings Certificates (IX-
@@ -5076,6 +5221,7 @@ discharge value.
 (ix) The facility of nomination has been provided for this new series.
 Compilation of POSB Manual Vol‐II 145 10 Year NSC
 
+=== PAGE 145 ===
 (x) The NSCs (IX-Issue) shall carry interest rates notified from time to time.
 (xi) The facility for pledging of the certificate will be available for these certificates.
 (xii) The certificate can be discharged only after the expiry of ten years except in circumstances
@@ -5101,6 +5247,7 @@ Rs.100 denomination
 19.12.2015
 Compilation of POSB Manual Vol‐II 146 10 Year NSC
 
+=== PAGE 146 ===
 APPENDIX I
 SCHEDULE OF FEES TO BE CHARGED FROM THE INVESTORS/ HOLDERS OF SAVINGS
 CERTIFICATES FORVARIOUS SERVICES RENDERED BY THE POST OFFICES
@@ -5140,6 +5287,7 @@ any other case (Fee tobe paid in
 cash).
 Compilation of POSB Manual Vol‐II 147 10 Year NSC
 
+=== PAGE 147 ===
 8 Issue of duplicate 6-year Rupee one in the case of a Rule 29 of NSCs (VI &
 NSCs(VI & VII Issue) Certificateof the denomination of VIIIssues) Rules, 1981
 Rs. 500 ormore and 25 paise in andRule 44 of P.O.S.B.
@@ -5184,6 +5332,7 @@ Issue) forregistration of the first
 nomination.
 Compilation of POSB Manual Vol‐II 148 10 Year NSC
 
+=== PAGE 148 ===
 17 Transfer of 6-year NSCs (VIII Rupees five per certificate (Fee to Rule 25 of P.O. NSCs (VIII
 Issue) from one person to be paid in cash) Issue) Rules, 1989 and
 another, other than a Rule38 of P.O.S.B.
@@ -5221,6 +5370,7 @@ in cash). 35 of P.O.S.B. Manual
 Volume II.
 Compilation of POSB Manual Vol‐II 149 10 Year NSC
 
+=== PAGE 149 ===
 APPENDIX II
 Register of duplicate certificates issued in lieu of lost, stolen, destroyed, mutilated or
 defacedcertificates (vide Rule)
@@ -5254,6 +5404,7 @@ the certificates
 …
 Compilation of POSB Manual Vol‐II 150 10 Year NSC
 
+=== PAGE 150 ===
 9 Action contemplated ...................................
 N.B.- The Post Office of issue of the certificate(s) may please take note of the above seizure and
 any requestfor issue of duplicate certificate(s) and claims for cash payment against the above
@@ -5284,6 +5435,7 @@ The Postmaster,
 Sir,
 Compilation of POSB Manual Vol‐II 151 10 Year NSC
 
+=== PAGE 151 ===
 In connection with the settlement of claim of Post Office Certificates standing in the name of
 the deceased……………………………….in the books of………………………….(name of
 Post Office), I hereby claim the payment of the value of the Post Office Certificate(s) No…..
@@ -5318,6 +5470,7 @@ copy of the following:-
 (i) A succession certificate granted by…………………………………………………………
 Compilation of POSB Manual Vol‐II 152 10 Year NSC
 
+=== PAGE 152 ===
 Under No……………………… dated……………………….
 (ii) Probate of will granted by……………………..under No………………………………….
 (iii) Letter of Administration of the Estate of the deceased granted by……………………..
@@ -5350,6 +5503,7 @@ No.
 To
 Compilation of POSB Manual Vol‐II 153 10 Year NSC
 
+=== PAGE 153 ===
 ………………………………
 Dated......................
 Dear Sir,
@@ -5381,6 +5535,7 @@ statement in the claim application.
 * score out which is not applicableSanctioning Authority
 Compilation of POSB Manual Vol‐II 154 10 Year NSC
 
+=== PAGE 154 ===
 APPENDIX VII
 Name of Office
 Register for watching expeditious settlement of claims relating to Savings Certificate
@@ -5404,6 +5559,7 @@ N.B. Serial number of the cases pending should be indicated against each item).
 Date…………… Postmaster
 Compilation of POSB Manual Vol‐II 155 10 Year NSC
 
+=== PAGE 155 ===
 APPENDIX VIII
 PERIOD OF PRESERVATION OF SAVINGS CERTIFICATES RECORDS IN POST OFFICES
 Sl. Title of record Period of preservation
@@ -5433,6 +5589,7 @@ Certificates
 10 Monthly statistical register 1 Years
 Compilation of POSB Manual Vol‐II 156 10 Year NSC
 
+=== PAGE 156 ===
 11 Bonds of indemnity obtained in connection (i) 5-year N.S.Cs.-23 years from the date of
 with the issue of duplicate certificates issue
 under rule 20 of the P.O. Savings Certificate (ii) 7-year N.S.Cs.-18 years from the date of
@@ -5476,6 +5633,7 @@ certificates sent by the sub offices to Head
 24 Unclaimed savings certificates kept in the 30 years from the date of maturity
 Compilation of POSB Manual Vol‐II 157 10 Year NSC
 
+=== PAGE 157 ===
 custody of Postal Accounts Office.
 25 Claims to postal certificates of deceased Three years after payment is made except
 holders. (All relevant material including where payment is made on indemnity bond in
@@ -5513,6 +5671,7 @@ Depot for savings certificates June, September,
 December and
 Compilation of POSB Manual Vol‐II 158 10 Year NSC
 
+=== PAGE 158 ===
 March
 (D) ANNUAL RETURNS
 7 Sub office Head office Yearly list of unsold 10th of April 7
@@ -5547,6 +5706,7 @@ as given in the application for purchase.
 hours.
 Compilation of POSB Manual Vol‐II 159 10 Year NSC
 
+=== PAGE 159 ===
 9. Prepare separate issue and discharge Journals for each type and each denomination of the
 certificate.
 10. See that the application for pledging of certificates is signed by the transferrer and the
@@ -5580,6 +5740,7 @@ verification from the office of issue as per prescribed procedure.
 3. Do not retain the receipt book of any authorised agent with you.
 Compilation of POSB Manual Vol‐II 160 10 Year NSC
 
+=== PAGE 160 ===
 4. Do not advise the investor to purchase the certificate through an authorised agent if he
 comes direct to the post office.
 5. Do not send the original certificates presented for encashment or transfer to the office of
@@ -5613,6 +5774,7 @@ after compliance without delay.
 maintained properly and they remain in your personal custody.
 Compilation of POSB Manual Vol‐II 161 10 Year NSC
 
+=== PAGE 161 ===
 11. Make sure that the certificates registered at another office presented for encashment are
 not mentioned in the list of certificates reported to have been lost or stolen.(Negative List)
 12. Ensure that the cash receipt books for the value not exceeding Rs. 50,000 at a time are
@@ -5631,4 +5793,5 @@ the sub offices at a time.
 3. Do not part with the M.O. oblong stamp and Round M.O. Stamp under any circumstances.
 Compilation of POSB Manual Vol‐II 162 10 Year NSC
 
+=== PAGE 162 ===
 Compilation of POSB Manual Vol‐II 1 63 SPECIAL CHAPTER FOR GUIDENCE

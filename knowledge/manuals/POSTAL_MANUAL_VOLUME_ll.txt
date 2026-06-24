@@ -1,3 +1,5 @@
+
+=== PAGE 1 ===
 POSTAL MANUAL
 VOLUME II
 GENERAL REGULATION
@@ -5,6 +7,7 @@ FOURTH REVISED EDITION
 Published under the Authority of
 Director General Posts
 
+=== PAGE 2 ===
 PREFACE
 1. Postal Manual Volume-II contains Rules and Regulations for the guidance and instructios of staff and
 officers of the Department of Posts in the performance of their operative, administrative and executive duties.
@@ -37,6 +40,7 @@ Appendix-7 Rules for the guidance of various authorities in India in disposing o
 of loss of property by civil officers.
 Appendix-8 Deleted.
 
+=== PAGE 3 ===
 APPENDICES
 Appendix-9 List of Officers to whom copies of G.Os. should be supplied.
 Appendix-10 Statement showing different classes of fire extinguishers and the characteristics of each class.
@@ -62,6 +66,7 @@ Sd/-
 ( I. M. G. Khan )
 Secretary (Posts)
 
+=== PAGE 4 ===
 CHAPTERS
 CHAPTERS PAGES
 I.—Organisation 1—5
@@ -101,6 +106,7 @@ of Circles with those booked in the Audit Office.
 18.—Postal Security Instructions 265—282
 19.—Postal Buildings. 283
 
+=== PAGE 5 ===
 POSTAL MANUAL
 VOLUME II
 GENERAL REGULATIONS
@@ -145,6 +151,7 @@ Philately
 Business Development
 Marketing
 
+=== PAGE 6 ===
 2—7] ORGANISATION 2
 (iii) Member (D): Financial Services
 Estates
@@ -181,6 +188,7 @@ Name of Circle Headquarters
 6. Gujarat Circle Ahmedabad
 7. Haryana Circle Ambala
 
+=== PAGE 7 ===
 7—7(b)] ORGANISATION 3
 8. Himachal Pradesh Circle Shimla
 9. Jammu & Kashmir Circle Srinagar
@@ -218,6 +226,7 @@ At Regional Level
 (b) Asstt. Director Postal Services.
 (c) Accounts Officer (where sanctioned)
 
+=== PAGE 8 ===
 7(c)—8] ORGANISATION 4
 7. (c) At Divisional Level
 1. Senior Superintendents of Post Offices and Senior Superintendents of Railway Mail Service in-charge
@@ -249,6 +258,7 @@ The Administrative and Financial Powers of the Director General Posts, Postal Se
 Circles and other Officers General of the Department of Posts are set out in the Postal Manual Vol.III and in the
 Schedule of Financial Powers of Officers of the Department of Posts.
 
+=== PAGE 9 ===
 9—10(a)] ORGANISATION 5
 9. Deleted
 10. Stores and Stock and Stamps Depots
@@ -283,6 +293,7 @@ Darbhanga-846005
 (ii) Director, Postal Life Insurance, Kolkata
 10. (a)Deleted.
 
+=== PAGE 10 ===
 11—109] DISCIPLINE 6
 CHAPTER II
 DISCIPLINE
@@ -290,6 +301,7 @@ Deleted from P & T Manual Volume II and Incorporated in Postal Manual
 Volume III as Chapter I.
 Rules 11 to 109.—Deleted.
 
+=== PAGE 11 ===
 110—118-A] APPEALS AND PETITIONS 7
 CHAPTER III
 APPEALS AND PETITIONS
@@ -337,6 +349,7 @@ the regular system is worked properly, rather than to the merits of the case its
 (3) In the case of memorials addressed to the President or to the Government of India, no copies of such
 memorials should be forwarded by the memorialists direct to those authorities.
 
+=== PAGE 12 ===
 118-A—120] APPEALS AND PETITIONS 8
 NOTE.—These rules apply also to petitions, representations and applications addressed to the Director General
 by persons who have left the Department, or whose services have been dispensed with or who have been dismissed or
@@ -387,6 +400,7 @@ Circle or any other authority directly subordinate to the Director General, is d
 (e) In case a previous petition has been disposed of by the Director General and a fresh one is submitted
 disclosing no new facts or circumstances affording ground for reconsideration of the orders already passed.
 
+=== PAGE 13 ===
 120—123] APPEALS AND PETITIONS 9
 (f) In case a petition relates to a subject on which the Head of the Circle or any other authority directly subor-
 dinate to the Director General, is competent to pass orders and no previous application for redress has been
@@ -436,6 +450,7 @@ India in respect of matters arising out of such service or in respect of the ter
 and
 (iii) petitions relating to bills pending before the Indian Parliament.
 
+=== PAGE 14 ===
 123] APPEALS AND PETITIONS 10
 PART II
 FORM AND MANNER OF SUBMISSION OF PETITIONS
@@ -482,6 +497,7 @@ stantial character; or
 regarding the private relations of the petitioner or such individual or body;
 (10) the petition relates to a matter in which the petitioner has no direct personal interest;
 
+=== PAGE 15 ===
 123—123-A] APPEALS AND PETITIONS 11
 (11) the petition relates to a subject on which the authority is competent to pass orders, and no application for
 redress has been made by the petitioner to the authority;
@@ -528,6 +544,7 @@ administrative control of the Railway Board, and persons who are governed by the
 (Discipline and Appeal) Rules, 1969 in respect of matters arising out of such employment or in
 respect of the termination of such employment.
 
+=== PAGE 16 ===
 123-A] APPEALS AND PETITIONS 12
 (ii) So far as they are not inconsistent with the conditions of the Indian Army, Naval, or Air Force Service,
 to petitions addressed to the President by members of the Armed Forces, who are or have been in civil
@@ -576,6 +593,7 @@ announcement calling for applications for such employment; or
 (6) the petition relates to a subject on which the prescribed authority is competent to pass orders and no appli-
 cation for redress has been made by the petitioner to the prescribed authority; or
 
+=== PAGE 17 ===
 123-A] APPEALS AND PETITIONS 13
 (7) the petition is a representation against the non-exercise in favour of the petitioner of a discretion vested in
 the prescribed authority; or
@@ -626,6 +644,7 @@ effect, or ensure that effect is given by the competent authority, to such order
 if the prescribed authority is other than Secretary to the Government of India in the appropriate Ministry or Department,
 submit to such Secretary within a period of three months of the receipt of the orders a report of the action taken.
 
+=== PAGE 18 ===
 123-A—126] APPEALS AND PETITIONS 14
 THE SCHEDULE
 [See Instruction 1 (2)]
@@ -646,6 +665,7 @@ Headquarters, Naval Headquarters and Air Headquarters.
 125.
 126.
 
+=== PAGE 19 ===
 127] PERSONAL MATTERS 15
 CHAPTER IV
 PERSONAL MATTERS
@@ -695,6 +715,7 @@ of the Posts Department, in cases in which it is estimated that the law charges 
 exceed Rs. 250 in each case, provided such action is advised by the local Legal Adviser to the Govt. who should
 invariably be consulted.
 
+=== PAGE 20 ===
 127-A—128-C] PERSONAL MATTERS 16
 127-A. Signing and verification of Plaints and Written Statements—All Gazetted Officers in the Posts Department
 who are fully conversant with the facts of the particular cases are the authorised persons by whom Plaints and Written
@@ -749,6 +770,7 @@ should be the rule and not the exception. Where the competent authority is satis
 can be reasonably sustained against such an officer, criminal prosecution should not of course, be resorted to but
 prosecution should not be avoided merely on the ground that the case might lead to an acquittal.
 
+=== PAGE 21 ===
 128-D—130] PERSONAL MATTERS 17
 128-D. Should the decision of the trial court or the Appellate Court, as the case may be, lead to the acquittal of the
 accused it may be necessary to review the decision taken earlier as a result of the departmental proceedings. A
@@ -806,6 +828,7 @@ NOTE.—Offences under section 20 of the Indian Telegraph Act are non-cognisable
 130. In cognisable cases, it should be remembered that, when information has once been given to the police under
 section 154 of the Criminal Procedure Code, the action to be taken in the matter will be controlled by the police. The
 
+=== PAGE 22 ===
 130—136] PERSONAL MATTERS 18
 local officer of the Department should however, keep in the close personal touch with the progress of the enquiry and
 should render the police every possible assistance. There are however, cognisable cases, in which a prosecution may
@@ -863,6 +886,7 @@ explain any points on which the Magistrate may desire information. Usually, the 
 sance of the offence, require the person laying the information to swear to the correctness of the statement, made in
 the complaint.
 
+=== PAGE 23 ===
 137—145] PERSONAL MATTERS 19
 137. If the documentary or other evidence is not complete before the case is first laid before the Magistrate, he should
 be asked to fix as late a date as possible for the hearing of the case. The prosecuting officer should collect the necessary
@@ -923,6 +947,7 @@ money order Assistant; to prove from his books that the money order, with cash f
 postman and broght back to the office as paid; next, the person, if any, who signed the money order as the payee; next,
 the witnesses, if any before whom the money order is alleged to have been paid, and lastly, the payee.
 
+=== PAGE 24 ===
 146—169] PERSONAL MATTERS 20
 Employment of Government Pleader
 146. The rules regarding the employment of the Government pleader vary in different States. Generally, he is required
@@ -977,6 +1002,7 @@ See Appendices Nos. 12-A and 14
 168.
 169. (cid:0)
 
+=== PAGE 25 ===
 170—190] PERSONAL MATTERS 21
 Communication with a medical adviser
 170. When the particulars of a Government servant’s illness are required in the interests of Government by his official
@@ -1028,6 +1054,7 @@ Head of the Circle for orders.
 189.
 190.
 
+=== PAGE 26 ===
 191] SECURITY DEPOSITS 22
 CHAPTER V
 SECURITY DEPOSITS
@@ -1062,6 +1089,7 @@ cash.
 (ii) GDS Stamp Vendors Rs. 5,000
 (iii)All GDS other than GDS SPM/BPM Rs. 5,000
 
+=== PAGE 27 ===
 191—193] SECURITY DEPOSITS 23
 (h)Office Asstts. in Postal Store Depots, Kolkata & Nashik and Postal Stores Forms and Seals Depots, Aligarh.
 (iii) GENERAL
@@ -1107,6 +1135,7 @@ Post office and a head record office should not be entrusted with a larger sum o
 security fixed by the Department to be given at a time.
 (e) in the case of munshis in combined offices whose duties involve monetary responsibilities.
 
+=== PAGE 28 ===
 193—197] SECURITY DEPOSITS 24
 (f) in the case of whole-time attendants of R. M. S. rest houses and inspection quarters.
 (g) in departmental mail motor organizations, in the case of :—
@@ -1158,6 +1187,7 @@ amount should be deposited and payments by instalments should not be permitted. 
 who desire to furnish security in case or Government promissory notes or in Post Office certificates or in any combina-
 tion of the three, the whole amount must be deposited at once.
 
+=== PAGE 29 ===
 198—206-A] SECURITY DEPOSITS 25
 198. Deleted.
 199. In the case of a security deposit account to which sums are added by instalments, when the balance of the
@@ -1209,6 +1239,7 @@ should when appointed permanently as Postal Asstts. be required to furnish fresh
 form applicable to Asstt. but the Head of a Circle may, at his descretion, exempt an individual from furnishing the
 security for an amount greater than that for which security had been furnished by him as postman.
 
+=== PAGE 30 ===
 206-A—208] SECURITY DEPOSITS 26
 When such officials are only temporarily promoted to officiate in a higher grade, the old bond may be allowed to
 continue.
@@ -1253,6 +1284,7 @@ Sec. 15.—To be executed by acting postmen and village postmen.
 Sec. 16.—To be executed by extra-deparmental agents.
 Sec. 17.—To be executed by stamp-vendors.
 
+=== PAGE 31 ===
 209—213] SECURITY DEPOSITS 27
 Examination of bonds of employees depositing security in cash, Government
 promissory notes or Post office certificates
@@ -1299,6 +1331,7 @@ when the sureties live outside the station; when the sureties live within the st
 the necessary enquiries, record their nature and result in a memorandum to be attached to the bonds and write the
 prescribed endoresement on the bonds.
 
+=== PAGE 32 ===
 214—221] SECURITY DEPOSITS 28
 214. When the sureties of an employee reside outside the jurisdiction of an officer by whom the bond is to be
 attested, the bond will be sent to the officer of the Department under whose jurisdiction the sureties reside; if the
@@ -1348,6 +1381,7 @@ is not explained satisfactorily, the case must be reported to the Head of the Ci
 NOTE.—Exemption from furnishing security granted to an official either under this rule or Rule 220 is liable to be
 withdrawn if it is subsequently found that the official has become insolvent or indebted.
 
+=== PAGE 33 ===
 222—231] SECURITY DEPOSITS 29
 222. In a case where security is deposited in cash or Government promissory notes or Post Office certificates on behalf
 of an employee, the amount of the deposit must not be refunded until after the expiry of six months from the date of
@@ -1394,6 +1428,7 @@ NOTE.—If the official concerned vacates office and proceeds on leave preparato
 6 months should be calculated from the date of commencement of such leave.
 231. Deleted.
 
+=== PAGE 34 ===
 232—239] SECURITY DEPOSITS 30
 Custody of security bonds
 232. All accepted bonds of postal officials, duly endorsed by the Superintendent or first class Postmaster will be
@@ -1443,6 +1478,7 @@ bond relating thereto to the new head office in a registered cover and make a no
 in the register.
 239. Deleted.
 
+=== PAGE 35 ===
 240—247] SECURITY DEPOSITS 31
 Alteration of form of security
 240. Security furnished by an employee of the department in the form of a personal bond with sureties may be replaced
@@ -1491,6 +1527,7 @@ is pledged until after the lapse of six months.
 Supervisor Asstt. Supervisor (H. Q.) to Superintendent of post offices should be preserved in the Head Office
 or the Head Record Office, as the case may require, for one year after his confirmation.
 
+=== PAGE 36 ===
 247—258] SECURITY DEPOSITS 32
 NOTE.—If the official concerned vacates office and proceeds on leave preparatory to retirement, the period of 6
 months should be calculated from the date of commencement of such leave.
@@ -1542,6 +1579,7 @@ officer duly authorised by him in the event of the employee quitting the service
 moneys, stores and valuables in his custody and without satisfactorily adjusting his accounts or without permission or
 without giving at least three months’ notice.
 
+=== PAGE 37 ===
 259—268] SECURITY DEPOSITS 33
 259. When the whole or the part of the security deposit of an official is to be forfeited the form of security bond must
 be sent to the Head of the Circle or the Administrative Office as the case may be for necessary action, with full
@@ -1584,6 +1622,7 @@ contractor fulfils his contract), should be dealt with in accordance with the pr
 267. Deleted.
 268.
 
+=== PAGE 38 ===
 269-269-A] STOCK 34
 CHAPTER VI
 STOCK
@@ -1626,6 +1665,7 @@ contracts have been made, the over-hauling or repair of a typewriter by any othe
 (f) No machine can be rejected as worn out or unfit for use until it has been condemned by a Condemnation
 Committee designated for the purpose. No machine should, however, be sent to it for condemnation until it has been
 
+=== PAGE 39 ===
 269A-271-1] STOCK 35
 examined by the local representatives of the makers and has been recommended by them for condemnation. In cases
 of heavy repairs, an estimate of repairs is to be given by the Company to the officer concerned who will send the
@@ -1680,6 +1720,7 @@ Recoveries of the cost of lost or broken article
 271.1 Whenever the cost of articles of stock lost or broken by postal officials is recovered from the official at fault
 or is made good by the officials themselves, it should be realized or paid in cash and credited in the accounts under
 
+=== PAGE 40 ===
 271/1-271/2] STOCK 36
 the head “Unclassified receipts”. A certificate of credit should be forwarded to the Superintendent for all recoveries
 ordered by him, or the postmaster or the Inspector; Posts or for the payments made by the officials concerned
@@ -1729,6 +1770,7 @@ safe to other places, have the existing lever arrangement in the body locks of t
 This work should be carried out only by the manufacturer who made the safe. The safe may then be retained in the
 same office.
 
+=== PAGE 41 ===
 271/2-275] STOCK 37
 NOTE2.—Indents for furniture may be submitted by a Supdt. only after personal inspection by him, or by the
 Inspector, of the office for which the articles are required, and there should be a note to this effect in the “Remarks”
@@ -1783,6 +1825,7 @@ separate register which should also be maintained in Form S.K.-1 (b):—
 postmaster, assistant postmaster, or head clerk in the case of head offices and by the deputy sub-postmaster, assistant sub-postmaster
 or head clerk in the case of sub-offices.
 
+=== PAGE 42 ===
 275-278-A] STOCK 38
 12. Parcel No. slips with the name of the office of posting
 13. Special V. P. Journal for V. P. parcel
@@ -1837,6 +1880,7 @@ of the cost are noted in the credit memo. In the case of branch offices under Fi
 articles should be sent by the Public Relations Inspectors through the Postmaster. Indents for other branch offices should
 be prepared and sent by the Sub-divisional Inspectors (Posts).
 
+=== PAGE 43 ===
 278-A-286] STOCK 39
 NOTE 1.—If articles of stock other than those named in the list of such articles are required for use in a office,
 mail office or section, a requisition should be sent to the Superintendent.
@@ -1888,6 +1932,7 @@ Schedule of Forms
 286. The Head of the Circle must prescribe the two six monthly periods for which forms are to be supplied to each
 offices in the circle. For this purpose, as many different six monthly periods as possible should be fixed and matters
 
+=== PAGE 44 ===
 286-291] STOCK 40
 should be so arranged that the Stock Depots/Store Depots will not be called upon to supply forms to any office during
 the month in which it has to count its stock and prepare its own requisitions. These periods should be distributed
@@ -1944,6 +1989,7 @@ received by the office according to the indent submitted by it in full by the da
 office must personally examine the stock of forms. This examination by the officer-in-charge of the office is of
 paramount importance.
 
+=== PAGE 45 ===
 291-292] STOCK 41
 During the last week of March every year the Superintendent of the Postal Stores Depot, including those at
 Kolkata, Aligarh, Nashik, Delhi and Jammu & Kashmir, should carry out detailed physical verification of every item of
@@ -2007,6 +2053,7 @@ Sl. No. Name of the Postal Stores/Stock Depots Bulk supplies to be made by
 NOTE 1.—Postal Stores Forms & Seals, Aligarh will make retail supply of forms to all the offices in U.P. Circle and articles
 of stock will be supplied by Postal Stores Depot, Lucknow.
 
+=== PAGE 46 ===
 292-293] STOCK 42
 NOTE 2.—Retail supply of forms to offices located in Vidarbha region of Maharashtra Circle will be made by Postal Stores Depot,
 Nagpur.
@@ -2071,6 +2118,7 @@ Kolhapur Ist November Ist January
 25. Postal Stores Depot, Do Ist May Ist July
 Bhopal Ist November Ist January
 
+=== PAGE 47 ===
 293-295] STOCK 43
 Sl. No. Name of the Postal Source from which Last dates by which Dates by which
 Stores/Stock Depot forms will be supplied indents should reach supplies should be completed
@@ -2131,6 +2179,7 @@ possible, of their printing requirements, in January each year to the Managers o
 Koratty and Bhubaneshwar respectively.
 This forecast will be followed by two half-yearly indents-one in March and the other in September.
 
+=== PAGE 48 ===
 295-298] STOCK 44
 NOTE.—The following forms should be indented for in separate annual indents with the samples of the forms
 alongwith the indents:—
@@ -2183,6 +2232,7 @@ are normally made to that Postal Stores/Stock Depot to enable to it adjust the s
 NOTE2.—Savings bank pass-book and books of money order receipts required for head and sub-offices and
 registered journals required for mail offices will be supplied separately to the head offices or sub-record offices
 
+=== PAGE 49 ===
 298-306] STOCK 45
 concerned in the same manner as articles of stock. Such other books and forms as the head of the Circle may prescribe
 will also be treated as articles of stock.
@@ -2235,6 +2285,7 @@ NOTE 1.—When a head office is converted into a Sub-office all the books of Mon
 or partially used) should be sent to the head office under the jurisdiction of which the new Sub-office is placed.
 In this case, and also when a Sub-office is converted into a head office all unused books of money order receipts
 
+=== PAGE 50 ===
 306-308] STOCK 46
 should be entered in the head office in the register prescribed for the purpose while used or partially used books
 of money order receipts should be kept in the personal custody of the head postmaster. When a head office is closed,
@@ -2266,6 +2317,7 @@ be entered in the Stock Register of Pass Books, under the Sr. Supdt./Supdt’s. 
 308. In head offices, the latter course should also be adopted as regards savings bank pass-books, the total number
 of pass-books burnt being entered in the stock register of pass-books, under the head post master’s initials.
 
+=== PAGE 51 ===
 309—310] STOCK 47
 PART II-SPECIAL RULES FOR POST OFFICE AND RAILWAY MAIL SERVICE
 List of articles of stock
@@ -2315,6 +2367,7 @@ No. 1, Type N-I Size : 120 x 75 cms.}
 No. 1, Type AM-I Size : 100 x 65 cms. Convergence of Foreign Mail
 * See rule 376.
 
+=== PAGE 52 ===
 310—315] STOCK 48
 IV. Different Types of Bags
 (i) Red Account Bags.
@@ -2350,6 +2403,7 @@ out and unfit for use. In Head Offices, the result of the examination should be 
 * See Rule 376.
 # Leather cash bags of this size are for use in Mumbai Circles only.
 
+=== PAGE 53 ===
 316] STOCK 49
 List of Stamps and Seals
 316. The following is a list of stamps and seals authorised to be used in Post Offices and in Railway Mail
@@ -2396,6 +2450,7 @@ supplied to mail offices at which, on anaverage, 150
 ormore articles are posted daily are fitted with mov-
 able hour-type.
 
+=== PAGE 54 ===
 316] STOCK 50
 Date-stamp of record office Supplied to all record offices, except those which have
 the next stamp.
@@ -2450,6 +2505,7 @@ seals are lost, or sent to the Stock Depot for repairs, or when a special set is
 breaches and on other occasions of similar nature. The stamps and seals when not required for actual use should
 personal custodyof the head record clerk.
 
+=== PAGE 55 ===
 317—323] STOCK 51
 NOTE—2. In mail offices in which the sets of sorters on night duty work in two batches, separate stamps
 and seals bearing distinguishing letters may be suppplied under the orders of the Head of the Circle to the two batches.
@@ -2487,6 +2543,7 @@ are kept clean, as the necessary delicacy of movement in scales can be obtained 
 He should occasionally examine the scales and weights, test them, and satisfy himself that they are in good order and
 correct and that they are not subjected to rough usage.
 
+=== PAGE 56 ===
 323—324] STOCK 52
 NOTE.—This rule applies also to be record clerk of a replenishing office in respect of the scales and
 weights issued by him to sections.
@@ -2521,6 +2578,7 @@ A letter-box.
 NOTE.—In the larger offices cash chests or strong boxes may, if necessary, be supplied for the use of the
 treasurer and the money order and savings bank Assistants, in lieu of office boxes.
 
+=== PAGE 57 ===
 324—329] STOCK 53
 (2) In the case of the Railway Mail Service, the principal articles of furniture ordinarily required are as follows :—
 (i) For record offices (ii) For mail offices.
@@ -2558,6 +2616,7 @@ Damaged, unserviceable and surplus articles
 329. Disposal of damaged and unserviceable articles.—The following instructions should be followed in disposing
 of damaged or unserviceable articles of stocks.
 
+=== PAGE 58 ===
 329] STOCK 54
 Description of articles How to be disposed of
 Acme covers
@@ -2611,6 +2670,7 @@ Depot, they should be forwarded in bags, through the
 Railway Mail Service, to the Government of India forms
 Press, Aligarh.
 
+=== PAGE 59 ===
 330—341-A6] STOCK
 55
 330. When articles are sold as underviceable, the proceeds should be credited to Government. If the articles are
@@ -2670,6 +2730,7 @@ These charges should not be included in the FSC for Post Offices as the expendit
 for SBCO is classified separately.
 (This takes effect from 11.11.1999).
 
+=== PAGE 60 ===
 341 AB—369] STOCK 56
 341.AB.The FSC fof IPOs / ASPOs are revised with effect from 1.8.2002 as under:-
 The fixed stationery charges payable to Inspectors of Posts and Assistant Sudt. of Posts holding independent
@@ -2716,6 +2777,7 @@ a note should be written in the column for remarks of the stationery register, a
 relieved officer, and a report made to the Superintendent.
 *See rule 376.
 
+=== PAGE 61 ===
 369—378] STOCK 57
 Regular Indents
 370. Every record clerk prepare regular indents on the Store-Depot for (1) articles of stationery (Form SK-11),and
@@ -2761,6 +2823,7 @@ of the soritng-case labels required for the use of the sections attached to his 
 for the mail office) to replace labels that have become unserviceable.To one copy of the indent should be attached
 a sample of every label detailed in it; and on each of these samples (which may be either old bag-labels or sorting-
 
+=== PAGE 62 ===
 378—385] STOCK 58
 case labels, or pieces of paper-about the size of a label-with manuscript entries) should be noted the number of labels
 required bearing the name entered on the sample. Particular care should be taken to write the names of offices legibly
@@ -2807,6 +2870,7 @@ any other office requiring them.
 385. When articles of stationery are transferred from one office to another, the order authorizing the transfer
 must be noted in the stationery register.
 
+=== PAGE 63 ===
 386—389] FORGED, COUNTERFEIT AND DEFACED POSTAGE STAMPS, COINS AND CURRENCY NOTES 59
 CHAPTER VII
 FORGED, COUNTERFEIT AND DEFACED POSTAGE STAMPS,
@@ -2854,6 +2918,7 @@ the word “Service” removed. & See entry against item (i).
 409 Criminal breach of trust by public servant.
 411 Dishonestly receiving stolen property.
 
+=== PAGE 64 ===
 390] FORGED, COUNTERFEIT AND DEFACED POSTAGE STAMPS, COINS AND CURRENCY NOTES 60
 390. When any stamp of the kind referred to in the preceding rule is detected on a postal article passing
 through the post either in the office of posting or in the office of delivery or on a postal article, document or
@@ -2905,6 +2970,7 @@ he may require the Postal or Telegraph authority, as the case may be, to cause s
 detain such document, parcel or thing pending the orders of any such District Magistrate, Chief Judiceal
 Magistrate, or Court under Sub Section(i).
 
+=== PAGE 65 ===
 391—398] FORGED, COUNTERFEIT AND DEFACED POSTAGE STAMPS, COINS AND CURRENCY NOTES 61
 391. If a suspicious stamp is detected on any article or document received in a post office which is not the office
 of posting or destination but an intermediate office, or received in section or a mail office, the article should be
@@ -2953,6 +3019,7 @@ postage stamp or stamps or it is inseparable from the article, the entire articl
 he should refuse to make known the name and address of the sender of the article or to make over to the postmaster
 the entire article or the portion of required under rule 397, the article should not be delivered.
 
+=== PAGE 66 ===
 399—400] FORGED, COUNTERFEIT AND DEFACED POSTAGE STAMPS, COINS AND CURRENCY NOTES 62
 399. In either of the cases referred to in rules 397 and 398, the postmaster should record a statement in the prescribed
 Form (FMS.21) setting forth the action taken by him and the facts of the case, such as failure on the part of the
@@ -2998,6 +3065,7 @@ Presumed irregularity
 Observations, if any
 Stamp, date and signature
 
+=== PAGE 67 ===
 401—404/1] FORGED, COUNTERFEIT AND DEFACED POSTAGE STAMPS, COINS AND CURRENCY NOTES 63
 SECTION II.—SPOILT AND DEFACED POSTAGE STAMPS
 401. Postage stamps, whether adhesive, embossed, impressed or printed, which have been—
@@ -3053,6 +3121,7 @@ care and there is no negligence on the part of the official accepting the coin.
 deputy postmaster, assistant postmaster in the case of head offices and by the deputy sub-postmaster, assistant sub-postmaster in the
 case of sub-offices.
 
+=== PAGE 68 ===
 404/1—404/2] FORGED, COUNTERFEIT AND DEFACED POSTAGE STAMPS, COINS AND CURRENCY NOTES 64
 NOTE 3.—The procedure laid down in Note 2 above applied mutatis mutandis in the case of forged currency
 notes received in course of transactions.
@@ -3109,6 +3178,7 @@ post offices.
 authorised to accept, for disposal in the usual manner, suspected coins tendered by the post offices.
 ---------
 
+=== PAGE 69 ===
 405—417] PRINTING 65
 CHAPTER VIII
 PRINTING
@@ -3155,6 +3225,7 @@ Note—The Head of a Circle may add questions to the standard forms of inspectio
 requirements.
 -----
 
+=== PAGE 70 ===
 418—420/1] CONTRACTS 66
 CHAPTER IX
 CONTRACTS
@@ -3206,6 +3277,7 @@ offices and 1st class head offices should see that this register is properly mai
 timely action is taken to renew contracts.
 NOTE.—Heads of Circles may, however, exercise their discretion in respect of contracts where the amount
 
+=== PAGE 71 ===
 420/1—425] CONTRACTS 67
 payable to the existing contractor as his remuneration for the conveyance of mails is not more than the delegated
 financial power to PMG/CPMG, as amended by the IF Wing of the Postal Directorate from time to time provided they
@@ -3255,6 +3327,7 @@ notice).
 security deposit required in the case of the accepted tender.
 4th.—With whom, or what authority, the acceptance of the tender will rest.
 
+=== PAGE 72 ===
 425—430] CONTRACTS 68
 (2) Any attempt at negotiation direct or indirect on the part of a tenderer with the authority to whom he has
 submitted the tender or the authority who is competent finally to accept it after he has submitted his tender or any
@@ -3305,6 +3378,7 @@ Security for performance of contracts
 430. Security should in all cases be taken for the due fulfilment of a contract in accordance with the rules laid down
 in the P&T Financial Handbook, Volume I with the following exceptions:
 
+=== PAGE 73 ===
 430—432] CONTRACTS 69
 (1) Firms which are registered with the Directorate General of Supplies and Disposals for supply of stores,
 subject to the following conditions:
@@ -3360,6 +3434,7 @@ Department.
 closed down within the period of the lease, the term should not, if the deletion of the determination clause
 is desired, exceed five years without the Director General’s approval.
 
+=== PAGE 74 ===
 432—434] CONTRACTS 70
 Exception 2.—The Head of a circle may use discretionary powers to delete the renewal clause from the standard form
 of lease (Gen. 8) if the landlord objects to its retention.
@@ -3413,6 +3488,7 @@ contractor for use on items of work for which rates for finished work have been 
 The officer granting the certificate will be held personally responsible for any overpayment which may occur
 in consequence.
 
+=== PAGE 75 ===
 434—436] CONTRACTS 71
 Recoveries of these advances shold not be postponed until the completion of the work entrusted to the
 contractor. Necessary deductions should be made whenever bills for the items of work in which the
@@ -3469,6 +3545,7 @@ of the office concerned.
 (v) Instruments relating to the acceptance of the transfer from or assignment by, one party to another, of
 deposits relating to the Own Your Exchange Scheme and benefits thereof; by any Post Master.
 
+=== PAGE 76 ===
 436—442] CONTRACTS 72
 (vi) Agreements and other instruments for the conveyance of forms, leases for hire of buildings and lands
 for Postal Forms Store: by the Superintendents of Postal Forms Stores, Kolkata/Nashick Road,
@@ -3523,6 +3600,7 @@ consequent on a fall or rise in the price of fuel, full details as to the prices
 in the bills submitted by them for payment of remuneration. The disbursing officer should verify the facts stated in
 the bills and countersign the bills in token of having done so, before the paid bills are submitted to Audit Office.
 
+=== PAGE 77 ===
 442—445] CONTRACTS 73
 NOTE 2.—Two different rates generally prevail so far as the price of petrol is concerned. There is one rate for
 petrol supplied in bulk and the other for petrol supplied in tins.
@@ -3560,6 +3638,7 @@ Agreement are attached for updating the present Postal Manual, Volume II by repl
 and Tender appearing after Rule 445.
 .....
 
+=== PAGE 78 ===
 445] CONTRACTS 74
 FORM-50
 AGREEMENT
@@ -3612,6 +3691,7 @@ NOW THIS INDENTURE WITNESSETH the said contractor in pursuance of the said
 agreement and in consideration of the premisses and of the payments hereinafter agreed
 to be made to him doth covenant with the Government by these presents in the manner
 
+=== PAGE 79 ===
 445] CONTRACTS 75
 following that ............... It is hereby mutually agreed and declared BY AND BETWEEN the
 parties hereto as follows:-
@@ -3647,6 +3727,7 @@ Depot, or the office where such forms and stores are printed and stored to the v
 Offices, railway and steamer stations and railway Mail Service offices named in the Schedule
 attached to the agreement and such other places as may be required by the said Head of the
 
+=== PAGE 80 ===
 445] CONTRACTS 76
 Circle or the said Superintendent or the said Postmaster or the Postmasters of any of the
 places mentioned in the schedule of trips. Such forms and stores shall be deemed to be Postal
@@ -3687,6 +3768,7 @@ from time to time or alter the same or substitute a new schedule therefor, but a
 cellation alteration or substitution proposed shall be made only on one week’s previous notice to
 the contractor except in emergent cases. The said Head of the Circle or the said Superintendent
 
+=== PAGE 81 ===
 445] CONTRACTS 77
 or the said Postmaster or the Postmasters of any of the places mentioned in the schedule of
 trips may also at any time on ........................ hours notice order in writing extra Kilometreage
@@ -3722,6 +3804,7 @@ Postmaster with the name, parentage, age, residence and specimen of signature or
 as the case may be of all the agents and servants whom he proposes to employ for the pu-
 rposes of this contract before they are so employed and the Government shall be at liberty
 
+=== PAGE 82 ===
 445] CONTRACTS 78
 to forbid the employment of any person whom the said Head of the Circle or the said Super-
 intendent or the said Postmaster may consider undersirable.
@@ -3757,6 +3840,7 @@ demands in respect thereof and against losses and damages caused to Government b
 collision or accident arising out of the execution of this agreement and the contractor shall
 indemnify Government against all such losses, damages and from the payment of every fine
 
+=== PAGE 83 ===
 445] CONTRACTS 79
 that may be imposed on any driver for driving negligently or at an excessive speed or without
 proper light or contrary to the traffic directions from time to time given by the police,or to
@@ -3793,6 +3877,7 @@ agreement no fare for the official shall be paid and the contractor shall not be
 loss thereto white the said official is so accompanying the same unless in the opinion of
 the said Head of the Circle (which shall be final and binding on the contractor) such loss is
 
+=== PAGE 84 ===
 445] CONTRACTS 80
 due to any default, negligence or criminal action on the part of the contractor or any emplo-
 yee of his.
@@ -3828,6 +3913,7 @@ the contract and in such case not withstanding any thing hereinbefore contained 
 without extra cost to the Government arrange to convey the postal articles and mail bags
 by coolies or other means where the road is impassable for vehicular traffic and thence in the
 
+=== PAGE 85 ===
 445] CONTRACTS 81
 manner hereinbefore provided.
 PROVIDED FURTHER that the liabilities of the contractor to pay the amounts hereinbefore
@@ -3863,6 +3949,7 @@ securities received in exchange therefor or any part thereof and to appropriate 
 or any sum received/proceeds in respect of the said Pro-notes or any part of such sums
 respectively with all or any part of the interest which shall accrued and may accure theron
 
+=== PAGE 86 ===
 445] CONTRACTS 82
 or/on the said Pro-notes or securities received in exchange therefor in or towards satisf-
 action of the amount of all or any damages and other sums which the said contractor may have
@@ -3898,6 +3985,7 @@ being entrustod with the functions, duties and powers of the said officers respe
 delivered to the contractor or sent by registered post to his usual or last known place of re-
 sidence or business and any notice required to be given hereunder on the part of the
 
+=== PAGE 87 ===
 445] CONTRACTS 83
 the ( contractor shall be deemed to be sufficiently given if (delivered or sent by Registered
 The desig-
@@ -3939,6 +4027,7 @@ vehicles harness gear and other things shall be subject to the approval as to cl
 soundness, condition and fitness for the performance of the said duties or engagements of
 some person to be deputed for the purpose by the said Head of the Circle or the said
 
+=== PAGE 88 ===
 445] CONTRACTS 84
 Superintendent or the said Postmaster and if at any time the same or any of them shall be
 certified by him to be unfit they or it shall forthwith be replaced by the Contractor the certi-
@@ -3974,6 +4063,7 @@ dismiss any coachman or syce whose conduct, character or want of ability appears
 said Head of the Circle or the said Superintendent or the said Postmaster such as to render
 the said postal articles and mail bags or postal officers liable to loss, injury or damage or to
 
+=== PAGE 89 ===
 445] CONTRACTS 85
 cause a breach of the duties or engagements of the contractor under this agreement and if the
 said contractor shall employ any coachman or syce whom he shall have been required so to
@@ -4009,6 +4099,7 @@ cer may be called (hereinafter referred to as “the said officer”). It will b
 such appointment that the person appointed is a Government servant, that he had to deal
 with the matters to which this agreement relates, and that in the course of his duties as such
 
+=== PAGE 90 ===
 445] CONTRACTS 86
 Government servant he had expressed views on all or any of the matters in dispute or diff-
 erence. The award of such arbitrator shall be final and binding on the parties to this agree-
@@ -4034,6 +4125,7 @@ Trip No. 1 Trip No. 2 Trip No. 1 Trip No. 2
 Hs. Ms. Hs. Ms. Hs. Ms. Hs. Ms.
 Total Kilometreage
 
+=== PAGE 91 ===
 445] CONTRACTS 87
 IN WITNESS whereof the said parties to these presents have hereunto set their respective hands
 the day and year first above written.
@@ -4081,6 +4173,7 @@ in the presence of _____________________________________________________
 (1). _________________________________________________________________
 (2). _________________________________________________________________
 
+=== PAGE 92 ===
 445] CONTRACTS 88
 FORM M-50 (b)
 AGREEMENT
@@ -4137,6 +4230,7 @@ NOW THIS INDENTURE WITNESSETH that the said contractor in pursuance of the
 said agreement and in consideration of the premises and of the payment herinafter
 agreed to be made to him doth covenant with the Government by these presents in
 
+=== PAGE 93 ===
 445] CONTRACTS 89
 the manner following that is to say:-
 It is hereby mutually agreed and declared by and BETWEEN and by the parties hereto as
@@ -4172,6 +4266,7 @@ ule attached to the agreement and such other places as may be required by the sa
 the Circle or the said Superintendent or the said Postmaster or the Postmasters of any of the
 places mentioned in the schedule. Such forms and stores shall be deemed to be postal articles
 
+=== PAGE 94 ===
 445] CONTRACTS 90
 and mail bags for the purposes of this agreement.
 (3). The Contractor shall during the said contract period carry the said postal articles and mail
@@ -4207,6 +4302,7 @@ ing ordered he shall also fix the hours of arrival and departure of such additio
 the Circle or the said Superintendent or the said Postmaster shall be at liberty at any time or
 times or from time to time whenever deemed fit not to send any mails on Sundays and any
 
+=== PAGE 95 ===
 445] CONTRACTS 91
 other Postal Holidays and by a like notice to utilize a restricted service on Sundays and other
 Postal Holidays.
@@ -4242,6 +4338,7 @@ of the Circle or the said Superintendent or the said Postmaster consents to the 
 to perform the duties or engagements of the contractor under this contract.
 (9). The contractor shall indemnify the Government agsinst all damages, costs, charges and ex-
 
+=== PAGE 96 ===
 445] CONTRACTS 92
 penses for which the Government may be held liable or which the Governement may incur or
 pay on account of the negligence or default of the contractor or his servants or any of them
@@ -4285,6 +4382,7 @@ the amount thereof and binding on the contractor PROVIDED ALWAYS that the respon
 ility and liability of the contractor under this clause shall not extend to any loss, damage
 or injury caused by or resulting from the acts of God, violence of an army or a mob or other
 
+=== PAGE 97 ===
 445] CONTRACTS 93
 irresistible force or by or from robbery or dacoity by any person or persons not in the emp-
 loy or under the control of the contractor.
@@ -4321,6 +4419,7 @@ far as the same shall have been caused by or be due to the closing of the road b
 Board or Public Works Department or the Police.
 Provided further that the liability of the contractor to pay the amount hereinbefore mentioned
 
+=== PAGE 98 ===
 445] CONTRACTS 94
 are without prejudice to the Governments’ other right to be reimbursed any expenses to which
 the Government is put to in consequence of such default and other rights in respect thereof.
@@ -4356,6 +4455,7 @@ shall have accrued and may accrue there-on or/on the said Pro-notes or securitie
 exchange therefor in or towards satisfaction of the amount of all or any damages and other
 sums which the said contractor may have become liable to pay hereunder but nevertheless
 
+=== PAGE 99 ===
 445] CONTRACTS 95
 the interest of the said sum of /........................................................................................... money/
 Pro-notes or securities received in exchange therefor may in the meantime be paid over to the
@@ -4397,6 +4497,7 @@ retained.
 be deemed to be sufficiently given if delivered or sent by Registered Post to the office of the
 said Director General of Posts / the Head of the circle / the Superintendent / the Postmaster.
 
+=== PAGE 100 ===
 445] CONTRACTS 96
 (16). If the Contractor shall die before the expiration of this contract, The Director General of Posts
 or the said Head of the circle or the said Superintendent or the said Postmaster may at his
@@ -4433,6 +4534,7 @@ had to deal with the matters to which this agreement relates, and that in the co
 duties as such Government servant he has expressed views on all or any of the matters in
 dispute of difference. The award of such arbitrator shall be final and binding on the parties
 
+=== PAGE 101 ===
 445] CONTRACTS 97
 to this agreement. It is a term of this agreement that in the event of such arbitrator to whom
 the matter is originally referred being transferred or vacating his office or being unable to act
@@ -4456,6 +4558,7 @@ Trip No. 1 Trip No. 2
 Hs Ms. Hs. Ms. Hs. Ms.
 Total Kilometreage
 
+=== PAGE 102 ===
 445] CONTRACTS 98
 FORM M-51
 AGREEMENT
@@ -4520,6 +4623,7 @@ period of ............................ years from the ..........................
 such notice as is hereinafter mentioned or otherwise in due course of law (hereinafter
 referred to as the said contract period, duly and safely and expeditiously convey daily
 
+=== PAGE 103 ===
 445] CONTRACTS 99
 between the various post offices, Railway stations and aerodromes and places mentioned
 in the schedule hereunto annexed or any amendment thereof as may be made herein
@@ -4582,6 +4686,7 @@ should have doors with locking arrangements. The body of each motor vehicle (exc
 the driver’s cabin) shall have a floor area of not less than 5 square metres and the
 internal height above the floor not less than 1.5 metres.
 
+=== PAGE 104 ===
 445] CONTRACTS 100
 (iv) Four wheeler motor vehicles i.e. those that have run not more than 1,00,000
 kilometres and are not more than five years old and have load carrying capacity of not
@@ -4640,6 +4745,7 @@ for such trip.
 (7) The Contractor shall comply with the instructions of the said Head of the Circle/the
 said Superintendent/the said Postmaster/the Postmasters of various Post Offices
 
+=== PAGE 105 ===
 445] CONTRACTS 101
 mentioned in the schedule of trips hereunto annexed as to the mode in which the said
 postal articles and mail bags shall be stored, packed and loaded in, or removed, from
@@ -4699,6 +4805,7 @@ damage in consequence thereof or to continue the same. In the event of the —�
 inserted in the blank spaces) deciding to continue the contract, the partners of the
 reconstituted firm shall be bound by the terms and conditions of the contract in all
 
+=== PAGE 106 ===
 445] CONTRACTS 102
 respects and to the same intent and effect, as if they were parties to the contract and
 such partners shall execute a fresh contract to that effect when called upon by the
@@ -4759,6 +4866,7 @@ in accordance with the time table hereinbefore provided and in the event of fail
 efficient
 deliver or take up any postal article or mail bags at any of the places or offices service
 
+=== PAGE 107 ===
 445] CONTRACTS 103
 prescribed in the schedule of trips, the contractor shall be liable to pay the
 undermentioned amounts:
@@ -4815,6 +4923,7 @@ amount of loss or damages which the Government may have sustained even though
 the amount be in excess of the sum forfeited and the security so forfeited may or may
 not be taken towards satisfacion of any such loss or damages.
 
+=== PAGE 108 ===
 445] CONTRACTS 104
 (15) The said sum of Rs. ............................. deposited as Security deposit in any one of the
 prescribed forms shall be retained by Government as security for the due and faithful
@@ -4872,6 +4981,7 @@ AND PROVIDED FURTHER that in reckoning such kilometreage only distances shall
 be measured between postal terminals affected by the shortest route unless that route
 is closed for vehicular traffic, notwithstanding that vehicles may have to travel further
 
+=== PAGE 109 ===
 445] CONTRACTS 105
 and if a vehicle of a lower capacity than that specified in the schedule of trips or order
 is used for any reason and as a consequence it has taken more than one trip to move
@@ -4933,6 +5043,7 @@ six calendar months as the Government may require.
 right in his absolute discretion to reject temporarily or permanently and require the
 contractor not to use accordingly any motor vehicle provided or kept by the contractor
 
+=== PAGE 110 ===
 445] CONTRACTS 106
 for the purposes of this agreement which he may consider unfit or unsafe to be
 employed for the purpose of carrying the said postal articles and mail bags or any such
@@ -4993,6 +5104,7 @@ whereof is hereinbefore otherwise expressly provided for) shall be referred to t
 arbitration of any person appointed by the Member (Operations), Postal Services
 Board, or in case his designation is changed or his office is abolished, to the sole
 
+=== PAGE 111 ===
 445] CONTRACTS 107
 arbitration of any person appointed by the officer who for the time being is entrusted,
 whether or not in addition to other functions, with the functions of the Member
@@ -5017,6 +5129,7 @@ reference and award respectively shall be in the sole discretion of the sole arb
 The venue of the arbitration proceedings will be the office of the Director-General of
 Posts at New Delhi or such other place which the sole arbitrator may decide.
 
+=== PAGE 112 ===
 445] CONTRACTS 108
 THE SCHEDULE REFERRED TO
 (Particulars of trips showing the stopping places)
@@ -5025,36 +5138,42 @@ Down Trips Up Trips
 Trip No. 1 Trip No. 2 Trip No. 1 Trip No. 2
 Hrs. Mts. Hrs. Mts. Hrs. Mts. Hrs. Mts.
 
+=== PAGE 113 ===
 445] CONTRACTS 109
 Vehicle No. 2 on week days
 Down Trips Up Trips
 Trip No. 1 Trip No. 2 Trip No. 1 Trip No. 2
 Hrs. Mts. Hrs. Mts. Hrs. Mts. Hrs. Mts.
 
+=== PAGE 114 ===
 445] CONTRACTS 110
 Vehicle No. 1 on Sundays
 Down Trips Up Trips
 Trip No. 1 Trip No. 2 Trip No. 1 Trip No. 2
 Hrs. Mts. Hrs. Mts. Hrs. Mts. Hrs. Mts.
 
+=== PAGE 115 ===
 445] CONTRACTS 111
 Vehicle No. 2 on Sundays
 Down Trips Up Trips
 Trip No. 1 Trip No. 2 Trip No. 1 Trip No. 2
 Hrs. Mts. Hrs. Mts. Hrs. Mts. Hrs. Mts.
 
+=== PAGE 116 ===
 445] CONTRACTS 112
 Vehicle No. 1 on P.O. Holidays
 Down Trips Up Trips
 Trip No. 1 Trip No. 2 Trip No. 1 Trip No. 2
 Hrs. Mts. Hrs. Mts. Hrs. Mts. Hrs. Mts.
 
+=== PAGE 117 ===
 445] CONTRACTS 113
 Vehicle No. 2 on P.O. Holidays
 Down Trips Up Trips
 Trip No. 1 Trip No. 2 Trip No. 1 Trip No. 2
 Hrs. Mts. Hrs. Mts. Hrs. Mts. Hrs. Mts.
 
+=== PAGE 118 ===
 445] CONTRACTS 114
 IN WITNESS whereof the said parties to these presents have hereunto set
 their respective hands the day and year first above written.
@@ -5086,6 +5205,7 @@ In the presence of—
 (2) ..............................................
 *Delete whichever alternative is not applicable.
 
+=== PAGE 119 ===
 445] CONTRACTS 115
 Form M-51 (a)
 NOTICE INVITING TENDERS FOR MAIL MOTOR CONTRACT
@@ -5135,6 +5255,7 @@ Dated
 * The authority inviting the tender should clearly indicate the type and capacity of vehicle required and delete
 the entry which is not required.
 
+=== PAGE 120 ===
 445] CONTRACTS 95
 Form M-51 (b)
 TENDER FORM FOR MAIL MOTOR CONTRACT TECHNICAL BID
@@ -5189,6 +5310,7 @@ Date: Name of tenderer:
 Address of tenderer:
 * Delete whichever is not applicable.
 
+=== PAGE 121 ===
 445] CONTRACTS 117
 Form M-51 (c)
 TENDER FORM FOR MAIL MOTOR CONTRACT PRICE BID
@@ -5243,6 +5365,7 @@ and I fail to start the service contracted for by ............................. 
 my earnest money shall be forfeited and my tender and contract shall be regarded as void and I will have no claim
 of any sort upon the Government of India.
 
+=== PAGE 122 ===
 445] CONTRACTS 118
 11. I agree to have this agreement registered and bear all the expenses in connection therewith covering the charge
 for stamps, etc.
@@ -5269,6 +5392,7 @@ Place: (Signature)
 Date: Name of the tenderer:
 Address of the tenderer:
 
+=== PAGE 123 ===
 446—452] BUILDINGS 119
 CHAPTER X
 LANDS AND BUILDINGS
@@ -5317,6 +5441,7 @@ building. The branch occupying the greater portion of the floor area is the “o
 rent for the accommodation occupied by other branches. In the case of buildings in joint occupation of “Posts” and
 “Telegraphs” branches, in which the floor area used by the respective branches is equal, the buildings should be treated
 
+=== PAGE 124 ===
 452—457] BUILDINGS 120
 as owned by the “Posts Office” branch. In the rare event of the telegraph portion of a combined office occupying larger
 area than the postal portion, the building should be regarded as belonging to the “Telegraph” branch.
@@ -5364,6 +5489,7 @@ sanction of the President. If a project for the construction of a Postal Buildin
 Expenditure Finance Committee is found to be justified with reference to receipts from a transaction of sale, the sale
 should not be effected before the project has been approved by that Committee.
 
+=== PAGE 125 ===
 458—460] BUILDINGS 121
 III. Purchase or acquisition of land and buildings
 458. The question of the suitability of a particular site should be decided by the Head of the Circle on a consideration
@@ -5418,6 +5544,7 @@ accordance with the various policy decisions taken in this regard from time to t
 searched in the localities considered most suitable for the specific purpose for which land is required, and
 a tentative selection made.
 
+=== PAGE 126 ===
 460—463] BUILDINGS 122
 (ii) The Heads of Circles will arrange a preliminary inspection of the sites and determine their suitability for
 different purposes in accordance with the instructions issued in this regard.
@@ -5471,6 +5598,7 @@ following cases:—
 (i) When it is the recognized duty or accepted policy of the Department to provide quarters at Government
 expense.
 
+=== PAGE 127 ===
 463—467] BUILDINGS 123
 (ii) When it is necessary on public grounds for the officer to reside on, or close to, the premises in which
 his duties have to be performed, such as a post office or a telegraph office, etc.
@@ -5520,6 +5648,7 @@ or formerly intended to be used, were certified by the President under Section 1
 Central Government. The State Government has no power to interfere in any way in regard to such land and buildings,
 and they are under the exclusive control of this Department.
 
+=== PAGE 128 ===
 468—482] BUILDINGS 124
 468. If it is necessary to acquire any land or building situate in a Governor’s State for post and telegraph purposes,
 the State Government will be asked under Section 127 of the Government of India Act, 1935, to acquire the land on
@@ -5571,6 +5700,7 @@ the Heads of the Circle, with their annual budget, an annual forecast of repairs
 powers in each case. The Head of Circles will forward consolidated schedules to the Director-General alongwith the
 schedule for building projects.
 
+=== PAGE 129 ===
 483—488] BUILDINGS 125
 483. Cancelled.
 483-A. In case of works which fall within the powers of a Superintendent of Post Offices or Railway Mail Service but
@@ -5623,6 +5753,7 @@ should be reported by the local officer to the Executive Engineer a completion c
 by the contractor certifying that the work has been carried out by the contractor according to the estimate and to his
 entire satisfaction. The Executive Engineer will then make payment of the bill direct to the contractor.
 
+=== PAGE 130 ===
 488—494] BUILDINGS 126
 All these building works ordinarily be carried out through selected contractors whose tenders have been called
 for and accepted as laid down in Rule 494; in exceptional cases such as repairs to leaky roofs during rainy season,
@@ -5675,6 +5806,7 @@ NOTE 1.—Where the works for which the Executive Engineer, has called for tende
 limit, the sanction of the Head of the Circle or any higher authority, as the case may be, should be obtained before
 the tenders are accepted.
 
+=== PAGE 131 ===
 494—498] BUILDINGS 127
 NOTE 2.—While accepting the tenders at the beginning of the year on the basis of the local P.W.D. schedule
 of rates, the analysis of rates furnished should carefully be scrutinized with a view to ensuring that cost of materials
@@ -5726,6 +5858,7 @@ and repairs to and shifting and maintenance of existing electric installations i
 buildings the cost of which is chargeable to “Repairs to Electric Installations” provided this charge is a Government
 liability.
 
+=== PAGE 132 ===
 498—512] BUILDINGS 128
 NOTE 2.—Nothing in these rules is to be construed as a permission to officers to carry out in instalments any
 system of works or alterations of which the cost in the aggregate would exceed what they are empowered to sanction.
@@ -5777,6 +5910,7 @@ may be utilized to the fullest extent.
 511. Deleted.
 512. Deleted.
 
+=== PAGE 133 ===
 513—524] BUILDINGS 129
 Repairs
 513. The Head of a Circle has full powers of sanction and allotment of funds in respect of repairs to buildings.
@@ -5826,6 +5960,7 @@ given, as there will naturally be cases in which doubts may arise as to whether 
 concur. In such cases it would be advisable to apply for expenditure sanction before going to the labour and expense
 of preparing detailed plans and estimates.
 
+=== PAGE 134 ===
 525—529-B] BUILDINGS 130
 525. Appropriation means the allotment of a sum of money from within a unit of appropriation of a particular sum
 of money to meet expenditure on a specified object. It is in effect a financial sanction and is operative only for the
@@ -5875,6 +6010,7 @@ NOTE.—For the above purpose, the original cost of building would include book 
 land, usual departmental charges for supervision and storage and freight and incidental charges as laid down in para.
 1946-E.
 
+=== PAGE 135 ===
 529-B—529-C] BUILDINGS 131
 (b) Depreciation & Maintenance charges for Civil Works:
 (i) Depreciation charges @2% of the original cost of building mentioned in the note above but
@@ -5927,6 +6063,7 @@ of the Department of Posts but no longer required by that Department, except tha
 of such fittings, the original value should be taken into account for the purpose of determining the liability of the
 Department of Posts.
 
+=== PAGE 136 ===
 529-D—535-A] BUILDINGS 132
 529-D. When any Railway buildings specially built for Postal purposes are damaged or destroyed by earthquake, fire,
 erosion of the sea or other unforeseen circumstances, the Railways concerned will meet the cost of the special repairs
@@ -5980,6 +6117,7 @@ NOTE 3.—In case a building is let out to a private person if the rate of rent 
 purpose is higher than the standard rent calculated under F.R. 45-B, the higher local rent should be charged vide
 para 588.
 
+=== PAGE 137 ===
 535-B—538] BUILDINGS 133
 535-B. When accommodation rented by the Department of Posts is let out to the members of the Postal staff for
 residential purposes, the recovery of rent may be effected in accordance with the provisions of Fundamental Rules 45-
@@ -6033,6 +6171,7 @@ has been provided as a private residence, the apportionment of the new cost betw
 portions for the purpose of assessment of rent should be made on the best possible approximation. If expenditure is
 incurred only on one portion of a building, the entire cost for the purpose of assessment of rent will be taken on such
 
+=== PAGE 138 ===
 538—540] BUILDINGS 134
 portion. Where the additions and alterations result in increasing the floor area or the non-residential portion only and
 there is no alteration or increase in the floor area in the residential portion, the rent charged for the residential portion
@@ -6079,6 +6218,7 @@ Electric, water-supply and sanitary installations
 540. The question of the provision of electric lights and fans should be dealt with separately from that of house-
 rent, and irrespective of the capital expenditure incurred on a house.
 
+=== PAGE 139 ===
 541—545] BUILDINGS 135
 541. The provision of electric lights and fans should not, however, be accepted as a liability. All applications for
 installations will be closely scrutinized by the authority competent to sanction the proposal.
@@ -6130,6 +6270,7 @@ the occupant direct to the Company. But in cases where separate meters cannot be
 of wiring necessitating additional expenditure, the share of charges for electric energy should be recovered from the
 occupants of quarters in cash (and not through the pay bill) and credited in the cash book.
 
+=== PAGE 140 ===
 545-A—549] BUILDINGS 136
 (ii) Where the same building is used partly as quarters and partly as an office and energy is supplied
 departmentally, subsidiary meters should invariably be fitted up and separate readings quoted to prove the correctness
@@ -6185,6 +6326,7 @@ per head (in sq. meters)
 10. Head Postmen 3.3
 11. Postmen, Stamp Vendors, Cash Overseer, Overseers, Postmen and Group ‘D’ 1.9
 
+=== PAGE 141 ===
 549—554] BUILDINGS 137
 (b) Standards laid down for provision of accommodation in respect of General purposes
 1. Space for opening of mails
@@ -6235,6 +6377,7 @@ on the number of the largest set and not on the total number of postmen of the o
 as a public hall or whether it is merely intended for the protection of the building or for the protection of the main
 hall from glare, dust or rain.
 
+=== PAGE 142 ===
 555—557] BUILDINGS 138
 555. The accommodation required should be calculated on the existing sanctioned staff. Allowance for expansion
 should then be made as specific addition. This addition should be justified on its merits on a review of the past growth
@@ -6280,6 +6423,7 @@ sq.ft.) to a maximum of 150 sq.ft.
 4. Reception room 150 in Circle Office and 120 in In other offices, subject to require-
 Regional Office ment.
 
+=== PAGE 143 ===
 557—558-A] BUILDINGS 139
 Sl. No. Items Accommodation in sq.ft. Remarks
 5. Conference Room (1) 150 in Regional Office with 8
@@ -6332,6 +6476,7 @@ Standard of accommodation for R.M.S. Offices
 558-A. (1) The following instructions should be observed in preparing plans for new R.M.S. building or for the
 extension of existing buildings:—
 
+=== PAGE 144 ===
 558-A—558-B] BUILDINGS 140
 (i) The amount of space necessary in an office must depend on the number of staff working in that office and
 the following standards are laid down as a guide:—
@@ -6385,6 +6530,7 @@ for officials taking rest at an outstation where halt exceeds 3 hours. The amoun
 House must necessarily depend on the number of staff taking rest at an outstation at a time. The following standards
 are laid down as a guide for different types of rest houses:—
 
+=== PAGE 145 ===
 558-B] BUILDINGS 141
 Items For 4 beds For 8 beds For 12 beds For 16 beds For 20/24 Proportionate
 (in sq.mt.) (in sq.mt.) (in sq.mt.) (in sq.mt.) beds (in increase (in sq.mt.)
@@ -6440,6 +6586,7 @@ part thereof.
 NOTE.—These do not include the space required for verandah, passage, lobby, moving space in Lavatory blocks, etc.
 The width of the verandah will however be kept at 2.42 mt.
 
+=== PAGE 146 ===
 559—560] BUILDINGS 142
 Guide plans of post offices
 559. (1) For head offices and of the larger sub-post offices there can be no type plan, as the plan depends on the
@@ -6485,6 +6632,7 @@ NOTE.—In order to reduce the cost, the Platform in the rear of the Post Office
 (Drawing No. PT/A 3589/2) has been curtailed in line with the room for mail cart, Cycle Shed and Store touching external
 wall of hall so as to provide for a space measuring 14' -3" × 8' instead of 14'-3" × 25'.
 
+=== PAGE 147 ===
 560] BUILDINGS 143
 Plan of Post Office or Combined Office where the Sub-postmaster is not assisted by a clerk
 TYPE A
@@ -6497,6 +6645,7 @@ of recesses being made for shelves.
 ALTERNATE TO TYPE A
 [Scale 1 inch=10 ft.]
 
+=== PAGE 148 ===
 560—562] BUILDINGS 144
 NOTES.—
 (a) Narrow door fitted with strong wire netting.
@@ -6526,6 +6675,7 @@ Fixtures and fittings
 562. The Executive Engineer, or other person charged with the preparation of plans for post office buildings, should
 be requested to provide for the following fixtures and fittings, viz.:—
 
+=== PAGE 149 ===
 562] BUILDINGS 145
 (a) There should be in the larger offices as many parts of a counter, and in the smaller offices as many windows
 opening on to the front verandah, as there are departments of the office which deal separately with the
@@ -6573,6 +6723,7 @@ the hot weather.
 which to hang notice boards exhibiting postal notices, etc. Hooks should also be fixed inside the office
 room for hanging up notices, etc.
 
+=== PAGE 150 ===
 562—583] BUILDINGS 146
 (g) The number of fans required in the office rooms should be provided for in the estimate as “fittings”. If
 necessary fans for the postmaster’s quarters may also be included in the estimate, according to the standing
@@ -6628,6 +6779,7 @@ position of the fire;
 (6) In offices fitted with electric lights and fans, at once to switch off the power supply from any lights or fans,
 the leads to which are involved or are likely to be.
 
+=== PAGE 151 ===
 583—584] BUILDINGS 147
 The rules for each building, after they have been approved by the Head of Circle, should be framed and hung
 in a prominent place.
@@ -6679,6 +6831,7 @@ be strictly limited to the accommodation required for the offices and establishm
 quarters in the same building for the officer-in-charge should be made only if in the interest of service, it is considered
 necessary that he should reside in the same building.
 
+=== PAGE 152 ===
 585—593] BUILDINGS 148
 585. In applying for increased rents to house already occupied under sanction Heads of Circles must submit a
 detailed report setting forth the reasons for which such application is necessary. The report should show the rate at
@@ -6726,6 +6879,7 @@ of ear-marked quarters and in cases special rules have been laid down by the Dir
 (2) The term “Seniority” referred to above means seniority, in arrival in the station.
 [Sub-Para (3) deleted].
 
+=== PAGE 153 ===
 594—610-A] BUILDINGS 149
 Overcrowding in the quarters
 594. The fact of Government quarters being allotted to an employee does not entitle him to locate in them a greater
@@ -6774,6 +6928,7 @@ articles of furniture issued are essential in the interest of office work and no
 2. The supply of furniture will not entitle the officers in question to claim (i) any rent for the portion of their
 residence used for office work, (ii) light charges and any other connected expenditure that they may have to incur.
 
+=== PAGE 154 ===
 610-B—610-C] BUILDINGS 150
 Inspection quarters
 610-B. The rules governing occupation of quarters of the Department of Posts and the inspection rooms attached
@@ -6822,6 +6977,7 @@ made use of for this purpose
 151 to 300 300 sq.ft. 225 sq.ft.
 over 300 300 sq.ft. 225 sq.ft.
 
+=== PAGE 155 ===
 610-C] BUILDINGS 151
 (i) Adequate number of WCs, Urinal and Wash Basins, separately for gents and ladies should be provided
 in each building for the recreation clubs for the use of staff members.
@@ -6840,6 +6996,7 @@ extended are not misused by the Recreation clubs and/or Libraries and Reading Ro
 NOTE.—Rule 503 of Postal Financial Handbook, Volume I may also be seen in this connection.
 —————
 
+=== PAGE 156 ===
 611] MISCELLANEOUS RULES 152
 CHAPTER XI
 MISCELLANEOUS RULES
@@ -6887,6 +7044,7 @@ The National Flag is to be flown at half mast during the period of State-Mournin
 it is flown daily as given in (i) above.
 (v) National Anthem
 
+=== PAGE 157 ===
 611—616] MISCELLANEOUS RULES 153
 ‘Jana Gana Mana’ is the National Anthem of India and ‘Vande Mataram’ which has played a historic part in the
 struggle for India’s freedom, shall be honoured equally with ‘Jana Gana Mana’ and shall have equal status with it.
@@ -6937,6 +7095,7 @@ occupying it) and of the senior officer of the other department on the spot.
 616. Except where it is specifically prescribed ink, other than blue, should not be used on official correspondence or in
 official records.
 
+=== PAGE 158 ===
 617—622] MISCELLANEOUS RULES 154
 617. On all matters of small importance, Officers-in-charge of Post Office and Railway Mail Service offices should
 correspond direct with each other. An Inspector Posts will receive all correspondences affecting branch post offices
@@ -6984,6 +7143,7 @@ places the Heads of our missions abroad in an embrrassing position. They are put
 Government concerned. At the same time the Government of India loose the benefit of whatever information,
 advice or assistance they may be able to give in the light of their local knowledge.
 
+=== PAGE 159 ===
 622—628] MISCELLANEOUS RULES 155
 There is no objection to direct correspondence between technical officers in the attached and subordinate offices
 of the Ministries e. g., Director, Indian Agricultural Research Institute, Director, Geological Survey of India,
@@ -7033,6 +7193,7 @@ through the immediate superior of the person addressed. With this exception no o
 the Head of a Circle is authorised to address the Director-General direct.
 628. The following instructions apply to communications to the Directorate on official matters :
 
+=== PAGE 160 ===
 628—633] MISCELLANEOUS RULES 156
 (a) Communications from the Heads of Circles and other authorities directly under the Director General—
 (i) References to the Director General should be in the form of official letters. They should invariably be type-
@@ -7085,6 +7246,7 @@ or valuable papers should be sent registered.
 postmaster, assistant postmaster in the case of head offices and by the deputy sub-postmaster, assistant sub-postmaster in the case of
 sub-offices.
 
+=== PAGE 161 ===
 633-A—637] MISCELLANEOUS RULES 157
 633-A. Correspondence from the head office to one of its sub-offices or branch offices in direct account with the head
 office and vice versa should be enclosed loose in the account bag or b. o. bag, as the case may be. When an important
@@ -7128,6 +7290,7 @@ O & M O & M.
 LI Postal Life Insurance
 SB Savings Bank.
 
+=== PAGE 162 ===
 637] MISCELLANEOUS RULES 158
 File Head Subject (Section of the Circle Office)
 Staff Staff.
@@ -7173,6 +7336,7 @@ pensions and gratuities, security bonds, service books and all
 other personal matters, Character sheets and gradation lists.
 Appointment etc. of candidates.
 
+=== PAGE 163 ===
 637] 159
 MISCELLANEOUS RULES
 C.-(Establishment) Rules regarding creation, revision and abolition or establishments,
@@ -7223,6 +7387,7 @@ irregularities and complaints.
 M.-(Camp articles) Rules regarding camp articles generally. Movements of high
 officers and instructions for the disposal of their camp articles.
 
+=== PAGE 164 ===
 637-A—639] MISCELLANEOUS RULES 160
 Z.-(Miscellaneous) Matters not included under any of the other heads or not requir
 ing separate classification.
@@ -7270,6 +7435,7 @@ special classes of documents which they contain. Every file must be completed by
 received or issued relates to another file besides that in which it has been placed, a copy or an extract from the
 communication should be made and placed on the other file.
 
+=== PAGE 165 ===
 640—644] MISCELLANEOUS RULES 161
 640. The first communication relating to each subject of importance dealt with in an office should be made the basis
 of a separate case, and all subsequent papers belonging to the case should be bundled together. To each case or bundle
@@ -7323,6 +7489,7 @@ The letters despatched should be numbered serially from the beginning of each of
 all subjects should be bundled together in monthly bundles arranged according to the date of closure of each case.
 Current correspondence should be kept in a separate bundle.
 
+=== PAGE 166 ===
 645—653] MISCELLANEOUS RULES 162
 645. The procedure described in the preceding rule should be followed by Postal Inspectors.
 NOTE.—See note below Rule 625.
@@ -7376,6 +7543,7 @@ concerned, and no unauthorised person should be admitted inside the counter.
 postmaster, assistant postmaster in the case of head offices and by the deputy sub-postmaster, assistant sub-postmaster in the case of
 sub-offices.
 
+=== PAGE 167 ===
 653—660-A] MISCELLANEOUS RULES 163
 NOTES.—
 1. A member of public may be permitted with the specific permission of the officer-in-charge to come inside
@@ -7420,6 +7588,7 @@ Nature of repair or
 No. and date of sanction Date of charge Amount Remarks
 replacement
 
+=== PAGE 168 ===
 661—667] MISCELLANEOUS RULES 164
 IIIiIiInland postal service articles
 661. Letters, packets and parcels on postal service are forwarded through the post free of charge, if superscribed
@@ -7469,6 +7638,7 @@ following :—
 (iii) Post Offices of member countries;
 (iv) Post Offices and Postal Administrations.
 
+=== PAGE 169 ===
 667—675/1] MISCELLANEOUS RULES 165
 (c) Air parcels, with the exception of those originating from the International Bureau, are also exempted from
 air surcharge.
@@ -7522,6 +7692,7 @@ higher classification Subject to the provisions of rule 673.
 abbreviations given in the Code Book, but in messages to other than postal officials the words abbreviated must be
 written in full before delivery.
 
+=== PAGE 170 ===
 677/2—681] MISCELLANEOUS RULES 166
 675/2. Administrative messages should be referred to in other service messages by the time of booking and date.
 Important occurrence to be reported by telegram
@@ -7570,6 +7741,7 @@ acknowledgment should be attached to the relevant bill or aquittance roll :—
 (f) subsistance allowance of an official under suspension who cannot attend personally to receive payment or
 has nominated in writing a person or relative to receive such allowances.
 
+=== PAGE 171 ===
 681—686] MISCELLANEOUS RULES 167
 NOTE 1.—Remittances by service money orders as contemplated in this rule are permissible only when the officials
 on leave or the heirs of deceased officials are residing within the areas served by the Indian post offices. Payees
@@ -7617,6 +7789,7 @@ tion :—
 (5) Number of sheets, leaves or pages.
 (6) Size in centimeters or in English measures. e.g., foolscap, folio, royal octavo as the case may be.
 
+=== PAGE 172 ===
 686—692] MISCELLANEOUS RULES 168
 (7) Printer, place of printing and publication, date of issue from press or of publication.
 (8) Price fixed for sale.
@@ -7667,6 +7840,7 @@ acknowledgement due. These papers may be sent by Speed Post in case of emergency
 Sections 3(1) (c) and (3) and (4) of the Indian Official Secrets Act, 1889, and Section 2 of the Official Secrets Act, 1911
 1 & 2 Geo. 5. Chap. 28) all of which provisions are in force in India.
 
+=== PAGE 173 ===
 693—694-A] MISCELLANEOUS RULES 169
 Books and publications
 693. Copies of Code Books and Manuals are supplied to each office in sufficient numbers to meet the requirements
@@ -7721,6 +7895,7 @@ Divisional Map
 (iii) District and Divisional Boundary ----------------------------------------
 (iv) Sub-divisional Boundary - - - - - - - - - - - - - - - - - - - - - -
 
+=== PAGE 174 ===
 694-A] 170
 MISCELLANEOUS RULES
 (v) Head Offices, situated at Headquarters of the District (Name in 1.8" capital letters to
@@ -7775,6 +7950,7 @@ should note on the charge report sent to the Head of the Circle the state in whi
 offices and mail lines. Rivers and streams which are crossed by mail lines should be shown in the sketch-map, and
 the places where bridges or ferries exist should be marked on it.
 
+=== PAGE 175 ===
 695—703] MISCELLANEOUS RULES 171
 Annual Reports
 695. After the end of every official year, an annual report must be submitted to the Director General by Heads of
@@ -7823,6 +7999,7 @@ I—Post Offices
 (b) Cases of highway robberies of special importance.
 (c) Cases of loss of Government money which are of special importance.
 
+=== PAGE 176 ===
 703] MISCELLANEOUS RULES 172
 (d) Cases of special importance in which servants of the post office committed offences punishable by law.
 (e) Cases in which there was a large number of dismissals due to any general cause—such as a strike or desertion
@@ -7866,6 +8043,7 @@ under retirement, resignation, dismissal and death.
 (d) Nature and extent of rewards.
 (f) A statement showing punishments awarded during the year in the form below :—
 
+=== PAGE 177 ===
 704—707] MISCELLANEOUS RULES 173
 Number of officials/officers punished with minor penalty Number of officials/officers punished with major penalty
 (g) A brief review of the achievements and participation of Postal Staff in sports, games, etc
@@ -7970,6 +8148,7 @@ strativ Group ‘B’
 Group ‘C’
 Group ‘D’
 
+=== PAGE 178 ===
 708—711] MISCELLANEOUS RULES 174
 708. For this purpose, each Head of a Circle and officers concerned should have the publications concerned carefully
 examined and thoroughly revised in due time and, on the dates specified in the following clauses, send to the office
@@ -8029,6 +8208,7 @@ Orders.
 *The postmaster’s personal duties prescribed in this rule may, under the orders of the Heads of the Circles, be performed by the deputy
 sub-postmaster, assistant sub-postmaster or head clerk in the case of sub-offices.
 
+=== PAGE 179 ===
 711—712] MISCELLANEOUS RULES 175
 (1) (2) (3) (4) (5)
 }
@@ -8090,6 +8270,7 @@ be accepted for use for sale of Postal Publications and Forms.
 postmaster, assistant postmaster or head clerk in the case of head offices and by assistant sub-postmaster or head clerk in the case
 of sub-offices.
 
+=== PAGE 180 ===
 712—721] 176
 MISCELLANEOUS RULES
 A record of the names and addresses of persons who purchase the Guide should be kept and, on receipt of fresh
@@ -8145,6 +8326,7 @@ Aligarh, Identity Cards are supplied to the following classes of officials :—
 postmaster, assistant postmaster or head clerk in the case of head offices and by assistant sub-postmaster or head clerk in the case
 of sub-offices.
 
+=== PAGE 181 ===
 721] MISCELLANEOUS RULES 177
 Cases of issue of cards to categories of staff other than those mentioned above should be referred to the Director
 General by the Superintendent Postal Stores Forms and Seals, Aligarh.
@@ -8269,6 +8451,7 @@ fo
 erutangiS skrameR
 1 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
 
+=== PAGE 182 ===
 722—726] MISCELLANEOUS RULES 178
 722. Cancelled.
 Thumb and finger impressions
@@ -8322,6 +8505,7 @@ and children and remoter issue by such assumed surname of B. C. accordingly.
 IN WITNESS WHEREOF I have hereunto subscribed my former and adopted names of A. C. and A. B. C. and
 affixed my seal this..................................day of ..................
 
+=== PAGE 183 ===
 726—737] 179
 MISCELLANEOUS RULES
 ]}
@@ -8366,6 +8550,7 @@ Definitions of terms used in foregoing rules will be as follows :—
 I. The supply of uniforms should be considered to be made solely in the interest of administration and should not
 be regarded as a condition of services. Uniforms may, however, be treated as concomitant of services.
 
+=== PAGE 184 ===
 737] MISCELLANEOUS RULES 180
 (a) Uniforms will be provided to the following classes of officials—
 1. Postal Overseers.
@@ -8415,6 +8600,7 @@ Winter : Forage cap, short buttoned up closed coat, trousers, socks and shoes.
 Type ‘B’ (for operative Class IV staff like Mail Peons, Farrashes, Office Peon and Jamadars (in Class IV). All other officials
 entitled for supply of uniform except Sweepers, Darwans, and Watermen.)
 
+=== PAGE 185 ===
 737] MISCELLANEOUS RULES 181
 Summer : Bush shirt, one with full sleeves, and another with half sleeves, with four pockets, trousers with buttons,
 pocket buckle straps and chappals.
@@ -8464,6 +8650,7 @@ Service, Postal Machine Assistants Grade I and II and two pockets on either lowe
 Class IV Staff belonging to Postal Machine Repairs and ing.
 Maintenance Organizations.
 
+=== PAGE 186 ===
 737] MISCELLANEOUS RULES 182
 (ii) Civil Wing Staff—(Erstwhile workcharged) Paint- Two cotton overalls a year.
 ers, Assistant painters, Fitters, Assistant fitters, Car-
@@ -8513,6 +8700,7 @@ uniforms. In addition, one full sleeve woollen jersey will also be supplied.
 F. and below 58° F. a warm jersey to be worn over the cotton uniform will be supplied to both indoor and
 outdoor staff who are supplied with cotton uniforms.
 
+=== PAGE 187 ===
 737] MISCELLANEOUS RULES 183
 (c) In case of officials who are entitled to the supply of uniforms and who are required to perform touring duties
 warm uniforms and warm jerseys, as the case may be, may be supplied to them if the conditions of temperature
@@ -8560,6 +8748,7 @@ to refund the stitching charges at once or have the amount deducted from his/her
 If the uniform is still not stitched by him/her within the next 30 days, cost of the material would also be
 recovered from his/her pay immediately. Such employees would also become liable for disciplinary action.
 
+=== PAGE 188 ===
 737] MISCELLANEOUS RULES 184
 (e) The quantity of the cloth as well as the amount advanced to each employee will also entered in a separate
 register to be maintained personally by the head of the office (or under his direct supervision, if the head
@@ -8602,6 +8791,7 @@ the Department.
 winter. In case of seasonal offices in hill stations, warm uniforms may be provided instead of cotton if justified by the
 temperature. The periodicity of supply will be according to the period for which they are employed.
 
+=== PAGE 189 ===
 737] MISCELLANEOUS RULES 185
 Umbrellas
 X. Umbrellas will be supplied as a protection against the intense heat in summer or heavy rain fall in the Monsoon,
@@ -8645,6 +8835,7 @@ immediately on their return.
 entitled for the supply of waterproof will be supplied with waterproof coats without hoods or caps as well as umbrellas.
 (e) (1) Drivers sub-para (a) (v) above noted covered in, (2) Chowkidars, (3) Gateman, (4) Lorry Cleaners.
 
+=== PAGE 190 ===
 737] MISCELLANEOUS RULES 186
 Badges and Belts
 XII. All officials supplied with uniforms will be supplied with a red plastic badge round in shape with a diameter of
@@ -8691,6 +8882,7 @@ eligible for supply of shoes with the approval of appointing authority. This wil
 three years and before the commencement of the third winter.
 (26-6/99-UPE Dt. 24.09.2001).
 
+=== PAGE 191 ===
 737] MISCELLANEOUS RULES 187
 Gum Boots
 XIX. Gum boots may be supplied to the following categories of staff.
@@ -8742,6 +8934,7 @@ XXI.1. Warm over-coats will be supplied to outdoor officials subject to the foll
 below 40° F. a warm over-coat will be supplied to outdoor officials entitled to warm uniform under the provisions
 of rule 737 [IV] [a] to [c].
 
+=== PAGE 192 ===
 737—742] MISCELLANEOUS RULES 188
 (b) In places here the average of the daily minimum temperature prevailing during the coldest month of the year
 is 40 degrees Farenheit or above and does not exceed 45 degrees Farenheit, a warm overcoat will be supplied
@@ -8791,6 +8984,7 @@ to the Superintendent for orders and such particulars as are known to the postma
 regarding the case should be reported at the same time.
 742 - A to742 -G Deleted
 
+=== PAGE 193 ===
 743—748] BUDGET ESTIMATES AND CONTROL 189
 CHAPTER XII
 BUDGET ESTIMATES AND CONTROL
@@ -8838,6 +9032,7 @@ is closed to find out whether these were avoidable or not and whether funds coul
 the close of the year and to give instructions as to any change of procedure which may be necessary to secure proper
 control over expenditure.
 
+=== PAGE 194 ===
 749—755] BUDGET ESTIMATES AND CONTROL 190
 Preparation of Estimates
 (a) General
@@ -8891,6 +9086,7 @@ of the Expenditure Finance Committee, the approval of the Honourable Finance Min
 expenditure is incurred. In such cases it will be the responsibility of the Ministry concerned to approach the Finance
 Minister in his capacity as Chairman of the Expenditure Finance Committee through the Finance Division accredited
 
+=== PAGE 195 ===
 755—756-A] BUDGET ESTIMATES AND CONTROL 191
 to that Ministry and the Secretary, Revenue and Expenditure Department unless it can be quite clearly established from
 facts and figures that savings in one head are likely to materialise and can be diverted to meet new expenditure in some
@@ -8936,6 +9132,7 @@ less than Rs. 50 crore Ministry
 (d) Rs. 50 crore and above CNE Minister in-charge of Administrative
 but less than Rs. 100 crore CNE Ministry and the Finance Minister
 
+=== PAGE 196 ===
 756-A—760] BUDGET ESTIMATES AND CONTROL 192
 (e) Rs. 100 crore and above CNE Cabinet/CCEA
 (f) Proposal for new autonom- CNE Cabinet/CCEA
@@ -8986,6 +9183,7 @@ year and to meet which no permanent recurring savings are available, should be i
 (ii) Demand for payment of Dividend to General Revenues, Appropriation to Reserve Funds and repayment
 of Loans from General Revenues.
 
+=== PAGE 197 ===
 761—765] BUDGET ESTIMATES AND CONTROL 193
 761. The sub-heads and demand units under which these main grants are distributed, are shown below:—
 Expenditure met from Revenue
@@ -9035,6 +9233,7 @@ himself in respect of sub-head A1(1)-Directorate on the estimates received from 
 tions, on the estimates submitted by the Postal Accounts, and on other information regarding probable future
 developments known to him. For the purpose of determining the amounts to be included in the schedule under certain
 
+=== PAGE 198 ===
 765—768] BUDGET ESTIMATES AND CONTROL 194
 other heads, subsidiary information as detailed below will be obtained by the Director General from the parties
 concerned not later than the 15th October:—
@@ -9087,6 +9286,7 @@ Abstract E—Engineering Expenses-all detailed heads.
 Presses”, “Jail and private presses” and freight charges relating to “Supplies from Stationery Offices, Kolkata’’ and
 “Printing done by India Government Presses and Security Printing Press, Nashik”.
 
+=== PAGE 199 ===
 768—768-E] BUDGET ESTIMATES AND CONTROL 195
 Stores and Manufacture Suspense—Details of stores and manufacture operations, the estimates in respect of
 which are prepared by the Chief Controller of Telegraph Stores and General Manager, Posts and Telegraphs Workshops
@@ -9137,6 +9337,7 @@ of the Director General not later than the 25th October.
 Any important alterations found necessary after submission of these statements should be communicated to
 the office of the Director General on or before the 30th November.
 
+=== PAGE 200 ===
 768-F—769] BUDGET ESTIMATES AND CONTROL 196
 (III) Procedure in the Director General’s Office
 768-F. As soon as the statements in Form Bgt. 2 are received in the Director General’s Office, they will be thoroughly
@@ -9183,6 +9384,7 @@ or other information are communicated by the Postal/Telecom Accounts wherever th
 becomes apparent.
 (4) Stamps, Postcards, Printing and Stationery
 
+=== PAGE 201 ===
 769] BUDGET ESTIMATES AND CONTROL 197
 Information necessary to prepare the revised and budget estimates under “Stationery and Printing” will be
 obtained from other Departments etc. (See Rule 765).
@@ -9234,6 +9436,7 @@ forwarded to the Postal Accounts for inclusion in the revenue and receipt estima
 affecting the Revenue and Receipts will also be communicated to the Postal Accounts by the above date.
 *The publication of the bulletin has been held in abeyance temporarily.
 
+=== PAGE 202 ===
 769—771] BUDGET ESTIMATES AND CONTROL 198
 Preliminary estimates of revenue and receipts for the current and next years based on the approximate actuals
 for seven months of the current year, will be received from the office of the Postal Accounts on 30th November. Any
@@ -9286,6 +9489,7 @@ Vacant permanent posts, remaining unfilled will not be included in these figures
 numbers in all cases will be grouped according to time scales of pay or fixed pay, as the case may be, only abnormal
 variations being explained in the last column of the form. On receipt of these statements of strength etc., the Head
 
+=== PAGE 203 ===
 771—780] BUDGET ESTIMATES AND CONTROL 199
 of each Circle Including an Administrative Officer directly subordinate to the Director-General will compile and furnish
 by the 31st December a statement showing separately for each abstract (i) the number of staff actually employed on
@@ -9336,6 +9540,7 @@ is based on actuals for the three preceding years and the first three months of 
 and developments that may become known to the Directorate after the issue of the final budget. The revenue portion
 of this estimate is prepared by the Postal Accounts and communicated to the Director-General, for inclusion in the
 
+=== PAGE 204 ===
 780—785] BUDGET ESTIMATES AND CONTROL 200
 complete estimates. To enable him to prepare the estimate, the Director-General’s office intimates to the Postal Accounts
 by the 31st of July each year any schemes or other developments which are likely to affect the revenue of the
@@ -9387,6 +9592,7 @@ their own involving more expenditure in one Circle and less in another under the
 pay charges should be promptly reported by the Circles to the Director-General to enable the necessary re-appropriation
 of funds from one Circle to another being made to meet the needs of the situation.
 
+=== PAGE 205 ===
 785—791] BUDGET ESTIMATES AND CONTROL 201
 When payments of pay and allowances are made in one Circle in respect of the staff belonging to another Circle
 and the Circle under whose jurisdiction the payments are made does not operate on the head of account to which the
@@ -9439,6 +9645,7 @@ and is submitted to the Ministry of Communications and the Ministry of Finance.
 791. For purposes of decading whether there is need for an additional grant or the possibility of a surrender (Rule
 795), estimates of probable expanditure for the year have to be made on the basis of the latest information available
 
+=== PAGE 206 ===
 791—796-A] BUDGET ESTIMATES AND CONTROL 202
 in respect of actuals. As regards heads of expenditure, under which it is obvious that the outlay is fairly regular
 throughout the year, the rate of expenditure to the end of any month corresponds fairly to the monthly budget
@@ -9496,6 +9703,7 @@ III of the Book of Financial Powers, an extract from which is reproduced as Appe
 Heads of Circles. etc. in December, and copies thereof communicated to the Accounts offices concerned and the Postal
 Accounts. On receipt of these revised allotments, Heads of Circles, etc. should review the position of funds with
 
+=== PAGE 207 ===
 796-A—797-B] BUDGET ESTIMATES AND CONTROL 203
 reference to the latest actuals and other information available with them and regulate the expenditure for the remaining
 months to keep it within the revised allotments. In case there is need for any modifications a report should be sent
@@ -9552,6 +9760,7 @@ then be noted in separate sheets. The statements of variations thus completed un
 sent in convenient batches to the Accounts office. The last batch of the completed statements should be sent so
 as to reach the Accounts office not later than the 30th June positively.
 
+=== PAGE 208 ===
 797-B—803] BUDGET ESTIMATES AND CONTROL 204
 The Accounts office will, after taking necessary action, forward the completed statements of variations (with
 explanations sheets of the Circles) so as to reach the Director-General’s office not later than the 15th July positively.
@@ -9597,6 +9806,7 @@ appropriation to the respective detailed heads under which those works are class
 works is debited to those heads and no expenditure is recorded against the head “Lump sum for regrant of lapses.”
 -----
 
+=== PAGE 209 ===
 LIST OF APPENDICES 205
 LIST OF APPENDICES
 Appendix No. 1.—List of Returns due from the Directorate.
@@ -9625,6 +9835,7 @@ Appendix No. 17.—Central Civil Services (Recognition of Service Associations) 
 Appendix No. 18.—Postal Security Instructions.
 Appendix No. 19.—Postal Buildings.
 
+=== PAGE 210 ===
 APPENDIX NO. 1-2 206
 APPENDIX NO. 1
 [Referred to in rule 685]
@@ -9665,6 +9876,7 @@ Berne.
 APPENDIX NO. 2
 DELETED
 
+=== PAGE 211 ===
 APPENDIX NO.3 207
 APPENDIX NO. 3
 [Referred to in Rule 693]
@@ -9719,6 +9931,7 @@ Director of Accounts, Posts.
 Head Offices.
 Gazetted sub-postmaster.
 
+=== PAGE 212 ===
 APPENDIX NO.3 208
 Sl. No. Title of Publications To whom supplied
 Selection grade sub-offices.
@@ -9778,6 +9991,7 @@ Postal Training Centres.
 6. Postal Manual, Volume VI Heads of Circles/Regions.
 (Post Office), Part I, II & III. SSPOs/SPOs.
 
+=== PAGE 213 ===
 APPENDIX NO.3 209
 Sl. No. Title of publications To whom supplied
 Supervising officers (Post Office and Railway Mail Service.)
@@ -9838,6 +10052,7 @@ Overseers.
 13. Telegraphic Message Code. Heads of Circles/Regions.
 SSPOs/SPOs.
 
+=== PAGE 214 ===
 APPENDIX NO.3 210
 Sl. No. Title of publications To whom supplied
 Supervising officers (Post Office and R.M.S.).
@@ -9900,6 +10115,7 @@ Postal Stores/Stock Depots.
 Head Offices.
 Sub-offices.
 
+=== PAGE 215 ===
 APPENDIX NO.3 211
 Sl. No. Title of publications To whom supplied
 Sub-Record Offices.
@@ -9957,6 +10173,7 @@ Director-General, Posts and Telegraphs Audit.
 Postal Stores/Stock Depots.
 Postal Training Centres.
 
+=== PAGE 216 ===
 APPENDIX NO.3 212
 Sl. No. Title of publications To whom supplied
 27. Catalogue of articles supplied. Heads of Circles/Regions.
@@ -10017,6 +10234,7 @@ Head Record Offices.
 Returned Letter Offices.
 Postal Training Centres.
 
+=== PAGE 217 ===
 APPENDIX NO. 3-5 213
 Sl. No. Title of publications To whom supplied
 33. Manual of Appointments and Heads of Circles/Regions.
@@ -10063,6 +10281,7 @@ the service and redemption of Debt.
 Court.
 5. The pensions payable to or in respect of Judges of the Federal Court. 112 (3) (d) (ii)
 
+=== PAGE 218 ===
 APPENDIX NO. 5-6 214
 Details of Expenditure Relevant Article
 6. The pensions payable to or in respect of Judges of any High Court which exercises 112 (3) (d) (iii)
@@ -10115,6 +10334,7 @@ funding pattern etc., whether approval of full Planning Commission has been obta
 (b) Whether there are schemes with overlapping objectives and coverage in other Ministries and states? If so,
 the details of such schemes and the scope for integration.
 
+=== PAGE 219 ===
 APPENDIX NO. 6 215
 (c) New Proposal/Modified/Revised Cost Estimate.
 (d) Reasons and justification for proposal, indicating historical background, circumstances in which the need have
@@ -10161,6 +10381,7 @@ the basis of these rates. [1(5) PF. II/96 dated 6-8-97].
 Indicate the position year wise and also whether any budget provision has been made and if not, how it
 is proposed to be arranged? Has any expenditure been incurred already?
 
+=== PAGE 220 ===
 APPENDIX NO. 6 216
 (b) Details of the scheme of financing clearly bringing out the financial obligations undertaken by the PSU/
 Ministry with or without the proposal under consideration. In other words, details of commitment on account
@@ -10206,6 +10427,7 @@ monetary term [1(5) PF-II/96 dt. 06-08-97].
 (ii) on completion cost basis.
 (b) Economic IRR
 
+=== PAGE 221 ===
 APPENDIX NO. 6 217
 (i) at constant prices,
 (ii) on completion cost basis.
@@ -10254,6 +10476,7 @@ the status regarding their fulfillment.
 details in this regard be indicated.
 [1(1)/PF-II/85 dated 17-09-91].
 
+=== PAGE 222 ===
 APPENDIX NO. 6 218
 22. Whether the issue of cost and time overrun was brought before EC/QPR?[M-12016/5/97-PAMD dt. 19-12-97]. If
 so, details of decision taken in EC/QPR & further follow up action.
@@ -10305,6 +10528,7 @@ of the EFC/PIB format may also be kept in view.
 (iv) Inter-ministerial consultations: The final DPR should be circulated alongwith draft EFC/PIB Memo to the
 Department of Expenditure, Planning Commission and any other concerned Ministries for seeking comments before
 
+=== PAGE 223 ===
 APPENDIX NO. 6 219
 official level appraisal. Techno-economic clearance should also be obtained from agencies like CEA and CWC wherever
 required. Thereafter, the EFC/PIB Memo alongwith appraisal note/comments of the relevant Ministries and Planning
@@ -10348,6 +10572,7 @@ shall be considered for appraisal/approval without FR/DPR with effect from July 
 (GOI, MOF(D.O.E.) O.M. No. 1(2)-PF-II/03 Dt. 07-05-03)
 .....
 
+=== PAGE 224 ===
 APPENDIX NO. 6 220
 ANNEXURE 1
 GENERIC STRUCTURE OF THE DPR
@@ -10401,6 +10626,7 @@ undertaken in case of large, beneficiary-oriented projects.
 Success criteria for each Deliverable/Output of the project should also be specified in measurable terms
 to assess achievement against proximate goals.
 
+=== PAGE 225 ===
 APPENDIX NO. 6 221
 (xvi) Financial and economic analysis: Financial and economic analysis of the project may be undertaken where
 the financial returns are quantifiable. This analysis would generally be required for investment and infrastructure
@@ -10410,6 +10636,7 @@ of assets after project completion, and other related issues should be addressed
 Note: Requirements of the EFC/PIB format may also be kept in view while preparing the DPR.
 .....
 
+=== PAGE 226 ===
 APPENDIX NO. 6 222
 ANNEXURE II
 TIME FRAME FOR APRAISAL AND APPROVAL OF PROJECTS/SCHEMES
@@ -10439,6 +10666,7 @@ Note: Wherever the recommended time frame is not adhered to any stage, the conce
 out an appropriate trigger mechanism to take the matter to the next higher level for timely decision making.
 .....
 
+=== PAGE 227 ===
 APPENDIX NO. 6 223
 ANNEXURE III
 Expenditure Finance Committee—Fresh appraisal by SFC/EFC for continuation of on-going schemes
@@ -10471,6 +10699,7 @@ conditions are met in all cases which are continued without fresh consideration.
 (MOF(DOE) OM No. 1(3) PF -II/ 201 Dt.10-05-2002.
 .....
 
+=== PAGE 228 ===
 APPENDIX NO. 6 224
 ANNEXURE IV2262222222III
 Expenditure Finance Committee—Fresh appraisal by SFC/EFC for continuation of on-going schemes
@@ -10497,6 +10726,7 @@ EFC format for this purpose.
 [(MOF(DOE) O.M. No.1(3)-PF-II/2001.Dt.10-07.2002)].
 .....
 
+=== PAGE 229 ===
 APPENDIX NO. 6 225
 ANNEXURE-V
 OFFICE MEMORANDUM
@@ -10543,6 +10773,7 @@ respect of projects with outlay upto Rs. 500 crores has been dispensed with and 
 considered by PIB directly.
 3. Authority for Approval
 
+=== PAGE 230 ===
 APPENDIX NO. 6 226
 (a) Original Cost Estimates:—
 Project/scheme Outlay Approval Authority
@@ -10589,6 +10820,7 @@ PIB and approval of the CCEA.
 (b)(3) Criterion for appraisal forum and level of authority for approval of RCE will be cost overrun and not
 time overrun.
 
+=== PAGE 231 ===
 APPENDIX NO. 6 227
 (b)(4) The existing procedure prescribes that RCE cases should be decided by the same authority, which had
 approved the original proposal notwithstanding any subsequent delegation of powers. This applies to
@@ -10638,6 +10870,7 @@ instructions etc. This order supersedes this Department’s OM No. 1(5)-PF II/96
 sede any specific relaxation granted to a Ministry/Department by the Cabinet/CCEA.
 This order will be effective from the date of issue.
 
+=== PAGE 232 ===
 APPENDIX NO. 6 228
 This has the approval of the Finance Minister.
 (MOF(DOE) O.M.No.1(3)-PF-II/2001Dt.18-2-2002).
@@ -10680,6 +10913,7 @@ O.M.dated 18.02.2002. No further approval of the Minister in charge in such case
 (MOF&CA(DOE) No. 1(3)/PF-II/2001 (Pt.ii) Dt. 27.12.2002)
 .....
 
+=== PAGE 233 ===
 APPENDIX NO.6 229
 ANNEXURE VI
 The Cabinet Committee on Economic Affairs at its meeting held on 25-6-98, inter alia, decided as under:
@@ -10713,6 +10947,7 @@ require fixing the responsibility are brought before it without any delay.
 6. This issues with the approval of Deputy Chairman, Planning Commission.
 (Planning Commission D.O.No.14015/2/98-PAMD Dt.19-08-1998)
 
+=== PAGE 234 ===
 APPENDIX NO. 6 230
 CHECK LIST FOR DETERMINING THE RESPONSIBILITY FOR TIME AND COST OVER-RUNS
 A—ADMINISTRATIVE AND PROCEDURAL DELAYS
@@ -10746,6 +10981,7 @@ Failures Agency/person responsible
 (cid:190) Rehabilitation of displaced not done (cid:190)
 (cid:190) Others (Specify) (cid:190)
 
+=== PAGE 235 ===
 APPENDIX NO. 6 231
 C—FUND CONSTRAINTS
 Failures Agency/person responsible
@@ -10782,6 +11018,7 @@ Failures Agency/person responsible
 (cid:190) 1st stage clearance required but not obtained (cid:190)
 (cid:190) Poor quality of DFR (cid:190)
 
+=== PAGE 236 ===
 APPENDIX NO. 6 232
 Failures Agency/person responsible
 (cid:190) Short-listing of Consultants not done (cid:190)
@@ -10819,6 +11056,7 @@ Failures Agency/person responsible
 *Time schedule for tendering
 (cid:190) Not drawn up (cid:190)
 
+=== PAGE 237 ===
 APPENDIX NO. 6 233
 Failures Agency/person responsible
 (cid:190) Delay in preparation of tender documents (cid:190)
@@ -10856,6 +11094,7 @@ project not designated
 *Monitoring Mechanism at Ministry level
 (cid:190) Not set-up (cid:190)
 
+=== PAGE 238 ===
 APPENDIX NO. 6 234
 Failures Agency/person responsible
 (cid:190) Progress not monitored periodically (cid:190)
@@ -10865,6 +11104,7 @@ Failures Agency/person responsible
 (cid:190) Others (Specify) (cid:190)
 .....
 
+=== PAGE 239 ===
 APPENDIX No. 7-8 235
 APPENDIX No. 7
 [Referred to in Rule 151]
@@ -10884,6 +11124,7 @@ dated the 7th January, 1919.
 APPENDIX NO. 8
 (DELETED.)
 
+=== PAGE 240 ===
 APPENDIX No. 9 236
 APPENDIX No. 9
 List of officers to whom copies of G.Os. should be supplied
@@ -10901,6 +11142,7 @@ charge of no-delivery sub-offices.
 (4) Head record officers, record or sub-record officers in the selection grade.
 (5) All recognised Trade Unions/Associations.
 
+=== PAGE 241 ===
 APPENDIX No. 10 237
 APPENDIX No. 10
 (Referred to in Rule 580)
@@ -10950,6 +11192,7 @@ II. “Minimax”—½ gallon capacity C.T.C.—
 (i) See that the union is screwed on as tightly as possible and the gland not through which the plunger
 passes is adjusted so that the plunger is tight push-fit.
 
+=== PAGE 242 ===
 APPENDIX No. 10 238
 (ii) See that the filler cap closing the orifice through which the C.T.C. is poured into the appliance is tightly
 screwed down and the washer is in good condition.
@@ -10996,6 +11239,7 @@ solution should be renewed.
 5. Replace acid bottle carefully with point downward, screw cap on tightly with the spindle pulled out
 to its full extent.
 
+=== PAGE 243 ===
 APPENDIX No. 10 239
 6. See the nozzle is clear of any foreign matter by inserting a piece of wire.
 7. Examine the outside of the extinguisher to see whether it is corroded and required repainting. If there
@@ -11015,6 +11259,7 @@ They require comparatively little attention. During inspection it should be seen
 tion and in the event of their not being used they should be re-charged at least once a year according to the instructions
 given on each charge supplied.
 
+=== PAGE 244 ===
 APPENDIX No. 11 240
 APPENDIX NO. 11
 (Referred to in Rule 610-B)
@@ -11064,6 +11309,7 @@ The Director General,
 Department of Posts, Dak Bhawan,
 New Delhi-110001.
 
+=== PAGE 245 ===
 APPENDIX No. 11 241
 Subject:—Permission to occupy inspection quarters beyond a period of 60 days.
 PART A
@@ -11101,6 +11347,7 @@ The information furnished by the Officer at paras (i) to (xi) above has been che
 Signature
 (Head of the Circle)
 
+=== PAGE 246 ===
 APPENDIX No. 11 242
 10. An Officer on tour may occupy the Inspection Quarters for a period not exceeding ten days at a time. Any further
 occupation will be as per the provisions contained in Para (9) above.
@@ -11151,6 +11398,7 @@ Pay beyond Rs. 16,400/- Rs. 12/- per day (More than six hours) (Includes charges
 (Rs. 16,401/- & above)
 (ii) For others - Rs. 40/- per day
 
+=== PAGE 247 ===
 APPENDIX NO. 11 243
 (iii) The charges for the use of:-
 Air-conditioner Rs. 8/- per day or a part thereof.
@@ -11189,6 +11437,7 @@ IQ Guntakal O/o RMS AG Dn.
 Gunyskal -518 802
 IQ Chittor- 517 001
 
+=== PAGE 248 ===
 APPENDIX NO. 11 244
 IQ Anantapur HO-515001
 IQ SRO, Anantpur-515802
@@ -11223,6 +11472,7 @@ Raipur HPO
 DELHI Meghdoot Bhawan, Link Road,
 New Delhi - 110 001
 
+=== PAGE 249 ===
 APPENDIX NO. 11 245
 Foreign Post, Kotla Road,
 New Delhi-110002
@@ -11255,6 +11505,7 @@ KARNATAKA Museume Road
 Bangalore GPO
 Fraser Town PO Bangalore
 
+=== PAGE 250 ===
 APPENDIX NO. 11 246
 Postal Trg. Centre, Mysore
 Madikeri HO (SK)
@@ -11289,6 +11540,7 @@ Mahabaleshwar PO
 Lonavala
 Ahmednagar HO Building,
 
+=== PAGE 251 ===
 APPENDIX NO. 11 247
 Ahmednagar-414001
 Shrirampur HO Building, Shrirampur,
@@ -11321,6 +11573,7 @@ Ajmer HO
 Meghdoot Bhawan, Shastri Nagar, Ajmer
 TAMIL NADU O/o. CPMG Chennai
 
+=== PAGE 252 ===
 APPENDIX NO. 11 248
 TAMIL NADU—Concld. Teynampet PO Erode HPO, Erode-636001
 Vadapalani PO Salem HPO, Salem-636001
@@ -11353,6 +11606,7 @@ Bulandshahar
 Jhansi RMS
 Mathura Jn. RMS
 
+=== PAGE 253 ===
 APPENDIX NO. 11 249
 UTTAR PRADESH—Contd. HPO Compound Allahabad
 Ghazipur HO
@@ -11385,6 +11639,7 @@ WEST BENGAL CPMG Kolkata-700012
 CPMG Kolkata-700012
 CPMG Kolkata-700012
 
+=== PAGE 254 ===
 APPENDIX NO. 11 250
 CPMG Kolkata-700012
 CPMG Kolkata-700012
@@ -11401,6 +11656,7 @@ Jalpaiguri HO
 Shantiniketan PO,Birbhum
 Tamluk HO, Tamluk
 
+=== PAGE 255 ===
 APPENDIX NO. 12 251
 APPENDIX NO. 12
 [Referred to in Rule 269-B and 269-C]
@@ -11447,6 +11703,7 @@ of a responsible person deputed by him.
 (b) All discrepancies noticed must be brought to account immediately, so that the stores account may repre-
 sent the true state of the stores.
 
+=== PAGE 256 ===
 APPENDIX NO. 12 TO 15 252
 (c) Shortage and damages, as well as unserviceable stores, must be reported immediately to the authority
 competent to write off the loss.
@@ -11484,6 +11741,7 @@ Deleted.
 APPENDIX NO. 15
 Deleted.
 
+=== PAGE 257 ===
 APPENDIX NO. 16 253
 APPENDIX NO. 16
 [Referred to in Rule 789-A]
@@ -11533,6 +11791,7 @@ below:—
 (i) The cash expenditure figures incorporated in the circle office compilations should be such as have been
 duly verified as having been booked by the account offices in their monthly compilations of accounts.
 
+=== PAGE 258 ===
 APPENDIX NO. 16 254
 (ii) All transfer and book entries made either at the instance of circle offices or at that of account offices should
 be brought under control by establishing a continuous contact at every stage between the two accounts
@@ -11584,6 +11843,7 @@ being retained in the audit office, and (iii) one being sent by the audit office
 The necessary copies should be prepared by carbon and all copies except the office copy should be sent to the audit office
 with the monthly cash accounts. The copies should bear the address of each of the controlling officers to whom each is to
 
+=== PAGE 259 ===
 APPENDIX NO. 16 255
 be sent by the audit office. The statement will include all expenditure under heads of fluctuating expenditure. Such of it as
 is controlled by first class post masters and divisional superintendents will be posted from (i) the contingent register as
@@ -11635,6 +11895,7 @@ Section V—Procedure in case of non-receipt of statements—Form A—duly verif
 13. In case of non-receipt of these statements in any month, controlling officers will remind the audit offices and at
 the same time ask the disbursing offices concerned to send copies of this form submitted by them to the audit offices. This
 
+=== PAGE 260 ===
 APPENDIX NO. 16 256
 should be done as a measure of precaution in order, if necessary, to complete the subsequent processes on the basis of
 figures unverified by audit. If statements (Forms AA and B) are furnished to the circle office on the basis of figures
@@ -11681,6 +11942,7 @@ Note.—Owing to the late receipt of the monthly statements showing details of b
 the register in Form E cannot be closed and the figures of unadjusted balance under each head cannot be communicated
 through Form B, which is due for submission to the circle office on 19th of the following month.
 
+=== PAGE 261 ===
 APPENDIX NO. 16 257
 A copy of the statement in Form G received from the audit office and an extract from the register in Form E for
 each month after it has been duly completed and closed should also be submitted to the circle office alongwith the
@@ -11729,6 +11991,7 @@ authority as communicated in column 6 of Form B, should also be noted below the 
 bottom of this register. The total amount of liabilities accepted during the month for the entire circle should be struck out
 in this register. This total should then be ready for transfer to column 5 of Form F.
 
+=== PAGE 262 ===
 APPENDIX NO. 16 258
 D.—CASH EXPENDITURE
 31. The statements of progress of expenditure—Form B—will being to be received in the circle office from the 19th
@@ -11777,6 +12040,7 @@ from audit offices accompanied by statements of book adjustments and other trans
 while checking the ‘B’ Statements. These should be intimated in ordinary letters or by such other means as may be found
 convenient by circle offices.
 
+=== PAGE 263 ===
 APPENDIX NO. 16 259
 I.—REPORT ON PROGRESS OF EXPENDITURE
 43. A register in Form F should be maintained monthly in the Circle Office for each abstract. The figures for
@@ -11816,6 +12080,7 @@ exceed Rs. 200 or 10 per cent, whichever may be less, under a secondary unit of 
 undertaken, unless the cause of discrepancy is easily ascertainable and its adjustment can be effected without any incon-
 venience. The audit office figure should be accepted as correct in such cases.
 
+=== PAGE 264 ===
 APPENDIX NO. 17 260
 APPENDIX NO. 17
 (To be abolished in Part-II, Section 3, sub-Section (i) of the Gazette of India.)
@@ -11862,6 +12127,7 @@ mands atleast 15 per cent membership;
 (ii) The membership of the Government servant shall be automatically discontinued on his ceasing to belong
 to such category;
 
+=== PAGE 265 ===
 APPENDIX NO. 17 261
 (e) Government employees who are in service shall be members or office bearers of the Service Association;
 (f) The Service Association shall not be formed to represent the interests, or on the basis, of any caste, tribe
@@ -11912,6 +12178,7 @@ these rules has failed to comply with any of the conditions set out in rule 5 or
 giving an opportunity to the Service Association to present its case, withdraw the recognition accorded to such
 Association.
 
+=== PAGE 266 ===
 APPENDIX NO. 17 262
 9. Relaxation—The Government may dispense with or relax the requirements of any of these rules to such extent
 and subject to such conditions as it may deem fit in regard to any Service Association.
@@ -11923,6 +12190,7 @@ Sd/-
 Joint Secretary to the Govt. of India
 (F. N. 2/10/80-JCA)
 
+=== PAGE 267 ===
 APPENDIX NO. 17 263
 Government of India
 Ministry of Communications
@@ -11970,6 +12238,7 @@ is of common interest to members;
 (b) the Association shall not espouse or support the cause of individual Extra Departmental Agents relating
 to service matters;
 
+=== PAGE 268 ===
 APPENDIX NO. 17 264
 (c) the Association shall not maintain any political fund or lend itself to the propagation of the views of any
 political party or a member of such party;
@@ -12014,6 +12283,7 @@ Sd./-
 (B. P. Sharma)
 Director (SR)
 
+=== PAGE 269 ===
 APPENDIX NO. 18 265
 APPENDIX NO. 18
 P. & T. SECURITY INSTRUCTIONS
@@ -12062,6 +12332,7 @@ will be regularly inspected and its contents checked against the Key Register by
 Security work, who will record a certificate, atleast once in three months, to the effect that the keys are
 intact. Action in this behalf will be initiated by the Security Unit.
 
+=== PAGE 270 ===
 APPENDIX NO. 18 266
 (g) The loss of a key should be reported immediately to the Officer responsible for security. Subordinate
 offices should submit a report to the Director-General also intimating the action taken and the lock
@@ -12114,6 +12385,7 @@ ment, from which the documents originated, to decide at what stage it should be 
 try/Department concerned in this regard should therefore be solicited. Similarly a reference should be made to the
 Cabinet Secretariat, in respect of Cabinet papers.
 
+=== PAGE 271 ===
 APPENDIX NO. 18 267
 (iii) Each officer of or above the rank of an Asstt. Director General in the Directorate or a Gazetted Officer in
 the subordinate offices shall check that a classified case coming bears the appropriate security classification, and down-
@@ -12168,6 +12440,7 @@ Officer or Head Assistant concerned and a note kept in the Register.
 A running account of other copies, which are retained for future, shall be kept in column 8 of the Register and
 up-to-date balance struck on each occasion of fresh issue of copies.
 
+=== PAGE 272 ===
 APPENDIX NO. 18 268
 Used stencil, if retained, shall be treated as a spare copy and accounted for in the Register.
 All secret waste, i.e., rough drafts, stencil papers etc. of secret documents shall be carefully collected and shall be
@@ -12219,6 +12492,7 @@ of copies made etc. shall also be shown on the office copy.
 which should remain in the personal custody of the Section Officer. This safe should not be used for storing unclassified
 papers.
 
+=== PAGE 273 ===
 APPENDIX NO. 18 269
 (ii) Custody of Secret papers:—
 (a) A secret paper should remain in the custody of the person dealing with it and no other person should be
@@ -12271,6 +12545,7 @@ ers in secure covers or where the room in which they are placed is itself locked
 the section, has access to them. Even in such sections/rooms, ribbons, should be changed only at the beginning of
 working day.
 
+=== PAGE 274 ===
 APPENDIX NO. 18 270
 (b) In a dual colour ribbon, the red portion on which words stand out clearly should not be used to type
 revealing words.
@@ -12319,6 +12594,7 @@ the vehicle in which the peon or the messenger is carrying it.
 box, the key of which must be in his possession. This box must be kept all along in his custody till he reaches his
 residence where also this must be placed in a secure place to which no outsider may have access.
 
+=== PAGE 275 ===
 APPENDIX NO. 18 271
 (e) Classified documents when carried from one place to another must be put in securely fastened bags or
 boxes, which must always be in the immediate possession of the carrier and must never be left unattended. It must be
@@ -12370,6 +12646,7 @@ Surprise Checks
 27. In order to ensure that the security instructions are strictly adhered to, surprise checks shall be carried out
 during office hours as well as after closing hours, frequently but irregularly, by the Section Officers as well as other
 
+=== PAGE 276 ===
 APPENDIX NO. 18 272
 Officers. It is impressed on all employees that any lapse noticed during such surprise checks may, apart from any other
 section that may be taken also into consideration in making an assessment of his ability, efficiency and integrity at the
@@ -12420,6 +12697,7 @@ Act, he shall be guilty of an offence under this Section.
 information, which relates to munitions of war, communicates, it directly or indirectly, to any foreign power or in any
 other manner prejudicial to the safety or interests of the State, he shall be guilty of an offence under this Section.
 
+=== PAGE 277 ===
 APPENDIX NO. 18 273
 (4) A person guilty of an offence under this Section shall be punishable with imprisonment for a term which may
 extend to two years, or with fine or with both.
@@ -12442,6 +12720,7 @@ No. or received styled/ issued copies copies copies if smudged
 Subject typed any copies
 1 2 3 4 5 6 7 8 9 10 11 12
 
+=== PAGE 278 ===
 APPENDIX NO. 18 274
 ANNEXURE IV
 SECURITY DO’S AND DON’TS
@@ -12482,6 +12761,7 @@ DON’T sent SECRET papers through peons unless they are locked in boxes or seal
 DON’T make notes on SECRET subjects in your diary. If you must, destroy the notes as soon as possible.
 DON’T discuss SECRET subjects on the phone which is a PUBLIC service, not a SECRET service.
 
+=== PAGE 279 ===
 APPENDIX NO. 18 275
 DON’T fully close the doors of safes, cabinets or cupboards unless they are locked. A closed safe may give the
 impression that it is locked while actually it is not.
@@ -12529,6 +12809,7 @@ time of employment.
 15. In order to ensure that the security instructions are strictly adhered to, surprise checks shall be carried out
 during office hours frequently but irregularly by the Section Officer as well as other officers.
 
+=== PAGE 280 ===
 APPENDIX NO. 18 276
 16. The occasions when classified documents are taken out of office, should be limited as much as possible.
 17. When breach of security occurs, the main objective is:—
@@ -12574,6 +12855,7 @@ record and two copies will be sent to the audit office alongwith the monthly acc
 (4) In the case of circle offices, 2 copies will be prepared by carbon process, only columns 1 and 4 being filled
 in, and sent to the audit office.
 
+=== PAGE 281 ===
 (5) In giving particulars of changes made by it, audit will specify the division affected by the change.
 (6) Only columns 1 and 4 should be filled in respect of expenditure not controlled by the subordinate control-
 ling units.
@@ -12685,6 +12967,7 @@ tion
 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
 [For instructions, see reverse]
 
+=== PAGE 282 ===
 FORM B—Contd.
 IMPORTANT INSTRUCTIONS :-
 (1) This form should be compiled monthly by each superintendent of post offices, superintendent of railway
@@ -12722,6 +13005,7 @@ APPENDIX NO. 18 278
 1 2 3 4 5 6 7 8 9
 [For instructions, see reverse]
 
+=== PAGE 283 ===
 APPENDIX NO. 18 279
 FORM C
 IMPORTANT INSTRUCTIONS :-
@@ -12768,6 +13052,7 @@ vouchers accepted by these authorities should be noted. Separate pages should be
 of account. The monthly total of liabilities accepted against each head of account should be transcribed in
 column 6 of Form B.
 
+=== PAGE 284 ===
 APPENDIX NO. 18 280
 (2) A similar register should also be maintained by the circle office for liabilities by it. The lump total for each
 subordinate controlling authority as exhibited in column 6 of Form B should be noted by the circle office
@@ -12819,6 +13104,7 @@ month column 8]
 1 2 3 4 5 6 7 8 9 10 11 12
 [For instructions see reverse.]
 
+=== PAGE 285 ===
 APPENDIX NO. 18 281
 FORM F
 IMPORTANT INSTRUCTIONS :-
@@ -12850,6 +13136,7 @@ bill or other particulars of transfer entry
 reference)
 [For instructions see reverse]
 
+=== PAGE 286 ===
 APPENDIX NO. 18 282
 FORM G
 IMPORTANT INSTRUCTIONS :-
@@ -12887,6 +13174,7 @@ Book Debits
 Total
 Grand Total
 
+=== PAGE 287 ===
 APPENDIX NO. 19 283
 APPENDIX NO. 19
 Postal Buildings

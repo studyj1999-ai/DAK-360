@@ -13,12 +13,15 @@ import {
   ChevronRight,
   Sparkles,
   HelpCircle,
+  Mail,
+  ListChecks,
 } from "lucide-react";
 import KnowledgeEngine from "./KnowledgeEngine";
 import CircularIntelligence from "./CircularIntelligence";
 import KnowledgeGraphExplorer from "./KnowledgeGraphExplorer";
 import CalculatorsHub from "./CalculatorsHub";
 import AnalyticsEngine from "./AnalyticsEngine";
+import OfficeGenerator from "./OfficeGenerator";
 
 type OfficeTab =
   | "overview"
@@ -28,7 +31,7 @@ type OfficeTab =
   | "reference"
   | "tools"
   | "analytics"
-  | "assistant";
+  | "generator";
 
 interface Props {
   role: string;
@@ -43,8 +46,8 @@ const TABS: Array<{ id: OfficeTab; label: string; icon: any }> = [
   { id: "graph", label: "Knowledge Graph", icon: Network },
   { id: "reference", label: "Reference Library", icon: BookOpen },
   { id: "tools", label: "Office Tools", icon: Wrench },
+  { id: "generator", label: "Email & Duty Gen", icon: Mail },
   { id: "analytics", label: "Office Analytics", icon: BarChart3 },
-  { id: "assistant", label: "Procedure Assistant", icon: HelpCircle },
 ];
 
 export default function OfficeWorkspace({ role, onXpEarn, onNavigate }: Props) {
@@ -98,22 +101,8 @@ export default function OfficeWorkspace({ role, onXpEarn, onNavigate }: Props) {
           {tab === "graph" && <KnowledgeGraphExplorer />}
           {tab === "reference" && <ReferenceLibrary />}
           {tab === "tools" && <CalculatorsHub />}
+          {tab === "generator" && <OfficeGenerator />}
           {tab === "analytics" && <AnalyticsEngine role={role as any} />}
-          {tab === "assistant" && onNavigate && (
-            <div className="p-4 text-center">
-              <HelpCircle className="h-10 w-10 mx-auto text-muted-foreground mb-2" />
-              <p className="text-sm font-semibold mb-1">Procedure Assistant</p>
-              <p className="text-xs text-muted-foreground mb-3">
-                Ask DAK AI for step-by-step procedures — RD closure, claim processing, EMO payment, etc.
-              </p>
-              <button
-                onClick={() => onNavigate("assistant")}
-                className="text-xs text-primary hover:underline"
-              >
-                Open DAK AI →
-              </button>
-            </div>
-          )}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -130,7 +119,7 @@ function OfficeOverview({ onNavigate }: { onNavigate: (t: OfficeTab) => void }) 
     { id: "reference", label: "Reference Library", desc: "PO Guide, Postal Manuals, SB Manual, PLI Rules", icon: BookOpen, gradient: "from-blue-600 to-indigo-600" },
     { id: "tools", label: "Office Tools", desc: "11 calculators + premium estimators", icon: Wrench, gradient: "from-indigo-600 to-purple-600" },
     { id: "analytics", label: "Office Analytics", desc: "Operational performance metrics", icon: BarChart3, gradient: "from-blue-700 to-indigo-700" },
-    { id: "assistant", label: "Procedure Assistant", desc: "AI-guided step-by-step procedures", icon: HelpCircle, gradient: "from-cyan-600 to-blue-600" },
+    { id: "generator", label: "Email & Duty Gen", desc: "Generate official emails + duty rosters", icon: Mail, gradient: "from-cyan-600 to-blue-600" },
   ];
 
   return (
