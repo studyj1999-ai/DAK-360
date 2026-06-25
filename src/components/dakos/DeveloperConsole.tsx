@@ -46,38 +46,55 @@ interface Props {
   onClose?: () => void;
 }
 
-const ADMIN_PASSWORD = "dakos-admin-2026"; // Demo password — in production this would be JWT auth
-
 export default function DeveloperConsole({ onClose }: Props) {
-  // Initialize authed from sessionStorage synchronously to avoid setState-in-effect
-  const [authed, setAuthed] = useState(() => {
+  // Token stored in sessionStorage — password NEVER stored client-side
+  const [authToken, setAuthToken] = useState<string | null>(() => {
     try {
-      return sessionStorage.getItem("dakos-admin-session") === "active";
+      return sessionStorage.getItem("dakos-admin-token");
     } catch {
-      return false;
+      return null;
     }
   });
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const login = () => {
-    if (password === ADMIN_PASSWORD) {
-      setAuthed(true);
-      setError("");
-      try {
-        sessionStorage.setItem("dakos-admin-session", "active");
-      } catch {}
-    } else {
-      setError("Invalid admin password. Hint: dakos-admin-2026");
+  const authed = !!authToken;
+
+  // Secure login — password sent to server over HTTPS, server returns signed token
+  const login = async () => {
+    if (!password) return;
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const data = await res.json();
+      if (data.status === "success" && data.token) {
+        setAuthToken(data.token);
+        setPassword(""); // Clear password from memory immediately
+        try {
+          sessionStorage.setItem("dakos-admin-token", data.token);
+        } catch {}
+      } else {
+        setError(data.error || "Authentication failed.");
+      }
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
   const logout = () => {
-    setAuthed(false);
+    setAuthToken(null);
     setPassword("");
     try {
-      sessionStorage.removeItem("dakos-admin-session");
+      sessionStorage.removeItem("dakos-admin-token");
     } catch {}
   };
 
@@ -103,12 +120,14 @@ export default function DeveloperConsole({ onClose }: Props) {
                   placeholder="Enter admin password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && login()}
+                  onKeyDown={(e) => e.key === "Enter" && !loading && login()}
                   className="pr-10"
+                  disabled={loading}
                 />
                 <button
                   onClick={() => setShowPassword((v) => !v)}
                   className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  type="button"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -119,11 +138,16 @@ export default function DeveloperConsole({ onClose }: Props) {
                 {error}
               </div>
             )}
-            <Button className="w-full" onClick={login} disabled={!password}>
-              <Shield className="h-4 w-4 mr-1.5" /> Login to Developer Console
+            <Button className="w-full" onClick={login} disabled={!password || loading}>
+              {loading ? (
+                <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Authenticating...</>
+              ) : (
+                <><Shield className="h-4 w-4 mr-1.5" /> Login to Developer Console</>
+              )}
             </Button>
             <p className="text-[10px] text-muted-foreground text-center">
-              Demo password: <code className="bg-muted px-1 rounded">dakos-admin-2026</code>
+              Password is verified server-side. No password is stored in your browser.
+              <br />Session expires in 1 hour.
             </p>
           </div>
         </Card>

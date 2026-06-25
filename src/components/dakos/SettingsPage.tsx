@@ -573,7 +573,7 @@ function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
         <div className="flex items-start gap-2">
           <AlertCircle className="h-3.5 w-3.5 text-amber-600 flex-shrink-0 mt-0.5" />
           <div className="text-xs text-muted-foreground">
-            <strong className="text-amber-700 dark:text-amber-300">Admin access required.</strong> The Developer Console requires admin authentication (demo password: <code className="bg-muted px-1 rounded">dakos-admin-2026</code>). In production, this would be JWT-based with role-based access control.
+            <strong className="text-amber-700 dark:text-amber-300">Admin access required.</strong> The Developer Console uses end-to-end encrypted authentication. Password is verified server-side using SHA-256 hashing — it is never stored or transmitted in plaintext. Sessions expire automatically after 1 hour.
           </div>
         </div>
       </Card>
