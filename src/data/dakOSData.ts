@@ -2974,7 +2974,7 @@ export const schemes: SchemeConfig[] = [
   { code: "NSC", name: "National Savings Certificate", interestRate: 7.7, compounding: "half-yearly", minAmount: 1000, maxAmount: 0, minTenureMonths: 60, maxTenureMonths: 60, taxBenefit: true, notes: "5-yr. 80C eligible. Compounded semi-annually, payable on maturity." },
   { code: "KVP", name: "Kisan Vikas Patra", interestRate: 7.5, compounding: "yearly", minAmount: 1000, maxAmount: 0, minTenureMonths: 115, maxTenureMonths: 115, taxBenefit: false, notes: "Doubles in 115 months (9 years 7 months). No 80C." },
   { code: "PPF", name: "Public Provident Fund", interestRate: 7.1, compounding: "yearly", minAmount: 500, maxAmount: 150000, minTenureMonths: 180, maxTenureMonths: 180, taxBenefit: true, notes: "15-yr extendable in 5-yr blocks. 80C. Tax-free interest." },
-  { code: "SSY", name: "Sukanya Samriddhi Yojana", interestRate: 8.3, compounding: "yearly", minAmount: 250, maxAmount: 150000, minTenureMonths: 252, maxTenureMonths: 252, taxBenefit: true, notes: "Girl child <10 yr. 21-yr tenure. Deposit for 15 yrs. 80C. Tax-free." },
+  { code: "SSY", name: "Sukanya Samriddhi Yojana", interestRate: 8.2, compounding: "yearly", minAmount: 250, maxAmount: 150000, minTenureMonths: 252, maxTenureMonths: 252, taxBenefit: true, notes: "Girl child <10 yr. 21-yr tenure. Deposit for 15 yrs. 80C. Tax-free." },
 ];
 
 // PLI/RPLI approximate premium rates (per ₹1000 SA per year) by age band

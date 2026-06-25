@@ -18,12 +18,13 @@ export type ProductCategory =
   | "NSC"
   | "KVP"
   | "SSA"
+  | "PPF"
   | "PLI"
   | "RPLI"
   | "IPPB"
   | "Postal Services";
 
-export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics";
+export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics" | "Tax Benefit" | "Long Term";
 
 export interface ProductFAQ {
   q: string;
@@ -103,7 +104,7 @@ export const products: Product[] = [
       { name: "Initial deposit (₹500 minimum)", required: true },
       { name: "Nomination form (Form 1 or 2)", required: false, notes: "Recommended" },
     ],
-    interestRate: "4.0% p.a. (Q1 FY27)",
+    interestRate: "4.0% p.a. (Q3 FY26)",
     interestRateValue: 4.0,
     compounding: "Yearly (calculated on min balance 10th-31st of each month)",
     minInvestment: "₹500",
@@ -159,8 +160,8 @@ export const products: Product[] = [
       { name: "Nomination form", required: false, notes: "Recommended" },
       { name: "Monthly deposit mandate (SB debit or cash)", required: true },
     ],
-    interestRate: "6.8% p.a. (Q1 FY27)",
-    interestRateValue: 6.8,
+    interestRate: "6.7% p.a. (Q3 FY26)",
+    interestRateValue: 6.7,
     compounding: "Quarterly",
     minInvestment: "₹100/month (multiples of ₹10)",
     maxInvestment: "No limit",
@@ -214,8 +215,8 @@ export const products: Product[] = [
       { name: "TD Account Opening Form", required: true },
       { name: "Lump-sum deposit (cheque/cash/NEFT)", required: true },
     ],
-    interestRate: "7.0%–7.6% p.a. (Q1 FY27, varies by tenure)",
-    interestRateValue: 7.5,
+    interestRate: "6.9%-7.5% p.a. (Q3 FY26, varies by tenure)",
+    interestRateValue: 7.4,
     compounding: "Quarterly",
     minInvestment: "₹1,000 (multiples of ₹100)",
     maxInvestment: "No limit",
@@ -268,8 +269,8 @@ export const products: Product[] = [
       { name: "MIS Account Opening Form", required: true },
       { name: "Lump-sum deposit (₹1,000 to ₹9,00,000)", required: true },
     ],
-    interestRate: "7.5% p.a. (Q1 FY27)",
-    interestRateValue: 7.5,
+    interestRate: "7.4% p.a. (Q3 FY26)",
+    interestRateValue: 7.4,
     compounding: "Monthly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
     maxInvestment: "₹9,00,000 (single) / ₹15,00,000 (joint)",
@@ -322,7 +323,7 @@ export const products: Product[] = [
       { name: "Existing POSB Savings Account passbook", required: true },
       { name: "For retired employees: retirement certificate", required: false, notes: "If availing 55+/50+ relaxation" },
     ],
-    interestRate: "8.2% p.a. (Q1 FY27)",
+    interestRate: "8.2% p.a. (Q3 FY26)",
     interestRateValue: 8.2,
     compounding: "Quarterly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
@@ -379,7 +380,7 @@ export const products: Product[] = [
       { name: "NSC Purchase Form (NC-71)", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.7% p.a. (Q1 FY27, compounded semi-annually)",
+    interestRate: "7.7% p.a. (Q3 FY26, compounded semi-annually)",
     interestRateValue: 7.7,
     compounding: "Semi-annually",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -436,8 +437,8 @@ export const products: Product[] = [
       { name: "KVP Purchase Form", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.5% p.a. (Q1 FY27, doubles in 115 months)",
-    interestRateValue: 7.5,
+    interestRate: "7.5% p.a. (Q3 FY26, doubles in 115 months)",
+    interestRateValue: 7.4,
     compounding: "Yearly",
     minInvestment: "₹1,000 (multiples of ₹100)",
     maxInvestment: "No limit",
@@ -492,8 +493,8 @@ export const products: Product[] = [
       { name: "SSA Account Opening Form (SB-9)", required: true },
       { name: "Initial deposit (₹250+)", required: true },
     ],
-    interestRate: "8.3% p.a. (Q1 FY27) — highest among small savings",
-    interestRateValue: 8.3,
+    interestRate: "8.2% p.a. (Q3 FY26) — highest among small savings",
+    interestRateValue: 8.2,
     compounding: "Yearly",
     minInvestment: "₹250/year",
     maxInvestment: "₹1,50,000/year",
@@ -517,6 +518,70 @@ export const products: Product[] = [
       { title: "SB Order — SSY interest rate revision Q1 FY27 (8.3%)", source: "Directorate of Posts", date: "2025-04-01" },
       { title: "Sukanya Samriddhi Account Rules, 2016", source: "Ministry of Finance" },
       { title: "Beti Bachao Beti Padhao Campaign", source: "Ministry of Women and Child Development", date: "2015-01-22" },
+    ],
+    lastUpdated: "2026-06-01",
+  },
+  {
+    id: "prod-ppf",
+    code: "PPF",
+    name: "Public Provident Fund",
+    fullName: "Public Provident Fund (PPF)",
+    shortName: "PPF",
+    category: "PPF",
+    icon: "\u{1F3E6}",
+    color: "#16a34a",
+    tags: ["Savings", "Tax Benefit", "Long Term"],
+    tagline: "15-year tax-free wealth creation with EEE status",
+    overview: "The Public Provident Fund (PPF) is a 15-year long-term savings scheme offered by India Post, backed by the Government of India. It offers tax-free interest and maturity (EEE status — Exempt Exempt Exempt). PPF is one of the most popular tax-saving instruments under Section 80C of the Income Tax Act, with a maximum annual deposit of Rs. 1.5 lakh. The account can be extended in 5-year blocks after maturity. Loans are available from the 3rd to 6th year, and partial withdrawals are allowed from the 7th year onwards.",
+    interestRate: "7.1% p.a. (Q3 FY26, compounded yearly)",
+    interestRateValue: 7.1,
+    compounding: "yearly",
+    minInvestment: "\u20B9500/year",
+    maxInvestment: "\u20B91,50,000/year",
+    tenure: "15 years (extendable in 5-year blocks)",
+    taxBenefit: true,
+    riskLevel: "Sovereign Guaranteed",
+    eligibility: [
+      "Any Indian citizen (including minors with guardian)",
+      "Only one account per person",
+      "NRI cannot open new account (existing continues to maturity)",
+      "Minimum Rs. 500/year, maximum Rs. 1.5 lakh/year",
+    ],
+    documents: [
+      { name: "Aadhaar card", required: true },
+      { name: "PAN card", required: true },
+      { name: "Address proof", required: true },
+      { name: "Passport-size photograph", required: true },
+      { name: "Initial deposit (minimum Rs. 500)", required: true },
+    ],
+    claimProcess: [
+      "Submit Form C (closure form) at the post office on maturity (15 years)",
+      "Provide original passbook + identity proof",
+      "Amount credited to savings account within 7 working days",
+      "For extension: submit Form H within 1 year of maturity",
+    ],
+    faqs: [
+      {
+        q: "What is the PPF interest rate for 2025-26?",
+        a: "7.1% per annum (compounded yearly), effective Q3 FY26. The rate is revised quarterly by the Ministry of Finance.",
+      },
+      {
+        q: "Can I withdraw PPF before 15 years?",
+        a: "Partial withdrawal is allowed from the 7th year onwards, up to 50% of the balance at the end of the 4th preceding year or the preceding year, whichever is lower.",
+      },
+      {
+        q: "Is PPF interest taxable?",
+        a: "No. PPF has EEE status — the deposit, interest, and maturity are all tax-free.",
+      },
+      {
+        q: "What happens after 15 years?",
+        a: "The account can be extended in 5-year blocks indefinitely. Submit Form H within 1 year of maturity to extend.",
+      },
+    ],
+    references: [
+      { title: "India Post Savings Schemes", source: "indiapost.gov.in", url: "https://www.indiapost.gov.in/banking-services/savings" },
+      { title: "PPF Act 1968", source: "Ministry of Finance" },
+      { title: "Section 80C, Income Tax Act", source: "Income Tax Department" },
     ],
     lastUpdated: "2026-06-01",
   },
@@ -549,7 +614,7 @@ export const products: Product[] = [
       { name: "Medical report (for high SA)", required: false, notes: "Above ₹25,000 SA" },
       { name: "Nomination form", required: true },
     ],
-    interestRate: "Bonus-based (2024-25: WLA ₹80, EA ₹75, AEA ₹70 per ₹1000 SA)",
+    interestRate: "Bonus-based (2025-26: WLA ₹80, EA ₹75, AEA ₹70 per ₹1000 SA)",
     interestRateValue: null,
     compounding: "Bonus-based (declared annually)",
     minInvestment: "Sum assured: ₹20,000 to ₹50,00,000",
@@ -607,7 +672,7 @@ export const products: Product[] = [
       { name: "RPLI Proposal Form", required: true },
       { name: "Medical report (for high SA)", required: false, notes: "Above ₹25,000 SA" },
     ],
-    interestRate: "Bonus-based (2024-25: WLA ₹75, EA ₹70, AEA ₹65 per ₹1000 SA)",
+    interestRate: "Bonus-based (2025-26: WLA ₹75, EA ₹70, AEA ₹65 per ₹1000 SA)",
     interestRateValue: null,
     compounding: "Bonus-based (declared annually)",
     minInvestment: "Sum assured: ₹10,000 to ₹5,00,000",
@@ -831,7 +896,7 @@ export interface ProjectionRow {
   totalInterest: number; // cumulative interest
 }
 
-export type SchemeCode = "SB" | "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "SSA" | "PLI" | "RPLI";
+export type SchemeCode = "SB" | "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "SSA" | "PPF" | "PLI" | "RPLI";
 
 export interface ProjectionParams {
   scheme: SchemeCode;
