@@ -118,3 +118,97 @@ export function getAdminPasswordHash(): string | null {
   // No password configured — auth disabled
   return null;
 }
+
+// ============================================================================
+// OTP (ONE-TIME PASSWORD) FOR 2FA
+// ============================================================================
+
+interface OTPRecord {
+  code: string;
+  exp: number;
+  attempts: number;
+  maxAttempts: number;
+}
+
+// In-memory OTP store (resets on server restart — secure for dev)
+const otpStore = new Map<string, OTPRecord>();
+
+/**
+ * Generate a 6-digit OTP and store it with expiry.
+ * Returns the OTP code (to be sent via SMS/Email).
+ */
+export function generateOTP(): string {
+  const code = Math.floor(100000 + Math.random() * 900000).toString();
+  const expiryMinutes = parseInt(process.env.DAKOS_OTP_EXPIRY_MINUTES || "5");
+  const maxAttempts = parseInt(process.env.DAKOS_OTP_MAX_ATTEMPTS || "3");
+
+  otpStore.set("admin-otp", {
+    code,
+    exp: Date.now() + expiryMinutes * 60 * 1000,
+    attempts: 0,
+    maxAttempts,
+  });
+
+  return code;
+}
+
+/**
+ * Verify an OTP code.
+ * Returns true if valid, false if invalid/expired/max attempts reached.
+ */
+export function verifyOTP(inputCode: string): { valid: boolean; reason?: string } {
+  const record = otpStore.get("admin-otp");
+  if (!record) {
+    return { valid: false, reason: "No OTP generated. Request a new code." };
+  }
+  if (Date.now() > record.exp) {
+    otpStore.delete("admin-otp");
+    return { valid: false, reason: "OTP expired. Request a new code." };
+  }
+  if (record.attempts >= record.maxAttempts) {
+    otpStore.delete("admin-otp");
+    return { valid: false, reason: "Too many attempts. Request a new code." };
+  }
+
+  record.attempts++;
+
+  if (record.code !== inputCode) {
+    const remaining = record.maxAttempts - record.attempts;
+    return {
+      valid: false,
+      reason: `Invalid OTP. ${remaining} attempt${remaining !== 1 ? "s" : ""} remaining.`,
+    };
+  }
+
+  // Valid — clear OTP so it can't be reused
+  otpStore.delete("admin-otp");
+  return { valid: true };
+}
+
+/**
+ * Check if an OTP is currently pending (for UI state).
+ */
+export function isOTPPending(): boolean {
+  const record = otpStore.get("admin-otp");
+  return !!record && Date.now() <= record.exp;
+}
+
+/**
+ * Get admin contact info (masked for display).
+ */
+export function getAdminContact(): { mobile: string; email: string; mobileMasked: string; emailMasked: string } {
+  const mobile = process.env.DAKOS_ADMIN_MOBILE || "";
+  const email = process.env.DAKOS_ADMIN_EMAIL || "";
+
+  // Mask mobile: 8431812140 → 84******40
+  const mobileMasked = mobile
+    ? `${mobile.slice(0, 2)}${"*".repeat(mobile.length - 4)}${mobile.slice(-2)}`
+    : "";
+
+  // Mask email: banjarasj18@gmail.com → b*********@gmail.com
+  const emailMasked = email
+    ? `${email[0]}${"*".repeat(Math.min(email.indexOf("@") - 1, 8))}@${email.split("@")[1]}`
+    : "";
+
+  return { mobile, email, mobileMasked, emailMasked };
+}

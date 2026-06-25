@@ -60,10 +60,25 @@ export default function DeveloperConsole({ onClose }: Props) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  // 2FA state
+  const [authStep, setAuthStep] = useState<"password" | "otp">("password");
+  const [otp, setOtp] = useState("");
+  const [contactInfo, setContactInfo] = useState<{ mobile: string; email: string } | null>(null);
+  const [devOtp, setDevOtp] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
+
   const authed = !!authToken;
 
-  // Secure login — password sent to server over HTTPS, server returns signed token
-  const login = async () => {
+  // Start cooldown timer for OTP resend
+  useEffect(() => {
+    if (resendCooldown > 0) {
+      const timer = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [resendCooldown]);
+
+  // Step 1: Password verification → server generates OTP
+  const submitPassword = async () => {
     if (!password) return;
     setLoading(true);
     setError("");
@@ -71,15 +86,15 @@ export default function DeveloperConsole({ onClose }: Props) {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ step: "password", password }),
       });
       const data = await res.json();
-      if (data.status === "success" && data.token) {
-        setAuthToken(data.token);
-        setPassword(""); // Clear password from memory immediately
-        try {
-          sessionStorage.setItem("dakos-admin-token", data.token);
-        } catch {}
+      if (data.status === "success" && data.step === "otp") {
+        setAuthStep("otp");
+        setContactInfo(data.contact);
+        setDevOtp(data.devOtp || null);
+        setPassword(""); // Clear password immediately
+        setResendCooldown(30); // 30-second cooldown
       } else {
         setError(data.error || "Authentication failed.");
       }
@@ -90,9 +105,61 @@ export default function DeveloperConsole({ onClose }: Props) {
     }
   };
 
+  // Step 2: OTP verification → server returns token
+  const submitOtp = async () => {
+    if (!otp || otp.length !== 6) return;
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ step: "otp", otp }),
+      });
+      const data = await res.json();
+      if (data.status === "success" && data.token) {
+        setAuthToken(data.token);
+        setOtp("");
+        setAuthStep("password");
+        setContactInfo(null);
+        setDevOtp(null);
+        try {
+          sessionStorage.setItem("dakos-admin-token", data.token);
+        } catch {}
+      } else {
+        setError(data.error || "OTP verification failed.");
+        setOtp("");
+      }
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Resend OTP
+  const resendOtp = async () => {
+    if (resendCooldown > 0) return;
+    setLoading(true);
+    setError("");
+    try {
+      // Need to re-enter password to resend
+      setAuthStep("password");
+      setOtp("");
+      setContactInfo(null);
+      setDevOtp(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const logout = () => {
     setAuthToken(null);
     setPassword("");
+    setOtp("");
+    setAuthStep("password");
+    setContactInfo(null);
+    setDevOtp(null);
     try {
       sessionStorage.removeItem("dakos-admin-token");
     } catch {}
@@ -107,48 +174,123 @@ export default function DeveloperConsole({ onClose }: Props) {
               <Lock className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h2 className="font-bold text-base">Admin Login</h2>
-              <p className="text-[10px] text-muted-foreground">Developer Console access restricted</p>
+              <h2 className="font-bold text-base">
+                {authStep === "password" ? "Admin Login" : "2FA Verification"}
+              </h2>
+              <p className="text-[10px] text-muted-foreground">
+                {authStep === "password"
+                  ? "Step 1 of 2: Enter your password"
+                  : "Step 2 of 2: Enter the OTP sent to your mobile & email"}
+              </p>
             </div>
           </div>
+
+          {/* Step indicator */}
+          <div className="flex items-center gap-2 mb-4">
+            <div className={`flex-1 h-1 rounded-full ${authStep === "password" || authStep === "otp" ? "bg-primary" : "bg-muted"}`} />
+            <div className={`flex-1 h-1 rounded-full ${authStep === "otp" ? "bg-primary" : "bg-muted"}`} />
+          </div>
+
           <div className="space-y-3">
-            <div>
-              <Label className="text-xs">Admin Password</Label>
-              <div className="relative">
-                <Input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter admin password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && !loading && login()}
-                  className="pr-10"
-                  disabled={loading}
-                />
-                <button
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground"
-                  type="button"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-            {error && (
-              <div className="p-2 rounded-md bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
-                {error}
-              </div>
+            {/* ─── STEP 1: PASSWORD ─── */}
+            {authStep === "password" && (
+              <>
+                <div>
+                  <Label className="text-xs">Admin Password</Label>
+                  <div className="relative">
+                    <Input
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Enter admin password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && !loading && submitPassword()}
+                      className="pr-10"
+                      disabled={loading}
+                    />
+                    <button
+                      onClick={() => setShowPassword((v) => !v)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+                      type="button"
+                    >
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
+                </div>
+                {error && (
+                  <div className="p-2 rounded-md bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
+                    {error}
+                  </div>
+                )}
+                <Button className="w-full" onClick={submitPassword} disabled={!password || loading}>
+                  {loading ? (
+                    <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Verifying...</>
+                  ) : (
+                    <><Shield className="h-4 w-4 mr-1.5" /> Continue to OTP</>
+                  )}
+                </Button>
+                <p className="text-[10px] text-muted-foreground text-center">
+                  Password verified server-side (SHA-256). After password, an OTP will be sent
+                  to your registered mobile and email for 2FA.
+                </p>
+              </>
             )}
-            <Button className="w-full" onClick={login} disabled={!password || loading}>
-              {loading ? (
-                <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Authenticating...</>
-              ) : (
-                <><Shield className="h-4 w-4 mr-1.5" /> Login to Developer Console</>
-              )}
-            </Button>
-            <p className="text-[10px] text-muted-foreground text-center">
-              Password is verified server-side. No password is stored in your browser.
-              <br />Session expires in 1 hour.
-            </p>
+
+            {/* ─── STEP 2: OTP ─── */}
+            {authStep === "otp" && contactInfo && (
+              <>
+                <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
+                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-1">
+                    OTP sent to:
+                  </p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Mobile: {contactInfo.mobile}<br />
+                    Email: {contactInfo.email}
+                  </p>
+                  {devOtp && (
+                    <p className="text-[10px] text-amber-600 mt-1.5 font-mono">
+                      [DEV] OTP: {devOtp}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <Label className="text-xs">Enter 6-digit OTP</Label>
+                  <Input
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="000000"
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
+                    onKeyDown={(e) => e.key === "Enter" && !loading && otp.length === 6 && submitOtp()}
+                    className="text-center text-2xl tracking-[0.5em] font-bold"
+                    maxLength={6}
+                    disabled={loading}
+                  />
+                </div>
+                {error && (
+                  <div className="p-2 rounded-md bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
+                    {error}
+                  </div>
+                )}
+                <Button className="w-full" onClick={submitOtp} disabled={otp.length !== 6 || loading}>
+                  {loading ? (
+                    <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Verifying OTP...</>
+                  ) : (
+                    <><Shield className="h-4 w-4 mr-1.5" /> Verify & Login</>
+                  )}
+                </Button>
+                <div className="flex items-center justify-between">
+                  <button
+                    onClick={() => { setAuthStep("password"); setOtp(""); setError(""); setContactInfo(null); setDevOtp(null); }}
+                    className="text-[10px] text-muted-foreground hover:text-foreground"
+                  >
+                    ← Back to password
+                  </button>
+                  <p className="text-[10px] text-muted-foreground">
+                    OTP expires in 5 min
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         </Card>
       </div>
