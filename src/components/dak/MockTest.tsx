@@ -64,8 +64,8 @@ export default function MockTest({ onXpEarn }: Props) {
         if (s <= 1) {
           // Time's up — defer state updates to a microtask so we're not in effect body
           queueMicrotask(() => {
-            const correct = answers.reduce(
-              (acc, ans, i) => acc + (ans === questions[i]?.correct ? 1 : 0),
+            const correct = answers.reduce<number>(
+              (acc: number, ans, i) => acc + (ans === questions[i]?.correct ? 1 : 0),
               0
             );
             const xpEarned = correct * 15 + (correct === questions.length ? 50 : 0);
@@ -94,8 +94,8 @@ export default function MockTest({ onXpEarn }: Props) {
       setShowExplanation(false);
     } else {
       // Calculate score & earn XP
-      const correct = answers.reduce(
-        (acc, ans, i) => acc + (ans === questions[i].correct ? 1 : 0),
+      const correct = answers.reduce<number>(
+        (acc: number, ans, i) => acc + (ans === questions[i].correct ? 1 : 0),
         0
       );
       const xpEarned = correct * 15 + (correct === questions.length ? 50 : 0);
@@ -113,8 +113,8 @@ export default function MockTest({ onXpEarn }: Props) {
 
   const score = useMemo(() => {
     if (phase !== "result") return 0;
-    return answers.reduce(
-      (acc, ans, i) => acc + (ans === questions[i]?.correct ? 1 : 0),
+    return answers.reduce<number>(
+      (acc: number, ans, i) => acc + (ans === questions[i]?.correct ? 1 : 0),
       0
     );
   }, [phase, answers, questions]);

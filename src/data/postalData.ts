@@ -1393,7 +1393,7 @@ export interface CareerStage {
   id: string;
   level: number;
   title: string;
-  cadre: "Group C" | "Group B (Non-Gazetted)" | "Group B (Gazetted)" | "Group A";
+  cadre: "Group C" | "Group B (Non-Gazetted)" | "Group B (Gazetted)" | "Group A" | "Group A (Junior Time Scale)";
   payLevel: string;
   salary: string;
   minServiceForNext: string;

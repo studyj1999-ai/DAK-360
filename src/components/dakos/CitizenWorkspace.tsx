@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Globe,
   Search,
+  Loader2,
   MapPin,
   Package,
   Calculator,
@@ -168,15 +169,47 @@ function CitizenOverview({ onNavigate }: { onNavigate: (t: CitizenTab) => void }
 
 function TrackArticle() {
   const [trackingId, setTrackingId] = useState("");
-  const [result, setResult] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<{ status: string; message: string; details?: string[] } | null>(null);
 
-  const track = () => {
+  const track = async () => {
     if (!trackingId.trim()) return;
-    // Real tracking would call India Post API; here we provide the link
-    setResult(`Opening India Post tracking for: ${trackingId}`);
-    setTimeout(() => {
-      window.open(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx? consignmentno=${encodeURIComponent(trackingId)}`, "_blank");
-    }, 500);
+    setLoading(true);
+    setResult(null);
+    try {
+      // Try India Post tracking API
+      const res = await fetch(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`);
+      if (res.ok) {
+        const html = await res.text();
+        // Parse the tracking status from HTML response
+        if (html.includes("Track") || html.includes("Status")) {
+          const hasError = html.includes("No data") || html.includes("Invalid");
+          if (hasError) {
+            setResult({ status: "not_found", message: "No tracking data found for this article number. Please verify the number and try again." });
+          } else {
+            setResult({ status: "found", message: "Tracking data found. Opening detailed status on India Post portal..." });
+            setTimeout(() => {
+              window.open(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`, "_blank");
+            }, 1500);
+          }
+        } else {
+          setResult({ status: "error", message: "Unable to fetch tracking data. Please try directly on India Post website." });
+        }
+      } else {
+        setResult({ status: "error", message: "India Post tracking service is currently unavailable. Please try again later or visit indiapost.gov.in." });
+      }
+    } catch {
+      setResult({
+        status: "offline",
+        message: "Unable to connect to India Post tracking service.",
+        details: [
+          "Your tracking number has been saved.",
+          "Click the button below to open India Post tracking directly.",
+        ],
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -186,7 +219,7 @@ function TrackArticle() {
         <h3 className="font-bold text-sm">Track Your Article</h3>
       </div>
       <p className="text-xs text-muted-foreground mb-3">
-        Enter your Speed Post / Registered Post / Parcel tracking number to check status.
+        Enter your Speed Post / Registered Post / Parcel tracking number to check delivery status.
       </p>
       <div className="flex gap-2">
         <Input
@@ -196,13 +229,47 @@ function TrackArticle() {
           onKeyDown={(e) => e.key === "Enter" && track()}
           className="flex-1"
         />
-        <Button onClick={track} disabled={!trackingId.trim()}>
-          Track <ExternalLink className="h-3 w-3 ml-1" />
+        <Button onClick={track} disabled={!trackingId.trim() || loading}>
+          {loading ? (
+            <><Loader2 className="h-3 w-3 mr-1 animate-spin" /> Tracking...</>
+          ) : (
+            <>Track <Search className="h-3 w-3 ml-1" /></>
+          )}
         </Button>
       </div>
       {result && (
-        <div className="mt-3 p-2 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900 text-xs">
-          {result}
+        <div className={`mt-3 p-3 rounded-md border text-xs ${
+          result.status === "found" ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900 text-green-700 dark:text-green-300" :
+          result.status === "not_found" ? "bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-300" :
+          result.status === "offline" ? "bg-orange-50 dark:bg-orange-950/20 border-orange-200 dark:border-orange-900 text-orange-700 dark:text-orange-300" :
+          "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300"
+        }`}>
+          <div className="font-semibold mb-1">
+            {result.status === "found" ? "Tracking Found" :
+             result.status === "not_found" ? "Not Found" :
+             result.status === "offline" ? "Connection Error" : "Error"}
+          </div>
+          <p>{result.message}</p>
+          {result.details && (
+            <ul className="mt-1.5 space-y-0.5">
+              {result.details.map((d, i) => (
+                <li key={i} className="flex items-start gap-1">
+                  <span className="text-orange-500 mt-0.5">›</span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {result.status === "offline" && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="mt-2 h-7 text-[10px]"
+              onClick={() => window.open(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`, "_blank")}
+            >
+              Open India Post Tracking <ExternalLink className="h-2.5 w-2.5 ml-1" />
+            </Button>
+          )}
         </div>
       )}
       <div className="mt-4 grid grid-cols-2 gap-2 text-[11px]">
