@@ -6,33 +6,34 @@ import {
   generateOTP,
   getAdminContact,
 } from "@/lib/auth";
+import { deliverOTP } from "@/lib/otp-delivery";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 /**
  * POST /api/admin/auth
  *
- * Two-Factor Authentication (2FA) flow:
+ * Two-Factor Authentication (2FA) — REAL OTP delivery:
  *
  * Step 1: Password verification
  *   Body: { step: "password", password: string }
- *   → Verifies password server-side
- *   → If valid: generates OTP, returns step="otp" with masked contact info
- *   → OTP is sent to registered mobile + email (in production via SMS/Email gateway)
- *   → In development: OTP is included in response for testing
+ *   → Verifies password server-side (SHA-256)
+ *   → Generates 6-digit OTP
+ *   → Sends OTP via REAL Email (Nodemailer/Gmail SMTP) + REAL SMS (MSG91)
+ *   → Returns masked contact info (NOT the OTP)
  *
  * Step 2: OTP verification
  *   Body: { step: "otp", otp: string }
  *   → Verifies OTP (6-digit, 5-min expiry, max 3 attempts)
- *   → If valid: returns signed JWT token (1-hour expiry)
- *   → If invalid: returns error with remaining attempts
+ *   → Returns signed JWT token (1-hour expiry)
  */
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { step } = body;
 
-    // ─── STEP 1: Password verification ───
+    // ─── STEP 1: Password → Generate + Send OTP ───
     if (step === "password" || !step) {
       const { password } = body;
 
@@ -46,7 +47,7 @@ export async function POST(req: NextRequest) {
       const storedHash = getAdminPasswordHash();
       if (!storedHash) {
         return NextResponse.json(
-          { status: "error", error: "Admin authentication not configured. Set DAKOS_ADMIN_PASSWORD in .env" },
+          { status: "error", error: "Admin authentication not configured." },
           { status: 500 }
         );
       }
@@ -63,27 +64,41 @@ export async function POST(req: NextRequest) {
       const otp = generateOTP();
       const contact = getAdminContact();
 
-      // In production: send OTP via SMS gateway (MSG91/Twilio) and Email (SMTP)
-      // For now: log to server console + include in dev response
-      console.log(`[DAK OS 2FA] OTP generated: ${otp}`);
-      console.log(`[DAK OS 2FA] SMS to: ${contact.mobile}`);
-      console.log(`[DAK OS 2FA] Email to: ${contact.email}`);
+      // Send OTP via REAL Email + SMS
+      const delivery = await deliverOTP(otp);
 
-      return NextResponse.json({
+      // Build response — NEVER include the OTP code itself
+      const response: any = {
         status: "success",
         step: "otp",
-        message: "OTP sent to your registered mobile and email.",
+        message: "",
         contact: {
           mobile: contact.mobileMasked,
           email: contact.emailMasked,
         },
-        // In development only — remove in production
-        devOtp: process.env.NODE_ENV === "development" ? otp : undefined,
         otpExpiryMinutes: parseInt(process.env.DAKOS_OTP_EXPIRY_MINUTES || "5"),
-      });
+        delivery: {
+          emailSent: delivery.email,
+          smsSent: delivery.sms,
+        },
+      };
+
+      if (delivery.email && delivery.sms) {
+        response.message = "OTP sent to your registered mobile and email.";
+      } else if (delivery.email) {
+        response.message = "OTP sent to your email. (SMS gateway not configured — check server logs.)";
+      } else if (delivery.sms) {
+        response.message = "OTP sent to your mobile. (Email gateway not configured — check server logs.)";
+      } else {
+        // Both failed — but OTP is logged to server console
+        response.message = "OTP generated. Check server console or configure EMAIL_APP_PASSWORD and MSG91_AUTH_KEY in .env for real delivery.";
+        response.gatewayWarning = "SMS and Email gateways not configured. Add credentials to .env for real OTP delivery.";
+      }
+
+      return NextResponse.json(response);
     }
 
-    // ─── STEP 2: OTP verification ───
+    // ─── STEP 2: OTP → Token ───
     if (step === "otp") {
       const { otp } = body;
 
@@ -94,7 +109,6 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // Verify OTP (imported dynamically to avoid circular deps)
       const { verifyOTP } = await import("@/lib/auth");
       const result = verifyOTP(otp);
 
@@ -106,7 +120,6 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // OTP valid → generate signed token
       const token = generateToken();
 
       return NextResponse.json({
@@ -114,12 +127,12 @@ export async function POST(req: NextRequest) {
         step: "complete",
         token,
         expiresIn: 3600,
-        message: "2FA verified. Admin authenticated. Token expires in 1 hour.",
+        message: "2FA verified. Admin authenticated. Session expires in 1 hour.",
       });
     }
 
     return NextResponse.json(
-      { status: "error", error: "Invalid step. Use 'password' or 'otp'." },
+      { status: "error", error: "Invalid step." },
       { status: 400 }
     );
   } catch {

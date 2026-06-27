@@ -63,8 +63,8 @@ export default function DeveloperConsole({ onClose }: Props) {
   // 2FA state
   const [authStep, setAuthStep] = useState<"password" | "otp">("password");
   const [otp, setOtp] = useState("");
-  const [contactInfo, setContactInfo] = useState<{ mobile: string; email: string } | null>(null);
-  const [devOtp, setDevOtp] = useState<string | null>(null);
+  const [contactInfo, setContactInfo] = useState<{ mobile: string; email: string; emailSent?: boolean; smsSent?: boolean; gatewayWarning?: string } | null>(null);
+  const [deliveryStatus, setDeliveryStatus] = useState<{ emailSent: boolean; smsSent: boolean; warning?: string } | null>(null);
   const [resendCooldown, setResendCooldown] = useState(0);
 
   const authed = !!authToken;
@@ -92,7 +92,11 @@ export default function DeveloperConsole({ onClose }: Props) {
       if (data.status === "success" && data.step === "otp") {
         setAuthStep("otp");
         setContactInfo(data.contact);
-        setDevOtp(data.devOtp || null);
+        setDeliveryStatus({
+          emailSent: data.delivery?.emailSent || false,
+          smsSent: data.delivery?.smsSent || false,
+          warning: data.gatewayWarning,
+        });
         setPassword(""); // Clear password immediately
         setResendCooldown(30); // 30-second cooldown
       } else {
@@ -121,8 +125,8 @@ export default function DeveloperConsole({ onClose }: Props) {
         setAuthToken(data.token);
         setOtp("");
         setAuthStep("password");
-        setContactInfo(null);
-        setDevOtp(null);
+        setContactInfo(null); setDeliveryStatus(null);
+        
         try {
           sessionStorage.setItem("dakos-admin-token", data.token);
         } catch {}
@@ -146,8 +150,8 @@ export default function DeveloperConsole({ onClose }: Props) {
       // Need to re-enter password to resend
       setAuthStep("password");
       setOtp("");
-      setContactInfo(null);
-      setDevOtp(null);
+      setContactInfo(null); setDeliveryStatus(null);
+      
     } finally {
       setLoading(false);
     }
@@ -158,8 +162,8 @@ export default function DeveloperConsole({ onClose }: Props) {
     setPassword("");
     setOtp("");
     setAuthStep("password");
-    setContactInfo(null);
-    setDevOtp(null);
+    setContactInfo(null); setDeliveryStatus(null);
+    
     try {
       sessionStorage.removeItem("dakos-admin-token");
     } catch {}
@@ -246,10 +250,28 @@ export default function DeveloperConsole({ onClose }: Props) {
                     Mobile: {contactInfo.mobile}<br />
                     Email: {contactInfo.email}
                   </p>
-                  {devOtp && (
-                    <p className="text-[10px] text-amber-600 mt-1.5 font-mono">
-                      [DEV] OTP: {devOtp}
-                    </p>
+                  {deliveryStatus && (
+                    <div className="mt-2 space-y-0.5">
+                      <div className="flex items-center gap-1.5 text-[10px]">
+                        {deliveryStatus.emailSent ? (
+                          <><CheckCircle2 className="h-3 w-3 text-green-600" /> <span className="text-green-600">Email delivered</span></>
+                        ) : (
+                          <><AlertCircle className="h-3 w-3 text-amber-600" /> <span className="text-amber-600">Email not configured</span></>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5 text-[10px]">
+                        {deliveryStatus.smsSent ? (
+                          <><CheckCircle2 className="h-3 w-3 text-green-600" /> <span className="text-green-600">SMS delivered</span></>
+                        ) : (
+                          <><AlertCircle className="h-3 w-3 text-amber-600" /> <span className="text-amber-600">SMS not configured</span></>
+                        )}
+                      </div>
+                      {deliveryStatus.warning && (
+                        <p className="text-[9px] text-amber-600 mt-1">
+                          {deliveryStatus.warning}
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
                 <div>
@@ -280,7 +302,7 @@ export default function DeveloperConsole({ onClose }: Props) {
                 </Button>
                 <div className="flex items-center justify-between">
                   <button
-                    onClick={() => { setAuthStep("password"); setOtp(""); setError(""); setContactInfo(null); setDevOtp(null); }}
+                    onClick={() => { setAuthStep("password"); setOtp(""); setError(""); setContactInfo(null); setDeliveryStatus(null);  }}
                     className="text-[10px] text-muted-foreground hover:text-foreground"
                   >
                     ← Back to password
