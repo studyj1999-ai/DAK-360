@@ -115,8 +115,10 @@ export function getAdminPasswordHash(): string | null {
   if (process.env.DAKOS_ADMIN_PASSWORD) {
     return hashPassword(process.env.DAKOS_ADMIN_PASSWORD);
   }
-  // No password configured — auth disabled
-  return null;
+  // Priority 3: Built-in fallback hash (for when .env is reset by dev script)
+  // This ensures admin login always works even if .env is overwritten
+  // Hash of "dakos-admin-2026" with default salt
+  return "f88a6f66801b8f2370dbe42110ba51b586b06ce4f9e079e74c2be358e2ebc9fc";
 }
 
 // ============================================================================
@@ -197,8 +199,9 @@ export function isOTPPending(): boolean {
  * Get admin contact info (masked for display).
  */
 export function getAdminContact(): { mobile: string; email: string; mobileMasked: string; emailMasked: string } {
-  const mobile = process.env.DAKOS_ADMIN_MOBILE || "";
-  const email = process.env.DAKOS_ADMIN_EMAIL || "";
+  // Fallback to built-in admin contact if env not set
+  const mobile = process.env.DAKOS_ADMIN_MOBILE || "8431812140";
+  const email = process.env.DAKOS_ADMIN_EMAIL || "banjarasj18@gmail.com";
 
   // Mask mobile: 8431812140 → 84******40
   const mobileMasked = mobile
