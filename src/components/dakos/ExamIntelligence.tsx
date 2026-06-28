@@ -31,14 +31,12 @@ import {
   type Question,
 } from "@/data/dakOSData";
 import QuestionIntelligence from "./QuestionIntelligence";
-import StudyMaterials from "./StudyMaterials";
-import ExamTutor from "./ExamTutor";
 
 interface Props {
   onXpEarn: (amount: number, reason?: string) => void;
 }
 
-type View = "exams" | "pyq" | "mock" | "analytics" | "intelligence" | "materials" | "tutor";
+type View = "exams" | "pyq" | "mock" | "analytics" | "intelligence";
 
 export default function ExamIntelligence({ onXpEarn }: Props) {
   const [view, setView] = useState<View>("exams");
@@ -62,8 +60,6 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
           { id: "mock" as View, label: "Mock Test", icon: Brain },
           { id: "analytics" as View, label: "Topic Analytics", icon: TrendingUp },
           { id: "intelligence" as View, label: "Question Intelligence", icon: Activity },
-          { id: "materials" as View, label: "Study Materials", icon: BookOpen },
-          { id: "tutor" as View, label: "Exam Tutor", icon: HelpCircle },
         ].map((t) => {
           const Icon = t.icon;
           return (
@@ -103,8 +99,6 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
           {view === "mock" && <MockTestRunner onXpEarn={onXpEarn} />}
           {view === "analytics" && <TopicAnalytics />}
           {view === "intelligence" && <QuestionIntelligence onXpEarn={onXpEarn} />}
-          {view === "materials" && <StudyMaterials />}
-          {view === "tutor" && <ExamTutor />}
         </motion.div>
       </AnimatePresence>
     </div>

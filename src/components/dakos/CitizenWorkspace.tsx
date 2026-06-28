@@ -3,6 +3,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
+  calculateLetterPostage,
+  calculateParcelPostage,
+  calculateSpeedPostDocument,
+  calculateSpeedPostParcel,
+  distanceLabels,
+  type DistanceZone,
+} from "@/data/tariffData";
+import {
   Globe,
   Search,
   Loader2,
@@ -376,77 +384,115 @@ function ServiceGuide() {
 
 function PostageCalculator() {
   const [weight, setWeight] = useState("");
-  const [type, setType] = useState<"letter" | "parcel" | "speedpost">("letter");
+  const [type, setType] = useState<"letter" | "parcel" | "speedpost_doc" | "speedpost_parcel">("letter");
+  const [zone, setZone] = useState<DistanceZone>("local");
+  const [otpDelivery, setOtpDelivery] = useState(false);
+  const [proofOfDelivery, setProofOfDelivery] = useState(false);
 
   const calc = () => {
     const w = parseInt(weight) || 0;
     if (w <= 0) return null;
+
     if (type === "letter") {
-      // Inland letter: up to 50g = Rs. 5, each additional 50g = Rs. 5
-      if (w <= 50) return 5;
-      return 5 + Math.ceil((w - 50) / 50) * 5;
+      return calculateLetterPostage(w);
     }
     if (type === "parcel") {
-      // Parcel: registration Rs. 20 + Rs. 30 for first 500g + Rs. 10 per additional 500g
-      const reg = 20;
-      const base = 30;
-      const extra = w > 500 ? Math.ceil((w - 500) / 500) * 10 : 0;
-      return reg + base + extra;
+      return calculateParcelPostage(w);
     }
-    // Speed Post: approximate — Rs. 35 for first 50g + Rs. 15 per additional 50g
-    if (w <= 50) return 35;
-    return 35 + Math.ceil((w - 50) / 50) * 15;
+    if (type === "speedpost_doc") {
+      return calculateSpeedPostDocument(w, zone, { otpDelivery, proofOfDelivery });
+    }
+    if (type === "speedpost_parcel") {
+      return calculateSpeedPostParcel(w, zone);
+    }
+    return null;
   };
 
-  const cost = calc();
+  const result = calc();
+  const showZone = type === "speedpost_doc" || type === "speedpost_parcel";
 
   return (
     <Card className="p-4">
       <div className="flex items-center gap-2 mb-3">
         <Calculator className="h-4 w-4 text-primary" />
         <h3 className="font-bold text-sm">Postage Calculator</h3>
+        <Badge variant="outline" className="text-[8px] py-0 ml-auto">India Post Tariff</Badge>
       </div>
       <p className="text-xs text-muted-foreground mb-3">
-        Estimate postage for letters, parcels, and Speed Post (inland only — actual rates may vary by circle).
+        Accurate postage calculation based on official India Post tariff (w.e.f. 01.10.2020). Includes GST.
       </p>
       <div className="space-y-3">
+        {/* Article Type */}
         <div>
           <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Article Type</div>
-          <div className="grid grid-cols-3 gap-1.5">
-            {(["letter", "parcel", "speedpost"] as const).map((t) => (
-              <Button
-                key={t}
-                variant={type === t ? "default" : "outline"}
-                size="sm"
-                onClick={() => setType(t)}
-                className="text-xs h-9"
-              >
-                {t === "letter" ? "Letter" : t === "parcel" ? "Parcel" : "Speed Post"}
+          <div className="grid grid-cols-2 gap-1.5">
+            {([
+              { v: "letter", l: "Letter" },
+              { v: "parcel", l: "Parcel" },
+              { v: "speedpost_doc", l: "Speed Post Doc" },
+              { v: "speedpost_parcel", l: "Speed Post Parcel" },
+            ] as const).map((t) => (
+              <Button key={t.v} variant={type === t.v ? "default" : "outline"} size="sm" onClick={() => setType(t.v)} className="text-[11px] h-8">
+                {t.l}
               </Button>
             ))}
           </div>
         </div>
+
+        {/* Weight */}
         <div>
           <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Weight (grams)</div>
-          <Input
-            type="number"
-            inputMode="numeric"
-            placeholder="Enter weight"
-            value={weight}
-            onChange={(e) => setWeight(e.target.value.replace(/[^0-9]/g, ""))}
-          />
+          <Input type="number" inputMode="numeric" placeholder="Enter weight in grams" value={weight} onChange={(e) => setWeight(e.target.value.replace(/[^0-9]/g, ""))} />
         </div>
-        {cost !== null && (
-          <div className="p-3 rounded-lg dak-gradient text-white">
-            <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Estimated Postage</div>
-            <div className="text-2xl font-extrabold">Rs. {cost}</div>
-            <div className="text-[10px] text-white/80 mt-1">
-              For {weight}g {type === "letter" ? "letter" : type === "parcel" ? "parcel" : "Speed Post article"}
-            </div>
+
+        {/* Distance Zone (Speed Post only) */}
+        {showZone && (
+          <div>
+            <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Distance Zone</div>
+            <select value={zone} onChange={(e) => setZone(e.target.value as DistanceZone)} className="w-full px-2 py-1.5 rounded-md border border-border bg-background text-xs">
+              {Object.entries(distanceLabels).map(([k, v]) => (
+                <option key={k} value={k}>{v}</option>
+              ))}
+            </select>
           </div>
         )}
+
+        {/* Add-ons (Speed Post Document only) */}
+        {type === "speedpost_doc" && (
+          <div className="flex gap-3">
+            <label className="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" checked={otpDelivery} onChange={(e) => setOtpDelivery(e.target.checked)} className="h-3.5 w-3.5" />
+              <span className="text-[11px]">OTP Delivery (+Rs 5)</span>
+            </label>
+            <label className="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" checked={proofOfDelivery} onChange={(e) => setProofOfDelivery(e.target.checked)} className="h-3.5 w-3.5" />
+              <span className="text-[11px]">Proof of Delivery (+Rs 5)</span>
+            </label>
+          </div>
+        )}
+
+        {/* Result */}
+        {result && (
+          <div className="p-3 rounded-lg dak-gradient text-white">
+            <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Total Postage (incl. GST)</div>
+            <div className="text-2xl font-extrabold">Rs. {"total" in result ? result.total : 0}</div>
+            <div className="text-[10px] text-white/80 mt-1">
+              For {weight}g {type === "letter" ? "letter" : type === "parcel" ? "parcel" : type === "speedpost_doc" ? "Speed Post document" : "Speed Post parcel"}
+              {showZone && ` · ${distanceLabels[zone]}`}
+            </div>
+            {/* Breakdown */}
+            {"breakdown" in result && result.breakdown.length > 0 && (
+              <div className="mt-2 pt-2 border-t border-white/20 space-y-0.5">
+                {result.breakdown.map((line, i) => (
+                  <div key={i} className="text-[9px] text-white/70">{line}</div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         <div className="text-[10px] text-muted-foreground p-2 rounded-md bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900">
-          ⚠ This is an approximate calculator. For exact postage (including surcharges, insurance, registration fees), please visit your nearest post office. Always verify with current India Post tariff orders.
+          Rates based on India Post official tariff (w.e.f. 01.10.2020). GST 18% included. For insurance and other add-ons, visit your nearest post office.
         </div>
       </div>
     </Card>
