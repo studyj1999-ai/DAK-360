@@ -297,9 +297,9 @@ export default function Home() {
               <span className="hidden sm:inline">Search</span>
               <Badge variant="outline" className="ml-1 text-[8px] py-0">⌘K</Badge>
             </Button>
-            {/* Notifications */}
+            {/* Notifications — fixed overlay, no overlap with content */}
             <div className="relative">
-              <Button variant="ghost" size="icon" className="relative h-8 w-8" onClick={() => setNotifOpen((v) => !v)}>
+              <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30" onClick={() => setNotifOpen((v) => !v)}>
                 <Bell className="h-4 w-4" />
                 {notifications.length > 0 && (
                   <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-card" />
@@ -308,12 +308,14 @@ export default function Home() {
               <AnimatePresence>
                 {notifOpen && (
                   <>
-                    <div className="fixed inset-0 z-40" onClick={() => setNotifOpen(false)} />
+                    {/* Full-screen backdrop — blocks all interaction until closed */}
+                    <div className="fixed inset-0 z-[200]" onClick={() => setNotifOpen(false)} />
+                    {/* Notification panel — fixed position, centered on mobile, right-aligned on desktop */}
                     <motion.div
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
-                      className="absolute right-0 top-full mt-2 w-96 max-w-[calc(100vw-1rem)] bg-card border border-border rounded-xl shadow-2xl z-50 overflow-hidden"
+                      className="fixed right-2 left-2 top-14 md:left-auto md:right-4 md:w-96 max-w-[calc(100vw-1rem)] bg-card border border-border rounded-xl shadow-2xl z-[201] overflow-hidden dak-glass"
                     >
                       <div className="p-3 border-b border-border flex items-center justify-between">
                         <span className="font-bold text-sm">Notifications</span>
