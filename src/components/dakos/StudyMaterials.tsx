@@ -749,14 +749,12 @@ interface SectionHeadingProps {
 
 function SectionHeading({ icon: Icon, number, title }: SectionHeadingProps) {
   return (
-    <div className="flex items-center gap-2 mb-3 pb-2 border-b border-border">
-      <div className="flex items-center gap-1.5">
-        <div className="w-6 h-6 rounded bg-primary/10 text-primary text-[10px] font-bold flex items-center justify-center">
-          {number}
-        </div>
-        <Icon className="h-4 w-4 text-primary" />
+    <div className="flex items-center gap-2.5 mb-3 pb-2 border-b border-border">
+      <div className="flex items-center gap-2 dak-gradient px-2.5 py-1.5 rounded-lg shadow-sm">
+        <span className="text-white text-[10px] font-bold">{number}</span>
+        <Icon className="h-3.5 w-3.5 text-white" />
       </div>
-      <h2 className="text-base font-bold text-foreground">{title}</h2>
+      <h2 className="text-sm font-bold text-foreground">{title}</h2>
     </div>
   );
 }

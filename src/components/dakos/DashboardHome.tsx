@@ -161,9 +161,9 @@ export default function DashboardHome({ role, onNavigate }: Props) {
   // ============================================================
   if (mode === "select") {
     return (
-      <div className="min-h-full flex flex-col">
+      <div className="min-h-full flex flex-col dak-dot-bg">
         <div className="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full px-4 py-6">
-          {/* Greeting */}
+          {/* Greeting — futuristic */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -171,28 +171,25 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             className="mb-5"
           >
             <h1 className="text-xl md:text-2xl font-bold tracking-tight">
-              {greeting}{userName && <span className="text-muted-foreground">, {userName}</span>}
+              {greeting}{userName && <span className="dak-text-gradient">, {userName}</span>}
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
               What would you like to do today?
             </p>
           </motion.div>
 
-          {/* Vertical mission selection — slightly larger rows */}
-          <div className="space-y-2">
+          {/* Mission selection — premium cards with glow */}
+          <div className="dak-stagger space-y-2">
             {MISSIONS.map((m, i) => {
               const Icon = m.icon;
               return (
                 <motion.button
                   key={m.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.1 + i * 0.05 }}
                   onClick={() => setMode(m.id)}
-                  className="group w-full flex items-center gap-3 p-2.5 rounded-lg border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all text-left"
+                  className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left"
                 >
-                  {/* Icon — gradient */}
-                  <div className={`h-8 w-8 rounded-md bg-gradient-to-br ${m.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                  {/* Icon — gradient with glow */}
+                  <div className={`h-8 w-8 rounded-lg bg-gradient-to-br ${m.gradient} flex items-center justify-center flex-shrink-0 shadow-md dak-glow`}>
                     <Icon className="h-4 w-4 text-white" />
                   </div>
 

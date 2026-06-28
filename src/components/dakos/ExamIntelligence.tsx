@@ -31,14 +31,12 @@ import {
   type Question,
 } from "@/data/dakOSData";
 import QuestionIntelligence from "./QuestionIntelligence";
-import StudyMaterials from "./StudyMaterials";
-import ExamTutor from "./ExamTutor";
 
 interface Props {
   onXpEarn: (amount: number, reason?: string) => void;
 }
 
-type View = "exams" | "pyq" | "mock" | "analytics" | "intelligence" | "materials" | "tutor";
+type View = "exams" | "pyq" | "mock" | "analytics" | "intelligence";
 
 export default function ExamIntelligence({ onXpEarn }: Props) {
   const [view, setView] = useState<View>("exams");
@@ -55,30 +53,26 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
       </header>
 
       {/* Sub-nav */}
-      <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {[
           { id: "exams" as View, label: "Exam Catalog", icon: GraduationCap },
           { id: "pyq" as View, label: "PYQ Repository", icon: Trophy },
           { id: "mock" as View, label: "Mock Test", icon: Brain },
           { id: "analytics" as View, label: "Topic Analytics", icon: TrendingUp },
           { id: "intelligence" as View, label: "Question Intelligence", icon: Activity },
-          { id: "materials" as View, label: "Study Materials", icon: BookOpen },
-          { id: "tutor" as View, label: "Exam Tutor", icon: HelpCircle },
         ].map((t) => {
           const Icon = t.icon;
           return (
             <button
               key={t.id}
               onClick={() => setView(t.id)}
-              className={`relative flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
-                view === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              className={`dak-tab ${
+                view === t.id ? "dak-tab-active" : ""
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
               {t.label}
-              {view === t.id && (
-                <motion.div layoutId="exam-tab" className="absolute inset-x-1 bottom-0 h-0.5 rounded-full bg-primary" />
-              )}
+              
             </button>
           );
         })}
@@ -105,8 +99,6 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
           {view === "mock" && <MockTestRunner onXpEarn={onXpEarn} />}
           {view === "analytics" && <TopicAnalytics />}
           {view === "intelligence" && <QuestionIntelligence onXpEarn={onXpEarn} />}
-          {view === "materials" && <StudyMaterials />}
-          {view === "tutor" && <ExamTutor />}
         </motion.div>
       </AnimatePresence>
     </div>

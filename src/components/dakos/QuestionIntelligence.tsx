@@ -197,7 +197,7 @@ export default function QuestionIntelligence({ onXpEarn }: Props) {
       </div>
 
       {/* Sub-nav */}
-      <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {[
           { id: "overview" as const, label: "Overview", icon: Activity },
           { id: "matrix" as const, label: "Exam × Circle Matrix", icon: Hash },
@@ -209,15 +209,13 @@ export default function QuestionIntelligence({ onXpEarn }: Props) {
             <button
               key={t.id}
               onClick={() => setActiveView(t.id)}
-              className={`relative flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`dak-tab ${
                 activeView === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
               {t.label}
-              {activeView === t.id && (
-                <motion.div layoutId="qi-tab" className="absolute inset-x-1 bottom-0 h-0.5 rounded-full bg-primary" />
-              )}
+              
             </button>
           );
         })}

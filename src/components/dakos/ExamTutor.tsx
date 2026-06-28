@@ -105,7 +105,7 @@ export default function ExamTutor() {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {[
           { id: "pyqs" as Tab, label: "PYQ Bank", icon: Trophy },
           { id: "topics" as Tab, label: "Study Topics", icon: BookOpen },
