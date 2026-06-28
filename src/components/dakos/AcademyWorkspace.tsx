@@ -68,7 +68,7 @@ export default function AcademyWorkspace({ role, onXpEarn }: Props) {
       </div>
 
       {/* Tab nav */}
-      <div className="flex items-center gap-1 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {TABS.map((t) => {
           const Icon = t.icon;
           return (

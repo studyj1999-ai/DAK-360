@@ -49,7 +49,7 @@ export default function AdminControlCenter() {
         </div>
       </header>
 
-      <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {[
           { id: "overview" as AdminTab, label: "Overview", icon: Activity },
           { id: "users" as AdminTab, label: "Users & Roles", icon: Users },
@@ -63,15 +63,13 @@ export default function AdminControlCenter() {
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`relative flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
-                tab === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              className={`dak-tab ${
+                tab === t.id ? "dak-tab-active" : ""
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
               {t.label}
-              {tab === t.id && (
-                <motion.div layoutId="admin-tab" className="absolute inset-x-1 bottom-0 h-0.5 rounded-full bg-primary" />
-              )}
+              
             </button>
           );
         })}

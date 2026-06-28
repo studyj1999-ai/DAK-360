@@ -374,15 +374,15 @@ function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: ()
       </div>
 
       {/* Tab nav */}
-      <div className="flex items-center gap-1 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {TABS.map((t) => {
           const Icon = t.icon;
           return (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
-                tab === t.id ? "text-primary border-b-2 border-primary" : "text-muted-foreground hover:text-foreground"
+              className={`dak-tab ${
+                tab === t.id ? "dak-tab-active" : ""
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

@@ -61,7 +61,7 @@ export default function BusinessWorkspace({ role, onXpEarn }: Props) {
         </div>
       </div>
 
-      <div className="flex items-center gap-1 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {TABS.map((t) => {
           const Icon = t.icon;
           return (

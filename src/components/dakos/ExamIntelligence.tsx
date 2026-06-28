@@ -55,7 +55,7 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
       </header>
 
       {/* Sub-nav */}
-      <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll">
+      <div className="dak-tabs">
         {[
           { id: "exams" as View, label: "Exam Catalog", icon: GraduationCap },
           { id: "pyq" as View, label: "PYQ Repository", icon: Trophy },
@@ -70,15 +70,13 @@ export default function ExamIntelligence({ onXpEarn }: Props) {
             <button
               key={t.id}
               onClick={() => setView(t.id)}
-              className={`relative flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
-                view === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              className={`dak-tab ${
+                view === t.id ? "dak-tab-active" : ""
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
               {t.label}
-              {view === t.id && (
-                <motion.div layoutId="exam-tab" className="absolute inset-x-1 bottom-0 h-0.5 rounded-full bg-primary" />
-              )}
+              
             </button>
           );
         })}
