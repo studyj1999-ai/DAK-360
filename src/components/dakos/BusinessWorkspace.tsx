@@ -3,156 +3,90 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Users,
-  Package,
-  Sparkles,
-  ShieldCheck,
-  Calculator,
-  BarChart3,
-  User,
-  ChevronRight,
-  Heart,
+  Users, Package, Sparkles, ShieldCheck, Calculator,
+  ChevronRight, ArrowLeft,
 } from "lucide-react";
 import ProductsServicesHub from "./ProductsServicesHub";
 import FinancialIntelligence from "./FinancialIntelligence";
 import ClaimIntelligence from "./ClaimIntelligence";
 import CalculatorsHub from "./CalculatorsHub";
 import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
-import AnalyticsEngine from "./AnalyticsEngine";
 
-type BusinessTab =
-  | "overview"
-  | "advisory"
-  | "products"
-  | "financial"
-  | "claims"
-  | "calculators"
-  | "analytics";
+type Feature = "home" | "advisory" | "products" | "financial" | "claims" | "calculators";
 
-interface Props {
-  role: string;
-  onXpEarn: (amount: number, reason?: string) => void;
-}
+interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
 
-const TABS: Array<{ id: BusinessTab; label: string; icon: any }> = [
-  { id: "overview", label: "Overview", icon: Sparkles },
-  { id: "advisory", label: "Customer Advisor", icon: User },
-  { id: "products", label: "Products & Services", icon: Package },
-  { id: "financial", label: "Financial Intelligence", icon: Sparkles },
-  { id: "claims", label: "Claims Intelligence", icon: ShieldCheck },
-  { id: "calculators", label: "Business Calculator", icon: Calculator },
-  { id: "analytics", label: "Revenue Analytics", icon: BarChart3 },
+const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
+  { id: "advisory", label: "Customer Advisor", desc: "Enter DOB + amount to get best scheme match + customer pitch", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
+  { id: "products", label: "Products & Services", desc: "21 products - savings, insurance, postal services with full details", icon: Package, gradient: "from-teal-500 to-cyan-500" },
+  { id: "financial", label: "Financial Intelligence", desc: "40 quarters of interest rates + projection + scheme comparison", icon: Sparkles, gradient: "from-green-500 to-emerald-500" },
+  { id: "claims", label: "Claims Intelligence", desc: "8 products x 15 claim procedures with eligibility checks", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
+  { id: "calculators", label: "Calculators", desc: "11 calculators - RD, TD, MIS, SCSS, NSC, KVP, PPF, SSY, SB, PLI, RPLI", icon: Calculator, gradient: "from-teal-600 to-emerald-600" },
 ];
 
 export default function BusinessWorkspace({ role, onXpEarn }: Props) {
-  const [tab, setTab] = useState<BusinessTab>("overview");
+  const [feature, setFeature] = useState<Feature>("home");
+
+  if (feature === "home") {
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center gap-2.5">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-md dak-glow">
+            <Users className="h-5 w-5 text-white" />
+          </div>
+          <div>
+            <h1 className="text-base font-bold">Business</h1>
+            <p className="text-[11px] text-muted-foreground">Select a feature to serve customers</p>
+          </div>
+        </div>
+
+        <div className="dak-stagger space-y-1.5">
+          {FEATURES.map((f) => {
+            const Icon = f.icon;
+            return (
+              <button key={f.id} onClick={() => setFeature(f.id)}
+                className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left">
+                <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${f.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                  <Icon className="h-4 w-4 text-white" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="font-semibold text-sm">{f.label}</div>
+                  <div className="text-[11px] text-muted-foreground line-clamp-1">{f.desc}</div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  const current = FEATURES.find(f => f.id === feature)!;
+  const Icon = current.icon;
 
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <div className="h-7 w-7 rounded-md bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
-          <Users className="h-3.5 w-3.5 text-white" />
+        <button onClick={() => setFeature("home")}
+          className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted/50">
+          <ArrowLeft className="h-3.5 w-3.5" /> Back
+        </button>
+        <div className={`h-6 w-6 rounded bg-gradient-to-br ${current.gradient} flex items-center justify-center`}>
+          <Icon className="h-3 w-3 text-white" />
         </div>
-        <div>
-          <h1 className="text-sm font-bold tracking-tight">Business Mode</h1>
-          <p className="text-[9px] text-muted-foreground">
-            Customer advisory, products, financial, claims
-          </p>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-1 border-b border-border overflow-x-auto dak-scroll">
-        {TABS.map((t) => {
-          const Icon = t.icon;
-          return (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className={`flex items-center gap-1 px-2 py-1 text-[10px] font-medium whitespace-nowrap transition-colors ${
-                tab === t.id ? "text-primary border-b-2 border-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {t.label}
-            </button>
-          );
-        })}
+        <span className="text-sm font-bold">{current.label}</span>
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div
-          key={tab}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.15 }}
-        >
-          {tab === "overview" && <BusinessOverview onNavigate={setTab} />}
-          {tab === "advisory" && <PostalAdvisoryIntelligence />}
-          {tab === "products" && (
-            <ProductsServicesHub
-              onNavigateCalculators={() => setTab("financial")}
-              onNavigateAdvisory={() => setTab("advisory")}
-            />
-          )}
-          {tab === "financial" && <FinancialIntelligence />}
-          {tab === "claims" && <ClaimIntelligence />}
-          {tab === "calculators" && <CalculatorsHub />}
-          {tab === "analytics" && <AnalyticsEngine role={role as any} />}
+        <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
+          {feature === "advisory" && <PostalAdvisoryIntelligence />}
+          {feature === "products" && <ProductsServicesHub onNavigateCalculators={() => setFeature("financial")} onNavigateAdvisory={() => setFeature("advisory")} />}
+          {feature === "financial" && <FinancialIntelligence />}
+          {feature === "claims" && <ClaimIntelligence />}
+          {feature === "calculators" && <CalculatorsHub />}
         </motion.div>
       </AnimatePresence>
-    </div>
-  );
-}
-
-// ============================================================================
-
-function BusinessOverview({ onNavigate }: { onNavigate: (t: BusinessTab) => void }) {
-  const cards: Array<{ id: BusinessTab; label: string; desc: string; icon: any; gradient: string }> = [
-    { id: "advisory", label: "Customer Advisor", desc: "DOB + amount → best scheme match + customer pitch", icon: User, gradient: "from-emerald-500 to-teal-500" },
-    { id: "products", label: "Products & Services", desc: "12 products × 7 detail tabs each", icon: Package, gradient: "from-teal-500 to-cyan-500" },
-    { id: "financial", label: "Financial Intelligence", desc: "40 quarters of rates + projection + comparison", icon: Sparkles, gradient: "from-green-500 to-emerald-500" },
-    { id: "claims", label: "Claims Intelligence", desc: "8 products × 15 claim procedures + eligibility", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
-    { id: "calculators", label: "Business Calculator", desc: "11 calculators + PLI/RPLI premium estimator", icon: Calculator, gradient: "from-teal-600 to-emerald-600" },
-    { id: "analytics", label: "Revenue Analytics", desc: "Business performance & customer insights", icon: BarChart3, gradient: "from-green-600 to-teal-600" },
-  ];
-
-  return (
-    <div className="grid grid-cols-3 md:grid-cols-6 gap-1">
-      {cards.map((c) => {
-        const Icon = c.icon;
-        return (
-          <button key={c.id} onClick={() => onNavigate(c.id)} className="group text-left">
-            <div className="p-1 rounded border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all h-full">
-              <div className="flex items-center gap-1 mb-0.5">
-                <div className={`h-4 w-4 rounded bg-gradient-to-br ${c.gradient} flex items-center justify-center flex-shrink-0`}>
-                  <Icon className="h-2 w-2 text-white" />
-                </div>
-                <h3 className="font-bold text-[10px] leading-tight">{c.label}</h3>
-              </div>
-              <p className="text-[8px] text-muted-foreground line-clamp-1 leading-tight">{c.desc}</p>
-            </div>
-          </button>
-        );
-      })}
-
-      {/* PLI/RPLI quick cards */}
-      <div className="col-span-3 md:col-span-6 grid grid-cols-2 gap-0.5 mt-0.5">
-        <button onClick={() => onNavigate("products")} className="p-1 rounded border border-rose-200 dark:border-rose-900 bg-rose-50/50 dark:bg-rose-950/20 hover:border-rose-400 transition-colors text-left">
-          <div className="flex items-center gap-1 mb-0">
-            <Heart className="h-2.5 w-2.5 text-rose-600" />
-            <span className="font-semibold text-[10px]">Postal Life Insurance (PLI)</span>
-          </div>
-          <p className="text-[8px] text-muted-foreground">Since 1884 · 4 policy types · Bonus ₹75-85/1000 SA/year</p>
-        </button>
-        <button onClick={() => onNavigate("products")} className="p-1 rounded border border-amber-200 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/20 hover:border-amber-400 transition-colors text-left">
-          <div className="flex items-center gap-1 mb-0">
-            <Heart className="h-2.5 w-2.5 text-amber-600" />
-            <span className="font-semibold text-[10px]">Rural PLI (RPLI)</span>
-          </div>
-          <p className="text-[8px] text-muted-foreground">For rural residents · +5% loading · Bonus ₹70-80/1000 SA/year</p>
-        </button>
-      </div>
     </div>
   );
 }
