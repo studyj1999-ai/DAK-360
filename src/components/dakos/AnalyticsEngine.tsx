@@ -51,16 +51,26 @@ export default function AnalyticsEngine({ role }: Props) {
     ];
   }, []);
 
-  // AI usage trend (mock)
-  const aiTrend = [
-    { day: "Mon", queries: 1240, mocks: 89 },
-    { day: "Tue", queries: 1456, mocks: 102 },
-    { day: "Wed", queries: 1389, mocks: 95 },
-    { day: "Thu", queries: 1672, mocks: 134 },
-    { day: "Fri", queries: 1834, mocks: 156 },
-    { day: "Sat", queries: 2156, mocks: 198 },
-    { day: "Sun", queries: 1923, mocks: 178 },
-  ];
+  // AI usage trend — from real localStorage data
+  const aiTrend = useMemo(() => {
+    try {
+      const stored = localStorage.getItem("dakos-activity-log");
+      if (stored) {
+        const logs = JSON.parse(stored);
+        const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        return days.map((day, i) => {
+          const dayLogs = logs.filter((l: any) => new Date(l.ts).getDay() === (i + 1) % 7);
+          return {
+            day,
+            queries: dayLogs.filter((l: any) => l.type === "query").length,
+            mocks: dayLogs.filter((l: any) => l.type === "mock").length,
+          };
+        });
+      }
+    } catch {}
+    // No data yet — show zeros
+    return ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => ({ day, queries: 0, mocks: 0 }));
+  }, []);
 
   // Subject distribution
   const subjectDist = useMemo(() => {

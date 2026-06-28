@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Shield,
@@ -196,16 +196,23 @@ function OverviewTab() {
 }
 
 function UsersTab() {
-  // Mock user list
-  const mockUsers = [
-    { id: "u1", name: "Rajesh Kumar", email: "rajesh.k@indiapost.gov.in", role: "EMPLOYEE", circle: "TN", cadre: "PA", xp: 1240, status: "active" },
-    { id: "u2", name: "Sunita Devi", email: "sunita.d@indiapost.gov.in", role: "ASPIRANT", circle: "BR", cadre: "—", xp: 890, status: "active" },
-    { id: "u3", name: "Anjali Menon", email: "anjali.m@cept.gov.in", role: "TRAINER", circle: "KL", cadre: "IP", xp: 2150, status: "active" },
-    { id: "u4", name: "Vikram Singh", email: "vikram.s@indiapost.gov.in", role: "EMPLOYEE", circle: "RJ", cadre: "IP", xp: 1560, status: "active" },
-    { id: "u5", name: "Meera Joshi", email: "meera.j@indiapost.gov.in", role: "KNOWLEDGE_MANAGER", circle: "MH", cadre: "ASP", xp: 3200, status: "active" },
-    { id: "u6", name: "Arun Das", email: "arun.d@indiapost.gov.in", role: "ADMINISTRATOR", circle: "WB", cadre: "SP", xp: 5400, status: "active" },
-    { id: "u7", name: "Priya Nair", email: "priya.n@gmail.com", role: "ASPIRANT", circle: "KA", cadre: "—", xp: 320, status: "pending" },
-  ];
+  const [users, setUsers] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/users");
+        if (res.ok) {
+          const data = await res.json();
+          if (mounted && data.users) setUsers(data.users);
+        }
+      } catch {}
+      if (mounted) setLoading(false);
+    })();
+    return () => { mounted = false; };
+  }, []);
 
   return (
     <div className="space-y-3">
@@ -225,6 +232,17 @@ function UsersTab() {
         </Button>
       </div>
 
+      {loading ? (
+        <Card className="p-8 text-center">
+          <p className="text-xs text-muted-foreground">Loading users...</p>
+        </Card>
+      ) : users.length === 0 ? (
+        <Card className="p-8 text-center">
+          <Users className="h-8 w-8 mx-auto text-muted-foreground mb-2 opacity-50" />
+          <p className="text-sm font-semibold">No registered users yet</p>
+          <p className="text-xs text-muted-foreground mt-1">Users will appear here when they register on DAK OS.</p>
+        </Card>
+      ) : (
       <Card className="p-0 overflow-hidden">
         <div className="overflow-x-auto dak-scroll">
           <table className="w-full text-xs">
@@ -240,7 +258,7 @@ function UsersTab() {
               </tr>
             </thead>
             <tbody>
-              {mockUsers.map((u) => {
+              {users.map((u) => {
                 const role = roleProfiles.find((r) => r.id === u.role);
                 return (
                   <tr key={u.id} className="border-b border-border/50 hover:bg-muted/20">
@@ -283,6 +301,7 @@ function UsersTab() {
           </table>
         </div>
       </Card>
+      )}
 
       <Card className="p-4">
         <h3 className="font-bold text-sm mb-3 flex items-center gap-2">
@@ -290,7 +309,7 @@ function UsersTab() {
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
           {roleProfiles.map((r) => {
-            const count = mockUsers.filter((u) => u.role === r.id).length;
+            const count = users.filter((u) => u.role === r.id).length;
             return (
               <div key={r.id} className="rounded-lg border border-border p-3 text-center">
                 <div className="text-2xl mb-1">{r.icon}</div>

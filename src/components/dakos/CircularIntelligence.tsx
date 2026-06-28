@@ -79,7 +79,7 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
           ],
         },
         relatedRuleIds: [],
-        uploadedBy: "You (demo)",
+        uploadedBy: "You",
       });
       onXpEarn(30, "Processed new circular via AI pipeline");
     }, 5600);
