@@ -210,186 +210,142 @@ Currently in **${role}** mode. Let's begin!`,
   };
 
   return (
-    <div className="space-y-3">
-      {/* Header — premium compact */}
-      <header className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2.5">
+    <div className="flex flex-col h-[calc(100vh-3.5rem)]">
+      {/* Header — single, compact */}
+      <header className="flex items-center justify-between gap-2 px-1 py-2 flex-shrink-0">
+        <div className="flex items-center gap-2">
           <div className="relative">
-            <div className="h-9 w-9 rounded-xl dak-gradient flex items-center justify-center shadow-md">
-              <Bot className="h-4.5 w-4.5 text-white" />
+            <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
+              <Bot className="h-4 w-4 text-white" />
             </div>
-            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-green-500 ring-2 ring-card" />
+            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-green-500 ring-2 ring-card" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <h1 className="text-base font-bold tracking-tight">DAK AI</h1>
-              <span className="text-[9px] bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300 px-1.5 py-0.5 rounded-full font-medium flex items-center gap-0.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" /> Online
+              <h1 className="text-sm font-bold">DAK AI</h1>
+              <span className="text-[9px] bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300 px-1.5 py-0.5 rounded-full font-medium">
+                Online
               </span>
             </div>
-            <p className="text-[10px] text-muted-foreground">
-              GLM-4 · Knowledge Layer · Source-cited answers
-            </p>
           </div>
         </div>
-        <Button variant="ghost" size="sm" onClick={resetChat} className="h-7 text-xs text-muted-foreground hover:text-foreground">
-          <RefreshCw className="h-3 w-3 mr-1" /> New Chat
+        <Button variant="ghost" size="sm" onClick={resetChat} className="h-7 text-[11px] text-muted-foreground">
+          <RefreshCw className="h-3 w-3 mr-1" /> New
         </Button>
       </header>
 
-      {/* Quick Actions — compact inline pills, not big cards */}
-      {messages.length <= 1 && (
-        <div className="flex items-center gap-1.5 flex-wrap">
-          {ACTION_CARDS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <button
-                key={card.label}
-                onClick={() => sendMessage(card.prompt)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/50 hover:bg-primary/10 hover:text-primary text-[11px] font-medium transition-colors border border-border"
-              >
-                <Icon className="h-3 w-3" />
-                {card.label}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* Chat Interface — modern design */}
-      <Card className="dak-glass flex flex-col h-[60vh] min-h-[400px] overflow-hidden rounded-xl">
-        {/* Header strip — premium */}
-        <div className="border-b border-border p-3 bg-gradient-to-r from-primary/5 to-transparent flex items-center gap-2.5">
-          <div className="relative">
-            <div className="h-9 w-9 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
-              <Bot className="h-4 w-4 text-white" />
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-green-500 ring-2 ring-card" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="font-bold text-sm flex items-center gap-1.5">
-              DAK AI
-              <Badge className="bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300 text-[8px] py-0 px-1">
-                Online
-              </Badge>
-            </div>
-            <div className="text-[10px] text-muted-foreground">
-              GLM-4 · Knowledge Layer · 62 docs indexed
-            </div>
-          </div>
-          <Badge variant="outline" className="text-[9px] py-0.5">
-            {role}
-          </Badge>
-        </div>
-
-        {/* Messages — modern chat bubbles */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto dak-scroll p-3 space-y-3">
-          <AnimatePresence initial={false}>
-            {messages.map((msg, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.2 }}
-                className={`flex gap-2 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
-              >
-                <div
-                  className={`h-7 w-7 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm ${
-                    msg.role === "user" ? "bg-blue-500" : "dak-gradient"
-                  }`}
+      {/* Quick Actions — only show before conversation starts, fade away when user types */}
+      <AnimatePresence>
+        {messages.length <= 1 && !input && (
+          <motion.div
+            initial={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+            transition={{ duration: 0.3 }}
+            className="flex items-center gap-1.5 flex-wrap px-1 pb-2 flex-shrink-0"
+          >
+            <span className="text-[10px] text-muted-foreground font-medium mr-1">Try:</span>
+            {ACTION_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <button
+                  key={card.label}
+                  onClick={() => sendMessage(card.prompt)}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-muted/50 hover:bg-primary/10 hover:text-primary text-[10px] font-medium transition-colors border border-border"
                 >
-                  {msg.role === "user" ? (
-                    <User className="h-3.5 w-3.5 text-white" />
-                  ) : (
-                    <Bot className="h-3.5 w-3.5 text-white" />
-                  )}
-                </div>
-                <div className={`max-w-[80%] rounded-2xl p-3 text-sm leading-relaxed ${
-                  msg.role === "user"
-                    ? "bg-blue-500 text-white rounded-tr-md shadow-sm"
-                    : "bg-muted/50 border border-border rounded-tl-md"
-                }`}>
-                  {msg.role === "assistant" ? (
-                    <>
-                      {renderContent(msg.content)}
-                      {msg.actionType && msg.actionType !== "general" && (
-                        <div className="mt-2 pt-2 border-t border-border/50 flex items-center gap-1.5 flex-wrap">
-                          <span className="inline-flex items-center gap-1 text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-medium">
-                            <Sparkles className="h-2.5 w-2.5" /> {msg.actionType}
-                          </span>
-                          {msg.knowledgeBankHits && (msg.knowledgeBankHits.notes > 0 || msg.knowledgeBankHits.pyqs > 0) && (
-                            <span className="text-[9px] bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300 px-1.5 py-0.5 rounded-full">
-                              KB: {msg.knowledgeBankHits.notes} notes · {msg.knowledgeBankHits.pyqs} PYQs
-                            </span>
-                          )}
-                        </div>
-                      )}
-                      {msg.memorySources && msg.memorySources.length > 0 && (
-                        <div className="mt-2 flex items-center gap-1 flex-wrap">
-                          <span className="text-[9px] text-muted-foreground font-semibold">Sources:</span>
-                          {msg.memorySources.slice(0, 4).map((src, i) => (
-                            <span key={i} className="text-[8px] bg-muted border border-border px-1.5 py-0.5 rounded-full truncate max-w-[180px]">
-                              {src}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  ) : msg.content}
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                  <Icon className="h-2.5 w-2.5" />
+                  {card.label}
+                </button>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-          {loading && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-2">
-              <div className="h-7 w-7 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-sm">
-                <Bot className="h-3.5 w-3.5 text-white" />
+      {/* Messages — full screen chat area */}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto dak-scroll px-1 py-2 space-y-3 min-h-0">
+        <AnimatePresence initial={false}>
+          {messages.map((msg, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+              className={`flex gap-2 ${msg.role === "user" ? "flex-row-reverse" : ""}`}
+            >
+              <div className={`h-7 w-7 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm ${msg.role === "user" ? "bg-blue-500" : "dak-gradient"}`}>
+                {msg.role === "user" ? <User className="h-3.5 w-3.5 text-white" /> : <Bot className="h-3.5 w-3.5 text-white" />}
               </div>
-              <div className="bg-muted/50 border border-border rounded-2xl rounded-tl-md p-3 flex items-center gap-2">
-                <div className="flex gap-1">
-                  <span className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "300ms" }} />
-                </div>
+              <div className={`max-w-[80%] rounded-2xl p-3 text-sm leading-relaxed ${
+                msg.role === "user"
+                  ? "bg-blue-500 text-white rounded-tr-md"
+                  : "bg-muted/50 border border-border rounded-tl-md"
+              }`}>
+                {msg.role === "assistant" ? (
+                  <>
+                    {renderContent(msg.content)}
+                    {msg.actionType && msg.actionType !== "general" && (
+                      <div className="mt-2 pt-2 border-t border-border/50 flex items-center gap-1.5 flex-wrap">
+                        <span className="inline-flex items-center gap-1 text-[9px] bg-primary/10 text-primary px-1.5 py-0.5 rounded-full font-medium">
+                          <Sparkles className="h-2.5 w-2.5" /> {msg.actionType}
+                        </span>
+                        {msg.knowledgeBankHits && (msg.knowledgeBankHits.notes > 0 || msg.knowledgeBankHits.pyqs > 0) && (
+                          <span className="text-[9px] bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300 px-1.5 py-0.5 rounded-full">
+                            KB: {msg.knowledgeBankHits.notes} notes · {msg.knowledgeBankHits.pyqs} PYQs
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    {msg.memorySources && msg.memorySources.length > 0 && (
+                      <div className="mt-2 flex items-center gap-1 flex-wrap">
+                        <span className="text-[9px] text-muted-foreground font-semibold">Sources:</span>
+                        {msg.memorySources.slice(0, 4).map((src, i) => (
+                          <span key={i} className="text-[8px] bg-muted border border-border px-1.5 py-0.5 rounded-full truncate max-w-[180px]">{src}</span>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                ) : msg.content}
               </div>
             </motion.div>
-          )}
-        </div>
+          ))}
+        </AnimatePresence>
 
-        {/* Input — modern with gradient border */}
-        <form onSubmit={handleSubmit} className="border-t border-border p-3 flex gap-2 bg-card">
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask DAK AI anything... (rules, circulars, exams, procedures)"
-            disabled={loading}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-muted/40 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-background disabled:opacity-50 transition-all"
-          />
-          <Button
-            type="submit"
-            size="icon"
-            disabled={loading || !input.trim()}
-            className="rounded-xl h-10 w-10 flex-shrink-0 dak-gradient shadow-md dak-glow-primary"
-          >
-            <Send className="h-4 w-4" />
-          </Button>
-        </form>
-      </Card>
+        {loading && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-2">
+            <div className="h-7 w-7 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-sm">
+              <Bot className="h-3.5 w-3.5 text-white" />
+            </div>
+            <div className="bg-muted/50 border border-border rounded-2xl rounded-tl-md p-3 flex items-center gap-2">
+              <div className="flex gap-1">
+                <span className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "0ms" }} />
+                <span className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "150ms" }} />
+                <span className="h-2 w-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: "300ms" }} />
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </div>
 
-      <Card className="p-3 bg-muted/30 border-dashed">
-        <div className="flex items-start gap-2 text-xs text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5 mt-0.5 text-primary flex-shrink-0" />
-          <p>
-            <strong className="text-foreground">Source attribution:</strong> DAK Mitra cites sources
-            (PO Guide sections, Manual volumes, Circular numbers). Always verify critical operational
-            decisions with the latest official DoP publications. AI responses may occasionally be
-            approximate.
-          </p>
-        </div>
-      </Card>
+      {/* Input — fixed at bottom, always visible */}
+      <form onSubmit={handleSubmit} className="flex gap-2 p-2 bg-card border-t border-border flex-shrink-0">
+        <input
+          ref={inputRef}
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask DAK AI anything..."
+          disabled={loading}
+          className="flex-1 px-4 py-2.5 rounded-xl bg-muted/40 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-background disabled:opacity-50 transition-all"
+        />
+        <Button
+          type="submit"
+          size="icon"
+          disabled={loading || !input.trim()}
+          className="rounded-xl h-10 w-10 flex-shrink-0 dak-gradient shadow-md"
+        >
+          <Send className="h-4 w-4" />
+        </Button>
+      </form>
     </div>
   );
 }
