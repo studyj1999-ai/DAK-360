@@ -237,32 +237,22 @@ Currently in **${role}** mode. Let's begin!`,
         </Button>
       </header>
 
-      {/* Action Cards (when chat is fresh) */}
+      {/* Quick Actions — compact inline pills, not big cards */}
       {messages.length <= 1 && (
-        <div>
-          <h3 className="text-xs uppercase font-bold text-muted-foreground mb-2 flex items-center gap-1.5">
-            <Zap className="h-3 w-3 text-primary" /> Quick Actions
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-            {ACTION_CARDS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <button
-                  key={card.label}
-                  onClick={() => sendMessage(card.prompt)}
-                  className="group text-left"
-                >
-                  <Card className="p-3 h-full dak-card-hover border-border hover:border-primary/40">
-                    <div className={`h-8 w-8 rounded-lg bg-gradient-to-br ${card.color} flex items-center justify-center mb-2`}>
-                      <Icon className="h-4 w-4 text-white" />
-                    </div>
-                    <div className="font-bold text-xs">{card.label}</div>
-                    <div className="text-[10px] text-muted-foreground mt-1 line-clamp-2">{card.prompt}</div>
-                  </Card>
-                </button>
-              );
-            })}
-          </div>
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {ACTION_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <button
+                key={card.label}
+                onClick={() => sendMessage(card.prompt)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-muted/50 hover:bg-primary/10 hover:text-primary text-[11px] font-medium transition-colors border border-border"
+              >
+                <Icon className="h-3 w-3" />
+                {card.label}
+              </button>
+            );
+          })}
         </div>
       )}
 
