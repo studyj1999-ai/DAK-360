@@ -267,7 +267,7 @@ Currently in **${role}** mode. Let's begin!`,
       )}
 
       {/* Chat Interface — modern design */}
-      <Card className="flex flex-col h-[60vh] min-h-[400px] overflow-hidden rounded-xl">
+      <Card className="dak-glass flex flex-col h-[60vh] min-h-[400px] overflow-hidden rounded-xl">
         {/* Header strip — premium */}
         <div className="border-b border-border p-3 bg-gradient-to-r from-primary/5 to-transparent flex items-center gap-2.5">
           <div className="relative">
@@ -382,7 +382,7 @@ Currently in **${role}** mode. Let's begin!`,
             type="submit"
             size="icon"
             disabled={loading || !input.trim()}
-            className="rounded-xl h-10 w-10 flex-shrink-0 dak-gradient shadow-md"
+            className="rounded-xl h-10 w-10 flex-shrink-0 dak-gradient shadow-md dak-glow-primary"
           >
             <Send className="h-4 w-4" />
           </Button>

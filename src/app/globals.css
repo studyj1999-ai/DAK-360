@@ -198,3 +198,298 @@
   color: white;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   DAK OS FUTURISTIC DESIGN SYSTEM — v2.0
+   Glassmorphism · Glow · Animated gradients · Micro-interactions
+   ═══════════════════════════════════════════════════════════ */
+
+/* Glassmorphism cards */
+.dak-glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.08);
+}
+.dark .dak-glass {
+  background: rgba(20, 20, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.3);
+}
+
+/* Glow effects */
+.dak-glow {
+  box-shadow: 0 0 20px -2px oklch(0.48 0.22 27 / 0.3), 0 0 40px -8px oklch(0.48 0.22 27 / 0.15);
+}
+.dak-glow-primary {
+  box-shadow: 0 0 24px -2px oklch(0.48 0.22 27 / 0.4), 0 0 48px -10px oklch(0.48 0.22 27 / 0.2);
+}
+.dak-glow-green {
+  box-shadow: 0 0 16px -2px oklch(0.6 0.2 145 / 0.4);
+}
+.dak-glow-amber {
+  box-shadow: 0 0 16px -2px oklch(0.7 0.15 85 / 0.4);
+}
+
+/* Animated gradient background */
+.dak-aurora {
+  position: relative;
+  overflow: hidden;
+}
+.dak-aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    oklch(0.48 0.22 27 / 0.08),
+    oklch(0.65 0.18 50 / 0.08),
+    oklch(0.7 0.15 85 / 0.08),
+    oklch(0.6 0.2 145 / 0.08),
+    oklch(0.65 0.22 305 / 0.08),
+    oklch(0.48 0.22 27 / 0.08)
+  );
+  animation: dak-aurora-spin 20s linear infinite;
+  z-index: 0;
+}
+.dak-aurora > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes dak-aurora-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Shimmer effect for loading */
+.dak-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.dak-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  animation: dak-shimmer-sweep 2s infinite;
+}
+@keyframes dak-shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Pulse glow for active elements */
+.dak-pulse-glow {
+  animation: dak-pulse-glow-anim 2s ease-in-out infinite;
+}
+@keyframes dak-pulse-glow-anim {
+  0%, 100% { box-shadow: 0 0 12px -2px oklch(0.48 0.22 27 / 0.3); }
+  50% { box-shadow: 0 0 24px -2px oklch(0.48 0.22 27 / 0.5); }
+}
+
+/* Smooth entrance animations */
+.dak-fade-up {
+  animation: dak-fade-up-anim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dak-fade-up-anim {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dak-fade-in {
+  animation: dak-fade-in-anim 0.3s ease forwards;
+}
+@keyframes dak-fade-in-anim {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dak-scale-in {
+  animation: dak-scale-in-anim 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dak-scale-in-anim {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Premium card with gradient border */
+.dak-premium-card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.dak-premium-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(135deg, oklch(0.48 0.22 27 / 0.3), transparent 40%, transparent 60%, oklch(0.65 0.18 50 / 0.2));
+  border-radius: inherit;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Futuristic badge */
+.dak-badge-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  background: oklch(0.48 0.22 27 / 0.1);
+  color: oklch(0.48 0.22 27 / 1);
+  border: 1px solid oklch(0.48 0.22 27 / 0.2);
+}
+.dark .dak-badge-glow {
+  background: oklch(0.65 0.22 27 / 0.15);
+  color: oklch(0.75 0.18 27 / 1);
+  border-color: oklch(0.65 0.22 27 / 0.3);
+}
+
+/* Neon text effect */
+.dak-neon-text {
+  text-shadow: 0 0 8px oklch(0.48 0.22 27 / 0.4), 0 0 16px oklch(0.48 0.22 27 / 0.2);
+}
+
+/* Hover lift with glow */
+.dak-lift {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dak-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px -8px oklch(0.48 0.22 27 / 0.2), 0 0 20px -4px oklch(0.48 0.22 27 / 0.15);
+}
+
+/* Grid pattern background */
+.dak-grid-bg {
+  background-image:
+    linear-gradient(oklch(0.48 0.22 27 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.48 0.22 27 / 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dot pattern background */
+.dak-dot-bg {
+  background-image: radial-gradient(circle, oklch(0.48 0.22 27 / 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Gradient text */
+.dak-text-gradient {
+  background: linear-gradient(135deg, oklch(0.48 0.22 27 / 1), oklch(0.65 0.18 50 / 1), oklch(0.7 0.15 85 / 1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Floating animation */
+.dak-float {
+  animation: dak-float-anim 3s ease-in-out infinite;
+}
+@keyframes dak-float-anim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Slide-in from left */
+.dak-slide-left {
+  animation: dak-slide-left-anim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dak-slide-left-anim {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Stagger children */
+.dak-stagger > * {
+  opacity: 0;
+  animation: dak-fade-up-anim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.dak-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.dak-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.dak-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.dak-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.dak-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.dak-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.dak-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.dak-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Scroll-triggered reveal (Intersection Observer friendly) */
+.dak-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dak-reveal.dak-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium button */
+.dak-btn-premium {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, oklch(0.48 0.22 27 / 1), oklch(0.55 0.2 35 / 1));
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px -2px oklch(0.48 0.22 27 / 0.4);
+}
+.dak-btn-premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+.dak-btn-premium:hover::before {
+  left: 100%;
+}
+.dak-btn-premium:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -4px oklch(0.48 0.22 27 / 0.5);
+}
+
+/* Animated border gradient */
+.dak-border-anim {
+  position: relative;
+  border-radius: 0.5rem;
+}
+.dak-border-anim::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle, 0deg), transparent 60%, oklch(0.48 0.22 27 / 0.5));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: dak-border-rotate 4s linear infinite;
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes dak-border-rotate {
+  to { --angle: 360deg; }
+}
+

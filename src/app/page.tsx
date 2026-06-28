@@ -188,7 +188,7 @@ export default function Home() {
   return (
     <div className="flex h-screen bg-background overflow-hidden">
       {/* LEFT SIDEBAR — fixed, like Claude */}
-      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-card border-r border-border flex flex-col transition-transform duration-300 ${
+      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-card/80 backdrop-blur-xl border-r border-border flex flex-col transition-transform duration-300 ${
         mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       }`}>
         {/* Logo */}
@@ -363,7 +363,7 @@ export default function Home() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6">
+        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSection + role}
