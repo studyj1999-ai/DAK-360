@@ -1,0 +1,122 @@
+# DAK OS Go Backend
+
+> **Postal Intelligence Operating System** — Go backend built with Gin, PostgreSQL, and Clean Architecture.
+
+## Overview
+
+This is the Go backend for DAK OS, migrated from the original TypeScript/Next.js API routes. It follows enterprise-grade Go practices similar to those used by CEPT (Centre for Excellence in Postal Technology).
+
+## Tech Stack
+
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| Web Framework | Gin | HTTP routing, middleware, JSON |
+| Database | PostgreSQL 16 | Persistent storage |
+| SQL Toolkit | sqlx | Type-safe SQL queries |
+| Cache | Redis 7 | Session cache, rate limiting |
+| Auth | JWT (golang-jwt) | Stateless authentication |
+| Config | Viper | Environment + file config |
+| Logging | Zap | Structured logging |
+| Container | Docker + docker-compose | Deployment |
+| CI/CD | GitHub Actions | Lint → Test → Build → Push → Deploy |
+
+## Quick Start
+
+```bash
+# 1. Copy environment file
+cp .env.example .env
+# Edit .env with your values
+
+# 2. Start all services (PostgreSQL + Redis + Go backend)
+make up
+
+# 3. Or run locally without Docker
+make run
+
+# 4. Verify health
+curl http://localhost:8080/api/v1/health
+```
+
+## API Endpoints
+
+| Method | Path | Description | Auth |
+|--------|------|-------------|------|
+| GET | `/api/v1/health` | Health check | No |
+| POST | `/api/v1/auth/login` | Admin login (password → OTP) | No |
+| POST | `/api/v1/auth/verify` | Verify OTP → JWT token | No |
+| GET | `/api/v1/auth/me` | Get current user | JWT |
+| POST | `/api/v1/chat` | DAK AI chat (3-layer fallback) | No |
+| POST | `/api/v1/knowledge/query` | Search knowledge layer (RAG) | No |
+| GET | `/api/v1/knowledge/live` | Live web search | No |
+| GET | `/api/v1/external/pincode` | India Post pincode lookup | No |
+| GET | `/api/v1/external/weather` | Weather by place or coordinates | No |
+| GET | `/api/v1/external/geocode` | Geocoding (place ↔ coordinates) | No |
+| GET | `/api/v1/external/holidays` | Indian public holidays | No |
+| GET | `/api/v1/calculators/postage` | India Post postage calculator | No |
+
+## Architecture
+
+```
+backend-go/
+├── cmd/server/main.go          # Entry point with graceful shutdown
+├── internal/
+│   ├── config/                 # Viper configuration management
+│   ├── database/               # PostgreSQL + Redis connections
+│   ├── handlers/               # HTTP handlers (controllers)
+│   ├── services/               # Business logic (AI, external APIs)
+│   ├── models/                 # Data structures
+│   ├── middleware/             # CORS, JWT auth, logging, rate limit
+│   ├── routes/                 # Gin router setup
+│   └── utils/                  # JWT, hashing, OTP, response helpers
+├── Dockerfile                  # Multi-stage build (~15MB image)
+├── docker-compose.yml          # Go + PostgreSQL + Redis
+├── Makefile                    # Dev commands
+└── .github/workflows/          # CI/CD pipeline
+```
+
+## Key Features
+
+### 3-Layer AI Fallback Chain
+1. **Layer 1:** ZAI Direct REST (GLM-4.5) — primary
+2. **Layer 2:** OpenRouter free tier (Llama 3.1 8B) — fallback
+3. **Layer 3:** Knowledge layer retrieval — never fails
+
+### 6 Free External APIs (No Keys Required)
+- India Post Pincode API (1.55 lakh post offices)
+- Open-Meteo Weather (current conditions + forecast)
+- Nominatim/OpenStreetMap (geocoding + maps)
+- Nager.Date (Indian public holidays)
+- Razorpay IFSC (bank branch lookup)
+- Frankfurter (forex rates)
+
+### Clean Architecture
+- **Handlers** — HTTP request/response handling
+- **Services** — Business logic and external API calls
+- **Repositories** — Database access (planned)
+- **Models** — Shared data structures
+- **Middleware** — Cross-cutting concerns (auth, CORS, logging)
+
+### Docker & CI/CD
+- Multi-stage Dockerfile (Alpine, ~15MB final image)
+- docker-compose with PostgreSQL 16 + Redis 7
+- GitHub Actions: lint → test → build → push → deploy
+- Makefile for common dev commands
+
+## Development
+
+```bash
+make run          # Start server locally
+make test         # Run tests with race detection
+make lint         # Run golangci-lint
+make fmt          # Format code
+make docker       # Build Docker image
+make up           # Start all services
+make down         # Stop all services
+make psql         # Connect to PostgreSQL
+make help         # Show all commands
+```
+
+## Author
+
+**Shankar Jadhav** — Full-Stack Developer
+GitHub: [@studyj1999-ai](https://github.com/studyj1999-ai)
