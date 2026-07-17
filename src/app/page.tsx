@@ -195,63 +195,151 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-screen bg-background overflow-hidden">
-      {/* LEFT SIDEBAR — fixed, like Claude */}
-      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-card/80 backdrop-blur-xl border-r border-border flex flex-col transition-transform duration-300 ${
+    <div
+      className="flex h-screen overflow-hidden relative"
+      style={{
+        background:
+          "radial-gradient(ellipse at 15% 20%, rgba(26, 10, 10, 0.6) 0%, transparent 50%), radial-gradient(ellipse at 85% 80%, rgba(42, 15, 5, 0.5) 0%, transparent 50%), linear-gradient(135deg, #0a0406 0%, #120808 50%, #0f0612 100%)",
+      }}
+    >
+      {/* Ambient aurora sweep — slow rotating conic gradient */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none opacity-30"
+        style={{
+          background:
+            "conic-gradient(from 0deg at 50% 50%, rgba(220, 38, 38, 0.08), rgba(234, 88, 12, 0.08), rgba(245, 158, 11, 0.08), rgba(220, 38, 38, 0.08))",
+          filter: "blur(80px)",
+        }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+      />
+
+      {/* Floating particles — sparse, brand-colored */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {Array.from({ length: 12 }).map((_, i) => {
+          const hues = ["#dc2626", "#ea580c", "#f59e0b", "#fbbf24"];
+          const hue = hues[i % 4];
+          const left = (i * 8.3 + 5) % 100;
+          const top = (i * 13.7 + 10) % 100;
+          const size = 1 + (i % 3);
+          return (
+            <motion.span
+              key={i}
+              className="absolute rounded-full"
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                width: size,
+                height: size,
+                background: hue,
+                boxShadow: `0 0 ${size * 5}px ${hue}`,
+              }}
+              animate={{
+                y: [0, -80, 0],
+                opacity: [0, 0.7, 0],
+                scale: [0.5, 1.3, 0.5],
+              }}
+              transition={{
+                duration: 10 + (i % 5) * 2,
+                repeat: Infinity,
+                delay: i * 0.7,
+                ease: "easeInOut",
+              }}
+            />
+          );
+        })}
+      </div>
+
+      {/* LEFT SIDEBAR — dark glass with gradient accents */}
+      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 flex flex-col transition-transform duration-300 ${
         mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-      }`}>
-        {/* Logo */}
-        <div className="p-4 border-b border-border flex items-center justify-between">
-          <button onClick={() => navigateTo("dashboard")} className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-lg dak-gradient flex items-center justify-center shadow-md">
+      }`}
+      style={{
+        background: "rgba(15, 8, 8, 0.7)",
+        backdropFilter: "blur(20px) saturate(180%)",
+        WebkitBackdropFilter: "blur(20px) saturate(180%)",
+        borderRight: "1px solid rgba(234, 88, 12, 0.15)",
+        boxShadow: "inset -1px 0 0 rgba(234, 88, 12, 0.05), 4px 0 24px -8px rgba(0, 0, 0, 0.5)",
+      }}
+      >
+        {/* Logo — with glowing gradient emblem */}
+        <div className="p-4 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.12)" }}>
+          <button onClick={() => navigateTo("dashboard")} className="flex items-center gap-2.5 group">
+            <motion.div
+              className="h-9 w-9 rounded-lg dak-gradient flex items-center justify-center"
+              style={{ boxShadow: "0 0 20px -2px rgba(234, 88, 12, 0.6), 0 0 40px -8px rgba(220, 38, 38, 0.3)" }}
+              animate={{ boxShadow: [
+                "0 0 20px -2px rgba(234, 88, 12, 0.6), 0 0 40px -8px rgba(220, 38, 38, 0.3)",
+                "0 0 28px -2px rgba(234, 88, 12, 0.8), 0 0 56px -8px rgba(220, 38, 38, 0.5)",
+                "0 0 20px -2px rgba(234, 88, 12, 0.6), 0 0 40px -8px rgba(220, 38, 38, 0.3)",
+              ] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            >
               <Mail className="h-4 w-4 text-white" />
-            </div>
+            </motion.div>
             <div className="text-left">
-              <div className="text-sm font-extrabold tracking-tight">
-                DAK <span className="text-primary">OS</span>
+              <div className="text-sm font-extrabold tracking-tight text-white">
+                DAK <span className="dak-text-gradient-animated">OS</span>
               </div>
-              <div className="text-[8px] uppercase tracking-widest text-muted-foreground">
+              <div className="text-[8px] uppercase tracking-widest text-white/40">
                 Postal Intelligence OS
               </div>
             </div>
           </button>
-          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7" onClick={() => setMobileNavOpen(false)}>
+          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7 text-white/60 hover:text-white hover:bg-white/10" onClick={() => setMobileNavOpen(false)}>
             <X className="h-4 w-4" />
           </Button>
         </div>
 
-        {/* Nav items — Settings pushed to bottom via flex layout */}
-        <nav className="flex-1 overflow-y-auto dak-scroll p-2 space-y-0.5">
-          {visibleNav.filter((item) => item.id !== "settings").map((item) => {
+        {/* Nav items */}
+        <nav className="flex-1 overflow-y-auto dak-scroll p-2 space-y-1">
+          {visibleNav.filter((item) => item.id !== "settings").map((item, idx) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
             return (
-              <button
+              <motion.button
                 key={item.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.05, duration: 0.4 }}
                 onClick={() => navigateTo(item.id)}
-                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
+                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative overflow-hidden ${
                   isActive
-                    ? "bg-primary/10 text-primary shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "text-white"
+                    : "text-white/60 hover:text-white"
                 }`}
+                style={isActive ? {
+                  background: "linear-gradient(90deg, rgba(234, 88, 12, 0.25) 0%, rgba(220, 38, 38, 0.15) 50%, transparent 100%)",
+                  boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.3)",
+                } : {}}
               >
-                {/* Active left border accent */}
+                {/* Active left border accent — glowing */}
                 {isActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
+                  <motion.span
+                    className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full"
+                    style={{ background: "linear-gradient(180deg, #f59e0b, #ea580c, #dc2626)", boxShadow: "0 0 8px rgba(234, 88, 12, 0.8)" }}
+                    layoutId="active-nav"
+                  />
                 )}
-                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
-                <span className="truncate">{item.label}</span>
-                {/* Active arrow indicator */}
+                {/* Hover gradient wash */}
+                {!isActive && (
+                  <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{ background: "linear-gradient(90deg, rgba(234, 88, 12, 0.1) 0%, transparent 100%)" }}
+                  />
+                )}
+                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform relative z-10 ${isActive ? "scale-110" : "group-hover:scale-105"}`}
+                  style={isActive ? { color: "#fbbf24" } : {}} />
+                <span className="truncate relative z-10">{item.label}</span>
                 {isActive && (
-                  <ChevronRight className="ml-auto h-4 w-4 text-primary flex-shrink-0" />
+                  <ChevronRight className="ml-auto h-4 w-4 flex-shrink-0 relative z-10" style={{ color: "#fbbf24" }} />
                 )}
-              </button>
+              </motion.button>
             );
           })}
         </nav>
 
-        {/* Settings pinned at bottom of sidebar */}
-        <div className="p-2 border-t border-border">
+        {/* Settings pinned at bottom */}
+        <div className="p-2" style={{ borderTop: "1px solid rgba(234, 88, 12, 0.12)" }}>
           {(() => {
             const settingsItem = visibleNav.find((n) => n.id === "settings");
             if (!settingsItem) return null;
@@ -260,91 +348,113 @@ export default function Home() {
             return (
               <button
                 onClick={() => navigateTo("settings")}
-                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
-                  isActive
-                    ? "bg-primary/10 text-primary shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative overflow-hidden ${
+                  isActive ? "text-white" : "text-white/60 hover:text-white"
                 }`}
+                style={isActive ? {
+                  background: "linear-gradient(90deg, rgba(234, 88, 12, 0.25) 0%, rgba(220, 38, 38, 0.15) 50%, transparent 100%)",
+                  boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.3)",
+                } : {}}
               >
                 {isActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full"
+                    style={{ background: "linear-gradient(180deg, #f59e0b, #ea580c, #dc2626)", boxShadow: "0 0 8px rgba(234, 88, 12, 0.8)" }} />
                 )}
-                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
+                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`}
+                  style={isActive ? { color: "#fbbf24" } : {}} />
                 <span className="truncate">{settingsItem.label}</span>
-                {isActive && <ChevronRight className="ml-auto h-4 w-4 text-primary flex-shrink-0" />}
+                {isActive && <ChevronRight className="ml-auto h-4 w-4 flex-shrink-0" style={{ color: "#fbbf24" }} />}
               </button>
             );
           })()}
-          {/* Version watermark below Settings */}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
-            <div className="text-[9px] text-muted-foreground uppercase tracking-widest">v1.0.0</div>
-            <div className="text-[9px] text-muted-foreground">DAK OS</div>
+            <div className="text-[9px] text-white/30 uppercase tracking-widest">v1.0.0</div>
+            <div className="text-[9px] text-white/30">DAK OS</div>
           </div>
         </div>
       </aside>
 
       {/* Mobile overlay */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden" onClick={() => setMobileNavOpen(false)} />
+        <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden" onClick={() => setMobileNavOpen(false)} />
       )}
 
       {/* MAIN CONTENT AREA */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top bar — minimal, clean */}
-        <header className="h-12 border-b border-border bg-card/80 backdrop-blur flex items-center justify-between px-4 flex-shrink-0">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-10">
+        {/* Top bar — glassmorphism with gradient accent */}
+        <header
+          className="h-12 flex items-center justify-between px-4 flex-shrink-0 relative"
+          style={{
+            background: "rgba(15, 8, 8, 0.6)",
+            backdropFilter: "blur(16px) saturate(180%)",
+            WebkitBackdropFilter: "blur(16px) saturate(180%)",
+            borderBottom: "1px solid rgba(234, 88, 12, 0.15)",
+          }}
+        >
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8" onClick={() => setMobileNavOpen(true)}>
+            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-white/70 hover:text-white hover:bg-white/10" onClick={() => setMobileNavOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
-            <span className="text-sm font-semibold">{currentTitle}</span>
+            <span className="text-sm font-semibold text-white">{currentTitle}</span>
+            <span className="hidden sm:inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 ml-1"
+              style={{ boxShadow: "0 0 6px rgba(52, 211, 153, 0.8)" }} title="System online" />
           </div>
 
           <div className="flex items-center gap-1.5">
             {/* Global Search button */}
-            <Button variant="ghost" size="sm" className="h-8 text-xs text-muted-foreground" onClick={() => setSearchOpen(true)}>
+            <Button variant="ghost" size="sm" className="h-8 text-xs text-white/70 hover:text-white hover:bg-white/10"
+              onClick={() => setSearchOpen(true)}>
               <Search className="h-3.5 w-3.5 mr-1" />
               <span className="hidden sm:inline">Search</span>
-              <Badge variant="outline" className="ml-1 text-[8px] py-0">⌘K</Badge>
+              <Badge className="ml-1 text-[8px] py-0 bg-white/10 text-white/70 border-white/20">⌘K</Badge>
             </Button>
-            {/* Notifications — fixed overlay, no overlap with content */}
+            {/* Notifications */}
             <div className="relative">
-              <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30" onClick={() => setNotifOpen((v) => !v)}>
+              <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30 text-white/70 hover:text-white hover:bg-white/10" onClick={() => setNotifOpen((v) => !v)}>
                 <Bell className="h-4 w-4" />
                 {notifications.length > 0 && (
-                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-card" />
+                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-black/40"
+                    style={{ boxShadow: "0 0 6px rgba(239, 68, 68, 0.8)" }} />
                 )}
               </Button>
               <AnimatePresence>
                 {notifOpen && (
                   <>
-                    {/* Full-screen backdrop — blocks all interaction until closed */}
                     <div className="fixed inset-0 z-[200]" onClick={() => setNotifOpen(false)} />
-                    {/* Notification panel — fixed position, centered on mobile, right-aligned on desktop */}
                     <motion.div
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
-                      className="fixed right-2 left-2 top-14 md:left-auto md:right-4 md:w-96 max-w-[calc(100vw-1rem)] bg-card border border-border rounded-xl shadow-2xl z-[201] overflow-hidden dak-glass"
+                      className="fixed right-2 left-2 top-14 md:left-auto md:right-4 md:w-96 max-w-[calc(100vw-1rem)] rounded-xl z-[201] overflow-hidden"
+                      style={{
+                        background: "rgba(15, 8, 8, 0.92)",
+                        backdropFilter: "blur(20px) saturate(180%)",
+                        WebkitBackdropFilter: "blur(20px) saturate(180%)",
+                        border: "1px solid rgba(234, 88, 12, 0.3)",
+                        boxShadow: "0 8px 32px -4px rgba(0, 0, 0, 0.6), 0 0 40px -8px rgba(234, 88, 12, 0.3)",
+                      }}
                     >
-                      <div className="p-3 border-b border-border flex items-center justify-between">
-                        <span className="font-bold text-sm">Notifications</span>
-                        <Badge variant="secondary" className="text-xs">{sortedNotifications.length} total</Badge>
+                      <div className="p-3 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.15)" }}>
+                        <span className="font-bold text-sm text-white">Notifications</span>
+                        <Badge className="text-xs bg-white/10 text-white/70 border-white/20">{sortedNotifications.length} total</Badge>
                       </div>
                       <div className="max-h-[70vh] overflow-y-auto dak-scroll">
                         {(() => {
                           const recent = sortedNotifications.slice(0, 8);
                           return recent.map((n) => (
-                            <div key={n.id} className={`p-3 border-b border-border/50 hover:bg-muted/40 ${n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" : n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""}`}>
+                            <div key={n.id} className="p-3 hover:bg-white/5 transition-colors"
+                              style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.08)" }}>
                               <div className="flex items-start gap-2">
-                                <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
+                                <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`}
+                                  style={{ boxShadow: `0 0 6px ${n.priority === "critical" ? "rgba(239,68,68,0.8)" : n.priority === "high" ? "rgba(249,115,22,0.8)" : "rgba(59,130,246,0.8)"}` }} />
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-1.5 mb-0.5">
-                                    <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
-                                    {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
+                                    <Badge className="text-[8px] py-0 uppercase bg-white/10 text-white/60 border-white/20">{n.category.replace("_", " ")}</Badge>
+                                    {n.circle && <Badge className="text-[8px] py-0 bg-white/10 text-white/60 border-white/20">{n.circle}</Badge>}
                                   </div>
-                                  <div className="font-semibold text-xs">{n.title}</div>
-                                  <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
-                                  <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+                                  <div className="font-semibold text-xs text-white">{n.title}</div>
+                                  <div className="text-xs text-white/60 mt-0.5 line-clamp-2">{n.body}</div>
+                                  <div className="text-[10px] text-white/40 mt-1 flex items-center gap-1">
                                     <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
                                     {n.source && <span>· {n.source}</span>}
                                   </div>
@@ -353,13 +463,14 @@ export default function Home() {
                             </div>
                           ));
                         })()}
-                        <div className="p-2 text-center bg-muted/30">
+                        <div className="p-2 text-center bg-white/5">
                           <button
                             onClick={() => {
                               setNotifOpen(false);
                               navigateTo("circulars");
                             }}
-                            className="text-[11px] text-primary hover:underline font-medium"
+                            className="text-[11px] hover:underline font-medium"
+                            style={{ color: "#fbbf24" }}
                           >
                             View all notifications by category →
                           </button>
@@ -373,15 +484,16 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Content */}
-        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora">
+        {/* Content — dark cinematic with aurora */}
+        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 relative">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSection + role}
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="relative z-10"
             >
               {activeSection === "dashboard" && (
                 <DashboardHome
