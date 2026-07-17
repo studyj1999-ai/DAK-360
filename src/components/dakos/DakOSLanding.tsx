@@ -347,12 +347,33 @@ function ScrollIndicator() {
 function BreathHero({ onEnter }: { onEnter: () => void }) {
   const [breathPhase, setBreathPhase] = useState<"in" | "out">("in");
 
+  // Live date — updates daily so the date stamp always shows today
+  const [today, setToday] = useState(() => new Date());
+
   useEffect(() => {
     const interval = setInterval(() => {
       setBreathPhase((p) => (p === "in" ? "out" : "in"));
     }, 2000);
     return () => clearInterval(interval);
   }, []);
+
+  // Check for date rollover every minute — keeps stamp in sync across midnight
+  useEffect(() => {
+    const dateCheck = setInterval(() => {
+      const now = new Date();
+      const cur = today;
+      if (now.getDate() !== cur.getDate() ||
+          now.getMonth() !== cur.getMonth() ||
+          now.getFullYear() !== cur.getFullYear()) {
+        setToday(now);
+      }
+    }, 60000);
+    return () => clearInterval(dateCheck);
+  }, [today]);
+
+  // Format the live date for the stamp: "DD MMM" and "YYYY"
+  const dayMonth = today.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase();
+  const year = String(today.getFullYear());
 
   return (
     <section
@@ -602,7 +623,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
               {/* Upper divider line */}
               <line x1="58" y1="89" x2="142" y2="89" stroke="#9a3412" strokeWidth="0.6" opacity="0.6" />
 
-              {/* Center: Date (day month) — large bold, the focal point of a date stamp */}
+              {/* Center: Date (day month) — large bold, the focal point of a date stamp. LIVE: today's date */}
               <text
                 x="100"
                 y="110"
@@ -613,10 +634,10 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
                 letterSpacing="1"
                 fontFamily="Inter, system-ui, sans-serif"
               >
-                18 JUL
+                {dayMonth}
               </text>
 
-              {/* Center: Year */}
+              {/* Center: Year — LIVE: current year */}
               <text
                 x="100"
                 y="126"
@@ -627,7 +648,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
                 letterSpacing="3"
                 fontFamily="Inter, system-ui, sans-serif"
               >
-                2026
+                {year}
               </text>
 
               {/* Lower divider line */}

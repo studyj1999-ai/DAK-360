@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   chatWithFallback,
+  fetchLiveIndiaPostData,
   type ChatMessage,
 } from "@/lib/ai-fallback";
 import {
@@ -293,7 +294,22 @@ export async function POST(req: NextRequest) {
       console.log("[DAK Tutor] Knowledge memory not available, using Exam Knowledge Bank + system prompt only");
     }
 
-    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources];
+    // ─── RAG Layer 3: Live India Post web search (real-time internet data) ───
+    // Fetches current India Post news, circulars, rate changes, recruitment updates
+    // from the live web. Supplements the static knowledge layer with real-time data.
+    let liveWebContext = "";
+    let liveWebSources: string[] = [];
+    try {
+      const liveData = await fetchLiveIndiaPostData(message, 4);
+      if (liveData.context && liveData.results.length > 0) {
+        liveWebContext = liveData.context;
+        liveWebSources = liveData.sources;
+      }
+    } catch (e) {
+      console.log("[DAK AI] Live web search failed:", e instanceof Error ? e.message : "unknown");
+    }
+
+    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources, ...liveWebSources];
 
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
@@ -301,6 +317,7 @@ export async function POST(req: NextRequest) {
       (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK OS Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
       (knowledgeBankContext ? `\n\nYou also have context from the DAK OS Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
       (memoryContext ? `\n\nAdditional backend knowledge memory (use as supplementary context):${memoryContext}` : "") +
+      (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this for current information (latest circulars, news, rate changes, recruitment updates, current interest rates) that may not be in the static knowledge layer. Cite URLs when referencing live data:${liveWebContext}` : "") +
       (allSources.length > 0 ? `\n\nAVAILABLE SOURCES for citation: ${allSources.join(" | ")}` : "");
 
     const messages: ChatMessage[] = [
@@ -380,6 +397,7 @@ export async function POST(req: NextRequest) {
         notes: kbResults.notes.length,
         pyqs: kbResults.pyqs.length,
       },
+      liveWebHits: liveWebSources.length,
     });
   } catch (error) {
     console.error("[DAK Tutor API] Error:", error);

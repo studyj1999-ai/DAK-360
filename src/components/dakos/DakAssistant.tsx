@@ -38,6 +38,7 @@ interface Message {
     notes: number;
     pyqs: number;
   };
+  liveWebHits?: number;
   memorySources?: string[];
 }
 
@@ -153,11 +154,12 @@ Currently in **${role}** mode. Let's begin!`,
       const actionType = data.actionType || "general";
       const aiProvider = data.aiProvider as Message["aiProvider"];
       const knowledgeBankHits = data.knowledgeBankHits;
+      const liveWebHits = data.liveWebHits as number | undefined;
       const memorySources = data.memorySources;
 
       setMessages((m) => [
         ...m,
-        { role: "assistant", content: reply, ts: Date.now(), actionType, aiProvider, knowledgeBankHits, memorySources },
+        { role: "assistant", content: reply, ts: Date.now(), actionType, aiProvider, knowledgeBankHits, liveWebHits, memorySources },
       ]);
       // XP reward removed
     } catch (error) {
@@ -293,6 +295,11 @@ Currently in **${role}** mode. Let's begin!`,
                         {msg.knowledgeBankHits && (msg.knowledgeBankHits.notes > 0 || msg.knowledgeBankHits.pyqs > 0) && (
                           <span className="text-[9px] bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300 px-1.5 py-0.5 rounded-full">
                             KB: {msg.knowledgeBankHits.notes} notes · {msg.knowledgeBankHits.pyqs} PYQs
+                          </span>
+                        )}
+                        {msg.liveWebHits && msg.liveWebHits > 0 && (
+                          <span className="text-[9px] bg-blue-100 text-blue-700 dark:bg-blue-950/30 dark:text-blue-300 px-1.5 py-0.5 rounded-full font-medium" title="Live web search results used">
+                            🌐 {msg.liveWebHits} live web
                           </span>
                         )}
                         {msg.aiProvider && msg.aiProvider !== "none" && (

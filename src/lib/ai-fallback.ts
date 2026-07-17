@@ -104,6 +104,126 @@ export async function callZaiDirect(
 }
 
 /* ─────────────────────────────────────────────────────────────────────
+ * Live web search — fetch real-time India Post data from the internet
+ * Uses Z.ai's functions/invoke endpoint (web_search function)
+ * ───────────────────────────────────────────────────────────────────── */
+
+export type WebSearchResult = {
+  title: string;
+  url: string;
+  snippet: string;
+  source?: string;
+};
+
+/**
+ * Call Z.ai web_search function via REST.
+ * Returns live search results, or empty array if unavailable.
+ *
+ * On Vercel: requires ZAI_API_KEY env var.
+ * On Z.ai platform: uses .z-ai-config file via SDK.
+ */
+export async function liveWebSearch(
+  query: string,
+  maxResults = 5
+): Promise<WebSearchResult[]> {
+  // Try ZAI SDK first (works on Z.ai platform with .z-ai-config)
+  try {
+    const zai = await tryZaiSdk();
+    if (zai) {
+      const result = await zai.functions.invoke("web_search", {
+        query,
+        num: maxResults,
+      });
+      const results = Array.isArray(result) ? result : [];
+      return results.slice(0, maxResults).map((r) => ({
+        title: (r as { name?: string; title?: string }).name || (r as { title?: string }).title || "",
+        url: (r as { url?: string }).url || "",
+        snippet: (r as { snippet?: string }).snippet || "",
+        source: "web",
+      }));
+    }
+  } catch (e) {
+    console.log("[ai-fallback] ZAI SDK web_search failed:", e instanceof Error ? e.message : "unknown");
+  }
+
+  // Try ZAI direct REST (works on Vercel with ZAI_API_KEY env)
+  const apiKey = process.env.ZAI_API_KEY;
+  if (apiKey) {
+    try {
+      const baseUrl = (process.env.ZAI_BASE_URL || DEFAULT_ZAI_BASE_URL).replace(/\/+$/, "");
+      const res = await fetch(`${baseUrl}/functions/invoke`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "X-Z-AI-From": "Z",
+        },
+        body: JSON.stringify({
+          function_name: "web_search",
+          arguments: { query, num: maxResults },
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const result = data?.result;
+        const results = Array.isArray(result) ? result : (result as { results?: unknown[] })?.results || [];
+        return results.slice(0, maxResults).map((r) => {
+          const item = r as Record<string, unknown>;
+          return {
+            title: (item.name as string) || (item.title as string) || "",
+            url: (item.url as string) || (item.link as string) || "",
+            snippet: (item.snippet as string) || (item.description as string) || "",
+            source: "web",
+          };
+        });
+      }
+    } catch (e) {
+      console.log("[ai-fallback] ZAI direct web_search failed:", e instanceof Error ? e.message : "unknown");
+    }
+  }
+
+  return [];
+}
+
+/**
+ * Fetch live India Post data by searching the web for the user's query
+ * with an India Post context prefix. Returns formatted context string
+ * + list of source URLs for citation.
+ */
+export async function fetchLiveIndiaPostData(
+  userQuery: string,
+  maxResults = 4
+): Promise<{ context: string; sources: string[]; results: WebSearchResult[] }> {
+  // Prefix with "India Post" to focus results on postal services
+  const searchQuery = userQuery.toLowerCase().includes("india post") ||
+                      userQuery.toLowerCase().includes("postal") ||
+                      userQuery.toLowerCase().includes("dak")
+    ? userQuery
+    : `India Post ${userQuery}`;
+
+  const results = await liveWebSearch(searchQuery, maxResults);
+
+  if (results.length === 0) {
+    return { context: "", sources: [], results: [] };
+  }
+
+  let context = "\n\n=== LIVE WEB SEARCH RESULTS — Real-time India Post data from the internet ===\n";
+  const sources: string[] = [];
+
+  results.forEach((r, i) => {
+    context += `\n[Live Source ${i + 1}: ${r.title}]\n`;
+    context += `URL: ${r.url}\n`;
+    context += `${r.snippet}\n`;
+    sources.push(`${r.title} (${r.url})`);
+  });
+
+  context += "\n=== END LIVE WEB SEARCH ===\n";
+  context += "\nIMPORTANT: The above results are from live web search — real-time data from the internet about India Post. Use this to supplement the knowledge layer with current information (latest circulars, news, rate changes, recruitment updates). Cite URLs when referencing live data.";
+
+  return { context, sources, results };
+}
+
+/* ─────────────────────────────────────────────────────────────────────
  * Layer 1b — ZAI SDK via .z-ai-config file (works on Z.ai platform)
  * ───────────────────────────────────────────────────────────────────── */
 
