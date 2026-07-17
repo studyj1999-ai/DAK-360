@@ -28,7 +28,6 @@ import {
 } from "@/data/dakOSData";
 
 import DashboardHome from "@/components/dakos/DashboardHome";
-import CinematicIntro from "@/components/dakos/CinematicIntro";
 import DakAssistant from "@/components/dakos/DakAssistant";
 import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
 import ExamIntelligence from "@/components/dakos/ExamIntelligence";
@@ -99,7 +98,6 @@ export default function Home() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
-  const [showIntro, setShowIntro] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const { toast } = useToast();
 
@@ -107,16 +105,6 @@ export default function Home() {
     queueMicrotask(() => {
       setRole(loadRole());
       setHydrated(true);
-      // Show cinematic intro only on first launch
-      try {
-        const seen = localStorage.getItem("dakos-intro-seen");
-        if (!seen) {
-          setShowIntro(true);
-          localStorage.setItem("dakos-intro-seen", "1");
-        }
-      } catch {
-        // localStorage unavailable, skip intro
-      }
     });
   }, []);
 
@@ -132,9 +120,6 @@ export default function Home() {
     return () => window.removeEventListener("keydown", handler);
   }, []);
 
-  const replayIntro = useCallback(() => {
-    setShowIntro(true);
-  }, []);
 
   const addXp = useCallback(
     (amount: number, reason?: string) => {
@@ -406,23 +391,13 @@ export default function Home() {
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}
               {activeSection === "graph" && <KnowledgeGraphExplorer />}
-              {activeSection === "settings" && <SettingsPage onReplayIntro={replayIntro} onNavigate={navigateTo} />}
+              {activeSection === "settings" && <SettingsPage onNavigate={navigateTo} />}
               {activeSection === "github" && <GitHubPushPage />}
               {activeSection === "admin" && <AdminControlCenter />}
             </motion.div>
           </AnimatePresence>
         </main>
       </div>
-
-      {/* CINEMATIC INTRO OVERLAY — shows on first launch or replay from Settings */}
-      <AnimatePresence>
-        {showIntro && (
-          <CinematicIntro
-            onComplete={() => setShowIntro(false)}
-            forceReplay={showIntro}
-          />
-        )}
-      </AnimatePresence>
 
       {/* GLOBAL SEARCH OVERLAY — Ctrl+K / Cmd+K */}
       <GlobalSearch

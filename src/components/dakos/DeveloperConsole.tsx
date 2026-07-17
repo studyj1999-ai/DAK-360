@@ -172,7 +172,7 @@ export default function DeveloperConsole({ onClose }: Props) {
   if (!authed) {
     return (
       <div className="max-w-md mx-auto mt-12">
-        <Card className="p-6">
+        <Card className="p-3">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-10 w-10 rounded-lg dak-gradient flex items-center justify-center shadow-md">
               <Lock className="h-5 w-5 text-white" />

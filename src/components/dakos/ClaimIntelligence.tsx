@@ -69,12 +69,12 @@ export default function ClaimIntelligence() {
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
           <ShieldCheck className="h-6 w-6 text-white" />
         </div>
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Claim Intelligence</h1>
+            <h1 className="text-base font-bold tracking-tight">Claim Intelligence</h1>
             <Badge variant="outline" className="text-[10px] py-0">{claimStats.totalProcedures} procedures</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">

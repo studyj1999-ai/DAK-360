@@ -313,8 +313,71 @@ export async function POST(req: NextRequest) {
 
     const completion = await zai.chat.completions.create({
       messages,
-      temperature: 0.4, // lower for more deterministic exam answers
+      temperature: 0.4,
       max_tokens: 1200,
+    }).catch(async (zaiErr: unknown) => {
+      console.log("[DAK AI] ZAI SDK failed, trying fallback APIs...");
+
+      // Fallback 1: OpenRouter free tier (if API key available)
+      if (process.env.OPENROUTER_API_KEY) {
+        try {
+          const orRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+              "Content-Type": "application/json",
+              "HTTP-Referer": "https://dak-os.vercel.app",
+              "X-Title": "DAK OS",
+            },
+            body: JSON.stringify({
+              model: "meta-llama/llama-3.1-8b-instruct:free",
+              messages,
+              temperature: 0.4,
+              max_tokens: 1200,
+            }),
+          });
+          if (orRes.ok) {
+            const orData = await orRes.json();
+            const orReply = orData.choices?.[0]?.message?.content;
+            if (orReply) return { choices: [{ message: { content: orReply } }] };
+          }
+        } catch (orErr) {
+          console.log("[DAK AI] OpenRouter fallback failed");
+        }
+      }
+
+      // Fallback 2: Knowledge layer only response (no external AI needed)
+      console.log("[DAK AI] All AI APIs failed — generating knowledge-layer response");
+      let kbReply = "";
+
+      if (knowledgeLayerContext) {
+        // Extract the most relevant chunk from knowledge layer
+        const chunks = knowledgeLayerContext.split("[Source");
+        kbReply = "Based on the DAK OS Knowledge Layer (extracted from official India Post documents):\n\n";
+        if (chunks.length > 1) {
+          kbReply += chunks[1].split("]")[1]?.trim().substring(0, 800) || "";
+        }
+        kbReply += "\n\nSource: India Post official manuals/guides (uploaded to DAK OS knowledge layer)\n\n";
+        kbReply += "Note: The AI processing backend is temporarily unavailable. This response is based on knowledge layer retrieval only. For more detailed analysis, please try again shortly.";
+      } else if (knowledgeBankContext) {
+        kbReply = "Based on the DAK OS Exam Knowledge Bank:\n\n";
+        if (kbResults.notes.length > 0) {
+          const note = kbResults.notes[0];
+          kbReply += `Topic: ${note.topic}\n`;
+          kbReply += note.keyPoints.map((p: string) => `- ${p}`).join("\n");
+          kbReply += "\n\nNote: AI backend temporarily unavailable. Response from knowledge base only.";
+        } else if (kbResults.pyqs.length > 0) {
+          const pyq = kbResults.pyqs[0];
+          kbReply += `Related PYQ: ${pyq.question}\n`;
+          kbReply += `Answer: ${pyq.options[pyq.correctOptionIndex]}\n`;
+          kbReply += `Explanation: ${pyq.explanation}\n`;
+          kbReply += "\nNote: AI backend temporarily unavailable. Response from PYQ bank only.";
+        }
+      } else {
+        kbReply = "I'm having trouble connecting to my AI backend right now. Please try again in a moment. Meanwhile, explore the Digital Postal Academy or Knowledge Engine sections.";
+      }
+
+      return { choices: [{ message: { content: kbReply } }] };
     });
 
     const reply =

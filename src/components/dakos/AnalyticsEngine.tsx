@@ -123,7 +123,7 @@ export default function AnalyticsEngine({ role }: Props) {
         </div>
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Analytics Engine</h1>
+            <h1 className="text-base font-bold tracking-tight">Analytics Engine</h1>
             <Badge variant="outline" className="text-[10px] py-0">SYSTEM 6</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">

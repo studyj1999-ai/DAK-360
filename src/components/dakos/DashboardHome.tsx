@@ -170,7 +170,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             transition={{ duration: 0.4 }}
             className="mb-5"
           >
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">
+            <h1 className="text-base font-bold tracking-tight">
               {greeting}{userName && <span className="dak-text-gradient">, {userName}</span>}
             </h1>
             <p className="text-sm text-muted-foreground mt-1">

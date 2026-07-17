@@ -611,7 +611,7 @@ export default function PostalAdvisoryIntelligence() {
         </div>
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Smart Postal Advisor</h1>
+            <h1 className="text-base font-bold tracking-tight">Smart Postal Advisor</h1>
             <Badge variant="outline" className="text-[10px] py-0">CUSTOMER-FACING</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">

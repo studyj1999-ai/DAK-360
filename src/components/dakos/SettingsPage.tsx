@@ -54,12 +54,12 @@ export default function SettingsPage({ onReplayIntro, onNavigate }: SettingsProp
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
           <Settings className="h-6 w-6 text-white" />
         </div>
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Settings</h1>
+            <h1 className="text-base font-bold tracking-tight">Settings</h1>
             <Badge variant="outline" className="text-[10px] py-0">v1.0 MVP</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -77,7 +77,6 @@ export default function SettingsPage({ onReplayIntro, onNavigate }: SettingsProp
               <div className="text-[11px] text-muted-foreground">Replay the DAK OS launch animation (6 scenes, 7 seconds)</div>
             </div>
             <Button size="sm" variant="outline" onClick={onReplayIntro}>
-              Replay Intro
             </Button>
           </div>
         </Card>

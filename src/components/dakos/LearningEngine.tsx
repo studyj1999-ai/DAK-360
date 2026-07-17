@@ -35,12 +35,12 @@ export default function LearningEngine({ onXpEarn }: Props) {
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
           <Brain className="h-6 w-6 text-white" />
         </div>
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Learning Engine</h1>
+            <h1 className="text-base font-bold tracking-tight">Learning Engine</h1>
             <Badge variant="outline" className="text-[10px] py-0">SYSTEM 4</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -278,8 +278,8 @@ function FlashcardsView({ onXpEarn }: { onXpEarn: (amount: number, reason?: stri
                   {current.difficulty}
                 </Badge>
                 <Badge variant="outline" className="absolute top-3 right-3 text-[10px] py-0">{current.category}</Badge>
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center mb-3">
-                  <span className="text-xl">?</span>
+                <div className="h-7 w-7 rounded-full bg-primary/10 flex items-center justify-center mb-3">
+                  <span className="text-base">?</span>
                 </div>
                 <p className="text-base font-semibold leading-relaxed">{current.front}</p>
                 <div className="absolute bottom-3 right-3 text-[10px] text-muted-foreground flex items-center gap-1">
@@ -320,7 +320,7 @@ function FlashcardsView({ onXpEarn }: { onXpEarn: (amount: number, reason?: stri
 
 function AITutor() {
   return (
-    <Card className="p-6">
+    <Card className="p-3">
       <div className="flex items-center gap-2 mb-3">
         <Sparkles className="h-5 w-5 text-primary" />
         <h3 className="font-bold text-sm">AI Tutor — Weak Topic Detection</h3>

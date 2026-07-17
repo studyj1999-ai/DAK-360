@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <radialGradient id="discGradient" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="55%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#9c1521" />
+    </radialGradient>
+    <linearGradient id="sweepGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0" />
+      <stop offset="35%" stop-color="#ffe6b4" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#ffe6b4" />
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="discClip">
+      <circle cx="96" cy="96" r="96" />
+    </clipPath>
+  </defs>
+  <circle cx="96" cy="96" r="96" fill="url(#discGradient)" />
+  <g clip-path="url(#discClip)">
+    <rect x="-40" y="62" width="280" height="14" fill="url(#sweepGradient)" transform="rotate(-32 96 96)" />
+    <rect x="-40" y="89" width="280" height="14" fill="url(#sweepGradient)" transform="rotate(-32 96 96)" />
+    <rect x="-40" y="116" width="280" height="14" fill="url(#sweepGradient)" transform="rotate(-32 96 96)" />
+  </g>
+</svg>

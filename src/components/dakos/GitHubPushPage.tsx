@@ -54,11 +54,11 @@ export default function GitHubPushPage() {
   return (
     <div className="space-y-4">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
           <Github className="h-6 w-6 text-white" />
         </div>
         <div>
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight">Push to GitHub</h1>
+          <h1 className="text-base font-bold tracking-tight">Push to GitHub</h1>
           <p className="text-xs text-muted-foreground mt-0.5">
             Upload your entire project to GitHub — directly from your phone
           </p>

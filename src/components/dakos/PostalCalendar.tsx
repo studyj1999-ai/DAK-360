@@ -50,12 +50,12 @@ export default function PostalCalendar() {
   return (
     <div className="space-y-3">
       <header className="flex items-center gap-3">
-        <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
+        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
           <Calendar className="h-6 w-6 text-white" />
         </div>
         <div className="flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Postal Calendar 2026</h1>
+            <h1 className="text-base font-bold tracking-tight">Postal Calendar 2026</h1>
             <Badge variant="outline" className="text-[10px] py-0">{calendarStats.totalEntries} entries</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
