@@ -33,6 +33,7 @@ interface Message {
   content: string;
   ts: number;
   actionType?: string;
+  aiProvider?: "zai" | "openrouter" | "none";
   knowledgeBankHits?: {
     notes: number;
     pyqs: number;
@@ -150,12 +151,13 @@ Currently in **${role}** mode. Let's begin!`,
       const data = await res.json();
       const reply = data.reply || "I couldn't process that. Please try again.";
       const actionType = data.actionType || "general";
+      const aiProvider = data.aiProvider as Message["aiProvider"];
       const knowledgeBankHits = data.knowledgeBankHits;
       const memorySources = data.memorySources;
 
       setMessages((m) => [
         ...m,
-        { role: "assistant", content: reply, ts: Date.now(), actionType, knowledgeBankHits, memorySources },
+        { role: "assistant", content: reply, ts: Date.now(), actionType, aiProvider, knowledgeBankHits, memorySources },
       ]);
       // XP reward removed
     } catch (error) {
@@ -291,6 +293,11 @@ Currently in **${role}** mode. Let's begin!`,
                         {msg.knowledgeBankHits && (msg.knowledgeBankHits.notes > 0 || msg.knowledgeBankHits.pyqs > 0) && (
                           <span className="text-[9px] bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300 px-1.5 py-0.5 rounded-full">
                             KB: {msg.knowledgeBankHits.notes} notes · {msg.knowledgeBankHits.pyqs} PYQs
+                          </span>
+                        )}
+                        {msg.aiProvider && msg.aiProvider !== "none" && (
+                          <span className="text-[9px] bg-emerald-100 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300 px-1.5 py-0.5 rounded-full font-medium uppercase tracking-wide" title="AI provider that produced this reply">
+                            {msg.aiProvider === "zai" ? "GLM-4" : msg.aiProvider === "openrouter" ? "Llama 3.1" : msg.aiProvider}
                           </span>
                         )}
                       </div>

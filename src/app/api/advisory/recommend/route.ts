@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import ZAI from "z-ai-web-dev-sdk";
+import { chatWithFallback, type ChatMessage } from "@/lib/ai-fallback";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -30,8 +30,6 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
-
-    const zai = await ZAI.create();
 
     // Build prompt for AI to generate customer-friendly explanation
     const top3 = recommendations.slice(0, 3);
@@ -66,26 +64,26 @@ Generate a customer-friendly explanation with this structure:
 
 Keep it conversational, warm, and easy to understand. Use "Sir/Madam" respectfully. Avoid jargon. Maximum 250 words. Do not use markdown headers — plain text only.`;
 
-    const completion = await zai.chat.completions.create({
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are a friendly, knowledgeable India Post employee who explains savings schemes to customers in simple language. Always be respectful, warm, and clear.",
-        },
-        { role: "user", content: prompt },
-      ],
-      temperature: 0.6,
-      max_tokens: 600,
-    });
+    const messages: ChatMessage[] = [
+      {
+        role: "system",
+        content:
+          "You are a friendly, knowledgeable India Post employee who explains savings schemes to customers in simple language. Always be respectful, warm, and clear.",
+      },
+      { role: "user", content: prompt },
+    ];
 
-    const explanation =
-      completion.choices?.[0]?.message?.content ||
-      generateFallbackExplanation(profile, recommendations);
+    // ─── Three-layer AI fallback: ZAI → OpenRouter → caller-supplied fallback ───
+    const aiResult = await chatWithFallback(messages, { temperature: 0.6, max_tokens: 600 });
+    const explanation = aiResult.text || generateFallbackExplanation(profile, recommendations);
+
+    if (aiResult.provider === "none") {
+      console.log("[Advisory Recommend API] All AI APIs failed — using rule-based fallback");
+    }
 
     return NextResponse.json({
       status: "success",
-      data: { explanation },
+      data: { explanation, aiProvider: aiResult.provider },
     });
   } catch (error) {
     console.error("[Advisory Recommend API] Error:", error);

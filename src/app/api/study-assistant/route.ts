@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import ZAI from "z-ai-web-dev-sdk";
+import {
+  chatWithFallback,
+  type ChatMessage,
+} from "@/lib/ai-fallback";
 import {
   pyqBank,
   studyNotes,
@@ -292,53 +295,6 @@ export async function POST(req: NextRequest) {
 
     const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources];
 
-    const zai = await ZAI.create().catch((e: unknown) => {
-      console.log("[DAK AI] ZAI.create() failed:", e instanceof Error ? e.message : "unknown");
-      return null;
-    });
-
-    // If ZAI failed to initialize (e.g., on Vercel without proper env), use fallback immediately
-    if (!zai) {
-      console.log("[DAK AI] ZAI SDK unavailable — using knowledge layer fallback");
-      let fallbackReply = "";
-
-      if (knowledgeLayerContext) {
-        const chunks = knowledgeLayerContext.split("[Source");
-        fallbackReply = "Based on the DAK OS Knowledge Layer (official India Post documents):\n\n";
-        if (chunks.length > 1) {
-          fallbackReply += chunks[1].split("]")[1]?.trim().substring(0, 1000) || "";
-        }
-        fallbackReply += "\n\nSource: India Post official manuals/guides (uploaded to DAK OS)";
-      } else if (knowledgeBankContext) {
-        fallbackReply = "Based on the DAK OS Exam Knowledge Bank:\n\n";
-        if (kbResults.notes.length > 0) {
-          const note = kbResults.notes[0];
-          fallbackReply += `Topic: ${note.topic}\n`;
-          fallbackReply += note.keyPoints.map((p: string) => `- ${p}`).join("\n");
-        } else if (kbResults.pyqs.length > 0) {
-          const pyq = kbResults.pyqs[0];
-          fallbackReply += `Related PYQ: ${pyq.question}\nAnswer: ${pyq.options[pyq.correctOptionIndex]}\nExplanation: ${pyq.explanation}`;
-        }
-      } else {
-        fallbackReply = "I'm ready to help with postal exam preparation, rules, and procedures. Ask me about:\n- Postal Manual rules (Vol V, VI, VII)\n- PO Guide Part I clauses\n- Previous Year Questions (2025 exams)\n- Savings schemes and interest rates\n- PLI/RPLI policies\n- Speed Post tariffs and procedures";
-      }
-
-      const lower = message.toLowerCase();
-      let actionType = "general";
-      if (/mock|test|mcq|question|exam|pyq/.test(lower)) actionType = "exam";
-      else if (/rule|section|volume/.test(lower)) actionType = "rule";
-      else if (/circular|notification|sb order/.test(lower)) actionType = "circular";
-
-      return NextResponse.json({
-        reply: fallbackReply,
-        role: "assistant",
-        actionType,
-        ts: Date.now(),
-        memorySources: allSources.length > 0 ? allSources : undefined,
-        knowledgeBankHits: { notes: kbResults.notes.length, pyqs: kbResults.pyqs.length },
-      });
-    }
-
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
     const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
@@ -347,87 +303,55 @@ export async function POST(req: NextRequest) {
       (memoryContext ? `\n\nAdditional backend knowledge memory (use as supplementary context):${memoryContext}` : "") +
       (allSources.length > 0 ? `\n\nAVAILABLE SOURCES for citation: ${allSources.join(" | ")}` : "");
 
-    const messages = [
+    const messages: ChatMessage[] = [
       { role: "system", content: systemContent },
       ...history.slice(-10).map((h: { role: string; content: string }) => ({
-        role: h.role,
+        role: h.role as ChatMessage["role"],
         content: h.content,
       })),
       { role: "user", content: message },
     ];
 
-    const completion = await zai.chat.completions.create({
-      messages,
-      temperature: 0.4,
-      max_tokens: 1200,
-    }).catch(async (zaiErr: unknown) => {
-      console.log("[DAK AI] ZAI SDK failed, trying fallback APIs...");
+    // ─── Three-layer AI fallback ────────────────────────────────────────
+    //   Layer 1: ZAI SDK (GLM-4) — primary
+    //   Layer 2: OpenRouter free tier (Llama 3.1 8B) — secondary, works on Vercel
+    //   Layer 3: knowledge-layer / exam-bank fallback — no external AI needed
+    // ────────────────────────────────────────────────────────────────────
+    const aiResult = await chatWithFallback(messages, { temperature: 0.4, max_tokens: 1200 });
+    let reply = aiResult.text;
+    let aiProvider = aiResult.provider;
 
-      // Fallback 1: OpenRouter free tier (if API key available)
-      if (process.env.OPENROUTER_API_KEY) {
-        try {
-          const orRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
-              "Content-Type": "application/json",
-              "HTTP-Referer": "https://dak-os.vercel.app",
-              "X-Title": "DAK OS",
-            },
-            body: JSON.stringify({
-              model: "meta-llama/llama-3.1-8b-instruct:free",
-              messages,
-              temperature: 0.4,
-              max_tokens: 1200,
-            }),
-          });
-          if (orRes.ok) {
-            const orData = await orRes.json();
-            const orReply = orData.choices?.[0]?.message?.content;
-            if (orReply) return { choices: [{ message: { content: orReply } }] };
-          }
-        } catch (orErr) {
-          console.log("[DAK AI] OpenRouter fallback failed");
-        }
-      }
-
-      // Fallback 2: Knowledge layer only response (no external AI needed)
+    // ─── Layer 3: Knowledge layer / exam bank fallback (no external AI) ──
+    if (!reply) {
       console.log("[DAK AI] All AI APIs failed — generating knowledge-layer response");
-      let kbReply = "";
+      aiProvider = "none";
 
       if (knowledgeLayerContext) {
-        // Extract the most relevant chunk from knowledge layer
         const chunks = knowledgeLayerContext.split("[Source");
-        kbReply = "Based on the DAK OS Knowledge Layer (extracted from official India Post documents):\n\n";
+        reply = "Based on the DAK OS Knowledge Layer (extracted from official India Post documents):\n\n";
         if (chunks.length > 1) {
-          kbReply += chunks[1].split("]")[1]?.trim().substring(0, 800) || "";
+          reply += chunks[1].split("]")[1]?.trim().substring(0, 1000) || "";
         }
-        kbReply += "\n\nSource: India Post official manuals/guides (uploaded to DAK OS knowledge layer)\n\n";
-        kbReply += "Note: The AI processing backend is temporarily unavailable. This response is based on knowledge layer retrieval only. For more detailed analysis, please try again shortly.";
+        reply += "\n\nSource: India Post official manuals/guides (uploaded to DAK OS knowledge layer)\n\n";
+        reply += "Note: The AI processing backend is temporarily unavailable. This response is based on knowledge layer retrieval only. For more detailed analysis, please try again shortly.";
       } else if (knowledgeBankContext) {
-        kbReply = "Based on the DAK OS Exam Knowledge Bank:\n\n";
+        reply = "Based on the DAK OS Exam Knowledge Bank:\n\n";
         if (kbResults.notes.length > 0) {
           const note = kbResults.notes[0];
-          kbReply += `Topic: ${note.topic}\n`;
-          kbReply += note.keyPoints.map((p: string) => `- ${p}`).join("\n");
-          kbReply += "\n\nNote: AI backend temporarily unavailable. Response from knowledge base only.";
+          reply += `Topic: ${note.topic}\n`;
+          reply += note.keyPoints.map((p: string) => `- ${p}`).join("\n");
+          reply += "\n\nNote: AI backend temporarily unavailable. Response from knowledge base only.";
         } else if (kbResults.pyqs.length > 0) {
           const pyq = kbResults.pyqs[0];
-          kbReply += `Related PYQ: ${pyq.question}\n`;
-          kbReply += `Answer: ${pyq.options[pyq.correctOptionIndex]}\n`;
-          kbReply += `Explanation: ${pyq.explanation}\n`;
-          kbReply += "\nNote: AI backend temporarily unavailable. Response from PYQ bank only.";
+          reply += `Related PYQ: ${pyq.question}\n`;
+          reply += `Answer: ${pyq.options[pyq.correctOptionIndex]}\n`;
+          reply += `Explanation: ${pyq.explanation}\n`;
+          reply += "\nNote: AI backend temporarily unavailable. Response from PYQ bank only.";
         }
       } else {
-        kbReply = "I'm having trouble connecting to my AI backend right now. Please try again in a moment. Meanwhile, explore the Digital Postal Academy or Knowledge Engine sections.";
+        reply = "I'm having trouble connecting to my AI backend right now. Please try again in a moment. Meanwhile, explore the Digital Postal Academy or Knowledge Engine sections.";
       }
-
-      return { choices: [{ message: { content: kbReply } }] };
-    });
-
-    const reply =
-      completion.choices?.[0]?.message?.content ||
-      "I apologize, I couldn't generate a response. Please try rephrasing your question.";
+    }
 
     // Action type detection (enhanced for exam tutor)
     const lower = message.toLowerCase();
@@ -449,6 +373,7 @@ export async function POST(req: NextRequest) {
       reply,
       role: "assistant",
       actionType,
+      aiProvider,
       ts: Date.now(),
       memorySources: allSources.length > 0 ? allSources : undefined,
       knowledgeBankHits: {
@@ -464,6 +389,7 @@ export async function POST(req: NextRequest) {
         reply:
           "I'm having trouble connecting to my AI backend right now. Please try again in a moment. Meanwhile, explore the Digital Postal Academy or Knowledge Engine sections.",
         actionType: "general",
+        aiProvider: "none",
       },
       { status: 200 }
     );

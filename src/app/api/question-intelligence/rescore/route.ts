@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import ZAI from "z-ai-web-dev-sdk";
+import { chatWithFallback, type ChatMessage } from "@/lib/ai-fallback";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -67,8 +67,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const zai = await ZAI.create();
-
     const scoringPrompt = `You are an expert postal exam analyst for India Post. Analyze the following question and compute four intelligence scores (each 0-100).
 
 QUESTION: ${question}
@@ -106,16 +104,17 @@ Compute these four scores (0-100 each):
 Respond ONLY with a valid JSON object, no markdown, no explanation:
 {"difficultyScore": <int>, "frequencyScore": <int>, "importanceScore": <int>, "examProbability": <int>}`;
 
-    const completion = await zai.chat.completions.create({
-      messages: [
-        { role: "system", content: "You are a precise AI scoring engine for postal exam questions. Always respond with valid JSON only." },
-        { role: "user", content: scoringPrompt },
-      ],
-      temperature: 0.3,
-      max_tokens: 200,
-    });
+    const messages: ChatMessage[] = [
+      { role: "system", content: "You are a precise AI scoring engine for postal exam questions. Always respond with valid JSON only." },
+      { role: "user", content: scoringPrompt },
+    ];
 
-    const raw = completion.choices?.[0]?.message?.content || "";
+    // ─── Three-layer AI fallback: ZAI → OpenRouter → caller-supplied default scores ───
+    const aiResult = await chatWithFallback(messages, { temperature: 0.3, max_tokens: 200 });
+    const raw = aiResult.text || "";
+    if (aiResult.provider === "none") {
+      console.log("[Rescore API] All AI APIs failed — returning default scores");
+    }
     let scores;
     try {
       // Strip markdown code fences if present
@@ -144,7 +143,7 @@ Respond ONLY with a valid JSON object, no markdown, no explanation:
     const result = {
       questionId,
       scores: finalScores,
-      scoringModel: "glm-4-2026-06",
+      scoringModel: aiResult.provider === "zai" ? "glm-4-2026-06" : aiResult.provider === "openrouter" ? "llama-3.1-8b-free" : "default-rule-based",
       scoringVersion: 1,
       scoredAt: new Date().toISOString(),
       reason,
