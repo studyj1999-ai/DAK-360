@@ -141,7 +141,7 @@ export async function POST(req: NextRequest) {
     let knowledgeLayerContext = "";
     const knowledgeLayerSources: string[] = [];
     try {
-      const klResponse = await fetch(`http://localhost:${process.env.PORT || 3000}/api/knowledge/query`, {
+      const klResponse = await fetch(`${req.nextUrl.origin}/api/knowledge/query`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: message, maxResults: 5 }),
@@ -290,11 +290,56 @@ export async function POST(req: NextRequest) {
       console.log("[DAK Tutor] Knowledge memory not available, using Exam Knowledge Bank + system prompt only");
     }
 
-    const zai = await ZAI.create();
+    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources];
+
+    const zai = await ZAI.create().catch((e: unknown) => {
+      console.log("[DAK AI] ZAI.create() failed:", e instanceof Error ? e.message : "unknown");
+      return null;
+    });
+
+    // If ZAI failed to initialize (e.g., on Vercel without proper env), use fallback immediately
+    if (!zai) {
+      console.log("[DAK AI] ZAI SDK unavailable — using knowledge layer fallback");
+      let fallbackReply = "";
+
+      if (knowledgeLayerContext) {
+        const chunks = knowledgeLayerContext.split("[Source");
+        fallbackReply = "Based on the DAK OS Knowledge Layer (official India Post documents):\n\n";
+        if (chunks.length > 1) {
+          fallbackReply += chunks[1].split("]")[1]?.trim().substring(0, 1000) || "";
+        }
+        fallbackReply += "\n\nSource: India Post official manuals/guides (uploaded to DAK OS)";
+      } else if (knowledgeBankContext) {
+        fallbackReply = "Based on the DAK OS Exam Knowledge Bank:\n\n";
+        if (kbResults.notes.length > 0) {
+          const note = kbResults.notes[0];
+          fallbackReply += `Topic: ${note.topic}\n`;
+          fallbackReply += note.keyPoints.map((p: string) => `- ${p}`).join("\n");
+        } else if (kbResults.pyqs.length > 0) {
+          const pyq = kbResults.pyqs[0];
+          fallbackReply += `Related PYQ: ${pyq.question}\nAnswer: ${pyq.options[pyq.correctOptionIndex]}\nExplanation: ${pyq.explanation}`;
+        }
+      } else {
+        fallbackReply = "I'm ready to help with postal exam preparation, rules, and procedures. Ask me about:\n- Postal Manual rules (Vol V, VI, VII)\n- PO Guide Part I clauses\n- Previous Year Questions (2025 exams)\n- Savings schemes and interest rates\n- PLI/RPLI policies\n- Speed Post tariffs and procedures";
+      }
+
+      const lower = message.toLowerCase();
+      let actionType = "general";
+      if (/mock|test|mcq|question|exam|pyq/.test(lower)) actionType = "exam";
+      else if (/rule|section|volume/.test(lower)) actionType = "rule";
+      else if (/circular|notification|sb order/.test(lower)) actionType = "circular";
+
+      return NextResponse.json({
+        reply: fallbackReply,
+        role: "assistant",
+        actionType,
+        ts: Date.now(),
+        memorySources: allSources.length > 0 ? allSources : undefined,
+        knowledgeBankHits: { notes: kbResults.notes.length, pyqs: kbResults.pyqs.length },
+      });
+    }
 
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
-
-    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources];
 
     const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
       (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK OS Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +

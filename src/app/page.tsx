@@ -122,14 +122,10 @@ export default function Home() {
 
 
   const addXp = useCallback(
-    (amount: number, reason?: string) => {
-      if (reason) {
-        queueMicrotask(() => {
-          toast({ title: `+${amount} XP earned`, description: reason });
-        });
-      }
+    (_amount: number, _reason?: string) => {
+      // XP reward popup removed — no-op
     },
-    [toast]
+    []
   );
 
   const navigateTo = (section: SectionId) => {

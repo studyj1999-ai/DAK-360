@@ -157,7 +157,7 @@ Currently in **${role}** mode. Let's begin!`,
         ...m,
         { role: "assistant", content: reply, ts: Date.now(), actionType, knowledgeBankHits, memorySources },
       ]);
-      onXpEarn(10, `DAK Tutor query · ${actionType} action`);
+      // XP reward removed
     } catch (error) {
       console.error("Chat error:", error);
       toast({
