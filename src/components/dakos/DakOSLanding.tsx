@@ -359,7 +359,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
       className="relative min-h-[92vh] flex items-center overflow-hidden"
       style={{
         background:
-          "radial-gradient(ellipse at 20% 30%, #1a0a0a 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, #2a0f05 0%, transparent 50%), linear-gradient(135deg, #0f0612 0%, #1a0a08 50%, #0a0406 100%)",
+          "radial-gradient(ellipse at 20% 30%, #3a1a14 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, #4a2010 0%, transparent 50%), linear-gradient(135deg, #1f1208 0%, #2a1a0e 50%, #1a0e06 100%)",
       }}
     >
       {/* Strong sunbeam diagonals — high opacity for drama */}
@@ -1140,7 +1140,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate?: (s: string) 
   return (
     <div className="bg-background text-foreground">
       {/* Top bar — sticky, glassmorphism with dark hero in mind */}
-      <div className="sticky top-0 z-50 backdrop-blur-md px-6 py-3 flex items-center justify-between text-xs bg-black/40 border-b border-white/10 dak-glass">
+      <div className="sticky top-0 z-50 backdrop-blur-md px-6 py-3 flex items-center justify-between text-xs bg-black/25 border-b border-amber-500/15 dak-glass">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-full flex items-center justify-center dak-gradient dak-glow-primary">
             <Mail className="h-3.5 w-3.5 text-white" />

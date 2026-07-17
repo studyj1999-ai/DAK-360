@@ -178,12 +178,12 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             <div className="flex items-center gap-2 mb-2">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"
                 style={{ boxShadow: "0 0 8px rgba(52, 211, 153, 0.8)" }} />
-              <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">System Online · v1.0.0</span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">System Online · v1.0.0</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
               {greeting}{userName && <span className="dak-text-gradient-animated">, {userName}</span>}
             </h1>
-            <p className="text-sm text-white/50 mt-1">
+            <p className="text-sm text-white/55 mt-1">
               What would you like to do today?
             </p>
           </motion.div>
@@ -195,7 +195,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             transition={{ delay: 0.2 }}
             className="flex items-center gap-3 mb-3"
           >
-            <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">Choose your mission</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">Choose your mission</span>
             <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, rgba(234,88,12,0.3), transparent)" }} />
           </motion.div>
 
@@ -213,10 +213,10 @@ export default function DashboardHome({ role, onNavigate }: Props) {
                   onClick={() => setMode(m.id)}
                   className="group w-full flex items-center gap-3 p-3 rounded-xl text-left relative overflow-hidden transition-all"
                   style={{
-                    background: "rgba(20, 12, 12, 0.6)",
+                    background: "rgba(75, 48, 36, 0.55)",
                     backdropFilter: "blur(12px) saturate(180%)",
                     WebkitBackdropFilter: "blur(12px) saturate(180%)",
-                    border: "1px solid rgba(234, 88, 12, 0.15)",
+                    border: "1px solid rgba(234, 88, 12, 0.22)",
                   }}
                 >
                   {/* Hover gradient wash */}
@@ -245,11 +245,11 @@ export default function DashboardHome({ role, onNavigate }: Props) {
                   {/* Title + subtitle */}
                   <div className="flex-1 min-w-0 relative z-10">
                     <div className="font-semibold text-base text-white leading-tight">{m.title}</div>
-                    <div className="text-xs text-white/50 leading-tight mt-0.5">{m.subtitle}</div>
+                    <div className="text-xs text-white/55 leading-tight mt-0.5">{m.subtitle}</div>
                   </div>
 
                   {/* Arrow */}
-                  <ArrowRight className="h-4 w-4 text-white/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all relative z-10" />
+                  <ArrowRight className="h-4 w-4 text-white/50 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all relative z-10" />
                 </motion.button>
               );
             })}
@@ -263,7 +263,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             className="my-4 flex items-center gap-3"
           >
             <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(234,88,12,0.3), transparent)" }} />
-            <span className="text-[10px] text-white/40 uppercase tracking-widest">Always On</span>
+            <span className="text-[10px] text-white/50 uppercase tracking-widest">Always On</span>
             <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(234,88,12,0.3), transparent)" }} />
           </motion.div>
 
@@ -301,7 +301,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             </div>
             <div className="flex-1 min-w-0 relative z-10">
               <div className="font-semibold text-base text-white leading-tight">Ask DAK AI Anything</div>
-              <div className="text-xs text-white/60 leading-tight mt-0.5">Type your question — postal rules, exam prep, scheme advice</div>
+              <div className="text-xs text-white/65 leading-tight mt-0.5">Type your question — postal rules, exam prep, scheme advice</div>
             </div>
             <ChevronRight className="h-5 w-5 text-amber-300 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all relative z-10" />
           </motion.button>
@@ -311,7 +311,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.1 }}
-            className="mt-4 flex items-center gap-2 text-[10px] text-white/40 overflow-hidden"
+            className="mt-4 flex items-center gap-2 text-[10px] text-white/50 overflow-hidden"
           >
             <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"
               style={{ boxShadow: "0 0 6px rgba(52, 211, 153, 0.8)" }} />
@@ -324,7 +324,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
                 <span key={n.id} className="flex items-center gap-1">
                   <span className="text-amber-400 font-semibold">●</span>
                   {n.title}
-                  {i < 4 && <span className="text-white/20">·</span>}
+                  {i < 4 && <span className="text-white/30">·</span>}
                 </span>
               ))}
             </motion.div>
@@ -350,7 +350,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
       >
         <button
           onClick={() => setMode("select")}
-          className="text-xs text-white/60 hover:text-white transition-colors flex items-center gap-1"
+          className="text-xs text-white/65 hover:text-white transition-colors flex items-center gap-1"
         >
           ← Back
         </button>
@@ -373,10 +373,10 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               onClick={() => onNavigate(item.section)}
               className="group w-full flex items-center gap-3 p-3 rounded-lg text-left relative overflow-hidden transition-all"
               style={{
-                background: "rgba(20, 12, 12, 0.6)",
+                background: "rgba(75, 48, 36, 0.55)",
                 backdropFilter: "blur(12px) saturate(180%)",
                 WebkitBackdropFilter: "blur(12px) saturate(180%)",
-                border: "1px solid rgba(234, 88, 12, 0.12)",
+                border: "1px solid rgba(234, 88, 12, 0.2)",
               }}
             >
               {/* Hover gradient wash */}
@@ -391,9 +391,9 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               </div>
               <div className="flex-1 min-w-0 relative z-10">
                 <div className="font-semibold text-sm text-white leading-tight">{item.label}</div>
-                <div className="text-[11px] text-white/50 leading-tight mt-0.5">{item.description}</div>
+                <div className="text-[11px] text-white/55 leading-tight mt-0.5">{item.description}</div>
               </div>
-              <ChevronRight className="h-4 w-4 text-white/40 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all relative z-10" />
+              <ChevronRight className="h-4 w-4 text-white/50 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all relative z-10" />
             </motion.button>
           );
         })}
@@ -432,7 +432,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
         </div>
         <div className="flex-1 min-w-0 relative z-10">
           <div className="font-semibold text-base text-white leading-tight">Ask DAK AI Anything</div>
-          <div className="text-xs text-white/60 leading-tight mt-0.5">Available in all modes — ask anything, anytime</div>
+          <div className="text-xs text-white/65 leading-tight mt-0.5">Available in all modes — ask anything, anytime</div>
         </div>
         <ChevronRight className="h-5 w-5 text-amber-300 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all relative z-10" />
       </motion.button>

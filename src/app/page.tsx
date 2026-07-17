@@ -199,15 +199,15 @@ export default function Home() {
       className="flex h-screen overflow-hidden relative"
       style={{
         background:
-          "radial-gradient(ellipse at 15% 20%, rgba(26, 10, 10, 0.6) 0%, transparent 50%), radial-gradient(ellipse at 85% 80%, rgba(42, 15, 5, 0.5) 0%, transparent 50%), linear-gradient(135deg, #0a0406 0%, #120808 50%, #0f0612 100%)",
+          "radial-gradient(ellipse at 15% 20%, rgba(120, 60, 30, 0.45) 0%, transparent 50%), radial-gradient(ellipse at 85% 80%, rgba(140, 70, 35, 0.4) 0%, transparent 50%), linear-gradient(135deg, #2a1a14 0%, #3a241a 50%, #2e1c16 100%)",
       }}
     >
       {/* Ambient aurora sweep — slow rotating conic gradient */}
       <motion.div
-        className="absolute inset-0 pointer-events-none opacity-30"
+        className="absolute inset-0 pointer-events-none opacity-40"
         style={{
           background:
-            "conic-gradient(from 0deg at 50% 50%, rgba(220, 38, 38, 0.08), rgba(234, 88, 12, 0.08), rgba(245, 158, 11, 0.08), rgba(220, 38, 38, 0.08))",
+            "conic-gradient(from 0deg at 50% 50%, rgba(220, 38, 38, 0.12), rgba(234, 88, 12, 0.12), rgba(245, 158, 11, 0.12), rgba(220, 38, 38, 0.12))",
           filter: "blur(80px)",
         }}
         animate={{ rotate: 360 }}
@@ -255,15 +255,15 @@ export default function Home() {
         mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       }`}
       style={{
-        background: "rgba(15, 8, 8, 0.7)",
+        background: "rgba(58, 36, 26, 0.75)",
         backdropFilter: "blur(20px) saturate(180%)",
         WebkitBackdropFilter: "blur(20px) saturate(180%)",
-        borderRight: "1px solid rgba(234, 88, 12, 0.15)",
-        boxShadow: "inset -1px 0 0 rgba(234, 88, 12, 0.05), 4px 0 24px -8px rgba(0, 0, 0, 0.5)",
+        borderRight: "1px solid rgba(234, 88, 12, 0.22)",
+        boxShadow: "inset -1px 0 0 rgba(234, 88, 12, 0.08), 4px 0 24px -8px rgba(0, 0, 0, 0.3)",
       }}
       >
         {/* Logo — with glowing gradient emblem */}
-        <div className="p-4 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.12)" }}>
+        <div className="p-4 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.18)" }}>
           <button onClick={() => navigateTo("dashboard")} className="flex items-center gap-2.5 group">
             <motion.div
               className="h-9 w-9 rounded-lg dak-gradient flex items-center justify-center"
@@ -281,12 +281,12 @@ export default function Home() {
               <div className="text-sm font-extrabold tracking-tight text-white">
                 DAK <span className="dak-text-gradient-animated">OS</span>
               </div>
-              <div className="text-[8px] uppercase tracking-widest text-white/40">
+              <div className="text-[8px] uppercase tracking-widest text-amber-200/55">
                 Postal Intelligence OS
               </div>
             </div>
           </button>
-          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7 text-white/60 hover:text-white hover:bg-white/10" onClick={() => setMobileNavOpen(false)}>
+          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7 text-white/75 hover:text-white hover:bg-white/15" onClick={() => setMobileNavOpen(false)}>
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -306,11 +306,11 @@ export default function Home() {
                 className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative overflow-hidden ${
                   isActive
                     ? "text-white"
-                    : "text-white/60 hover:text-white"
+                    : "text-amber-100/70 hover:text-white"
                 }`}
                 style={isActive ? {
-                  background: "linear-gradient(90deg, rgba(234, 88, 12, 0.25) 0%, rgba(220, 38, 38, 0.15) 50%, transparent 100%)",
-                  boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.3)",
+                  background: "linear-gradient(90deg, rgba(234, 88, 12, 0.32) 0%, rgba(220, 38, 38, 0.18) 50%, transparent 100%)",
+                  boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.38)",
                 } : {}}
               >
                 {/* Active left border accent — glowing */}
@@ -324,7 +324,7 @@ export default function Home() {
                 {/* Hover gradient wash */}
                 {!isActive && (
                   <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    style={{ background: "linear-gradient(90deg, rgba(234, 88, 12, 0.1) 0%, transparent 100%)" }}
+                    style={{ background: "linear-gradient(90deg, rgba(234, 88, 12, 0.14) 0%, transparent 100%)" }}
                   />
                 )}
                 <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform relative z-10 ${isActive ? "scale-110" : "group-hover:scale-105"}`}
@@ -339,7 +339,7 @@ export default function Home() {
         </nav>
 
         {/* Settings pinned at bottom */}
-        <div className="p-2" style={{ borderTop: "1px solid rgba(234, 88, 12, 0.12)" }}>
+        <div className="p-2" style={{ borderTop: "1px solid rgba(234, 88, 12, 0.18)" }}>
           {(() => {
             const settingsItem = visibleNav.find((n) => n.id === "settings");
             if (!settingsItem) return null;
@@ -349,11 +349,11 @@ export default function Home() {
               <button
                 onClick={() => navigateTo("settings")}
                 className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative overflow-hidden ${
-                  isActive ? "text-white" : "text-white/60 hover:text-white"
+                  isActive ? "text-white" : "text-amber-100/70 hover:text-white"
                 }`}
                 style={isActive ? {
-                  background: "linear-gradient(90deg, rgba(234, 88, 12, 0.25) 0%, rgba(220, 38, 38, 0.15) 50%, transparent 100%)",
-                  boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.3)",
+                  background: "linear-gradient(90deg, rgba(234, 88, 12, 0.32) 0%, rgba(220, 38, 38, 0.18) 50%, transparent 100%)",
+                  boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.38)",
                 } : {}}
               >
                 {isActive && (
@@ -368,15 +368,15 @@ export default function Home() {
             );
           })()}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
-            <div className="text-[9px] text-white/30 uppercase tracking-widest">v1.0.0</div>
-            <div className="text-[9px] text-white/30">DAK OS</div>
+            <div className="text-[9px] text-amber-100/45 uppercase tracking-widest">v1.0.0</div>
+            <div className="text-[9px] text-amber-100/45">DAK OS</div>
           </div>
         </div>
       </aside>
 
       {/* Mobile overlay */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden" onClick={() => setMobileNavOpen(false)} />
+        <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden" onClick={() => setMobileNavOpen(false)} />
       )}
 
       {/* MAIN CONTENT AREA */}
@@ -385,14 +385,14 @@ export default function Home() {
         <header
           className="h-12 flex items-center justify-between px-4 flex-shrink-0 relative"
           style={{
-            background: "rgba(15, 8, 8, 0.6)",
+            background: "rgba(58, 36, 26, 0.7)",
             backdropFilter: "blur(16px) saturate(180%)",
             WebkitBackdropFilter: "blur(16px) saturate(180%)",
-            borderBottom: "1px solid rgba(234, 88, 12, 0.15)",
+            borderBottom: "1px solid rgba(234, 88, 12, 0.22)",
           }}
         >
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-white/70 hover:text-white hover:bg-white/10" onClick={() => setMobileNavOpen(true)}>
+            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-white/80 hover:text-white hover:bg-white/15" onClick={() => setMobileNavOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
             <span className="text-sm font-semibold text-white">{currentTitle}</span>
@@ -402,18 +402,18 @@ export default function Home() {
 
           <div className="flex items-center gap-1.5">
             {/* Global Search button */}
-            <Button variant="ghost" size="sm" className="h-8 text-xs text-white/70 hover:text-white hover:bg-white/10"
+            <Button variant="ghost" size="sm" className="h-8 text-xs text-white/80 hover:text-white hover:bg-white/15"
               onClick={() => setSearchOpen(true)}>
               <Search className="h-3.5 w-3.5 mr-1" />
               <span className="hidden sm:inline">Search</span>
-              <Badge className="ml-1 text-[8px] py-0 bg-white/10 text-white/70 border-white/20">⌘K</Badge>
+              <Badge className="ml-1 text-[8px] py-0 bg-white/15 text-white/80 border-white/25">⌘K</Badge>
             </Button>
             {/* Notifications */}
             <div className="relative">
-              <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30 text-white/70 hover:text-white hover:bg-white/10" onClick={() => setNotifOpen((v) => !v)}>
+              <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30 text-white/80 hover:text-white hover:bg-white/15" onClick={() => setNotifOpen((v) => !v)}>
                 <Bell className="h-4 w-4" />
                 {notifications.length > 0 && (
-                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-black/40"
+                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-amber-900/40"
                     style={{ boxShadow: "0 0 6px rgba(239, 68, 68, 0.8)" }} />
                 )}
               </Button>
@@ -427,34 +427,34 @@ export default function Home() {
                       exit={{ opacity: 0, y: -8 }}
                       className="fixed right-2 left-2 top-14 md:left-auto md:right-4 md:w-96 max-w-[calc(100vw-1rem)] rounded-xl z-[201] overflow-hidden"
                       style={{
-                        background: "rgba(15, 8, 8, 0.92)",
+                        background: "rgba(58, 36, 26, 0.96)",
                         backdropFilter: "blur(20px) saturate(180%)",
                         WebkitBackdropFilter: "blur(20px) saturate(180%)",
-                        border: "1px solid rgba(234, 88, 12, 0.3)",
-                        boxShadow: "0 8px 32px -4px rgba(0, 0, 0, 0.6), 0 0 40px -8px rgba(234, 88, 12, 0.3)",
+                        border: "1px solid rgba(234, 88, 12, 0.35)",
+                        boxShadow: "0 8px 32px -4px rgba(0, 0, 0, 0.4), 0 0 40px -8px rgba(234, 88, 12, 0.3)",
                       }}
                     >
-                      <div className="p-3 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.15)" }}>
+                      <div className="p-3 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.22)" }}>
                         <span className="font-bold text-sm text-white">Notifications</span>
-                        <Badge className="text-xs bg-white/10 text-white/70 border-white/20">{sortedNotifications.length} total</Badge>
+                        <Badge className="text-xs bg-white/15 text-white/80 border-white/25">{sortedNotifications.length} total</Badge>
                       </div>
                       <div className="max-h-[70vh] overflow-y-auto dak-scroll">
                         {(() => {
                           const recent = sortedNotifications.slice(0, 8);
                           return recent.map((n) => (
-                            <div key={n.id} className="p-3 hover:bg-white/5 transition-colors"
-                              style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.08)" }}>
+                            <div key={n.id} className="p-3 hover:bg-white/10 transition-colors"
+                              style={{ borderBottom: "1px solid rgba(234, 88, 12, 0.14)" }}>
                               <div className="flex items-start gap-2">
                                 <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`}
                                   style={{ boxShadow: `0 0 6px ${n.priority === "critical" ? "rgba(239,68,68,0.8)" : n.priority === "high" ? "rgba(249,115,22,0.8)" : "rgba(59,130,246,0.8)"}` }} />
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-1.5 mb-0.5">
-                                    <Badge className="text-[8px] py-0 uppercase bg-white/10 text-white/60 border-white/20">{n.category.replace("_", " ")}</Badge>
-                                    {n.circle && <Badge className="text-[8px] py-0 bg-white/10 text-white/60 border-white/20">{n.circle}</Badge>}
+                                    <Badge className="text-[8px] py-0 uppercase bg-white/15 text-white/75 border-white/25">{n.category.replace("_", " ")}</Badge>
+                                    {n.circle && <Badge className="text-[8px] py-0 bg-white/15 text-white/75 border-white/25">{n.circle}</Badge>}
                                   </div>
                                   <div className="font-semibold text-xs text-white">{n.title}</div>
-                                  <div className="text-xs text-white/60 mt-0.5 line-clamp-2">{n.body}</div>
-                                  <div className="text-[10px] text-white/40 mt-1 flex items-center gap-1">
+                                  <div className="text-xs text-amber-100/75 mt-0.5 line-clamp-2">{n.body}</div>
+                                  <div className="text-[10px] text-amber-100/55 mt-1 flex items-center gap-1">
                                     <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
                                     {n.source && <span>· {n.source}</span>}
                                   </div>
@@ -463,7 +463,7 @@ export default function Home() {
                             </div>
                           ));
                         })()}
-                        <div className="p-2 text-center bg-white/5">
+                        <div className="p-2 text-center bg-white/10">
                           <button
                             onClick={() => {
                               setNotifOpen(false);
