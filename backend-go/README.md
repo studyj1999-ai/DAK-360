@@ -1,6 +1,6 @@
 # DAK OS Go Backend
 
-> **Postal Intelligence Operating System** — Go backend built with Gin, PostgreSQL, and Clean Architecture.
+> **Postal Intelligence Operating System** — Go backend built with Gin, PostgreSQL (Supabase), and Clean Architecture.
 
 ## Overview
 
@@ -11,14 +11,23 @@ This is the Go backend for DAK OS, migrated from the original TypeScript/Next.js
 | Component | Technology | Purpose |
 |-----------|-----------|---------|
 | Web Framework | Gin | HTTP routing, middleware, JSON |
-| Database | PostgreSQL 16 | Persistent storage |
+| Database | Supabase (PostgreSQL) | Persistent storage (free 500MB) |
 | SQL Toolkit | sqlx | Type-safe SQL queries |
-| Cache | Redis 7 | Session cache, rate limiting |
 | Auth | JWT (golang-jwt) | Stateless authentication |
 | Config | Viper | Environment + file config |
 | Logging | Zap | Structured logging |
-| Container | Docker + docker-compose | Deployment |
-| CI/CD | GitHub Actions | Lint → Test → Build → Push → Deploy |
+| Container | Docker | Multi-stage build (~15MB) |
+| CI/CD | GitHub Actions + Render | Lint → Test → Build → Auto-deploy |
+| Deployment | Render (free) | Docker container hosting |
+
+## Deployment: $0/month
+
+```
+GitHub → Render (Go backend, free) → Supabase (PostgreSQL, free)
+      → Vercel (Next.js frontend, free)
+```
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the complete step-by-step guide.
 
 ## Quick Start
 

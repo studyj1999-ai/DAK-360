@@ -1,12 +1,19 @@
 # ═══════════════════════════════════════════════════════════════════
-# DAK OS Go Backend — GitHub Actions CI/CD Pipeline
+# DAK OS Go Backend — GitHub Actions CI/CD Pipeline (Render)
 # ═══════════════════════════════════════════════════════════════════
 # Pipeline stages:
 #   1. Lint   — golangci-lint for code quality
 #   2. Test   — unit tests with race detection
 #   3. Build  — compile binary + build Docker image
-#   4. Push   — push Docker image to registry
-#   5. Deploy — (placeholder for production deployment)
+#   4. Deploy — Render auto-deploys on push (native GitHub integration)
+#
+# Render Deployment:
+#   Render watches the main branch. On every push to main, Render:
+#   1. Pulls the latest code
+#   2. Builds the Docker image from Dockerfile
+#   3. Deploys the new container
+#   4. Runs health checks on /api/v1/health
+#   No manual deploy step needed in GitHub Actions.
 # ═══════════════════════════════════════════════════════════════════
 
 name: DAK OS Go Backend CI/CD
@@ -127,51 +134,26 @@ jobs:
           name: docker-image
           path: dakos-backend.tar.gz
 
-  # ─── Stage 4: Push (main branch only) ─────────────────────────────
-  push:
-    name: 📦 Push to Registry
+  # ─── Stage 4: Deploy (Render auto-deploys on push) ───────────────
+  deploy:
+    name: 🚀 Deploy Notification
     runs-on: ubuntu-latest
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    permissions:
-      contents: read
-      packages: write
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download Docker image
-        uses: actions/download-artifact@v4
-        with:
-          name: docker-image
-
-      - name: Load Docker image
-        run: docker load < dakos-backend.tar.gz
-
-      - name: Login to GHCR
-        run: echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-
-      - name: Push image
-        run: |
-          docker push ${{ env.DOCKER_IMAGE }}:latest
-          # Also tag with commit SHA for versioning
-          docker tag ${{ env.DOCKER_IMAGE }}:latest ${{ env.DOCKER_IMAGE }}:${{ github.sha }}
-          docker push ${{ env.DOCKER_IMAGE }}:${{ github.sha }}
-
-  # ─── Stage 5: Deploy (placeholder) ────────────────────────────────
-  deploy:
-    name: 🚀 Deploy
-    runs-on: ubuntu-latest
-    needs: push
     if: github.ref == 'refs/heads/main'
-    environment: production
     steps:
-      - name: Deploy to production
+      - name: Notify Render deployment
         run: |
-          echo "🚀 Deployment would happen here."
-          echo "Options:"
-          echo "  - SSH to server + docker pull + docker-compose up"
-          echo "  - Kubernetes: kubectl set image deployment/dakos-backend"
-          echo "  - Fly.io: fly deploy"
-          echo "  - Railway: railway up"
-          echo "  - Render: render deploy"
+          echo "🚀 Render auto-deploys on push to main — no manual step needed."
+          echo ""
+          echo "Render watches this repository. On every push to main:"
+          echo "  1. Pulls the latest code from GitHub"
+          echo "  2. Builds the Docker image from backend-go/Dockerfile"
+          echo "  3. Deploys the new container (zero-downtime)"
+          echo "  4. Runs health checks on /api/v1/health"
+          echo ""
+          echo "Monitor deployment at: https://dashboard.render.com"
+          echo "Backend URL: https://dak-os-backend.onrender.com"
+          echo "Health check: https://dak-os-backend.onrender.com/api/v1/health"
+          echo ""
+          echo "Architecture: GitHub → Render (Go) → Supabase (PostgreSQL) ← Vercel (Next.js)"
+          echo "Total cost: $0/month"

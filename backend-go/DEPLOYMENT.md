@@ -1,11 +1,11 @@
 # ═══════════════════════════════════════════════════════════════════
-# DAK OS — Complete Free Deployment Guide
+# DAK OS — Complete Free Deployment Guide (Render + Supabase + Vercel)
 # ═══════════════════════════════════════════════════════════════════
-# Deploy the ENTIRE DAK OS stack for $0:
+# Deploy the ENTIRE DAK OS stack for $0/month:
 #
-#   Frontend  → Vercel (free)
-#   Backend   → Fly.io (free — 3 VMs, 256MB each)
-#   Database  → Neon PostgreSQL (free — 3GB serverless)
+#   Frontend  → Vercel (free — Next.js PWA)
+#   Backend   → Render (free — Go Docker container)
+#   Database  → Supabase (free — PostgreSQL + Auth + Storage)
 #
 # Total cost: $0/month
 # ═══════════════════════════════════════════════════════════════════
@@ -14,128 +14,200 @@
 
 ```
 ┌─────────────────┐     HTTPS      ┌──────────────────┐     TCP      ┌─────────────────┐
-│   Vercel        │ ─────────────→ │   Fly.io         │ ──────────→  │   Neon          │
+│   Vercel        │ ─────────────→ │   Render         │ ──────────→  │   Supabase      │
 │   (Frontend)    │   /api/v1/*    │   (Go Backend)   │   5432       │   (PostgreSQL)  │
-│   Next.js 16    │                │   Gin + sqlx     │              │   Serverless DB │
-│   FREE          │                │   FREE           │              │   FREE (3GB)    │
+│   Next.js 16    │                │   Gin + sqlx     │   SSL        │   + Auth + API  │
+│   dak-os.vercel │                │   .onrender.com  │              │   .supabase.co  │
+│   FREE          │                │   FREE           │              │   FREE (500MB)  │
 └─────────────────┘                └──────────────────┘              └─────────────────┘
 ```
 
-## Step 1: Create Neon PostgreSQL Database (Free)
+## Deployment Flow: GitHub → Render → Supabase → Vercel
 
-1. Go to https://neon.tech and sign up (free, no credit card)
+```
+1. Push code to GitHub (main branch)
+       │
+       ├──→ Vercel detects push → auto-builds Next.js → deploys frontend
+       │                                          dak-os.vercel.app
+       │
+       └──→ Render detects push → builds Docker → deploys Go backend
+                                                dak-os-backend.onrender.com
+                                                         │
+                                                         └──→ Connects to Supabase PostgreSQL
+                                                              db.xxx.supabase.co
+```
+
+## Step 1: Create Supabase PostgreSQL Database (Free)
+
+1. Go to https://supabase.com and sign up (free, no credit card)
 2. Create a new project → name it "dak-os"
-3. Select region: Mumbai (ap-south-1) or closest to your users
-4. Copy the connection string — it looks like:
+3. Select region: Singapore or Mumbai (closest to your users)
+4. Set a strong database password — save it securely
+5. Wait ~2 minutes for the project to provision
+6. Go to Settings → Database → Connection string → URI
+7. Copy the connection string — it looks like:
    ```
-   postgresql://dakos:password@ep-xxx.ap-south-1.aws.neon.tech/dakos?sslmode=require
+   postgresql://postgres:[YOUR-PASSWORD]@db.xxx.supabase.co:5432/postgres
    ```
-5. Save this — you'll need it for Fly.io environment variables
+8. Parse it to get individual values:
+   - **DB_HOST**: `db.xxx.supabase.co`
+   - **DB_PORT**: `5432`
+   - **DB_USER**: `postgres`
+   - **DB_PASSWORD**: `[YOUR-PASSWORD]`
+   - **DB_NAME**: `postgres`
+   - **DB_SSL_MODE**: `require` (Supabase requires SSL)
 
-## Step 2: Deploy Go Backend to Fly.io (Free)
+## Step 2: Deploy Go Backend to Render (Free)
 
-### Install Fly CLI
-```bash
-# macOS
-brew install flyctl
+### 2a. Connect GitHub Repository to Render
 
-# Linux
-curl -L https://fly.io/install.sh | sh
+1. Go to https://render.com and sign up (free, no credit card)
+2. Click "New +" → "Web Service"
+3. Connect your GitHub account → select the `studyj1999-ai/DAK-OS` repository
+4. Render will detect the `render.yaml` file in `backend-go/` — confirm the configuration
+5. Or manually configure:
+   - **Name**: `dak-os-backend`
+   - **Runtime**: Docker
+   - **Dockerfile Path**: `backend-go/Dockerfile`
+   - **Instance Type**: Free (512MB RAM, 0.1 CPU)
 
-# Windows
-powershell -Command "iwr https://fly.io/install.ps1 -useb | iex"
-```
+### 2b. Set Environment Variables in Render Dashboard
 
-### Login and Create App
-```bash
-cd backend-go
+Go to your service → Environment → add the following variables:
 
-# Login (opens browser)
-flyctl auth login
+| Key | Value | Notes |
+|-----|-------|-------|
+| `APP_ENV` | `production` | |
+| `GIN_MODE` | `release` | Disable debug output |
+| `SERVER_PORT` | `10000` | Render's default port |
+| `CORS_ALLOWED_ORIGINS` | `https://dak-os.vercel.app` | Your Vercel URL |
+| `DB_HOST` | `db.xxx.supabase.co` | From Supabase connection string |
+| `DB_PORT` | `5432` | |
+| `DB_USER` | `postgres` | |
+| `DB_PASSWORD` | `[YOUR-SUPABASE-PASSWORD]` | |
+| `DB_NAME` | `postgres` | |
+| `DB_SSL_MODE` | `require` | Supabase requires SSL |
+| `JWT_SECRET` | `[strong-random-string]` | Generate with: `openssl rand -hex 32` |
+| `ZAI_API_KEY` | `[your-zai-key]` | From z.ai |
+| `OPENROUTER_API_KEY` | `[your-openrouter-key]` | From openrouter.ai |
+| `DAKOS_ADMIN_PASSWORD_HASH` | `[sha256-hash]` | Generate with the Go utils |
+| `DAKOS_ADMIN_MOBILE` | `[your-mobile]` | For SMS OTP |
+| `DAKOS_ADMIN_EMAIL` | `[your-email]` | For email OTP |
+| `EMAIL_USER` | `[gmail-address]` | For SMTP |
+| `EMAIL_APP_PASSWORD` | `[gmail-app-password]` | From Google Account |
+| `MSG91_AUTH_KEY` | `[msg91-key]` | From msg91.com |
+| `MSG91_TEMPLATE_ID` | `[template-id]` | From MSG91 dashboard |
 
-# Create the app (don't deploy yet)
-flyctl apps create dak-os-backend
+### 2c. Set Health Check
 
-# Set secrets (environment variables)
-flyctl secrets set \
-  DB_HOST="ep-xxx.ap-south-1.aws.neon.tech" \
-  DB_PORT="5432" \
-  DB_USER="dakos" \
-  DB_PASSWORD="your-neon-password" \
-  DB_NAME="dakos" \
-  DB_SSL_MODE="require" \
-  JWT_SECRET="your-production-jwt-secret" \
-  ZAI_API_KEY="your-zai-api-key" \
-  OPENROUTER_API_KEY="your-openrouter-key" \
-  DAKOS_ADMIN_PASSWORD_HASH="your-sha256-hash" \
-  DAKOS_ADMIN_MOBILE="your-mobile" \
-  DAKOS_ADMIN_EMAIL="your-email@gmail.com" \
-  EMAIL_USER="your-email@gmail.com" \
-  EMAIL_APP_PASSWORD="your-gmail-app-password" \
-  MSG91_AUTH_KEY="your-msg91-key" \
-  MSG91_TEMPLATE_ID="your-template-id"
+In Render dashboard → Settings:
+- **Health Check Path**: `/api/v1/health`
+- Render will ping this every 30 seconds. If it returns 200, the service is healthy.
 
-# Deploy!
-flyctl deploy
+### 2d. Deploy!
 
-# Verify
-flyctl status
-curl https://dak-os-backend.fly.dev/api/v1/health
-```
+Click "Create Web Service" → Render will:
+1. Clone your GitHub repo
+2. Build the Docker image (multi-stage: golang:1.22-alpine → alpine:3.20)
+3. Run the container on port 10000
+4. Run database migrations automatically (on first startup)
+5. Start health checks
 
-## Step 3: Connect Frontend to Go Backend
+**Your backend URL**: `https://dak-os-backend.onrender.com`
 
-### Option A: Vercel Environment Variable (Recommended)
-1. Go to Vercel → your DAK OS project → Settings → Environment Variables
-2. Add: `NEXT_PUBLIC_GO_API_URL` = `https://dak-os-backend.fly.dev`
-3. Redeploy the frontend
-
-### Option B: Next.js API Proxy (Keeps same-origin)
-Create `next.config.ts` rewrite to proxy `/api/v1/*` to Fly.io:
-
-```typescript
-// next.config.ts
-const nextConfig: NextConfig = {
-  async rewrites() {
-    return [
-      {
-        source: '/api/v1/:path*',
-        destination: 'https://dak-os-backend.fly.dev/api/v1/:path*',
-      },
-    ];
-  },
-};
-```
-
-This way, the frontend calls `/api/v1/chat` which Vercel proxies to `https://dak-os-backend.fly.dev/api/v1/chat`.
-
-## Step 4: Verify Everything Works
+### 2e. Verify
 
 ```bash
-# Check backend health
-curl https://dak-os-backend.fly.dev/api/v1/health
+# Check health
+curl https://dak-os-backend.onrender.com/api/v1/health
 
 # Test pincode lookup
-curl "https://dak-os-backend.fly.dev/api/v1/external/pincode?q=110001"
+curl "https://dak-os-backend.onrender.com/api/v1/external/pincode?q=110001"
 
 # Test weather
-curl "https://dak-os-backend.fly.dev/api/v1/external/weather?place=Mumbai"
+curl "https://dak-os-backend.onrender.com/api/v1/external/weather?place=Mumbai"
 
 # Test DAK AI chat
-curl -X POST https://dak-os-backend.fly.dev/api/v1/chat \
+curl -X POST https://dak-os-backend.onrender.com/api/v1/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"What are the latest India Post interest rates?"}'
 ```
 
-## Free Tier Limits
+## Step 3: Connect Vercel Frontend to Render Backend
 
-| Service | Free Tier | Limit |
-|---------|-----------|-------|
-| Vercel | Hobby | 100GB bandwidth, unlimited deploys |
-| Fly.io | Free | 3 VMs (256MB), 160GB transfer |
-| Neon | Free | 3GB storage, 100 compute hours/month |
+### Option A: Next.js API Proxy (Recommended — keeps same-origin)
 
-All three are generous enough for a production app with moderate traffic.
+Add rewrite rules to `next.config.ts` so all `/api/v1/*` requests are proxied to Render:
+
+```typescript
+// next.config.ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  output: "standalone",
+  async rewrites() {
+    return [
+      {
+        source: '/api/v1/:path*',
+        destination: 'https://dak-os-backend.onrender.com/api/v1/:path*',
+      },
+    ];
+  },
+};
+
+export default nextConfig;
+```
+
+**Benefits:**
+- Frontend code doesn't change — still calls `/api/v1/chat`, `/api/v1/external/pincode`, etc.
+- No CORS issues (requests are same-origin from browser's perspective)
+- Vercel handles the proxying at the edge
+
+### Option B: Direct API URL (for client-side calls)
+
+Set a Vercel environment variable:
+1. Vercel → Project → Settings → Environment Variables
+2. Add: `NEXT_PUBLIC_API_URL` = `https://dak-os-backend.onrender.com`
+3. Update frontend fetch calls to use `${process.env.NEXT_PUBLIC_API_URL}/api/v1/chat`
+
+## Step 4: Verify Everything Works
+
+```bash
+# 1. Backend health
+curl https://dak-os-backend.onrender.com/api/v1/health
+# Expected: {"status":"healthy","service":"DAK OS Go Backend",...}
+
+# 2. Frontend loads
+open https://dak-os.vercel.app
+
+# 3. API proxy works (via Vercel)
+curl https://dak-os.vercel.app/api/v1/health
+# Should return same as #1
+
+# 4. DAK AI chat works
+curl -X POST https://dak-os.vercel.app/api/v1/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message":"What is PIN code 560001?"}'
+```
+
+## Free Tier Limits & Optimization
+
+| Service | Free Tier | Limit | Optimization |
+|---------|-----------|-------|--------------|
+| Vercel | Hobby | 100GB bandwidth, unlimited deploys | Always-on, no spin-down |
+| Render | Free | 750 hrs/month, 512MB RAM | Auto-spins down after 15 min inactivity |
+| Supabase | Free | 500MB database, 1GB storage | Auto-pauses after 1 week inactivity |
+
+### Render Free Tier Behavior
+- **Auto-spin-down**: After 15 minutes of no inbound requests, Render puts the service to sleep
+- **Spin-up time**: First request after sleep takes ~30-50 seconds (container restart)
+- **Solution**: Use a cron job (like cron-job.org) to ping `/api/v1/health` every 10 minutes
+- Or upgrade to Render Starter ($7/month) for always-on
+
+### Supabase Free Tier Behavior
+- **Auto-pause**: After 1 week of no activity, Supabase pauses the database
+- **Resume**: First query after pause takes ~2-3 seconds to wake up
+- **No data loss**: Pausing doesn't delete data
 
 ## Local Development
 
@@ -155,20 +227,55 @@ npm run dev
 # Backend:  http://localhost:8080
 ```
 
-## Troubleshooting
+## Portability (Future Deployment)
 
-### Backend won't start
+The Docker image is fully portable — deploy anywhere without code changes:
+
 ```bash
-flyctl logs     # Check logs
-flyctl status   # Check VM status
+# Build the image
+docker build -t dakos-backend ./backend-go/
+
+# Run locally
+docker run -p 8080:8080 --env-file .env dakos-backend
+
+# Push to any registry
+docker tag dakos-backend your-registry/dakos-backend:latest
+docker push your-registry/dakos-backend:latest
+
+# Deploy on Kubernetes
+kubectl apply -f k8s/deployment.yaml  # (create manifest)
+
+# Deploy on VPS (SSH + docker run)
+ssh user@vps "docker pull your-registry/dakos-backend && docker run -d -p 80:8080 ..."
 ```
 
-### Database connection failed
-- Verify SSL mode is "require" (Neon requires SSL)
-- Check that DB_HOST doesn't include the port
-- Ensure Neon project is active (free tier auto-pauses after inactivity)
+## Troubleshooting
+
+### Backend won't start on Render
+```bash
+# Check Render logs (dashboard → Logs tab)
+# Common issues:
+# - Database connection: verify DB_SSL_MODE=require
+# - Port mismatch: ensure SERVER_PORT=10000
+# - Missing env vars: check all required secrets are set
+```
+
+### Supabase connection failed
+- Verify SSL mode is `require` (Supabase rejects non-SSL connections)
+- Check that DB_HOST doesn't include the port or protocol
+- Ensure Supabase project is active (not paused after 1 week inactivity)
+- Test connection: `psql "postgresql://postgres:PASSWORD@db.xxx.supabase.co:5432/postgres?sslmode=require"`
+
+### Render service keeps spinning down
+- Free tier auto-sleeps after 15 min of no traffic
+- Set up a health-check ping every 10 minutes using:
+  - cron-job.org (free)
+  - uptime-robot.com (free)
+  - GitHub Actions (cron schedule)
+- Or upgrade to Render Starter ($7/month) for always-on
 
 ### Frontend can't reach backend
-- Check CORS_ALLOWED_ORIGINS includes your Vercel URL
-- If using rewrites, verify the destination URL is correct
-- Check browser console for CORS errors
+- Check `CORS_ALLOWED_ORIGINS` includes your Vercel URL
+- If using rewrites, verify the destination URL is `https://dak-os-backend.onrender.com`
+- Check Render service is awake (first request takes ~30s if sleeping)
+- Check browser console for CORS or timeout errors
