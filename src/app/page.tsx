@@ -306,7 +306,7 @@ export default function Home() {
               <span className="hidden sm:inline">Search</span>
               <Badge variant="outline" className="ml-1 text-[8px] py-0">⌘K</Badge>
             </Button>
-            {/* Notifications — fixed overlay, no overlap with content */}
+            {/* Notifications bell — panel renders at root level to avoid backdrop-filter containing block */}
             <div className="relative">
               <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30" onClick={() => setNotifOpen((v) => !v)}>
                 <Bell className="h-4 w-4" />
@@ -314,61 +314,6 @@ export default function Home() {
                   <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-card" />
                 )}
               </Button>
-              <AnimatePresence>
-                {notifOpen && (
-                  <>
-                    {/* Full-screen backdrop — blocks all interaction until closed */}
-                    <div className="fixed inset-0 z-[200]" onClick={() => setNotifOpen(false)} />
-                    {/* Notification panel — fixed position, centered on mobile, right-aligned on desktop */}
-                    <motion.div
-                      initial={{ opacity: 0, y: -8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      className="fixed right-2 left-2 top-14 md:left-auto md:right-4 md:w-96 max-w-[calc(100vw-1rem)] bg-card border border-border rounded-xl shadow-2xl z-[201] overflow-hidden dak-glass"
-                    >
-                      <div className="p-3 border-b border-border flex items-center justify-between">
-                        <span className="font-bold text-sm">Notifications</span>
-                        <Badge variant="secondary" className="text-xs">{sortedNotifications.length} total</Badge>
-                      </div>
-                      <div className="max-h-[70vh] overflow-y-auto dak-scroll">
-                        {(() => {
-                          const recent = sortedNotifications.slice(0, 8);
-                          return recent.map((n) => (
-                            <div key={n.id} className={`p-3 border-b border-border/50 hover:bg-muted/40 ${n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" : n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""}`}>
-                              <div className="flex items-start gap-2">
-                                <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
-                                <div className="flex-1 min-w-0">
-                                  <div className="flex items-center gap-1.5 mb-0.5">
-                                    <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
-                                    {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
-                                  </div>
-                                  <div className="font-semibold text-xs">{n.title}</div>
-                                  <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
-                                  <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
-                                    <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
-                                    {n.source && <span>· {n.source}</span>}
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          ));
-                        })()}
-                        <div className="p-2 text-center bg-muted/30">
-                          <button
-                            onClick={() => {
-                              setNotifOpen(false);
-                              navigateTo("circulars");
-                            }}
-                            className="text-[11px] text-primary hover:underline font-medium"
-                          >
-                            View all notifications by category →
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </>
-                )}
-              </AnimatePresence>
             </div>
           </div>
         </header>
@@ -422,6 +367,111 @@ export default function Home() {
           </AnimatePresence>
         </main>
       </div>
+
+      {/* NOTIFICATION PANEL — rendered at root level (outside header's backdrop-filter
+          containing block) so fixed positioning works relative to viewport, not header.
+          Full-screen backdrop blocks all interaction until closed. */}
+      <AnimatePresence>
+        {notifOpen && (
+          <>
+            {/* Full-screen backdrop — blocks all interaction, closes on click */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="fixed inset-0 z-[200] bg-black/20 backdrop-blur-[2px]"
+              onClick={() => setNotifOpen(false)}
+            />
+            {/* Notification panel — top-right dropdown, properly positioned relative to viewport */}
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="fixed right-3 left-3 top-14 md:left-auto md:right-4 md:top-14 md:w-96 max-w-[calc(100vw-1.5rem)] bg-card border border-border rounded-xl shadow-2xl z-[201] overflow-hidden"
+              style={{
+                maxHeight: "calc(100vh - 4rem)",
+                display: "flex",
+                flexDirection: "column",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header bar */}
+              <div className="p-3 border-b border-border flex items-center justify-between flex-shrink-0">
+                <div className="flex items-center gap-2">
+                  <Bell className="h-4 w-4 text-primary" />
+                  <span className="font-bold text-sm">Notifications</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge variant="secondary" className="text-xs">{sortedNotifications.length} total</Badge>
+                  <button
+                    onClick={() => setNotifOpen(false)}
+                    className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded hover:bg-muted"
+                    aria-label="Close notifications"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Scrollable notification list */}
+              <div className="overflow-y-auto dak-scroll flex-1">
+                {sortedNotifications.length === 0 ? (
+                  <div className="p-8 text-center text-sm text-muted-foreground">
+                    <Bell className="h-8 w-8 mx-auto mb-2 opacity-30" />
+                    No notifications yet
+                  </div>
+                ) : (
+                  sortedNotifications.map((n) => (
+                    <div
+                      key={n.id}
+                      className={`p-3 border-b border-border/50 hover:bg-muted/40 cursor-pointer transition-colors ${
+                        n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" : n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""
+                      }`}
+                      onClick={() => {
+                        setNotifOpen(false);
+                        navigateTo("circulars");
+                      }}
+                    >
+                      <div className="flex items-start gap-2">
+                        <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                            <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
+                            {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
+                            {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 border-red-500/40">Critical</Badge>}
+                            {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 border-orange-500/40">High</Badge>}
+                          </div>
+                          <div className="font-semibold text-xs">{n.title}</div>
+                          <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
+                          <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+                            <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
+                            {n.source && <span>· {n.source}</span>}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Footer — view all */}
+              <div className="p-2 text-center bg-muted/30 flex-shrink-0 border-t border-border">
+                <button
+                  onClick={() => {
+                    setNotifOpen(false);
+                    navigateTo("circulars");
+                  }}
+                  className="text-[11px] text-primary hover:underline font-medium"
+                >
+                  View all notifications by category →
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* GLOBAL SEARCH OVERLAY — Ctrl+K / Cmd+K */}
       <GlobalSearch
