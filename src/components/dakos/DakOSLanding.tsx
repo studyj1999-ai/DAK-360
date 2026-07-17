@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Mail,
@@ -227,7 +227,121 @@ const FEATURES: Feature[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────────────
- * Breath Hero — 4-second breath cycle with India Post emblem
+ * Floating particles — slow drifting dots in the hero background
+ * ───────────────────────────────────────────────────────────────────── */
+
+function FloatingParticles({ count = 18 }: { count?: number }) {
+  const particles = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        size: 1 + Math.random() * 3,
+        duration: 8 + Math.random() * 12,
+        delay: Math.random() * 8,
+        hue: ["#dc2626", "#ea580c", "#f59e0b", "#fbbf24"][i % 4],
+      })),
+    [count]
+  );
+
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {particles.map((p) => (
+        <motion.span
+          key={p.id}
+          className="absolute rounded-full"
+          style={{
+            left: `${p.left}%`,
+            top: `${p.top}%`,
+            width: p.size,
+            height: p.size,
+            background: p.hue,
+            boxShadow: `0 0 ${p.size * 4}px ${p.hue}`,
+          }}
+          animate={{
+            y: [0, -60, 0],
+            opacity: [0, 0.9, 0],
+            scale: [0.5, 1.4, 0.5],
+          }}
+          transition={{
+            duration: p.duration,
+            repeat: Infinity,
+            delay: p.delay,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Staggered word-by-word headline reveal
+ * ───────────────────────────────────────────────────────────────────── */
+
+function StaggeredHeadline() {
+  const line1 = ["DAK", "OS,"];
+  const line2 = ["breathed", "into"];
+  const line3 = ["being."];
+
+  const Word = ({ word, delay, accent = false }: { word: string; delay: number; accent?: boolean }) => (
+    <motion.span
+      initial={{ opacity: 0, y: 30, rotateX: -90 }}
+      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+      transition={{ duration: 0.7, delay, ease: [0.215, 0.61, 0.355, 1] }}
+      className={`inline-block mr-[0.25em] ${accent ? "dak-text-gradient-animated" : ""}`}
+    >
+      {word}
+    </motion.span>
+  );
+
+  return (
+    <h1 className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6 font-bold tracking-tight">
+      <div>
+        {line1.map((w, i) => (
+          <Word key={w} word={w} delay={0.2 + i * 0.12} />
+        ))}
+      </div>
+      <div>
+        {line2.map((w, i) => (
+          <Word key={w} word={w} delay={0.5 + i * 0.12} accent={i === 0} />
+        ))}
+      </div>
+      <div>
+        {line3.map((w, i) => (
+          <Word key={w} word={w} delay={0.8 + i * 0.12} />
+        ))}
+      </div>
+    </h1>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Scroll indicator — bouncing chevron at the bottom of hero
+ * ───────────────────────────────────────────────────────────────────── */
+
+function ScrollIndicator() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 2, duration: 1 }}
+      className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/60"
+    >
+      <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <ChevronDown className="h-4 w-4" />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Breath Hero — CINEMATIC dark gradient with dramatic effects
  * ───────────────────────────────────────────────────────────────────── */
 
 function BreathHero({ onEnter }: { onEnter: () => void }) {
@@ -241,25 +355,47 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
   }, []);
 
   return (
-    <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-background dak-aurora">
-      {/* Soft sunbeam diagonals */}
+    <section
+      className="relative min-h-[92vh] flex items-center overflow-hidden"
+      style={{
+        background:
+          "radial-gradient(ellipse at 20% 30%, #1a0a0a 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, #2a0f05 0%, transparent 50%), linear-gradient(135deg, #0f0612 0%, #1a0a08 50%, #0a0406 100%)",
+      }}
+    >
+      {/* Strong sunbeam diagonals — high opacity for drama */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[15, 35, 55, 75].map((left, i) => (
+        {[10, 25, 40, 55, 70, 85].map((left, i) => (
           <motion.div
             key={i}
-            className="absolute top-0 h-[140%] w-24 origin-top"
+            className="absolute top-0 h-[140%] w-32 origin-top"
             style={{
               left: `${left}%`,
               background:
-                "linear-gradient(180deg, rgba(220, 38, 38, 0.0) 0%, rgba(234, 88, 12, 0.10) 50%, rgba(220, 38, 38, 0.0) 100%)",
+                "linear-gradient(180deg, rgba(255, 200, 100, 0.0) 0%, rgba(234, 88, 12, 0.35) 50%, rgba(220, 38, 38, 0.0) 100%)",
               transform: "rotate(18deg)",
+              filter: "blur(2px)",
             }}
-            initial={{ opacity: 0.4 }}
-            animate={{ opacity: [0.3, 0.7, 0.3] }}
-            transition={{ duration: 8, repeat: Infinity, delay: i * 0.8 }}
+            initial={{ opacity: 0.5 }}
+            animate={{ opacity: [0.3, 0.8, 0.3] }}
+            transition={{ duration: 6, repeat: Infinity, delay: i * 0.6 }}
           />
         ))}
       </div>
+
+      {/* Floating particles */}
+      <FloatingParticles count={24} />
+
+      {/* Aurora ambient sweep */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "conic-gradient(from 0deg at 50% 50%, rgba(220, 38, 38, 0.15), rgba(234, 88, 12, 0.15), rgba(245, 158, 11, 0.15), rgba(220, 38, 38, 0.15))",
+          filter: "blur(60px)",
+        }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+      />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
         {/* Text column */}
@@ -269,29 +405,18 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <Badge variant="outline" className="mb-5 border-primary/30 text-primary bg-primary/5">
-              <Leaf className="h-3 w-3 mr-1" /> Postal Intelligence OS
+            <Badge className="mb-5 bg-white/10 text-white border-white/20 backdrop-blur-sm">
+              <Sparkles className="h-3 w-3 mr-1 text-amber-300" /> Postal Intelligence OS · v1.0.0
             </Badge>
           </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6 font-bold tracking-tight"
-          >
-            DAK OS,
-            <br />
-            <span className="dak-text-gradient">breathed</span> into
-            <br />
-            being.
-          </motion.h1>
+          <StaggeredHeadline />
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-            className="text-lg md:text-xl leading-relaxed mb-8 max-w-md text-muted-foreground"
+            transition={{ duration: 0.6, delay: 1.1, ease: "easeOut" }}
+            className="text-lg md:text-xl leading-relaxed mb-8 max-w-md text-white/70"
             style={{ lineHeight: 1.6 }}
           >
             One intelligent operating system for India Post — Academy, Office, Business, Citizen, and DAK AI
@@ -301,65 +426,113 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
+            transition={{ duration: 0.6, delay: 1.3, ease: "easeOut" }}
             className="flex flex-wrap items-center gap-4"
           >
-            <Button
-              size="lg"
-              onClick={onEnter}
-              className="rounded-full px-7 dak-gradient text-white dak-glow-primary"
+            <motion.div
+              animate={{
+                boxShadow: [
+                  "0 0 20px -2px rgba(220, 38, 38, 0.4), 0 0 40px -8px rgba(234, 88, 12, 0.2)",
+                  "0 0 32px -2px rgba(220, 38, 38, 0.7), 0 0 64px -10px rgba(234, 88, 12, 0.4)",
+                  "0 0 20px -2px rgba(220, 38, 38, 0.4), 0 0 40px -8px rgba(234, 88, 12, 0.2)",
+                ],
+              }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              className="rounded-full"
             >
-              Enter DAK OS
-              <ArrowRight className="h-4 w-4 ml-2" />
-            </Button>
-            <a href="#modes" className="text-sm underline-offset-4 hover:underline text-primary">
-              Or explore the five modes →
+              <Button
+                size="lg"
+                onClick={onEnter}
+                className="rounded-full px-7 dak-gradient text-white border-0"
+              >
+                Enter DAK OS
+                <ArrowRight className="h-4 w-4 ml-2" />
+              </Button>
+            </motion.div>
+            <a
+              href="#modes"
+              className="text-sm underline-offset-4 hover:underline text-amber-300/80 hover:text-amber-300 transition-colors"
+            >
+              Or explore the six modes →
             </a>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="mt-12 flex items-center gap-3 text-xs text-muted-foreground"
+            transition={{ duration: 1, delay: 1.8 }}
+            className="mt-12 flex items-center gap-3 text-xs text-white/50"
           >
             <Wind className="h-3.5 w-3.5" />
             <span>Inhale · Exhale · Send</span>
             <span className="opacity-50">·</span>
-            <span>v1.0.0 · Built by Shankar Jadhav</span>
+            <span>Built by Shankar Jadhav</span>
           </motion.div>
         </div>
 
-        {/* Breathing visual — India Post emblem with concentric rings */}
+        {/* Breathing visual — India Post emblem with concentric pulsing rings */}
         <div className="relative h-[420px] md:h-[500px] flex items-center justify-center">
-          {[1, 0.7, 0.4].map((scale, i) => (
+          {/* Outer pulsing rings — much stronger */}
+          {[1.4, 1.1, 0.85, 0.6].map((scale, i) => (
             <motion.div
               key={i}
               className="absolute rounded-full"
               style={{
-                width: 320 * scale,
-                height: 320 * scale,
+                width: 360 * scale,
+                height: 360 * scale,
                 background:
                   i === 0
-                    ? "radial-gradient(circle, rgba(234, 88, 12, 0.25) 0%, rgba(245, 158, 11, 0.15) 70%, transparent 100%)"
+                    ? "radial-gradient(circle, rgba(234, 88, 12, 0.4) 0%, rgba(245, 158, 11, 0.25) 60%, transparent 100%)"
                     : i === 1
-                    ? "radial-gradient(circle, rgba(220, 38, 38, 0.18) 0%, transparent 70%)"
-                    : "radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, transparent 70%)",
-                filter: "blur(2px)",
+                    ? "radial-gradient(circle, rgba(220, 38, 38, 0.35) 0%, transparent 70%)"
+                    : i === 2
+                    ? "radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, transparent 70%)"
+                    : "radial-gradient(circle, rgba(251, 191, 36, 0.45) 0%, transparent 70%)",
+                filter: "blur(4px)",
               }}
               animate={{
-                scale: breathPhase === "in" ? [1, 1.15] : [1.15, 1],
-                opacity: breathPhase === "in" ? [0.5, 0.85] : [0.85, 0.5],
+                scale: breathPhase === "in" ? [1, 1.18] : [1.18, 1],
+                opacity: breathPhase === "in" ? [0.6, 1] : [1, 0.6],
               }}
-              transition={{ duration: 2, ease: "easeInOut" }}
+              transition={{ duration: 2, ease: "easeInOut", delay: i * 0.1 }}
             />
           ))}
 
-          {/* Center stamp — DAK OS emblem */}
+          {/* Rotating ring — like a halo */}
           <motion.div
-            className="relative z-10 w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center bg-card border-2 border-primary/30 dak-glow-primary"
+            className="absolute rounded-full border-2"
+            style={{
+              width: 280,
+              height: 280,
+              borderColor: "rgba(234, 88, 12, 0.3)",
+              borderTopColor: "rgba(234, 88, 12, 0.9)",
+              borderRightColor: "rgba(245, 158, 11, 0.6)",
+            }}
+            animate={{ rotate: 360 }}
+            transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+          />
+          <motion.div
+            className="absolute rounded-full border"
+            style={{
+              width: 340,
+              height: 340,
+              borderColor: "rgba(220, 38, 38, 0.15)",
+              borderBottomColor: "rgba(220, 38, 38, 0.5)",
+            }}
+            animate={{ rotate: -360 }}
+            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          />
+
+          {/* Center stamp — DAK OS emblem with pulsing glow */}
+          <motion.div
+            className="relative z-10 w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center"
+            style={{
+              background: "linear-gradient(135deg, #fdfcf8 0%, #fff7ed 100%)",
+              boxShadow:
+                "0 0 40px -4px rgba(234, 88, 12, 0.6), 0 0 80px -10px rgba(220, 38, 38, 0.4), inset 0 0 0 2px rgba(234, 88, 12, 0.4), inset 0 0 0 4px #fdfcf8, inset 0 0 0 5px rgba(220, 38, 38, 0.6)",
+            }}
             animate={{
-              scale: breathPhase === "in" ? [1, 1.04] : [1.04, 1],
+              scale: breathPhase === "in" ? [1, 1.06] : [1.06, 1],
             }}
             transition={{ duration: 2, ease: "easeInOut" }}
           >
@@ -376,12 +549,14 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 1, 0] }}
             transition={{ duration: 8, repeat: Infinity, delay: 1 }}
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 text-center text-xs italic text-muted-foreground"
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 text-center text-xs italic text-white/60"
           >
             "Intelligence, sent with intention."
           </motion.div>
         </div>
       </div>
+
+      <ScrollIndicator />
     </section>
   );
 }
@@ -422,10 +597,11 @@ function ModesSection() {
             return (
               <motion.div
                 key={m.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.08 }}
+                initial={{ opacity: 0, y: 60, scale: 0.9 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: i * 0.1, ease: [0.215, 0.61, 0.355, 1] }}
+                whileHover={{ y: -8, transition: { duration: 0.2 } }}
                 onHoverStart={() => setHoveredId(m.id)}
                 onHoverEnd={() => setHoveredId(null)}
                 className="group relative rounded-2xl p-8 cursor-pointer overflow-hidden border border-border bg-card dak-card-hover"
@@ -807,21 +983,21 @@ export default function DakOSLanding({ onNavigate }: { onNavigate?: (s: string) 
 
   return (
     <div className="bg-background text-foreground">
-      {/* Top bar — sticky, glassmorphism */}
-      <div className="sticky top-0 z-50 backdrop-blur-md px-6 py-3 flex items-center justify-between text-xs dak-glass border-b border-border">
+      {/* Top bar — sticky, glassmorphism with dark hero in mind */}
+      <div className="sticky top-0 z-50 backdrop-blur-md px-6 py-3 flex items-center justify-between text-xs bg-black/40 border-b border-white/10 dak-glass">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full flex items-center justify-center dak-gradient">
+          <div className="w-7 h-7 rounded-full flex items-center justify-center dak-gradient dak-glow-primary">
             <Mail className="h-3.5 w-3.5 text-white" />
           </div>
-          <span className="font-semibold tracking-wide text-foreground">DAK OS · Postal Intelligence</span>
-          <Badge variant="outline" className="ml-2 text-[9px] border-primary/30 text-primary hidden sm:inline-flex">
+          <span className="font-semibold tracking-wide text-white">DAK OS · Postal Intelligence</span>
+          <Badge className="ml-2 text-[9px] bg-white/10 text-white border-white/20 hidden sm:inline-flex">
             v1.0.0
           </Badge>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={() => setChimeEnabled((v) => !v)}
-            className="flex items-center gap-1.5 hover:opacity-70 transition-opacity text-muted-foreground"
+            className="flex items-center gap-1.5 hover:opacity-70 transition-opacity text-white/70"
             title={chimeEnabled ? "Chime on — one soft tone at first scroll" : "Chime off — click to enable"}
           >
             <Wind className="h-3 w-3" />
