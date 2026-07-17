@@ -162,159 +162,88 @@ export default function DashboardHome({ role, onNavigate }: Props) {
   const userName = profile?.label || "";
 
   // ============================================================
-  // MODE SELECTION VIEW (default home) — cinematic dark glass
+  // MODE SELECTION VIEW (default home)
   // ============================================================
   if (mode === "select") {
     return (
-      <div className="min-h-full flex flex-col">
+      <div className="min-h-full flex flex-col dak-dot-bg">
         <div className="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full px-4 py-6">
-          {/* Greeting — futuristic with animated gradient name */}
+          {/* Greeting — futuristic */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-6"
+            transition={{ duration: 0.4 }}
+            className="mb-5"
           >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"
-                style={{ boxShadow: "0 0 8px rgba(52, 211, 153, 0.8)" }} />
-              <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">System Online · v1.0.0</span>
-            </div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
-              {greeting}{userName && <span className="dak-text-gradient-animated">, {userName}</span>}
+            <h1 className="text-base font-bold tracking-tight">
+              {greeting}{userName && <span className="dak-text-gradient">, {userName}</span>}
             </h1>
-            <p className="text-sm text-white/55 mt-1">
+            <p className="text-sm text-muted-foreground mt-1">
               What would you like to do today?
             </p>
           </motion.div>
 
-          {/* Section label */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="flex items-center gap-3 mb-3"
-          >
-            <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">Choose your mission</span>
-            <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, rgba(234,88,12,0.3), transparent)" }} />
-          </motion.div>
-
-          {/* Mission selection — cinematic dark glass cards with glow */}
-          <div className="space-y-2">
+          {/* Mission selection — premium cards with glow */}
+          <div className="dak-stagger space-y-2">
             {MISSIONS.map((m, i) => {
               const Icon = m.icon;
               return (
                 <motion.button
                   key={m.id}
-                  initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ delay: 0.3 + i * 0.1, duration: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
-                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
                   onClick={() => setMode(m.id)}
-                  className="group w-full flex items-center gap-3 p-3 rounded-xl text-left relative overflow-hidden transition-all"
-                  style={{
-                    background: "rgba(110, 70, 52, 0.5)",
-                    backdropFilter: "blur(12px) saturate(180%)",
-                    WebkitBackdropFilter: "blur(12px) saturate(180%)",
-                    border: "1px solid rgba(234, 88, 12, 0.22)",
-                  }}
+                  className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left"
                 >
-                  {/* Hover gradient wash */}
-                  <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{ background: `linear-gradient(90deg, rgba(234, 88, 12, 0.15) 0%, rgba(220, 38, 38, 0.08) 50%, transparent 100%)` }} />
-                  {/* Glow border on hover */}
-                  <span className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                    style={{ boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.4), 0 0 24px -4px rgba(234, 88, 12, 0.3)" }} />
-
-                  {/* Icon — gradient with pulsing glow */}
-                  <motion.div
-                    className={`h-10 w-10 rounded-lg bg-gradient-to-br ${m.gradient} flex items-center justify-center flex-shrink-0 relative z-10`}
-                    style={{ boxShadow: "0 0 16px -2px rgba(234, 88, 12, 0.5)" }}
-                    animate={{
-                      boxShadow: [
-                        "0 0 16px -2px rgba(234, 88, 12, 0.4)",
-                        "0 0 24px -2px rgba(234, 88, 12, 0.7)",
-                        "0 0 16px -2px rgba(234, 88, 12, 0.4)",
-                      ],
-                    }}
-                    transition={{ duration: 3, repeat: Infinity, delay: i * 0.3, ease: "easeInOut" }}
-                  >
-                    <Icon className="h-5 w-5 text-white" />
-                  </motion.div>
+                  {/* Icon — gradient with glow */}
+                  <div className={`h-8 w-8 rounded-lg bg-gradient-to-br ${m.gradient} flex items-center justify-center flex-shrink-0 shadow-md dak-glow`}>
+                    <Icon className="h-4 w-4 text-white" />
+                  </div>
 
                   {/* Title + subtitle */}
-                  <div className="flex-1 min-w-0 relative z-10">
-                    <div className="font-semibold text-base text-white leading-tight">{m.title}</div>
-                    <div className="text-xs text-white/55 leading-tight mt-0.5">{m.subtitle}</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-semibold text-sm leading-tight">{m.title}</div>
+                    <div className="text-[11px] text-muted-foreground leading-tight">{m.subtitle}</div>
                   </div>
 
                   {/* Arrow */}
-                  <ArrowRight className="h-4 w-4 text-white/50 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all relative z-10" />
+                  <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
                 </motion.button>
               );
             })}
           </div>
 
           {/* Divider */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="my-4 flex items-center gap-3"
-          >
-            <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(234,88,12,0.3), transparent)" }} />
-            <span className="text-[10px] text-white/50 uppercase tracking-widest">Always On</span>
-            <div className="flex-1 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(234,88,12,0.3), transparent)" }} />
-          </motion.div>
+          <div className="my-3 flex items-center gap-3">
+            <div className="flex-1 h-px bg-border" />
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Always On</span>
+            <div className="flex-1 h-px bg-border" />
+          </div>
 
-          {/* DAK AI — universal bar with glowing emblem */}
+          {/* DAK AI — universal bar */}
           <motion.button
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.6 }}
-            whileHover={{ y: -4, transition: { duration: 0.2 } }}
+            transition={{ delay: 0.35 }}
             onClick={() => onNavigate("assistant")}
-            className="group w-full flex items-center gap-3 p-3 rounded-xl text-left relative overflow-hidden transition-all"
-            style={{
-              background: "linear-gradient(90deg, rgba(234, 88, 12, 0.2) 0%, rgba(220, 38, 38, 0.12) 50%, rgba(15, 8, 8, 0.4) 100%)",
-              backdropFilter: "blur(12px) saturate(180%)",
-              WebkitBackdropFilter: "blur(12px) saturate(180%)",
-              border: "1px solid rgba(234, 88, 12, 0.4)",
-              boxShadow: "0 0 24px -4px rgba(234, 88, 12, 0.3)",
-            }}
+            className="group w-full flex items-center gap-3 p-2.5 rounded-lg bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/30 hover:border-primary/60 transition-all text-left"
           >
-            {/* Pulsing glow border */}
-            <motion.span
-              className="absolute inset-0 rounded-xl pointer-events-none"
-              animate={{
-                boxShadow: [
-                  "inset 0 0 0 1px rgba(234, 88, 12, 0.3), 0 0 24px -4px rgba(234, 88, 12, 0.3)",
-                  "inset 0 0 0 1px rgba(234, 88, 12, 0.6), 0 0 40px -4px rgba(234, 88, 12, 0.5)",
-                  "inset 0 0 0 1px rgba(234, 88, 12, 0.3), 0 0 24px -4px rgba(234, 88, 12, 0.3)",
-                ],
-              }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <div className="h-10 w-10 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 relative z-10"
-              style={{ boxShadow: "0 0 20px -2px rgba(234, 88, 12, 0.7)" }}>
-              <Bot className="h-5 w-5 text-white" />
+            <div className="h-8 w-8 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
+              <Bot className="h-4 w-4 text-white" />
             </div>
-            <div className="flex-1 min-w-0 relative z-10">
-              <div className="font-semibold text-base text-white leading-tight">Ask DAK AI Anything</div>
-              <div className="text-xs text-white/65 leading-tight mt-0.5">Type your question — postal rules, exam prep, scheme advice</div>
+            <div className="flex-1 min-w-0">
+              <div className="font-semibold text-sm leading-tight">Ask DAK AI Anything</div>
+              <div className="text-[11px] text-muted-foreground leading-tight">Type your question — postal rules, exam prep, scheme advice</div>
             </div>
-            <ChevronRight className="h-5 w-5 text-amber-300 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all relative z-10" />
+            <ChevronRight className="h-4 w-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
           </motion.button>
 
           {/* Live notification ticker */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.1 }}
-            className="mt-4 flex items-center gap-2 text-[10px] text-white/50 overflow-hidden"
+            transition={{ delay: 0.5 }}
+            className="mt-3 flex items-center gap-2 text-[10px] text-muted-foreground overflow-hidden"
           >
-            <div className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"
-              style={{ boxShadow: "0 0 6px rgba(52, 211, 153, 0.8)" }} />
+            <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse flex-shrink-0" />
             <motion.div
               animate={{ x: [0, -200, -400, -600, 0] }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -322,9 +251,9 @@ export default function DashboardHome({ role, onNavigate }: Props) {
             >
               {notifications.slice(0, 5).map((n, i) => (
                 <span key={n.id} className="flex items-center gap-1">
-                  <span className="text-amber-400 font-semibold">●</span>
+                  <span className="text-primary font-semibold">●</span>
                   {n.title}
-                  {i < 4 && <span className="text-white/30">·</span>}
+                  {i < 4 && <span className="text-border">·</span>}
                 </span>
               ))}
             </motion.div>
@@ -335,65 +264,51 @@ export default function DashboardHome({ role, onNavigate }: Props) {
   }
 
   // ============================================================
-  // ACTIVE MODE VIEW (after selecting a mission) — cinematic
+  // ACTIVE MODE VIEW (after selecting a mission)
   // ============================================================
   const menu = MODE_MENUS[mode];
   const modeLabel = MODE_LABELS[mode];
 
   return (
-    <div className="min-h-full max-w-3xl mx-auto px-4 py-4">
+    <div className="min-h-full max-w-3xl mx-auto px-4 py-3">
       {/* Mode header with back button */}
       <motion.div
         initial={{ opacity: 0, y: -5 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-2 mb-4"
+        className="flex items-center gap-2 mb-3"
       >
         <button
           onClick={() => setMode("select")}
-          className="text-xs text-white/65 hover:text-white transition-colors flex items-center gap-1"
+          className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
         >
           ← Back
         </button>
-        <Badge className="text-[10px] py-0.5 border border-amber-500/40 bg-amber-500/10 text-amber-300">
+        <Badge variant="outline" className="text-[10px] py-0 border-primary/40 text-primary">
           {modeLabel.emoji} {modeLabel.label}
         </Badge>
       </motion.div>
 
-      {/* Mode menu — vertical rows with gradient icon tiles */}
-      <div className="space-y-2">
+      {/* Mode menu — vertical rows */}
+      <div className="space-y-1.5">
         {menu.map((item, i) => {
           const Icon = item.icon;
           return (
             <motion.button
               key={item.label}
-              initial={{ opacity: 0, x: -20, scale: 0.98 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ delay: i * 0.06, duration: 0.5, ease: [0.215, 0.61, 0.355, 1] }}
-              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.04 }}
               onClick={() => onNavigate(item.section)}
-              className="group w-full flex items-center gap-3 p-3 rounded-lg text-left relative overflow-hidden transition-all"
-              style={{
-                background: "rgba(110, 70, 52, 0.5)",
-                backdropFilter: "blur(12px) saturate(180%)",
-                WebkitBackdropFilter: "blur(12px) saturate(180%)",
-                border: "1px solid rgba(234, 88, 12, 0.2)",
-              }}
+              className="group w-full flex items-center gap-2.5 p-2 rounded-md border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all text-left"
             >
-              {/* Hover gradient wash */}
-              <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ background: "linear-gradient(90deg, rgba(234, 88, 12, 0.12) 0%, transparent 100%)" }} />
-              <span className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                style={{ boxShadow: "inset 0 0 0 1px rgba(234, 88, 12, 0.35)" }} />
-
-              <div className="h-8 w-8 rounded-md flex items-center justify-center flex-shrink-0 relative z-10"
-                style={{ background: "linear-gradient(135deg, rgba(234, 88, 12, 0.25), rgba(220, 38, 38, 0.15))", border: "1px solid rgba(234, 88, 12, 0.3)" }}>
-                <Icon className="h-4 w-4 text-amber-300" />
+              <div className="h-6 w-6 rounded bg-muted/60 flex items-center justify-center flex-shrink-0">
+                <Icon className="h-3 w-3 text-foreground/70" />
               </div>
-              <div className="flex-1 min-w-0 relative z-10">
-                <div className="font-semibold text-sm text-white leading-tight">{item.label}</div>
-                <div className="text-[11px] text-white/55 leading-tight mt-0.5">{item.description}</div>
+              <div className="flex-1 min-w-0">
+                <div className="font-semibold text-xs leading-tight">{item.label}</div>
+                <div className="text-[10px] text-muted-foreground leading-tight">{item.description}</div>
               </div>
-              <ChevronRight className="h-4 w-4 text-white/50 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all relative z-10" />
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
             </motion.button>
           );
         })}
@@ -401,40 +316,20 @@ export default function DashboardHome({ role, onNavigate }: Props) {
 
       {/* DAK AI still visible at bottom — universal */}
       <motion.button
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.6 }}
-        whileHover={{ y: -3, transition: { duration: 0.2 } }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
         onClick={() => onNavigate("assistant")}
-        className="group mt-4 w-full flex items-center gap-3 p-3 rounded-xl text-left relative overflow-hidden transition-all"
-        style={{
-          background: "linear-gradient(90deg, rgba(234, 88, 12, 0.2) 0%, rgba(220, 38, 38, 0.12) 50%, rgba(15, 8, 8, 0.4) 100%)",
-          backdropFilter: "blur(12px) saturate(180%)",
-          WebkitBackdropFilter: "blur(12px) saturate(180%)",
-          border: "1px solid rgba(234, 88, 12, 0.4)",
-          boxShadow: "0 0 24px -4px rgba(234, 88, 12, 0.3)",
-        }}
+        className="group mt-4 w-full flex items-center gap-3 p-2.5 rounded-lg bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/30 hover:border-primary/60 transition-all text-left"
       >
-        <motion.span
-          className="absolute inset-0 rounded-xl pointer-events-none"
-          animate={{
-            boxShadow: [
-              "inset 0 0 0 1px rgba(234, 88, 12, 0.3), 0 0 24px -4px rgba(234, 88, 12, 0.3)",
-              "inset 0 0 0 1px rgba(234, 88, 12, 0.6), 0 0 40px -4px rgba(234, 88, 12, 0.5)",
-              "inset 0 0 0 1px rgba(234, 88, 12, 0.3), 0 0 24px -4px rgba(234, 88, 12, 0.3)",
-            ],
-          }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <div className="h-10 w-10 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 relative z-10"
-          style={{ boxShadow: "0 0 20px -2px rgba(234, 88, 12, 0.7)" }}>
-          <Bot className="h-5 w-5 text-white" />
+        <div className="h-8 w-8 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
+          <Bot className="h-4 w-4 text-white" />
         </div>
-        <div className="flex-1 min-w-0 relative z-10">
-          <div className="font-semibold text-base text-white leading-tight">Ask DAK AI Anything</div>
-          <div className="text-xs text-white/65 leading-tight mt-0.5">Available in all modes — ask anything, anytime</div>
+        <div className="flex-1 min-w-0">
+          <div className="font-semibold text-sm leading-tight">Ask DAK AI Anything</div>
+          <div className="text-[11px] text-muted-foreground leading-tight">Available in all modes — ask anything, anytime</div>
         </div>
-        <ChevronRight className="h-5 w-5 text-amber-300 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all relative z-10" />
+        <ChevronRight className="h-4 w-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
       </motion.button>
     </div>
   );
