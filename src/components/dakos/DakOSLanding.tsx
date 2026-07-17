@@ -470,16 +470,16 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
           </motion.div>
         </div>
 
-        {/* Postal Stamp Visual — rectangular perforated stamp with radiating signal beams */}
+        {/* India Post Date Stamp Visual — circular rubber stamp with arced text */}
         <div className="relative h-[420px] md:h-[500px] flex items-center justify-center">
-          {/* Radiating signal beams — short RF transmission from the small stamp */}
+          {/* Radiating signal beams — short RF transmission from the stamp */}
           <div className="absolute inset-0 pointer-events-none">
             {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
               <motion.div
                 key={i}
                 className="absolute top-1/2 left-1/2 origin-left"
                 style={{
-                  width: "30%",
+                  width: "28%",
                   height: "1px",
                   background: `linear-gradient(90deg, rgba(234, 88, 12, 0.5) 0%, rgba(245, 158, 11, 0.15) 40%, transparent 100%)`,
                   transform: `rotate(${angle}deg)`,
@@ -499,28 +499,28 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
             ))}
           </div>
 
-          {/* Glow halo behind stamp — small soft rectangular blur */}
+          {/* Glow halo behind stamp — circular soft blur */}
           <motion.div
-            className="absolute"
+            className="absolute rounded-full"
             style={{
-              width: 160,
-              height: 190,
-              background: "radial-gradient(ellipse at center, rgba(234, 88, 12, 0.25) 0%, rgba(220, 38, 38, 0.15) 40%, transparent 70%)",
+              width: 180,
+              height: 180,
+              background: "radial-gradient(circle at center, rgba(234, 88, 12, 0.28) 0%, rgba(220, 38, 38, 0.16) 45%, transparent 70%)",
               filter: "blur(16px)",
             }}
             animate={{
               opacity: breathPhase === "in" ? [0.6, 1] : [1, 0.6],
-              scale: breathPhase === "in" ? [1, 1.05] : [1.05, 1],
+              scale: breathPhase === "in" ? [1, 1.08] : [1.08, 1],
             }}
             transition={{ duration: 2, ease: "easeInOut" }}
           />
 
-          {/* The Postage Stamp — small perforated rectangular design (postal stamp size) */}
+          {/* The India Post Date Stamp — circular rubber stamp design (small) */}
           <motion.div
             className="relative z-10"
             animate={{
               y: breathPhase === "in" ? [0, -6] : [-6, 0],
-              rotate: breathPhase === "in" ? [-1, 1] : [1, -1],
+              rotate: breathPhase === "in" ? [-2, 2] : [2, -2],
             }}
             transition={{ duration: 2, ease: "easeInOut" }}
             style={{
@@ -528,175 +528,139 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
             }}
           >
             <svg
-              width="120"
-              height="145"
-              viewBox="0 0 240 290"
+              width="140"
+              height="140"
+              viewBox="0 0 200 200"
               className="max-w-full h-auto"
             >
               <defs>
-                {/* Perforated edge mask — creates the stamp's jagged border */}
-                <mask id="stampMask">
-                  <rect width="240" height="290" fill="black" />
-                  <rect x="12" y="12" width="216" height="266" rx="4" fill="white" />
-                </mask>
-                <linearGradient id="stampGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#fdfcf8" />
-                  <stop offset="50%" stopColor="#fff7ed" />
-                  <stop offset="100%" stopColor="#fed7aa" />
-                </linearGradient>
-                <linearGradient id="stampBorderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                {/* Arc paths for circular text — top arc (L-to-R via top) and bottom arc (L-to-R via bottom) */}
+                <path id="topArc" d="M 32,100 A 68,68 0 0,1 168,100" fill="none" />
+                <path id="bottomArc" d="M 32,100 A 68,68 0 0,0 168,100" fill="none" />
+                <linearGradient id="dateStampInk" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#dc2626" />
                   <stop offset="50%" stopColor="#ea580c" />
-                  <stop offset="100%" stopColor="#f59e0b" />
+                  <stop offset="100%" stopColor="#9a3412" />
                 </linearGradient>
-                <filter id="innerGlow">
-                  <feGaussianBlur stdDeviation="2" />
+                {/* Subtle ink texture — slight noise via turbulence */}
+                <filter id="inkTexture" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
+                  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0" />
+                  <feComposite in2="SourceGraphic" operator="in" />
+                  <feMerge>
+                    <feMergeNode in="SourceGraphic" />
+                    <feMergeNode />
+                  </feMerge>
                 </filter>
               </defs>
 
-              {/* Stamp body with perforated edges — using zigzag path */}
-              <path
-                d={`
-                  M 18 6
-                  ${Array.from({ length: 11 }, (_, i) => {
-                    const x = 18 + i * 20.4;
-                    return `L ${x + 5} 0 L ${x + 15} 6`;
-                  }).join(" ")}
-                  L 234 18
-                  ${Array.from({ length: 13 }, (_, i) => {
-                    const y = 18 + i * 20.4;
-                    return `L 240 ${y + 5} L 234 ${y + 15}`;
-                  }).join(" ")}
-                  L 222 284
-                  ${Array.from({ length: 11 }, (_, i) => {
-                    const x = 222 - i * 20.4;
-                    return `L ${x - 5} 290 L ${x - 15} 284`;
-                  }).join(" ")}
-                  L 6 272
-                  ${Array.from({ length: 13 }, (_, i) => {
-                    const y = 272 - i * 20.4;
-                    return `L 0 ${y - 5} L 6 ${y - 15}`;
-                  }).join(" ")}
-                  Z
-                `}
-                fill="url(#stampGradient)"
-                stroke="url(#stampBorderGradient)"
-                strokeWidth="2.5"
-              />
+              {/* Outer ring — bold */}
+              <circle cx="100" cy="100" r="92" fill="none" stroke="url(#dateStampInk)" strokeWidth="3.5" />
+              {/* Inner ring — thin, creates the classic double-ring date stamp look */}
+              <circle cx="100" cy="100" r="85" fill="none" stroke="url(#dateStampInk)" strokeWidth="1.2" opacity="0.7" />
 
-              {/* Inner border frame */}
-              <rect
-                x="22"
-                y="22"
-                width="196"
-                height="246"
-                rx="2"
-                fill="none"
-                stroke="url(#stampBorderGradient)"
-                strokeWidth="1.5"
-                strokeDasharray="3 2"
-                opacity="0.6"
-              />
-
-              {/* Top denomination bar */}
-              <rect x="22" y="22" width="196" height="28" fill="url(#stampBorderGradient)" />
+              {/* Top arc text: INDIA POST (arced across the top) */}
               <text
-                x="120"
-                y="40"
-                textAnchor="middle"
-                fontSize="11"
-                fontWeight="700"
-                fill="#fdfcf8"
-                letterSpacing="2"
+                fontSize="14"
+                fontWeight="800"
+                fill="#1f2937"
+                letterSpacing="3.5"
                 fontFamily="Inter, system-ui, sans-serif"
               >
-                INDIA POST
+                <textPath href="#topArc" startOffset="50%" textAnchor="middle">INDIA POST</textPath>
               </text>
 
-              {/* Center emblem — Mail icon in a diamond frame (not circle) */}
-              <g transform="translate(120, 130)">
-                {/* Diamond frame */}
-                <path
-                  d="M 0 -45 L 45 0 L 0 45 L -45 0 Z"
-                  fill="none"
-                  stroke="url(#stampBorderGradient)"
-                  strokeWidth="2.5"
-                />
-                <path
-                  d="M 0 -38 L 38 0 L 0 38 L -38 0 Z"
-                  fill="rgba(234, 88, 12, 0.08)"
-                  stroke="#ea580c"
-                  strokeWidth="1"
-                  opacity="0.5"
-                />
-                {/* Mail icon */}
-                <g transform="translate(-18, -12)">
-                  <rect x="0" y="0" width="36" height="24" rx="2" fill="url(#stampBorderGradient)" />
-                  <path d="M 0 2 L 18 14 L 36 2" fill="none" stroke="#fdfcf8" strokeWidth="2" />
-                </g>
-              </g>
+              {/* Star separators at 9 o'clock and 3 o'clock (classic date stamp dividers) */}
+              <text x="34" y="106" textAnchor="middle" fontSize="13" fill="#1f2937" fontWeight="700">★</text>
+              <text x="166" y="106" textAnchor="middle" fontSize="13" fill="#1f2937" fontWeight="700">★</text>
 
-              {/* DAK OS text */}
+              {/* Bottom arc text: भारतीय डाक (arced across the bottom) */}
               <text
-                x="120"
-                y="205"
+                fontSize="11"
+                fontWeight="700"
+                fill="#1f2937"
+                letterSpacing="2.5"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                <textPath href="#bottomArc" startOffset="50%" textAnchor="middle">भारतीय डाक</textPath>
+              </text>
+
+              {/* Center top: DAK OS label */}
+              <text
+                x="100"
+                y="82"
                 textAnchor="middle"
-                fontSize="20"
-                fontWeight="800"
-                fill="#dc2626"
-                letterSpacing="3"
+                fontSize="10"
+                fontWeight="700"
+                fill="#9a3412"
+                letterSpacing="2"
                 fontFamily="Inter, system-ui, sans-serif"
               >
                 DAK OS
               </text>
 
-              {/* Hindi subtitle */}
-              <text
-                x="120"
-                y="223"
-                textAnchor="middle"
-                fontSize="11"
-                fill="#9a3412"
-                letterSpacing="2"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                भारतीय डाक
-              </text>
+              {/* Upper divider line */}
+              <line x1="58" y1="89" x2="142" y2="89" stroke="#9a3412" strokeWidth="0.6" opacity="0.6" />
 
-              {/* Bottom denomination */}
-              <rect x="22" y="240" width="196" height="28" fill="url(#stampBorderGradient)" />
+              {/* Center: Date (day month) — large bold, the focal point of a date stamp */}
               <text
-                x="120"
-                y="258"
+                x="100"
+                y="110"
                 textAnchor="middle"
-                fontSize="13"
-                fontWeight="700"
-                fill="#fdfcf8"
+                fontSize="20"
+                fontWeight="900"
+                fill="#dc2626"
                 letterSpacing="1"
                 fontFamily="Inter, system-ui, sans-serif"
               >
-                ₹ INTELLIGENCE · 2026
+                18 JUL
               </text>
 
-              {/* Decorative corner stars (non-circular) */}
-              {[
-                { x: 30, y: 30 },
-                { x: 210, y: 30 },
-                { x: 30, y: 260 },
-                { x: 210, y: 260 },
-              ].map((pos, i) => (
-                <text
-                  key={i}
-                  x={pos.x}
-                  y={pos.y}
-                  textAnchor="middle"
-                  fontSize="8"
-                  fill="#fdfcf8"
-                  opacity="0.8"
-                >
-                  ✦
-                </text>
-              ))}
+              {/* Center: Year */}
+              <text
+                x="100"
+                y="126"
+                textAnchor="middle"
+                fontSize="13"
+                fontWeight="700"
+                fill="#dc2626"
+                letterSpacing="3"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                2026
+              </text>
+
+              {/* Lower divider line */}
+              <line x1="58" y1="133" x2="142" y2="133" stroke="#9a3412" strokeWidth="0.6" opacity="0.6" />
+
+              {/* Center bottom: location/quality label */}
+              <text
+                x="100"
+                y="146"
+                textAnchor="middle"
+                fontSize="8"
+                fontWeight="700"
+                fill="#9a3412"
+                letterSpacing="1.5"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                INTELLIGENCE
+              </text>
+
+              {/* Center bottom small: hindi tagline */}
+              <text
+                x="100"
+                y="158"
+                textAnchor="middle"
+                fontSize="7"
+                fontWeight="600"
+                fill="#9a3412"
+                letterSpacing="1"
+                fontFamily="Inter, system-ui, sans-serif"
+                opacity="0.8"
+              >
+                डाक अनुभव
+              </text>
             </svg>
           </motion.div>
 
