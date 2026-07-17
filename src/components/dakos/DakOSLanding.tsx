@@ -359,7 +359,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
       className="relative min-h-[92vh] flex items-center overflow-hidden"
       style={{
         background:
-          "radial-gradient(ellipse at 20% 30%, #3a1a14 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, #4a2010 0%, transparent 50%), linear-gradient(135deg, #1f1208 0%, #2a1a0e 50%, #1a0e06 100%)",
+          "radial-gradient(ellipse at 20% 30%, #5a2a1e 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, #6a3018 0%, transparent 50%), linear-gradient(135deg, #2e1a0e 0%, #3e2414 50%, #2a1606 100%)",
       }}
     >
       {/* Strong sunbeam diagonals — high opacity for drama */}

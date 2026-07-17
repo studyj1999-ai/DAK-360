@@ -199,7 +199,7 @@ export default function Home() {
       className="flex h-screen overflow-hidden relative"
       style={{
         background:
-          "radial-gradient(ellipse at 15% 20%, rgba(120, 60, 30, 0.45) 0%, transparent 50%), radial-gradient(ellipse at 85% 80%, rgba(140, 70, 35, 0.4) 0%, transparent 50%), linear-gradient(135deg, #2a1a14 0%, #3a241a 50%, #2e1c16 100%)",
+          "radial-gradient(ellipse at 15% 20%, rgba(180, 90, 45, 0.4) 0%, transparent 50%), radial-gradient(ellipse at 85% 80%, rgba(200, 100, 50, 0.35) 0%, transparent 50%), linear-gradient(135deg, #4a2e22 0%, #5a3a2a 50%, #422a20 100%)",
       }}
     >
       {/* Ambient aurora sweep — slow rotating conic gradient */}
@@ -255,7 +255,7 @@ export default function Home() {
         mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       }`}
       style={{
-        background: "rgba(58, 36, 26, 0.75)",
+        background: "rgba(90, 58, 42, 0.7)",
         backdropFilter: "blur(20px) saturate(180%)",
         WebkitBackdropFilter: "blur(20px) saturate(180%)",
         borderRight: "1px solid rgba(234, 88, 12, 0.22)",
@@ -385,7 +385,7 @@ export default function Home() {
         <header
           className="h-12 flex items-center justify-between px-4 flex-shrink-0 relative"
           style={{
-            background: "rgba(58, 36, 26, 0.7)",
+            background: "rgba(90, 58, 42, 0.65)",
             backdropFilter: "blur(16px) saturate(180%)",
             WebkitBackdropFilter: "blur(16px) saturate(180%)",
             borderBottom: "1px solid rgba(234, 88, 12, 0.22)",
@@ -427,7 +427,7 @@ export default function Home() {
                       exit={{ opacity: 0, y: -8 }}
                       className="fixed right-2 left-2 top-14 md:left-auto md:right-4 md:w-96 max-w-[calc(100vw-1rem)] rounded-xl z-[201] overflow-hidden"
                       style={{
-                        background: "rgba(58, 36, 26, 0.96)",
+                        background: "rgba(90, 58, 42, 0.93)",
                         backdropFilter: "blur(20px) saturate(180%)",
                         WebkitBackdropFilter: "blur(20px) saturate(180%)",
                         border: "1px solid rgba(234, 88, 12, 0.35)",

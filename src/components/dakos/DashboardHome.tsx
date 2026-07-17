@@ -213,7 +213,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
                   onClick={() => setMode(m.id)}
                   className="group w-full flex items-center gap-3 p-3 rounded-xl text-left relative overflow-hidden transition-all"
                   style={{
-                    background: "rgba(75, 48, 36, 0.55)",
+                    background: "rgba(110, 70, 52, 0.5)",
                     backdropFilter: "blur(12px) saturate(180%)",
                     WebkitBackdropFilter: "blur(12px) saturate(180%)",
                     border: "1px solid rgba(234, 88, 12, 0.22)",
@@ -373,7 +373,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               onClick={() => onNavigate(item.section)}
               className="group w-full flex items-center gap-3 p-3 rounded-lg text-left relative overflow-hidden transition-all"
               style={{
-                background: "rgba(75, 48, 36, 0.55)",
+                background: "rgba(110, 70, 52, 0.5)",
                 backdropFilter: "blur(12px) saturate(180%)",
                 WebkitBackdropFilter: "blur(12px) saturate(180%)",
                 border: "1px solid rgba(234, 88, 12, 0.2)",
