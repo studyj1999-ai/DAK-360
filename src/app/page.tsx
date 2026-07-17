@@ -52,6 +52,7 @@ import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
 import CalculusLab from "@/components/dakos/CalculusLab";
 import BoutiqueLanding from "@/components/dakos/BoutiqueLanding";
+import DakOSLanding from "@/components/dakos/DakOSLanding";
 
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
@@ -60,7 +61,7 @@ export type SectionId =
   | "calendar"
   | "settings" | "github" | "admin"
   | "academy" | "office" | "business" | "citizen" | "developer"
-  | "calculus" | "boutique";
+  | "calculus" | "boutique" | "landing";
 
 interface NavItem {
   id: SectionId;
@@ -96,7 +97,7 @@ function loadRole(): UserRole {
 }
 
 export default function Home() {
-  const [activeSection, setActiveSection] = useState<SectionId>("dashboard");
+  const [activeSection, setActiveSection] = useState<SectionId>("landing");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [role, setRole] = useState<UserRole>("ASPIRANT");
@@ -172,7 +173,7 @@ export default function Home() {
   const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK OS";
 
   // ── Full-page sections render without the sidebar/header chrome ──
-  const isFullScreen = activeSection === "calculus" || activeSection === "boutique";
+  const isFullScreen = activeSection === "calculus" || activeSection === "boutique" || activeSection === "landing";
   if (isFullScreen) {
     return (
       <div className="h-screen overflow-y-auto dak-scroll">
@@ -184,6 +185,7 @@ export default function Home() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
+            {activeSection === "landing" && <DakOSLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
             {activeSection === "calculus" && <CalculusLab onNavigate={(s) => navigateTo(s as SectionId)} />}
             {activeSection === "boutique" && <BoutiqueLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
           </motion.div>
