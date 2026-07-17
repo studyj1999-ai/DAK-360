@@ -5,6 +5,13 @@ import {
   type ChatMessage,
 } from "@/lib/ai-fallback";
 import {
+  lookupPincode,
+  lookupPostOfficeByName,
+  getWeatherByPlace,
+  getUpcomingIndianHolidays,
+  lookupIFSC,
+} from "@/lib/external-apis";
+import {
   pyqBank,
   studyNotes,
   searchKnowledgeBase,
@@ -294,6 +301,107 @@ export async function POST(req: NextRequest) {
       console.log("[DAK Tutor] Knowledge memory not available, using Exam Knowledge Bank + system prompt only");
     }
 
+    // ─── RAG Layer 2.5: Live external API tools (pincode, weather, holidays, IFSC) ───
+    // Detects pincode/weather/holiday/IFSC queries and fetches real-time data
+    // from free external APIs (no API key needed). Injects into AI context.
+    let externalApiContext = "";
+    let externalApiSources: string[] = [];
+    try {
+      const lowerMsg = message.toLowerCase();
+
+      // Pincode lookup — detect 6-digit numbers or "pincode" keywords
+      const pinMatch = message.match(/\b(\d{6})\b/);
+      const pinKeyword = /pin\s*code|pincode|post office|postal code|find office/i.test(message);
+      if (pinMatch) {
+        const pinResult = await lookupPincode(pinMatch[1]);
+        if (pinResult.postOffices.length > 0) {
+          externalApiContext += `\n\n=== LIVE PINCODE LOOKUP (India Post API) ===\n`;
+          externalApiContext += `PIN ${pinMatch[1]} has ${pinResult.postOffices.length} post office(s):\n`;
+          pinResult.postOffices.slice(0, 5).forEach((po, i) => {
+            externalApiContext += `${i + 1}. ${po.name} (${po.branchType}) — ${po.district}, ${po.state}\n`;
+            externalApiContext += `   Division: ${po.division} · Region: ${po.region} · Circle: ${po.circle}\n`;
+            externalApiContext += `   Delivery: ${po.deliveryStatus}\n`;
+          });
+          externalApiContext += `=== END PINCODE LOOKUP ===\n`;
+          externalApiSources.push(`Live PIN lookup: ${pinResult.postOffices.length} offices for ${pinMatch[1]}`);
+        }
+      } else if (pinKeyword) {
+        // Extract post office name from the query
+        const nameMatch = message.match(/(?:post office|pincode|pin code|postal code|find)\s+(?:for|of|named|called)?\s*([a-zA-Z\s]{3,40})/i);
+        if (nameMatch && nameMatch[1]) {
+          const poResult = await lookupPostOfficeByName(nameMatch[1].trim());
+          if (poResult.postOffices.length > 0) {
+            externalApiContext += `\n\n=== LIVE POST OFFICE LOOKUP (India Post API) ===\n`;
+            externalApiContext += `Found ${poResult.postOffices.length} post office(s) matching "${nameMatch[1].trim()}":\n`;
+            poResult.postOffices.slice(0, 5).forEach((po, i) => {
+              externalApiContext += `${i + 1}. ${po.name} — PIN ${po.pincode} — ${po.district}, ${po.state}\n`;
+            });
+            externalApiContext += `=== END POST OFFICE LOOKUP ===\n`;
+            externalApiSources.push(`Live PO lookup: ${poResult.postOffices.length} matches for "${nameMatch[1].trim()}"`);
+          }
+        }
+      }
+
+      // Weather lookup — detect "weather" + place
+      if (/weather|temperature|forecast|climate|rains? in|how hot|how cold/i.test(message)) {
+        // Extract place name
+        const weatherPlaceMatch = message.match(/(?:weather|temperature|forecast|climate|rains? in|how hot|how cold)\s+(?:in|at|for|of)?\s*([a-zA-Z\s]{3,40})/i);
+        if (weatherPlaceMatch && weatherPlaceMatch[1]) {
+          const place = weatherPlaceMatch[1].trim();
+          const { weather, location } = await getWeatherByPlace(place);
+          if (weather) {
+            externalApiContext += `\n\n=== LIVE WEATHER (Open-Meteo) ===\n`;
+            externalApiContext += `Location: ${location?.displayName || place}\n`;
+            externalApiContext += `Coordinates: ${weather.latitude.toFixed(4)}, ${weather.longitude.toFixed(4)}\n`;
+            externalApiContext += `Temperature: ${weather.temperature.toFixed(1)}°C (feels like ${weather.apparentTemperature.toFixed(1)}°C)\n`;
+            externalApiContext += `Condition: ${weather.weatherDescription}\n`;
+            externalApiContext += `Humidity: ${weather.humidity}% · Wind: ${weather.windSpeed.toFixed(1)} km/h · Cloud: ${weather.cloudCover}%\n`;
+            externalApiContext += `UV Index: ${weather.uvIndex} · Pressure: ${weather.pressure} hPa\n`;
+            if (weather.daily) {
+              externalApiContext += `Today: H ${weather.daily.maxTemp?.toFixed(1)}°C · L ${weather.daily.minTemp?.toFixed(1)}°C\n`;
+              externalApiContext += `Sunrise: ${weather.daily.sunrise ? new Date(weather.daily.sunrise).toLocaleTimeString("en-IN") : "—"} · Sunset: ${weather.daily.sunset ? new Date(weather.daily.sunset).toLocaleTimeString("en-IN") : "—"}\n`;
+            }
+            externalApiContext += `=== END WEATHER ===\n`;
+            externalApiSources.push(`Live weather: ${place} (${weather.temperature.toFixed(1)}°C)`);
+          }
+        }
+      }
+
+      // Indian holidays — detect "holiday" keyword
+      if (/holiday|public holiday|gazetted|bank holiday|next holiday|festival/i.test(message)) {
+        const holidays = await getUpcomingIndianHolidays(5);
+        if (holidays.length > 0) {
+          externalApiContext += `\n\n=== UPCOMING INDIAN PUBLIC HOLIDAYS (Nager.Date API) ===\n`;
+          holidays.forEach((h, i) => {
+            const date = new Date(h.date).toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+            externalApiContext += `${i + 1}. ${h.localName} (${h.name}) — ${date}\n`;
+          });
+          externalApiContext += `=== END HOLIDAYS ===\n`;
+          externalApiSources.push(`Live holidays: ${holidays.length} upcoming`);
+        }
+      }
+
+      // IFSC lookup — detect IFSC pattern (AAAA0XXXXXX)
+      const ifscMatch = message.match(/\b([A-Z]{4}0[A-Z0-9]{6})\b/);
+      if (ifscMatch) {
+        const bankDetails = await lookupIFSC(ifscMatch[1]);
+        if (bankDetails) {
+          externalApiContext += `\n\n=== LIVE IFSC LOOKUP (Razorpay API) ===\n`;
+          externalApiContext += `IFSC: ${bankDetails.ifsc}\n`;
+          externalApiContext += `Bank: ${bankDetails.bank}\n`;
+          externalApiContext += `Branch: ${bankDetails.branch}\n`;
+          externalApiContext += `Address: ${bankDetails.address}\n`;
+          externalApiContext += `City: ${bankDetails.city} · District: ${bankDetails.district} · State: ${bankDetails.state}\n`;
+          externalApiContext += `MICR: ${bankDetails.micr || "N/A"}\n`;
+          externalApiContext += `Services: NEFT ${bankDetails.neft ? "✓" : "✗"} · RTGS ${bankDetails.rtgs ? "✓" : "✗"} · IMPS ${bankDetails.imps ? "✓" : "✗"} · UPI ${bankDetails.upi ? "✓" : "✗"}\n`;
+          externalApiContext += `=== END IFSC ===\n`;
+          externalApiSources.push(`Live IFSC: ${bankDetails.bank} - ${bankDetails.branch}`);
+        }
+      }
+    } catch (e) {
+      console.log("[DAK AI] External API tools failed:", e instanceof Error ? e.message : "unknown");
+    }
+
     // ─── RAG Layer 3: Live India Post web search (real-time internet data) ───
     // Fetches current India Post news, circulars, rate changes, recruitment updates
     // from the live web. Supplements the static knowledge layer with real-time data.
@@ -309,7 +417,7 @@ export async function POST(req: NextRequest) {
       console.log("[DAK AI] Live web search failed:", e instanceof Error ? e.message : "unknown");
     }
 
-    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources, ...liveWebSources];
+    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources, ...externalApiSources, ...liveWebSources];
 
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
@@ -317,6 +425,7 @@ export async function POST(req: NextRequest) {
       (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK OS Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
       (knowledgeBankContext ? `\n\nYou also have context from the DAK OS Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
       (memoryContext ? `\n\nAdditional backend knowledge memory (use as supplementary context):${memoryContext}` : "") +
+      (externalApiContext ? `\n\nYou also have LIVE EXTERNAL API RESULTS — real-time data fetched from free public APIs. Use this for: pincode/post office lookups (India Post API), weather (Open-Meteo), Indian public holidays (Nager.Date), and IFSC bank code lookup (Razorpay). Present this data directly to the user in a clean format:${externalApiContext}` : "") +
       (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this for current information (latest circulars, news, rate changes, recruitment updates, current interest rates) that may not be in the static knowledge layer. Cite URLs when referencing live data:${liveWebContext}` : "") +
       (allSources.length > 0 ? `\n\nAVAILABLE SOURCES for citation: ${allSources.join(" | ")}` : "");
 
@@ -398,6 +507,7 @@ export async function POST(req: NextRequest) {
         pyqs: kbResults.pyqs.length,
       },
       liveWebHits: liveWebSources.length,
+      externalApiHits: externalApiSources.length,
     });
   } catch (error) {
     console.error("[DAK Tutor API] Error:", error);

@@ -39,6 +39,7 @@ interface Message {
     pyqs: number;
   };
   liveWebHits?: number;
+  externalApiHits?: number;
   memorySources?: string[];
 }
 
@@ -155,11 +156,12 @@ Currently in **${role}** mode. Let's begin!`,
       const aiProvider = data.aiProvider as Message["aiProvider"];
       const knowledgeBankHits = data.knowledgeBankHits;
       const liveWebHits = data.liveWebHits as number | undefined;
+      const externalApiHits = data.externalApiHits as number | undefined;
       const memorySources = data.memorySources;
 
       setMessages((m) => [
         ...m,
-        { role: "assistant", content: reply, ts: Date.now(), actionType, aiProvider, knowledgeBankHits, liveWebHits, memorySources },
+        { role: "assistant", content: reply, ts: Date.now(), actionType, aiProvider, knowledgeBankHits, liveWebHits, externalApiHits, memorySources },
       ]);
       // XP reward removed
     } catch (error) {
@@ -300,6 +302,11 @@ Currently in **${role}** mode. Let's begin!`,
                         {msg.liveWebHits && msg.liveWebHits > 0 && (
                           <span className="text-[9px] bg-blue-100 text-blue-700 dark:bg-blue-950/30 dark:text-blue-300 px-1.5 py-0.5 rounded-full font-medium" title="Live web search results used">
                             🌐 {msg.liveWebHits} live web
+                          </span>
+                        )}
+                        {msg.externalApiHits && msg.externalApiHits > 0 && (
+                          <span className="text-[9px] bg-purple-100 text-purple-700 dark:bg-purple-950/30 dark:text-purple-300 px-1.5 py-0.5 rounded-full font-medium" title="Live external API data (pincode/weather/holiday/IFSC)">
+                            🔌 {msg.externalApiHits} live API
                           </span>
                         )}
                         {msg.aiProvider && msg.aiProvider !== "none" && (
