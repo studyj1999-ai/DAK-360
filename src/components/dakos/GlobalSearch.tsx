@@ -152,6 +152,39 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
       }
     });
 
+    // 6. Static feature entries — Calculus Lab + Boutique Experience
+    const staticFeatures = [
+      {
+        title: "Calculus Lab",
+        keywords: "calculus derivative integral limit riemann tangent epsilon delta math visualization",
+        description: "Visualize derivatives, integrals, and limits with KaTeX-rendered formulas on graph paper.",
+        source: "Feature · Academy",
+        section: "calculus",
+      },
+      {
+        title: "Boutique India Post",
+        keywords: "boutique calm sanctuary yoga postal speed post registered parcel savings philately landing",
+        description: "A calmer way to send — India Post reimagined as a sanctuary. Slow, deliberate, considered.",
+        source: "Feature · Citizen",
+        section: "boutique",
+      },
+    ];
+    staticFeatures.forEach((f) => {
+      if (
+        f.title.toLowerCase().includes(q.toLowerCase()) ||
+        f.keywords.toLowerCase().includes(q.toLowerCase()) ||
+        f.description.toLowerCase().includes(q.toLowerCase())
+      ) {
+        allResults.push({
+          type: "chapter",
+          title: f.title,
+          description: f.description,
+          source: f.source,
+          action: () => { onNavigate(f.section); onClose(); },
+        });
+      }
+    });
+
     setResults(allResults.slice(0, 20));
     setLoading(false);
   }, [onNavigate, onClose]);
