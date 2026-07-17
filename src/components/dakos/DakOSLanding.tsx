@@ -470,81 +470,237 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
           </motion.div>
         </div>
 
-        {/* Breathing visual — India Post emblem with concentric pulsing rings */}
+        {/* Postal Stamp Visual — rectangular perforated stamp with radiating signal beams */}
         <div className="relative h-[420px] md:h-[500px] flex items-center justify-center">
-          {/* Outer pulsing rings — much stronger */}
-          {[1.4, 1.1, 0.85, 0.6].map((scale, i) => (
-            <motion.div
-              key={i}
-              className="absolute rounded-full"
-              style={{
-                width: 360 * scale,
-                height: 360 * scale,
-                background:
-                  i === 0
-                    ? "radial-gradient(circle, rgba(234, 88, 12, 0.4) 0%, rgba(245, 158, 11, 0.25) 60%, transparent 100%)"
-                    : i === 1
-                    ? "radial-gradient(circle, rgba(220, 38, 38, 0.35) 0%, transparent 70%)"
-                    : i === 2
-                    ? "radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, transparent 70%)"
-                    : "radial-gradient(circle, rgba(251, 191, 36, 0.45) 0%, transparent 70%)",
-                filter: "blur(4px)",
-              }}
-              animate={{
-                scale: breathPhase === "in" ? [1, 1.18] : [1.18, 1],
-                opacity: breathPhase === "in" ? [0.6, 1] : [1, 0.6],
-              }}
-              transition={{ duration: 2, ease: "easeInOut", delay: i * 0.1 }}
-            />
-          ))}
+          {/* Radiating signal beams — RF transmission from the stamp */}
+          <div className="absolute inset-0 pointer-events-none">
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
+              <motion.div
+                key={i}
+                className="absolute top-1/2 left-1/2 origin-left"
+                style={{
+                  width: "50%",
+                  height: "1px",
+                  background: `linear-gradient(90deg, rgba(234, 88, 12, 0.6) 0%, rgba(245, 158, 11, 0.2) 40%, transparent 100%)`,
+                  transform: `rotate(${angle}deg)`,
+                  transformOrigin: "0 50%",
+                }}
+                animate={{
+                  opacity: [0, 0.8, 0],
+                  scaleX: [0.3, 1, 0.3],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  delay: i * 0.2,
+                  ease: "easeInOut",
+                }}
+              />
+            ))}
+          </div>
 
-          {/* Rotating ring — like a halo */}
+          {/* Glow halo behind stamp — soft rectangular blur, not circular */}
           <motion.div
-            className="absolute rounded-full border-2"
+            className="absolute"
             style={{
-              width: 280,
-              height: 280,
-              borderColor: "rgba(234, 88, 12, 0.3)",
-              borderTopColor: "rgba(234, 88, 12, 0.9)",
-              borderRightColor: "rgba(245, 158, 11, 0.6)",
-            }}
-            animate={{ rotate: 360 }}
-            transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.div
-            className="absolute rounded-full border"
-            style={{
-              width: 340,
-              height: 340,
-              borderColor: "rgba(220, 38, 38, 0.15)",
-              borderBottomColor: "rgba(220, 38, 38, 0.5)",
-            }}
-            animate={{ rotate: -360 }}
-            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-          />
-
-          {/* Center stamp — DAK OS emblem with pulsing glow */}
-          <motion.div
-            className="relative z-10 w-36 h-36 md:w-44 md:h-44 rounded-full flex flex-col items-center justify-center"
-            style={{
-              background: "linear-gradient(135deg, #fdfcf8 0%, #fff7ed 100%)",
-              boxShadow:
-                "0 0 40px -4px rgba(234, 88, 12, 0.6), 0 0 80px -10px rgba(220, 38, 38, 0.4), inset 0 0 0 2px rgba(234, 88, 12, 0.4), inset 0 0 0 4px #fdfcf8, inset 0 0 0 5px rgba(220, 38, 38, 0.6)",
+              width: 320,
+              height: 380,
+              background: "radial-gradient(ellipse at center, rgba(234, 88, 12, 0.35) 0%, rgba(220, 38, 38, 0.2) 40%, transparent 70%)",
+              filter: "blur(20px)",
             }}
             animate={{
-              scale: breathPhase === "in" ? [1, 1.06] : [1.06, 1],
+              opacity: breathPhase === "in" ? [0.6, 1] : [1, 0.6],
+              scale: breathPhase === "in" ? [1, 1.05] : [1.05, 1],
             }}
             transition={{ duration: 2, ease: "easeInOut" }}
+          />
+
+          {/* The Postage Stamp — perforated rectangular design */}
+          <motion.div
+            className="relative z-10"
+            animate={{
+              y: breathPhase === "in" ? [0, -8] : [-8, 0],
+              rotate: breathPhase === "in" ? [-1, 1] : [1, -1],
+            }}
+            transition={{ duration: 2, ease: "easeInOut" }}
+            style={{
+              filter: "drop-shadow(0 12px 32px rgba(234, 88, 12, 0.4)) drop-shadow(0 0 24px rgba(220, 38, 38, 0.3))",
+            }}
           >
-            <Mail className="h-9 w-9 mb-1 text-primary" />
-            <div className="text-[10px] uppercase tracking-[0.2em] font-bold text-center text-foreground">
-              DAK OS
-            </div>
-            <div className="text-[7px] uppercase tracking-[0.15em] mt-0.5 text-muted-foreground">
-              भारतीय डाक
-            </div>
+            <svg
+              width="240"
+              height="290"
+              viewBox="0 0 240 290"
+              className="max-w-full h-auto"
+            >
+              <defs>
+                {/* Perforated edge mask — creates the stamp's jagged border */}
+                <mask id="stampMask">
+                  <rect width="240" height="290" fill="black" />
+                  <rect x="12" y="12" width="216" height="266" rx="4" fill="white" />
+                </mask>
+                <linearGradient id="stampGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#fdfcf8" />
+                  <stop offset="50%" stopColor="#fff7ed" />
+                  <stop offset="100%" stopColor="#fed7aa" />
+                </linearGradient>
+                <linearGradient id="stampBorderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#dc2626" />
+                  <stop offset="50%" stopColor="#ea580c" />
+                  <stop offset="100%" stopColor="#f59e0b" />
+                </linearGradient>
+                <filter id="innerGlow">
+                  <feGaussianBlur stdDeviation="2" />
+                </filter>
+              </defs>
+
+              {/* Stamp body with perforated edges — using zigzag path */}
+              <path
+                d={`
+                  M 18 6
+                  ${Array.from({ length: 11 }, (_, i) => {
+                    const x = 18 + i * 20.4;
+                    return `L ${x + 5} 0 L ${x + 15} 6`;
+                  }).join(" ")}
+                  L 234 18
+                  ${Array.from({ length: 13 }, (_, i) => {
+                    const y = 18 + i * 20.4;
+                    return `L 240 ${y + 5} L 234 ${y + 15}`;
+                  }).join(" ")}
+                  L 222 284
+                  ${Array.from({ length: 11 }, (_, i) => {
+                    const x = 222 - i * 20.4;
+                    return `L ${x - 5} 290 L ${x - 15} 284`;
+                  }).join(" ")}
+                  L 6 272
+                  ${Array.from({ length: 13 }, (_, i) => {
+                    const y = 272 - i * 20.4;
+                    return `L 0 ${y - 5} L 6 ${y - 15}`;
+                  }).join(" ")}
+                  Z
+                `}
+                fill="url(#stampGradient)"
+                stroke="url(#stampBorderGradient)"
+                strokeWidth="2.5"
+              />
+
+              {/* Inner border frame */}
+              <rect
+                x="22"
+                y="22"
+                width="196"
+                height="246"
+                rx="2"
+                fill="none"
+                stroke="url(#stampBorderGradient)"
+                strokeWidth="1.5"
+                strokeDasharray="3 2"
+                opacity="0.6"
+              />
+
+              {/* Top denomination bar */}
+              <rect x="22" y="22" width="196" height="28" fill="url(#stampBorderGradient)" />
+              <text
+                x="120"
+                y="40"
+                textAnchor="middle"
+                fontSize="11"
+                fontWeight="700"
+                fill="#fdfcf8"
+                letterSpacing="2"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                INDIA POST
+              </text>
+
+              {/* Center emblem — Mail icon in a diamond frame (not circle) */}
+              <g transform="translate(120, 130)">
+                {/* Diamond frame */}
+                <path
+                  d="M 0 -45 L 45 0 L 0 45 L -45 0 Z"
+                  fill="none"
+                  stroke="url(#stampBorderGradient)"
+                  strokeWidth="2.5"
+                />
+                <path
+                  d="M 0 -38 L 38 0 L 0 38 L -38 0 Z"
+                  fill="rgba(234, 88, 12, 0.08)"
+                  stroke="#ea580c"
+                  strokeWidth="1"
+                  opacity="0.5"
+                />
+                {/* Mail icon */}
+                <g transform="translate(-18, -12)">
+                  <rect x="0" y="0" width="36" height="24" rx="2" fill="url(#stampBorderGradient)" />
+                  <path d="M 0 2 L 18 14 L 36 2" fill="none" stroke="#fdfcf8" strokeWidth="2" />
+                </g>
+              </g>
+
+              {/* DAK OS text */}
+              <text
+                x="120"
+                y="205"
+                textAnchor="middle"
+                fontSize="20"
+                fontWeight="800"
+                fill="#dc2626"
+                letterSpacing="3"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                DAK OS
+              </text>
+
+              {/* Hindi subtitle */}
+              <text
+                x="120"
+                y="223"
+                textAnchor="middle"
+                fontSize="11"
+                fill="#9a3412"
+                letterSpacing="2"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                भारतीय डाक
+              </text>
+
+              {/* Bottom denomination */}
+              <rect x="22" y="240" width="196" height="28" fill="url(#stampBorderGradient)" />
+              <text
+                x="120"
+                y="258"
+                textAnchor="middle"
+                fontSize="13"
+                fontWeight="700"
+                fill="#fdfcf8"
+                letterSpacing="1"
+                fontFamily="Inter, system-ui, sans-serif"
+              >
+                ₹ INTELLIGENCE · 2026
+              </text>
+
+              {/* Decorative corner stars (non-circular) */}
+              {[
+                { x: 30, y: 30 },
+                { x: 210, y: 30 },
+                { x: 30, y: 260 },
+                { x: 210, y: 260 },
+              ].map((pos, i) => (
+                <text
+                  key={i}
+                  x={pos.x}
+                  y={pos.y}
+                  textAnchor="middle"
+                  fontSize="8"
+                  fill="#fdfcf8"
+                  opacity="0.8"
+                >
+                  ✦
+                </text>
+              ))}
+            </svg>
           </motion.div>
 
+          {/* Floating quote */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 1, 0] }}
