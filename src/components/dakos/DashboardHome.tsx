@@ -26,6 +26,8 @@ import {
   HelpCircle,
   Headphones,
   ChevronRight,
+  Spline,
+  Leaf,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { roleProfiles, notifications, type UserRole } from "@/data/dakOSData";
@@ -35,7 +37,8 @@ type SectionId =
   | "circulars" | "analytics" | "calculators" | "graph"
   | "products" | "financial" | "advisory" | "claims"
   | "calendar" | "settings" | "github" | "admin"
-  | "academy" | "office" | "business" | "citizen" | "developer";
+  | "academy" | "office" | "business" | "citizen" | "developer"
+  | "calculus" | "boutique";
 
 interface Props {
   role: UserRole;
@@ -107,6 +110,7 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
     { label: "My Exams", description: "MTS, Postman, PA/SA, IP, PS Gr B", icon: GraduationCap, section: "academy" },
     { label: "PYQs", description: "Previous year questions bank", icon: Trophy, section: "academy" },
     { label: "Mock Tests", description: "Practice tests with AI scoring", icon: FileCheck, section: "academy" },
+    { label: "Calculus Lab", description: "Visualize derivatives, integrals, limits", icon: Spline, section: "calculus" },
     { label: "Notifications", description: "Recruitment & exam alerts", icon: Bell, section: "circulars" },
     { label: "Recent Activity", description: "Your study history", icon: Clock, section: "analytics" },
   ],
@@ -129,6 +133,7 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
   citizen: [
     { label: "Track Article", description: "Track speed post & parcels", icon: Search, section: "citizen" },
     { label: "Services", description: "Browse all postal services", icon: Globe, section: "citizen" },
+    { label: "Boutique Experience", description: "A calmer way to send — sanctuary reimagined", icon: Leaf, section: "boutique" },
     { label: "FAQs", description: "Common questions answered", icon: HelpCircle, section: "citizen" },
     { label: "Customer Support", description: "Ask DAK AI for help", icon: Headphones, section: "citizen" },
     { label: "Postal Calendar", description: "Holidays & events 2026", icon: FileStack, section: "calendar" },

@@ -50,6 +50,8 @@ import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
+import CalculusLab from "@/components/dakos/CalculusLab";
+import BoutiqueLanding from "@/components/dakos/BoutiqueLanding";
 
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
@@ -57,7 +59,8 @@ export type SectionId =
   | "products" | "financial" | "advisory" | "claims"
   | "calendar"
   | "settings" | "github" | "admin"
-  | "academy" | "office" | "business" | "citizen" | "developer";
+  | "academy" | "office" | "business" | "citizen" | "developer"
+  | "calculus" | "boutique";
 
 interface NavItem {
   id: SectionId;
@@ -163,8 +166,31 @@ export default function Home() {
     products: "Products & Services",
     circulars: "Circular Intelligence",
     developer: "Developer Console",
+    calculus: "Calculus Lab",
+    boutique: "Boutique India Post",
   };
   const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK OS";
+
+  // ── Full-page sections render without the sidebar/header chrome ──
+  const isFullScreen = activeSection === "calculus" || activeSection === "boutique";
+  if (isFullScreen) {
+    return (
+      <div className="h-screen overflow-y-auto dak-scroll">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeSection}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {activeSection === "calculus" && <CalculusLab onNavigate={(s) => navigateTo(s as SectionId)} />}
+            {activeSection === "boutique" && <BoutiqueLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen bg-background overflow-hidden">
