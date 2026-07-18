@@ -74,12 +74,12 @@ func Load() (*Config, error) {
         viper.SetDefault("GIN_MODE", "debug")
         viper.SetDefault("SERVER_PORT", "8080")
 
-        viper.SetDefault("DB_HOST", "localhost")
-        viper.SetDefault("DB_PORT", "5432")
+        viper.SetDefault("DB_HOST", "aws-0-ap-southeast-1.pooler.supabase.com")
+        viper.SetDefault("DB_PORT", "6543")
         viper.SetDefault("DB_USER", "postgres")
         viper.SetDefault("DB_PASSWORD", "postgres")
         viper.SetDefault("DB_NAME", "postgres")
-        viper.SetDefault("DB_SSL_MODE", "disable")
+        viper.SetDefault("DB_SSL_MODE", "require")
 
         viper.SetDefault("JWT_EXPIRY_HOURS", 1)
         viper.SetDefault("OTP_EXPIRY_MINUTES", 5)

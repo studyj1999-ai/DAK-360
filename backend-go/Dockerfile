@@ -1,12 +1,6 @@
 # ═══════════════════════════════════════════════════════════════════
 # DAK OS Go Backend — Multi-Stage Dockerfile
 # ═══════════════════════════════════════════════════════════════════
-# Compatible with: Render, Fly.io, Docker Compose, Kubernetes, VPS
-# 
-# IMPORTANT: This Dockerfile lives at backend-go/Dockerfile but Render
-# uses the REPO ROOT as the Docker build context. So we must
-# COPY backend-go/ ./ to get just the Go source code.
-# ═══════════════════════════════════════════════════════════════════
 
 # ─── Stage 1: Builder ───────────────────────────────────────────────
 FROM golang:1.22-alpine AS builder
@@ -15,22 +9,22 @@ RUN apk add --no-cache git ca-certificates
 
 WORKDIR /build
 
+# Cache-bust layer — forces Docker to invalidate all subsequent layers
+# This ensures the Go binary is recompiled with the latest source code
+ARG CACHEBUST=1
+RUN echo "Build timestamp: ${CACHEBUST}"
+
 # Copy ONLY the backend-go directory (not the entire repo)
-# Render uses repo root as build context, so go.mod is at backend-go/go.mod
 COPY backend-go/ ./
 
-# Resolve all dependencies (direct + indirect) and create go.sum
-# go mod tidy adds missing indirect deps that go mod download doesn't
-RUN go mod tidy
+# Resolve all dependencies
+RUN go mod tidy && go mod download
 
-# Verify all dependencies are downloaded correctly
-RUN go mod download
-
-# Build the binary (verbose output for debugging)
+# Build the binary
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
     go build -v -ldflags="-s -w" -trimpath \
     -o /dakos-server \
-    cmd/server/main.go
+    ./cmd/server/
 
 # ─── Stage 2: Production (~15MB) ────────────────────────────────────
 FROM alpine:3.20
