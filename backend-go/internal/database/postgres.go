@@ -30,33 +30,21 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 		dbPort = "6543"
 	}
 
-	// 1. Resolve hostname to IPv4 manually
-	ips, err := net.LookupIP(cfg.DBHost)
-	if err != nil {
-		fmt.Printf("DEBUG: DNS Lookup failed for %s: %v\n", cfg.DBHost, err)
-	}
-
-	var ipv4 string
-	for _, ip := range ips {
-		fmt.Printf("DEBUG: Resolved IP: %s\n", ip.String())
-		if ip.To4() != nil {
-			ipv4 = ip.String()
-			break
-		}
-	}
+	// 1. Resolve hostname to IPv4 manually using an external DNS resolver (Cloudflare)
+	// Render's internal DNS sometimes only returns IPv6, which fails on free tier.
+	ipv4 := resolveIPv4(cfg.DBHost)
 
 	// 2. Build connection string
-	// If IPv4 is still empty, it's likely Render is only giving us IPv6 via DNS.
-	// We will try a few well-known Supabase IPv4 ranges or just rely on the fallback.
 	var connStr string
 	if ipv4 != "" {
 		fmt.Printf("DEBUG: Selected IPv4: %s\n", ipv4)
+		// Use hostaddr to explicitly force IPv4 while keeping host for SSL SNI
 		connStr = fmt.Sprintf(
 			"host=%s hostaddr=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
 		)
 	} else {
-		fmt.Printf("DEBUG: No IPv4 found via DNS, using hostname only connection string\n")
+		fmt.Printf("DEBUG: No IPv4 found via custom resolver, using hostname only connection string\n")
 		connStr = fmt.Sprintf(
 			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
@@ -89,13 +77,55 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 		)
 		db, err = sqlx.Connect("postgres", originalConnStr)
 		if err != nil {
-			// If all fails, we return the last error
 			return nil, fmt.Errorf("all database connection attempts failed: %w", err)
 		}
 		fmt.Printf("DEBUG: Original hostname connection succeeded!\n")
 	}
 
 	return setupPool(db), nil
+}
+
+// resolveIPv4 tries to find an IPv4 address using custom DNS resolvers to bypass Render's IPv6-only internal DNS.
+func resolveIPv4(host string) string {
+	// Try system resolver first
+	ips, _ := net.LookupIP(host)
+	for _, ip := range ips {
+		if ip.To4() != nil {
+			fmt.Printf("DEBUG: System resolver found IPv4: %s\n", ip.String())
+			return ip.String()
+		}
+	}
+
+	// If system resolver fails or only returns IPv6, try Cloudflare DNS (1.1.1.1)
+	fmt.Printf("DEBUG: System resolver failed to find IPv4, trying Cloudflare DNS (1.1.1.1)...\n")
+	resolver := &net.Resolver{
+		PreferGo: true,
+		Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
+			d := net.Dialer{Timeout: 5 * time.Second}
+			return d.DialContext(ctx, "udp", "1.1.1.1:53")
+		},
+	}
+	
+	ips, err := resolver.LookupIP(context.Background(), "ip4", host)
+	if err == nil && len(ips) > 0 {
+		fmt.Printf("DEBUG: Cloudflare DNS found IPv4: %s\n", ips[0].String())
+		return ips[0].String()
+	}
+
+	// Try Google DNS (8.8.8.8) as a second fallback
+	fmt.Printf("DEBUG: Cloudflare DNS failed, trying Google DNS (8.8.8.8)...\n")
+	resolver.Dial = func(ctx context.Context, network, address string) (net.Conn, error) {
+		d := net.Dialer{Timeout: 5 * time.Second}
+		return d.DialContext(ctx, "udp", "8.8.8.8:53")
+	}
+	
+	ips, err = resolver.LookupIP(context.Background(), "ip4", host)
+	if err == nil && len(ips) > 0 {
+		fmt.Printf("DEBUG: Google DNS found IPv4: %s\n", ips[0].String())
+		return ips[0].String()
+	}
+
+	return ""
 }
 
 func setupPool(db *sqlx.DB) *sqlx.DB {
