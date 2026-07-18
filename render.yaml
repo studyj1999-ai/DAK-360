@@ -24,8 +24,7 @@ services:
     runtime: docker
     plan: free                    # Free tier: 512MB RAM, 750 hrs/month
     region: singapore             # Closest to India with free tier
-    rootDir: backend-go           # Build context is the backend-go directory
-    dockerfilePath: ./Dockerfile  # Relative to rootDir
+    dockerfilePath: ./backend-go/Dockerfile  # Dockerfile path from repo root
     healthCheckPath: /api/v1/health
     autoDeploy: true              # Auto-deploy on every push to main
     envVars:

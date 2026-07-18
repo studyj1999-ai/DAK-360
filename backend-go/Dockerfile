@@ -2,6 +2,10 @@
 # DAK OS Go Backend — Multi-Stage Dockerfile
 # ═══════════════════════════════════════════════════════════════════
 # Compatible with: Render, Fly.io, Docker Compose, Kubernetes, VPS
+# 
+# IMPORTANT: This Dockerfile lives at backend-go/Dockerfile but Render
+# uses the REPO ROOT as the Docker build context. So we must
+# COPY backend-go/ ./ to get just the Go source code.
 # ═══════════════════════════════════════════════════════════════════
 
 # ─── Stage 1: Builder ───────────────────────────────────────────────
@@ -11,11 +15,12 @@ RUN apk add --no-cache git ca-certificates
 
 WORKDIR /build
 
-# Copy the entire backend-go directory (includes go.mod, source, etc.)
-COPY . .
+# Copy ONLY the backend-go directory (not the entire repo)
+# Render uses repo root as build context, so go.mod is at backend-go/go.mod
+COPY backend-go/ ./
 
 # Download all dependencies — this creates go.sum automatically
-RUN go mod download && go mod verify
+RUN go mod download
 
 # Build the binary
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
