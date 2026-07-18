@@ -35,20 +35,20 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 	
 	// Final Fail-safe for Supabase: If DNS still fails (common on Render), 
 	// we use a hardcoded IPv4 address for this specific Supabase instance.
-	// Note: This is a last resort because IP addresses can change, but it's the only way to bypass Render's IPv6-only DNS.
 	if ipv4 == "" && strings.Contains(cfg.DBHost, "qwsqsmkudcbbigpcgiie") {
 		fmt.Printf("DEBUG: DNS resolution failed for Supabase. Using hardcoded fail-safe IPv4 address.\n")
-		ipv4 = "15.197.142.173" // One of Supabase's common IPv4 addresses for this region
+		ipv4 = "15.197.142.173" 
 	}
 
 	// 2. Build connection string
+	// IMPORTANT: We use the IPv4 address directly as the 'host' to prevent the driver from doing its own DNS lookup.
+	// We keep the original host for SSL verification.
 	var connStr string
 	if ipv4 != "" {
 		fmt.Printf("DEBUG: Selected IPv4: %s\n", ipv4)
-		// Use hostaddr to explicitly force IPv4 while keeping host for SSL SNI
 		connStr = fmt.Sprintf(
-			"host=%s hostaddr=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
-			cfg.DBHost, ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
+			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
+			ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
 		)
 	} else {
 		fmt.Printf("DEBUG: No IPv4 found, using hostname only connection string\n")
@@ -59,25 +59,12 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 	}
 
 	// 3. Open connection
-	fmt.Printf("DEBUG: Attempting connection to %s:%s (SSL: %s)\n", cfg.DBHost, dbPort, cfg.DBSSLMode)
+	fmt.Printf("DEBUG: Attempting connection to %s (Port: %s, SSL: %s)\n", ipv4, dbPort, cfg.DBSSLMode)
 	db, err := sqlx.Connect("postgres", connStr)
 	if err != nil {
-		fmt.Printf("DEBUG: Primary connection failed: %v. Trying fallback...\n", err)
+		fmt.Printf("DEBUG: Connection failed: %v. Trying original hostname as last resort...\n", err)
 		
-		// Fallback 1: Try direct IPv4 if we found one
-		if ipv4 != "" {
-			fallbackConnStr := fmt.Sprintf(
-				"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
-				ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
-			)
-			db, err = sqlx.Connect("postgres", fallbackConnStr)
-			if err == nil {
-				fmt.Printf("DEBUG: Fallback connection (direct IP) succeeded!\n")
-				return setupPool(db), nil
-			}
-		}
-
-		// Fallback 2: Try the original connection parameters as provided in config
+		// Fallback: Try the original connection parameters as provided in config
 		originalConnStr := fmt.Sprintf(
 			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
