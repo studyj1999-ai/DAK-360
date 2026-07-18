@@ -120,6 +120,19 @@ func RunMigrations(db *sqlx.DB, logger *zap.Logger) error {
                         published_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )`,
+                `CREATE TABLE IF NOT EXISTS api_logs (
+                        id SERIAL PRIMARY KEY,
+                        method VARCHAR(10) NOT NULL,
+                        path VARCHAR(500) NOT NULL,
+                        status_code INTEGER NOT NULL,
+                        response_time_ms INTEGER NOT NULL,
+                        ip_address VARCHAR(45),
+                        user_agent TEXT,
+                        user_role VARCHAR(50) DEFAULT 'anonymous',
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )`,
+                `CREATE INDEX IF NOT EXISTS idx_api_logs_created ON api_logs (created_at)`,
+                `CREATE INDEX IF NOT EXISTS idx_api_logs_path ON api_logs (path, method)`,
         }
 
         for _, migration := range migrations {

@@ -29,11 +29,13 @@ func SetupRouter(
 
         router := gin.New()
 
-        // Global middleware: recovery, structured logging, CORS, rate limiting.
+        // Global middleware: recovery, structured logging, CORS, rate limiting, analytics.
+        // Analytics is placed after Logger so it captures response status/latency.
         router.Use(middleware.Recovery(logger))
         router.Use(middleware.Logger(logger))
         router.Use(middleware.CORS(cfg))
         router.Use(middleware.RateLimit(100, 60*time.Second))
+        router.Use(middleware.Analytics(db, logger))
 
         // Initialize all handlers.
         healthHandler := handlers.NewHealthHandler(db, logger)
@@ -46,6 +48,7 @@ func SetupRouter(
         holidaysHandler := handlers.NewHolidaysHandler(logger)
         ifscHandler := handlers.NewIFSCHandler(logger)
         calcHandler := handlers.NewCalculatorHandler(logger)
+        analyticsHandler := handlers.NewAnalyticsHandler(db, logger, time.Now())
 
         // API v1 route group.
         v1 := router.Group("/api/v1")
@@ -90,7 +93,8 @@ func SetupRouter(
                 admin.Use(middleware.AuthRequired(cfg))
                 admin.Use(middleware.RoleRequired("ADMINISTRATOR", "SUPER_ADMIN"))
                 {
-                        // Future: question rescoring, user management, content governance.
+                        admin.GET("/analytics", analyticsHandler.Overview)
+                        admin.POST("/analytics/cleanup", analyticsHandler.Cleanup)
                 }
         }
 
@@ -106,7 +110,7 @@ func SetupRouter(
         })
 
         logger.Info("Routes configured",
-                zap.Int("endpoints", 14),
+                zap.Int("endpoints", 16),
                 zap.String("base", "/api/v1"),
         )
 
