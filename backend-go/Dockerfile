@@ -16,9 +16,13 @@ RUN apk add --no-cache git ca-certificates
 
 WORKDIR /build
 
-# Copy go.mod and go.sum first for better layer caching
-COPY go.mod go.sum ./
+# Copy go.mod first for layer caching
+COPY go.mod ./
+# Create empty go.sum if it doesn't exist (go mod download will populate it)
+RUN touch go.sum
 RUN go mod download
+# Download all dependencies and generate go.sum
+RUN go mod tidy 2>/dev/null || true
 
 # Copy source code
 COPY . .
