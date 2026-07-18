@@ -29,10 +29,10 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
         if err == nil {
                 for _, ip := range ips {
                         if ip.To4() != nil {
-                                // Use IPv4 address directly in connection string
-                                // sslmode=require encrypts but doesn't verify hostname (works with IP)
+                                // Use IPv4 address directly in connection string via hostaddr or just host=IP
+                                // For lib/pq, setting host to an IP address forces IPv4
                                 connStr = fmt.Sprintf(
-                                        "host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
+                                        "host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=10",
                                         ip.String(), cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
                                 )
                                 break
@@ -40,7 +40,7 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
                 }
         }
 
-        db, err := sqlx.Connect("postgres", connStr)
+        db, err := sqlx.Open("postgres", connStr)
         if err != nil {
                 return nil, fmt.Errorf("failed to connect to PostgreSQL: %w", err)
         }
