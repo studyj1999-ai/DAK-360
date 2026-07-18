@@ -19,23 +19,37 @@ import (
 // ─── PostgreSQL ──────────────────────────────────────────────────────
 
 // ConnectPostgres establishes a connection to PostgreSQL with connection pooling.
-// It uses sqlx for enhanced SQL operations while maintaining database/sql compatibility.
-// Forces IPv4 DNS resolution to avoid "network unreachable" errors on Render (IPv6).
+// Forces IPv4 by resolving the hostname manually — Render free tier doesn't support IPv6.
 func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
-        // Force IPv4 resolution to avoid IPv6 "network is unreachable" errors
-        // This is critical for Render free tier which doesn't support IPv6 outbound
-        net.DefaultResolver.PreferGo = true
+        connStr := cfg.DatabaseURL()
 
-        db, err := sqlx.Connect("postgres", cfg.DatabaseURL())
+        // Resolve hostname to IPv4 address to avoid IPv6 "network unreachable" errors
+        // Render free tier doesn't support IPv6 outbound traffic
+        ips, err := net.LookupIP(cfg.DBHost)
+        if err == nil {
+                for _, ip := range ips {
+                        if ip.To4() != nil {
+                                // Use IPv4 address directly in connection string
+                                // sslmode=require encrypts but doesn't verify hostname (works with IP)
+                                connStr = fmt.Sprintf(
+                                        "host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
+                                        ip.String(), cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
+                                )
+                                break
+                        }
+                }
+        }
+
+        db, err := sqlx.Connect("postgres", connStr)
         if err != nil {
                 return nil, fmt.Errorf("failed to connect to PostgreSQL: %w", err)
         }
 
-        // Connection pool settings — tuned for serverless/container deployment
-        db.SetMaxOpenConns(10)              // Max simultaneous connections (lower for free tier)
-        db.SetMaxIdleConns(5)               // Max idle connections in pool
-        db.SetConnMaxLifetime(5 * time.Minute) // Recycle connections every 5 min
-        db.SetConnMaxIdleTime(2 * time.Minute) // Close idle conns after 2 min
+        // Connection pool settings — tuned for Render free tier (512MB RAM)
+        db.SetMaxOpenConns(10)
+        db.SetMaxIdleConns(5)
+        db.SetConnMaxLifetime(5 * time.Minute)
+        db.SetConnMaxIdleTime(2 * time.Minute)
 
         // Verify connection
         if err := db.Ping(); err != nil {
