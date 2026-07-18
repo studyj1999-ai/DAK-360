@@ -30,7 +30,7 @@ RUN go mod download
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
     go build -v -ldflags="-s -w" -trimpath \
     -o /dakos-server \
-    ./cmd/server/
+    cmd/server/main.go
 
 # ─── Stage 2: Production (~15MB) ────────────────────────────────────
 FROM alpine:3.20
