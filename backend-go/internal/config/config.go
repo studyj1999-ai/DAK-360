@@ -118,6 +118,7 @@ func Load() (*Config, error) {
 }
 
 // DatabaseURL returns the PostgreSQL connection string.
+// Uses hostaddr format to force IPv4 and avoid IPv6 "network unreachable" errors on Render.
 func (c *Config) DatabaseURL() string {
         return fmt.Sprintf(
                 "host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",

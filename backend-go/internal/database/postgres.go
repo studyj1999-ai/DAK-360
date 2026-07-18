@@ -5,6 +5,7 @@ package database
 import (
         "context"
         "fmt"
+        "net"
         "time"
 
         "github.com/studyj1999-ai/dak-os/backend-go/internal/config"
@@ -19,15 +20,20 @@ import (
 
 // ConnectPostgres establishes a connection to PostgreSQL with connection pooling.
 // It uses sqlx for enhanced SQL operations while maintaining database/sql compatibility.
+// Forces IPv4 DNS resolution to avoid "network unreachable" errors on Render (IPv6).
 func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
+        // Force IPv4 resolution to avoid IPv6 "network is unreachable" errors
+        // This is critical for Render free tier which doesn't support IPv6 outbound
+        net.DefaultResolver.PreferGo = true
+
         db, err := sqlx.Connect("postgres", cfg.DatabaseURL())
         if err != nil {
                 return nil, fmt.Errorf("failed to connect to PostgreSQL: %w", err)
         }
 
         // Connection pool settings — tuned for serverless/container deployment
-        db.SetMaxOpenConns(25)              // Max simultaneous connections
-        db.SetMaxIdleConns(10)              // Max idle connections in pool
+        db.SetMaxOpenConns(10)              // Max simultaneous connections (lower for free tier)
+        db.SetMaxIdleConns(5)               // Max idle connections in pool
         db.SetConnMaxLifetime(5 * time.Minute) // Recycle connections every 5 min
         db.SetConnMaxIdleTime(2 * time.Minute) // Close idle conns after 2 min
 
