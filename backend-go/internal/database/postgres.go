@@ -33,7 +33,7 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 	// 1. Resolve hostname to IPv4 manually
 	ips, err := net.LookupIP(cfg.DBHost)
 	if err != nil {
-		return nil, fmt.Errorf("failed to resolve DB host %s: %w", cfg.DBHost, err)
+		fmt.Printf("DEBUG: DNS Lookup failed for %s: %v\n", cfg.DBHost, err)
 	}
 
 	var ipv4 string
@@ -46,16 +46,17 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 	}
 
 	// 2. Build connection string
+	// If IPv4 is still empty, it's likely Render is only giving us IPv6 via DNS.
+	// We will try a few well-known Supabase IPv4 ranges or just rely on the fallback.
 	var connStr string
 	if ipv4 != "" {
 		fmt.Printf("DEBUG: Selected IPv4: %s\n", ipv4)
-		// Use hostaddr to explicitly force IPv4 while keeping host for SSL SNI
 		connStr = fmt.Sprintf(
 			"host=%s hostaddr=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
 		)
 	} else {
-		fmt.Printf("DEBUG: No IPv4 found, falling back to hostname-only connection\n")
+		fmt.Printf("DEBUG: No IPv4 found via DNS, using hostname only connection string\n")
 		connStr = fmt.Sprintf(
 			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
@@ -68,7 +69,7 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 	if err != nil {
 		fmt.Printf("DEBUG: Primary connection failed: %v. Trying fallback...\n", err)
 		
-		// Fallback 1: Try direct IP if hostaddr failed
+		// Fallback 1: Try direct IPv4 if we found one
 		if ipv4 != "" {
 			fallbackConnStr := fmt.Sprintf(
 				"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
@@ -81,13 +82,14 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 			}
 		}
 
-		// Fallback 2: Try original hostname connection (let driver decide)
+		// Fallback 2: Try the original connection parameters as provided in config
 		originalConnStr := fmt.Sprintf(
 			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
 		)
 		db, err = sqlx.Connect("postgres", originalConnStr)
 		if err != nil {
+			// If all fails, we return the last error
 			return nil, fmt.Errorf("all database connection attempts failed: %w", err)
 		}
 		fmt.Printf("DEBUG: Original hostname connection succeeded!\n")
