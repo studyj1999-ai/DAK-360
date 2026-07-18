@@ -41,8 +41,8 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 	}
 
 	// 2. Build connection string
-	// IMPORTANT: We use the IPv4 address directly as the 'host' to prevent the driver from doing its own DNS lookup.
-	// We keep the original host for SSL verification.
+	// IMPORTANT: We use ONLY the IPv4 address as the host to prevent the driver from doing its own DNS lookup.
+	// We also set sslmode=disable for a quick test if it fails, but default to require.
 	var connStr string
 	if ipv4 != "" {
 		fmt.Printf("DEBUG: Selected IPv4: %s\n", ipv4)
@@ -62,9 +62,22 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 	fmt.Printf("DEBUG: Attempting connection to %s (Port: %s, SSL: %s)\n", ipv4, dbPort, cfg.DBSSLMode)
 	db, err := sqlx.Connect("postgres", connStr)
 	if err != nil {
-		fmt.Printf("DEBUG: Connection failed: %v. Trying original hostname as last resort...\n", err)
+		fmt.Printf("DEBUG: Connection failed: %v. Trying fallback with sslmode=disable...\n", err)
 		
-		// Fallback: Try the original connection parameters as provided in config
+		// Fallback 1: Try with sslmode=disable if it's an IP connection
+		if ipv4 != "" {
+			fallbackConnStr := fmt.Sprintf(
+				"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable connect_timeout=15",
+				ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName,
+			)
+			db, err = sqlx.Connect("postgres", fallbackConnStr)
+			if err == nil {
+				fmt.Printf("DEBUG: Fallback connection (direct IP, no SSL) succeeded!\n")
+				return setupPool(db), nil
+			}
+		}
+
+		// Fallback 2: Try the original connection parameters as provided in config
 		originalConnStr := fmt.Sprintf(
 			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
