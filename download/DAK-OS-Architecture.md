@@ -69,40 +69,51 @@ This is **NOT** an exam website. This is **NOT** a PDF repository. This is a **P
 ## 3. FOLDER STRUCTURE
 
 ```
-/home/z/my-project/
-├── prisma/
-│   └── schema.prisma                    # 14 Prisma models (Users, Roles, Questions, Manuals, Rules, Circulars, KnowledgeGraph, AIConv, AuditLog, etc.)
-├── src/
+DAK-OS/
+├── backend-go/                        # Go backend (Gin + PostgreSQL + Clean Architecture)
+│   ├── cmd/server/main.go             # Entry point with graceful shutdown
+│   ├── internal/
+│   │   ├── config/                    # Environment variable loading (envconfig)
+│   │   ├── database/                  # PostgreSQL connection, auto-migrations, query helpers
+│   │   ├── handlers/                  # HTTP handlers (health, auth, chat, external APIs, knowledge, calculator)
+│   │   ├── services/                  # Business logic (AI with 3-layer fallback, 6 external APIs)
+│   │   ├── models/                    # Request/response data structures
+│   │   ├── middleware/                # CORS, JWT auth, rate limiting, structured logging, recovery
+│   │   ├── routes/                    # Gin router setup (13 endpoints)
+│   │   └── utils/                     # JWT, password hashing, OTP, string utilities
+│   ├── Dockerfile                     # Multi-stage build (~15MB image)
+│   ├── docker-compose.yml             # Local dev: Go + PostgreSQL 16 + Redis 7
+│   ├── render.yaml                    # Render deployment config
+│   └── go.mod                         # Go 1.22 module
+├── src/                               # Next.js 16 frontend (Vercel)
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── study-assistant/route.ts # DAK Mitra AI endpoint (z-ai-web-dev-sdk)
-│   │   ├── layout.tsx                   # Root layout (DAK OS metadata)
-│   │   ├── page.tsx                     # Main shell with role-based nav, XP, streak, role switcher
-│   │   └── globals.css                  # India Post red-orange theme
-│   ├── data/
-│   │   └── dakOSData.ts                 # ~1900 lines: roles, circles, manuals, rules, circulars, exams, questions, flashcards, graph, schemes
+│   │   ├── layout.tsx                 # Root layout (DAK OS metadata, PWA)
+│   │   ├── page.tsx                   # Main shell with role-based nav, XP, streak
+│   │   ├── globals.css                # India Post red-orange theme
+│   │   └── api/                       # Next.js API routes (study-assistant, question-intelligence, etc.)
 │   ├── components/
-│   │   └── dakos/
-│   │       ├── RoleSwitcher.tsx         # 5-role switcher dropdown
-│   │       ├── DashboardHome.tsx        # Role-aware dashboard
-│   │       ├── DakAssistant.tsx         # SYSTEM 1: AI chat
-│   │       ├── KnowledgeEngine.tsx      # SYSTEM 2: Semantic search
-│   │       ├── ExamIntelligence.tsx     # SYSTEM 3: Exams/PYQ/Mock/Analytics
-│   │       ├── LearningEngine.tsx       # SYSTEM 4: Planner/Flashcards/Tutor/Tips
-│   │       ├── CircularIntelligence.tsx # SYSTEM 5: Circular ingestion pipeline
-│   │       ├── AnalyticsEngine.tsx      # SYSTEM 6: Multi-dimensional charts
-│   │       ├── CalculatorsHub.tsx       # 11 postal calculators
-│   │       ├── KnowledgeGraphExplorer.tsx # SVG graph explorer
-│   │       └── AdminControlCenter.tsx   # Admin panel (6 tabs)
-│   └── components/ui/                   # shadcn/ui components
-├── worklog.md                           # Build worklog
-└── download/
-    └── DAK-OS-Architecture.md           # This document
+│   │   ├── dakos/                     # 35+ core application components
+│   │   └── ui/                        # 38 shadcn/ui components
+│   ├── data/                          # 11 data files (exams, products, claims, materials, rates)
+│   ├── hooks/                         # Custom React hooks
+│   └── lib/                           # Utilities, external API helpers, auth
+├── knowledge/                         # 22 pre-chunked RAG documents
+│   ├── manuals/                       # Postal Manual Volumes
+│   ├── postal-guides/                 # PO Guide documents
+│   ├── circulars/                     # Postal circulars
+│   └── examinations/                  # Past exam papers with answer keys
+├── prisma/                            # Legacy schema (kept for reference — NOT used in production)
+├── vercel.json                        # Vercel deployment (rewrites /api/v1/* to Render)
+├── render.yaml                        # Root Render deployment config
+├── package.json                       # Frontend dependencies
+└── README.md
 ```
 
 ---
 
-## 4. DATABASE SCHEMA (Prisma Models)
+## 4. DATABASE SCHEMA (Legacy Prisma Models — Reference Only)
+
+> **Note**: The Prisma schema below was designed for a future full-featured database. The current production backend uses raw PostgreSQL via `sqlx` with auto-migrations. The Prisma schema is retained for reference and future implementation.
 
 ### Foundation
 - **User** (id, employeeCode, email, phone, name, passwordHash, role, circle, region, division, office, cadre, xp, level, streak, lastVisit, isActive, isVerified, timestamps)
@@ -138,7 +149,13 @@ This is **NOT** an exam website. This is **NOT** a PDF repository. This is a **P
 - **AuditLog** (userId, action, resource, resourceId, metadata[JSON], ipAddress, userAgent)
 - **SchemeConfig** (code, name, interestRate, minAmount, maxAmount, minTenureMonths, maxTenureMonths, compounding, taxBenefit)
 
-**Total: 19 Prisma models**
+### Current Production Tables (PostgreSQL via sqlx)
+- `knowledge_memory` — RAG knowledge entries (content, topic, summary, manual, source_url, metadata JSONB)
+- `chat_history` — AI chat logs (user_role, user_message, ai_reply, action_type, ai_provider)
+- `otp_store` — OTP records for admin authentication (identifier, otp, attempts, expires_at)
+- `users` — User accounts (id, email, role, created_at, updated_at)
+
+**Total Prisma models: 21 (reference only — not used in current production backend)**
 
 ---
 
@@ -149,60 +166,60 @@ This is **NOT** an exam website. This is **NOT** a PDF repository. This is a **P
   - Request: `{ message: string, history: Message[], role: UserRole }`
   - Response: `{ reply: string, actionType: 'rule'|'circular'|'exam'|'learning'|'procedure'|'search'|'general', ts: number }`
 
-### Planned (FastAPI Backend)
-```
-# Auth
-POST   /api/v1/auth/login
-POST   /api/v1/auth/refresh
-GET    /api/v1/auth/me
+### Implemented (Go Backend on Render — 13 endpoints)
 
-# Knowledge Engine
+| Method | Path | Description | Auth |
+|--------|------|-------------|------|
+| GET | `/api/v1/health` | Health check (DB + uptime) | No |
+| POST | `/api/v1/auth/login` | Admin login (password → OTP) | No |
+| POST | `/api/v1/auth/verify` | Verify OTP → JWT token | No |
+| GET | `/api/v1/auth/me` | Get current authenticated user | JWT |
+| POST | `/api/v1/chat` | DAK AI chat (3-layer RAG fallback) | No |
+| POST | `/api/v1/knowledge/query` | Search knowledge layer | No |
+| GET | `/api/v1/knowledge/live` | Live web search | No |
+| POST | `/api/v1/knowledge/ingest` | Upload PDF to knowledge layer | JWT + Admin |
+| GET | `/api/v1/external/pincode` | India Post pincode lookup | No |
+| GET | `/api/v1/external/weather` | Weather by place/coordinates | No |
+| GET | `/api/v1/external/geocode` | Geocoding | No |
+| GET | `/api/v1/external/holidays` | Indian public holidays | No |
+| GET | `/api/v1/external/ifsc` | Bank branch by IFSC code | No |
+| GET | `/api/v1/calculators/postage` | Postage calculator | No |
+
+### Planned (Future Expansion)
+```
+# Knowledge Engine (full-text search + vector search)
 GET    /api/v1/knowledge/search?q=...&type=...&page=...
 GET    /api/v1/manuals
-GET    /api/v1/manuals/:id
 GET    /api/v1/rules
-GET    /api/v1/rules/:id
 
 # Circular Intelligence
-GET    /api/v1/circulars?category=...&circle=...
-GET    /api/v1/circulars/:id
-POST   /api/v1/circulars/upload            # multipart PDF
-POST   /api/v1/circulars/:id/reprocess     # re-run AI pipeline
+GET    /api/v1/circulars
+POST   /api/v1/circulars/upload
+POST   /api/v1/circulars/:id/reprocess
 
 # Exam Intelligence
 GET    /api/v1/exams
-GET    /api/v1/exams/:code
-GET    /api/v1/questions?exam=...&year=...&circle=...&difficulty=...
-POST   /api/v1/questions                   # trainer creates
-PATCH  /api/v1/questions/:id/approve       # admin approves
-POST   /api/v1/mock-tests/generate         # AI mock gen
-POST   /api/v1/mock-tests/:id/attempt      # submit attempt
+GET    /api/v1/questions
+POST   /api/v1/mock-tests/generate
+POST   /api/v1/mock-tests/:id/attempt
 
 # Learning Engine
 GET    /api/v1/study-plans
 POST   /api/v1/study-plans
-GET    /api/v1/flashcards?category=...
-POST   /api/v1/flashcards/:id/master
+GET    /api/v1/flashcards
 
 # Knowledge Graph
-GET    /api/v1/graph?filter=...
+GET    /api/v1/graph
 GET    /api/v1/graph/node/:id
-GET    /api/v1/graph/neighbors/:id
 
 # Analytics
 GET    /api/v1/analytics/overview
 GET    /api/v1/analytics/exam/:code
-GET    /api/v1/analytics/circle/:code
 
 # Admin
 GET    /api/v1/admin/users
-PATCH  /api/v1/admin/users/:id/role
 GET    /api/v1/admin/audit-logs
-GET    /api/v1/admin/system-health
 PATCH  /api/v1/admin/ai-config
-
-# Calculators
-POST   /api/v1/calculators/:scheme
 ```
 
 ---
@@ -288,14 +305,16 @@ POST   /api/v1/calculators/:scheme
 - Knowledge graph visual explorer
 - 11 calculators with real math
 - Admin Control Center
-- Prisma schema defined (19 models)
+- Prisma schema designed for future use (21 models, reference only)
 
-### Phase 2: Backend Hardening (4-6 weeks)
-- Implement FastAPI backend with real PostgreSQL
-- Replace in-memory data with Prisma queries
-- JWT auth + RBAC middleware
-- File upload to MinIO for circular PDFs
-- Real OCR via Tesseract (Indic pack)
+### Phase 2: Go Backend Hardening (DONE — current production state)
+- Go 1.22 backend with Gin framework and Clean Architecture
+- PostgreSQL via Supabase (connection pooler on port 6543)
+- JWT auth + role-based middleware
+- 3-layer AI fallback chain (ZAI → OpenRouter → Knowledge Layer)
+- 7 free external APIs (pincode, weather, geocode, holidays, IFSC, forex, web search)
+- Docker multi-stage build (~15MB image) deployed on Render free tier
+- Vercel rewrites proxy `/api/v1/*` to Render backend
 
 ### Phase 3: AI Infrastructure (4 weeks)
 - Integrate Qdrant for vector search (replace mock search)
@@ -326,10 +345,10 @@ POST   /api/v1/calculators/:scheme
 
 | Phase | Duration | Key Deliverable |
 |-------|----------|----------------|
-| 1. MVP | ✅ Done | Working demo on Next.js |
-| 2. Backend | 4-6 wk | FastAPI + PostgreSQL + auth |
+| 1. MVP | Done | Working demo on Next.js |
+| 2. Go Backend | Done | Go 1.22 + Gin + PostgreSQL + JWT + Docker + Render deployment |
 | 3. AI Infra | 4 wk | Qdrant + Neo4j + real embeddings |
-| 4. Scale | 4 wk | Docker + K8s + CI/CD + monitoring |
+| 4. Scale | 4 wk | K8s + CI/CD + monitoring |
 | 5. Rollout | 8 wk | Production hardening, multi-tenant, PWA |
 | **Total** | **5-6 months** | **Production-ready nationwide platform** |
 
@@ -337,65 +356,59 @@ POST   /api/v1/calculators/:scheme
 
 ## 11. DEPLOYMENT ARCHITECTURE
 
-### Sandbox (current)
-- Next.js 16 on port 3000 (auto-restart dev server)
-- SQLite via Prisma (local file)
-- z-ai-web-dev-sdk for AI (server-side)
+### Sandbox (current — $0/month production)
+- Next.js 16 on Vercel (auto-deploy from GitHub)
+- Go 1.22 backend on Render (Docker, free tier)
+- PostgreSQL via Supabase (free 500MB, connection pooler port 6543)
+- z-ai-web-dev-sdk for AI (server-side, GLM-4.5)
 
-### Production (target)
+### Production (target — when scaling is needed)
 ```
 [User Browser]
     ↓ HTTPS (Caddy / AWS ALB)
-[Kubernetes Cluster - AWS EKS]
+[Kubernetes Cluster - AWS EKS or DigitalOcean]
     ├── Next.js Frontend (3 replicas, autoscaled)
-    ├── FastAPI Backend (5 replicas, autoscaled)
-    ├── PostgreSQL Aurora (multi-AZ)
+    ├── Go Backend (5 replicas, autoscaled)
+    ├── PostgreSQL Aurora (multi-AZ) or managed PostgreSQL
     ├── Qdrant Vector DB (3-node cluster)
     ├── Neo4j Cluster (3 nodes)
-    ├── Elasticsearch (3 nodes)
     ├── Redis Cluster (3 nodes)
-    ├── MinIO S3-compatible storage
     └── Z.ai LLM Gateway
-[Monitoring: Prometheus + Grafana + Sentry + ELK]
-[CI/CD: GitHub Actions → ECR → EKS]
+[Monitoring: Prometheus + Grafana + Sentry]
+[CI/CD: GitHub Actions → Container Registry → K8s]
 ```
 
 ---
 
 ## 12. DOCKER SETUP
 
+Docker is **actively used** in the current production deployment:
+
+- **Multi-stage Dockerfile** (`backend-go/Dockerfile`): Builds from `golang:1.22-alpine` (compile) to `alpine:3.20` (runtime), producing a ~15MB final image.
+- **Render deployment**: Render's free tier builds this Dockerfile on every push to `main` and runs it as a web service.
+- **Local development** (`backend-go/docker-compose.yml`): Spins up PostgreSQL 16 + Redis 7 + Go backend for local dev.
+
 ```yaml
-# docker-compose.yml (Phase 2+)
-version: '3.9'
+# docker-compose.yml (simplified)
 services:
-  web:
-    build: ./web
-    ports: ["3000:3000"]
-    env_file: .env
-  api:
-    build: ./api
-    ports: ["8000:8000"]
-    env_file: .env
   postgres:
-    image: postgres:16
-    volumes: [pgdata:/var/lib/postgresql/data]
-  qdrant:
-    image: qdrant/qdrant:latest
-    ports: ["6333:6333"]
-  neo4j:
-    image: neo4j:5
-    ports: ["7474:7474", "7687:7687"]
-  elasticsearch:
-    image: elasticsearch:8.11.0
-    environment: [discovery.type=single-node]
+    image: postgres:16-alpine
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
   redis:
     image: redis:7-alpine
-  minio:
-    image: minio/minio
-    command: server /data
+    ports: ["6379:6379"]
+  backend:
+    build: .
+    ports: ["8080:8080"]
+    depends_on: [postgres, redis]
 volumes:
-  pgdata:
+  postgres_data:
 ```
+
+### Kubernetes: Future Consideration
+
+Kubernetes is **not currently used**. The Docker image is already K8s-ready — when scaling is needed, creating Deployment/Service/Ingress manifests would require no code changes, only infrastructure configuration.
 
 ---
 
@@ -547,23 +560,15 @@ jobs:
 
 | Layer | Tech | Status |
 |-------|------|--------|
-| Frontend | Next.js 16, TypeScript, Tailwind 4, shadcn/ui | ✅ Live |
-| Animations | Framer Motion | ✅ Live |
-| Charts | Recharts | ✅ Live |
-| AI Layer | z-ai-web-dev-sdk (GLM-4) | ✅ Live |
-| ORM | Prisma (SQLite) | ✅ Schema defined |
-| Backend (target) | FastAPI + Python | 📋 Planned |
-| Database (target) | PostgreSQL (Aurora) | 📋 Planned |
-| Vector DB (target) | Qdrant | 📋 Planned |
-| Knowledge Graph (target) | Neo4j | 📋 Planned |
-| Search (target) | Elasticsearch | 📋 Planned |
-| Cache (target) | Redis | 📋 Planned |
-| Storage (target) | MinIO / S3 | 📋 Planned |
-| Auth (target) | JWT + RBAC | 📋 Planned |
-| Container | Docker | 📋 Planned |
-| Orchestration | Kubernetes (EKS) | 📋 Planned |
-| CI/CD | GitHub Actions | 📋 Planned |
-| Monitoring | Prometheus + Grafana + Sentry | 📋 Planned |
+| Frontend | Next.js 16, TypeScript, Tailwind 4, shadcn/ui | Done (Vercel) |
+| Animations | Framer Motion | Done |
+| Charts | Recharts | Done |
+| AI Layer | ZAI GLM-4.5 + OpenRouter fallback | Done (Go backend) |
+| Backend | Go 1.22 + Gin + sqlx | Done (Render Docker) |
+| Database | PostgreSQL (Supabase, port 6543) | Done |
+| Auth | JWT + OTP (Go backend) | Done |
+| Container | Docker (multi-stage, ~15MB) | Done |
+| Deployment | Vercel + Render + Supabase ($0/mo) | Done |
 
 ---
 

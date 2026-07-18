@@ -5,29 +5,21 @@ package models
 
 import "time"
 
-// ─── User & Auth ─────────────────────────────────────────────────────
+// ─── User Roles ─────────────────────────────────────────────────────
 
 // UserRole represents the five user types in DAK OS.
 type UserRole string
 
 const (
-	RoleAspirant       UserRole = "ASPIRANT"
-	RoleEmployee       UserRole = "EMPLOYEE"
-	RoleTrainer        UserRole = "TRAINER"
-	RoleAdministrator  UserRole = "ADMINISTRATOR"
-	RoleKnowledgeMgr   UserRole = "KNOWLEDGE_MANAGER"
-	RoleSuperAdmin     UserRole = "SUPER_ADMIN"
+	RoleAspirant      UserRole = "ASPIRANT"
+	RoleEmployee      UserRole = "EMPLOYEE"
+	RoleTrainer       UserRole = "TRAINER"
+	RoleAdministrator UserRole = "ADMINISTRATOR"
+	RoleKnowledgeMgr  UserRole = "KNOWLEDGE_MANAGER"
+	RoleSuperAdmin    UserRole = "SUPER_ADMIN"
 )
 
-// User represents an authenticated user.
-type User struct {
-	ID        string    `json:"id" db:"id"`
-	Role      UserRole  `json:"role" db:"role"`
-	Email     string    `json:"email" db:"email"`
-	Mobile    string    `json:"mobile" db:"mobile"`
-	Name      string    `json:"name" db:"name"`
-	CreatedAt time.Time `json:"created_at" db:"created_at"`
-}
+// ─── Auth ────────────────────────────────────────────────────────────
 
 // AuthRequest is the login request body.
 type AuthRequest struct {
@@ -50,6 +42,7 @@ type TokenResponse struct {
 // ─── Chat / AI ───────────────────────────────────────────────────────
 
 // ChatMessage represents a single message in a conversation.
+// Used by both handlers and the AI service — single source of truth.
 type ChatMessage struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`
@@ -99,34 +92,34 @@ type PostOffice struct {
 
 // PincodeResult is the response from the India Post Pincode API.
 type PincodeResult struct {
-	Message      string       `json:"message"`
-	Status       string       `json:"status"`
-	PostOffices  []PostOffice `json:"postOffices"`
+	Message     string       `json:"message"`
+	Status      string       `json:"status"`
+	PostOffices []PostOffice `json:"postOffices"`
 }
 
 // ─── Weather ─────────────────────────────────────────────────────────
 
 // WeatherData represents current weather conditions.
 type WeatherData struct {
-	Latitude          float64 `json:"latitude"`
-	Longitude         float64 `json:"longitude"`
-	Timezone          string  `json:"timezone"`
-	Temperature       float64 `json:"temperature"`
-	ApparentTemp      float64 `json:"apparentTemperature"`
-	Humidity          float64 `json:"humidity"`
-	WindSpeed         float64 `json:"windSpeed"`
-	WindDirection     float64 `json:"windDirection"`
-	WeatherCode       int     `json:"weatherCode"`
-	WeatherDesc       string  `json:"weatherDescription"`
-	IsDay             bool    `json:"isDay"`
-	Precipitation     float64 `json:"precipitation"`
-	CloudCover        float64 `json:"cloudCover"`
-	Pressure          float64 `json:"pressure"`
-	UVIndex           float64 `json:"uvIndex"`
-	MaxTemp           float64 `json:"maxTemp,omitempty"`
-	MinTemp           float64 `json:"minTemp,omitempty"`
-	Sunrise           string  `json:"sunrise,omitempty"`
-	Sunset            string  `json:"sunset,omitempty"`
+	Latitude      float64 `json:"latitude"`
+	Longitude     float64 `json:"longitude"`
+	Timezone      string  `json:"timezone"`
+	Temperature   float64 `json:"temperature"`
+	ApparentTemp  float64 `json:"apparentTemperature"`
+	Humidity      float64 `json:"humidity"`
+	WindSpeed     float64 `json:"windSpeed"`
+	WindDirection float64 `json:"windDirection"`
+	WeatherCode   int     `json:"weatherCode"`
+	WeatherDesc   string  `json:"weatherDescription"`
+	IsDay         bool    `json:"isDay"`
+	Precipitation float64 `json:"precipitation"`
+	CloudCover    float64 `json:"cloudCover"`
+	Pressure      float64 `json:"pressure"`
+	UVIndex       float64 `json:"uvIndex"`
+	MaxTemp       float64 `json:"maxTemp,omitempty"`
+	MinTemp       float64 `json:"minTemp,omitempty"`
+	Sunrise       string  `json:"sunrise,omitempty"`
+	Sunset        string  `json:"sunset,omitempty"`
 }
 
 // ─── Geocoding ───────────────────────────────────────────────────────
@@ -155,14 +148,14 @@ type Address struct {
 
 // Holiday represents an Indian public holiday.
 type Holiday struct {
-	Date       string   `json:"date"`
-	LocalName  string   `json:"localName"`
-	Name       string   `json:"name"`
-	Country    string   `json:"countryCode"`
-	Fixed      bool     `json:"fixed"`
-	Global     bool     `json:"global"`
-	Counties   []string `json:"counties,omitempty"`
-	Types      []string `json:"types"`
+	Date      string   `json:"date"`
+	LocalName string   `json:"localName"`
+	Name      string   `json:"name"`
+	Country   string   `json:"countryCode"`
+	Fixed     bool     `json:"fixed"`
+	Global    bool     `json:"global"`
+	Counties  []string `json:"counties,omitempty"`
+	Types     []string `json:"types"`
 }
 
 // ─── Knowledge Layer ─────────────────────────────────────────────────
@@ -184,64 +177,6 @@ type KnowledgeMemory struct {
 type KnowledgeQuery struct {
 	Query      string `json:"query" binding:"required"`
 	MaxResults int    `json:"maxResults"`
-}
-
-// KnowledgeChunk represents a text chunk from uploaded PDFs.
-type KnowledgeChunk struct {
-	Text       string  `json:"text"`
-	Category   string  `json:"category"`
-	Filename   string  `json:"filename"`
-	ChunkID    int     `json:"chunkId"`
-	Score      float64 `json:"score"`
-}
-
-// ─── Question Intelligence ───────────────────────────────────────────
-
-// QuestionIntelligence represents an AI-scored exam question.
-type QuestionIntelligence struct {
-	ID              string    `json:"id" db:"id"`
-	QuestionID      string    `json:"questionId" db:"question_id"`
-	Question        string    `json:"question" db:"question"`
-	Explanation     string    `json:"explanation,omitempty" db:"explanation"`
-	ReferenceSource string    `json:"referenceSource,omitempty" db:"reference_source"`
-	Subject         string    `json:"subject,omitempty" db:"subject"`
-	Topic           string    `json:"topic,omitempty" db:"topic"`
-	DifficultyScore int       `json:"difficultyScore" db:"difficulty_score"`
-	FrequencyScore  int       `json:"frequencyScore" db:"frequency_score"`
-	ImportanceScore int       `json:"importanceScore" db:"importance_score"`
-	ExamProbability int       `json:"examProbability" db:"exam_probability"`
-	ScoringModel    string    `json:"scoringModel" db:"scoring_model"`
-	ScoredAt        time.Time `json:"scoredAt" db:"scored_at"`
-}
-
-// ─── Notification ────────────────────────────────────────────────────
-
-// Notification represents a system notification.
-type Notification struct {
-	ID           int       `json:"id" db:"id"`
-	Title        string    `json:"title" db:"title"`
-	Body         string    `json:"body" db:"body"`
-	Category     string    `json:"category" db:"category"`
-	Priority     string    `json:"priority" db:"priority"`
-	Source       string    `json:"source,omitempty" db:"source"`
-	Circle       string    `json:"circle,omitempty" db:"circle"`
-	PublishedAt  time.Time `json:"publishedAt" db:"published_at"`
-}
-
-// ─── API Response Helpers ────────────────────────────────────────────
-
-// APIResponse is the standard JSON response wrapper.
-type APIResponse struct {
-	Status  string      `json:"status"`
-	Message string      `json:"message,omitempty"`
-	Data    interface{} `json:"data,omitempty"`
-}
-
-// ErrorResponse is the standard error response.
-type ErrorResponse struct {
-	Status  string `json:"status"`
-	Error   string `json:"error"`
-	Details string `json:"details,omitempty"`
 }
 
 // ─── IFSC / Bank ─────────────────────────────────────────────────────

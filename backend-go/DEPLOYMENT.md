@@ -15,7 +15,7 @@
 ```
 ┌─────────────────┐     HTTPS      ┌──────────────────┐     TCP      ┌─────────────────┐
 │   Vercel        │ ─────────────→ │   Render         │ ──────────→  │   Supabase      │
-│   (Frontend)    │   /api/v1/*    │   (Go Backend)   │   5432       │   (PostgreSQL)  │
+│   (Frontend)    │   /api/v1/*    │   (Go Backend)   │   6543       │   (PostgreSQL)  │
 │   Next.js 16    │                │   Gin + sqlx     │   SSL        │   + Auth + API  │
 │   dak-os.vercel │                │   .onrender.com  │              │   .supabase.co  │
 │   FREE          │                │   FREE           │              │   FREE (500MB)  │
@@ -49,9 +49,11 @@
    ```
    postgresql://postgres:[YOUR-PASSWORD]@db.xxx.supabase.co:5432/postgres
    ```
-8. Parse it to get individual values:
-   - **DB_HOST**: `db.xxx.supabase.co`
-   - **DB_PORT**: `5432`
+   > **Important**: Use the **Connection Pooler** settings instead of the direct connection above.
+   > Go to Supabase → Settings → Database → Connection Pooling for the correct host and port 6543.
+8. Parse the pooler connection to get individual values:
+   - **DB_HOST**: `aws-0-ap-southeast-1.pooler.supabase.com` (Connection Pooler hostname)
+   - **DB_PORT**: `6543` (Supabase Connection Pooler port — NOT 5432)
    - **DB_USER**: `postgres`
    - **DB_PASSWORD**: `[YOUR-PASSWORD]`
    - **DB_NAME**: `postgres`
@@ -81,8 +83,8 @@ Go to your service → Environment → add the following variables:
 | `GIN_MODE` | `release` | Disable debug output |
 | `SERVER_PORT` | `10000` | Render's default port |
 | `CORS_ALLOWED_ORIGINS` | `https://dak-os.vercel.app` | Your Vercel URL |
-| `DB_HOST` | `db.xxx.supabase.co` | From Supabase connection string |
-| `DB_PORT` | `5432` | |
+| `DB_HOST` | `aws-0-ap-southeast-1.pooler.supabase.com` | From Supabase → Settings → Database → Connection Pooler |
+| `DB_PORT` | `6543` | Supabase Connection Pooler port (NOT 5432) |
 | `DB_USER` | `postgres` | |
 | `DB_PASSWORD` | `[YOUR-SUPABASE-PASSWORD]` | |
 | `DB_NAME` | `postgres` | |
@@ -126,6 +128,9 @@ curl "https://dak-os-backend.onrender.com/api/v1/external/pincode?q=110001"
 
 # Test weather
 curl "https://dak-os-backend.onrender.com/api/v1/external/weather?place=Mumbai"
+
+# Test IFSC lookup
+curl "https://dak-os-backend.onrender.com/api/v1/external/ifsc?code=SBIN0001234"
 
 # Test DAK AI chat
 curl -X POST https://dak-os-backend.onrender.com/api/v1/chat \
@@ -264,7 +269,7 @@ ssh user@vps "docker pull your-registry/dakos-backend && docker run -d -p 80:808
 - Verify SSL mode is `require` (Supabase rejects non-SSL connections)
 - Check that DB_HOST doesn't include the port or protocol
 - Ensure Supabase project is active (not paused after 1 week inactivity)
-- Test connection: `psql "postgresql://postgres:PASSWORD@db.xxx.supabase.co:5432/postgres?sslmode=require"`
+- Test connection: `psql "postgresql://postgres:PASSWORD@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?sslmode=require"`
 
 ### Render service keeps spinning down
 - Free tier auto-sleeps after 15 min of no traffic

@@ -50,3 +50,5 @@ scripts/*.json
 scripts/*.png
 tool-results/
 knowledge/
+.vercel
+.env*

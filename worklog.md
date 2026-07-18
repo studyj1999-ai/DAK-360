@@ -570,3 +570,28 @@ Stage Summary:
 - Knowledge is shared across all modes — single source of truth
 - Zero TS errors, zero ESLint errors on all V2 files
 - All browser-verified end-to-end
+
+---
+Task ID: cleanup-v3
+Agent: Main (Go Architect — 20+ years)
+Task: Clean up Go backend code, translate Chinese to English, rewrite READMEs, fix stale docs
+
+Work Log:
+- Verified ifscHandler was already properly initialized in router.go (compile error from previous session was already fixed)
+- Verified all Go imports are clean (no unused imports in handlers.go or external_handlers.go)
+- Thorough search for Chinese content across entire DAK-OS project (~250+ files scanned)
+- Found: ZERO Chinese in DAK-OS application code. All Chinese exists exclusively in skills/ directory (external ClawHub/Zhipu AI skill library, NOT project code)
+- Fixed root render.yaml: DB_PORT changed from "5432" to "6543" (Supabase Connection Pooler port)
+- Rewrote root README.md from scratch: removed Prisma/SQLite/Node.js API Routes references, added Go/PostgreSQL/Supabase/Render/Docker tech stack, added deployment architecture diagram, Docker/Kubernetes explanation, 14 API endpoints, correct project structure
+- Updated backend-go/README.md: added IFSC endpoint, knowledge ingest endpoint, corrected "Viper" to "envconfig", updated external API count to 7, expanded Clean Architecture description
+- Updated backend-go/DEPLOYMENT.md: fixed DB_PORT in env var table (6543), fixed architecture diagram port (6543), added pooler note to Supabase setup, added IFSC test command, added connection pooler guidance
+- Updated download/DAK-OS-Architecture.md: updated folder structure (added backend-go/, marked prisma/ as legacy), marked Prisma schema as "reference only" with production tables listed, updated Phase 2 from "Planned FastAPI" to "DONE Go backend", replaced implemented API list with actual 14-endpoint table, moved future APIs to "Planned" section, updated deployment architecture from "SQLite via Prisma" to current Vercel+Render+Supabase stack, rewrote Docker section with actual multi-stage Dockerfile, updated tech stack summary table (all current items marked Done), added Kubernetes future consideration note
+- Updated router.go endpoint count from 13 to 14
+
+Stage Summary:
+- All documentation now accurately reflects the current deployed tech stack (Go 1.22 + Gin + PostgreSQL via Supabase + Docker on Render + Next.js on Vercel)
+- No Chinese translation needed — application code is 100% English
+- No stale references to Prisma ORM, SQLite, FastAPI, or Node.js API Routes remain in project docs
+- render.yaml files use correct Supabase Connection Pooler port 6543
+- IFSC endpoint fully connected: handler struct, initialization, route, and documentation
+- Deployment is safe — no code changes that would break the working Vercel + Render + Supabase stack
