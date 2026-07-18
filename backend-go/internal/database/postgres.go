@@ -29,11 +29,10 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
         if err == nil {
                 for _, ip := range ips {
                         if ip.To4() != nil {
-                                // Use IPv4 address directly in connection string via hostaddr or just host=IP
-                                // For lib/pq, setting host to an IP address forces IPv4
+                                // Use hostaddr to explicitly force IPv4 and avoid IPv6 resolution issues
                                 connStr = fmt.Sprintf(
-                                        "host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=10",
-                                        ip.String(), cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
+                                        "host=%s hostaddr=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=10",
+                                        cfg.DBHost, ip.String(), cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
                                 )
                                 break
                         }
