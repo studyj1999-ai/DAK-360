@@ -19,7 +19,11 @@ WORKDIR /build
 # Render uses repo root as build context, so go.mod is at backend-go/go.mod
 COPY backend-go/ ./
 
-# Download all dependencies — this creates go.sum automatically
+# Resolve all dependencies (direct + indirect) and create go.sum
+# go mod tidy adds missing indirect deps that go mod download doesn't
+RUN go mod tidy
+
+# Verify all dependencies are downloaded correctly
 RUN go mod download
 
 # Build the binary (verbose output for debugging)
