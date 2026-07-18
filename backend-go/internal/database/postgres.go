@@ -6,6 +6,7 @@ import (
         "context"
         "fmt"
         "net"
+        "os"
         "time"
 
         "github.com/studyj1999-ai/dak-os/backend-go/internal/config"
@@ -18,31 +19,60 @@ import (
 
 // ─── PostgreSQL ──────────────────────────────────────────────────────
 
-// ConnectPostgres establishes a connection to PostgreSQL with connection pooling.
-// Forces IPv4 by resolving the hostname manually — Render free tier doesn't support IPv6.
-func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
-        connStr := cfg.DatabaseURL()
+// resolveIPv4 resolves a hostname to an IPv4 address, forcing Go's pure
+// resolver and querying only A records (not AAAA/IPv6).
+// This is critical for Render free tier which doesn't support IPv6 outbound.
+func resolveIPv4(hostname string) (string, error) {
+        // Force Go's pure Go resolver (not cgo) — more reliable on Alpine/containers
+        os.Setenv("GODEBUG", "netdns=go")
 
-        // Resolve hostname to IPv4 address to avoid IPv6 "network unreachable" errors
-        // Render free tier doesn't support IPv6 outbound traffic
-        ips, err := net.LookupIP(cfg.DBHost)
-        if err == nil {
-                for _, ip := range ips {
-                        if ip.To4() != nil {
-                                // Use IPv4 address directly in connection string
-                                // sslmode=require encrypts but doesn't verify hostname (works with IP)
-                                connStr = fmt.Sprintf(
-                                        "host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
-                                        ip.String(), cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
-                                )
-                                break
-                        }
+        // Custom resolver that dials DNS over UDP (not UDP6)
+        resolver := &net.Resolver{
+                PreferGo: true,
+                Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
+                        d := net.Dialer{Timeout: 5 * time.Second}
+                        // Force "udp" (not "udp6") for DNS queries
+                        return d.DialContext(ctx, "udp", address)
+                },
+        }
+
+        // Query ONLY IPv4 addresses ("ip4" = A records only, no AAAA)
+        ips, err := resolver.LookupIP(context.Background(), "ip4", hostname)
+        if err != nil {
+                return "", fmt.Errorf("IPv4 DNS lookup failed for %s: %w", hostname, err)
+        }
+
+        for _, ip := range ips {
+                if ipv4 := ip.To4(); ipv4 != nil {
+                        return ipv4.String(), nil
                 }
         }
 
+        return "", fmt.Errorf("no IPv4 address found for %s (IPv6-only DNS?)", hostname)
+}
+
+// ConnectPostgres establishes a connection to PostgreSQL with connection pooling.
+// Forces IPv4 by resolving the hostname manually — Render free tier doesn't support IPv6.
+func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
+        // Step 1: Resolve hostname to IPv4 address
+        ipv4, err := resolveIPv4(cfg.DBHost)
+        if err != nil {
+                // If IPv4 resolution fails, fall back to hostname (will likely fail on Render
+                // but at least the error message will be clearer)
+                ipv4 = cfg.DBHost
+        }
+
+        // Step 2: Build connection string with IPv4 address
+        // sslmode=require encrypts but doesn't verify hostname (needed for IP-based connection)
+        connStr := fmt.Sprintf(
+                "host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
+                ipv4, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
+        )
+
         db, err := sqlx.Connect("postgres", connStr)
         if err != nil {
-                return nil, fmt.Errorf("failed to connect to PostgreSQL: %w", err)
+                return nil, fmt.Errorf("failed to connect to PostgreSQL (host=%s, ipv4=%s): %w",
+                        cfg.DBHost, ipv4, err)
         }
 
         // Connection pool settings — tuned for Render free tier (512MB RAM)
@@ -53,7 +83,8 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 
         // Verify connection
         if err := db.Ping(); err != nil {
-                return nil, fmt.Errorf("failed to ping PostgreSQL: %w", err)
+                return nil, fmt.Errorf("failed to ping PostgreSQL (host=%s, ipv4=%s): %w",
+                        cfg.DBHost, ipv4, err)
         }
 
         return db, nil

@@ -68,12 +68,17 @@ func main() {
                 logger.Warn("PostgreSQL connection attempt failed, retrying...",
                         zap.Int("attempt", i+1),
                         zap.Int("max", maxRetries),
+                        zap.String("db_host", cfg.DBHost),
                         zap.Error(err),
                 )
                 time.Sleep(5 * time.Second)
         }
         if err != nil {
-                logger.Fatal("Failed to connect to PostgreSQL after retries", zap.Error(err))
+                logger.Fatal("Failed to connect to PostgreSQL after retries",
+                        zap.String("db_host", cfg.DBHost),
+                        zap.String("hint", "Check: 1) DB_HOST is correct 2) DB_PASSWORD is correct 3) Supabase project is active (not paused) 4) IPv4/IPv6 issue — Render free tier doesn't support IPv6"),
+                        zap.Error(err),
+                )
         }
         defer db.Close()
         logger.Info("PostgreSQL connected successfully",
