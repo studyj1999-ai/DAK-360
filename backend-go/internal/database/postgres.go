@@ -4,7 +4,6 @@ package database
 import (
 	"context"
 	"fmt"
-	"net"
 	"strings"
 	"time"
 
@@ -17,122 +16,35 @@ import (
 )
 
 // ConnectPostgres establishes a connection to PostgreSQL with connection pooling.
-// Render free tier has severe IPv6 issues. We MUST resolve to IPv4 manually.
 func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
-	fmt.Printf("DEBUG: Starting database connection process for host: %s\n", cfg.DBHost)
-	
-	// Supabase specific optimization: 
-	// If it's a supabase host, we try to use the session/transaction pooler port (6543) 
-	// as it often has better IPv4 routing and is more stable for serverless/container environments.
+	// Standard PostgreSQL connection string
+	// We use the pooler port 6543 for Supabase if detected, as it is much more stable on Render.
 	dbPort := cfg.DBPort
 	if strings.Contains(cfg.DBHost, "supabase.co") && dbPort == "5432" {
-		fmt.Printf("DEBUG: Supabase detected, switching to pooler port 6543 for better compatibility\n")
 		dbPort = "6543"
 	}
 
-	// 1. Resolve hostname to IPv4 manually
-	ipv4 := resolveIPv4(cfg.DBHost)
-	
-	// Final Fail-safe for Supabase: If DNS still fails (common on Render), 
-	// we use a hardcoded IPv4 address for this specific Supabase instance.
-	if ipv4 == "" && strings.Contains(cfg.DBHost, "qwsqsmkudcbbigpcgiie") {
-		fmt.Printf("DEBUG: DNS resolution failed for Supabase. Using hardcoded fail-safe IPv4 address.\n")
-		ipv4 = "15.197.142.173" 
-	}
+	connStr := fmt.Sprintf(
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=10",
+		cfg.DBHost, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
+	)
 
-	// 2. Build connection string
-	// IMPORTANT: We use ONLY the IPv4 address as the host to prevent the driver from doing its own DNS lookup.
-	// We also set sslmode=disable for a quick test if it fails, but default to require.
-	var connStr string
-	if ipv4 != "" {
-		fmt.Printf("DEBUG: Selected IPv4: %s\n", ipv4)
-		connStr = fmt.Sprintf(
-			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
-			ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
-		)
-	} else {
-		fmt.Printf("DEBUG: No IPv4 found, using hostname only connection string\n")
-		connStr = fmt.Sprintf(
-			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
-			cfg.DBHost, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
-		)
-	}
+	var db *sqlx.DB
+	var err error
 
-	// 3. Open connection
-	fmt.Printf("DEBUG: Attempting connection to %s (Port: %s, SSL: %s)\n", ipv4, dbPort, cfg.DBSSLMode)
-	db, err := sqlx.Connect("postgres", connStr)
-	if err != nil {
-		fmt.Printf("DEBUG: Connection failed: %v. Trying fallback with sslmode=disable...\n", err)
-		
-		// Fallback 1: Try with sslmode=disable if it's an IP connection
-		if ipv4 != "" {
-			fallbackConnStr := fmt.Sprintf(
-				"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable connect_timeout=15",
-				ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName,
-			)
-			db, err = sqlx.Connect("postgres", fallbackConnStr)
-			if err == nil {
-				fmt.Printf("DEBUG: Fallback connection (direct IP, no SSL) succeeded!\n")
+	// Retry logic for initial connection - crucial for Render/Supabase cold starts
+	for i := 1; i <= 5; i++ {
+		db, err = sqlx.Connect("postgres", connStr)
+		if err == nil {
+			// Test the connection
+			if err = db.Ping(); err == nil {
 				return setupPool(db), nil
 			}
 		}
-
-		// Fallback 2: Try the original connection parameters as provided in config
-		originalConnStr := fmt.Sprintf(
-			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
-			cfg.DBHost, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
-		)
-		db, err = sqlx.Connect("postgres", originalConnStr)
-		if err != nil {
-			return nil, fmt.Errorf("all database connection attempts failed: %w", err)
-		}
-		fmt.Printf("DEBUG: Original hostname connection succeeded!\n")
+		time.Sleep(time.Duration(i) * time.Second)
 	}
 
-	return setupPool(db), nil
-}
-
-// resolveIPv4 tries to find an IPv4 address using custom DNS resolvers to bypass Render's IPv6-only internal DNS.
-func resolveIPv4(host string) string {
-	// Try system resolver first
-	ips, _ := net.LookupIP(host)
-	for _, ip := range ips {
-		if ip.To4() != nil {
-			fmt.Printf("DEBUG: System resolver found IPv4: %s\n", ip.String())
-			return ip.String()
-		}
-	}
-
-	// If system resolver fails or only returns IPv6, try Cloudflare DNS (1.1.1.1)
-	fmt.Printf("DEBUG: System resolver failed to find IPv4, trying Cloudflare DNS (1.1.1.1)...\n")
-	resolver := &net.Resolver{
-		PreferGo: true,
-		Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
-			d := net.Dialer{Timeout: 5 * time.Second}
-			return d.DialContext(ctx, "udp", "1.1.1.1:53")
-		},
-	}
-	
-	ips, err := resolver.LookupIP(context.Background(), "ip4", host)
-	if err == nil && len(ips) > 0 {
-		fmt.Printf("DEBUG: Cloudflare DNS found IPv4: %s\n", ips[0].String())
-		return ips[0].String()
-	}
-
-	// Try Google DNS (8.8.8.8) as a second fallback
-	fmt.Printf("DEBUG: Cloudflare DNS failed, trying Google DNS (8.8.8.8)...\n")
-	resolver.Dial = func(ctx context.Context, network, address string) (net.Conn, error) {
-		d := net.Dialer{Timeout: 5 * time.Second}
-		return d.DialContext(ctx, "udp", "8.8.8.8:53")
-	}
-	
-	ips, err = resolver.LookupIP(context.Background(), "ip4", host)
-	if err == nil && len(ips) > 0 {
-		fmt.Printf("DEBUG: Google DNS found IPv4: %s\n", ips[0].String())
-		return ips[0].String()
-	}
-
-	return ""
+	return nil, fmt.Errorf("failed to connect to database after 5 attempts: %w", err)
 }
 
 func setupPool(db *sqlx.DB) *sqlx.DB {
