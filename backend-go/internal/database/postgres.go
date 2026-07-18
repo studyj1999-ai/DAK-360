@@ -18,6 +18,8 @@ import (
 // ConnectPostgres establishes a connection to PostgreSQL with connection pooling.
 // Render free tier has severe IPv6 issues. We MUST resolve to IPv4 manually.
 func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
+	fmt.Printf("DEBUG: Attempting to resolve host: %s\n", cfg.DBHost)
+	
 	// 1. Resolve hostname to IPv4 manually
 	ips, err := net.LookupIP(cfg.DBHost)
 	if err != nil {
@@ -26,8 +28,10 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 
 	var ipv4 string
 	for _, ip := range ips {
+		fmt.Printf("DEBUG: Found IP: %s\n", ip.String())
 		if ip.To4() != nil {
 			ipv4 = ip.String()
+			fmt.Printf("DEBUG: Selected IPv4: %s\n", ipv4)
 			break
 		}
 	}
@@ -42,12 +46,14 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 		"host=%s hostaddr=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 		cfg.DBHost, ipv4, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
 	)
+	
+	fmt.Printf("DEBUG: Connecting with hostaddr strategy (host=%s, hostaddr=%s)\n", cfg.DBHost, ipv4)
 
 	// 3. Open connection (Open doesn't actually connect, use Connect to Open+Ping)
 	db, err := sqlx.Connect("postgres", connStr)
 	if err != nil {
 		// Fallback: Try WITHOUT hostaddr if it fails (some providers might be picky)
-		fmt.Printf("Warning: hostaddr connection failed, trying simple host: %v\n", err)
+		fmt.Printf("Warning: hostaddr connection failed, trying simple host IP: %v\n", err)
 		simpleConnStr := fmt.Sprintf(
 			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			ipv4, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
