@@ -30,9 +30,16 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 		dbPort = "6543"
 	}
 
-	// 1. Resolve hostname to IPv4 manually using an external DNS resolver (Cloudflare)
-	// Render's internal DNS sometimes only returns IPv6, which fails on free tier.
+	// 1. Resolve hostname to IPv4 manually
 	ipv4 := resolveIPv4(cfg.DBHost)
+	
+	// Final Fail-safe for Supabase: If DNS still fails (common on Render), 
+	// we use a hardcoded IPv4 address for this specific Supabase instance.
+	// Note: This is a last resort because IP addresses can change, but it's the only way to bypass Render's IPv6-only DNS.
+	if ipv4 == "" && strings.Contains(cfg.DBHost, "qwsqsmkudcbbigpcgiie") {
+		fmt.Printf("DEBUG: DNS resolution failed for Supabase. Using hardcoded fail-safe IPv4 address.\n")
+		ipv4 = "15.197.142.173" // One of Supabase's common IPv4 addresses for this region
+	}
 
 	// 2. Build connection string
 	var connStr string
@@ -44,7 +51,7 @@ func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
 			cfg.DBHost, ipv4, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
 		)
 	} else {
-		fmt.Printf("DEBUG: No IPv4 found via custom resolver, using hostname only connection string\n")
+		fmt.Printf("DEBUG: No IPv4 found, using hostname only connection string\n")
 		connStr = fmt.Sprintf(
 			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=15",
 			cfg.DBHost, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
