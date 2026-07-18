@@ -22,9 +22,9 @@ COPY backend-go/ ./
 # Download all dependencies — this creates go.sum automatically
 RUN go mod download
 
-# Build the binary
+# Build the binary (verbose output for debugging)
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
-    go build -ldflags="-s -w" -trimpath \
+    go build -v -ldflags="-s -w" -trimpath \
     -o /dakos-server \
     ./cmd/server/
 
