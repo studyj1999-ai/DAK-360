@@ -49,6 +49,6 @@ upload/
 scripts/*.json
 scripts/*.png
 tool-results/
-knowledge/
+!backend-go/internal/knowledge/
 .vercel
 .env*

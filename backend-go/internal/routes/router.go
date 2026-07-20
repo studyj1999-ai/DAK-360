@@ -8,6 +8,7 @@ import (
         "github.com/studyj1999-ai/dak-os/backend-go/internal/config"
         "github.com/studyj1999-ai/dak-os/backend-go/internal/database"
         "github.com/studyj1999-ai/dak-os/backend-go/internal/handlers"
+        "github.com/studyj1999-ai/dak-os/backend-go/internal/knowledge"
         "github.com/studyj1999-ai/dak-os/backend-go/internal/middleware"
 
         "github.com/gin-gonic/gin"
@@ -67,12 +68,26 @@ func SetupRouter(
                 // DAK AI Chat (public access)
                 v1.POST("/chat", chatHandler.Chat)
 
-                // Knowledge Layer
-                knowledge := v1.Group("/knowledge")
+                // Knowledge Layer (RAG + live search)
+                knowledgeGroup := v1.Group("/knowledge")
                 {
-                        knowledge.POST("/query", knowledgeHandler.Query)
-                        knowledge.GET("/live", knowledgeHandler.LiveSearch)
-                        knowledge.POST("/ingest", middleware.AuthRequired(cfg), knowledgeHandler.Ingest)
+                        knowledgeGroup.POST("/query", knowledgeHandler.Query)
+                        knowledgeGroup.GET("/live", knowledgeHandler.LiveSearch)
+                        knowledgeGroup.POST("/ingest", middleware.AuthRequired(cfg), knowledgeHandler.Ingest)
+                }
+
+                // Academy — Exam Study System (knowledge brain powered)
+                academyHandler := knowledge.NewAcademyHandler()
+                academy := v1.Group("/academy")
+                {
+                        academy.GET("/syllabus", academyHandler.GetSyllabus)
+                        academy.GET("/chapters", academyHandler.ListChapters)
+                        academy.GET("/chapters/:id", academyHandler.GetChapter)
+                        academy.GET("/questions", academyHandler.GetQuestions)
+                        academy.POST("/mock-test/start", academyHandler.StartMockTest)
+                        academy.POST("/mock-test/submit", academyHandler.SubmitMockTest)
+                        academy.GET("/search", academyHandler.SearchKnowledge)
+                        academy.GET("/brain/stats", academyHandler.BrainStats)
                 }
 
                 // External APIs (all free, no API keys required — public access)
@@ -110,8 +125,9 @@ func SetupRouter(
         })
 
         logger.Info("Routes configured",
-                zap.Int("endpoints", 16),
+                zap.Int("endpoints", 24),
                 zap.String("base", "/api/v1"),
+                zap.String("academy", "/api/v1/academy/*"),
         )
 
         return router

@@ -1,6 +1,6 @@
 // Package main is the entry point for the DAK OS Go backend.
-// It initializes configuration, database, routes, and starts the HTTP server
-// with graceful shutdown support.
+// It initializes configuration, knowledge brain, database, routes, and
+// starts the HTTP server with graceful shutdown support.
 package main
 
 import (
@@ -15,6 +15,7 @@ import (
 
         "github.com/studyj1999-ai/dak-os/backend-go/internal/config"
         "github.com/studyj1999-ai/dak-os/backend-go/internal/database"
+        "github.com/studyj1999-ai/dak-os/backend-go/internal/knowledge"
         "github.com/studyj1999-ai/dak-os/backend-go/internal/routes"
 
         "github.com/jmoiron/sqlx"
@@ -51,6 +52,13 @@ func main() {
         if err != nil {
                 logger.Fatal("Failed to load configuration", zap.Error(err))
         }
+        // Initialize Knowledge Brain (BEFORE database - works offline)
+        knowledge.InitStore()
+        logger.Info("Knowledge brain initialized",
+                zap.Int("chapters", len(knowledge.GlobalStore.Chapters)),
+                zap.Int("questions", len(knowledge.GlobalStore.Questions)),
+        )
+
         logger.Info("Configuration loaded",
                 zap.String("env", cfg.AppEnv),
                 zap.String("port", cfg.ServerPort),
