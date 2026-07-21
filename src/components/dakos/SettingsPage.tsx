@@ -163,21 +163,21 @@ function AboutTab() {
           employees, trainers, and administrators across 18 postal circles nationwide.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mt-3">
-          Built with Next.js 16, TypeScript, Prisma ORM, and GLM-4 AI, DAK OS demonstrates product
-          thinking, system design, domain expertise, and full-stack engineering capability across 26,000+
-          lines of code, 21 database models, 18 React components, 6 API endpoints, and 60+ AI-scored
-          questions with source traceability.
+          Built with Next.js 16, Go 1.22 (Gin), TypeScript, PostgreSQL, and GLM-4 AI, DAK OS demonstrates product
+          thinking, system design, domain expertise, and full-stack engineering capability across a decoupled
+          frontend-backend architecture with 45+ React components, 24 Go backend endpoints, 6 PostgreSQL tables,
+          in-memory Neural Knowledge Brain, 3-layer AI fallback chain, and PWA installable as a native app.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
           {[
-            { label: "Knowledge Management", desc: "Semantic search across 12 manuals, 10 rules, all circulars" },
-            { label: "AI Search", desc: "GLM-4 powered DAK Mitra with action routing" },
-            { label: "Exam Intelligence", desc: "60 PYQs with 4-dimensional AI scoring" },
-            { label: "Learning Platform", desc: "Study planner, flashcards, AI tutor, study materials" },
-            { label: "Products Intelligence", desc: "12 products with 7-tab detail + claim procedures" },
+            { label: "Neural Knowledge Brain", desc: "In-memory compiled Go knowledge store with 7 API endpoints" },
+            { label: "AI Search (3-Layer)", desc: "ZAI GLM-4.5 → OpenRouter Llama 3.1 → Knowledge-only fallback" },
+            { label: "RAG Pipeline", desc: "PostgreSQL ILIKE → External APIs → Live Web Search → AI synthesis" },
+            { label: "Exam Intelligence", desc: "AI-scored PYQs with 4-dimensional scoring + source traceability" },
+            { label: "Learning Platform", desc: "Study materials, AI tutor, mock tests, flashcards" },
+            { label: "Products Intelligence", desc: "12 savings products with live interest rates + calculators" },
             { label: "Advisory System", desc: "Customer profiling + AI scheme recommendation" },
-            { label: "Administrative Hub", desc: "Users, audit logs, AI config, system health" },
-            { label: "Digital Memory", desc: "58-node knowledge graph with 12 relationship types" },
+            { label: "2FA Admin Auth", desc: "Password → OTP (Gmail SMTP + MSG91 SMS) → JWT" },
           ].map((item) => (
             <div key={item.label} className="p-2.5 rounded-md border border-border bg-muted/20">
               <div className="text-xs font-bold text-primary">{item.label}</div>
@@ -213,14 +213,14 @@ function AboutTab() {
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
-            { label: "Core Systems", value: "6", icon: Sparkles },
-            { label: "Extended Modules", value: "6", icon: Code },
-            { label: "Prisma Models", value: "21", icon: Database },
+            { label: "React Components", value: "45+", icon: Sparkles },
+            { label: "Go API Endpoints", value: "24", icon: Code },
+            { label: "PostgreSQL Tables", value: "6", icon: Database },
             { label: "Postal Products", value: "12", icon: BookOpen },
-            { label: "Exams Covered", value: "8", icon: Award },
-            { label: "User Roles", value: "5", icon: User },
-            { label: "Knowledge Graph Nodes", value: "32", icon: Shield },
-            { label: "Historical Rate Quarters", value: "40", icon: Calendar },
+            { label: "User Roles", value: "6", icon: User },
+            { label: "Next.js API Routes", value: "18", icon: Activity },
+            { label: "Knowledge Chapters", value: "6+", icon: Shield },
+            { label: "Free APIs Integrated", value: "6", icon: Calendar },
           ].map((s) => {
             const Icon = s.icon;
             return (
@@ -327,12 +327,16 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
             </div>
           </Button>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" className="flex-1 h-10" disabled>
-              <Github className="h-3.5 w-3.5 mr-1.5" /> GitHub (coming soon)
+            <a href="https://github.com/studyj1999-ai/dak-os" target="_blank" rel="noopener noreferrer">
+            <Button variant="outline" size="sm" className="flex-1 h-10">
+              <Github className="h-3.5 w-3.5 mr-1.5" /> GitHub Repo
             </Button>
-            <Button variant="outline" size="sm" className="flex-1 h-10" disabled>
-              <ExternalLink className="h-3.5 w-3.5 mr-1.5" /> Project Page (coming soon)
+          </a>
+            <a href="https://dak-os.vercel.app" target="_blank" rel="noopener noreferrer">
+            <Button variant="outline" size="sm" className="flex-1 h-10">
+              <ExternalLink className="h-3.5 w-3.5 mr-1.5" /> Live App
             </Button>
+          </a>
           </div>
         </div>
       </Card>
@@ -362,50 +366,63 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
 function TechTab() {
   const stack = [
     {
-      category: "Frontend",
+      category: "Frontend (Next.js 16)",
       icon: Code,
       items: [
-        { name: "Next.js 16", note: "App Router, Turbopack" },
-        { name: "TypeScript 5", note: "Strict mode" },
-        { name: "Tailwind CSS 4", note: "Custom India Post theme" },
-        { name: "shadcn/ui", note: "50+ components" },
-        { name: "Framer Motion", note: "Animations & transitions" },
-        { name: "Recharts", note: "Charts & data visualization" },
-        { name: "Lucide React", note: "Icon system" },
+        { name: "Next.js 16.1", note: "App Router, Standalone output, Rewrites proxy" },
+        { name: "React 19", note: "Concurrent rendering, Server Components" },
+        { name: "TypeScript 5", note: "Strict mode, bundler module resolution" },
+        { name: "Tailwind CSS 4", note: "oklch color system, custom India Post theme" },
+        { name: "shadcn/ui (44)", note: "new-york style, Radix UI primitives" },
+        { name: "Framer Motion 12", note: "AnimatePresence, page transitions" },
+        { name: "React Query 5", note: "Server state & async data management" },
+        { name: "Zustand 5", note: "Client-side state management" },
+        { name: "React Hook Form 7", note: "Form handling with Zod validation" },
+        { name: "Recharts 2", note: "Charts & analytics dashboard" },
+        { name: "Lucide React", note: "Consistent icon system (500+ icons)" },
+        { name: "cmdk", note: "Ctrl+K command palette search" },
       ],
     },
     {
-      category: "Backend & Data",
+      category: "Backend (Go 1.22)",
       icon: Database,
       items: [
-        { name: "Prisma ORM", note: "21 models, SQLite → PostgreSQL ready" },
-        { name: "Next.js API Routes", note: "Serverless endpoints" },
-        { name: "z-ai-web-dev-sdk", note: "GLM-4 AI backend (DAK Mitra)" },
-        { name: "SQLite", note: "Development database" },
+        { name: "Gin 1.10", note: "HTTP framework, middleware chain" },
+        { name: "sqlx + lib/pq", note: "PostgreSQL driver with connection pooling" },
+        { name: "PostgreSQL 16", note: "Supabase hosted, 6 tables, GIN indexes" },
+        { name: "Redis 7", note: "Optional caching layer (go-redis)" },
+        { name: "Zap Logger", note: "Structured logging (error/warn/info)" },
+        { name: "Viper", note: "Configuration management from env vars" },
+        { name: "JWT (golang-jwt)", note: "HMAC-SHA256 token auth" },
+        { name: "Docker Multi-stage", note: "Alpine-based, ~15MB final image" },
       ],
     },
     {
       category: "AI & Intelligence",
       icon: Sparkles,
       items: [
-        { name: "GLM-4 (Z.ai)", note: "DAK Mitra AI assistant" },
-        { name: "Action Routing", note: "Rule/Circular/Exam/Advisory detection" },
-        { name: "Question Intelligence", note: "AI-computed difficulty/frequency/importance scores" },
-        { name: "Advisory Engine", note: "Customer profiling + scheme recommendation" },
-        { name: "Projection Engine", note: "Year-by-year growth calculations" },
+        { name: "ZAI GLM-4.5", note: "Primary AI (z-ai-web-dev-sdk)" },
+        { name: "OpenRouter Llama 3.1", note: "Free fallback AI provider" },
+        { name: "3-Layer Fallback Chain", note: "ZAI → OpenRouter → Knowledge-only (no AI)" },
+        { name: "RAG Pipeline (Go)", note: "Knowledge → External APIs → Web Search → AI" },
+        { name: "Neural Knowledge Brain", note: "Postal exam data compiled in Go source code" },
+        { name: "Question Intelligence", note: "4-dimensional AI scoring (difficulty/frequency/importance/probability)" },
+        { name: "Action Routing", note: "Rule/Circular/Exam/Advisory/General detection" },
+        { name: "Mock Test Engine", note: "Random 25-Q tests, +2/0 marking" },
       ],
     },
     {
-      category: "Planned (Production)",
+      category: "Deployment & Infra",
       icon: Shield,
       items: [
-        { name: "PostgreSQL", note: "Production database" },
-        { name: "Qdrant", note: "Vector database for RAG" },
-        { name: "Neo4j", note: "Knowledge graph storage" },
-        { name: "Elasticsearch", note: "Full-text search" },
-        { name: "Redis", note: "Caching layer" },
-        { name: "MinIO", note: "Object storage for PDFs" },
-        { name: "Docker + Kubernetes", note: "Containerization & orchestration" },
+        { name: "Vercel (Free)", note: "Frontend hosting, auto-deploy on push" },
+        { name: "Render (Free)", note: "Go backend Docker, Singapore region" },
+        { name: "Supabase (Free)", note: "PostgreSQL 16, port 6543 connection pooler" },
+        { name: "Next.js Rewrites", note: "/api/v1/* → Render backend (no CORS)" },
+        { name: "PWA (Service Worker)", note: "Installable, cache-first static, network-first API" },
+        { name: "Docker Compose", note: "PostgreSQL + Redis + Backend local dev" },
+        { name: "Gmail SMTP + MSG91", note: "2FA OTP delivery (email + SMS)" },
+        { name: "6 Free APIs", note: "Pincode, Weather, Geocode, Holidays, IFSC, AI" },
       ],
     },
   ];
