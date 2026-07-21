@@ -52,3 +52,6 @@ tool-results/
 !backend-go/internal/knowledge/
 .vercel
 .env*
+skills/
+scripts/
+.python-version
