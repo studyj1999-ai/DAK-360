@@ -1,0 +1,4 @@
+# Force GitHub to classify JSX/TSX files correctly as TypeScript, not HTML
+*.tsx linguist-language=TypeScript
+*.jsx linguist-language=JavaScript
+*.mdx linguist-language=Markdown
