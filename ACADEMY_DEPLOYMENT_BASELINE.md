@@ -80,3 +80,11 @@ Commit `57705f0` was confirmed through both the Vercel Academy proxy and the Ren
 The live learner path reached the two process maps and the related source-backed chapter content. That inspection also found a blank **Historical textbook boundary** card on current-only visual payloads. Commit `0892d73` contains the targeted renderer correction. The first refresh after that push still showed the former label, so it was not treated as verified at that point.
 
 After a deployment wait, a fresh learner flow was opened again through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The Parcel Retail and Domestic Money Order maps now display only their populated **Current source boundary** card. The historical boundary remains visible only on the dual-boundary postage / franking map, where it is substantive. The release is therefore live-verified for content, API payload and visual rendering.
+
+## Domestic Tariff Core Data
+
+> **Released:** 23 August 2026.
+
+Commit `b802d9b` added a separate, dated two-page Domestic Tariff source record, a core Letter/publication/Gyan Post rate note, and a responsive article-to-rate-band map. After the automatic deploy completed, both the Render Academy endpoint and the Vercel proxy returned `note-p1-products-41-domestic-tariff-core` and `visual-p1-products-domestic-tariff-map`. The reader-path visual verification is being completed through the normal Academy route; raw tariff PDF or binary assets remain absent.
+
+The final live learner route—**Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**—rendered the Domestic Tariff comparison map with its 12 August 2026 current-page boundary. It showed the Letter, Letter Card/Post Card, Book Post, Literature for the Blind, publication / Gyan Post and product-specific-addition distinctions without presenting unscoped additions as general rates. The milestone is live-verified for API payload and reader rendering.
