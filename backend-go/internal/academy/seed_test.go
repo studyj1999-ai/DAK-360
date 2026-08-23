@@ -83,7 +83,7 @@ func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
 
 func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.T) {
 	notes := chapterNotes()
-	if len(notes) < 14 {
+	if len(notes) < 16 {
 		t.Fatalf("expected detailed Products and Services notes, got %d", len(notes))
 	}
 	seen := map[string]bool{}
@@ -96,7 +96,7 @@ func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.
 		}
 		seen[note.ID] = true
 	}
-	for _, expected := range []string{"note-p1-products-02-letter", "note-p1-products-08-speed-post", "note-p1-products-09-postage-franking", "note-p1-products-12-pli", "note-p1-products-13-rpli", "note-p1-products-14-social-security"} {
+	for _, expected := range []string{"note-p1-products-02-letter", "note-p1-products-08-speed-post", "note-p1-products-09-postage-franking", "note-p1-products-12-pli", "note-p1-products-13-rpli", "note-p1-products-14-social-security", "note-p1-products-15-ippb-doorstep", "note-p1-products-16-business-services"} {
 		if !seen[expected] {
 			t.Fatalf("expected detailed Products and Services note %s", expected)
 		}
@@ -124,7 +124,7 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 		t.Fatal("expected current organisation, APS Base Circle, and historic RMS units to keep their distinct source boundaries")
 	}
 	visuals := topicVisualBlueprints()
-	if len(visuals) < 10 {
+	if len(visuals) < 11 {
 		t.Fatalf("expected a visual curriculum for the key structural and procedural topics, got %d blueprints", len(visuals))
 	}
 	seen := map[string]bool{}
