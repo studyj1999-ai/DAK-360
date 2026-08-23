@@ -70,3 +70,13 @@ Commit `9e29ffc` was then confirmed through the same live topic payload. Its det
 Commit `2095c7f` was confirmed through the Vercel Academy proxy after deployment. The detailed Public Provident Fund and Sukanya Samriddhi Account notes are live in the ordered Products and Services chapter payload, with their current-source links and explicit rate / condition boundaries retained.
 
 Commit `b856530` was confirmed through the live Academy topic payload. The expanded savings module is live with detailed TD, KVP, MSSC, NSC and PM CARES for Children notes; the dated **1 July 2026 to 30 September 2026** rate-reference note; and the source-backed savings-concept map. MSSC is visibly source-bounded as no longer open for new accounts according to its current panel.
+
+## Parcel Retail and Domestic Money Order Expansion
+
+> **Released:** 23 August 2026.
+
+Commit `57705f0` was confirmed through both the Vercel Academy proxy and the Render backend topic payload. Both public routes contain `note-p1-products-27-parcel-retail`, `note-p1-products-28-domestic-money-order`, `visual-p1-products-parcel-retail-flow`, and `visual-p1-products-money-order-flow`. The Parcel note preserves the official tariff’s 1 August 2026 effective-date boundary; the Money Order note preserves the current page’s payment and exception-path boundaries.
+
+The live learner path reached the two process maps and the related source-backed chapter content. That inspection also found a blank **Historical textbook boundary** card on current-only visual payloads. Commit `0892d73` contains the targeted renderer correction. The first refresh after that push still showed the former label, so it was not treated as verified at that point.
+
+After a deployment wait, a fresh learner flow was opened again through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The Parcel Retail and Domestic Money Order maps now display only their populated **Current source boundary** card. The historical boundary remains visible only on the dual-boundary postage / franking map, where it is substantive. The release is therefore live-verified for content, API payload and visual rendering.
