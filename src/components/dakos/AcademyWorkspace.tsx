@@ -21,8 +21,10 @@ import {
   Timer,
 } from "lucide-react";
 import { academyApi, type AcademyExam, type AcademyPaper, type AcademyTopic, type TopicDetail } from "@/lib/academy";
+import { AcademyBookIndex } from "@/components/dakos/AcademyBookIndex";
+import { AcademySyllabusSheet } from "@/components/dakos/AcademySyllabusSheet";
 
-type View = "exams" | "examHome" | "syllabus" | "materials" | "topics" | "topic" | "questions";
+type View = "exams" | "examHome" | "syllabus" | "materials" | "books" | "topic" | "questions";
 
 const examPalette = [
   "from-rose-600 via-red-500 to-orange-400",
@@ -44,6 +46,7 @@ export default function AcademyWorkspace() {
   const [exam, setExam] = useState<AcademyExam | null>(null);
   const [papers, setPapers] = useState<AcademyPaper[]>([]);
   const [topics, setTopics] = useState<AcademyTopic[]>([]);
+  const [syllabusTopics, setSyllabusTopics] = useState<AcademyTopic[]>([]);
   const [paper, setPaper] = useState<AcademyPaper | null>(null);
   const [topicDetail, setTopicDetail] = useState<TopicDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -70,8 +73,18 @@ export default function AcademyWorkspace() {
     setLoading(true); setError("");
     try {
       const data = await academyApi.getSyllabus(exam.code, nextPaper.code);
-      setPaper(nextPaper); setTopics(data.topics); setView("topics");
+      setPaper(nextPaper); setTopics(data.topics); setView("books");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load syllabus topics."); }
+    finally { setLoading(false); }
+  }
+
+  async function openSyllabus() {
+    if (!exam) return;
+    setLoading(true); setError("");
+    try {
+      const data = await academyApi.getSyllabus(exam.code);
+      setSyllabusTopics(data.topics); setView("syllabus");
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load the syllabus copy."); }
     finally { setLoading(false); }
   }
 
@@ -85,8 +98,8 @@ export default function AcademyWorkspace() {
   const back = () => {
     if (view === "examHome") setView("exams");
     else if (view === "syllabus" || view === "materials" || view === "questions") setView("examHome");
-    else if (view === "topics") setView("materials");
-    else if (view === "topic") setView("topics");
+    else if (view === "books") setView("materials");
+    else if (view === "topic") setView("books");
   };
 
   if (loading && !exams.length) return <div className="rounded-3xl border bg-card p-8 text-sm text-muted-foreground">Loading Academy from the Go study backend…</div>;
@@ -96,10 +109,10 @@ export default function AcademyWorkspace() {
     {error && <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-100"><strong>Academy data is unavailable.</strong><p className="mt-1 opacity-85">{error}</p></div>}
 
     {view === "exams" && <ExamList exams={exams} onOpen={openExam} />}
-    {view === "examHome" && exam && <ExamHome exam={exam} papers={papers} onOpen={(next) => setView(next)} />}
-    {view === "syllabus" && exam && <SyllabusCopy exam={exam} papers={papers} onPaperTopics={loadTopics} />}
+    {view === "examHome" && exam && <ExamHome exam={exam} papers={papers} onOpen={(next) => next === "syllabus" ? void openSyllabus() : setView(next)} />}
+    {view === "syllabus" && exam && <AcademySyllabusSheet exam={exam} papers={papers} topics={syllabusTopics} />}
     {view === "materials" && <MaterialPapers papers={activePapers} onSelect={loadTopics} />}
-    {view === "topics" && paper && <TopicList paper={paper} topics={topics} onSelect={openTopic} />}
+    {view === "books" && paper && <AcademyBookIndex paper={paper} topics={topics} onSelect={openTopic} />}
     {view === "topic" && topicDetail && <TopicReader detail={topicDetail} />}
     {view === "questions" && <QuestionsIntro />}
     {loading && <div className="fixed inset-0 z-50 grid place-items-center bg-background/55 backdrop-blur-sm"><div className="rounded-2xl border bg-card px-5 py-3 text-sm font-semibold shadow-xl">Loading source-backed Academy content…</div></div>}
