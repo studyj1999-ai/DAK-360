@@ -81,6 +81,15 @@ func SetupRouter(
 			knowledgeGroup.GET("/search", textCatalogHandler.Search)
 		}
 
+		// Memory Brain — the single source of truth for all retained knowledge flows.
+		brain := v1.Group("/brain")
+		{
+			brain.GET("/status", textCatalogHandler.Status)
+			brain.GET("/records", textCatalogHandler.List)
+			brain.GET("/records/:id", textCatalogHandler.Get)
+			brain.GET("/search", textCatalogHandler.Search)
+		}
+
 		// Academy — Exam Study System (knowledge brain powered)
 		academyHandler := knowledge.NewAcademyHandler()
 		academy := v1.Group("/academy")

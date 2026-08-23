@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-23T06:54:39.778Z",
+  "generatedAt": "2026-08-23T07:20:00.970Z",
   "sourceFileCount": 11,
   "documentCount": 911,
   "moduleCounts": {
@@ -30,7 +30,7 @@
     "study_material": 81
   },
   "verificationCounts": {
-    "legacy_unverified": 561,
-    "source_declared": 350
+    "legacy_unverified": 471,
+    "source_declared": 440
   }
 }

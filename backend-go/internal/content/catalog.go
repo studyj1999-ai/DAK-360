@@ -40,6 +40,17 @@ type Document struct {
 	Metadata           json.RawMessage `json:"metadata" db:"metadata"`
 	SourceChecksum     string          `json:"-" db:"source_checksum"`
 	CurrentVersion     int             `json:"currentVersion" db:"current_version"`
+	SourceDocument     string          `json:"sourceDocument,omitempty" db:"source_document"`
+	SourceVolume       string          `json:"sourceVolume,omitempty" db:"source_volume"`
+	SourceChapter      string          `json:"sourceChapter,omitempty" db:"source_chapter"`
+	SourceSection      string          `json:"sourceSection,omitempty" db:"source_section"`
+	SourcePage         string          `json:"sourcePage,omitempty" db:"source_page"`
+	PublicationDate    *time.Time      `json:"publicationDate,omitempty" db:"publication_date"`
+	EffectiveFrom      *time.Time      `json:"effectiveFrom,omitempty" db:"effective_from"`
+	EffectiveUntil     *time.Time      `json:"effectiveUntil,omitempty" db:"effective_until"`
+	RevisionDate       *time.Time      `json:"revisionDate,omitempty" db:"revision_date"`
+	RecordStatus       string          `json:"recordStatus" db:"record_status"`
+	LastVerifiedAt     *time.Time      `json:"lastVerifiedAt,omitempty" db:"last_verified_at"`
 	CreatedAt          time.Time       `json:"createdAt" db:"created_at"`
 	UpdatedAt          time.Time       `json:"updatedAt" db:"updated_at"`
 }
@@ -102,8 +113,8 @@ func SeedCatalog(ctx context.Context, db *sqlx.DB) (*SeedReport, error) {
 
 		if _, err := tx.ExecContext(ctx, `
 			INSERT INTO knowledge_text_documents
-				(id, source_module, source_export, title, content_type, content_text, source_reference, verification_status, metadata, source_checksum, current_version)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, 1)
+				(id, source_module, source_export, title, content_type, content_text, source_reference, verification_status, metadata, source_checksum, current_version, source_document, source_volume, source_chapter, source_section, source_page, publication_date, effective_from, effective_until, revision_date, record_status, last_verified_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, 1, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
 			ON CONFLICT (id) DO UPDATE SET
 				source_module = EXCLUDED.source_module,
 				source_export = EXCLUDED.source_export,
@@ -114,6 +125,17 @@ func SeedCatalog(ctx context.Context, db *sqlx.DB) (*SeedReport, error) {
 				verification_status = EXCLUDED.verification_status,
 				metadata = EXCLUDED.metadata,
 				source_checksum = EXCLUDED.source_checksum,
+				source_document = EXCLUDED.source_document,
+				source_volume = EXCLUDED.source_volume,
+				source_chapter = EXCLUDED.source_chapter,
+				source_section = EXCLUDED.source_section,
+				source_page = EXCLUDED.source_page,
+				publication_date = EXCLUDED.publication_date,
+				effective_from = EXCLUDED.effective_from,
+				effective_until = EXCLUDED.effective_until,
+				revision_date = EXCLUDED.revision_date,
+				record_status = EXCLUDED.record_status,
+				last_verified_at = EXCLUDED.last_verified_at,
 				current_version = CASE
 					WHEN knowledge_text_documents.source_checksum IS DISTINCT FROM EXCLUDED.source_checksum
 					THEN knowledge_text_documents.current_version + 1
@@ -122,6 +144,8 @@ func SeedCatalog(ctx context.Context, db *sqlx.DB) (*SeedReport, error) {
 				updated_at = NOW()`,
 			document.ID, document.Module, document.ExportName, document.Title, document.ContentType, document.ContentText,
 			document.SourceReference, document.VerificationStatus, string(metadata), checksum,
+			document.SourceDocument, document.SourceVolume, document.SourceChapter, document.SourceSection, document.SourcePage,
+			document.PublicationDate, document.EffectiveFrom, document.EffectiveUntil, document.RevisionDate, recordStatus(document), document.LastVerifiedAt,
 		); err != nil {
 			return nil, fmt.Errorf("seed document %s: %w", document.ID, err)
 		}
@@ -196,7 +220,7 @@ func ListDocuments(ctx context.Context, db *sqlx.DB, filter SearchFilter) ([]Doc
 	}
 	args = append(args, filter.Limit, filter.Offset)
 	query := fmt.Sprintf(`SELECT id, source_module, source_export, title, content_type, content_text,
-		source_reference, verification_status, metadata, source_checksum, current_version, created_at, updated_at
+		source_reference, verification_status, metadata, source_checksum, current_version, source_document, source_volume, source_chapter, source_section, source_page, publication_date, effective_from, effective_until, revision_date, record_status, last_verified_at, created_at, updated_at
 		FROM knowledge_text_documents WHERE %s ORDER BY title ASC LIMIT $%d OFFSET $%d`, where, len(args)-1, len(args))
 	var documents []Document
 	if err := db.SelectContext(ctx, &documents, query, args...); err != nil {
@@ -208,7 +232,7 @@ func ListDocuments(ctx context.Context, db *sqlx.DB, filter SearchFilter) ([]Doc
 func GetDocument(ctx context.Context, db *sqlx.DB, id string) (*Document, error) {
 	var document Document
 	err := db.GetContext(ctx, &document, `SELECT id, source_module, source_export, title, content_type, content_text,
-		source_reference, verification_status, metadata, source_checksum, current_version, created_at, updated_at
+		source_reference, verification_status, metadata, source_checksum, current_version, source_document, source_volume, source_chapter, source_section, source_page, publication_date, effective_from, effective_until, revision_date, record_status, last_verified_at, created_at, updated_at
 		FROM knowledge_text_documents WHERE id = $1`, id)
 	if err != nil {
 		return nil, err
@@ -230,4 +254,11 @@ func normaliseFilter(filter SearchFilter) SearchFilter {
 		filter.Offset = 0
 	}
 	return filter
+}
+
+func recordStatus(document Document) string {
+	if strings.TrimSpace(document.RecordStatus) == "" {
+		return "active"
+	}
+	return document.RecordStatus
 }

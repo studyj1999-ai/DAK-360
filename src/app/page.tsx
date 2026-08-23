@@ -44,7 +44,7 @@ import SettingsPage from "@/components/dakos/SettingsPage";
 import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
-import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
+import AcademyTextbook from "@/components/dakos/AcademyTextbook";
 import OfficeWorkspace from "@/components/dakos/OfficeWorkspace";
 import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
@@ -338,7 +338,7 @@ export default function Home() {
                   streak={1}
                 />
               )}
-              {activeSection === "academy" && <AcademyWorkspace role={role} onXpEarn={addXp} />}
+              {activeSection === "academy" && <AcademyTextbook />}
               {activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
               {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}

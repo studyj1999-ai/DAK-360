@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/config"
+	"github.com/studyj1999-ai/dak-os/backend-go/internal/content"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/models"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/services"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/utils"
@@ -302,7 +303,7 @@ func NewKnowledgeHandler(cfg *config.Config, db *sqlx.DB, logger *zap.Logger) *K
 	}
 }
 
-// Query searches the DAK OS knowledge layer for relevant postal documents.
+// Query searches the single DAK OS Memory Brain for relevant postal documents.
 //
 //	@Summary     Search knowledge layer
 //	@Description Search the DAK OS knowledge layer (RAG) for relevant postal documents
@@ -322,13 +323,7 @@ func (h *KnowledgeHandler) Query(c *gin.Context) {
 		req.MaxResults = 5
 	}
 
-	var entries []models.KnowledgeMemory
-	err := h.db.Select(&entries,
-		`SELECT * FROM knowledge_memory
-		 WHERE content ILIKE '%' || $1 || '%' OR topic ILIKE '%' || $1 || '%' OR summary ILIKE '%' || $1 || '%'
-		 ORDER BY created_at DESC LIMIT $2`,
-		req.Query, req.MaxResults,
-	)
+	entries, total, err := content.ListDocuments(c.Request.Context(), h.db, content.SearchFilter{Query: req.Query, Limit: req.MaxResults})
 
 	if err != nil {
 		h.logger.Warn("Knowledge query failed", zap.Error(err))
@@ -340,6 +335,7 @@ func (h *KnowledgeHandler) Query(c *gin.Context) {
 		"status": "success",
 		"query":  req.Query,
 		"count":  len(entries),
+		"total":  total,
 		"data":   entries,
 	})
 }
@@ -395,8 +391,8 @@ func (h *KnowledgeHandler) Ingest(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"status":  "success",
-		"message": fmt.Sprintf("File '%s' received (%d bytes). PDF text extraction and chunking will be implemented in the next iteration.", header.Filename, header.Size),
+		"status":   "success",
+		"message":  fmt.Sprintf("File '%s' received (%d bytes). PDF text extraction and chunking will be implemented in the next iteration.", header.Filename, header.Size),
 		"filename": header.Filename,
 		"size":     header.Size,
 	})
@@ -429,7 +425,6 @@ func NewCalculatorHandler(logger *zap.Logger) *CalculatorHandler {
 func (h *CalculatorHandler) Postage(c *gin.Context) {
 	postageType := c.DefaultQuery("type", "letter")
 	weightStr := c.Query("weight")
-	zone := c.DefaultQuery("zone", "local")
 
 	weight, err := strconv.Atoi(weightStr)
 	if err != nil || weight <= 0 {
@@ -437,79 +432,35 @@ func (h *CalculatorHandler) Postage(c *gin.Context) {
 		return
 	}
 
-	// India Post tariff data (effective 01 October 2020). GST = 18%.
-	const gstRate = 0.18
-
-	var basePostage float64
-	var weightSlab string
-
-	switch postageType {
-	case "letter":
-		// Letter: slab-based pricing
-		type slabRate struct {
-			maxWeight int
-			rate      float64
-		}
-		rates := []slabRate{
-			{50, 5}, {100, 10}, {150, 15}, {200, 20},
-			{250, 25}, {500, 30}, {1000, 50}, {2000, 70},
-		}
-		for _, r := range rates {
-			if weight <= r.maxWeight {
-				basePostage = r.rate
-				weightSlab = fmt.Sprintf("Up to %dg", r.maxWeight)
-				break
-			}
-		}
-		if basePostage == 0 {
-			basePostage = 70
-			weightSlab = "Up to 2000g"
-		}
-
-	case "parcel":
-		zoneRates := map[string]float64{
-			"local": 20, "upto200": 30, "201to500": 40,
-			"501to1000": 50, "1001to2000": 60, "above2000": 70,
-		}
-		basePostage = zoneRates[zone]
-		weightSlab = fmt.Sprintf("%dg, zone: %s", weight, zone)
-
-	case "speedpost_doc":
-		if weight <= 50 {
-			basePostage = 15
-		} else if weight <= 100 {
-			basePostage = 25
-		} else if weight <= 200 {
-			basePostage = 35
-		} else {
-			basePostage = 35 + float64((weight-200)/250)*15
-		}
-		weightSlab = fmt.Sprintf("%dg document", weight)
-
-	case "speedpost_parcel":
-		zoneRates := map[string]float64{
-			"local": 45, "upto200": 60, "201to500": 80,
-			"501to1000": 100, "1001to2000": 120, "above2000": 150,
-		}
-		basePostage = zoneRates[zone]
-		weightSlab = fmt.Sprintf("%dg parcel, zone: %s", weight, zone)
-
-	default:
-		c.JSON(http.StatusBadRequest, gin.H{"status": "error", "error": "Invalid type. Use: letter, parcel, speedpost_doc, speedpost_parcel"})
+	if postageType != "letter" {
+		c.JSON(http.StatusUnprocessableEntity, gin.H{
+			"status":                  "unavailable",
+			"error":                   "Only the official domestic-letter tariff is currently exposed by DAK OS.",
+			"officialCalculatorUrl":   "https://www.indiapost.gov.in/calculate-postage",
+			"officialTariffSourceUrl": "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff",
+		})
 		return
 	}
 
-	gst := basePostage * gstRate
-	total := basePostage + gst
+	total, weightSlab := calculateDomesticLetterPostage(weight)
 
 	c.JSON(http.StatusOK, gin.H{
-		"status":        "success",
-		"type":          postageType,
-		"weightSlab":    weightSlab,
-		"basePostage":   basePostage,
-		"gst":           gst,
-		"gstRate":       "18%",
-		"total":         total,
-		"effectiveDate": "01 October 2020",
+		"status":                  "success",
+		"type":                    postageType,
+		"weightSlab":              weightSlab,
+		"total":                   total,
+		"currency":                "INR",
+		"accuracyStatus":          "official_source",
+		"officialTariffSourceUrl": "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff",
+		"sourceLastReviewed":      "12 August 2026",
+		"notice":                  "This estimate is for domestic letters only. Use the official India Post calculator for other services or before dispatching an item.",
 	})
+}
+
+// calculateDomesticLetterPostage implements the Department of Posts domestic
+// letter tariff: ₹5 up to 20 grams and ₹5 for every additional 20 grams or
+// fraction thereof. Source last reviewed 12 August 2026.
+func calculateDomesticLetterPostage(weight int) (float64, string) {
+	slabs := (weight + 19) / 20
+	return float64(slabs * 5), fmt.Sprintf("%d × 20g tariff slab(s)", slabs)
 }

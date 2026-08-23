@@ -13,6 +13,28 @@
 - [ ] Add Go backend tests, frontend tests, and deployment smoke checks for existing Render and Vercel-compatible paths.
 - [ ] Remove only data/PDF files that have verified backend text equivalents and no remaining consumer imports.
 - [ ] Push the completed migration branch, retain the rollback branch, and provide deployment-safe merge instructions.
+- [x] Create a feature and data duplication inventory that identifies repeated Academy, PYQ, study-note, knowledge-search, calculator, and AI paths.
+- [x] Reduce DAK OS to a lean set of accurate user journeys, retaining only features with a clear owner, backend data source, source status, and user purpose.
+- [ ] Consolidate retained knowledge into the Go text catalog and retire duplicated frontend data and UI paths only after the replacement is verified.
+- [ ] Replace broad feature navigation with a focused frontend that exposes only the approved useful journeys.
+- [x] Define and implement one Go-based Memory Brain contract that owns all migrated frontend knowledge, provenance, verification state, version fields, relationships, and retrieval connections.
+- [ ] Restrict implementation work to feature minimization, backend data migration, and useful user flows; do not spend scope on colours, entry animations, or decorative changes.
+- [x] Preserve the existing Dashboard, Academy, Office, Business, Citizen, DAK AI, and Settings names and navigation structure exactly; rebuild only the content inside these features.
+- [x] Preserve the existing Settings experience without redesigning or reducing it; upgrade only the retained feature content outside Settings.
+- [ ] Retain postal schemes inside Business as one source-traceable Memory Brain library with clear source status; exclude recommendations and calculations until the underlying official data is verified.
+- [ ] Include PLI and RPLI policy records inside Business with policy type, eligibility, benefits, servicing, claim/surrender guidance, source reference, and verification status; exclude premium or benefit predictions until official current source data is verified.
+- [ ] Preserve useful existing frontend assets and visual structure without spending implementation scope on colours, animations, or decorative redesign.
+- [x] Build Academy as a syllabus table of contents in which every topic opens as a standalone study page with a Back-to-Study-Materials path and no automatic next-topic progression.
+- [x] Ensure all retained topic content, PYQ links, source citations, and quick-revision content are retrieved from the Go Memory Brain rather than imported from frontend data modules.
+- [x] Limit the initial Academy release to MTS + Mail Guard + Postman, with Common Paper I stored once and no empty future-exam feature cards.
+- [ ] Add source-backed Memory Brain relationships for exam, paper, subject, topic, study material, official text section, and topic-wise PYQ records.
+- [ ] Add a single shared search layer that returns module labels, highlighted matching text, and source metadata across Academy, Office, Business, Citizen, PLI/RPLI, claims, forms, services, and documents.
+- [ ] Add one shared saved/bookmark system for topics, PYQs, rules, documents, schemes, policies, and services after user-state storage is defined.
+- [ ] Build one source-backed scheme eligibility engine with backend DOB-to-age calculation, explicit eligible/excluded reasons, comparison, and source references; do not hardcode eligibility in the frontend.
+- [ ] Build one source-backed PLI/RPLI eligibility, policy-services, and claims engine; defer premium calculation until current official formulas and effective dates are captured.
+- [ ] Maintain the hard separation between Business employee workflows, Citizen self-service workflows, and Office internal SOP workflows while reusing the same backend records and engines.
+- [ ] Preserve mobile responsiveness and add mobile-safe reading, form, comparison, source, loading, and error states for every retained workflow.
+- [ ] Treat `Pasted_content_01.txt` and `REQUIREMENTS_BASELINE.md` as the continuing implementation brief; follow their approved product sequence without requiring the user to restate requirements.
 - [x] Restore the last known working main-branch revision through a reversible rollback commit so the Vercel and Render auto-deployments rebuild from the proven configuration.
 - [x] Verify the restored Vercel homepage, Vercel API rewrite, Render health endpoint, and Render Academy API before resuming migration work.
 - [x] Preserve all previously completed transition work without modification on `migration/text-backend-unification`; do not overwrite, squash, or delete it while restoring the stable deployment path.

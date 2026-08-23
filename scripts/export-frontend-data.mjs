@@ -45,12 +45,23 @@ function normalise(value) {
 }
 
 function firstSource(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return "";
-  for (const key of sourceKeys) {
-    const candidate = value[key];
-    if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
-  }
-  return "";
+	if (!value || typeof value !== "object") return "";
+	if (Array.isArray(value)) {
+		for (const entry of value) {
+			const nested = firstSource(entry);
+			if (nested) return nested;
+		}
+		return "";
+	}
+	for (const key of sourceKeys) {
+		const candidate = value[key];
+		if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
+	}
+	for (const candidate of Object.values(value)) {
+		const nested = firstSource(candidate);
+		if (nested) return nested;
+	}
+	return "";
 }
 
 function titleFor(moduleName, exportName, value, index) {
@@ -125,7 +136,7 @@ for (const filename of fs.readdirSync(dataDirectory).filter((name) => name.endsW
     entries.forEach((entry, index) => {
       const value = normalise(entry);
       const title = titleFor(moduleName, exportName, value, Array.isArray(exportValue) ? index : null);
-      const sourceReference = firstSource(value) || `Frontend migration: src/data/${filename} export ${exportName}`;
+		const sourceReference = firstSource(value) || `Frontend migration: src/data/${filename} export ${exportName}`;
       const contentText = JSON.stringify(value, null, 2);
       documents.push({
         id: `frontend-${slug(moduleName)}-${slug(exportName)}-${String(index + 1).padStart(5, "0")}`,
@@ -136,9 +147,10 @@ for (const filename of fs.readdirSync(dataDirectory).filter((name) => name.endsW
         contentText,
         sourceReference,
         verificationStatus: sourceReference.startsWith("Frontend migration:") ? "legacy_unverified" : "source_declared",
-        metadata: {
-          path: `src/data/${filename}`,
-          exportName,
+			metadata: {
+				path: `src/data/${filename}`,
+				exportName,
+				declaredSourceReference: sourceReference.startsWith("Frontend migration:") ? null : sourceReference,
           sourceChecksum: moduleChecksum,
           recordChecksum: hash(contentText),
           arrayIndex: Array.isArray(exportValue) ? index : null,
