@@ -54,4 +54,6 @@ tool-results/
 .env*
 skills/
 scripts/
+!scripts/
+!scripts/export-frontend-data.mjs
 .python-version

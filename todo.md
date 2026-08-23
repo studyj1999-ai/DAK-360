@@ -2,8 +2,8 @@
 
 - [x] Preserve the current `main` revision as a rollback baseline and perform all work on `migration/text-backend-unification`.
 - [ ] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
-- [ ] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
-- [ ] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.
+- [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
+- [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.
 - [ ] Add Go API endpoints for document browsing, text search, Academy topics, PYQs, products, claims, tariffs, and migration status while retaining every existing live endpoint.
 - [ ] Replace the current frontend data imports with typed backend API clients, loading states, empty states, and error handling.
 - [ ] Restructure the frontend around the six user-facing destinations: Dashboard, Academy, Office, Business, Citizen, and DAK AI.
