@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calculator, CheckCircle2, FileText, Package, ScrollText, ShieldAlert, Umbrella } from "lucide-react";
-import { listTextDocuments, type TextDocument } from "@/lib/text-catalog";
+import { listTextDocuments, textPreview, type TextDocument } from "@/lib/text-catalog";
 
 type Section = "schemes" | "insurance" | "claims" | "services" | "calculators";
 
@@ -22,7 +22,7 @@ function Status({ document }: { document: TextDocument }) {
 
 function RecordList({ records }: { records: TextDocument[] }) {
   if (!records.length) return <div className="rounded-lg border border-dashed p-5 text-sm text-muted-foreground">No records are available for this section yet.</div>;
-  return <div className="overflow-hidden rounded-xl border bg-card">{records.map((record) => <article key={record.id} className="border-b p-4 last:border-b-0"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-medium">{record.title}</h3><Status document={record} /></div><p className="mt-2 line-clamp-3 whitespace-pre-wrap text-sm leading-6 text-muted-foreground">{record.contentText}</p><p className="mt-3 break-all text-xs text-muted-foreground">Source: {record.sourceReference}</p></article>)}</div>;
+  return <div className="overflow-hidden rounded-xl border bg-card">{records.map((record) => <article key={record.id} className="border-b p-4 last:border-b-0"><div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-medium">{record.title}</h3><Status document={record} /></div><p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{textPreview(record, 460)}</p><p className="mt-3 break-all text-xs text-muted-foreground">Source: {record.sourceReference}</p></article>)}</div>;
 }
 
 export default function BusinessBrainLibrary() {

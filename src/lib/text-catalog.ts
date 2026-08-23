@@ -77,7 +77,18 @@ export async function searchTextDocuments(query: string, options: { module?: str
 export function textPreview(document: TextDocument, length = 220) {
   try {
     const parsed = JSON.parse(document.contentText) as Record<string, unknown>;
-    const candidates = [parsed.summary, parsed.description, parsed.content, parsed.question, parsed.title, parsed.topic];
+    const candidates = [
+      parsed.summary,
+      parsed.overview,
+      parsed.description,
+      parsed.beginnerExplanation,
+      parsed.content,
+      parsed.details,
+      parsed.question,
+      parsed.title,
+      parsed.topic,
+      parsed.tagline,
+    ];
     const value = candidates.find((candidate) => typeof candidate === "string" && candidate.trim()) as string | undefined;
     if (value) return value.replace(/\s+/g, " ").trim().slice(0, length);
   } catch {
