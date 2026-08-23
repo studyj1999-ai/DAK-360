@@ -47,9 +47,9 @@ const MODES: Mode[] = [
     id: "academy",
     name: "Academy",
     hindi: "अकादमी",
-    tagline: "Learn & Prepare",
-    description:
-      "A complete exam intelligence engine — MTS, Postman, Mail Guard, PA/SA, IP, PS Group B. 95 PYQs from 7 circles, 34 study notes, AI-scored mock tests, and a chapter-wise syllabus mapped to PO Guide and Postal Manuals.",
+	  tagline: "Learn & Prepare",
+	  description:
+	    "A source-traceable study path for MTS, Postman and Mail Guard: read-only syllabus, Book/Volume index, official textbook extracts, visual study maps, and clearly labelled Practice Questions. PA/SA and IPO are coming soon.",
     quote: "Learn like the exam is tomorrow.",
     icon: GraduationCap,
     accent: "from-red-500 to-orange-500",
@@ -58,9 +58,9 @@ const MODES: Mode[] = [
     id: "office",
     name: "Office",
     hindi: "कार्यालय",
-    tagline: "Work & Operations",
-    description:
-      "AI-drafted official emails, duty roster generators, circular intelligence with the latest SB Orders, knowledge graph exploration across 62 official documents, and a full rule-search engine grounded in PO Guide Part I & II.",
+	  tagline: "Work & Operations",
+	  description:
+	    "A focused postal-work workspace being rebuilt around clear operational journeys, source status, and backend-owned records rather than unsupported rule or document claims.",
     quote: "Run the counter with calm.",
     icon: Briefcase,
     accent: "from-orange-500 to-amber-500",
@@ -69,9 +69,9 @@ const MODES: Mode[] = [
     id: "business",
     name: "Business",
     hindi: "व्यवसाय",
-    tagline: "Serve Customers",
-    description:
-      "12 savings products with live Q3 FY26 rates, AI-powered customer advisory, financial intelligence with 40 quarters of historical data, PLI/RPLI plan comparisons, and maturity calculators that show every rupee.",
+	  tagline: "Serve Customers",
+	  description:
+	    "A source-governed Business workspace for postal products and services. Current customer facts are shown only after review against a first-party India Post or Government source.",
     quote: "Recommend with conviction.",
     icon: Users,
     accent: "from-amber-500 to-yellow-500",
@@ -80,9 +80,9 @@ const MODES: Mode[] = [
     id: "citizen",
     name: "Citizen",
     hindi: "नागरिक",
-    tagline: "Public Services",
-    description:
-      "Article tracking, post office lookup, postage calculators with real GST-inclusive tariffs, service guides, FAQs, and the postal calendar 2026 — every citizen service in one calm, considered interface.",
+	  tagline: "Public Services",
+	  description:
+	    "A focused Citizen workspace for public-service journeys. Changing conditions, rates, and eligibility are kept separate from historic manuals and must be verified from current official sources.",
     quote: "Serve every citizen, gently.",
     icon: Globe,
     accent: "from-emerald-500 to-teal-500",
@@ -91,9 +91,9 @@ const MODES: Mode[] = [
     id: "assistant",
     name: "DAK AI",
     hindi: "डाक एआई",
-    tagline: "Universal Assistant",
-    description:
-      "A three-layer AI fallback chain — ZAI GLM-4 primary, OpenRouter Llama 3.1 secondary, knowledge-layer retrieval tertiary. Source-cited answers from PO Guide, Postal Manuals, and 95 verified PYQs. Never says 'I can't connect.'",
+	  tagline: "Universal Assistant",
+	  description:
+	    "An assistant workspace that should surface source status and explain what is available. It does not promise an answer, provider, or current rule unless the supporting source is available.",
     quote: "Ask. Always answered.",
     icon: Bot,
     accent: "from-rose-500 to-red-500",
@@ -134,9 +134,8 @@ const ROLES: Role[] = [
     years: "MTS · Postman · PA/SA · IP",
     initial: "AS",
     accent: "from-red-500 to-orange-500",
-    quote:
-      "I open DAK OS at 5 AM. The PYQ bank gives me ten Telangana 2025 questions, the AI tutor explains why option C is correct, and I walk into the exam hall knowing the source citation by heart.",
-    bio: "Full exam intelligence — 95 PYQs, mock tests with AI scoring, study notes mapped to syllabus topics.",
+	    quote: "Start with one active examination, see the complete syllabus, then study the exact Guide or Manual chapter before attempting Practice Questions.",
+	    bio: "MTS / Postman / Mail Guard Academy with source status, visual study maps, and topic-level Practice Questions.",
   },
   {
     id: "employee",
@@ -145,9 +144,8 @@ const ROLES: Role[] = [
     years: "PA · Postman · Mail Guard · IPO",
     initial: "EM",
     accent: "from-orange-500 to-amber-500",
-    quote:
-      "When a customer asks about Rule 38 transfers, I don't search three manuals. I type one sentence into DAK AI and get the rule, the explanation, and the source — in under three seconds.",
-    bio: "Operational tools — rule search across 62 documents, email drafters, duty lists, circular tracker.",
+	    quote: "Use the workspace only where the source, status, and date are visible; historic manuals must not be mistaken for current operational instructions.",
+	    bio: "Office workflows are being rebuilt around accurate, source-governed records.",
   },
   {
     id: "trainer",
@@ -156,9 +154,8 @@ const ROLES: Role[] = [
     years: "Faculty · Assessor",
     initial: "TR",
     accent: "from-amber-500 to-yellow-500",
-    quote:
-      "My mock tests used to take a day to draft. Now I generate ten PYQ-grounded MCQs in a minute — each with explanation, source citation, and contest notes if the official key was wrong.",
-    bio: "Pedagogical tools — mock test generator, study note editor, exam pattern analytics, learner dashboards.",
+	    quote: "Use the textbook-first chapter structure to build a learner-facing study module: official text, the right diagram, and only the explanation a difficult concept needs.",
+	    bio: "The Academy uses source-backed chapter readers rather than invented PYQ or mock-test claims.",
   },
 ];
 
@@ -179,34 +176,34 @@ const FEATURES: Feature[] = [
   {
     id: "f1",
     category: "Knowledge",
-    title: "Knowledge Engine",
-    stat: "62 docs · 25,862 chunks",
-    detail: "PO Guide Part I & II, Postal Manual Vol II/V/VI Part III/VII, IT Modernization 2.0, FR-SR, SB Manual, PLI Rules — all extracted to searchable text with category tagging.",
-    prerequisite: "Upload via /api/knowledge/ingest — auto-chunked and indexed",
+	    title: "Source-Governed Knowledge",
+	    stat: "Source · status · version",
+	    detail: "The Academy records bounded textbook extracts, source references, verification status, current-facts boundaries, and visual-learning blueprints in the Go/PostgreSQL knowledge layer.",
+	    prerequisite: "Raw PDFs are not served by the website; source text is added only after review.",
   },
   {
     id: "f2",
     category: "Exam",
-    title: "Exam Intelligence",
-    stat: "95 PYQs · 7 circles · 2025",
-    detail: "Telangana, West Bengal, Delhi, Maharashtra, Kerala, Odisha, AP — every question with correct answer, explanation, source citation, contest flags, and difficulty/importance/probability scores.",
-    prerequisite: "Browse by circle, subject, topic, or search by keyword",
+	    title: "Exam-First Academy",
+	    stat: "Syllabus → Book → chapter",
+	    detail: "The active MTS / Postman / Mail Guard path keeps the syllabus read-only, then leads learners through Paper, Book or Volume, chapter, official study text, visual map, and source-linked Practice Questions.",
+	    prerequisite: "Practice Questions are not called PYQs unless their previous-year source is independently verified.",
   },
   {
     id: "f3",
     category: "AI",
-    title: "DAK AI — 3-layer fallback",
-    stat: "GLM-4 → Llama 3.1 → Knowledge",
-    detail: "Layer 1: ZAI direct REST (ZAI_API_KEY). Layer 2: OpenRouter free tier. Layer 3: knowledge-layer retrieval — never returns 'I can't connect.' Source-cited, role-aware, exam-focused.",
-    prerequisite: "Set ZAI_API_KEY + OPENROUTER_API_KEY in Vercel env vars",
+	    title: "DAK AI",
+	    stat: "Availability is explicit",
+	    detail: "Assistant behavior and provider availability are shown honestly in the application. Source-backed answers must preserve the document and verification boundary behind the response.",
+	    prerequisite: "No answer should be presented as a current rule without an available current source.",
   },
   {
     id: "f4",
     category: "Calculators",
-    title: "Calculators Hub",
-    stat: "Postage · Maturity · Premium",
-    detail: "Real India Post tariffs — letters, parcels, Speed Post documents and parcels, 6 distance zones, multiple weight slabs, GST 18% included with full breakdown. Plus RD/TD/MIS/SCSS maturity projections.",
-    prerequisite: "No login required — open to all citizens",
+	    title: "Source-Governed Tools",
+	    stat: "Verify before use",
+	    detail: "Any calculator, rate, eligibility result, or service condition must cite its current governing source and effective date before being presented as an operational answer.",
+	    prerequisite: "Historic manuals are never a substitute for current rates or customer conditions.",
   },
   {
     id: "f5",
@@ -866,10 +863,9 @@ function RolesSection() {
           <h2 className="text-4xl md:text-5xl mb-4 font-bold tracking-tight">
             Why they <span className="dak-text-gradient">use it</span>
           </h2>
-          <p className="max-w-xl mx-auto text-base text-muted-foreground" style={{ lineHeight: 1.7 }}>
-            Hover over each portrait to hear their story — typed letter by letter, as if whispered across
-            a wooden counter at the India Post office.
-          </p>
+	          <p className="max-w-xl mx-auto text-base text-muted-foreground" style={{ lineHeight: 1.7 }}>
+	            The platform is designed for these three real use cases: structured exam study, source-aware postal work, and learner-facing teaching material.
+	          </p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -1170,7 +1166,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate?: (s: string) 
           </div>
           <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-muted-foreground">
             <Calendar className="h-3 w-3" />
-            <span>Current interest rates: Q3 FY26 · SB 4.0% · RD 6.7% · SCSS 8.2% · SSA 8.2%</span>
+	            <span>Current rates, eligibility, and service conditions are shown only from reviewed first-party sources.</span>
           </div>
         </div>
       </footer>
