@@ -9,8 +9,8 @@
 - [x] Restructure the frontend around the six user-facing destinations: Dashboard, Academy, Office, Business, Citizen, and DAK AI.
 - [x] Integrate the existing Academy screen into the application only after it reads backend-owned syllabus, topic, source, and PYQ data.
 - [x] Verify source metadata, text extraction coverage, duplicate detection, and consumer migration before any original source file is deleted.
-- [ ] Restore frontend package/lockfile consistency and make clean installation, type checking, linting, and production builds pass.
-- [ ] Add Go backend tests, frontend tests, and deployment smoke checks for existing Render and Vercel-compatible paths.
+- [x] Restore frontend package/lockfile consistency and make clean installation, type checking, linting, and production builds pass.
+- [x] Add Go backend tests, frontend tests, and deployment smoke checks for existing Render and Vercel-compatible paths.
 - [x] Remove only data/PDF files that have verified backend text equivalents and no remaining consumer imports.
 - [ ] Push the completed migration branch, retain the rollback branch, and provide deployment-safe merge instructions.
 - [x] Create a feature and data duplication inventory that identifies repeated Academy, PYQ, study-note, knowledge-search, calculator, and AI paths.
@@ -22,7 +22,7 @@
 - [x] Preserve the existing Dashboard, Academy, Office, Business, Citizen, DAK AI, and Settings names and navigation structure exactly; rebuild only the content inside these features.
 - [x] Preserve the existing Settings experience without redesigning or reducing it; upgrade only the retained feature content outside Settings.
 - [x] Retain postal schemes inside Business as one source-traceable Memory Brain library with clear source status; exclude recommendations and calculations until the underlying official data is verified.
-- [ ] Include PLI and RPLI policy records inside Business with policy type, eligibility, benefits, servicing, claim/surrender guidance, source reference, and verification status; exclude premium or benefit predictions until official current source data is verified.
+- [x] Include PLI and RPLI policy records inside Business with policy type, eligibility, benefits, servicing, claim/surrender guidance, source reference, and verification status; exclude premium or benefit predictions until official current source data is verified.
 - [x] Preserve useful existing frontend assets and visual structure without spending implementation scope on colours, animations, or decorative redesign.
 - [x] Build Academy as a syllabus table of contents in which every topic opens as a standalone study page with a Back-to-Study-Materials path and no automatic next-topic progression.
 - [x] Ensure all retained topic content, PYQ links, source citations, and quick-revision content are retrieved from the Go Memory Brain rather than imported from frontend data modules.
@@ -39,3 +39,4 @@
 - [x] Restore the last known working main-branch revision through a reversible rollback commit so the Vercel and Render auto-deployments rebuild from the proven configuration.
 - [x] Verify the restored Vercel homepage, Vercel API rewrite, Render health endpoint, and Render Academy API before resuming migration work.
 - [x] Preserve all previously completed transition work without modification on `migration/text-backend-unification`; do not overwrite, squash, or delete it while restoring the stable deployment path.
+- [x] Replace obsolete landing-page feature claims and variable-rate assertions with the deployed Memory Brain scope and explicit source-verification boundaries while retaining the existing visual shell.
