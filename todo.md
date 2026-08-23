@@ -91,3 +91,12 @@
 - [ ] Include every relevant Products and Services, scheme, policy, article-booking, parcel, stamp, franking, banking, insurance, remittance, pension, IPPB, Business, Citizen, and Office topic in detailed Academy notes, with direct official-source links or references but no raw-PDF hosting.
 - [x] Add a source-governed chapter-subtopic model so one syllabus topic can contain ordered detailed notes for every scheme, rule, process, eligibility / age criterion, amount, benefit, example, and source boundary without reviving generic explanation widgets.
 - [x] Make source-backed Academy process maps responsive without forcing horizontal clipping, while preserving readable connected architecture and booking flows on desktop and mobile.
+- [x] Establish the detailed Products and Services chapter foundation with source-governed ordered notes, responsive article/Speed Post/IPPB/savings maps, and dated current-fact boundaries; full coverage remains open.
+- [x] Add a current India Post Parcel (Retail) coaching-book note and end-to-end booking flow with a visibly dated tariff source.
+- [x] Add a current Domestic Money Order coaching-book note and exception flow covering payee, authorised recipient, redirection, stopping, refusal, return, void and forfeiture boundaries.
+- [ ] Expand PLI and RPLI into granular, source-verified policy notes for all named policy types; keep age, benefit, bonus and surrender facts dated and panel-specific.
+- [ ] Add granular source-verified IPPB account, POSA linkage, remittance and service-access notes; do not reuse legacy balances, timings or fees without a current official source.
+- [ ] Resolve and add stamps / philately source-backed content, a clearly historical Franking Machine subchapter, and a current franking route only when the 2024 regulation text or equivalent first-party page is retrievable.
+- [ ] Add named Business service units—Direct Post, Media Post, e-Post, e-Payment, Franking Solution and parcel/logistics services—only after each official page or document is verifiably retrievable.
+- [ ] Build the RMS coaching-book reader with bounded Manual VII notes for scope, set departments, role responsibility, sorting, custody, work papers, daily reports and Mail Guard / Record Office accountability.
+- [ ] Add RMS visual blueprints for responsibility architecture, Mail Office / transit-section scope, custody and handover, work-paper control loop, and accountability / exception flow.

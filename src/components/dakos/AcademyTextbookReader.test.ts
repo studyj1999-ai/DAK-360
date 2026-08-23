@@ -54,4 +54,26 @@ describe("decodeBlueprint", () => {
 		expect(blueprint.currentBoundary).toContain("current tariff");
 		expect(blueprint.historicalBoundary).toContain("franking");
 	});
+
+	it("keeps a current parcel booking map and a multi-stage Money Order exception route readable", () => {
+		const parcel = decodeBlueprint(visualData(JSON.stringify({
+			eyebrow: "Current India Post Parcel (Retail) map · tariff effective 1 August 2026",
+			currentBoundary: "Use the linked current Parcel (Retail) page before booking.",
+			layers: [
+				{ label: "1. Classify the item", nodes: [{ title: "Parcel product test", note: "Check current dimensions and weight." }] },
+				{ label: "4. Book and retain record", nodes: ["Accountable booking"] },
+			],
+		})));
+		const moneyOrder = decodeBlueprint(visualData(JSON.stringify({
+			layers: [
+				{ label: "1. Remit", nodes: [{ title: "Issue Money Order", note: "Current maximum is source-dated." }] },
+				{ label: "4. Handle an exception", nodes: [{ title: "Refusal, not found or death", note: "Follow the distinct return route." }] },
+			],
+		})));
+
+		expect(parcel.currentBoundary).toContain("Parcel (Retail)");
+		expect(parcel.layers[1]?.nodes[0]).toEqual({ title: "Accountable booking" });
+		expect(moneyOrder.layers).toHaveLength(2);
+		expect(moneyOrder.layers[1]?.label).toContain("exception");
+	});
 });
