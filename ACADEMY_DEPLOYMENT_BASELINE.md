@@ -24,3 +24,9 @@ The live `404` must not be treated as a user-facing failure of the stable applic
 | Vercel homepage and proxy | `200` for the public homepage, health rewrite, Academy exams, syllabus, and topic-reader proxy paths. |
 
 The live source-backed Academy route is now active on both Render and through the Vercel `/api/v1/*` rewrite. Raw PDFs remain outside the repository and are not served by the website.
+
+## Live Content Audit Follow-up
+
+> **Checked:** 23 August 2026 after the source-governed Academy release.
+
+The public landing page was corrected to remove unsupported counts, rate claims, mock-test claims, and provider guarantees. A subsequent live-dashboard inspection found older quick-action and ticker copy still referencing PYQs, mock tests, unverified notifications, rates, schemes, and service availability. Those claims are not part of the verified Academy release and are queued for replacement with accurate scope messages before the source-governed content cleanup is considered complete.

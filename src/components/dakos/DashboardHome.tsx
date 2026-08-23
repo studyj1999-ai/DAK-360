@@ -30,7 +30,7 @@ import {
   Leaf,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { roleProfiles, notifications, type UserRole } from "@/data/dakOSData";
+import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
 type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
@@ -68,7 +68,7 @@ const MISSIONS: Array<{
     id: "academy",
     emoji: "📚",
     title: "Learn & Prepare",
-    subtitle: "Study chapters, PYQs, mock tests",
+    subtitle: "Official text, visual maps, Practice Questions",
     gradient: "from-orange-500 to-red-500",
     icon: GraduationCap,
   },
@@ -76,7 +76,7 @@ const MISSIONS: Array<{
     id: "office",
     emoji: "🏢",
     title: "Work & Operations",
-    subtitle: "Office tools, circulars, duty lists",
+    subtitle: "Source-governed workflows in progress",
     gradient: "from-blue-500 to-indigo-500",
     icon: Briefcase,
   },
@@ -84,7 +84,7 @@ const MISSIONS: Array<{
     id: "business",
     emoji: "💼",
     title: "Serve Customers",
-    subtitle: "Schemes, advisory, PLI/RPLI",
+    subtitle: "Current facts only after source review",
     gradient: "from-emerald-500 to-teal-500",
     icon: Users,
   },
@@ -92,7 +92,7 @@ const MISSIONS: Array<{
     id: "citizen",
     emoji: "🌐",
     title: "Public Services",
-    subtitle: "Track articles, FAQs, support",
+    subtitle: "Source-checked public-service journeys",
     gradient: "from-purple-500 to-pink-500",
     icon: Globe,
   },
@@ -106,13 +106,13 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
   section: SectionId;
 }>> = {
   academy: [
-    { label: "Continue Learning", description: "Pick up where you left off", icon: BookOpen, section: "academy" },
-    { label: "My Exams", description: "MTS, Postman, PA/SA, IP, PS Gr B", icon: GraduationCap, section: "academy" },
-    { label: "PYQs", description: "Previous year questions bank", icon: Trophy, section: "academy" },
-    { label: "Mock Tests", description: "Practice tests with AI scoring", icon: FileCheck, section: "academy" },
-    { label: "Calculus Lab", description: "Visualize derivatives, integrals, limits", icon: Spline, section: "calculus" },
-    { label: "Notifications", description: "Recruitment & exam alerts", icon: Bell, section: "circulars" },
-    { label: "Recent Activity", description: "Your study history", icon: Clock, section: "analytics" },
+    { label: "Open Study Material", description: "Paper → Book/Volume → chapter", icon: BookOpen, section: "academy" },
+    { label: "Active Exam", description: "MTS / Postman / Mail Guard", icon: GraduationCap, section: "academy" },
+    { label: "Syllabus Copy", description: "Read-only Paper I–IV exam sheet", icon: FileCheck, section: "academy" },
+    { label: "Practice Questions", description: "Source-linked practice, not PYQs", icon: Trophy, section: "academy" },
+    { label: "Visual Study Maps", description: "Organisation, RMS and process diagrams", icon: Spline, section: "academy" },
+    { label: "Source Status", description: "See historical, current and source-declared boundaries", icon: Bell, section: "academy" },
+    { label: "Coming Next", description: "PA/SA and IPO follow after the active exam journey", icon: Clock, section: "academy" },
   ],
   office: [
     { label: "Generate Email", description: "AI-drafted official emails", icon: Mail, section: "office" },
@@ -230,8 +230,8 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               <Bot className="h-4 w-4 text-white" />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="font-semibold text-sm leading-tight">Ask DAK AI Anything</div>
-              <div className="text-[11px] text-muted-foreground leading-tight">Type your question — postal rules, exam prep, scheme advice</div>
+              <div className="font-semibold text-sm leading-tight">Ask DAK AI</div>
+              <div className="text-[11px] text-muted-foreground leading-tight">Ask a source-aware question; current rules need an available current source</div>
             </div>
             <ChevronRight className="h-4 w-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
           </motion.button>
@@ -249,11 +249,16 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               className="flex gap-3 whitespace-nowrap"
             >
-              {notifications.slice(0, 5).map((n, i) => (
-                <span key={n.id} className="flex items-center gap-1">
+              {[
+                "MTS / Postman / Mail Guard Academy: active",
+                "Study flow: Syllabus → Book/Volume → chapter",
+                "Practice Questions are not labelled as PYQs",
+                "Current services require first-party source review",
+              ].map((notice, i) => (
+                <span key={notice} className="flex items-center gap-1">
                   <span className="text-primary font-semibold">●</span>
-                  {n.title}
-                  {i < 4 && <span className="text-border">·</span>}
+                  {notice}
+                  {i < 3 && <span className="text-border">·</span>}
                 </span>
               ))}
             </motion.div>
