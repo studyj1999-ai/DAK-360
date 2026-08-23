@@ -110,6 +110,26 @@ The first two classes of offices normally transact all types of postal business.
 			TeachingAidLabel:    "Concept map — source hierarchy", TeachingAidText: "Historical source map: central postal administration → Postal Circle → Postal Division → Post Offices. Office classes: HPO | SO | E.D. Branch Post Office.",
 			VerificationStatus: "historical_source_verified", ContentVersion: 1,
 		},
+		{
+			ID: "material-p1-business-hours-v1", TopicID: "p1-business-hours",
+			OfficialExtract: `5. Normal week days. – (i) At every Post Office and RMS Office, the hours during which business is transacted with the public and the times at which mails are delivered and dispatched are conspicuously notified. The public business hours are fixed with regard to local convenience and the arrival and departure timings of the mails and all work at the Post Office counters is stopped precisely at the latest hours fixed.
+
+(ii) Post Offices in charge of extra-departmental agents are kept open for a maximum period of five hours only.
+
+(iii) Arrangements have been made in most stationery RMS offices for the booking of registered articles of letter mail, RD articles and the sale of postage stamps and stationery. The hours during which these services will be available are notified at each office.
+
+(iv) Facilities are provided at all important offices for the posting of correspondence and for the booking of registered letters for a limited period beyond the normal scheduled hours on payment of a late fee.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clause 5", ExtractPageReference: "Uploaded PDF pages 19–20; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "The exam concept is not a fixed national timetable. Clause 5 says that public business hours and mail timings are notified at the concerned office, are fixed with local convenience and mail movement in mind, and that counter work stops at the notified latest hour. Read the clause as a rule about notification and local scheduling, not as proof of any current opening time or late-fee arrangement.",
+			ExplanationHinglish: "Isme ek fixed all-India timing yaad nahi karni hai. Main point yeh hai ki public business hours aur mail delivery/dispatch timings concerned Post Office ya RMS Office mein notify hote hain. Timing local convenience aur mail arrival-departure se linked hoti hai. Counter ka kaam notified last time par stop hota hai. Aaj ka exact timing ya late fee iss historical Guide se nahi lena hai—current office notice ya official website se hi verify hoga.",
+			LearningObjective:   "Explain why Clause 5 requires local notification of business and mail timings, and distinguish this historical rule from a current office-hours notice.",
+			KeyDefinitions:      "Public business hours: hours during which business is transacted with the public, as notified at the office.\nLatest hour fixed: the notified point at which counter work stops.\nRMS Office: a Railway Mail Service office named in the clause.",
+			ExampleText:         "Practice distinction: a question asking where the relevant public hours and mail timings are made known should be answered from the clause’s rule of conspicuous notification at the concerned Post Office or RMS Office—not by guessing a universal time.",
+			ExamFocus:           "Do not state any historic late-fee rate, specific service hours, or today’s business hours as current information. Clause 5 is used here only for the source-mapped examination concept.",
+			QuickRevision:       "Clause 5: office/RMS timings are notified; local convenience plus mail movement matter; counter work stops at the notified latest hour; do not infer a current national timetable.",
+			TeachingAidLabel:    "Decision cue — timing question", TeachingAidText: "Asked about current opening hours? Check the current office notice / India Post official source. Asked about the syllabus clause? Remember: notified locally at the concerned Post Office or RMS Office.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
 	}
 }
 

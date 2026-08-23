@@ -16,3 +16,15 @@
 | Currency boundary | The historical Guide cannot establish the present Circle count, current office hierarchy, facilities, rates, eligibility, or service conditions. |
 
 The raw source file remains solely in the user-upload area outside the repository and must never be added to application assets, public storage, or a deployment image. Future extracts must be entered as separate rows with their own bounded clauses, page reference, review status, and content version.
+
+| Field | Recorded value |
+|---|---|
+| Academy record | `material-p1-business-hours-v1` |
+| Syllabus topic | `p1-business-hours` — Business Hours |
+| Source document | `POSTOFFICEGUIDEPARTl.pdf` — Post Office Guide Part I |
+| Controlled source reference | Section I — General, Clause 5 |
+| PDF reference | Uploaded PDF pages 19–20, as mapped in `ACADEMY_PAPER_SOURCE_MAP.md` |
+| Stored scope | The direct Clause 5 wording on local notification of public business hours and mail timings, plus the limited related paragraphs required for the syllabus concept |
+| Verification status | `historical_source_verified` |
+| Content version | `1` |
+| Currency boundary | The record must not be used for any current opening time, specific service hours, or late-fee condition. Such information requires a current India Post / Government source. |

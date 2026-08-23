@@ -31,8 +31,8 @@ func TestSyllabusTopicsMapOnlyTheActiveMTSPostmanMailGuardPapers(t *testing.T) {
 
 func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	materials := studyMaterials()
-	if len(materials) != 1 {
-		t.Fatalf("expected one reviewed study material record, got %d", len(materials))
+	if len(materials) != 2 {
+		t.Fatalf("expected two reviewed study material records, got %d", len(materials))
 	}
 
 	material := materials[0]
