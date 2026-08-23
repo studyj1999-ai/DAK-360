@@ -52,3 +52,15 @@ The raw source file remains solely in the user-upload area outside the repositor
 | Verification status | `source_declared` — the user-provided file has third-party distribution headers; independent source-origin confirmation remains pending |
 | Content version | `1` |
 | Currency boundary | No current rate, authority, current workflow, or service condition may be inferred from this record. |
+
+| Field | Recorded value |
+|---|---|
+| Academy record | `material-p1-postage-stamps-v1` |
+| Syllabus topic | `p1-postage-stamps` — Payment of Postage, Stamps and Stationery |
+| Source document | `POSTOFFICEGUIDEPARTl.pdf` — Post Office Guide Part I |
+| Controlled source reference | Section I — General, Clauses 9–10 |
+| PDF reference | Uploaded PDF pages 21–22, as mapped in `ACADEMY_PAPER_SOURCE_MAP.md` |
+| Stored scope | The direct Clause 9–10 text on prepayment, stamps, embossed stationery, additional stamps, franking, and limited cash references |
+| Verification status | `historical_source_verified` |
+| Content version | `1` |
+| Currency boundary | Current rate, fee, eligibility, product availability, or procedure must be obtained from the latest official India Post / Government record. |

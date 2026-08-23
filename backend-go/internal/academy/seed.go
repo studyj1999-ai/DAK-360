@@ -174,6 +174,24 @@ The first two classes of offices normally transact all types of postal business.
 			TeachingAidLabel:    "Beat-start checklist", TeachingAidText: "Before beat: Postman’s Book → record entrusted e-MOs / articles. Operational support: Head Postman duties only as listed in Rule 86.",
 			VerificationStatus: "source_declared", ContentVersion: 1,
 		},
+		{
+			ID: "material-p1-postage-stamps-v1", TopicID: "p1-postage-stamps",
+			OfficialExtract: `9. Desirability of prepayment of postage – It is the endeavour of the Post Office to forward by the earliest possible mail and effect delivery as expeditiously as possible of all fully prepaid postal articles. Unpaid articles or articles on which the postage is not fully prepaid are not afforded any greater security in transmission over other unregistered mail. On the other hand, such articles are liable to detention for the purpose of taxing the postage due on them.
+
+10. Postage Stamps and Stationery. – (i) Payment of postage is normally to be effected by means of postage stamps issued by the Indian Post Office under the authority of the Govt. of India. The Post Office issues, also, certain items of stationery like envelopes, inland letter cards, postcards with the value of the requisite stamps embossed on them. If the postage required on such embossed postal stationery is more than the value of the stamp printed on the article, the difference can be made good by affixing additional postage stamps of the requisite value.
+
+(iii) Postage charges can, also, be paid by means of a proper impression or impressions of a franking machine or in certain cases in cash as indicated in Clauses 11 and 12 respectively.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 9–10", ExtractPageReference: "Uploaded PDF pages 21–22; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "The syllabus point tests the source’s concepts of prepayment and permitted payment media, not any historic amount. Clause 9 contrasts a fully prepaid article with an unpaid or insufficiently prepaid one. Clause 10 describes ordinary stamps, embossed postal stationery, additional stamps for a difference, franking impressions, and limited cash cases. Treat every present-day rate, fee, eligibility condition, and product availability as a separate current-source question.",
+			ExplanationHinglish: "Yahan exam point amount ya rate nahi hai. Pehle samjho: fully prepaid article ka meaning required postage pehle se complete hona. Embossed stationery par stamp value printed hoti hai; agar required postage usse zyada ho, source ke example mein difference additional stamps se make good kiya jata hai. Franking machine bhi source mein payment medium ke roop mein named hai. Lekin aaj ka rate, current stationery, ya cash facility iss old Guide se confirm nahi hoti.",
+			LearningObjective:   "Distinguish prepayment, embossed postal stationery, additional postage stamps, and franking as concepts named in Clauses 9–10 without treating historical conditions as current public-service advice.",
+			KeyDefinitions:      "Fully prepaid postal article: the term used in Clause 9.\nEmbossed postal stationery: stationery with the value of requisite stamps embossed on it, as described in Clause 10.\nFranking machine: named in Clause 10 as a payment medium through a proper impression.",
+			ExampleText:         "Practice distinction: if the question asks how the source says a difference on embossed postal stationery can be made good, answer: by affixing additional postage stamps of the requisite value. Do not insert a current rate.",
+			ExamFocus:           "Never answer a current postage-rate or service-condition query with this extract. Direct users to the latest official India Post / Government source for current rates, eligibility, availability, or procedures.",
+			QuickRevision:       "Clause 9: prepayment concept. Clause 10: stamps, embossed stationery, additional stamps for difference, franking; no current-rate inference.",
+			TeachingAidLabel:    "Payment-method distinction", TeachingAidText: "Syllabus recall: normal stamps | embossed stationery + additional stamps if required | franking impression | limited cash cases in cited clauses. Current details require a current official source.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
 	}
 }
 
