@@ -1,0 +1,39 @@
+"use client";
+
+import { BookOpen, FileText, NotebookPen, Sparkles } from "lucide-react";
+import type { TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
+
+type BlueprintLayer = { label: string; nodes: string[] };
+
+function StudySource({ detail }: { detail: TopicDetail }) {
+  return <div className="rounded-xl border border-amber-400/25 bg-amber-50/70 px-3 py-2 text-xs text-amber-950 dark:bg-amber-950/20 dark:text-amber-100"><div className="flex items-center gap-1.5 font-bold"><BookOpen className="h-3.5 w-3.5" /> Textbook source</div><p className="mt-1 leading-5">{detail.topic.sourceLabel}</p></div>;
+}
+
+function decodeLayers(visual: TopicVisualBlueprint): BlueprintLayer[] {
+  try {
+    const parsed = JSON.parse(visual.visualData) as { layers?: BlueprintLayer[] };
+    return Array.isArray(parsed.layers) ? parsed.layers.filter((layer) => layer.label && Array.isArray(layer.nodes)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function BlueprintDiagram({ visual }: { visual: TopicVisualBlueprint }) {
+  const layers = decodeLayers(visual);
+  const shades = ["border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/35 dark:text-indigo-100", "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900 dark:bg-sky-950/35 dark:text-sky-100", "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/35 dark:text-emerald-100", "border-orange-200 bg-orange-50 text-orange-950 dark:border-orange-900 dark:bg-orange-950/35 dark:text-orange-100"];
+  if (!layers.length) return null;
+  return <section className="mt-7 overflow-hidden rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 shadow-sm dark:border-sky-900/50 dark:from-sky-950/30 dark:via-background dark:to-indigo-950/20"><div className="border-b border-sky-100 p-5 dark:border-sky-900/50 sm:p-6"><div className="flex items-start gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sky-600 text-white shadow-md"><Sparkles className="h-5 w-5" /></div><div><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sky-700 dark:text-sky-300">Visual study map</p><h2 className="mt-1 text-xl font-black">{visual.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">First see how the system connects. Then read the official textbook text below.</p></div></div></div><div className="overflow-x-auto p-5 sm:p-6"><div className="flex min-w-[800px] items-stretch gap-2"><div className="flex w-5 flex-col items-center"><div className="mt-10 h-full min-h-80 w-px bg-sky-200 dark:bg-sky-800" /></div>{layers.map((layer, index) => <div key={layer.label} className="flex min-w-40 flex-1 flex-col"><div className="rounded-xl bg-slate-900 px-3 py-2 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white dark:bg-slate-100 dark:text-slate-900">{layer.label}</div><div className="flex flex-1 flex-col justify-center gap-3 border-x border-b border-sky-100 px-3 py-4 dark:border-sky-900/40">{layer.nodes.map((node) => <div key={node} className={`rounded-xl border px-3 py-3 text-center text-sm font-bold leading-5 shadow-sm ${shades[index % shades.length]}`}>{node}</div>)}</div></div>)}</div></div>{visual.sourceBasis && <p className="border-t border-sky-100 px-5 py-3 text-[11px] leading-5 text-muted-foreground dark:border-sky-900/50">Diagram basis: {visual.sourceBasis}</p>}</section>;
+}
+
+function OfficeClassGuide() {
+  return <section className="mt-5 rounded-2xl border bg-card p-4 sm:p-5"><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose-600 dark:text-rose-300">Chapter vocabulary</p><h2 className="mt-1 text-lg font-black">Three office names to understand before reading</h2><div className="mt-4 grid gap-3 sm:grid-cols-3"><div className="rounded-xl border border-rose-200 bg-rose-50 p-3 dark:border-rose-900 dark:bg-rose-950/30"><p className="text-xl font-black text-rose-700 dark:text-rose-300">HO</p><p className="mt-1 text-sm font-bold">Head Office</p></div><div className="rounded-xl border border-orange-200 bg-orange-50 p-3 dark:border-orange-900 dark:bg-orange-950/30"><p className="text-xl font-black text-orange-700 dark:text-orange-300">SO</p><p className="mt-1 text-sm font-bold">Sub Office</p></div><div className="rounded-xl border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950/30"><p className="text-xl font-black text-amber-700 dark:text-amber-300">BO</p><p className="mt-1 text-sm font-bold">Branch Office</p><p className="mt-1 text-[11px] leading-4 text-muted-foreground">The historical Guide names E.D. Branch Post Office.</p></div></div></section>;
+}
+
+export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
+  const { topic, studyMaterial, questions } = detail;
+  const visuals = detail.visuals ?? [];
+  const isOrganisation = topic.id === "p1-organisation";
+  const shouldShowGuidance = !isOrganisation && Boolean(studyMaterial.explanationHinglish) && ["p1-definitions", "p1-official-articles", "p1-prohibited-articles", "p2-delivery-mails", "p2-head-postman", "p2-rms-mail-guard", "p1-basic-arithmetic"].includes(topic.id);
+
+  return <article className="overflow-hidden rounded-3xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white sm:p-8"><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight">{topic.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-indigo-100/80">{topic.syllabusText}</p></div><div className="p-5 sm:p-7"><StudySource detail={detail} />{visuals.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}{isOrganisation && <OfficeClassGuide />}<section className="mt-7"><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-xl font-extrabold">Official study text</h2></div>{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-2xl border border-amber-300/60 bg-amber-50/70 p-4 text-sm leading-7 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-2xl border bg-muted/30 p-4 text-sm leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section>{shouldShowGuidance && <section className="mt-7"><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Samajhne ke liye</h2></div><div className="mt-3 rounded-2xl border border-indigo-300/40 bg-indigo-50/60 p-4 text-sm leading-7 dark:border-indigo-800/60 dark:bg-indigo-950/20">{studyMaterial.explanationHinglish}</div></section>}{questions.length > 0 && <section className="mt-8 border-t pt-6"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Practice after reading</h2></div><p className="mt-1 text-xs text-muted-foreground">Source-linked Practice Questions only; not PYQs.</p><div className="mt-3 space-y-3">{questions.map((question) => <details key={question.id} className="rounded-2xl border p-4"><summary className="cursor-pointer list-none text-sm font-semibold">{question.questionText}</summary><div className="mt-3 border-t pt-3 text-sm"><p className="font-bold text-primary">Answer: {question.correctAnswer}</p><p className="mt-1 leading-6 text-muted-foreground">{question.explanation}</p></div></details>)}</div></section>}</div></article>;
+}

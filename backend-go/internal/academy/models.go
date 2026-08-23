@@ -69,6 +69,37 @@ type StudyMaterial struct {
 	ContentVersion         int    `db:"content_version" json:"contentVersion"`
 }
 
+// KnowledgeUnit stores a bounded, source-traceable unit of official or current material.
+// Raw PDFs remain outside the repository and deployment environment.
+type KnowledgeUnit struct {
+	ID                  string `db:"id" json:"id"`
+	SourceDocumentID    string `db:"source_document_id" json:"sourceDocumentId"`
+	ParentUnitID        string `db:"parent_unit_id" json:"parentUnitId,omitempty"`
+	UnitKind            string `db:"unit_kind" json:"unitKind"`
+	Title               string `db:"title" json:"title"`
+	SectionReference    string `db:"section_reference" json:"sectionReference,omitempty"`
+	PageReference       string `db:"page_reference" json:"pageReference,omitempty"`
+	BoundedText         string `db:"bounded_text" json:"boundedText,omitempty"`
+	ContentSummary      string `db:"content_summary" json:"contentSummary,omitempty"`
+	VerificationStatus  string `db:"verification_status" json:"verificationStatus"`
+	CurrentFactsAllowed bool   `db:"current_facts_allowed" json:"currentFactsAllowed"`
+	ContentVersion      int    `db:"content_version" json:"contentVersion"`
+	SortOrder           int    `db:"sort_order" json:"sortOrder"`
+}
+
+// TopicVisualBlueprint describes a deterministic visual representation of a source-mapped topic.
+type TopicVisualBlueprint struct {
+	ID                 string `db:"id" json:"id"`
+	TopicID            string `db:"topic_id" json:"topicId"`
+	SourceDocumentID   string `db:"source_document_id" json:"sourceDocumentId,omitempty"`
+	VisualKind         string `db:"visual_kind" json:"visualKind"`
+	Title              string `db:"title" json:"title"`
+	VisualData         string `db:"visual_data" json:"visualData"`
+	SourceBasis        string `db:"source_basis" json:"sourceBasis,omitempty"`
+	VerificationStatus string `db:"verification_status" json:"verificationStatus"`
+	SortOrder          int    `db:"sort_order" json:"sortOrder"`
+}
+
 type Question struct {
 	ID                 string `db:"id" json:"id"`
 	TopicID            string `db:"topic_id" json:"topicId"`

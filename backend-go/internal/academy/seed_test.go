@@ -42,8 +42,8 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if material.ExtractSourceReference == "" || material.ExtractPageReference == "" || material.OfficialExtract == "" {
 		t.Fatal("expected source reference, page reference, and bounded official extract")
 	}
-	if material.ExplanationHinglish == "" || material.TeachingAidText == "" {
-		t.Fatal("expected separately stored Hinglish explanation and teaching-aid descriptor")
+	if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.TeachingAidText != "" {
+		t.Fatal("expected the Organisation reference chapter to remain official-textbook-first without routine explanation widgets")
 	}
 
 	byTopic := map[string]StudyMaterial{}
@@ -74,6 +74,41 @@ func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
 		}
 		if question.CorrectAnswer == "" || question.Explanation == "" || question.SourceReference == "" {
 			t.Fatalf("practice question %s must include answer, explanation, and source reference", question.ID)
+		}
+	}
+}
+
+func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
+	units := knowledgeUnits()
+	if len(units) < 5 {
+		t.Fatalf("expected the initial source-governed knowledge-unit set, got %d units", len(units))
+	}
+	var currentOrganisation, rmsUnit bool
+	for _, unit := range units {
+		if unit.SourceDocumentID == "dop-current-organisation" && unit.CurrentFactsAllowed {
+			currentOrganisation = true
+		}
+		if unit.SourceDocumentID == "postal-manual-vii" && !unit.CurrentFactsAllowed {
+			rmsUnit = true
+		}
+	}
+	if !currentOrganisation || !rmsUnit {
+		t.Fatal("expected current organisation and historic RMS units to keep their distinct source boundaries")
+	}
+	visuals := topicVisualBlueprints()
+	if len(visuals) < 7 {
+		t.Fatalf("expected a visual curriculum for the key structural and procedural topics, got %d blueprints", len(visuals))
+	}
+	seen := map[string]bool{}
+	for _, visual := range visuals {
+		seen[visual.TopicID] = true
+		if visual.VerificationStatus == "" || visual.SourceBasis == "" {
+			t.Fatalf("visual blueprint %s is missing its source boundary", visual.ID)
+		}
+	}
+	for _, topicID := range []string{"p1-organisation", "p1-posting-rules", "p2-delivery-mails", "p2-rms-mail-guard"} {
+		if !seen[topicID] {
+			t.Fatalf("expected a source-backed visual blueprint for %s", topicID)
 		}
 	}
 }

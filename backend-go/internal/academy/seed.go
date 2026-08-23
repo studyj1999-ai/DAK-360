@@ -22,6 +22,8 @@ func Seed(db *sqlx.DB) error {
 		{"postal-manual-vi-iii", "Postal Manual Volume VI Part III", "Department of Posts / user-provided copy", "manual", "", "POSTALMANUALVOLUMEVIPARTlll.pdf", "Updated copy; PDF distribution headers require origin confirmation before verified extracts", "source_declared"},
 		{"postal-manual-vii", "Postal Manual Volume VII", "India Code", "manual", "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_37_95_00001_189806_1523337883021&type=regulation&filename=PM_VOL_7.pdf", "", "Railway Mail Service, Ninth Edition", "source_verified"},
 		{"india-post-current-products", "India Post current products and services", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/mailproducts", "", "Current first-party pages reviewed 23 August 2026; Mail Products, Banking Services, PLI and Business Services pages each state last reviewed 12 August 2026", "source_verified"},
+		{"dop-current-organisation", "Department of Posts — Our Organisation", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/ministry/ourorganisation", "", "Current organisation page reviewed 23 August 2026; organisational chart shown as on 1 January 2025", "source_verified"},
+		{"post-office-act-2023", "The Post Office Act, 2023", "India Code / Ministry of Communications / Department of Posts", "act", "https://www.indiacode.nic.in/handle/123456789/20064?locale=hi", "", "Act 43 of 2023; India Code records enforcement from 18 June 2024", "source_verified"},
 	}
 	for _, source := range sources {
 		_, err = tx.Exec(`INSERT INTO academy_source_documents (id, title, authority, source_kind, source_url, source_file_name, publication_note, verification_status)
@@ -74,6 +76,26 @@ func Seed(db *sqlx.DB) error {
 		}
 	}
 
+	for _, unit := range knowledgeUnits() {
+		_, err = tx.Exec(`INSERT INTO academy_knowledge_units (id, source_document_id, parent_unit_id, unit_kind, title, section_reference, page_reference, bounded_text, content_summary, verification_status, current_facts_allowed, reviewed_at, content_version, sort_order)
+			VALUES ($1,$2,NULLIF($3,''),$4,$5,$6,$7,$8,$9,$10,$11,CURRENT_TIMESTAMP,$12,$13)
+			ON CONFLICT (id) DO UPDATE SET source_document_id=EXCLUDED.source_document_id, parent_unit_id=EXCLUDED.parent_unit_id, unit_kind=EXCLUDED.unit_kind, title=EXCLUDED.title, section_reference=EXCLUDED.section_reference, page_reference=EXCLUDED.page_reference, bounded_text=EXCLUDED.bounded_text, content_summary=EXCLUDED.content_summary, verification_status=EXCLUDED.verification_status, current_facts_allowed=EXCLUDED.current_facts_allowed, reviewed_at=EXCLUDED.reviewed_at, content_version=EXCLUDED.content_version, sort_order=EXCLUDED.sort_order, updated_at=CURRENT_TIMESTAMP`,
+			unit.ID, unit.SourceDocumentID, unit.ParentUnitID, unit.UnitKind, unit.Title, unit.SectionReference, unit.PageReference, unit.BoundedText, unit.ContentSummary, unit.VerificationStatus, unit.CurrentFactsAllowed, unit.ContentVersion, unit.SortOrder)
+		if err != nil {
+			return fmt.Errorf("seed knowledge unit %s: %w", unit.ID, err)
+		}
+	}
+
+	for _, visual := range topicVisualBlueprints() {
+		_, err = tx.Exec(`INSERT INTO academy_topic_visual_blueprints (id, topic_id, source_document_id, visual_kind, title, visual_data, source_basis, verification_status, sort_order)
+			VALUES ($1,$2,NULLIF($3,''),$4,$5,$6::jsonb,$7,$8,$9)
+			ON CONFLICT (id) DO UPDATE SET topic_id=EXCLUDED.topic_id, source_document_id=EXCLUDED.source_document_id, visual_kind=EXCLUDED.visual_kind, title=EXCLUDED.title, visual_data=EXCLUDED.visual_data, source_basis=EXCLUDED.source_basis, verification_status=EXCLUDED.verification_status, sort_order=EXCLUDED.sort_order, updated_at=CURRENT_TIMESTAMP`,
+			visual.ID, visual.TopicID, visual.SourceDocumentID, visual.VisualKind, visual.Title, visual.VisualData, visual.SourceBasis, visual.VerificationStatus, visual.SortOrder)
+		if err != nil {
+			return fmt.Errorf("seed visual blueprint %s: %w", visual.ID, err)
+		}
+	}
+
 	for _, material := range studyMaterials() {
 		_, err = tx.Exec(`INSERT INTO academy_study_materials (id, topic_id, official_extract, extract_source_reference, extract_page_reference, explanation_en, explanation_hi, explanation_hinglish, learning_objective, key_definitions, example_text, exam_focus, quick_revision, teaching_aid_label, teaching_aid_text, verification_status, content_version)
 			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
@@ -93,6 +115,52 @@ func Seed(db *sqlx.DB) error {
 		}
 	}
 	return tx.Commit()
+}
+
+func knowledgeUnits() []KnowledgeUnit {
+	return []KnowledgeUnit{
+		{
+			ID: "ku-dop-current-governance", SourceDocumentID: "dop-current-organisation", UnitKind: "current_architecture", Title: "Department of Posts governance and Directorate", SectionReference: "Organisation Overview", BoundedText: "The Department of Posts comes under the Ministry of Communications. The Postal Services Board, the apex management body of the Department, comprises the Chairman and seven Members. The Board is assisted by a senior staff officer of the Directorate as Secretary to the Board. Deputy Directors General, Directors and Assistant Directors General provide functional support at Headquarters.", ContentSummary: "Current Ministry-level and Directorate relationship for the architecture view.", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, ContentVersion: 1, SortOrder: 1,
+		},
+		{
+			ID: "ku-dop-current-field-structure", SourceDocumentID: "dop-current-organisation", ParentUnitID: "ku-dop-current-governance", UnitKind: "current_architecture", Title: "Current field structure: circles, regions and divisions", SectionReference: "Governance System", BoundedText: "For providing postal services, the whole country has been divided into 23 postal circles. Each Circle is headed by a Chief Postmaster General. Each Circle is further divided into Regions comprising field units, called Divisions (Postal / RMS Divisions). Each Region is headed by a Postmaster General. The Circles and Regions include functional units such as Circle Stamp Depots, Postal Stores Depots and Mail Motor Service.", ContentSummary: "Current field architecture, separate from the historic Guide's 16-circle description.", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, ContentVersion: 1, SortOrder: 2,
+		},
+		{
+			ID: "ku-po-guide-organisation", SourceDocumentID: "po-guide-part-i", UnitKind: "historical_syllabus_extract", Title: "Organisation and types of offices", SectionReference: "Section I — General, Clauses 1–2", PageReference: "Official PDF / uploaded PDF pages 17–18", BoundedText: "The Postal Department is under the administrative control of the Director General of Posts. In each Circle there are Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices, while RMS Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS. Post Offices are divided into Head Post Offices, Sub-Post Offices including E.D. Sub-Offices, and E.D. Branch Post Offices.", ContentSummary: "Historic Paper I textbook source for Organisation and office types.", VerificationStatus: "historical_source_verified", CurrentFactsAllowed: false, ContentVersion: 1, SortOrder: 3,
+		},
+		{
+			ID: "ku-rms-set-departments", SourceDocumentID: "postal-manual-vii", UnitKind: "historical_syllabus_extract", Title: "RMS sorting mail-office set departments", SectionReference: "Chapter I, Rule 1", BoundedText: "Each set of a Sorting Mail Office is divided for distribution of work and responsibility into the Mail Department, Sorting Department, Registration Department and Parcel Department. The Head Sorting Assistant is in charge of the Mail Department; Sorting Assistants, Registration Sorting Assistants and Parcel Sorting Assistants are assigned to the remaining named departments.", ContentSummary: "RMS study foundation for a layered set-and-department architecture diagram.", VerificationStatus: "historical_source_verified", CurrentFactsAllowed: false, ContentVersion: 1, SortOrder: 4,
+		},
+		{
+			ID: "ku-post-office-act-2023", SourceDocumentID: "post-office-act-2023", UnitKind: "current_legal_anchor", Title: "Current Post Office Act legal anchor", SectionReference: "Act 43 of 2023", BoundedText: "The Post Office Act, 2023 consolidates and amends the law relating to Post Office in India and provides for connected or incidental matters. India Code records the Ministry as Ministry of Communications, the Department as Department of Posts, and an enforcement date of 18 June 2024.", ContentSummary: "Use this current legal anchor for live statutory topics, not historic manual wording alone.", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, ContentVersion: 1, SortOrder: 5,
+		},
+	}
+}
+
+func topicVisualBlueprints() []TopicVisualBlueprint {
+	return []TopicVisualBlueprint{
+		{
+			ID: "visual-p1-organisation-architecture", TopicID: "p1-organisation", SourceDocumentID: "dop-current-organisation", VisualKind: "hierarchy", Title: "Department of Posts: governance to field operations", VisualData: `{"layers":[{"label":"Government of India","nodes":["Ministry of Communications"]},{"label":"Department governance","nodes":["Department of Posts","Postal Services Board / Directorate"]},{"label":"Field structure","nodes":["23 Postal Circles + Base Circle","Regions","Postal Divisions / RMS Divisions"]},{"label":"Operational units","nodes":["Postal: HO → SO → BO","RMS: Mail Offices and Sections","Support: MMS / Stores / Stamp Depots"]}]}`, SourceBasis: "Current India Post Our Organisation page, checked 23 August 2026; historic Guide Clauses 1–2 for syllabus terminology.", VerificationStatus: "current_source_verified", SortOrder: 1,
+		},
+		{
+			ID: "visual-p2-rms-set-architecture", TopicID: "p2-rms-mail-guard", SourceDocumentID: "postal-manual-vii", VisualKind: "hierarchy", Title: "RMS: sorting mail-office set and departments", VisualData: `{"layers":[{"label":"RMS","nodes":["Mail Office / Section"]},{"label":"Working set","nodes":["Head Sorting Assistant"]},{"label":"Departments","nodes":["Mail","Sorting","Registration","Parcel"]},{"label":"Role holders","nodes":["Sorting Assistant","Registration Sorting Assistant","Parcel Sorting Assistant"]}]}`, SourceBasis: "Postal Manual Volume VII, Chapter I, Rule 1.", VerificationStatus: "historical_source_verified", SortOrder: 1,
+		},
+		{
+			ID: "visual-p1-definitions-office-tree", TopicID: "p1-definitions", SourceDocumentID: "postal-manual-v", VisualKind: "hierarchy", Title: "Office relationship: understand the account chain", VisualData: `{"layers":[{"label":"Account office","nodes":["Head Office (HO)"]},{"label":"Subordinate office","nodes":["Sub Office (SO)"]},{"label":"Local delivery link","nodes":["Branch Office (BO)"]}]}`, SourceBasis: "Postal Manual Volume V definitions extract; source-declared copy until official edition is reconfirmed.", VerificationStatus: "source_declared", SortOrder: 1,
+		},
+		{
+			ID: "visual-p1-posting-basic-flow", TopicID: "p1-posting-rules", SourceDocumentID: "po-guide-part-i", VisualKind: "process", Title: "Posting an article: the rule sequence", VisualData: `{"layers":[{"label":"1. Prepare","nodes":["Choose suitable cover / packing"]},{"label":"2. Secure","nodes":["Seal as required by the article"]},{"label":"3. Address","nodes":["Write the complete address side"]},{"label":"4. Prepay","nodes":["Affix postage stamp completely at the right-hand top corner"]},{"label":"5. Post","nodes":["Present or post the article through the permitted method"]}]}`, SourceBasis: "Post Office Guide Part I, Section I, Clauses 15–25; historical source text only.", VerificationStatus: "historical_source_verified", SortOrder: 1,
+		},
+		{
+			ID: "visual-p1-address-layer-map", TopicID: "p1-address", SourceDocumentID: "po-guide-part-i", VisualKind: "process", Title: "Address: build it from person to delivery point", VisualData: `{"layers":[{"label":"Who","nodes":["Addressee name"]},{"label":"Where locally","nodes":["House / street / locality details"]},{"label":"Delivery office","nodes":["Post Office and place"]},{"label":"Location identity","nodes":["District / State / PIN Code where applicable"]}]}`, SourceBasis: "Post Office Guide Part I, Section I, Clause 26; the official text remains the governing study text.", VerificationStatus: "historical_source_verified", SortOrder: 1,
+		},
+		{
+			ID: "visual-p2-delivery-registered-flow", TopicID: "p2-delivery-mails", SourceDocumentID: "po-guide-part-i", VisualKind: "process", Title: "Registered delivery: responsibility before handover", VisualData: `{"layers":[{"label":"Article received for delivery","nodes":["Registered article"]},{"label":"Identify recipient","nodes":["Addressee or authorised agent"]},{"label":"Obtain receipt","nodes":["Prescribed signature before delivery"]},{"label":"Handover","nodes":["Deliver according to the cited procedure"]}]}`, SourceBasis: "Post Office Guide Part I, Delivery Clause 36; historical source text only.", VerificationStatus: "historical_source_verified", SortOrder: 1,
+		},
+		{
+			ID: "visual-p2-postman-book-flow", TopicID: "p2-head-postman", SourceDocumentID: "postal-manual-vi-iii", VisualKind: "process", Title: "Postman's Book: control before the beat", VisualData: `{"layers":[{"label":"Entrustment","nodes":["Articles and e-money orders handed to the postman"]},{"label":"Record","nodes":["Enter prescribed particulars in Postman's Book"]},{"label":"Beat work","nodes":["Proceed for payment and delivery"]},{"label":"Accountability","nodes":["Use receipts and return / report as prescribed"]}]}`, SourceBasis: "Postal Manual Volume VI Part III, cited Rule 89; source-declared manual copy.", VerificationStatus: "source_declared", SortOrder: 1,
+		},
+	}
 }
 
 func practiceQuestions() []Question {
@@ -117,25 +185,29 @@ func studyMaterials() []StudyMaterial {
 	return []StudyMaterial{
 		{
 			ID: "material-p1-organisation-v1", TopicID: "p1-organisation",
-			OfficialExtract: `1. Control – The Postal Department is under the administrative control of the Director General of Posts, New Delhi. The DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. For purposes of administration, the entire country has been divided into sixteen Postal Circles under a postmaster general as shown below:
+			OfficialExtract: `ORGANISATION
 
-(ii) In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices who directly control the working of all the Post Offices under their jurisdiction.
+1. Control – The Postal Department is under the administrative control of the Director General of Posts, New Delhi. The DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. For purposes of administration, the entire country has been divided into sixteen Postal Circles under a Postmaster General.
 
-2. Types of Offices – Post Offices are divided into three classes.
+In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices who directly control the working of all the Post Offices under their jurisdiction. The R.M.S. (Railway Mail Service) Offices and Sections are similarly controlled by the Senior Superintendents or Superintendents RMS in each Circle.
+
+2. Types of Offices – Post Offices are divided into three classes:
 (a) Head Post Offices.
 (b) Sub-Post Offices including E.D. Sub-Offices, and
 (c) E.D. Branch Post Offices.
 
-The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of postal work like delivery and dispatch of mails, booking of registered articles and parcels, accepting SB deposits and effecting SB withdrawals, and issue and payment of money orders, though in a restricted manner.`,
+The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of postal work like delivery and dispatch of mails, booking of registered articles and parcels, accepting SB deposits and effecting SB withdrawals, and issue and payment of money orders, though in a restricted manner.
+
+So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed are found in the list of Post Offices published as Part III of this Guide.`,
 			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–2", ExtractPageReference: "Uploaded PDF pages 17–18; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "For this syllabus topic, first remember the structural chain in the source: central postal administration → Postal Circle → Postal Division → Post Office. Then separate office types: Head Post Office, Sub-Post Office, and E.D. Branch Post Office. The source distinguishes the ordinary range of work at a Branch Post Office from the wider range normally handled by the first two classes.",
-			ExplanationHinglish: "Is chapter ko ratne ke bajay ek chain ki tarah samjho: upar central postal administration, uske neeche Postal Circle, phir Postal Division, aur phir individual Post Offices. Office-type question mein teen names ko exact order mein yaad rakho: Head Post Office, Sub-Post Office, aur E.D. Branch Post Office. Source ke hisaab se Branch Post Office basic postal work restricted manner mein karta hai; isliye usse HPO/SO ke equal full-service office mat maan lena.",
-			LearningObjective:   "Identify the administrative levels stated in the source and correctly distinguish the three office classes named in Clause 2.",
-			KeyDefinitions:      "Head Post Office (HPO): one of the three office classes named in Clause 2.\nSub-Post Office (SO): one of the three office classes named in Clause 2.\nE.D. Branch Post Office: one of the three office classes named in Clause 2; the source describes its main postal work as restricted.",
-			ExampleText:         "Practice distinction: if a question asks which class is described as providing main postal work in a restricted manner, select E.D. Branch Post Office from the three Clause 2 classes.",
-			ExamFocus:           "Do not convert this historical guide text into a statement about today’s Circle count, current titles, facilities, or organisational chart. For the examination topic, answer only what the cited Clause 1–2 text states.",
-			QuickRevision:       "Clause 1: administration and Postal Circles / Divisions. Clause 2: HPO, SO, E.D. Branch Post Office. Branch Post Office: restricted main postal work.",
-			TeachingAidLabel:    "Concept map — source hierarchy", TeachingAidText: "Historical source map: central postal administration → Postal Circle → Postal Division → Post Offices. Office classes: HPO | SO | E.D. Branch Post Office.",
+			ExplanationEN:       "",
+			ExplanationHinglish: "",
+			LearningObjective:   "",
+			KeyDefinitions:      "",
+			ExampleText:         "",
+			ExamFocus:           "",
+			QuickRevision:       "",
+			TeachingAidLabel:    "", TeachingAidText: "",
 			VerificationStatus: "historical_source_verified", ContentVersion: 1,
 		},
 		{
@@ -435,7 +507,7 @@ func syllabusTopics() []Topic {
 		{"p1-posting-rules", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 15–25", "PDF page 25 onwards", "Packing, Sealing, Posting and Affixing Postage Stamps", "General rules as to packing, sealing and posting; manner of affixing postage stamps", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 4},
 		{"p1-address", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 26–31", "PDF page 47 onwards", "Methods of Address", "Methods of address", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 5},
 		{"p1-boxes-bags", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 55–56", "PDF pages 57 and 62", "Post Boxes and Post Bags", "Post boxes and Post bags", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 6},
-		{"p1-letterbox-peon", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Syllabus topic; exact current source section pending", "", "Duties of Letter Box Peon", "Duties of Letter Box peon", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 7},
+		{"p1-letterbox-peon", p1, "Part A — Basic Postal Knowledge", "postal-manual-vi-iii", "Postal Manual Volume VI Part III", "Rule 116 — Duties of Letter Box Attendant", "User-provided PDF source-declared extract", "Duties of Letter Box Peon", "Duties of Letter Box peon", "Part A: 23 questions from Post Office Guide Part I", "source_declared", 7},
 		{"p1-official-articles", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section III, Clauses 198–208", "PDF page 167 onwards", "Official Postal Articles", "Official postal articles", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 8},
 		{"p1-prohibited-articles", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section IV, Clauses 209–214", "PDF page 169 onwards", "Prohibited Postal Articles", "Prohibited postal articles", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 9},
 		{"p1-products-services", p1, "Part A — Basic Postal Knowledge", "india-post-current-products", "India Post current products and services", "Current first-party India Post pages", "Reviewed 23 August 2026", "Products and Services", "Mails, Banking and Remittances, Insurance, Stamps and Business", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 10},

@@ -50,13 +50,26 @@ export type StudyMaterial = {
   teachingAidLabel?: string;
   teachingAidText?: string;
   verificationStatus: string;
-  contentVersion: number;
+	contentVersion: number;
+};
+
+export type TopicVisualBlueprint = {
+	id: string;
+	topicId: string;
+	sourceDocumentId?: string;
+	visualKind: "hierarchy" | "process" | "comparison" | string;
+	title: string;
+	visualData: string;
+	sourceBasis?: string;
+	verificationStatus: string;
+	sortOrder: number;
 };
 
 export type TopicDetail = {
-  topic: AcademyTopic;
-  studyMaterial: StudyMaterial;
-  questions: Array<{
+	topic: AcademyTopic;
+	studyMaterial: StudyMaterial;
+	visuals: TopicVisualBlueprint[];
+	questions: Array<{
     id: string;
     questionKind: "verified_pyq" | "practice";
     questionText: string;

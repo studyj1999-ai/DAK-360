@@ -69,6 +69,25 @@ func (r *Repository) ListQuestions(topicID string) ([]Question, error) {
 	return questions, err
 }
 
+func (r *Repository) ListKnowledgeUnits(sourceID string) ([]KnowledgeUnit, error) {
+	var units []KnowledgeUnit
+	query := `SELECT id, source_document_id, COALESCE(parent_unit_id, '') AS parent_unit_id, unit_kind, title, COALESCE(section_reference, '') AS section_reference, COALESCE(page_reference, '') AS page_reference, COALESCE(bounded_text, '') AS bounded_text, COALESCE(content_summary, '') AS content_summary, verification_status, current_facts_allowed, content_version, sort_order FROM academy_knowledge_units`
+	args := []any{}
+	if sourceID != "" {
+		query += " WHERE source_document_id = $1"
+		args = append(args, sourceID)
+	}
+	query += " ORDER BY source_document_id, sort_order"
+	err := r.db.Select(&units, query, args...)
+	return units, err
+}
+
+func (r *Repository) ListTopicVisualBlueprints(topicID string) ([]TopicVisualBlueprint, error) {
+	var visuals []TopicVisualBlueprint
+	err := r.db.Select(&visuals, `SELECT id, topic_id, COALESCE(source_document_id, '') AS source_document_id, visual_kind, title, visual_data::text AS visual_data, COALESCE(source_basis, '') AS source_basis, verification_status, sort_order FROM academy_topic_visual_blueprints WHERE topic_id = $1 ORDER BY sort_order`, topicID)
+	return visuals, err
+}
+
 func (r *Repository) Search(examCode, query string) ([]Topic, error) {
 	query = strings.TrimSpace(query)
 	if query == "" {

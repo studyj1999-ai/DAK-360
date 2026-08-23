@@ -88,7 +88,12 @@ func (h *Handler) GetTopic(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "Unable to load topic questions."})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"status": "success", "data": gin.H{"topic": topic, "studyMaterial": material, "questions": questions}})
+	visuals, err := h.repo.ListTopicVisualBlueprints(topic.ID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "Unable to load topic visuals."})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"status": "success", "data": gin.H{"topic": topic, "studyMaterial": material, "questions": questions, "visuals": visuals}})
 }
 
 func (h *Handler) ListQuestions(c *gin.Context) {
@@ -98,6 +103,24 @@ func (h *Handler) ListQuestions(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"status": "success", "data": questions})
+}
+
+func (h *Handler) ListKnowledgeUnits(c *gin.Context) {
+	units, err := h.repo.ListKnowledgeUnits(c.Query("sourceId"))
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "Unable to load source-governed knowledge units."})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"status": "success", "data": units})
+}
+
+func (h *Handler) ListTopicVisualBlueprints(c *gin.Context) {
+	visuals, err := h.repo.ListTopicVisualBlueprints(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "Unable to load topic visual blueprints."})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"status": "success", "data": visuals})
 }
 
 func (h *Handler) Search(c *gin.Context) {
