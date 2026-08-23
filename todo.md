@@ -15,3 +15,4 @@
 - [ ] Push the completed migration branch, retain the rollback branch, and provide deployment-safe merge instructions.
 - [ ] Restore the last known working main-branch revision through a reversible rollback commit so the Vercel and Render auto-deployments rebuild from the proven configuration.
 - [ ] Verify the restored Vercel homepage, Vercel API rewrite, Render health endpoint, and Render Academy API before resuming migration work.
+- [ ] Preserve all previously completed transition work without modification on `migration/text-backend-unification`; do not overwrite, squash, or delete it while restoring the stable deployment path.
