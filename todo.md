@@ -45,3 +45,4 @@
 - [x] Add a repeatable Vitest unit test for backend-record previews and run it with the frontend validation suite.
 - [x] Keep available Business sections usable when one shared Memory Brain request fails, while showing an explicit unavailable state for only the affected section.
 - [x] Exclude unverified historical-rate records from the Business schemes view instead of presenting them as customer-facing information.
+- [x] Restore the exact last fully working revision from before 13 August to main, preserve all later work as recovery branches, and defer feature removal until explicitly instructed.
