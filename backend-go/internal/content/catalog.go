@@ -15,6 +15,9 @@ import (
 //go:embed seed/frontend-data.json
 var frontendData []byte
 
+//go:embed seed/official-insurance.json
+var officialInsuranceData []byte
+
 type Catalog struct {
 	SchemaVersion int          `json:"schemaVersion"`
 	GeneratedAt   time.Time    `json:"generatedAt"`
@@ -82,6 +85,18 @@ func LoadCatalog() (*Catalog, error) {
 	if len(catalog.Documents) == 0 {
 		return nil, fmt.Errorf("embedded text catalog is empty")
 	}
+	var insuranceCatalog struct {
+		Documents []Document `json:"documents"`
+	}
+	if err := json.Unmarshal(officialInsuranceData, &insuranceCatalog); err != nil {
+		return nil, fmt.Errorf("decode embedded official insurance catalog: %w", err)
+	}
+	catalog.Documents = append(catalog.Documents, insuranceCatalog.Documents...)
+	catalog.SourceFiles = append(catalog.SourceFiles, SourceFile{
+		Module:   "officialInsurance",
+		Path:     "backend-go/internal/content/seed/official-insurance.json",
+		Checksum: "official-source-register",
+	})
 	return &catalog, nil
 }
 

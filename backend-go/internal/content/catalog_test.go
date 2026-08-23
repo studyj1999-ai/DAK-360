@@ -7,11 +7,11 @@ func TestLoadCatalogContainsSourceTraceableText(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadCatalog() error = %v", err)
 	}
-	if len(catalog.SourceFiles) != 11 {
-		t.Fatalf("source file count = %d, want 11", len(catalog.SourceFiles))
+	if len(catalog.SourceFiles) != 12 {
+		t.Fatalf("source file count = %d, want 12", len(catalog.SourceFiles))
 	}
-	if len(catalog.Documents) != 911 {
-		t.Fatalf("document count = %d, want 911", len(catalog.Documents))
+	if len(catalog.Documents) != 923 {
+		t.Fatalf("document count = %d, want 923", len(catalog.Documents))
 	}
 	for _, document := range catalog.Documents {
 		if document.ID == "" || document.Title == "" || document.ContentText == "" || document.SourceReference == "" {

@@ -44,6 +44,7 @@ func SetupRouter(
 	chatHandler := handlers.NewChatHandler(cfg, db, logger)
 	knowledgeHandler := handlers.NewKnowledgeHandler(cfg, db, logger)
 	textCatalogHandler := handlers.NewTextCatalogHandler(db, logger)
+	eligibilityHandler := handlers.NewEligibilityHandler(db, logger)
 	pincodeHandler := handlers.NewPincodeHandler(logger)
 	weatherHandler := handlers.NewWeatherHandler(logger)
 	geocodeHandler := handlers.NewGeocodeHandler(logger)
@@ -88,6 +89,7 @@ func SetupRouter(
 			brain.GET("/records", textCatalogHandler.List)
 			brain.GET("/records/:id", textCatalogHandler.Get)
 			brain.GET("/search", textCatalogHandler.Search)
+			brain.POST("/eligibility", eligibilityHandler.Check)
 		}
 
 		// Academy — Exam Study System (knowledge brain powered)
