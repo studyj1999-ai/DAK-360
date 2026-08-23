@@ -40,3 +40,4 @@
 - [x] Verify the restored Vercel homepage, Vercel API rewrite, Render health endpoint, and Render Academy API before resuming migration work.
 - [x] Preserve all previously completed transition work without modification on `migration/text-backend-unification`; do not overwrite, squash, or delete it while restoring the stable deployment path.
 - [x] Replace obsolete landing-page feature claims and variable-rate assertions with the deployed Memory Brain scope and explicit source-verification boundaries while retaining the existing visual shell.
+- [x] Replace stale Settings descriptive claims while preserving every Settings tab, navigation route, and visual structure.

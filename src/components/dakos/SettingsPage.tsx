@@ -155,29 +155,26 @@ function AboutTab() {
           <Info className="h-4 w-4 text-primary" /> What is DAK OS?
         </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          <strong className="text-foreground">DAK OS</strong> is an enterprise-grade Postal Intelligence &
-          Learning Operating System that transforms India Post's scattered knowledge into searchable,
-          explainable, intelligent digital infrastructure. The platform integrates AI-powered knowledge
-          search, exam intelligence with question scoring, circular impact analysis, financial projection
-          engines, customer advisory systems, and an institutional knowledge graph — serving aspirants,
-          employees, trainers, and administrators across 18 postal circles nationwide.
+          <strong className="text-foreground">DAK OS</strong> is a source-aware Postal Intelligence &
+          Learning Operating System. It moves retained product knowledge from frontend copies into one Go and
+          PostgreSQL Memory Brain, then presents that shared backend through focused Academy, Office, Business,
+          Citizen, and DAK AI workspaces.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mt-3">
-          Built with Next.js 16, Go 1.22 (Gin), TypeScript, PostgreSQL, and GLM-4 AI, DAK OS demonstrates product
-          thinking, system design, domain expertise, and full-stack engineering capability across a decoupled
-          frontend-backend architecture with 45+ React components, 24 Go backend endpoints, 6 PostgreSQL tables,
-          in-memory Neural Knowledge Brain, 3-layer AI fallback chain, and PWA installable as a native app.
+          Built with Next.js, TypeScript, Go, Gin, and PostgreSQL, the application separates the visual shell from
+          the backend catalog. Records retain source references, verification status, checksums, and version history;
+          unsupported variable rates, calculations, claims, and eligibility decisions remain explicitly unavailable.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
           {[
-            { label: "Neural Knowledge Brain", desc: "In-memory compiled Go knowledge store with 7 API endpoints" },
-            { label: "AI Search (3-Layer)", desc: "ZAI GLM-4.5 → OpenRouter Llama 3.1 → Knowledge-only fallback" },
-            { label: "RAG Pipeline", desc: "PostgreSQL ILIKE → External APIs → Live Web Search → AI synthesis" },
-            { label: "Exam Intelligence", desc: "AI-scored PYQs with 4-dimensional scoring + source traceability" },
-            { label: "Learning Platform", desc: "Study materials, AI tutor, mock tests, flashcards" },
-            { label: "Products Intelligence", desc: "12 savings products with live interest rates + calculators" },
-            { label: "Advisory System", desc: "Customer profiling + AI scheme recommendation" },
-            { label: "2FA Admin Auth", desc: "Password → OTP (Gmail SMTP + MSG91 SMS) → JWT" },
+            { label: "Go Memory Brain", desc: "Backend-owned text records with source, version, and verification fields" },
+            { label: "Shared Search", desc: "One source-aware retrieval layer for the retained workspaces" },
+            { label: "Source Boundary", desc: "Critical answers show evidence and verification status before use" },
+            { label: "Academy Textbook", desc: "MTS, Mail Guard, and Postman topics with standalone study pages" },
+            { label: "Business Library", desc: "Schemes, PLI/RPLI, claims, and services with source status" },
+            { label: "Citizen Self-Service", desc: "PIN lookup, official tracking access, and domestic-letter postage" },
+            { label: "Eligibility Boundary", desc: "DOB is processed on the server; missing verified rules stay unavailable" },
+            { label: "Settings", desc: "Preserved configuration and controlled development access" },
           ].map((item) => (
             <div key={item.label} className="p-2.5 rounded-md border border-border bg-muted/20">
               <div className="text-xs font-bold text-primary">{item.label}</div>
@@ -213,14 +210,14 @@ function AboutTab() {
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
-            { label: "React Components", value: "45+", icon: Sparkles },
-            { label: "Go API Endpoints", value: "24", icon: Code },
-            { label: "PostgreSQL Tables", value: "6", icon: Database },
-            { label: "Postal Products", value: "12", icon: BookOpen },
-            { label: "User Roles", value: "6", icon: User },
-            { label: "Next.js API Routes", value: "18", icon: Activity },
-            { label: "Knowledge Chapters", value: "6+", icon: Shield },
-            { label: "Free APIs Integrated", value: "6", icon: Calendar },
+            { label: "Memory Brain Records", value: "923", icon: Database },
+            { label: "Seed Source Files", value: "12", icon: FileText },
+            { label: "Visible Workspaces", value: "6", icon: Sparkles },
+            { label: "Academy Scope", value: "3", icon: BookOpen },
+            { label: "Source States", value: "3", icon: Shield },
+            { label: "Backend Search", value: "Go", icon: Code },
+            { label: "Eligibility Age", value: "DOB", icon: User },
+            { label: "Postage Tool", value: "20g", icon: Activity },
           ].map((s) => {
             const Icon = s.icon;
             return (
@@ -389,7 +386,7 @@ function TechTab() {
       items: [
         { name: "Gin 1.10", note: "HTTP framework, middleware chain" },
         { name: "sqlx + lib/pq", note: "PostgreSQL driver with connection pooling" },
-        { name: "PostgreSQL 16", note: "Supabase hosted, 6 tables, GIN indexes" },
+        { name: "PostgreSQL", note: "Memory Brain documents, versions, relationships, and structured-rule tables" },
         { name: "Redis 7", note: "Optional caching layer (go-redis)" },
         { name: "Zap Logger", note: "Structured logging (error/warn/info)" },
         { name: "Viper", note: "Configuration management from env vars" },
@@ -398,17 +395,15 @@ function TechTab() {
       ],
     },
     {
-      category: "AI & Intelligence",
+      category: "Memory Brain",
       icon: Sparkles,
       items: [
-        { name: "ZAI GLM-4.5", note: "Primary AI (z-ai-web-dev-sdk)" },
-        { name: "OpenRouter Llama 3.1", note: "Free fallback AI provider" },
-        { name: "3-Layer Fallback Chain", note: "ZAI → OpenRouter → Knowledge-only (no AI)" },
-        { name: "RAG Pipeline (Go)", note: "Knowledge → External APIs → Web Search → AI" },
-        { name: "Neural Knowledge Brain", note: "Postal exam data compiled in Go source code" },
-        { name: "Question Intelligence", note: "4-dimensional AI scoring (difficulty/frequency/importance/probability)" },
-        { name: "Action Routing", note: "Rule/Circular/Exam/Advisory/General detection" },
-        { name: "Mock Test Engine", note: "Random 25-Q tests, +2/0 marking" },
+        { name: "Embedded Catalog", note: "Generated backend seed catalog loaded by Go at startup" },
+        { name: "Source Traceability", note: "Record sources, dates, status, checksums, and version rows" },
+        { name: "Shared Retrieval", note: "Academy, Office, Business, Citizen, DAK AI, and global search reuse one catalog" },
+        { name: "Verification Boundary", note: "Unverified records remain labelled; current operational rules are not guessed" },
+        { name: "Eligibility API", note: "Server-side DOB age calculation awaiting current verified structured rules" },
+        { name: "Postage API", note: "Verified domestic-letter 20g slab logic; unsupported estimates are declined" },
       ],
     },
     {
@@ -419,10 +414,9 @@ function TechTab() {
         { name: "Render (Free)", note: "Go backend Docker, Singapore region" },
         { name: "Supabase (Free)", note: "PostgreSQL 16, port 6543 connection pooler" },
         { name: "Next.js Rewrites", note: "/api/v1/* → Render backend (no CORS)" },
-        { name: "PWA (Service Worker)", note: "Installable, cache-first static, network-first API" },
-        { name: "Docker Compose", note: "PostgreSQL + Redis + Backend local dev" },
-        { name: "Gmail SMTP + MSG91", note: "2FA OTP delivery (email + SMS)" },
-        { name: "6 Free APIs", note: "Pincode, Weather, Geocode, Holidays, IFSC, AI" },
+        { name: "Render Docker", note: "Multi-stage Go build embeds the catalog seed for the backend" },
+        { name: "Vercel Build", note: "Prisma client generation runs during install and production build" },
+        { name: "Source Register", note: "Official-source ingestion rules govern tariffs, PLI/RPLI, and forms" },
       ],
     },
   ];
@@ -488,19 +482,16 @@ function CreditsTab() {
           <BookOpen className="h-4 w-4 text-primary" /> Knowledge Sources
         </h3>
         <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-          DAK OS references the following official India Post publications for educational purposes. All content is
-          publicly available from the Department of Posts:
+          DAK OS records declared references and verification status for its migrated material. Source-backed policy,
+          rate, and eligibility work is limited to current official material captured in the source register:
         </p>
         <div className="space-y-1.5">
           {[
-            "PO Guide Part I & Part II (Inland & Foreign Post Rules)",
-            "Postal Manual Volumes V, VI, VII, VIII",
-            "IT Modernization Project 2.0 (CSI, DARPAN, IPPB)",
-            "FR-SR (Fundamental & Supplementary Rules)",
-            "Savings Bank Manual (Small Savings Schemes)",
-            "PLI & RPLI Rules",
-            "Mail Operations & Parcel Operations Manuals",
-            "Directorate Orders, Circulars, Notifications",
+            "Department of Posts domestic tariff information",
+            "India Post PLI and RPLI overview and eligibility material",
+            "India Post PLI/RPLI forms and servicing entry points",
+            "India Post Savings and handbook entry points",
+            "Department of Economic Affairs Small Savings notification index",
           ].map((source, i) => (
             <div key={i} className="flex items-start gap-2 text-xs">
               <BookOpen className="h-3 w-3 text-primary flex-shrink-0 mt-0.5" />
@@ -525,17 +516,15 @@ function CreditsTab() {
           <div className="p-3 rounded-md bg-muted/30 border border-border">
             <div className="text-xs font-semibold mb-1">Educational Purpose</div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              All postal rules, manual references, circular numbers, and exam patterns cited in this platform are
-              publicly available factual information, used here for educational and exam-preparation purposes.
-              Always verify with official Department of Posts publications for operational decisions.
+              Records can be declared, unverified, active, or superseded. Always verify operational, financial,
+              insurance, and eligibility decisions against the linked official material and its effective date.
             </p>
           </div>
           <div className="p-3 rounded-md bg-muted/30 border border-border">
-            <div className="text-xs font-semibold mb-1">AI-Generated Content</div>
+            <div className="text-xs font-semibold mb-1">Retrieval Boundary</div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Responses from DAK Mitra (AI assistant) are generated by AI and may occasionally be approximate.
-              Intelligence scores on questions are AI-computed estimates. Always cross-reference critical information
-              with official sources.
+              DAK AI and search use the shared Memory Brain to retrieve stored material with source metadata.
+              The application does not infer missing current rules, rates, premiums, benefits, or eligibility.
             </p>
           </div>
         </div>
@@ -568,9 +557,8 @@ function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
           <div className="flex-1">
             <h3 className="font-bold text-sm">Developer Console</h3>
             <p className="text-xs text-muted-foreground mt-1">
-              Admin-only area for GitHub sync, knowledge upload (PDF ingestion), vector DB status,
-              provider health, API configuration, deployment logs, system diagnostics, self-repair tools,
-              feature builder, AI discussion, and knowledge reindexing.
+              Controlled project area for GitHub sync, catalog and API inspection, deployment diagnostics,
+              source-maintenance planning, and development utilities that are available in this environment.
             </p>
             {onNavigate && (
               <Button
@@ -589,7 +577,9 @@ function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
         <div className="flex items-start gap-2">
           <AlertCircle className="h-3.5 w-3.5 text-amber-600 flex-shrink-0 mt-0.5" />
           <div className="text-xs text-muted-foreground">
-            <strong className="text-amber-700 dark:text-amber-300">Admin access required.</strong> The Developer Console uses end-to-end encrypted authentication. Password is verified server-side using SHA-256 hashing — it is never stored or transmitted in plaintext. Sessions expire automatically after 1 hour.
+            <strong className="text-amber-700 dark:text-amber-300">Admin access required.</strong> Available
+            controls depend on the configured environment. Use the repository and deployment settings for sensitive
+            credential, access-control, and session-management details.
           </div>
         </div>
       </Card>
@@ -597,16 +587,16 @@ function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
         {[
           { label: "GitHub Sync", icon: Github, desc: "Push code to repository" },
-          { label: "Knowledge Upload", icon: Upload, desc: "PDF ingestion + OCR + chunking" },
-          { label: "Vector DB Status", icon: Database, desc: "Document & chunk counts" },
-          { label: "Provider Health", icon: Activity, desc: "AI provider availability" },
-          { label: "API Configuration", icon: Settings, desc: "Endpoint documentation" },
+          { label: "Catalog Status", icon: Database, desc: "Memory Brain record and seed visibility" },
+          { label: "Source Register", icon: Upload, desc: "Official-source maintenance guidance" },
+          { label: "Backend Health", icon: Activity, desc: "Go API service checks" },
+          { label: "API Reference", icon: Settings, desc: "Current endpoint contracts" },
           { label: "Deployment Logs", icon: FileText, desc: "Server activity log" },
           { label: "System Diagnostics", icon: Wrench, desc: "Build & health checks" },
-          { label: "Self-Repair", icon: RefreshCw, desc: "Cache reset & reindex" },
-          { label: "Feature Builder", icon: Sparkles, desc: "AI-assisted feature specs" },
-          { label: "AI Discussion", icon: Bot, desc: "Direct DAK AI chat" },
-          { label: "Reindex Knowledge", icon: Database, desc: "Rebuild search index" },
+          { label: "Maintenance", icon: RefreshCw, desc: "Review safe catalog update procedures" },
+          { label: "Feature Planning", icon: Sparkles, desc: "Review scoped implementation work" },
+          { label: "DAK AI", icon: Bot, desc: "Shared Memory Brain retrieval workspace" },
+          { label: "Catalog Versions", icon: Database, desc: "Review source and record history" },
         ].map((f, i) => {
           const Icon = f.icon;
           return (
