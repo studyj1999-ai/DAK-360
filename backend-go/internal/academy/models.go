@@ -69,6 +69,25 @@ type StudyMaterial struct {
 	ContentVersion         int    `db:"content_version" json:"contentVersion"`
 }
 
+// ChapterNote is an ordered, learner-facing note inside one syllabus topic.
+// Each note keeps its own source boundary so detailed coaching-book chapters
+// do not need to collapse unrelated current and historical material together.
+type ChapterNote struct {
+	ID                  string `db:"id" json:"id"`
+	TopicID             string `db:"topic_id" json:"topicId"`
+	SourceDocumentID    string `db:"source_document_id" json:"sourceDocumentId"`
+	NoteKind            string `db:"note_kind" json:"noteKind"`
+	Title               string `db:"title" json:"title"`
+	Body                string `db:"body" json:"body"`
+	SourceReference     string `db:"source_reference" json:"sourceReference,omitempty"`
+	SourceURL           string `db:"source_url" json:"sourceUrl,omitempty"`
+	VerificationStatus  string `db:"verification_status" json:"verificationStatus"`
+	CurrentFactsAllowed bool   `db:"current_facts_allowed" json:"currentFactsAllowed"`
+	EffectiveDate       string `db:"effective_date" json:"effectiveDate,omitempty"`
+	ContentVersion      int    `db:"content_version" json:"contentVersion"`
+	SortOrder           int    `db:"sort_order" json:"sortOrder"`
+}
+
 // KnowledgeUnit stores a bounded, source-traceable unit of official or current material.
 // Raw PDFs remain outside the repository and deployment environment.
 type KnowledgeUnit struct {

@@ -69,6 +69,17 @@ func (r *Repository) ListQuestions(topicID string) ([]Question, error) {
 	return questions, err
 }
 
+func (r *Repository) ListChapterNotes(topicID string) ([]ChapterNote, error) {
+	var notes []ChapterNote
+	err := r.db.Select(&notes, `SELECT id, topic_id, source_document_id, note_kind, title, body,
+		COALESCE(source_reference, '') AS source_reference, COALESCE(source_url, '') AS source_url,
+		verification_status, current_facts_allowed,
+		COALESCE(TO_CHAR(effective_date, 'YYYY-MM-DD'), '') AS effective_date,
+		content_version, sort_order
+		FROM academy_chapter_notes WHERE topic_id = $1 ORDER BY sort_order`, topicID)
+	return notes, err
+}
+
 func (r *Repository) ListKnowledgeUnits(sourceID string) ([]KnowledgeUnit, error) {
 	var units []KnowledgeUnit
 	query := `SELECT id, source_document_id, COALESCE(parent_unit_id, '') AS parent_unit_id, unit_kind, title, COALESCE(section_reference, '') AS section_reference, COALESCE(page_reference, '') AS page_reference, COALESCE(bounded_text, '') AS bounded_text, COALESCE(content_summary, '') AS content_summary, verification_status, current_facts_allowed, content_version, sort_order FROM academy_knowledge_units`

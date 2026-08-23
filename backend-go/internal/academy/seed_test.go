@@ -81,6 +81,28 @@ func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
 	}
 }
 
+func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.T) {
+	notes := chapterNotes()
+	if len(notes) < 14 {
+		t.Fatalf("expected detailed Products and Services notes, got %d", len(notes))
+	}
+	seen := map[string]bool{}
+	for _, note := range notes {
+		if note.TopicID != "p1-products-services" || note.Title == "" || note.Body == "" || note.SourceURL == "" {
+			t.Fatalf("expected complete source-backed Products and Services note, got %#v", note)
+		}
+		if note.SortOrder < 1 || seen[note.ID] {
+			t.Fatalf("expected a unique, ordered chapter note, got %s", note.ID)
+		}
+		seen[note.ID] = true
+	}
+	for _, expected := range []string{"note-p1-products-02-letter", "note-p1-products-08-speed-post", "note-p1-products-09-postage-franking", "note-p1-products-12-pli", "note-p1-products-13-rpli", "note-p1-products-14-social-security"} {
+		if !seen[expected] {
+			t.Fatalf("expected detailed Products and Services note %s", expected)
+		}
+	}
+}
+
 func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 	units := knowledgeUnits()
 	if len(units) < 5 {
@@ -102,7 +124,7 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 		t.Fatal("expected current organisation, APS Base Circle, and historic RMS units to keep their distinct source boundaries")
 	}
 	visuals := topicVisualBlueprints()
-	if len(visuals) < 7 {
+	if len(visuals) < 10 {
 		t.Fatalf("expected a visual curriculum for the key structural and procedural topics, got %d blueprints", len(visuals))
 	}
 	seen := map[string]bool{}
@@ -116,7 +138,7 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 			organisationVisualData = visual.VisualData
 		}
 	}
-	for _, topicID := range []string{"p1-organisation", "p1-posting-rules", "p2-delivery-mails", "p2-rms-mail-guard"} {
+	for _, topicID := range []string{"p1-organisation", "p1-posting-rules", "p1-products-services", "p2-delivery-mails", "p2-rms-mail-guard"} {
 		if !seen[topicID] {
 			t.Fatalf("expected a source-backed visual blueprint for %s", topicID)
 		}

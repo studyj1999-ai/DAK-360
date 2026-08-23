@@ -65,10 +65,27 @@ export type TopicVisualBlueprint = {
 	sortOrder: number;
 };
 
+export type AcademyChapterNote = {
+	id: string;
+	topicId: string;
+	sourceDocumentId: string;
+	noteKind: "official_note" | "coaching_note" | "current_detail" | "source_boundary" | string;
+	title: string;
+	body: string;
+	sourceReference?: string;
+	sourceUrl?: string;
+	verificationStatus: string;
+	currentFactsAllowed: boolean;
+	effectiveDate?: string;
+	contentVersion: number;
+	sortOrder: number;
+};
+
 export type TopicDetail = {
 	topic: AcademyTopic;
 	studyMaterial: StudyMaterial;
 	visuals: TopicVisualBlueprint[];
+	chapterNotes: AcademyChapterNote[];
 	questions: Array<{
     id: string;
     questionKind: "verified_pyq" | "practice";

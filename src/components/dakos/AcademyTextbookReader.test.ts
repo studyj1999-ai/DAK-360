@@ -35,7 +35,23 @@ describe("decodeBlueprint", () => {
     expect(blueprint.historicalBoundary).toBe("Historical source boundary");
   });
 
-  it("returns an empty safe shape when a visual payload is invalid", () => {
-    expect(decodeBlueprint(visualData("not-json"))).toEqual({ layers: [] });
-  });
+	it("returns an empty safe shape when a visual payload is invalid", () => {
+		expect(decodeBlueprint(visualData("not-json"))).toEqual({ layers: [] });
+	});
+
+	it("preserves detailed product-booking nodes and the current-versus-historical boundary", () => {
+		const blueprint = decodeBlueprint(visualData(JSON.stringify({
+			currentBoundary: "Use a current tariff source before booking.",
+			historicalBoundary: "Do not use old franking terms as live instructions.",
+			layers: [
+				{ label: "Prepay", nodes: [{ title: "Current payment check", note: "Confirm an accepted payment method." }] },
+				{ label: "Present article", nodes: ["Address, packing and declaration conditions"] },
+			],
+		})));
+
+		expect(blueprint.layers[0]?.nodes[0]).toEqual({ title: "Current payment check", note: "Confirm an accepted payment method." });
+		expect(blueprint.layers[1]?.nodes[0]).toEqual({ title: "Address, packing and declaration conditions" });
+		expect(blueprint.currentBoundary).toContain("current tariff");
+		expect(blueprint.historicalBoundary).toContain("franking");
+	});
 });

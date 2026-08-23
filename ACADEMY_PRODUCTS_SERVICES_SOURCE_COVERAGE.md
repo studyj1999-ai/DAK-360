@@ -1,0 +1,36 @@
+# Products and Services — Governed Source Coverage Matrix
+
+> **Purpose.** This is the working source map for the MTS / Postman / Mail Guard Academy chapter. It records the user-required coaching-book depth without converting unverified frontend values or raw PDFs into learner content. All live values must remain dated and linked to a first-party source.
+
+## Reader Standard
+
+The Academy chapter will render one continuous set of **ordered source-backed notes**. Each subtopic must teach the product or scheme's purpose, eligibility or article test, key conditions, booking or service journey, current details boundary, and a worked example only where it improves understanding. It must not create a separate generic English explanation, revision widget, definition widget, or duplicate Hinglish section.
+
+| Source status | Learner treatment |
+|---|---|
+| `current_source_verified` | Detailed notes may include current facts that are attributed, dated, and tied to the official page / notice. |
+| `historical_source_verified` | Use for concepts and historical syllabus wording; never imply that rates, forms, licence conditions, or service terms are current. |
+| `official_catalogue_lead` | Show no substantive learner instruction until the individual official source is retrieved. |
+| `source_declared` | Retain only with a visible uploaded-source boundary and do not use it for changing live conditions. |
+
+## Required Chapter Map
+
+| Academy note family | Required subtopics | Evidence status as at 23 August 2026 | Next governing source |
+|---|---|---|---|
+| Mail products and article selection | Letter; Letter Card; Post Card; Book Post; Literature for Blind; Periodical Post; Registered Newspaper; Gyan Post | **Current first-party pages verified** | India Post Mail Products pages; Post Office Regulations 2024 references within each page |
+| Parcel and booking process | India Post Parcel (Retail); packaging; declaration; prepayment; value additions; tracking / delivery; India Post Parcel Last Mile; contractual parcel; Speed Post Parcel | Retail source verified; remaining parcel variants need individual retrieval | India Post Parcel retail and premium-service pages |
+| Premium mail and business services | Speed Post; BNPL; Direct Marketing; Direct Post; Franking Solution; Media Post; e-Post; e-Payment; Logistics Post | Speed Post and BNPL overview verified; other named services remain individual-source work | India Post Premium / Business Services pages |
+| Stamps and franking | Postage / stamp concept; physical / digital stamp legal boundary; historical franking-machine flow; current remotely managed franking rule | Current statutory anchor plus historic Guide boundary verified; current detailed regulations PDF route unresolved | PIB 2024 release, direct Rules / Regulations document, dated India Post source |
+| Savings schemes | SB; RD; MIS; SCSS; PPF; SSA; TD; KVP; Mahila Samman; NSC; PM CARES for Children; current interest-rate table | **Current first-party scheme panels verified** | India Post Saving Schemes page and its named rules / orders |
+| Insurance | PLI: Suraksha, Suvidha, Santosh, Yugal Suraksha, Sumangal, Bal Jeevan Bima; RPLI: Gram Suraksha, Gram Suvidha, Gram Santosh, Gram Priya, Gram Sumangal, Bal Jeevan Bima | **Current first-party policy panels verified** | India Post PLI / RPLI pages, Customer Guides, Premium Tables |
+| Social security and pension | PMSBY; PMJJBY; APY | **Current India Post scheme pages and document catalogues verified** | Official FAQ, rules, SOP, claim and enrolment documents per scheme |
+| IPPB and remittances | Institutional role; accounts; POSA linkage; IMPS; NEFT; RTGS; UPI; assisted UPI; AePS; DBT; bill payments | Core source pages verified; account-specific facts need individual-page confirmation | IPPB first-party pages and dated rates / charges page |
+| Citizen, Business and Office connections | DOP product payments; business booking / agreements; counter and doorstep channels; office-process connections relevant to the syllabus | Existing frontend is a format reference only; source inventory is incomplete | India Post, IPPB and statutory / operational official pages |
+
+## Mandatory Visuals
+
+The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
+
+## Non-Negotiable Boundaries
+
+No raw PDF may be committed, hosted, or served from DAK OS. PDFs and pages are used only to extract bounded reviewable knowledge with source name, section or page reference, source status, and checked / effective date. Rate, interest, premium, benefit, amount, transaction limit, deadline, and eligibility condition must never be made timeless: it remains a dated current-detail record, with a direct source link for rechecking.

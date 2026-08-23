@@ -90,10 +90,15 @@ func (h *Handler) GetTopic(c *gin.Context) {
 	}
 	visuals, err := h.repo.ListTopicVisualBlueprints(topic.ID)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "Unable to load topic visuals."})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "Unable to load topic visual blueprints."})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"status": "success", "data": gin.H{"topic": topic, "studyMaterial": material, "questions": questions, "visuals": visuals}})
+	notes, err := h.repo.ListChapterNotes(topic.ID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "Unable to load detailed chapter notes."})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"status": "success", "data": gin.H{"topic": topic, "studyMaterial": material, "chapterNotes": notes, "questions": questions, "visuals": visuals}})
 }
 
 func (h *Handler) ListQuestions(c *gin.Context) {
