@@ -46,3 +46,11 @@
 - [x] Keep available Business sections usable when one shared Memory Brain request fails, while showing an explicit unavailable state for only the affected section.
 - [x] Exclude unverified historical-rate records from the Business schemes view instead of presenting them as customer-facing information.
 - [x] Restore the exact last fully working revision from before 13 August to main, preserve all later work as recovery branches, and defer feature removal until explicitly instructed.
+- [ ] Rebuild Academy around one MTS, Mail Guard, and Postman journey with common Paper I and Paper II, using a user-provided syllabus to map exact official books, volumes, chapters, and bilingual explanations in the Go backend.
+- [ ] Build Academy navigation as Exam → Syllabus Copy / Study Material / PYQ + Practice → Paper I or Paper II → syllabus topic → official extract followed by detailed English explanation; label generated questions as practice, never as PYQs.
+- [ ] Use the uploaded official MTS, Postman, and Mail Guard syllabus pages as the controlling Paper I–IV Academy source; build detailed Paper I and Paper II content first while retaining Paper III and Paper IV as clear exam requirements.
+- [x] Preserve the current Academy in a recovery reference, remove its old feature surfaces and frontend-owned study data, then rebuild all new Academy input solely through Go and PostgreSQL.
+- [x] Inventory exact official copies of Post Office Guide Part I, Postal Manual Volumes V, VI Part III, and VII; request missing documents and use only current official source records for syllabus-linked product and service content.
+- [x] Extract the uploaded Post Office Guide Part I, Postal Manual Volumes V and VI Part III, and the app-reference scan; map their exact sections and pages to the Paper I and Paper II syllabus before Academy ingestion.
+- [ ] Design Syllabus Copy as a premium colorful exam brief with Paper cards, marks and duration boxes, source-book badges, and reading-focused typography while preserving exact official syllabus text.
+- [ ] Complete only the MTS, Postman, and Mail Guard Academy first; show PA/SA and IPO as Coming Soon, then rebuild Office, Business, and Citizen one focused workflow at a time.
