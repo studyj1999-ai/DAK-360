@@ -30,6 +30,8 @@ import {
 import DashboardHome from "@/components/dakos/DashboardHome";
 import DakAssistant from "@/components/dakos/DakAssistant";
 import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
+import ExamIntelligence from "@/components/dakos/ExamIntelligence";
+import LearningEngine from "@/components/dakos/LearningEngine";
 import CircularIntelligence from "@/components/dakos/CircularIntelligence";
 import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
 import CalculatorsHub from "@/components/dakos/CalculatorsHub";
@@ -131,15 +133,14 @@ export default function Home() {
   );
 
   const navigateTo = (section: SectionId) => {
-    const resolvedSection = section === "exam" || section === "learning" ? "academy" : section;
     // Allow hidden sections (knowledge, learning, graph, calculators, financial, claims, calendar, analytics, github, admin)
     // to be navigated via dashboard quick links even though they're not in the sidebar
-    const navItem = NAV_ITEMS.find((n) => n.id === resolvedSection);
+    const navItem = NAV_ITEMS.find((n) => n.id === section);
     if (navItem && !navItem.roles.includes(role)) {
       toast({ title: "Access restricted", description: `${navItem.label} requires a different role.`, variant: "destructive" });
       return;
     }
-    setActiveSection(resolvedSection);
+    setActiveSection(section);
     setMobileNavOpen(false);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -152,6 +153,8 @@ export default function Home() {
   // Friendly title for hidden sections (not in sidebar but accessible via dashboard)
   const HIDDEN_TITLES: Partial<Record<SectionId, string>> = {
     knowledge: "Knowledge Engine",
+    learning: "Learning Engine",
+    exam: "Exam Intelligence",
     graph: "Knowledge Graph",
     calculators: "Calculators",
     financial: "Financial Intelligence",
@@ -335,13 +338,15 @@ export default function Home() {
                   streak={1}
                 />
               )}
-              {activeSection === "academy" && <AcademyWorkspace />}
+              {activeSection === "academy" && <AcademyWorkspace role={role} onXpEarn={addXp} />}
               {activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
               {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
               {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
+              {activeSection === "exam" && <ExamIntelligence onXpEarn={addXp} />}
+              {activeSection === "learning" && <LearningEngine onXpEarn={addXp} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
               {activeSection === "analytics" && <AnalyticsEngine role={role} />}
               {activeSection === "calculators" && <CalculatorsHub />}
