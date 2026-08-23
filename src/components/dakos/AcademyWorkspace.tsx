@@ -21,8 +21,10 @@ import {
   Timer,
 } from "lucide-react";
 import { academyApi, type AcademyExam, type AcademyPaper, type AcademyTopic, type TopicDetail } from "@/lib/academy";
+import { AcademyBookIndex } from "@/components/dakos/AcademyBookIndex";
+import { AcademySyllabusSheet } from "@/components/dakos/AcademySyllabusSheet";
 
-type View = "exams" | "examHome" | "syllabus" | "materials" | "topics" | "topic" | "questions";
+type View = "exams" | "examHome" | "syllabus" | "materials" | "books" | "topic" | "questions";
 
 const examPalette = [
   "from-rose-600 via-red-500 to-orange-400",
@@ -44,6 +46,7 @@ export default function AcademyWorkspace() {
   const [exam, setExam] = useState<AcademyExam | null>(null);
   const [papers, setPapers] = useState<AcademyPaper[]>([]);
   const [topics, setTopics] = useState<AcademyTopic[]>([]);
+  const [syllabusTopics, setSyllabusTopics] = useState<AcademyTopic[]>([]);
   const [paper, setPaper] = useState<AcademyPaper | null>(null);
   const [topicDetail, setTopicDetail] = useState<TopicDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -70,8 +73,18 @@ export default function AcademyWorkspace() {
     setLoading(true); setError("");
     try {
       const data = await academyApi.getSyllabus(exam.code, nextPaper.code);
-      setPaper(nextPaper); setTopics(data.topics); setView("topics");
+      setPaper(nextPaper); setTopics(data.topics); setView("books");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load syllabus topics."); }
+    finally { setLoading(false); }
+  }
+
+  async function openSyllabus() {
+    if (!exam) return;
+    setLoading(true); setError("");
+    try {
+      const data = await academyApi.getSyllabus(exam.code);
+      setSyllabusTopics(data.topics); setView("syllabus");
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load the syllabus copy."); }
     finally { setLoading(false); }
   }
 
@@ -85,8 +98,8 @@ export default function AcademyWorkspace() {
   const back = () => {
     if (view === "examHome") setView("exams");
     else if (view === "syllabus" || view === "materials" || view === "questions") setView("examHome");
-    else if (view === "topics") setView("materials");
-    else if (view === "topic") setView("topics");
+    else if (view === "books") setView("materials");
+    else if (view === "topic") setView("books");
   };
 
   if (loading && !exams.length) return <div className="rounded-3xl border bg-card p-8 text-sm text-muted-foreground">Loading Academy from the Go study backend…</div>;
@@ -96,10 +109,10 @@ export default function AcademyWorkspace() {
     {error && <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-100"><strong>Academy data is unavailable.</strong><p className="mt-1 opacity-85">{error}</p></div>}
 
     {view === "exams" && <ExamList exams={exams} onOpen={openExam} />}
-    {view === "examHome" && exam && <ExamHome exam={exam} papers={papers} onOpen={(next) => setView(next)} />}
-    {view === "syllabus" && exam && <SyllabusCopy exam={exam} papers={papers} onPaperTopics={loadTopics} />}
+    {view === "examHome" && exam && <ExamHome exam={exam} papers={papers} onOpen={(next) => next === "syllabus" ? void openSyllabus() : setView(next)} />}
+    {view === "syllabus" && exam && <AcademySyllabusSheet exam={exam} papers={papers} topics={syllabusTopics} />}
     {view === "materials" && <MaterialPapers papers={activePapers} onSelect={loadTopics} />}
-    {view === "topics" && paper && <TopicList paper={paper} topics={topics} onSelect={openTopic} />}
+    {view === "books" && paper && <AcademyBookIndex paper={paper} topics={topics} onSelect={openTopic} />}
     {view === "topic" && topicDetail && <TopicReader detail={topicDetail} />}
     {view === "questions" && <QuestionsIntro />}
     {loading && <div className="fixed inset-0 z-50 grid place-items-center bg-background/55 backdrop-blur-sm"><div className="rounded-2xl border bg-card px-5 py-3 text-sm font-semibold shadow-xl">Loading source-backed Academy content…</div></div>}
@@ -130,6 +143,9 @@ function MaterialPapers({ papers, onSelect }: { papers: AcademyPaper[]; onSelect
 function TopicList({ paper, topics, onSelect }: { paper: AcademyPaper; topics: AcademyTopic[]; onSelect: (topic: AcademyTopic) => void }) { return <><div className="rounded-3xl border bg-card p-5 sm:p-6"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{paper.code.replace("_", " ")} · {topics.length} syllabus topics</p><h1 className="mt-1 text-2xl font-black">{paper.title.replace(/^Paper (I|II) — /, "")}</h1><p className="mt-2 text-sm leading-6 text-muted-foreground">Open one topic at a time. Each topic retains its manual, clause or rule, and source-page mapping.</p></div><div className="grid gap-3">{topics.map((topic, index) => <button key={topic.id} onClick={() => onSelect(topic)} className="group flex items-center gap-4 rounded-2xl border bg-card p-4 text-left transition hover:border-primary/40 hover:shadow-md"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-sm font-black text-primary">{index + 1}</div><div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{topic.sectionLabel}</p><h2 className="mt-0.5 font-bold">{topic.title}</h2><p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{topic.syllabusText}</p></div><div className="hidden max-w-52 text-right text-[11px] text-muted-foreground sm:block"><div className="font-semibold text-foreground">{topic.sourceLabel}</div><div>{topic.sourceSection}</div></div><ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" /></button>)}</div></>;
 }
 
-function TopicReader({ detail }: { detail: TopicDetail }) { const { topic, studyMaterial, questions } = detail; return <article className="overflow-hidden rounded-3xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white sm:p-8"><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">{topic.sectionLabel}</p><h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight">{topic.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-indigo-100/80">{topic.syllabusText}</p></div><div className="p-5 sm:p-7"><SourcePill topic={topic} /><section className="mt-6"><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official extract</h2></div>{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-2xl border bg-muted/35 p-4 text-sm leading-7">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-2xl border border-dashed p-4 text-sm leading-6 text-muted-foreground">This syllabus topic is already mapped to its source. The exact official extract will appear here only after manual-section review and source verification; no legacy frontend note is being shown as an official extract.</div>}</section><section className="mt-7"><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">English explanation</h2></div>{studyMaterial.explanationEn ? <div className="mt-3 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{studyMaterial.explanationEn}</div> : <p className="mt-3 text-sm leading-6 text-muted-foreground">The teaching explanation will be added after the linked official extract is reviewed. It will be clearly separated from the source text.</p>}</section>{questions.length > 0 && <section className="mt-7"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">PYQ and practice</h2></div><div className="mt-3 space-y-3">{questions.map((question) => <div key={question.id} className="rounded-2xl border p-4"><span className="rounded-full bg-muted px-2 py-1 text-[10px] font-bold uppercase">{question.questionKind === "verified_pyq" ? "Verified PYQ" : "Practice question"}</span><p className="mt-3 text-sm font-semibold">{question.questionText}</p></div>)}</div></section>}</div></article>; }
+function TopicReader({ detail }: { detail: TopicDetail }) { const { topic, studyMaterial, questions } = detail; const hasOfficial = Boolean(studyMaterial.officialExtract); return <article className="overflow-hidden rounded-3xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white sm:p-8"><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">{topic.sectionLabel} · Coaching module</p><h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight">{topic.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-indigo-100/80">{topic.syllabusText}</p></div><div className="p-5 sm:p-7"><SourcePill topic={topic} /><section className="mt-6"><ReaderHeading icon={Target} title="Learning objective" />{studyMaterial.learningObjective && <ReaderBox>{studyMaterial.learningObjective}</ReaderBox>}</section><section className="mt-7"><ReaderHeading icon={FileText} title="Official extract" />{hasOfficial ? <><ReaderBox tone="official">{studyMaterial.officialExtract}</ReaderBox><p className="mt-2 text-[11px] text-muted-foreground">{studyMaterial.extractSourceReference}{studyMaterial.extractPageReference ? ` · ${studyMaterial.extractPageReference}` : ""} · Status: {studyMaterial.verificationStatus}</p></> : <ReaderBox>This syllabus topic is mapped to its source. The exact official extract appears only after manual-section review and source verification; no legacy frontend note is presented as official text.</ReaderBox>}</section><section className="mt-7"><ReaderHeading icon={Sparkles} title="Hinglish explanation" />{studyMaterial.explanationHinglish ? <ReaderBox tone="hinglish">{studyMaterial.explanationHinglish}</ReaderBox> : <ReaderBox>The Hinglish teaching explanation will be added only after the linked official extract is reviewed. It remains visibly separate from source text.</ReaderBox>}</section>{studyMaterial.explanationEn && <section className="mt-7"><ReaderHeading icon={BookOpen} title="English explanation" /><ReaderBox>{studyMaterial.explanationEn}</ReaderBox></section>}<div className="mt-7 grid gap-4 md:grid-cols-2">{studyMaterial.keyDefinitions && <section><ReaderHeading title="Key definitions" /><ReaderBox>{studyMaterial.keyDefinitions}</ReaderBox></section>}{studyMaterial.exampleText && <section><ReaderHeading title="Example" /><ReaderBox>{studyMaterial.exampleText}</ReaderBox></section>}</div>{studyMaterial.examFocus && <section className="mt-7"><ReaderHeading title="Exam focus" /><ReaderBox tone="focus">{studyMaterial.examFocus}</ReaderBox></section>}{studyMaterial.quickRevision && <section className="mt-7"><ReaderHeading title="Quick revision" /><ReaderBox tone="revision">{studyMaterial.quickRevision}</ReaderBox></section>}{studyMaterial.teachingAidText && <section className="mt-7"><ReaderHeading title={studyMaterial.teachingAidLabel || "Teaching aid"} /><ReaderBox tone="aid">{studyMaterial.teachingAidText}</ReaderBox></section>}{questions.length > 0 && <section className="mt-7"><ReaderHeading icon={NotebookPen} title="Practice Questions" /><p className="mt-1 text-xs text-muted-foreground">These are source-linked Practice Questions, not PYQs.</p><div className="mt-3 space-y-3">{questions.map((question) => <div key={question.id} className="rounded-2xl border p-4"><span className="rounded-full bg-emerald-500/10 px-2 py-1 text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">{question.questionKind === "verified_pyq" ? "Verified PYQ" : "Practice Question"}</span><p className="mt-3 text-sm font-semibold">{question.questionText}</p>{question.correctAnswer && <details className="mt-3 rounded-xl bg-muted/60 p-3 text-sm"><summary className="cursor-pointer font-bold">Show answer and source note</summary><p className="mt-2 font-semibold text-primary">Answer: {question.correctAnswer}</p>{question.explanation && <p className="mt-1 leading-6 text-muted-foreground">{question.explanation}</p>}{question.sourceReference && <p className="mt-2 text-[11px] text-muted-foreground">Source: {question.sourceReference} · Status: {question.verificationStatus}</p>}</details>}</div>)}</div></section>}</div></article>; }
+
+function ReaderHeading({ icon: Icon, title }: { icon?: typeof FileText; title: string }) { return <div className="flex items-center gap-2">{Icon && <Icon className="h-4 w-4 text-primary" />}<h2 className="text-lg font-extrabold">{title}</h2></div>; }
+function ReaderBox({ children, tone = "default" }: { children: React.ReactNode; tone?: "default" | "official" | "hinglish" | "focus" | "revision" | "aid" }) { const tones = { default: "border bg-muted/35", official: "border-amber-400/40 bg-amber-50/80 dark:bg-amber-950/20", hinglish: "border-indigo-400/35 bg-indigo-50/65 dark:bg-indigo-950/25", focus: "border-rose-400/35 bg-rose-50/65 dark:bg-rose-950/25", revision: "border-emerald-400/35 bg-emerald-50/65 dark:bg-emerald-950/25", aid: "border-sky-400/35 bg-sky-50/65 dark:bg-sky-950/25" }; return <div className={`mt-3 whitespace-pre-wrap rounded-2xl p-4 text-sm leading-7 text-foreground ${tones[tone]}`}>{children}</div>; }
 
 function QuestionsIntro() { return <div className="rounded-[2rem] border bg-card p-6 shadow-sm sm:p-8"><div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md"><NotebookPen className="h-5 w-5" /></div><h1 className="mt-5 text-2xl font-black">PYQ + Practice</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Verified PYQs will be linked to the relevant Paper I or Paper II topic with their actual source reference. New chapter-practice questions will be added only after the official extract and teaching explanation are reviewed, and will always be labelled <strong>Practice Question</strong> — never PYQ.</p><div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-sm font-semibold text-muted-foreground"><CalendarClock className="h-4 w-4" /> Question bank will grow topic by topic with the study reader.</div></div>; }

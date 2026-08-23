@@ -54,3 +54,16 @@
 - [x] Extract the uploaded Post Office Guide Part I, Postal Manual Volumes V and VI Part III, and the app-reference scan; map their exact sections and pages to the Paper I and Paper II syllabus before Academy ingestion.
 - [ ] Design Syllabus Copy as a premium colorful exam brief with Paper cards, marks and duration boxes, source-book badges, and reading-focused typography while preserving exact official syllabus text.
 - [ ] Complete only the MTS, Postman, and Mail Guard Academy first; show PA/SA and IPO as Coming Soon, then rebuild Office, Business, and Citizen one focused workflow at a time.
+- [ ] Diagnose and recover the Render/Vercel deployment so the live Academy route and frontend are verified before further feature work.
+- [ ] Keep Academy work on a preview path until approved; extract only syllabus-required manual text into Go/PostgreSQL records and never deploy or publicly serve the raw PDFs.
+- [x] Obtain user approval for the Academy preview structure before integrating it into the live Academy flow.
+- [ ] Render Syllabus Copy as a single complete non-clickable official exam-sheet wall; keep topic opening only inside the Study Material flow.
+- [ ] Use compact small-box cards for future schemes, products, policies, and services; place detail in a separate reader rather than oversized full-page cards.
+- [ ] Present Syllabus Copy as a visual document-style exam sheet with compact grouped boxes, not a plain long text wall.
+- [ ] Present Study Material as an indexed coaching-module reader: Paper → Volume/Book → chapter index → chapter textbook page with official extract, explanation, definitions, exam points, revision, and PYQ/practice sections.
+- [ ] Use colorful coaching-module notes with official source text first, followed by clearly labelled English or Hinglish explanations, postal examples, exam callouts, revision aids, and separate visual teaching aids.
+- [x] Correct Syllabus Copy to group Paper I as Part A (Post Office Guide Part I and Postal Manual Volume V) and Part B (General Awareness and Basic Mathematics), with a compact Paper I–IV line and aligned question-count labels.
+- [x] Add the first bounded backend-owned Academy chapter record for Paper I Organisation and Type of Post Offices, with direct source text, page and clause reference, separate Hinglish explanation, revision fields, and a non-public source manifest.
+- [x] Capture the stable public deployment baseline and document that the new `/api/v1/academy/exams` route remains intentionally absent from reverted `main` while passing protected preview route-registration tests.
+- [ ] Complete all remaining mapped Paper I and Paper II Academy chapters, then carry the finished Academy through protected main integration and live Vercel/Render route verification without pausing for intermediate approval.
+- [x] Review the uploaded Postal Examination Syllabuswise Study Book as a non-public presentation and chapter-coverage reference; retain only independently source-traceable material in the Academy backend.

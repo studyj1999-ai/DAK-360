@@ -28,3 +28,52 @@ func TestSyllabusTopicsMapOnlyTheActiveMTSPostmanMailGuardPapers(t *testing.T) {
 		t.Fatal("expected the manual-backed definitions and postman-operation topic mappings")
 	}
 }
+
+func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
+	materials := studyMaterials()
+	if len(materials) != len(syllabusTopics()) {
+		t.Fatalf("expected one study material record for every syllabus topic, got %d materials for %d topics", len(materials), len(syllabusTopics()))
+	}
+
+	material := materials[0]
+	if material.TopicID != "p1-organisation" || material.VerificationStatus != "historical_source_verified" {
+		t.Fatal("expected the first material to be the historically source-verified organisation chapter")
+	}
+	if material.ExtractSourceReference == "" || material.ExtractPageReference == "" || material.OfficialExtract == "" {
+		t.Fatal("expected source reference, page reference, and bounded official extract")
+	}
+	if material.ExplanationHinglish == "" || material.TeachingAidText == "" {
+		t.Fatal("expected separately stored Hinglish explanation and teaching-aid descriptor")
+	}
+
+	byTopic := map[string]StudyMaterial{}
+	for _, item := range materials {
+		byTopic[item.TopicID] = item
+	}
+	for _, topicID := range []string{"p1-organisation", "p1-business-hours", "p1-postage-stamps", "p1-posting-rules", "p1-address", "p1-boxes-bags", "p1-official-articles", "p1-prohibited-articles", "p1-products-services", "p1-definitions", "p1-general-awareness", "p1-basic-arithmetic", "p2-delivery-mails", "p2-head-postman", "p2-rms-mail-guard"} {
+		if byTopic[topicID].OfficialExtract == "" {
+			t.Errorf("expected a bounded official extract for %s", topicID)
+		}
+	}
+	if byTopic["p1-definitions"].VerificationStatus != "source_declared" || byTopic["p2-head-postman"].VerificationStatus != "source_declared" {
+		t.Fatal("expected user-provided manual extracts to retain source-declared status")
+	}
+	if byTopic["p1-letterbox-peon"].OfficialExtract == "" || byTopic["p1-letterbox-peon"].VerificationStatus != "source_declared" {
+		t.Fatal("expected the Letter Box Peon topic to retain a source-declared direct manual extract")
+	}
+}
+
+func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
+	questions := practiceQuestions()
+	if len(questions) == 0 {
+		t.Fatal("expected source-linked practice questions")
+	}
+	for _, question := range questions {
+		if question.QuestionKind != "practice" {
+			t.Fatalf("question %s must be a practice question, not a PYQ", question.ID)
+		}
+		if question.CorrectAnswer == "" || question.Explanation == "" || question.SourceReference == "" {
+			t.Fatalf("practice question %s must include answer, explanation, and source reference", question.ID)
+		}
+	}
+}

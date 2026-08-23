@@ -57,6 +57,14 @@ type StudyMaterial struct {
 	ExtractPageReference   string `db:"extract_page_reference" json:"extractPageReference,omitempty"`
 	ExplanationEN          string `db:"explanation_en" json:"explanationEn,omitempty"`
 	ExplanationHI          string `db:"explanation_hi" json:"explanationHi,omitempty"`
+	ExplanationHinglish    string `db:"explanation_hinglish" json:"explanationHinglish,omitempty"`
+	LearningObjective      string `db:"learning_objective" json:"learningObjective,omitempty"`
+	KeyDefinitions         string `db:"key_definitions" json:"keyDefinitions,omitempty"`
+	ExampleText            string `db:"example_text" json:"exampleText,omitempty"`
+	ExamFocus              string `db:"exam_focus" json:"examFocus,omitempty"`
+	QuickRevision          string `db:"quick_revision" json:"quickRevision,omitempty"`
+	TeachingAidLabel       string `db:"teaching_aid_label" json:"teachingAidLabel,omitempty"`
+	TeachingAidText        string `db:"teaching_aid_text" json:"teachingAidText,omitempty"`
 	VerificationStatus     string `db:"verification_status" json:"verificationStatus"`
 	ContentVersion         int    `db:"content_version" json:"contentVersion"`
 }

@@ -124,5 +124,5 @@ func (h *Handler) Stats(c *gin.Context) {
 }
 
 func (h *Handler) PracticeUnavailable(c *gin.Context) {
-	c.JSON(http.StatusConflict, gin.H{"status": "unavailable", "message": "Practice questions will be added only after source-linked study material is reviewed. Generated practice questions will never be labelled as PYQs."})
+	c.JSON(http.StatusConflict, gin.H{"status": "unavailable", "message": "Topic-level source-linked Practice Questions are available. Timed mock tests are not enabled yet, and generated questions are never labelled as PYQs."})
 }
