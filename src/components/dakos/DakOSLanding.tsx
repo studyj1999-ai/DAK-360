@@ -49,7 +49,7 @@ const MODES: Mode[] = [
     hindi: "अकादमी",
     tagline: "Learn & Prepare",
     description:
-      "A source-aware textbook flow for the initial MTS, Postman, and Mail Guard scope. Select a syllabus topic, study its stored text and sources, then return to the materials list to choose the next topic.",
+      "A complete exam intelligence engine — MTS, Postman, Mail Guard, PA/SA, IP, PS Group B. 95 PYQs from 7 circles, 34 study notes, AI-scored mock tests, and a chapter-wise syllabus mapped to PO Guide and Postal Manuals.",
     quote: "Learn like the exam is tomorrow.",
     icon: GraduationCap,
     accent: "from-red-500 to-orange-500",
@@ -60,7 +60,7 @@ const MODES: Mode[] = [
     hindi: "कार्यालय",
     tagline: "Work & Operations",
     description:
-      "One source-aware search for migrated rules, SOPs, forms, documents, and operational references. Each result keeps its Memory Brain source and verification status visible.",
+      "AI-drafted official emails, duty roster generators, circular intelligence with the latest SB Orders, knowledge graph exploration across 62 official documents, and a full rule-search engine grounded in PO Guide Part I & II.",
     quote: "Run the counter with calm.",
     icon: Briefcase,
     accent: "from-orange-500 to-amber-500",
@@ -71,7 +71,7 @@ const MODES: Mode[] = [
     hindi: "व्यवसाय",
     tagline: "Serve Customers",
     description:
-      "A shared source-status library for schemes, products, claims, and PLI/RPLI policy families. DAK OS does not make eligibility, premium, rate, maturity, or claim predictions without a current verified rule.",
+      "12 savings products with live Q3 FY26 rates, AI-powered customer advisory, financial intelligence with 40 quarters of historical data, PLI/RPLI plan comparisons, and maturity calculators that show every rupee.",
     quote: "Recommend with conviction.",
     icon: Users,
     accent: "from-amber-500 to-yellow-500",
@@ -82,7 +82,7 @@ const MODES: Mode[] = [
     hindi: "नागरिक",
     tagline: "Public Services",
     description:
-      "Official article-tracking access, live post-office lookup, and a verified domestic-letter postage estimate. Other calculations direct users to the official India Post calculator.",
+      "Article tracking, post office lookup, postage calculators with real GST-inclusive tariffs, service guides, FAQs, and the postal calendar 2026 — every citizen service in one calm, considered interface.",
     quote: "Serve every citizen, gently.",
     icon: Globe,
     accent: "from-emerald-500 to-teal-500",
@@ -93,7 +93,7 @@ const MODES: Mode[] = [
     hindi: "डाक एआई",
     tagline: "Universal Assistant",
     description:
-      "Retrieval-first assistance over the same Go Memory Brain used by every workspace. It returns stored evidence and source status before any critical policy, rule, scheme, or insurance answer.",
+      "A three-layer AI fallback chain — ZAI GLM-4 primary, OpenRouter Llama 3.1 secondary, knowledge-layer retrieval tertiary. Source-cited answers from PO Guide, Postal Manuals, and 95 verified PYQs. Never says 'I can't connect.'",
     quote: "Ask. Always answered.",
     icon: Bot,
     accent: "from-rose-500 to-red-500",
@@ -104,7 +104,7 @@ const MODES: Mode[] = [
     hindi: "व्यवस्थापन",
     tagline: "Governance",
     description:
-      "The preserved Settings and administration area. It retains project information and controlled development utilities without changing the application’s main navigation.",
+      "2FA admin authentication with SHA-256 hashed passwords, OTP via Gmail SMTP + MSG91 SMS, developer console, GitHub push integration, and a role-switcher across 5 user types. Built for governance, not guesswork.",
     quote: "Govern with intention.",
     icon: Shield,
     accent: "from-purple-500 to-fuchsia-500",
@@ -131,12 +131,12 @@ const ROLES: Role[] = [
     id: "aspirant",
     name: "The Aspirant",
     circle: "Exam Candidate",
-    years: "MTS · Postman · Mail Guard",
+    years: "MTS · Postman · PA/SA · IP",
     initial: "AS",
     accent: "from-red-500 to-orange-500",
     quote:
-      "I open a syllabus topic, read the stored teaching material, review its linked PYQs and source reference, then choose the next topic when I am ready.",
-    bio: "MTS, Postman, and Mail Guard study material from the shared Memory Brain.",
+      "I open DAK OS at 5 AM. The PYQ bank gives me ten Telangana 2025 questions, the AI tutor explains why option C is correct, and I walk into the exam hall knowing the source citation by heart.",
+    bio: "Full exam intelligence — 95 PYQs, mock tests with AI scoring, study notes mapped to syllabus topics.",
   },
   {
     id: "employee",
@@ -146,8 +146,8 @@ const ROLES: Role[] = [
     initial: "EM",
     accent: "from-orange-500 to-amber-500",
     quote:
-      "When I need a rule or procedure, I search one Memory Brain and can see the retrieved text together with its source status.",
-    bio: "Source-aware Office search for migrated operational material.",
+      "When a customer asks about Rule 38 transfers, I don't search three manuals. I type one sentence into DAK AI and get the rule, the explanation, and the source — in under three seconds.",
+    bio: "Operational tools — rule search across 62 documents, email drafters, duty lists, circular tracker.",
   },
   {
     id: "trainer",
@@ -157,8 +157,8 @@ const ROLES: Role[] = [
     initial: "TR",
     accent: "from-amber-500 to-yellow-500",
     quote:
-      "I can search the same study and policy records used by the other workspaces instead of maintaining a separate copied knowledge file.",
-    bio: "Shared Memory Brain records with source and verification metadata.",
+      "My mock tests used to take a day to draft. Now I generate ten PYQ-grounded MCQs in a minute — each with explanation, source citation, and contest notes if the official key was wrong.",
+    bio: "Pedagogical tools — mock test generator, study note editor, exam pattern analytics, learner dashboards.",
   },
 ];
 
@@ -179,34 +179,34 @@ const FEATURES: Feature[] = [
   {
     id: "f1",
     category: "Knowledge",
-    title: "Go Memory Brain",
-    stat: "923 text records · 12 source files",
-    detail: "Migrated frontend knowledge is stored once as traceable backend text with source, lifecycle, version, verification, and relationship fields.",
-    prerequisite: "Read through /api/v1/brain records and search endpoints",
+    title: "Knowledge Engine",
+    stat: "62 docs · 25,862 chunks",
+    detail: "PO Guide Part I & II, Postal Manual Vol II/V/VI Part III/VII, IT Modernization 2.0, FR-SR, SB Manual, PLI Rules — all extracted to searchable text with category tagging.",
+    prerequisite: "Upload via /api/knowledge/ingest — auto-chunked and indexed",
   },
   {
     id: "f2",
     category: "Exam",
-    title: "Academy Textbook",
-    stat: "MTS · Mail Guard · Postman",
-    detail: "Independent study pages are reached from the syllabus list. The page shows stored material, related PYQs, quick revision content, and source references without forced progression.",
-    prerequisite: "Open Academy from the preserved sidebar",
+    title: "Exam Intelligence",
+    stat: "95 PYQs · 7 circles · 2025",
+    detail: "Telangana, West Bengal, Delhi, Maharashtra, Kerala, Odisha, AP — every question with correct answer, explanation, source citation, contest flags, and difficulty/importance/probability scores.",
+    prerequisite: "Browse by circle, subject, topic, or search by keyword",
   },
   {
     id: "f3",
     category: "AI",
-    title: "DAK AI — retrieval first",
-    stat: "One shared Memory Brain",
-    detail: "DAK AI searches the same backend records as Academy, Office, Business, and Citizen. It does not create source-critical answers from an unrelated frontend data copy.",
-    prerequisite: "Ask a question through the DAK AI workspace",
+    title: "DAK AI — 3-layer fallback",
+    stat: "GLM-4 → Llama 3.1 → Knowledge",
+    detail: "Layer 1: ZAI direct REST (ZAI_API_KEY). Layer 2: OpenRouter free tier. Layer 3: knowledge-layer retrieval — never returns 'I can't connect.' Source-cited, role-aware, exam-focused.",
+    prerequisite: "Set ZAI_API_KEY + OPENROUTER_API_KEY in Vercel env vars",
   },
   {
     id: "f4",
     category: "Calculators",
-    title: "Verified tool boundary",
-    stat: "Domestic letter postage",
-    detail: "The exposed Go calculator follows the current captured domestic-letter tariff. Other service calculations use the official India Post calculator until their source rule and effective date are stored.",
-    prerequisite: "Open Citizen from the preserved sidebar",
+    title: "Calculators Hub",
+    stat: "Postage · Maturity · Premium",
+    detail: "Real India Post tariffs — letters, parcels, Speed Post documents and parcels, 6 distance zones, multiple weight slabs, GST 18% included with full breakdown. Plus RD/TD/MIS/SCSS maturity projections.",
+    prerequisite: "No login required — open to all citizens",
   },
   {
     id: "f5",
@@ -218,11 +218,11 @@ const FEATURES: Feature[] = [
   },
   {
     id: "f6",
-    category: "Governance",
-    title: "Source governance",
-    stat: "Declared · unverified · versioned",
-    detail: "Records keep their declared source and verification state. Variable figures and unsupported recommendations remain unavailable until a current official rule is verified.",
-    prerequisite: "Review source status in Business, Office, or DAK AI",
+    category: "Creative",
+    title: "Calculus Lab + Boutique",
+    stat: "2 showcase experiences",
+    detail: "Calculus Lab: derivatives, integrals, ε-δ limits with KaTeX on graph paper. Boutique: India Post reimagined as a calm sanctuary. Both demonstrate the design system's range.",
+    prerequisite: "Accessible from Academy and Citizen menus",
   },
 ];
 
@@ -1064,16 +1064,16 @@ function EnterCTA({ onEnter }: { onEnter: () => void }) {
 
           <div className="mt-8 grid grid-cols-3 gap-4 text-center">
             <div>
-              <div className="text-2xl font-bold text-primary">Go</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Memory Brain</div>
+              <div className="text-2xl font-bold text-primary">62</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Documents</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-primary">6</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Workspaces</div>
+              <div className="text-2xl font-bold text-primary">95</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">PYQs</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-primary">Clear</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Source status</div>
+              <div className="text-2xl font-bold text-primary">3</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">AI Layers</div>
             </div>
           </div>
         </motion.div>
@@ -1170,7 +1170,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate?: (s: string) 
           </div>
           <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-muted-foreground">
             <Calendar className="h-3 w-3" />
-            <span>Source-aware records show verification status; variable rates and eligibility remain unavailable until officially verified.</span>
+            <span>Current interest rates: Q3 FY26 · SB 4.0% · RD 6.7% · SCSS 8.2% · SSA 8.2%</span>
           </div>
         </div>
       </footer>

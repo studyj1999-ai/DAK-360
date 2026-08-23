@@ -7,8 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Transitional compatibility model for the existing Next.js knowledge-memory
-// routes. New reads and writes move to backend-go/knowledge_text_documents.
 model KnowledgeMemory {
   id           String   @id @default(cuid())
   manual       String

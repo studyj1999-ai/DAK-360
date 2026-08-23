@@ -1,24 +1,336 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Bot, Briefcase, Globe, GraduationCap, LayoutDashboard, Settings, Users } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  GraduationCap,
+  Briefcase,
+  Users,
+  Globe,
+  Bot,
+  ArrowRight,
+  BookOpen,
+  Trophy,
+  FileStack,
+  Bell,
+  Clock,
+  Mail,
+  FileCheck,
+  ListChecks,
+  Wrench,
+  User,
+  PiggyBank,
+  Shield,
+  Scale,
+  Search,
+  HelpCircle,
+  Headphones,
+  ChevronRight,
+  Spline,
+  Leaf,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { getTextCatalogStatus, type TextCatalogStatus } from "@/lib/text-catalog";
+import { roleProfiles, notifications, type UserRole } from "@/data/dakOSData";
 
-type SectionId = "academy" | "office" | "business" | "citizen" | "assistant" | "settings";
+type SectionId =
+  | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
+  | "circulars" | "analytics" | "calculators" | "graph"
+  | "products" | "financial" | "advisory" | "claims"
+  | "calendar" | "settings" | "github" | "admin"
+  | "academy" | "office" | "business" | "citizen" | "developer"
+  | "calculus" | "boutique";
 
-const destinations: Array<{ id: SectionId; label: string; description: string; icon: typeof GraduationCap }> = [
-  { id: "academy", label: "Academy", description: "Study source-aware Common Paper I topics and PYQs.", icon: GraduationCap },
-  { id: "office", label: "Office", description: "Search rules, SOPs, forms, and operational documents.", icon: Briefcase },
-  { id: "business", label: "Business", description: "Serve customers with source-status schemes and policies.", icon: Users },
-  { id: "citizen", label: "Citizen", description: "Use post-office search, official tracking, and verified postage.", icon: Globe },
-  { id: "assistant", label: "DAK AI", description: "Retrieve Memory Brain evidence before an answer.", icon: Bot },
-  { id: "settings", label: "Settings", description: "Open the preserved Settings and administration area.", icon: Settings },
+interface Props {
+  role: UserRole;
+  onNavigate: (s: SectionId) => void;
+  // Optional legacy props (ignored — kept for backward compatibility)
+  xp?: number;
+  level?: number;
+  xpToNext?: number;
+  streak?: number;
+}
+
+type Mode = "select" | "academy" | "office" | "business" | "citizen";
+
+// ============================================================
+// MISSION DEFINITIONS
+// ============================================================
+
+const MISSIONS: Array<{
+  id: Mode;
+  emoji: string;
+  title: string;
+  subtitle: string;
+  gradient: string;
+  icon: any;
+}> = [
+  {
+    id: "academy",
+    emoji: "📚",
+    title: "Learn & Prepare",
+    subtitle: "Study chapters, PYQs, mock tests",
+    gradient: "from-orange-500 to-red-500",
+    icon: GraduationCap,
+  },
+  {
+    id: "office",
+    emoji: "🏢",
+    title: "Work & Operations",
+    subtitle: "Office tools, circulars, duty lists",
+    gradient: "from-blue-500 to-indigo-500",
+    icon: Briefcase,
+  },
+  {
+    id: "business",
+    emoji: "💼",
+    title: "Serve Customers",
+    subtitle: "Schemes, advisory, PLI/RPLI",
+    gradient: "from-emerald-500 to-teal-500",
+    icon: Users,
+  },
+  {
+    id: "citizen",
+    emoji: "🌐",
+    title: "Public Services",
+    subtitle: "Track articles, FAQs, support",
+    gradient: "from-purple-500 to-pink-500",
+    icon: Globe,
+  },
 ];
 
-export default function DashboardHome({ onNavigate }: { onNavigate: (section: SectionId) => void }) {
-  const [status, setStatus] = useState<TextCatalogStatus | null>(null);
-  useEffect(() => { void getTextCatalogStatus().then(setStatus).catch(() => setStatus(null)); }, []);
-  return <section className="mx-auto max-w-4xl space-y-5"><header className="rounded-2xl border bg-card p-5 sm:p-7"><div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary"><LayoutDashboard className="h-5 w-5" /></div><div><h1 className="font-bold">Dashboard</h1><p className="text-sm text-muted-foreground">One postal knowledge system, exposed through six clear workspaces.</p></div></div>{status ? <div className="mt-5 flex flex-wrap gap-2"><Badge variant="outline">{status.catalogRecords} Memory Brain records</Badge><Badge variant="outline">{status.sourceFiles} migrated sources</Badge><Badge variant="outline">{status.persistedRecords} persisted backend records</Badge></div> : <p className="mt-4 text-sm text-muted-foreground">Memory Brain status will appear when the backend is available.</p>}</header><div className="grid gap-3 sm:grid-cols-2">{destinations.map((destination) => { const Icon = destination.icon; return <Button key={destination.id} variant="outline" onClick={() => onNavigate(destination.id)} className="h-auto justify-start gap-3 p-4 text-left whitespace-normal"><Icon className="h-5 w-5 shrink-0 text-primary" /><span><span className="block font-semibold">{destination.label}</span><span className="mt-1 block text-xs font-normal leading-5 text-muted-foreground">{destination.description}</span></span></Button>; })}</div></section>;
+// Mode sub-menus — what shows AFTER user taps a mission
+const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
+  label: string;
+  description: string;
+  icon: any;
+  section: SectionId;
+}>> = {
+  academy: [
+    { label: "Continue Learning", description: "Pick up where you left off", icon: BookOpen, section: "academy" },
+    { label: "My Exams", description: "MTS, Postman, PA/SA, IP, PS Gr B", icon: GraduationCap, section: "academy" },
+    { label: "PYQs", description: "Previous year questions bank", icon: Trophy, section: "academy" },
+    { label: "Mock Tests", description: "Practice tests with AI scoring", icon: FileCheck, section: "academy" },
+    { label: "Calculus Lab", description: "Visualize derivatives, integrals, limits", icon: Spline, section: "calculus" },
+    { label: "Notifications", description: "Recruitment & exam alerts", icon: Bell, section: "circulars" },
+    { label: "Recent Activity", description: "Your study history", icon: Clock, section: "analytics" },
+  ],
+  office: [
+    { label: "Generate Email", description: "AI-drafted official emails", icon: Mail, section: "office" },
+    { label: "Duty Lists", description: "Generate duty rosters", icon: ListChecks, section: "office" },
+    { label: "Circulars", description: "Latest circulars & orders", icon: FileStack, section: "office" },
+    { label: "Orders", description: "Departmental orders", icon: FileCheck, section: "office" },
+    { label: "Office Tools", description: "Calculators & references", icon: Wrench, section: "office" },
+    { label: "Knowledge Base", description: "Search manuals & rules", icon: Search, section: "office" },
+  ],
+  business: [
+    { label: "Customer Advisor", description: "Recommend schemes from DOB + amount", icon: User, section: "business" },
+    { label: "Savings Schemes", description: "12 products with full details", icon: PiggyBank, section: "business" },
+    { label: "PLI", description: "Postal Life Insurance plans", icon: Shield, section: "business" },
+    { label: "RPLI", description: "Rural Postal Life Insurance", icon: Shield, section: "business" },
+    { label: "Product Comparison", description: "Compare schemes side by side", icon: Scale, section: "business" },
+    { label: "Calculators", description: "Maturity & premium calculators", icon: PiggyBank, section: "business" },
+  ],
+  citizen: [
+    { label: "Track Article", description: "Track speed post & parcels", icon: Search, section: "citizen" },
+    { label: "Services", description: "Browse all postal services", icon: Globe, section: "citizen" },
+    { label: "Boutique Experience", description: "A calmer way to send — sanctuary reimagined", icon: Leaf, section: "boutique" },
+    { label: "FAQs", description: "Common questions answered", icon: HelpCircle, section: "citizen" },
+    { label: "Customer Support", description: "Ask DAK AI for help", icon: Headphones, section: "citizen" },
+    { label: "Postal Calendar", description: "Holidays & events 2026", icon: FileStack, section: "calendar" },
+    { label: "Claims", description: "Claim procedures & status", icon: FileCheck, section: "claims" },
+  ],
+};
+
+const MODE_LABELS: Record<Exclude<Mode, "select">, { emoji: string; label: string }> = {
+  academy: { emoji: "📚", label: "Academy Mode" },
+  office: { emoji: "🏢", label: "Office Mode" },
+  business: { emoji: "💼", label: "Business Mode" },
+  citizen: { emoji: "🌐", label: "Citizen Mode" },
+};
+
+// ============================================================
+// MAIN COMPONENT
+// ============================================================
+
+export default function DashboardHome({ role, onNavigate }: Props) {
+  const [mode, setMode] = useState<Mode>("select");
+
+  // Compute greeting + username inline — no effects needed
+  const hr = typeof window !== "undefined" ? new Date().getHours() : 8;
+  const greeting = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : hr < 21 ? "Good Evening" : "Good Night";
+  const profile = roleProfiles.find((r) => r.id === role);
+  const userName = profile?.label || "";
+
+  // ============================================================
+  // MODE SELECTION VIEW (default home)
+  // ============================================================
+  if (mode === "select") {
+    return (
+      <div className="min-h-full flex flex-col dak-dot-bg">
+        <div className="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full px-4 py-6">
+          {/* Greeting — futuristic */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="mb-5"
+          >
+            <h1 className="text-base font-bold tracking-tight">
+              {greeting}{userName && <span className="dak-text-gradient">, {userName}</span>}
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              What would you like to do today?
+            </p>
+          </motion.div>
+
+          {/* Mission selection — premium cards with glow */}
+          <div className="dak-stagger space-y-2">
+            {MISSIONS.map((m, i) => {
+              const Icon = m.icon;
+              return (
+                <motion.button
+                  key={m.id}
+                  onClick={() => setMode(m.id)}
+                  className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left"
+                >
+                  {/* Icon — gradient with glow */}
+                  <div className={`h-8 w-8 rounded-lg bg-gradient-to-br ${m.gradient} flex items-center justify-center flex-shrink-0 shadow-md dak-glow`}>
+                    <Icon className="h-4 w-4 text-white" />
+                  </div>
+
+                  {/* Title + subtitle */}
+                  <div className="flex-1 min-w-0">
+                    <div className="font-semibold text-sm leading-tight">{m.title}</div>
+                    <div className="text-[11px] text-muted-foreground leading-tight">{m.subtitle}</div>
+                  </div>
+
+                  {/* Arrow */}
+                  <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {/* Divider */}
+          <div className="my-3 flex items-center gap-3">
+            <div className="flex-1 h-px bg-border" />
+            <span className="text-[10px] text-muted-foreground uppercase tracking-widest">Always On</span>
+            <div className="flex-1 h-px bg-border" />
+          </div>
+
+          {/* DAK AI — universal bar */}
+          <motion.button
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+            onClick={() => onNavigate("assistant")}
+            className="group w-full flex items-center gap-3 p-2.5 rounded-lg bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/30 hover:border-primary/60 transition-all text-left"
+          >
+            <div className="h-8 w-8 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
+              <Bot className="h-4 w-4 text-white" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="font-semibold text-sm leading-tight">Ask DAK AI Anything</div>
+              <div className="text-[11px] text-muted-foreground leading-tight">Type your question — postal rules, exam prep, scheme advice</div>
+            </div>
+            <ChevronRight className="h-4 w-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
+          </motion.button>
+
+          {/* Live notification ticker */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="mt-3 flex items-center gap-2 text-[10px] text-muted-foreground overflow-hidden"
+          >
+            <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse flex-shrink-0" />
+            <motion.div
+              animate={{ x: [0, -200, -400, -600, 0] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="flex gap-3 whitespace-nowrap"
+            >
+              {notifications.slice(0, 5).map((n, i) => (
+                <span key={n.id} className="flex items-center gap-1">
+                  <span className="text-primary font-semibold">●</span>
+                  {n.title}
+                  {i < 4 && <span className="text-border">·</span>}
+                </span>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    );
+  }
+
+  // ============================================================
+  // ACTIVE MODE VIEW (after selecting a mission)
+  // ============================================================
+  const menu = MODE_MENUS[mode];
+  const modeLabel = MODE_LABELS[mode];
+
+  return (
+    <div className="min-h-full max-w-3xl mx-auto px-4 py-3">
+      {/* Mode header with back button */}
+      <motion.div
+        initial={{ opacity: 0, y: -5 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center gap-2 mb-3"
+      >
+        <button
+          onClick={() => setMode("select")}
+          className="text-xs text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+        >
+          ← Back
+        </button>
+        <Badge variant="outline" className="text-[10px] py-0 border-primary/40 text-primary">
+          {modeLabel.emoji} {modeLabel.label}
+        </Badge>
+      </motion.div>
+
+      {/* Mode menu — vertical rows */}
+      <div className="space-y-1.5">
+        {menu.map((item, i) => {
+          const Icon = item.icon;
+          return (
+            <motion.button
+              key={item.label}
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.04 }}
+              onClick={() => onNavigate(item.section)}
+              className="group w-full flex items-center gap-2.5 p-2 rounded-md border border-border bg-card hover:border-primary/40 hover:bg-muted/40 transition-all text-left"
+            >
+              <div className="h-6 w-6 rounded bg-muted/60 flex items-center justify-center flex-shrink-0">
+                <Icon className="h-3 w-3 text-foreground/70" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="font-semibold text-xs leading-tight">{item.label}</div>
+                <div className="text-[10px] text-muted-foreground leading-tight">{item.description}</div>
+              </div>
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+            </motion.button>
+          );
+        })}
+      </div>
+
+      {/* DAK AI still visible at bottom — universal */}
+      <motion.button
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+        onClick={() => onNavigate("assistant")}
+        className="group mt-4 w-full flex items-center gap-3 p-2.5 rounded-lg bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/30 hover:border-primary/60 transition-all text-left"
+      >
+        <div className="h-8 w-8 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
+          <Bot className="h-4 w-4 text-white" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="font-semibold text-sm leading-tight">Ask DAK AI Anything</div>
+          <div className="text-[11px] text-muted-foreground leading-tight">Available in all modes — ask anything, anytime</div>
+        </div>
+        <ChevronRight className="h-4 w-4 text-primary opacity-50 group-hover:opacity-100 transition-opacity" />
+      </motion.button>
+    </div>
+  );
 }

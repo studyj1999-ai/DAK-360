@@ -3,7 +3,6 @@
 package handlers
 
 import (
-	"context"
 	"database/sql"
 	"fmt"
 	"net/http"
@@ -11,7 +10,6 @@ import (
 	"time"
 
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/config"
-	"github.com/studyj1999-ai/dak-os/backend-go/internal/content"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/models"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/services"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/utils"
@@ -167,8 +165,8 @@ func (h *AuthHandler) VerifyOTP(c *gin.Context) {
 	}
 
 	var otpRecord struct {
-		OTP       string    `db:"otp"`
-		Attempts  int       `db:"attempts"`
+		OTP      string    `db:"otp"`
+		Attempts int       `db:"attempts"`
 		ExpiresAt time.Time `db:"expires_at"`
 	}
 	err := h.db.Get(&otpRecord,
@@ -365,9 +363,15 @@ func (h *ChatHandler) Chat(c *gin.Context) {
 // PRIVATE HELPERS
 // ═══════════════════════════════════════════════════════════════════
 
-// searchKnowledgeLayer queries the single Memory Brain for relevant records.
+// searchKnowledgeLayer queries the database for relevant knowledge entries.
 func (h *ChatHandler) searchKnowledgeLayer(query string) string {
-	entries, _, err := content.ListDocuments(context.Background(), h.db, content.SearchFilter{Query: query, Limit: 3})
+	var entries []models.KnowledgeMemory
+	err := h.db.Select(&entries,
+		`SELECT * FROM knowledge_memory
+		 WHERE content ILIKE '%' || $1 || '%' OR topic ILIKE '%' || $1 || '%'
+		 ORDER BY created_at DESC LIMIT 3`,
+		query,
+	)
 	if err != nil || len(entries) == 0 {
 		return ""
 	}
@@ -375,12 +379,12 @@ func (h *ChatHandler) searchKnowledgeLayer(query string) string {
 	var ctx strings.Builder
 	ctx.WriteString("\n\n=== KNOWLEDGE LAYER - Retrieved Context ===\n")
 	for i, e := range entries {
-		fmt.Fprintf(&ctx, "\n[Memory %d: %s | %s | %s]\n", i+1, e.Title, e.SourceReference, e.VerificationStatus)
-		body := e.ContentText
-		if len(body) > 500 {
-			body = body[:500]
+		fmt.Fprintf(&ctx, "\n[Source %d: %s - %s]\n", i+1, e.Manual, e.Topic)
+		content := e.Content
+		if len(content) > 500 {
+			content = content[:500]
 		}
-		ctx.WriteString(body)
+		ctx.WriteString(content)
 		ctx.WriteString("...\n")
 	}
 	return ctx.String()

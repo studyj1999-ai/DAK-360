@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
@@ -14,25 +14,54 @@ import {
   Mail,
   Menu,
   X,
+  Bell,
+  Check,
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import {
+  notifications,
+  sortedNotifications,
+  type UserRole,
+} from "@/data/dakOSData";
 
 import DashboardHome from "@/components/dakos/DashboardHome";
-import DakAIMemoryAssistant from "@/components/dakos/DakAIMemoryAssistant";
+import DakAssistant from "@/components/dakos/DakAssistant";
+import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
+import ExamIntelligence from "@/components/dakos/ExamIntelligence";
+import LearningEngine from "@/components/dakos/LearningEngine";
+import CircularIntelligence from "@/components/dakos/CircularIntelligence";
+import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
+import CalculatorsHub from "@/components/dakos/CalculatorsHub";
+import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
+import AdminControlCenter from "@/components/dakos/AdminControlCenter";
+import ProductsServicesHub from "@/components/dakos/ProductsServicesHub";
+import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
+import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 import SettingsPage from "@/components/dakos/SettingsPage";
+import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
-import AcademyTextbook from "@/components/dakos/AcademyTextbook";
-import OfficeBrainWorkspace from "@/components/dakos/OfficeBrainWorkspace";
+import PostalCalendar from "@/components/dakos/PostalCalendar";
+import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
+import OfficeWorkspace from "@/components/dakos/OfficeWorkspace";
 import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
+import CalculusLab from "@/components/dakos/CalculusLab";
+import BoutiqueLanding from "@/components/dakos/BoutiqueLanding";
 import DakOSLanding from "@/components/dakos/DakOSLanding";
 
-export type SectionId = "dashboard" | "assistant" | "settings" | "github" | "admin" | "academy" | "office" | "business" | "citizen" | "developer" | "landing";
-type UserRole = "ASPIRANT" | "EMPLOYEE" | "TRAINER" | "ADMINISTRATOR" | "KNOWLEDGE_MANAGER" | "SUPER_ADMIN";
+export type SectionId =
+  | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
+  | "circulars" | "analytics" | "graph" | "calculators"
+  | "products" | "financial" | "advisory" | "claims"
+  | "calendar"
+  | "settings" | "github" | "admin"
+  | "academy" | "office" | "business" | "citizen" | "developer"
+  | "calculus" | "boutique" | "landing";
 
 interface NavItem {
   id: SectionId;
@@ -70,9 +99,11 @@ function loadRole(): UserRole {
 export default function Home() {
   const [activeSection, setActiveSection] = useState<SectionId>("landing");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -92,9 +123,21 @@ export default function Home() {
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, []);
+
+
+  const addXp = useCallback(
+    (_amount: number, _reason?: string) => {
+      // XP reward popup removed — no-op
+    },
+    []
+  );
+
   const navigateTo = (section: SectionId) => {
+    // Allow hidden sections (knowledge, learning, graph, calculators, financial, claims, calendar, analytics, github, admin)
+    // to be navigated via dashboard quick links even though they're not in the sidebar
     const navItem = NAV_ITEMS.find((n) => n.id === section);
     if (navItem && !navItem.roles.includes(role)) {
+      toast({ title: "Access restricted", description: `${navItem.label} requires a different role.`, variant: "destructive" });
       return;
     }
     setActiveSection(section);
@@ -107,15 +150,30 @@ export default function Home() {
   const visibleNav = useMemo(() => NAV_ITEMS.filter((n) => n.roles.includes(role)), [role]);
   const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
 
+  // Friendly title for hidden sections (not in sidebar but accessible via dashboard)
   const HIDDEN_TITLES: Partial<Record<SectionId, string>> = {
+    knowledge: "Knowledge Engine",
+    learning: "Learning Engine",
+    exam: "Exam Intelligence",
+    graph: "Knowledge Graph",
+    calculators: "Calculators",
+    financial: "Financial Intelligence",
+    claims: "Claim Intelligence",
+    calendar: "Postal Calendar",
+    analytics: "Analytics",
     github: "Push to GitHub",
     admin: "Admin Control",
+    advisory: "Advisory Intelligence",
+    products: "Products & Services",
+    circulars: "Circular Intelligence",
     developer: "Developer Console",
+    calculus: "Calculus Lab",
+    boutique: "Boutique India Post",
   };
   const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK OS";
 
   // ── Full-page sections render without the sidebar/header chrome ──
-  const isFullScreen = activeSection === "landing";
+  const isFullScreen = activeSection === "calculus" || activeSection === "boutique" || activeSection === "landing";
   if (isFullScreen) {
     return (
       <div className="h-screen overflow-y-auto dak-scroll">
@@ -128,6 +186,8 @@ export default function Home() {
             transition={{ duration: 0.3 }}
           >
             {activeSection === "landing" && <DakOSLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
+            {activeSection === "calculus" && <CalculusLab onNavigate={(s) => navigateTo(s as SectionId)} />}
+            {activeSection === "boutique" && <BoutiqueLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -246,6 +306,15 @@ export default function Home() {
               <span className="hidden sm:inline">Search</span>
               <Badge variant="outline" className="ml-1 text-[8px] py-0">⌘K</Badge>
             </Button>
+            {/* Notifications bell — panel renders at root level to avoid backdrop-filter containing block */}
+            <div className="relative">
+              <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30" onClick={() => setNotifOpen((v) => !v)}>
+                <Bell className="h-4 w-4" />
+                {notifications.length > 0 && (
+                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-card" />
+                )}
+              </Button>
+            </div>
           </div>
         </header>
 
@@ -259,19 +328,150 @@ export default function Home() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
             >
-              {activeSection === "dashboard" && <DashboardHome onNavigate={navigateTo} />}
-              {activeSection === "academy" && <AcademyTextbook />}
-              {activeSection === "office" && <OfficeBrainWorkspace />}
-              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={() => undefined} />}
+              {activeSection === "dashboard" && (
+                <DashboardHome
+                  role={role}
+                  onNavigate={navigateTo}
+                  xp={0}
+                  level={1}
+                  xpToNext={200}
+                  streak={1}
+                />
+              )}
+              {activeSection === "academy" && <AcademyWorkspace role={role} onXpEarn={addXp} />}
+              {activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
+              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
               {activeSection === "developer" && <DeveloperConsole />}
-              {activeSection === "assistant" && <DakAIMemoryAssistant />}
+              {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
+              {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
+              {activeSection === "exam" && <ExamIntelligence onXpEarn={addXp} />}
+              {activeSection === "learning" && <LearningEngine onXpEarn={addXp} />}
+              {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
+              {activeSection === "analytics" && <AnalyticsEngine role={role} />}
+              {activeSection === "calculators" && <CalculatorsHub />}
+              {activeSection === "products" && (
+                <ProductsServicesHub
+                  onNavigateCalculators={() => setActiveSection("financial")}
+                  onNavigateAdvisory={() => setActiveSection("advisory")}
+                />
+              )}
+              {activeSection === "financial" && <FinancialIntelligence />}
+              {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
+              {activeSection === "claims" && <ClaimIntelligence />}
+              {activeSection === "graph" && <KnowledgeGraphExplorer />}
               {activeSection === "settings" && <SettingsPage onNavigate={navigateTo} />}
               {activeSection === "github" && <GitHubPushPage />}
+              {activeSection === "admin" && <AdminControlCenter />}
             </motion.div>
           </AnimatePresence>
         </main>
       </div>
+
+      {/* NOTIFICATION PANEL — rendered at root level (outside header's backdrop-filter
+          containing block) so fixed positioning works relative to viewport, not header.
+          Full-screen backdrop blocks all interaction until closed. */}
+      <AnimatePresence>
+        {notifOpen && (
+          <>
+            {/* Full-screen backdrop — blocks all interaction, closes on click */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="fixed inset-0 z-[200] bg-black/20 backdrop-blur-[2px]"
+              onClick={() => setNotifOpen(false)}
+            />
+            {/* Notification panel — top-right dropdown, properly positioned relative to viewport */}
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="fixed right-3 left-3 top-14 md:left-auto md:right-4 md:top-14 md:w-96 max-w-[calc(100vw-1.5rem)] bg-card border border-border rounded-xl shadow-2xl z-[201] overflow-hidden"
+              style={{
+                maxHeight: "calc(100vh - 4rem)",
+                display: "flex",
+                flexDirection: "column",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Header bar */}
+              <div className="p-3 border-b border-border flex items-center justify-between flex-shrink-0">
+                <div className="flex items-center gap-2">
+                  <Bell className="h-4 w-4 text-primary" />
+                  <span className="font-bold text-sm">Notifications</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge variant="secondary" className="text-xs">{sortedNotifications.length} total</Badge>
+                  <button
+                    onClick={() => setNotifOpen(false)}
+                    className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded hover:bg-muted"
+                    aria-label="Close notifications"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Scrollable notification list */}
+              <div className="overflow-y-auto dak-scroll flex-1">
+                {sortedNotifications.length === 0 ? (
+                  <div className="p-8 text-center text-sm text-muted-foreground">
+                    <Bell className="h-8 w-8 mx-auto mb-2 opacity-30" />
+                    No notifications yet
+                  </div>
+                ) : (
+                  sortedNotifications.map((n) => (
+                    <div
+                      key={n.id}
+                      className={`p-3 border-b border-border/50 hover:bg-muted/40 cursor-pointer transition-colors ${
+                        n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" : n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""
+                      }`}
+                      onClick={() => {
+                        setNotifOpen(false);
+                        navigateTo("circulars");
+                      }}
+                    >
+                      <div className="flex items-start gap-2">
+                        <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                            <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
+                            {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
+                            {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 border-red-500/40">Critical</Badge>}
+                            {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 border-orange-500/40">High</Badge>}
+                          </div>
+                          <div className="font-semibold text-xs">{n.title}</div>
+                          <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
+                          <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+                            <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
+                            {n.source && <span>· {n.source}</span>}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Footer — view all */}
+              <div className="p-2 text-center bg-muted/30 flex-shrink-0 border-t border-border">
+                <button
+                  onClick={() => {
+                    setNotifOpen(false);
+                    navigateTo("circulars");
+                  }}
+                  className="text-[11px] text-primary hover:underline font-medium"
+                >
+                  View all notifications by category →
+                </button>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* GLOBAL SEARCH OVERLAY — Ctrl+K / Cmd+K */}
       <GlobalSearch
