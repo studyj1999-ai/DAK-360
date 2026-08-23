@@ -130,6 +130,30 @@ The first two classes of offices normally transact all types of postal business.
 			TeachingAidLabel:    "Decision cue — timing question", TeachingAidText: "Asked about current opening hours? Check the current office notice / India Post official source. Asked about the syllabus clause? Remember: notified locally at the concerned Post Office or RMS Office.",
 			VerificationStatus: "historical_source_verified", ContentVersion: 1,
 		},
+		{
+			ID: "material-p1-definitions-v1", TopicID: "p1-definitions",
+			OfficialExtract: `1. Postmaster-General. – The expression ‘Postmaster-General’ means a Principal Chief Postmaster-General, Chief Postmaster-General, Regional Postmaster General, or a Director of Postal Services and includes any other officer exercising the powers of the Principal Chief Postmaster-General, Chief Postmaster-General or Regional Postmaster-General.
+
+2. Railway Mail Service. – The expression Railway Mail Service means the service responsible for the carriage of mails by rail, road, river and air and for the collection and distribution of mails received from Post Offices by Mail Offices and sections.
+
+4. Superintendent. – Superintendent of Post Offices is the Chief Officer in charge of a Postal Division and Superintendent of RMS is the Officer holding a similar position of a RMS Division.
+
+5. Head Office. – A Head Office is the main office of a group Post Offices consisting of itself and a number of small offices called sub and branch offices which have been placed under its Accounts jurisdiction. It is the main office of account for itself and for all the sub and branch offices within the group.
+
+7. Sub-Office. – (1) A sub-office is Post Office subordinate to and in account with a Head Office and its monetary transaction are incorporated in the accounts of the latter office.
+
+8. Branch Office. – (1) A Branch Office is a Post Office of lower status than a sub-office. It is in direct account with a Head or sub-office which is termed its accounts office and its monetary transactions are incorporated in the accounts of the latter office.`,
+			ExtractSourceReference: "Postal Manual Volume V, Chapter I — Definitions, Rules 1, 2, 4, 5, 7 and 8", ExtractPageReference: "Uploaded PDF pages 6–9; user-provided copy, source origin confirmation pending",
+			ExplanationEN:       "This lesson groups related definitions rather than treating them as isolated words. Rules 1 and 4 name levels of administrative responsibility. Rule 2 explains RMS as the mail-carriage and mail-distribution service. Rules 5, 7 and 8 distinguish a Head Office, Sub-Office and Branch Office through their stated account relationships. Use the exact rule text for exam recall, and do not turn these historical definitions into a claim about current organisational design without a current official source.",
+			ExplanationHinglish: "Definitions ko sirf word-by-word yaad mat karo. Is set mein do ideas hain: pehla administration aur RMS role; doosra account relationship of HPO, SO aur BO. HPO group ka main accounts office hota hai. SO Head Office ke under aur account mein hota hai. BO, SO se lower status ka hota hai aur Head/SO accounts office se direct account mein hota hai. Exam mein HPO–SO–BO ki accounting relationship ko mix nahi karna.",
+			LearningObjective:   "Recall the manual’s definitions for Postmaster-General, RMS, Superintendent, Head Office, Sub-Office and Branch Office, while separating administrative responsibility from accounts relationship.",
+			KeyDefinitions:      "RMS: carriage of mails by rail, road, river and air, plus collection and distribution through Mail Offices and sections.\nHead Office: main office of the stated group and main office of account.\nSub-Office: subordinate to and in account with a Head Office.\nBranch Office: lower status than a Sub-Office and in direct account with its stated accounts office.",
+			ExampleText:         "Practice distinction: if a question asks which office is described as the main office of account for a group, identify Head Office. If it asks which is subordinate to and in account with a Head Office, identify Sub-Office.",
+			ExamFocus:           "This manual copy is stored as source-declared, not independently source-verified. Use the record for syllabus study with its visible status; do not cite it as a current service or organisational policy.",
+			QuickRevision:       "Manual V: RMS = carriage plus collection/distribution. HPO = main office of account. SO = subordinate to and in account with HPO. BO = lower than SO, direct account with its accounts office.",
+			TeachingAidLabel:    "Account relationship map", TeachingAidText: "Exam cue: Head Office → Sub-Office → Branch Office. Read the rule wording carefully: the relevant distinction here is the accounts relationship, not an assumption about every service currently available.",
+			VerificationStatus: "source_declared", ContentVersion: 1,
+		},
 	}
 }
 

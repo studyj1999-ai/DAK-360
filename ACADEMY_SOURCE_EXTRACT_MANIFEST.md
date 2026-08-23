@@ -28,3 +28,15 @@ The raw source file remains solely in the user-upload area outside the repositor
 | Verification status | `historical_source_verified` |
 | Content version | `1` |
 | Currency boundary | The record must not be used for any current opening time, specific service hours, or late-fee condition. Such information requires a current India Post / Government source. |
+
+| Field | Recorded value |
+|---|---|
+| Academy record | `material-p1-definitions-v1` |
+| Syllabus topic | `p1-definitions` — Definitions |
+| Source document | `POSTALMANUALVOLUMEV.pdf` — Postal Manual Volume V |
+| Controlled source reference | Chapter I — Definitions, Rules 1, 2, 4, 5, 7 and 8 |
+| PDF reference | Uploaded PDF pages 6–9, as mapped in `ACADEMY_PAPER_SOURCE_MAP.md` |
+| Stored scope | The direct text for the selected related terms only: Postmaster-General, RMS, Superintendent, Head Office, Sub-Office and Branch Office |
+| Verification status | `source_declared` — user-provided copy; independent source-origin confirmation remains pending |
+| Content version | `1` |
+| Currency boundary | The record is a syllabus-study extract. It must not be presented as confirmation of a current organisation chart, service availability, or policy. |
