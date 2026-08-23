@@ -101,3 +101,7 @@
 - [ ] Build the RMS coaching-book reader with bounded Manual VII notes for scope, set departments, role responsibility, sorting, custody, work papers, daily reports and Mail Guard / Record Office accountability.
 - [ ] Add RMS visual blueprints for responsibility architecture, Mail Office / transit-section scope, custody and handover, work-paper control loop, and accountability / exception flow.
 - [x] Hide an absent current or historical source-boundary card instead of rendering an empty labelled banner in Academy visual maps.
+- [ ] Complete the Products and Services core as a data-first postal-service chapter—each Letter, Parcel, postage, stamp, franking, remittance and booking unit must retain its own current conditions, process, tariff / rate boundary and official source link.
+- [ ] Keep financial schemes and insurance / pension policies as separately detailed Products and Services sub-units, connected to but not substituted for the core postal-product data chapter.
+- [ ] For every user-provided official link, verify its effective / last-reviewed date and reconcile any rate, fee, age, amount, benefit or condition against the current first-party page before learner publication.
+- [x] Add the two-page India Post Domestic Tariff as a dated core Products and Services reference for Letter, Letter Card, Post Card, Book Post, special publications and Gyan Post; exclude unscoped value-addition fees from generic product claims.

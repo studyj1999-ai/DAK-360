@@ -109,6 +109,19 @@ The direct-document review confirms the Academy should **not** use a single smal
 | Gram Sumangal — Anticipated Endowment Assurance | The panel describes 15- and 20-year money-back terms, specified survival-benefit timing and stated current entry-age, sum-assured and bonus fields. | Use a two-term timeline comparison with a current-source label. |
 | Bal Jeevan Bima — Children Policy | The RPLI panel specifies child-policy relationship conditions, maximum-two-child limit, child/parent age and sum-assured details, no-loan/no-surrender boundaries, paid-up route and a current Endowment-bonus linkage. | Explain as a dependent child policy, and do not imply its PLI amount/bonus data are interchangeable. |
 
+### Domestic Tariff extraction — current page, checked 23 August 2026
+
+> **Current-fact boundary:** The official [Domestic Tariff](https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff) panel was checked across both displayed pages. It says it was last reviewed on **12 August 2026**. The page does not state a separate tariff-effective date. Therefore, Academy rate notes must show **“current page reviewed 12 August 2026”**, link directly to the tariff page, and must be refreshed when India Post changes that page.
+
+| Core product / service | Current official rate data captured | Academy handling |
+|---|---|---|
+| Letter, Letter Card and Post Card | Letter: ₹5 for up to 20 g and ₹5 for every later 20 g or fraction; Letter Card: ₹2.50; Post Card: 50 paise. | Keep with the exact product notes as a dated tariff strip, not an undated flashcard. |
+| Book Post | ₹4 for first 50 g or fraction and ₹3 for every additional 50 g or fraction. | Pair rate with the existing open-for-examination product condition. |
+| Periodical Post | The panel gives three price-band schedules: ₹2/₹3 for ₹1–₹20 publications; ₹4/₹5 for ₹21–₹50; ₹8/₹9 for ₹51 and above, respectively for first / each additional 100 g or fraction. | Retain the publication-value band and weight step together. |
+| Literature for the Blind and Registered Newspaper | Literature for the Blind is shown as postage-exempt. Registered Newspaper values are shown separately for a single copy and multi-copy packet; the page also states that such packets go to a recognised agent at the post office rather than a residence. | Keep the special service / delivery qualification alongside the rate. |
+| Gyan Post | ₹20 up to 300 g; ₹25 for 301–500 g, exclusive of applicable taxes; page 2 continues its stated weight slabs: ₹35 / ₹50 / ₹65 / ₹80 / ₹100 for 501–1000 / 1001–2000 / 2001–3000 / 3001–4000 / 4001–5000 g. | Turn into one dated weight-slab table inside the Gyan Post note. |
+| Additional services on tariff page | Page 2 lists: air-mail fee; embossed envelope; registration; attested copy; Speed Post Parcel insurance; contractual COD; proof of delivery; and OTP-based delivery charges. | Do not attach a value-addition charge to another product until the page’s item-specific scope is clear; create only source-bounded notes where a full product link is also verified. |
+
 ## Existing DAK OS Presentation Reference — Not an Academy Source
 
 The existing frontend `productsData.ts` is a useful **coaching-book presentation reference**. It models each scheme with a long overview, eligibility, documents, rate / amount, tenure, benefits / closure process, FAQs, official references and a last-updated field. This is the detailed, scheme-by-scheme learner structure requested for the Academy.
