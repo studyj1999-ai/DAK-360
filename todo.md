@@ -73,3 +73,4 @@
 - [x] Research official Department of Posts organisation and RMS architecture sources plus effective postal/coaching study-book patterns, then use the findings to make the Academy clearer and more attractive than raw manual reading.
 - [x] Build and review a complete official Department of Posts source inventory and priority curriculum map before expanding Academy chapters, ingesting only bounded source-traceable text into the backend Memory Brain.
 - [x] Remove stale public homepage claims about document counts, PYQ counts, mock tests, AI fallbacks, current rates, and unverified feature coverage; replace them with accurate source-governed DAK OS information.
+- [x] Replace the remaining stale homepage metric counters for document count, PYQ count, and AI layers with accurate source-governed platform indicators.

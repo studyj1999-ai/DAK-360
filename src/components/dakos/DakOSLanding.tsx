@@ -1060,16 +1060,16 @@ function EnterCTA({ onEnter }: { onEnter: () => void }) {
 
           <div className="mt-8 grid grid-cols-3 gap-4 text-center">
             <div>
-              <div className="text-2xl font-bold text-primary">62</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Documents</div>
+              <div className="text-2xl font-bold text-primary">1</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Active Academy</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-primary">95</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">PYQs</div>
+              <div className="text-2xl font-bold text-primary">2</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Study Papers</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-primary">3</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">AI Layers</div>
+              <div className="text-2xl font-bold text-primary">4</div>
+              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Exam Papers Shown</div>
             </div>
           </div>
         </motion.div>
