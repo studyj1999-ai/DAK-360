@@ -17,6 +17,7 @@ The approval-only preview was reviewed locally at `/academy-preview` on the isol
 | Chapter reader | The preview reader presents a coaching-module index, official source reference, official extract, separately labelled Hinglish explanation, definitions, exam focus, revision, and PYQ/practice boundary. |
 | Corrected Paper I hierarchy | Paper I now shows Part A with Post Office Guide Part I and Postal Manual Volume V, plus Part B with General Awareness and Basic Mathematics. Part totals and question counts are aligned at the group edge. |
 | Paper strip | Paper I, II, III, and IV appear together in one compact visual strip before the detailed syllabus sheet. |
+| Final visual recheck | On 23 August 2026, the protected preview confirmed that the complete syllabus wall stays read-only, uses the compact Paper I–IV strip, and keeps the corrected Paper I Part A/Part B source-box hierarchy visible without oversized cards. |
 
 ## Preview Status
 
