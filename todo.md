@@ -21,7 +21,7 @@
 - [ ] Restrict implementation work to feature minimization, backend data migration, and useful user flows; do not spend scope on colours, entry animations, or decorative changes.
 - [x] Preserve the existing Dashboard, Academy, Office, Business, Citizen, DAK AI, and Settings names and navigation structure exactly; rebuild only the content inside these features.
 - [x] Preserve the existing Settings experience without redesigning or reducing it; upgrade only the retained feature content outside Settings.
-- [ ] Retain postal schemes inside Business as one source-traceable Memory Brain library with clear source status; exclude recommendations and calculations until the underlying official data is verified.
+- [x] Retain postal schemes inside Business as one source-traceable Memory Brain library with clear source status; exclude recommendations and calculations until the underlying official data is verified.
 - [ ] Include PLI and RPLI policy records inside Business with policy type, eligibility, benefits, servicing, claim/surrender guidance, source reference, and verification status; exclude premium or benefit predictions until official current source data is verified.
 - [ ] Preserve useful existing frontend assets and visual structure without spending implementation scope on colours, animations, or decorative redesign.
 - [x] Build Academy as a syllabus table of contents in which every topic opens as a standalone study page with a Back-to-Study-Materials path and no automatic next-topic progression.
