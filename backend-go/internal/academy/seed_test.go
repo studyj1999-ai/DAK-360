@@ -83,7 +83,7 @@ func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
 
 func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.T) {
 	notes := chapterNotes()
-	if len(notes) < 19 {
+	if len(notes) < 20 {
 		t.Fatalf("expected detailed Products and Services notes, got %d", len(notes))
 	}
 	seen := map[string]bool{}
@@ -96,7 +96,7 @@ func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.
 		}
 		seen[note.ID] = true
 	}
-	for _, expected := range []string{"note-p1-products-02-letter", "note-p1-products-08-speed-post", "note-p1-products-09-postage-franking", "note-p1-products-12-pli", "note-p1-products-13-rpli", "note-p1-products-14-social-security", "note-p1-products-15-ippb-doorstep", "note-p1-products-16-business-services", "note-p1-products-17-mis", "note-p1-products-18-scss", "note-p1-products-19-ppf"} {
+	for _, expected := range []string{"note-p1-products-02-letter", "note-p1-products-08-speed-post", "note-p1-products-09-postage-franking", "note-p1-products-12-pli", "note-p1-products-13-rpli", "note-p1-products-14-social-security", "note-p1-products-15-ippb-doorstep", "note-p1-products-16-business-services", "note-p1-products-17-mis", "note-p1-products-18-scss", "note-p1-products-19-ppf", "note-p1-products-20-ssa"} {
 		if !seen[expected] {
 			t.Fatalf("expected detailed Products and Services note %s", expected)
 		}
