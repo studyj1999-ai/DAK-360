@@ -68,3 +68,5 @@ Commit `0069955` was subsequently polled through the Vercel Academy proxy. The `
 Commit `9e29ffc` was then confirmed through the same live topic payload. Its detailed Monthly Income Scheme, Senior Citizens Savings Scheme and Public Provident Fund notes are live, each retaining its current-source link and dated operational boundary.
 
 Commit `2095c7f` was confirmed through the Vercel Academy proxy after deployment. The detailed Public Provident Fund and Sukanya Samriddhi Account notes are live in the ordered Products and Services chapter payload, with their current-source links and explicit rate / condition boundaries retained.
+
+Commit `b856530` was confirmed through the live Academy topic payload. The expanded savings module is live with detailed TD, KVP, MSSC, NSC and PM CARES for Children notes; the dated **1 July 2026 to 30 September 2026** rate-reference note; and the source-backed savings-concept map. MSSC is visibly source-bounded as no longer open for new accounts according to its current panel.

@@ -21,7 +21,30 @@
 
 The direct-document review confirms the Academy should **not** use a single small hierarchy card as its entire value. Its value must be a connected visual curriculum that maps official book structure into understandable learning layers, while preserving the actual source text for exam study.
 
+## RMS Detailed Source Extraction — Postal Manual Volume VII
+
+> **Manual boundary:** India Code’s public copy identifies this as **Postal Manual Volume VII, Railway Mail Service, Ninth Edition**. It is an official primary manual source for syllabus concepts and historical / manual-rule study. The Academy must not present its train-work, equipment, communication, penalty or procedure details as a current operational instruction unless a separately dated current Department source confirms them.
+
+| Bounded Manual VII unit | Verified teaching finding | RMS coaching-book use |
+|---|---|---|
+| Chapter I, Rule 1 | A sorting mail-office set is divided for distribution of work and responsibility into **Mail, Sorting, Registration and Parcel** departments. The official in charge is Head Sorting Assistant for Mail, and Sorting / Registration / Parcel Sorting Assistants for the other departments. The manual also explains reduced-establishment combinations and the mail-Sorting-Assistant arrangement where applicable. | Use a four-department responsibility map, then a separate “what changes when staff strength is smaller” note. Do not reduce RMS to a generic office diagram. |
+| Chapter I, Rule 1 note | The Manual states that sorting work is no longer performed in trains. | Put this as a clearly labelled Manual VII note, not as an inference about all present operations. |
+| Chapter I, Rule 7 | The Head Sorting Assistant on duty reports interruption to mail movement to the Superintendent, Inspector and attached Record Office; the manual distinguishes the stated longer-detention escalation. | Build an accountability / exception-reporting flow with a historical-manual boundary. |
+| Chapter I, Rule 11 | Hand-to-hand exchange of loose registered or parcel articles requires accountable transfer treatment; the rule distinguishes bagged and small counted loose exchanges and corresponding receipt records. | Teach custody as a traceable handover chain—article/bag → receiving set → receipt/work paper—not as an unexplained term. |
+| Chapter I, Rules 12–13 | Sorting Assistants are required to know and keep their sorting lists current, and use the List of Indian Post Offices / PIN sorting knowledge; the Record Office has a role in checking correction and practice. | Add a “sorting knowledge loop” map: source list → personal corrected copy → practice sorting → duty performance. |
+| Chapter I, Rule 16 | The Superintendent-issued memorandum of distribution of work sets duties and attendance; for a sorting mail office it identifies bags to be examined/packed by each Sorting Assistant, with the Inspector’s initial preparation role. | Explain why RMS role names alone are insufficient: work allocation is recorded and checkable. |
+
 ## Products and Services Research — Mail Products
+
+> **User-provided source lead, checked 23 August 2026:** `https://share.google/qKfRvxPhcPjux9nB1` resolves to the first-party India Post **Mails & Parcel Services** catalogue at `https://www.indiapost.gov.in/mailproducts/mailservices`. The Academy records and cites the final India Post URL—not the Google share redirect. The live page is owned by the Department of Posts, Ministry of Communications and states it was last reviewed on 12 August 2026.
+
+> **User-supplied PDF intake, checked 23 August 2026:** `/home/ubuntu/upload/INDIA-POST-PRODUCTS-AND-SERVICES.pdf` is **not a first-party Department of Posts document**. The visible pages carry the branding `postalcoaching.com` and include coaching-style compiled product summaries such as Speed Post, EMS, BNPL and COD. It is therefore usable only as a **secondary discovery / coverage aid** for identifying subtopics that may need first-party verification. It must **not** be cited in the Academy as an official current source.
+
+| PDF intake finding | Governance consequence |
+|---|---|
+| Visible branding is `postalcoaching.com`, not India Post or India Code. | Treat as non-official secondary material. |
+| Opening pages include tariff/service tables and dated references such as `1 SDR = INR 105.2438 (For 2022)`. | Do not use any figure, rate, timeline, or compensation rule from this PDF without separate current first-party verification. |
+| The compilation still helps expose likely syllabus coverage areas: Speed Post, EMS, BNPL, COD and broader products/services grouping. | Use as a checklist for missing Academy units only. |
 
 > **Current-source boundary:** The following findings come from first-party India Post pages last reviewed on 12 August 2026 and retrieved on 23 August 2026. They establish the current page structure and cited details only. The chapter must retain the source URL and review date for every live rate, condition, or service feature.
 
