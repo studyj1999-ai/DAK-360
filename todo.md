@@ -94,7 +94,7 @@
 - [x] Establish the detailed Products and Services chapter foundation with source-governed ordered notes, responsive article/Speed Post/IPPB/savings maps, and dated current-fact boundaries; full coverage remains open.
 - [x] Add a current India Post Parcel (Retail) coaching-book note and end-to-end booking flow with a visibly dated tariff source.
 - [x] Add a current Domestic Money Order coaching-book note and exception flow covering payee, authorised recipient, redirection, stopping, refusal, return, void and forfeiture boundaries.
-- [ ] Expand PLI and RPLI into granular, source-verified policy notes for all named policy types; keep age, benefit, bonus and surrender facts dated and panel-specific.
+- [x] Expand PLI and RPLI into granular, source-verified policy notes for all named policy types; keep age, benefit, bonus and surrender facts dated and panel-specific.
 - [ ] Add granular source-verified IPPB account, POSA linkage, remittance and service-access notes; do not reuse legacy balances, timings or fees without a current official source.
 - [ ] Resolve and add stamps / philately source-backed content, a clearly historical Franking Machine subchapter, and a current franking route only when the 2024 regulation text or equivalent first-party page is retrievable.
 - [ ] Add named Business service units—Direct Post, Media Post, e-Post, e-Payment, Franking Solution and parcel/logistics services—only after each official page or document is verifiably retrievable.
