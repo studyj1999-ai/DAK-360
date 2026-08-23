@@ -90,3 +90,4 @@
 - [ ] Build source-governed visual subchapters for article booking, parcel booking, stamps/postage, and franking machines, with end-to-end process maps and detailed notes only after each current or historical source boundary is verified.
 - [ ] Include every relevant Products and Services, scheme, policy, article-booking, parcel, stamp, franking, banking, insurance, remittance, pension, IPPB, Business, Citizen, and Office topic in detailed Academy notes, with direct official-source links or references but no raw-PDF hosting.
 - [x] Add a source-governed chapter-subtopic model so one syllabus topic can contain ordered detailed notes for every scheme, rule, process, eligibility / age criterion, amount, benefit, example, and source boundary without reviving generic explanation widgets.
+- [ ] Make source-backed Academy process maps responsive without forcing horizontal clipping, while preserving readable connected architecture and booking flows on desktop and mobile.

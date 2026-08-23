@@ -5,47 +5,58 @@ import type { TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
 
 type BlueprintNode = { title: string; note?: string };
 type BlueprintLayer = { label: string; description?: string; nodes: BlueprintNode[] };
-type BlueprintData = { eyebrow?: string; introduction?: string; currentBoundary?: string; historicalBoundary?: string; layers: BlueprintLayer[] };
+type BlueprintData = {
+  eyebrow?: string;
+  introduction?: string;
+  currentBoundary?: string;
+  historicalBoundary?: string;
+  layers: BlueprintLayer[];
+};
 
 function StudySource({ detail }: { detail: TopicDetail }) {
   return <div className="rounded-xl border border-amber-400/25 bg-amber-50/70 px-3 py-2 text-xs text-amber-950 dark:bg-amber-950/20 dark:text-amber-100"><div className="flex items-center gap-1.5 font-bold"><BookOpen className="h-3.5 w-3.5" /> Textbook source</div><p className="mt-1 leading-5">{detail.topic.sourceLabel}</p></div>;
 }
 
 export function decodeBlueprint(visual: TopicVisualBlueprint): BlueprintData {
-	try {
-		const parsed = JSON.parse(visual.visualData) as { eyebrow?: unknown; introduction?: unknown; currentBoundary?: unknown; historicalBoundary?: unknown; layers?: unknown };
-		const layers = Array.isArray(parsed.layers) ? parsed.layers.flatMap((layer) => {
-			if (!layer || typeof layer !== "object") return [];
-			const candidate = layer as { label?: unknown; description?: unknown; nodes?: unknown };
-			if (typeof candidate.label !== "string" || !Array.isArray(candidate.nodes)) return [];
-			const nodes = candidate.nodes.flatMap((node): BlueprintNode[] => {
-				if (typeof node === "string" && node.trim()) return [{ title: node }];
-				if (node && typeof node === "object" && typeof (node as { title?: unknown }).title === "string") {
-					const value = node as { title: string; note?: unknown };
-					return [{ title: value.title, ...(typeof value.note === "string" ? { note: value.note } : {}) }];
-				}
-				return [];
-			});
-			return nodes.length ? [{ label: candidate.label, ...(typeof candidate.description === "string" ? { description: candidate.description } : {}), nodes }] : [];
-		}) : [];
-		return {
-			...(typeof parsed.eyebrow === "string" ? { eyebrow: parsed.eyebrow } : {}),
-			...(typeof parsed.introduction === "string" ? { introduction: parsed.introduction } : {}),
-			...(typeof parsed.currentBoundary === "string" ? { currentBoundary: parsed.currentBoundary } : {}),
-			...(typeof parsed.historicalBoundary === "string" ? { historicalBoundary: parsed.historicalBoundary } : {}),
-			layers,
-		};
-	} catch {
-		return { layers: [] };
-	}
+  try {
+    const parsed = JSON.parse(visual.visualData) as { eyebrow?: unknown; introduction?: unknown; currentBoundary?: unknown; historicalBoundary?: unknown; layers?: unknown };
+    const layers = Array.isArray(parsed.layers) ? parsed.layers.flatMap((layer) => {
+      if (!layer || typeof layer !== "object") return [];
+      const candidate = layer as { label?: unknown; description?: unknown; nodes?: unknown };
+      if (typeof candidate.label !== "string" || !Array.isArray(candidate.nodes)) return [];
+      const nodes = candidate.nodes.flatMap((node): BlueprintNode[] => {
+        if (typeof node === "string" && node.trim()) return [{ title: node }];
+        if (node && typeof node === "object" && typeof (node as { title?: unknown }).title === "string") {
+          const value = node as { title: string; note?: unknown };
+          return [{ title: value.title, ...(typeof value.note === "string" ? { note: value.note } : {}) }];
+        }
+        return [];
+      });
+      return nodes.length ? [{ label: candidate.label, ...(typeof candidate.description === "string" ? { description: candidate.description } : {}), nodes }] : [];
+    }) : [];
+    return {
+      ...(typeof parsed.eyebrow === "string" ? { eyebrow: parsed.eyebrow } : {}),
+      ...(typeof parsed.introduction === "string" ? { introduction: parsed.introduction } : {}),
+      ...(typeof parsed.currentBoundary === "string" ? { currentBoundary: parsed.currentBoundary } : {}),
+      ...(typeof parsed.historicalBoundary === "string" ? { historicalBoundary: parsed.historicalBoundary } : {}),
+      layers,
+    };
+  } catch {
+    return { layers: [] };
+  }
 }
 
 function BlueprintDiagram({ visual }: { visual: TopicVisualBlueprint }) {
-	const blueprint = decodeBlueprint(visual);
-	const { layers } = blueprint;
-	const shades = ["border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/35 dark:text-indigo-100", "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900 dark:bg-sky-950/35 dark:text-sky-100", "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/35 dark:text-emerald-100", "border-orange-200 bg-orange-50 text-orange-950 dark:border-orange-900 dark:bg-orange-950/35 dark:text-orange-100"];
-	if (!layers.length) return null;
-	return <section className="mt-7 overflow-hidden rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 shadow-sm dark:border-sky-900/50 dark:from-sky-950/30 dark:via-background dark:to-indigo-950/20"><div className="border-b border-sky-100 p-5 dark:border-sky-900/50 sm:p-6"><div className="flex items-start gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sky-600 text-white shadow-md"><Sparkles className="h-5 w-5" /></div><div><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sky-700 dark:text-sky-300">{blueprint.eyebrow ?? "Visual study map"}</p><h2 className="mt-1 text-xl font-black">{visual.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{blueprint.introduction ?? "First see how the system connects. Then read the official textbook text below."}</p></div></div></div>{(blueprint.currentBoundary || blueprint.historicalBoundary) && <div className="grid gap-3 border-b border-sky-100 bg-white/70 p-5 text-xs leading-5 dark:border-sky-900/50 dark:bg-slate-950/20 sm:grid-cols-2 sm:px-6"><div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/20 dark:text-emerald-100"><p className="font-black uppercase tracking-[0.1em]">Current source boundary</p><p className="mt-1">{blueprint.currentBoundary}</p></div><div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100"><p className="font-black uppercase tracking-[0.1em]">Historical textbook boundary</p><p className="mt-1">{blueprint.historicalBoundary}</p></div></div>}<div className="overflow-x-auto p-5 sm:p-6"><div className="flex min-w-[1040px] items-stretch gap-2"><div className="flex w-5 flex-col items-center"><div className="mt-14 h-full min-h-96 w-px bg-sky-200 dark:bg-sky-800" /></div>{layers.map((layer, index) => <div key={layer.label} className="flex min-w-48 flex-1 flex-col"><div className="rounded-xl bg-slate-900 px-3 py-2 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white dark:bg-slate-100 dark:text-slate-900"><p>{layer.label}</p>{layer.description && <p className="mt-1 normal-case text-[9px] font-medium tracking-normal text-slate-300 dark:text-slate-600">{layer.description}</p>}</div><div className="flex flex-1 flex-col justify-center gap-3 border-x border-b border-sky-100 px-3 py-4 dark:border-sky-900/40">{layer.nodes.map((node) => <div key={node.title} className={`rounded-xl border px-3 py-3 text-center shadow-sm ${shades[index % shades.length]}`}><p className="text-sm font-bold leading-5">{node.title}</p>{node.note && <p className="mt-1 text-[11px] font-medium leading-4 opacity-80">{node.note}</p>}</div>)}</div></div>)}</div></div>{visual.sourceBasis && <p className="border-t border-sky-100 px-5 py-3 text-[11px] leading-5 text-muted-foreground dark:border-sky-900/50">Diagram basis: {visual.sourceBasis}</p>}</section>;
+  const blueprint = decodeBlueprint(visual);
+  const shades = ["border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/35 dark:text-indigo-100", "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900 dark:bg-sky-950/35 dark:text-sky-100", "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/35 dark:text-emerald-100", "border-orange-200 bg-orange-50 text-orange-950 dark:border-orange-900 dark:bg-orange-950/35 dark:text-orange-100"];
+  if (!blueprint.layers.length) return null;
+
+  return <section className="mt-7 overflow-hidden rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 shadow-sm dark:border-sky-900/50 dark:from-sky-950/30 dark:via-background dark:to-indigo-950/20">
+    <div className="border-b border-sky-100 p-5 dark:border-sky-900/50 sm:p-6"><div className="flex items-start gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sky-600 text-white shadow-md"><Sparkles className="h-5 w-5" /></div><div><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sky-700 dark:text-sky-300">{blueprint.eyebrow ?? "Visual study map"}</p><h2 className="mt-1 text-xl font-black">{visual.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{blueprint.introduction ?? "First see how the system connects. Then read the official textbook text below."}</p></div></div></div>
+    {(blueprint.currentBoundary || blueprint.historicalBoundary) && <div className="grid gap-3 border-b border-sky-100 bg-white/70 p-5 text-xs leading-5 dark:border-sky-900/50 dark:bg-slate-950/20 sm:grid-cols-2 sm:px-6"><div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/20 dark:text-emerald-100"><p className="font-black uppercase tracking-[0.1em]">Current source boundary</p><p className="mt-1">{blueprint.currentBoundary}</p></div><div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100"><p className="font-black uppercase tracking-[0.1em]">Historical textbook boundary</p><p className="mt-1">{blueprint.historicalBoundary}</p></div></div>}
+    <div className="p-5 sm:p-6"><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{blueprint.layers.map((layer, index) => <section key={layer.label} className="relative overflow-hidden rounded-2xl border border-sky-100 bg-white/80 shadow-sm dark:border-sky-900/50 dark:bg-slate-950/15"><div className="flex items-start gap-2 bg-slate-900 px-3 py-2.5 text-white dark:bg-slate-100 dark:text-slate-900"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/15 text-[10px] font-black dark:bg-slate-900/10">{index + 1}</span><div><p className="text-[10px] font-black uppercase tracking-[0.1em]">{layer.label}</p>{layer.description && <p className="mt-0.5 text-[10px] font-medium leading-4 text-slate-300 dark:text-slate-600">{layer.description}</p>}</div></div><div className="flex min-h-32 flex-col justify-center gap-3 p-3">{layer.nodes.map((node) => <div key={node.title} className={`rounded-xl border px-3 py-3 text-center shadow-sm ${shades[index % shades.length]}`}><p className="text-sm font-bold leading-5">{node.title}</p>{node.note && <p className="mt-1 text-[11px] font-medium leading-4 opacity-80">{node.note}</p>}</div>)}</div></section>)}</div></div>
+    {visual.sourceBasis && <p className="border-t border-sky-100 px-5 py-3 text-[11px] leading-5 text-muted-foreground dark:border-sky-900/50">Diagram basis: {visual.sourceBasis}</p>}
+  </section>;
 }
 
 function OfficeClassGuide() {
@@ -53,9 +64,9 @@ function OfficeClassGuide() {
 }
 
 function ChapterNotes({ detail }: { detail: TopicDetail }) {
-	const notes = detail.chapterNotes ?? [];
-	if (!notes.length) return null;
-	return <section className="mt-7"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><div><h2 className="text-xl font-extrabold">Chapter notes</h2><p className="mt-0.5 text-xs text-muted-foreground">Read each concept in order. Current amounts and conditions retain their source boundary.</p></div></div><div className="mt-4 space-y-4">{notes.map((note, index) => <section key={note.id} className="rounded-2xl border bg-background/70 p-4 sm:p-5"><div className="flex items-start gap-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-black text-primary">{index + 1}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h3 className="text-base font-black leading-6">{note.title}</h3>{!note.currentFactsAllowed && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">Source boundary</span>}{note.effectiveDate && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">Current details: {note.effectiveDate}</span>}</div><div className="mt-2 whitespace-pre-wrap text-sm leading-7 text-foreground">{note.body}</div><div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] leading-5 text-muted-foreground"><span>{note.sourceReference || detail.topic.sourceLabel}</span>{note.sourceUrl && <a href={note.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">Open official source <ExternalLink className="h-3 w-3" /></a>}</div></div></div></section>)}</div></section>;
+  const notes = detail.chapterNotes ?? [];
+  if (!notes.length) return null;
+  return <section className="mt-7"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><div><h2 className="text-xl font-extrabold">Chapter notes</h2><p className="mt-0.5 text-xs text-muted-foreground">Read each concept in order. Current amounts and conditions retain their source boundary.</p></div></div><div className="mt-4 space-y-4">{notes.map((note, index) => <section key={note.id} className="rounded-2xl border bg-background/70 p-4 sm:p-5"><div className="flex items-start gap-3"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-black text-primary">{index + 1}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h3 className="text-base font-black leading-6">{note.title}</h3>{!note.currentFactsAllowed && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">Source boundary</span>}{note.effectiveDate && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">Current details: {note.effectiveDate}</span>}</div><div className="mt-2 whitespace-pre-wrap text-sm leading-7 text-foreground">{note.body}</div><div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] leading-5 text-muted-foreground"><span>{note.sourceReference || detail.topic.sourceLabel}</span>{note.sourceUrl && <a href={note.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">Open official source <ExternalLink className="h-3 w-3" /></a>}</div></div></div></section>)}</div></section>;
 }
 
 export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
@@ -63,6 +74,5 @@ export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
   const visuals = detail.visuals ?? [];
   const isOrganisation = topic.id === "p1-organisation";
   const shouldShowGuidance = !isOrganisation && Boolean(studyMaterial.explanationHinglish) && ["p1-definitions", "p1-official-articles", "p1-prohibited-articles", "p2-delivery-mails", "p2-head-postman", "p2-rms-mail-guard", "p1-basic-arithmetic"].includes(topic.id);
-
-	return <article className="overflow-hidden rounded-3xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white sm:p-8"><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight">{topic.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-indigo-100/80">{topic.syllabusText}</p></div><div className="p-5 sm:p-7"><StudySource detail={detail} />{visuals.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}{isOrganisation && <OfficeClassGuide />}<section className="mt-7"><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-xl font-extrabold">Official study text</h2></div>{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-2xl border border-amber-300/60 bg-amber-50/70 p-4 text-sm leading-7 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-2xl border bg-muted/30 p-4 text-sm leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section><ChapterNotes detail={detail} />{shouldShowGuidance && <section className="mt-7"><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Samajhne ke liye</h2></div><div className="mt-3 rounded-2xl border border-indigo-300/40 bg-indigo-50/60 p-4 text-sm leading-7 dark:border-indigo-800/60 dark:bg-indigo-950/20">{studyMaterial.explanationHinglish}</div></section>}{questions.length > 0 && <section className="mt-8 border-t pt-6"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Practice after reading</h2></div><p className="mt-1 text-xs text-muted-foreground">Source-linked Practice Questions only; not PYQs.</p><div className="mt-3 space-y-3">{questions.map((question) => <details key={question.id} className="rounded-2xl border p-4"><summary className="cursor-pointer list-none text-sm font-semibold">{question.questionText}</summary><div className="mt-3 border-t pt-3 text-sm"><p className="font-bold text-primary">Answer: {question.correctAnswer}</p><p className="mt-1 leading-6 text-muted-foreground">{question.explanation}</p></div></details>)}</div></section>}</div></article>;
+  return <article className="overflow-hidden rounded-3xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white sm:p-8"><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight">{topic.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-indigo-100/80">{topic.syllabusText}</p></div><div className="p-5 sm:p-7"><StudySource detail={detail} />{visuals.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}{isOrganisation && <OfficeClassGuide />}<section className="mt-7"><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-xl font-extrabold">Official study text</h2></div>{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-2xl border border-amber-300/60 bg-amber-50/70 p-4 text-sm leading-7 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-2xl border bg-muted/30 p-4 text-sm leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section><ChapterNotes detail={detail} />{shouldShowGuidance && <section className="mt-7"><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Samajhne ke liye</h2></div><div className="mt-3 rounded-2xl border border-indigo-300/40 bg-indigo-50/60 p-4 text-sm leading-7 dark:border-indigo-800/60 dark:bg-indigo-950/20">{studyMaterial.explanationHinglish}</div></section>}{questions.length > 0 && <section className="mt-8 border-t pt-6"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Practice after reading</h2></div><p className="mt-1 text-xs text-muted-foreground">Source-linked Practice Questions only; not PYQs.</p><div className="mt-3 space-y-3">{questions.map((question) => <details key={question.id} className="rounded-2xl border p-4"><summary className="cursor-pointer list-none text-sm font-semibold">{question.questionText}</summary><div className="mt-3 border-t pt-3 text-sm"><p className="font-bold text-primary">Answer: {question.correctAnswer}</p><p className="mt-1 leading-6 text-muted-foreground">{question.explanation}</p></div></details>)}</div></section>}</div></article>;
 }
