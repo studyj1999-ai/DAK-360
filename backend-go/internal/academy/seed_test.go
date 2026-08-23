@@ -28,3 +28,21 @@ func TestSyllabusTopicsMapOnlyTheActiveMTSPostmanMailGuardPapers(t *testing.T) {
 		t.Fatal("expected the manual-backed definitions and postman-operation topic mappings")
 	}
 }
+
+func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
+	materials := studyMaterials()
+	if len(materials) != 1 {
+		t.Fatalf("expected one reviewed study material record, got %d", len(materials))
+	}
+
+	material := materials[0]
+	if material.TopicID != "p1-organisation" || material.VerificationStatus != "historical_source_verified" {
+		t.Fatal("expected the first material to be the historically source-verified organisation chapter")
+	}
+	if material.ExtractSourceReference == "" || material.ExtractPageReference == "" || material.OfficialExtract == "" {
+		t.Fatal("expected source reference, page reference, and bounded official extract")
+	}
+	if material.ExplanationHinglish == "" || material.TeachingAidText == "" {
+		t.Fatal("expected separately stored Hinglish explanation and teaching-aid descriptor")
+	}
+}

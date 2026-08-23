@@ -41,6 +41,14 @@ export type StudyMaterial = {
   extractPageReference?: string;
   explanationEn?: string;
   explanationHi?: string;
+  explanationHinglish?: string;
+  learningObjective?: string;
+  keyDefinitions?: string;
+  exampleText?: string;
+  examFocus?: string;
+  quickRevision?: string;
+  teachingAidLabel?: string;
+  teachingAidText?: string;
   verificationStatus: string;
   contentVersion: number;
 };

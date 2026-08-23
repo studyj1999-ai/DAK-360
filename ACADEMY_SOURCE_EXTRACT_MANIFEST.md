@@ -1,0 +1,18 @@
+# Academy Source Extract Manifest
+
+> **Purpose:** This manifest records text that has been deliberately copied from an uploaded source into the Go/PostgreSQL Academy seed. It does **not** embed, publish, or link to the source PDF.
+
+| Field | Recorded value |
+|---|---|
+| Academy record | `material-p1-organisation-v1` |
+| Syllabus topic | `p1-organisation` — Organisation of the Department and Type of Post Offices |
+| Source document | `POSTOFFICEGUIDEPARTl.pdf` — Post Office Guide Part I |
+| Controlled source reference | Section I — General, Clauses 1–2 |
+| PDF reference | Uploaded PDF pages 17–18, as mapped in `ACADEMY_PAPER_SOURCE_MAP.md` |
+| Stored scope | The direct text required for Clause 1 administration / Postal Divisions and Clause 2 office classification only |
+| Verification status | `historical_source_verified` |
+| Content version | `1` |
+| Teaching boundary | English explanation, Hinglish explanation, definitions, example, exam focus, revision, and concept map are separate teaching fields; they are not labelled as official extract. |
+| Currency boundary | The historical Guide cannot establish the present Circle count, current office hierarchy, facilities, rates, eligibility, or service conditions. |
+
+The raw source file remains solely in the user-upload area outside the repository and must never be added to application assets, public storage, or a deployment image. Future extracts must be entered as separate rows with their own bounded clauses, page reference, review status, and content version.

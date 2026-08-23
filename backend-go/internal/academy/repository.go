@@ -52,7 +52,7 @@ func (r *Repository) GetTopic(id string) (Topic, StudyMaterial, error) {
 		return Topic{}, StudyMaterial{}, err
 	}
 	material := StudyMaterial{TopicID: id, VerificationStatus: "not_ingested", ContentVersion: 0}
-	_ = r.db.Get(&material, `SELECT id, topic_id, COALESCE(official_extract, '') AS official_extract, COALESCE(extract_source_reference, '') AS extract_source_reference, COALESCE(extract_page_reference, '') AS extract_page_reference, COALESCE(explanation_en, '') AS explanation_en, COALESCE(explanation_hi, '') AS explanation_hi, verification_status, content_version FROM academy_study_materials WHERE topic_id = $1`, id)
+	_ = r.db.Get(&material, `SELECT id, topic_id, COALESCE(official_extract, '') AS official_extract, COALESCE(extract_source_reference, '') AS extract_source_reference, COALESCE(extract_page_reference, '') AS extract_page_reference, COALESCE(explanation_en, '') AS explanation_en, COALESCE(explanation_hi, '') AS explanation_hi, COALESCE(explanation_hinglish, '') AS explanation_hinglish, COALESCE(learning_objective, '') AS learning_objective, COALESCE(key_definitions, '') AS key_definitions, COALESCE(example_text, '') AS example_text, COALESCE(exam_focus, '') AS exam_focus, COALESCE(quick_revision, '') AS quick_revision, COALESCE(teaching_aid_label, '') AS teaching_aid_label, COALESCE(teaching_aid_text, '') AS teaching_aid_text, verification_status, content_version FROM academy_study_materials WHERE topic_id = $1`, id)
 	return topic, material, nil
 }
 

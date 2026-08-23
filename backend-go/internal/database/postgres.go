@@ -186,7 +186,7 @@ func RunMigrations(db *sqlx.DB, logger *zap.Logger) error {
 		)`,
 		`CREATE INDEX IF NOT EXISTS idx_academy_topics_paper ON academy_syllabus_topics(paper_id, sort_order)`,
 		`CREATE TABLE IF NOT EXISTS academy_study_materials (
-			id VARCHAR(160) PRIMARY KEY,
+				id VARCHAR(160) PRIMARY KEY,
 			topic_id VARCHAR(160) UNIQUE NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
 			official_extract TEXT,
 			extract_source_reference TEXT,
@@ -196,8 +196,16 @@ func RunMigrations(db *sqlx.DB, logger *zap.Logger) error {
 			verification_status VARCHAR(40) NOT NULL,
 			content_version INTEGER NOT NULL DEFAULT 1,
 			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-		)`,
+				updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+			)`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS explanation_hinglish TEXT`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS learning_objective TEXT`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS key_definitions TEXT`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS example_text TEXT`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS exam_focus TEXT`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS quick_revision TEXT`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS teaching_aid_label VARCHAR(255)`,
+		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS teaching_aid_text TEXT`,
 		`CREATE TABLE IF NOT EXISTS academy_questions (
 			id VARCHAR(160) PRIMARY KEY,
 			topic_id VARCHAR(160) NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,

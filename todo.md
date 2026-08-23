@@ -63,3 +63,4 @@
 - [ ] Present Study Material as an indexed coaching-module reader: Paper → Volume/Book → chapter index → chapter textbook page with official extract, explanation, definitions, exam points, revision, and PYQ/practice sections.
 - [ ] Use colorful coaching-module notes with official source text first, followed by clearly labelled English or Hinglish explanations, postal examples, exam callouts, revision aids, and separate visual teaching aids.
 - [x] Correct Syllabus Copy to group Paper I as Part A (Post Office Guide Part I and Postal Manual Volume V) and Part B (General Awareness and Basic Mathematics), with a compact Paper I–IV line and aligned question-count labels.
+- [x] Add the first bounded backend-owned Academy chapter record for Paper I Organisation and Type of Post Offices, with direct source text, page and clause reference, separate Hinglish explanation, revision fields, and a non-public source manifest.

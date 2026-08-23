@@ -6,8 +6,8 @@ import (
 	"github.com/jmoiron/sqlx"
 )
 
-// Seed installs only the syllabus hierarchy and source metadata. Official extracts,
-// explanations, PYQs, and practice questions are intentionally added later per topic.
+// Seed installs the syllabus hierarchy, source metadata, and only source-reviewed
+// study records. Raw source PDFs remain outside the repository and are never served.
 func Seed(db *sqlx.DB) error {
 	tx, err := db.Beginx()
 	if err != nil {
@@ -72,7 +72,45 @@ func Seed(db *sqlx.DB) error {
 			return fmt.Errorf("seed topic %s: %w", topic.ID, err)
 		}
 	}
+
+	for _, material := range studyMaterials() {
+		_, err = tx.Exec(`INSERT INTO academy_study_materials (id, topic_id, official_extract, extract_source_reference, extract_page_reference, explanation_en, explanation_hi, explanation_hinglish, learning_objective, key_definitions, example_text, exam_focus, quick_revision, teaching_aid_label, teaching_aid_text, verification_status, content_version)
+			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
+			ON CONFLICT (topic_id) DO UPDATE SET official_extract=EXCLUDED.official_extract, extract_source_reference=EXCLUDED.extract_source_reference, extract_page_reference=EXCLUDED.extract_page_reference, explanation_en=EXCLUDED.explanation_en, explanation_hi=EXCLUDED.explanation_hi, explanation_hinglish=EXCLUDED.explanation_hinglish, learning_objective=EXCLUDED.learning_objective, key_definitions=EXCLUDED.key_definitions, example_text=EXCLUDED.example_text, exam_focus=EXCLUDED.exam_focus, quick_revision=EXCLUDED.quick_revision, teaching_aid_label=EXCLUDED.teaching_aid_label, teaching_aid_text=EXCLUDED.teaching_aid_text, verification_status=EXCLUDED.verification_status, content_version=EXCLUDED.content_version, updated_at=CURRENT_TIMESTAMP`,
+			material.ID, material.TopicID, material.OfficialExtract, material.ExtractSourceReference, material.ExtractPageReference, material.ExplanationEN, material.ExplanationHI, material.ExplanationHinglish, material.LearningObjective, material.KeyDefinitions, material.ExampleText, material.ExamFocus, material.QuickRevision, material.TeachingAidLabel, material.TeachingAidText, material.VerificationStatus, material.ContentVersion)
+		if err != nil {
+			return fmt.Errorf("seed study material %s: %w", material.ID, err)
+		}
+	}
 	return tx.Commit()
+}
+
+func studyMaterials() []StudyMaterial {
+	return []StudyMaterial{
+		{
+			ID: "material-p1-organisation-v1", TopicID: "p1-organisation",
+			OfficialExtract: `1. Control – The Postal Department is under the administrative control of the Director General of Posts, New Delhi. The DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. For purposes of administration, the entire country has been divided into sixteen Postal Circles under a postmaster general as shown below:
+
+(ii) In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices who directly control the working of all the Post Offices under their jurisdiction.
+
+2. Types of Offices – Post Offices are divided into three classes.
+(a) Head Post Offices.
+(b) Sub-Post Offices including E.D. Sub-Offices, and
+(c) E.D. Branch Post Offices.
+
+The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of postal work like delivery and dispatch of mails, booking of registered articles and parcels, accepting SB deposits and effecting SB withdrawals, and issue and payment of money orders, though in a restricted manner.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–2", ExtractPageReference: "Uploaded PDF pages 17–18; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "For this syllabus topic, first remember the structural chain in the source: central postal administration → Postal Circle → Postal Division → Post Office. Then separate office types: Head Post Office, Sub-Post Office, and E.D. Branch Post Office. The source distinguishes the ordinary range of work at a Branch Post Office from the wider range normally handled by the first two classes.",
+			ExplanationHinglish: "Is chapter ko ratne ke bajay ek chain ki tarah samjho: upar central postal administration, uske neeche Postal Circle, phir Postal Division, aur phir individual Post Offices. Office-type question mein teen names ko exact order mein yaad rakho: Head Post Office, Sub-Post Office, aur E.D. Branch Post Office. Source ke hisaab se Branch Post Office basic postal work restricted manner mein karta hai; isliye usse HPO/SO ke equal full-service office mat maan lena.",
+			LearningObjective:   "Identify the administrative levels stated in the source and correctly distinguish the three office classes named in Clause 2.",
+			KeyDefinitions:      "Head Post Office (HPO): one of the three office classes named in Clause 2.\nSub-Post Office (SO): one of the three office classes named in Clause 2.\nE.D. Branch Post Office: one of the three office classes named in Clause 2; the source describes its main postal work as restricted.",
+			ExampleText:         "Practice distinction: if a question asks which class is described as providing main postal work in a restricted manner, select E.D. Branch Post Office from the three Clause 2 classes.",
+			ExamFocus:           "Do not convert this historical guide text into a statement about today’s Circle count, current titles, facilities, or organisational chart. For the examination topic, answer only what the cited Clause 1–2 text states.",
+			QuickRevision:       "Clause 1: administration and Postal Circles / Divisions. Clause 2: HPO, SO, E.D. Branch Post Office. Branch Post Office: restricted main postal work.",
+			TeachingAidLabel:    "Concept map — source hierarchy", TeachingAidText: "Historical source map: central postal administration → Postal Circle → Postal Division → Post Offices. Office classes: HPO | SO | E.D. Branch Post Office.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+	}
 }
 
 func syllabusTopics() []Topic {
