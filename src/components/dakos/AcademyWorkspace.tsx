@@ -1,90 +1,135 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
 import {
-  GraduationCap, Brain, BookOpen, HelpCircle, TrendingUp,
-  ChevronRight, ArrowLeft,
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CalendarClock,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardList,
+  Clock3,
+  FileText,
+  GraduationCap,
+  LibraryBig,
+  LockKeyhole,
+  Medal,
+  NotebookPen,
+  Sparkles,
+  Target,
+  Timer,
 } from "lucide-react";
-import ExamIntelligence from "./ExamIntelligence";
-import LearningEngine from "./LearningEngine";
-import StudyMaterials from "./StudyMaterials";
-import ExamTutor from "./ExamTutor";
-import AnalyticsEngine from "./AnalyticsEngine";
+import { academyApi, type AcademyExam, type AcademyPaper, type AcademyTopic, type TopicDetail } from "@/lib/academy";
 
-type Feature = "home" | "exam" | "learning" | "materials" | "tutor" | "analytics";
+type View = "exams" | "examHome" | "syllabus" | "materials" | "topics" | "topic" | "questions";
 
-interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
-
-const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-  { id: "exam", label: "Exams & Mock Tests", desc: "Exam catalog, syllabus, PYQs, mock tests, question intelligence", icon: GraduationCap, gradient: "from-red-500 to-orange-500" },
-  { id: "learning", label: "Learning Engine", desc: "Study plans, flashcards, AI tutor recommendations", icon: Brain, gradient: "from-orange-500 to-amber-500" },
-  { id: "materials", label: "Study Materials", desc: "24 chapters x 10 sections each - full educational reader", icon: BookOpen, gradient: "from-yellow-500 to-amber-500" },
-  { id: "tutor", label: "PYQ Bank & Tutor", desc: "35+ verified 2025 PYQs + math formulas + IT 2.0 glossary", icon: HelpCircle, gradient: "from-amber-600 to-orange-600" },
-  { id: "analytics", label: "Analytics", desc: "Performance tracking, topic insights, trends", icon: TrendingUp, gradient: "from-orange-600 to-red-600" },
+const examPalette = [
+  "from-rose-600 via-red-500 to-orange-400",
+  "from-indigo-600 via-violet-600 to-fuchsia-500",
+  "from-slate-700 via-slate-600 to-slate-500",
 ];
 
-export default function AcademyWorkspace({ role, onXpEarn }: Props) {
-  const [feature, setFeature] = useState<Feature>("home");
+function Stat({ label, value, icon: Icon }: { label: string; value: string | number; icon: typeof Timer }) {
+  return <div className="rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-sm"><div className="flex items-center gap-1.5 text-white/75"><Icon className="h-3.5 w-3.5" /><span className="text-[10px] font-bold uppercase tracking-[0.12em]">{label}</span></div><div className="mt-1 text-xl font-black tracking-tight text-white">{value}</div></div>;
+}
 
-  if (feature === "home") {
-    return (
-      <div className="space-y-3">
-        <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md dak-glow">
-            <GraduationCap className="h-5 w-5 text-white" />
-          </div>
-          <div>
-            <h1 className="text-base font-bold">Academy</h1>
-            <p className="text-[11px] text-muted-foreground">Select a feature to start learning</p>
-          </div>
-        </div>
-        <div className="dak-stagger space-y-1.5">
-          {FEATURES.map((f) => {
-            const Icon = f.icon;
-            return (
-              <button key={f.id} onClick={() => setFeature(f.id)}
-                className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left">
-                <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${f.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                  <Icon className="h-4 w-4 text-white" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-sm">{f.label}</div>
-                  <div className="text-[11px] text-muted-foreground line-clamp-1">{f.desc}</div>
-                </div>
-                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    );
+function SourcePill({ topic }: { topic: AcademyTopic }) {
+  return <div className="mt-4 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-950 dark:text-amber-100"><div className="flex items-center gap-1.5 font-bold"><LibraryBig className="h-3.5 w-3.5" /> Official source mapping</div><p className="mt-1 leading-5"><span className="font-semibold">{topic.sourceLabel}</span>{topic.sourceSection ? ` · ${topic.sourceSection}` : ""}{topic.sourcePageReference ? ` · ${topic.sourcePageReference}` : ""}</p></div>;
+}
+
+export default function AcademyWorkspace() {
+  const [view, setView] = useState<View>("exams");
+  const [exams, setExams] = useState<AcademyExam[]>([]);
+  const [exam, setExam] = useState<AcademyExam | null>(null);
+  const [papers, setPapers] = useState<AcademyPaper[]>([]);
+  const [topics, setTopics] = useState<AcademyTopic[]>([]);
+  const [paper, setPaper] = useState<AcademyPaper | null>(null);
+  const [topicDetail, setTopicDetail] = useState<TopicDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    academyApi.listExams().then(setExams).catch((cause) => setError(cause instanceof Error ? cause.message : "Unable to load Academy.")).finally(() => setLoading(false));
+  }, []);
+
+  const activePapers = useMemo(() => papers.filter((entry) => entry.contentStatus === "ready"), [papers]);
+
+  async function openExam(entry: AcademyExam) {
+    if (entry.status !== "active") return;
+    setLoading(true); setError("");
+    try {
+      const data = await academyApi.getExam(entry.code);
+      setExam(data.exam); setPapers(data.papers); setView("examHome");
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to open this exam."); }
+    finally { setLoading(false); }
   }
 
-  const current = FEATURES.find(f => f.id === feature)!;
-  const Icon = current.icon;
+  async function loadTopics(nextPaper: AcademyPaper) {
+    if (!exam) return;
+    setLoading(true); setError("");
+    try {
+      const data = await academyApi.getSyllabus(exam.code, nextPaper.code);
+      setPaper(nextPaper); setTopics(data.topics); setView("topics");
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load syllabus topics."); }
+    finally { setLoading(false); }
+  }
 
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2">
-        <button onClick={() => setFeature("home")}
-          className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted/50">
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
-        </button>
-        <div className={`h-6 w-6 rounded bg-gradient-to-br ${current.gradient} flex items-center justify-center`}>
-          <Icon className="h-3 w-3 text-white" />
-        </div>
-        <span className="text-sm font-bold">{current.label}</span>
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-          {feature === "exam" && <ExamIntelligence onXpEarn={onXpEarn} />}
-          {feature === "learning" && <LearningEngine onXpEarn={onXpEarn} />}
-          {feature === "materials" && <StudyMaterials />}
-          {feature === "tutor" && <ExamTutor />}
-          {feature === "analytics" && <AnalyticsEngine role={role as any} />}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
+  async function openTopic(topic: AcademyTopic) {
+    setLoading(true); setError("");
+    try { setTopicDetail(await academyApi.getTopic(topic.id)); setView("topic"); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load study material."); }
+    finally { setLoading(false); }
+  }
+
+  const back = () => {
+    if (view === "examHome") setView("exams");
+    else if (view === "syllabus" || view === "materials" || view === "questions") setView("examHome");
+    else if (view === "topics") setView("materials");
+    else if (view === "topic") setView("topics");
+  };
+
+  if (loading && !exams.length) return <div className="rounded-3xl border bg-card p-8 text-sm text-muted-foreground">Loading Academy from the Go study backend…</div>;
+
+  return <section className="mx-auto max-w-6xl space-y-5 pb-8">
+    {view !== "exams" && <button onClick={back} className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>}
+    {error && <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-100"><strong>Academy data is unavailable.</strong><p className="mt-1 opacity-85">{error}</p></div>}
+
+    {view === "exams" && <ExamList exams={exams} onOpen={openExam} />}
+    {view === "examHome" && exam && <ExamHome exam={exam} papers={papers} onOpen={(next) => setView(next)} />}
+    {view === "syllabus" && exam && <SyllabusCopy exam={exam} papers={papers} onPaperTopics={loadTopics} />}
+    {view === "materials" && <MaterialPapers papers={activePapers} onSelect={loadTopics} />}
+    {view === "topics" && paper && <TopicList paper={paper} topics={topics} onSelect={openTopic} />}
+    {view === "topic" && topicDetail && <TopicReader detail={topicDetail} />}
+    {view === "questions" && <QuestionsIntro />}
+    {loading && <div className="fixed inset-0 z-50 grid place-items-center bg-background/55 backdrop-blur-sm"><div className="rounded-2xl border bg-card px-5 py-3 text-sm font-semibold shadow-xl">Loading source-backed Academy content…</div></div>}
+  </section>;
 }
+
+function ExamList({ exams, onOpen }: { exams: AcademyExam[]; onOpen: (exam: AcademyExam) => void }) {
+  return <>
+    <div className="relative overflow-hidden rounded-[2rem] border border-rose-200 bg-gradient-to-br from-rose-50 via-white to-orange-50 p-6 shadow-sm dark:border-rose-900/40 dark:from-rose-950/35 dark:via-background dark:to-orange-950/25 sm:p-8"><div className="absolute -right-12 -top-14 h-48 w-48 rounded-full bg-orange-400/20 blur-3xl" /><div className="relative max-w-2xl"><div className="mb-3 inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-rose-700 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200"><Sparkles className="h-3.5 w-3.5" /> Exam Academy</div><h1 className="text-3xl font-black tracking-tight sm:text-4xl">Choose your <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-orange-500">postal exam</span>.</h1><p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">Start with one exam journey. Every active topic is mapped to the official syllabus and its source manual before the study reader is published.</p></div></div>
+    <div className="grid gap-4 md:grid-cols-3">{exams.map((entry, index) => <button key={entry.id} disabled={entry.status !== "active"} onClick={() => onOpen(entry)} className={`group relative overflow-hidden rounded-3xl border p-5 text-left transition ${entry.status === "active" ? "border-border bg-card shadow-sm hover:-translate-y-0.5 hover:shadow-lg" : "cursor-not-allowed border-dashed bg-muted/40 opacity-80"}`}><div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${examPalette[index % examPalette.length]}`} /><div className="flex items-start justify-between gap-3"><div className={`grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br ${examPalette[index % examPalette.length]} text-white shadow-md`}><GraduationCap className="h-5 w-5" /></div>{entry.status === "active" ? <span className="rounded-full bg-emerald-500/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Active</span> : <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground"><LockKeyhole className="h-3 w-3" /> Coming soon</span>}</div><h2 className="mt-6 text-lg font-extrabold">{entry.title}</h2><p className="mt-2 min-h-10 text-sm leading-5 text-muted-foreground">{entry.subtitle}</p>{entry.status === "active" ? <div className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-primary">Open exam <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></div> : <div className="mt-6 text-xs font-semibold text-muted-foreground">Planned after the active exam is complete</div>}</button>)}</div>
+  </>;
+}
+
+function ExamHome({ exam, papers, onOpen }: { exam: AcademyExam; papers: AcademyPaper[]; onOpen: (view: View) => void }) {
+  const paperI = papers.find((entry) => entry.code === "PAPER_I");
+  const paperII = papers.find((entry) => entry.code === "PAPER_II");
+  return <><div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white shadow-xl sm:p-8"><div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between"><div><div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-100"><Medal className="h-3.5 w-3.5" /> Active exam</div><h1 className="mt-4 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">{exam.title}</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-indigo-100/80">One exam path. Paper I is common; Paper II is available for Postman and Mail Guard. Study only what the uploaded syllabus asks for.</p></div><div className="grid grid-cols-2 gap-2 sm:w-64"><Stat label="Papers" value={papers.length} icon={FileText} /><Stat label="Source mapped" value="Yes" icon={CheckCircle2} /></div></div></div><div className="grid gap-4 md:grid-cols-3"><ActionCard icon={ClipboardList} title="Syllabus Copy" description="Colorful exam brief with marks, duration, source books, and exact syllabus topics." accent="from-red-500 to-orange-500" onClick={() => onOpen("syllabus")} /><ActionCard icon={BookOpen} title="Study Material" description="Paper I or II → syllabus topic → official extract → detailed English explanation." accent="from-indigo-500 to-violet-600" onClick={() => onOpen("materials")} /><ActionCard icon={NotebookPen} title="PYQ + Practice" description="Verified PYQs remain distinct from source-linked chapter practice questions." accent="from-emerald-500 to-teal-600" onClick={() => onOpen("questions")} /></div><div className="grid gap-3 sm:grid-cols-2">{[paperI, paperII].filter(Boolean).map((entry) => <div key={entry!.id} className="rounded-2xl border bg-card p-4"><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">{entry!.code.replace("_", " ")}</p><h2 className="mt-1 font-bold">{entry!.title.replace(/^Paper (I|II) — /, "")}</h2><p className="mt-2 text-xs text-muted-foreground">{entry!.eligibilityNote}</p><div className="mt-3 flex gap-2 text-xs"><span className="rounded-lg bg-muted px-2 py-1"><Clock3 className="mr-1 inline h-3 w-3" />{entry!.durationMinutes} min</span><span className="rounded-lg bg-muted px-2 py-1">{entry!.maximumMarks} marks</span><span className="rounded-lg bg-muted px-2 py-1">{entry!.questionCount} Qs</span></div></div>)}</div></>;
+}
+
+function ActionCard({ icon: Icon, title, description, accent, onClick }: { icon: typeof BookOpen; title: string; description: string; accent: string; onClick: () => void }) { return <button onClick={onClick} className="group rounded-3xl border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div className={`grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br ${accent} text-white shadow-md`}><Icon className="h-5 w-5" /></div><h2 className="mt-5 text-lg font-extrabold">{title}</h2><p className="mt-2 text-sm leading-5 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-primary">Open <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" /></span></button>; }
+
+function SyllabusCopy({ exam, papers, onPaperTopics }: { exam: AcademyExam; papers: AcademyPaper[]; onPaperTopics: (paper: AcademyPaper) => void }) { return <><div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-rose-600 via-red-600 to-orange-500 p-6 text-white shadow-xl sm:p-8"><div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><div><div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em]"><FileText className="h-3.5 w-3.5" /> Official syllabus copy</div><h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{exam.title}</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">Exact topic wording is preserved from the uploaded syllabus. The source-book mapping below shows where each study reader will obtain its official extract.</p></div><div className="grid grid-cols-2 gap-2 sm:w-72"><Stat label="Papers" value={papers.length} icon={FileText} /><Stat label="Exam path" value="4" icon={Target} /></div></div></div><div className="grid gap-4">{papers.map((entry, index) => <article key={entry.id} className="relative overflow-hidden rounded-3xl border bg-card p-5 shadow-sm"><div className={`absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b ${index === 0 ? "from-red-500 to-orange-400" : index === 1 ? "from-indigo-500 to-violet-500" : "from-slate-400 to-slate-600"}`} /><div className="ml-2 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"><div><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em]">{entry.code.replace("_", " ")}</span>{entry.contentStatus === "requirements_only" && <span className="rounded-full bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold text-amber-700 dark:text-amber-300">Requirement shown · study content later</span>}</div><h2 className="mt-3 text-xl font-black">{entry.title}</h2><p className="mt-1 text-sm text-muted-foreground">{entry.eligibilityNote}</p><div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold text-muted-foreground"><span className="rounded-lg border px-2 py-1"><Timer className="mr-1 inline h-3 w-3" />{entry.durationMinutes} minutes</span><span className="rounded-lg border px-2 py-1">{entry.maximumMarks} marks</span>{entry.questionCount > 0 && <span className="rounded-lg border px-2 py-1">{entry.questionCount} questions</span>}</div></div>{entry.contentStatus === "ready" ? <button onClick={() => onPaperTopics(entry)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-sm font-bold text-background transition hover:opacity-90">View syllabus topics <ChevronRight className="h-4 w-4" /></button> : <div className="inline-flex items-center gap-2 rounded-xl border border-dashed px-4 py-2.5 text-sm font-semibold text-muted-foreground"><CalendarClock className="h-4 w-4" /> Requirement only</div>}</div></article>)}</div></>;
+}
+
+function MaterialPapers({ papers, onSelect }: { papers: AcademyPaper[]; onSelect: (paper: AcademyPaper) => void }) { return <><div><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">Study Material</p><h1 className="mt-1 text-3xl font-black tracking-tight">Choose a paper.</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Each topic opens as a focused reader: official source first, then an explanation. No unrelated chapters, no duplicate notes.</p></div><div className="grid gap-4 md:grid-cols-2">{papers.map((entry, index) => <button key={entry.id} onClick={() => onSelect(entry)} className="group rounded-3xl border bg-card p-6 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${index === 0 ? "from-red-500 to-orange-500" : "from-indigo-500 to-violet-600"} text-white shadow-md`}><BookOpen className="h-5 w-5" /></div><h2 className="mt-5 text-2xl font-black">{entry.code === "PAPER_I" ? "Paper I" : "Paper II"}</h2><p className="mt-2 text-sm font-semibold text-foreground">{entry.title.replace(/^Paper (I|II) — /, "")}</p><p className="mt-2 text-sm leading-5 text-muted-foreground">{entry.eligibilityNote}</p><div className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-primary">Open topics <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></div></button>)}</div></>;
+}
+
+function TopicList({ paper, topics, onSelect }: { paper: AcademyPaper; topics: AcademyTopic[]; onSelect: (topic: AcademyTopic) => void }) { return <><div className="rounded-3xl border bg-card p-5 sm:p-6"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{paper.code.replace("_", " ")} · {topics.length} syllabus topics</p><h1 className="mt-1 text-2xl font-black">{paper.title.replace(/^Paper (I|II) — /, "")}</h1><p className="mt-2 text-sm leading-6 text-muted-foreground">Open one topic at a time. Each topic retains its manual, clause or rule, and source-page mapping.</p></div><div className="grid gap-3">{topics.map((topic, index) => <button key={topic.id} onClick={() => onSelect(topic)} className="group flex items-center gap-4 rounded-2xl border bg-card p-4 text-left transition hover:border-primary/40 hover:shadow-md"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-sm font-black text-primary">{index + 1}</div><div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{topic.sectionLabel}</p><h2 className="mt-0.5 font-bold">{topic.title}</h2><p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{topic.syllabusText}</p></div><div className="hidden max-w-52 text-right text-[11px] text-muted-foreground sm:block"><div className="font-semibold text-foreground">{topic.sourceLabel}</div><div>{topic.sourceSection}</div></div><ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" /></button>)}</div></>;
+}
+
+function TopicReader({ detail }: { detail: TopicDetail }) { const { topic, studyMaterial, questions } = detail; return <article className="overflow-hidden rounded-3xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white sm:p-8"><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-200">{topic.sectionLabel}</p><h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight">{topic.title}</h1><p className="mt-3 max-w-3xl text-sm leading-6 text-indigo-100/80">{topic.syllabusText}</p></div><div className="p-5 sm:p-7"><SourcePill topic={topic} /><section className="mt-6"><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official extract</h2></div>{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-2xl border bg-muted/35 p-4 text-sm leading-7">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-2xl border border-dashed p-4 text-sm leading-6 text-muted-foreground">This syllabus topic is already mapped to its source. The exact official extract will appear here only after manual-section review and source verification; no legacy frontend note is being shown as an official extract.</div>}</section><section className="mt-7"><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">English explanation</h2></div>{studyMaterial.explanationEn ? <div className="mt-3 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{studyMaterial.explanationEn}</div> : <p className="mt-3 text-sm leading-6 text-muted-foreground">The teaching explanation will be added after the linked official extract is reviewed. It will be clearly separated from the source text.</p>}</section>{questions.length > 0 && <section className="mt-7"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">PYQ and practice</h2></div><div className="mt-3 space-y-3">{questions.map((question) => <div key={question.id} className="rounded-2xl border p-4"><span className="rounded-full bg-muted px-2 py-1 text-[10px] font-bold uppercase">{question.questionKind === "verified_pyq" ? "Verified PYQ" : "Practice question"}</span><p className="mt-3 text-sm font-semibold">{question.questionText}</p></div>)}</div></section>}</div></article>; }
+
+function QuestionsIntro() { return <div className="rounded-[2rem] border bg-card p-6 shadow-sm sm:p-8"><div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md"><NotebookPen className="h-5 w-5" /></div><h1 className="mt-5 text-2xl font-black">PYQ + Practice</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Verified PYQs will be linked to the relevant Paper I or Paper II topic with their actual source reference. New chapter-practice questions will be added only after the official extract and teaching explanation are reviewed, and will always be labelled <strong>Practice Question</strong> — never PYQ.</p><div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-sm font-semibold text-muted-foreground"><CalendarClock className="h-4 w-4" /> Question bank will grow topic by topic with the study reader.</div></div>; }
