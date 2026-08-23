@@ -40,3 +40,15 @@ The raw source file remains solely in the user-upload area outside the repositor
 | Verification status | `source_declared` — user-provided copy; independent source-origin confirmation remains pending |
 | Content version | `1` |
 | Currency boundary | The record is a syllabus-study extract. It must not be presented as confirmation of a current organisation chart, service availability, or policy. |
+
+| Field | Recorded value |
+|---|---|
+| Academy record | `material-p2-head-postman-v1` |
+| Syllabus topic | `p2-head-postman` — Head Postman and Postman Operations |
+| Source document | `POSTALMANUALVOLUMEVIPARTlll.pdf` — Postal Manual Volume VI Part III |
+| Controlled source reference | Rules 86 and 89 |
+| PDF reference | Uploaded PDF pages 51–52, as mapped in `ACADEMY_PAPER_SOURCE_MAP.md` |
+| Stored scope | The direct Rule 86 Head Postman duties and Rule 89 Postman’s Book requirement required for the mapped Paper II topic |
+| Verification status | `source_declared` — the user-provided file has third-party distribution headers; independent source-origin confirmation remains pending |
+| Content version | `1` |
+| Currency boundary | No current rate, authority, current workflow, or service condition may be inferred from this record. |

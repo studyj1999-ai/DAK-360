@@ -154,6 +154,26 @@ The first two classes of offices normally transact all types of postal business.
 			TeachingAidLabel:    "Account relationship map", TeachingAidText: "Exam cue: Head Office → Sub-Office → Branch Office. Read the rule wording carefully: the relevant distinction here is the accounts relationship, not an assumption about every service currently available.",
 			VerificationStatus: "source_declared", ContentVersion: 1,
 		},
+		{
+			ID: "material-p2-head-postman-v1", TopicID: "p2-head-postman",
+			OfficialExtract: `86. Head Postmen. – (1) In the larger offices, there are usually one or more postmen designated head postmen who are entrusted with the duty of conveying money to and from the treasury, sub-treasury or Bank or town S.Os. Head postmen may also be required to take out for delivery articles that have been returned by other postmen as unclaimed or refused and to take up the work of any postman who may be temporarily absent.
+
+(2) For the sake of greater security, a head postman may be ordered by the postmaster to accompany a postman to whom several insured articles or e-money orders of considerable aggregate value have been made over for delivery or payment.
+
+(3) Head postmen may be employed to make enquiries into minor complaints, verify payment of e-money orders and test the work of postmen and letter-box attendants when they can be spared for such a purpose.
+
+89. Postman's book. – (1) Every postman must keep a book in Form Ms. 27, in which, before proceeding on his beat, he should enter particulars of the e-money orders and other articles entrusted to him for payment or delivery.`,
+			ExtractSourceReference: "Postal Manual Volume VI Part III, Rules 86 and 89", ExtractPageReference: "Uploaded PDF pages 51–52; user-provided copy with third-party distribution headers, source-origin confirmation pending",
+			ExplanationEN:       "Rule 86 gives the Head Postman an operational support and control role in larger offices: specified money conveyance, helping with returned or unattended work, additional security accompaniment when ordered, limited enquiries, verification of e-money-order payment, and work testing. Rule 89 adds a documentation habit: the Postman’s Book records entrusted articles and e-money orders before the beat starts. Learn each responsibility from the rule; do not infer an unmentioned authority or current workflow from it.",
+			ExplanationHinglish: "Head Postman ko sirf senior delivery staff samajhkar answer mat dena. Rule 86 mein specific kaam diye hain—certain money conveyance, unclaimed/refused returned articles ka delivery support, absent postman ka work, order par security accompaniment, minor complaint enquiry, e-MO payment verification aur work testing. Rule 89 ka key point: beat start hone se pehle entrusted articles aur e-MO details Postman’s Book mein enter hoti hain. Rule mein jo nahi likha, woh assume nahi karna.",
+			LearningObjective:   "List the cited Rule 86 Head Postman functions and explain the pre-beat recording purpose of the cited Rule 89 Postman’s Book text.",
+			KeyDefinitions:      "Head Postman: the designated postman described in Rule 86 for the listed duties in larger offices.\nPostman’s Book: Form Ms. 27, in which Rule 89 requires particulars of entrusted e-money orders and other articles before the beat.\nBeat: the delivery round referenced by Rule 89.",
+			ExampleText:         "Practice distinction: a question asks what must be done before proceeding on the beat under the cited Rule 89. The answer is to enter the particulars of entrusted e-money orders and other articles in the Postman’s Book—not to guess a new digital process.",
+			ExamFocus:           "The uploaded Manual VI copy carries third-party distribution headers and is marked source-declared. No figure, rate, current authority, or modern process should be inferred from it without an independently verified current Department of Posts source.",
+			QuickRevision:       "Rule 86: Head Postman support, security, enquiry, verification, testing. Rule 89: before the beat, record entrusted e-MOs and articles in Form Ms. 27.",
+			TeachingAidLabel:    "Beat-start checklist", TeachingAidText: "Before beat: Postman’s Book → record entrusted e-MOs / articles. Operational support: Head Postman duties only as listed in Rule 86.",
+			VerificationStatus: "source_declared", ContentVersion: 1,
+		},
 	}
 }
 
