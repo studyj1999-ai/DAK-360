@@ -45,4 +45,17 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if material.ExplanationHinglish == "" || material.TeachingAidText == "" {
 		t.Fatal("expected separately stored Hinglish explanation and teaching-aid descriptor")
 	}
+
+	byTopic := map[string]StudyMaterial{}
+	for _, item := range materials {
+		byTopic[item.TopicID] = item
+	}
+	for _, topicID := range []string{"p1-organisation", "p1-business-hours", "p1-postage-stamps", "p1-definitions", "p2-head-postman"} {
+		if byTopic[topicID].OfficialExtract == "" {
+			t.Errorf("expected a bounded official extract for %s", topicID)
+		}
+	}
+	if byTopic["p1-definitions"].VerificationStatus != "source_declared" || byTopic["p2-head-postman"].VerificationStatus != "source_declared" {
+		t.Fatal("expected user-provided manual extracts to retain source-declared status")
+	}
 }
