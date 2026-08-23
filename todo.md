@@ -100,3 +100,4 @@
 - [ ] Add named Business service units—Direct Post, Media Post, e-Post, e-Payment, Franking Solution and parcel/logistics services—only after each official page or document is verifiably retrievable.
 - [ ] Build the RMS coaching-book reader with bounded Manual VII notes for scope, set departments, role responsibility, sorting, custody, work papers, daily reports and Mail Guard / Record Office accountability.
 - [ ] Add RMS visual blueprints for responsibility architecture, Mail Office / transit-section scope, custody and handover, work-paper control loop, and accountability / exception flow.
+- [x] Hide an absent current or historical source-boundary card instead of rendering an empty labelled banner in Academy visual maps.

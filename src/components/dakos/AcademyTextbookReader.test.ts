@@ -72,6 +72,7 @@ describe("decodeBlueprint", () => {
 		})));
 
 		expect(parcel.currentBoundary).toContain("Parcel (Retail)");
+		expect(parcel.historicalBoundary).toBeUndefined();
 		expect(parcel.layers[1]?.nodes[0]).toEqual({ title: "Accountable booking" });
 		expect(moneyOrder.layers).toHaveLength(2);
 		expect(moneyOrder.layers[1]?.label).toContain("exception");
