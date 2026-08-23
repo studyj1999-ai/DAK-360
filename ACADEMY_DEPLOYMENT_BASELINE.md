@@ -66,3 +66,5 @@ The final reopened Products and Services reader now visibly renders the article-
 Commit `0069955` was subsequently polled through the Vercel Academy proxy. The `p1-products-services` payload now includes the ordered IPPB doorstep-banking and Business Services notes, as well as the IPPB request-to-service visual blueprint. This confirms the live backend seed and Vercel proxy update; the broader Product and Services expansion remains ongoing.
 
 Commit `9e29ffc` was then confirmed through the same live topic payload. Its detailed Monthly Income Scheme, Senior Citizens Savings Scheme and Public Provident Fund notes are live, each retaining its current-source link and dated operational boundary.
+
+Commit `2095c7f` was confirmed through the Vercel Academy proxy after deployment. The detailed Public Provident Fund and Sukanya Samriddhi Account notes are live in the ordered Products and Services chapter payload, with their current-source links and explicit rate / condition boundaries retained.
