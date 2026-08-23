@@ -64,3 +64,4 @@
 - [ ] Use colorful coaching-module notes with official source text first, followed by clearly labelled English or Hinglish explanations, postal examples, exam callouts, revision aids, and separate visual teaching aids.
 - [x] Correct Syllabus Copy to group Paper I as Part A (Post Office Guide Part I and Postal Manual Volume V) and Part B (General Awareness and Basic Mathematics), with a compact Paper I–IV line and aligned question-count labels.
 - [x] Add the first bounded backend-owned Academy chapter record for Paper I Organisation and Type of Post Offices, with direct source text, page and clause reference, separate Hinglish explanation, revision fields, and a non-public source manifest.
+- [x] Capture the stable public deployment baseline and document that the new `/api/v1/academy/exams` route remains intentionally absent from reverted `main` while passing protected preview route-registration tests.
