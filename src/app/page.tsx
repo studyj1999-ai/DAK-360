@@ -28,7 +28,7 @@ import {
 } from "@/data/dakOSData";
 
 import DashboardHome from "@/components/dakos/DashboardHome";
-import DakAssistant from "@/components/dakos/DakAssistant";
+import DakAIMemoryAssistant from "@/components/dakos/DakAIMemoryAssistant";
 import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
 import ExamIntelligence from "@/components/dakos/ExamIntelligence";
 import LearningEngine from "@/components/dakos/LearningEngine";
@@ -45,7 +45,7 @@ import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
 import AcademyTextbook from "@/components/dakos/AcademyTextbook";
-import OfficeWorkspace from "@/components/dakos/OfficeWorkspace";
+import OfficeBrainWorkspace from "@/components/dakos/OfficeBrainWorkspace";
 import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
@@ -339,11 +339,11 @@ export default function Home() {
                 />
               )}
               {activeSection === "academy" && <AcademyTextbook />}
-              {activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
+              {activeSection === "office" && <OfficeBrainWorkspace />}
               {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
               {activeSection === "developer" && <DeveloperConsole />}
-              {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
+              {activeSection === "assistant" && <DakAIMemoryAssistant />}
               {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
               {activeSection === "exam" && <ExamIntelligence onXpEarn={addXp} />}
               {activeSection === "learning" && <LearningEngine onXpEarn={addXp} />}
