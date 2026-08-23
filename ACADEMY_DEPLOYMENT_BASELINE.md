@@ -42,3 +42,23 @@ The live Academy flow was also inspected on 23 August 2026: Academy → MTS / Po
 Commit `664496a` was pushed to `main` on 23 August 2026. After deployment polling, both the Vercel `/api/v1/academy/topics/p1-organisation` proxy and the Render backend topic route returned the APS-aware visual payload, including `Army Postal Service` and the explicit `historicalBoundary` metadata. Both production health routes reported the connected backend state.
 
 The rendered Vercel Academy reader was then verified through the full learner path on 23 August 2026. It visibly shows the source-labelled **Base Circle — APS** column, the Armed Forces postal-communication purpose, the Addl DG APS / Major General statement, the Department of Posts personnel connection, and Postal / RMS / APS as a clearly caveated study grouping. The dual current-source and historical-textbook boundary cards render above the historical Post Office Guide extract, so the historic sixteen-circle wording is not presented as a current claim.
+
+## Detailed Products and Services Chapter Foundation
+
+> **Released:** 23 August 2026.
+
+Commit `b4563d1` added ordered, source-governed chapter notes for Products and Services and three related visual blueprints. Vercel’s `p1-products-services` API payload was polled successfully and included the Letter, Letter Card, Post Card, Book Post, special-purpose mail, publication, Speed Post, postage/franking, Savings, PLI, RPLI, PMSBY/PMJJBY and APY notes alongside their source links. The reader was opened through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services** and displayed the official source map, article-selection flow, Speed Post flow, postage/franking source boundary, and integrated detailed notes.
+
+Commit `dbacf50` follows with a responsive visual-map layout correction. Its frontend deployment is reachable; the full learner-flow layout inspection is continuing separately so the result records visual behaviour rather than API availability alone.
+
+The refreshed live navigation through **Academy → MTS / Postman / Mail Guard → Study Material** was also confirmed after the responsive release. Paper I and Paper II remained available and correctly scoped; the next check is the Paper I Products and Services reader layout itself.
+
+The first refreshed browser pass reached the live Products and Services reader and confirmed the current chapter-note data, but the rendered first map still showed the previous horizontal-scroll treatment. This is treated as a frontend deployment/cache timing observation, not as completed responsive-layout verification; the release must be re-polled and re-opened before the correction is marked complete.
+
+A forced browser reload reset this single-page application to the public entry page. The refreshed Academy learner path is therefore being re-entered before making a final responsive-layout conclusion.
+
+The re-entry reached the refreshed dashboard and active MTS / Postman / Mail Guard exam selector successfully, with the same scoped Academy route and coming-soon exams intact.
+
+The re-entered flow again reached **Study Material → Paper I** without an API or navigation regression. The next operation opens the updated Products and Services reader to validate the responsive map itself.
+
+The final reopened Products and Services reader now visibly renders the article-selection flow as three complete responsive cards, with no horizontal clipping. The Speed Post flow follows the same responsive card pattern below it. The verified `dbacf50` correction therefore preserves the source-backed process sequence while keeping every node readable in the learner viewport.
