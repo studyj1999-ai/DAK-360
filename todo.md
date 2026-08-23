@@ -75,3 +75,8 @@
 - [x] Remove stale public homepage claims about document counts, PYQ counts, mock tests, AI fallbacks, current rates, and unverified feature coverage; replace them with accurate source-governed DAK OS information.
 - [x] Replace the remaining stale homepage metric counters for document count, PYQ count, and AI layers with accurate source-governed platform indicators.
 - [x] Replace stale live-dashboard quick-action and ticker claims about PYQs, mock tests, rates, notifications, schemes, and service availability with accurate source-governed scope messages.
+- [x] Audit the current Academy organisation model against official Department of Posts and Army Postal Service sources; do not publish an incomplete wing structure or unsupported administrative relationship.
+- [x] Add a source-governed APS / Army Postal Service knowledge record and correct the Organisation visual only after its exact official status, roles, and source boundary are verified.
+- [x] Correct the prior scope misunderstanding: KPSC was not requested and must not be added, restored, or represented in the Academy.
+- [x] Verify the user-identified three-wing model and record each wing’s official name, authority, function, and current-versus-historical boundary before changing the Organisation study map.
+- [x] Add frontend unit coverage for source-governed visual blueprint parsing, including legacy string nodes, richer APS node notes, and invalid-payload fallback.

@@ -3,26 +3,49 @@
 import { BookOpen, FileText, NotebookPen, Sparkles } from "lucide-react";
 import type { TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
 
-type BlueprintLayer = { label: string; nodes: string[] };
+type BlueprintNode = { title: string; note?: string };
+type BlueprintLayer = { label: string; description?: string; nodes: BlueprintNode[] };
+type BlueprintData = { eyebrow?: string; introduction?: string; currentBoundary?: string; historicalBoundary?: string; layers: BlueprintLayer[] };
 
 function StudySource({ detail }: { detail: TopicDetail }) {
   return <div className="rounded-xl border border-amber-400/25 bg-amber-50/70 px-3 py-2 text-xs text-amber-950 dark:bg-amber-950/20 dark:text-amber-100"><div className="flex items-center gap-1.5 font-bold"><BookOpen className="h-3.5 w-3.5" /> Textbook source</div><p className="mt-1 leading-5">{detail.topic.sourceLabel}</p></div>;
 }
 
-function decodeLayers(visual: TopicVisualBlueprint): BlueprintLayer[] {
-  try {
-    const parsed = JSON.parse(visual.visualData) as { layers?: BlueprintLayer[] };
-    return Array.isArray(parsed.layers) ? parsed.layers.filter((layer) => layer.label && Array.isArray(layer.nodes)) : [];
-  } catch {
-    return [];
-  }
+export function decodeBlueprint(visual: TopicVisualBlueprint): BlueprintData {
+	try {
+		const parsed = JSON.parse(visual.visualData) as { eyebrow?: unknown; introduction?: unknown; currentBoundary?: unknown; historicalBoundary?: unknown; layers?: unknown };
+		const layers = Array.isArray(parsed.layers) ? parsed.layers.flatMap((layer) => {
+			if (!layer || typeof layer !== "object") return [];
+			const candidate = layer as { label?: unknown; description?: unknown; nodes?: unknown };
+			if (typeof candidate.label !== "string" || !Array.isArray(candidate.nodes)) return [];
+			const nodes = candidate.nodes.flatMap((node): BlueprintNode[] => {
+				if (typeof node === "string" && node.trim()) return [{ title: node }];
+				if (node && typeof node === "object" && typeof (node as { title?: unknown }).title === "string") {
+					const value = node as { title: string; note?: unknown };
+					return [{ title: value.title, ...(typeof value.note === "string" ? { note: value.note } : {}) }];
+				}
+				return [];
+			});
+			return nodes.length ? [{ label: candidate.label, ...(typeof candidate.description === "string" ? { description: candidate.description } : {}), nodes }] : [];
+		}) : [];
+		return {
+			...(typeof parsed.eyebrow === "string" ? { eyebrow: parsed.eyebrow } : {}),
+			...(typeof parsed.introduction === "string" ? { introduction: parsed.introduction } : {}),
+			...(typeof parsed.currentBoundary === "string" ? { currentBoundary: parsed.currentBoundary } : {}),
+			...(typeof parsed.historicalBoundary === "string" ? { historicalBoundary: parsed.historicalBoundary } : {}),
+			layers,
+		};
+	} catch {
+		return { layers: [] };
+	}
 }
 
 function BlueprintDiagram({ visual }: { visual: TopicVisualBlueprint }) {
-  const layers = decodeLayers(visual);
-  const shades = ["border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/35 dark:text-indigo-100", "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900 dark:bg-sky-950/35 dark:text-sky-100", "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/35 dark:text-emerald-100", "border-orange-200 bg-orange-50 text-orange-950 dark:border-orange-900 dark:bg-orange-950/35 dark:text-orange-100"];
-  if (!layers.length) return null;
-  return <section className="mt-7 overflow-hidden rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 shadow-sm dark:border-sky-900/50 dark:from-sky-950/30 dark:via-background dark:to-indigo-950/20"><div className="border-b border-sky-100 p-5 dark:border-sky-900/50 sm:p-6"><div className="flex items-start gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sky-600 text-white shadow-md"><Sparkles className="h-5 w-5" /></div><div><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sky-700 dark:text-sky-300">Visual study map</p><h2 className="mt-1 text-xl font-black">{visual.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">First see how the system connects. Then read the official textbook text below.</p></div></div></div><div className="overflow-x-auto p-5 sm:p-6"><div className="flex min-w-[800px] items-stretch gap-2"><div className="flex w-5 flex-col items-center"><div className="mt-10 h-full min-h-80 w-px bg-sky-200 dark:bg-sky-800" /></div>{layers.map((layer, index) => <div key={layer.label} className="flex min-w-40 flex-1 flex-col"><div className="rounded-xl bg-slate-900 px-3 py-2 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white dark:bg-slate-100 dark:text-slate-900">{layer.label}</div><div className="flex flex-1 flex-col justify-center gap-3 border-x border-b border-sky-100 px-3 py-4 dark:border-sky-900/40">{layer.nodes.map((node) => <div key={node} className={`rounded-xl border px-3 py-3 text-center text-sm font-bold leading-5 shadow-sm ${shades[index % shades.length]}`}>{node}</div>)}</div></div>)}</div></div>{visual.sourceBasis && <p className="border-t border-sky-100 px-5 py-3 text-[11px] leading-5 text-muted-foreground dark:border-sky-900/50">Diagram basis: {visual.sourceBasis}</p>}</section>;
+	const blueprint = decodeBlueprint(visual);
+	const { layers } = blueprint;
+	const shades = ["border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/35 dark:text-indigo-100", "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900 dark:bg-sky-950/35 dark:text-sky-100", "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/35 dark:text-emerald-100", "border-orange-200 bg-orange-50 text-orange-950 dark:border-orange-900 dark:bg-orange-950/35 dark:text-orange-100"];
+	if (!layers.length) return null;
+	return <section className="mt-7 overflow-hidden rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 shadow-sm dark:border-sky-900/50 dark:from-sky-950/30 dark:via-background dark:to-indigo-950/20"><div className="border-b border-sky-100 p-5 dark:border-sky-900/50 sm:p-6"><div className="flex items-start gap-3"><div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-sky-600 text-white shadow-md"><Sparkles className="h-5 w-5" /></div><div><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-sky-700 dark:text-sky-300">{blueprint.eyebrow ?? "Visual study map"}</p><h2 className="mt-1 text-xl font-black">{visual.title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{blueprint.introduction ?? "First see how the system connects. Then read the official textbook text below."}</p></div></div></div>{(blueprint.currentBoundary || blueprint.historicalBoundary) && <div className="grid gap-3 border-b border-sky-100 bg-white/70 p-5 text-xs leading-5 dark:border-sky-900/50 dark:bg-slate-950/20 sm:grid-cols-2 sm:px-6"><div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/20 dark:text-emerald-100"><p className="font-black uppercase tracking-[0.1em]">Current source boundary</p><p className="mt-1">{blueprint.currentBoundary}</p></div><div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100"><p className="font-black uppercase tracking-[0.1em]">Historical textbook boundary</p><p className="mt-1">{blueprint.historicalBoundary}</p></div></div>}<div className="overflow-x-auto p-5 sm:p-6"><div className="flex min-w-[1040px] items-stretch gap-2"><div className="flex w-5 flex-col items-center"><div className="mt-14 h-full min-h-96 w-px bg-sky-200 dark:bg-sky-800" /></div>{layers.map((layer, index) => <div key={layer.label} className="flex min-w-48 flex-1 flex-col"><div className="rounded-xl bg-slate-900 px-3 py-2 text-center text-[10px] font-black uppercase tracking-[0.12em] text-white dark:bg-slate-100 dark:text-slate-900"><p>{layer.label}</p>{layer.description && <p className="mt-1 normal-case text-[9px] font-medium tracking-normal text-slate-300 dark:text-slate-600">{layer.description}</p>}</div><div className="flex flex-1 flex-col justify-center gap-3 border-x border-b border-sky-100 px-3 py-4 dark:border-sky-900/40">{layer.nodes.map((node) => <div key={node.title} className={`rounded-xl border px-3 py-3 text-center shadow-sm ${shades[index % shades.length]}`}><p className="text-sm font-bold leading-5">{node.title}</p>{node.note && <p className="mt-1 text-[11px] font-medium leading-4 opacity-80">{node.note}</p>}</div>)}</div></div>)}</div></div>{visual.sourceBasis && <p className="border-t border-sky-100 px-5 py-3 text-[11px] leading-5 text-muted-foreground dark:border-sky-900/50">Diagram basis: {visual.sourceBasis}</p>}</section>;
 }
 
 function OfficeClassGuide() {

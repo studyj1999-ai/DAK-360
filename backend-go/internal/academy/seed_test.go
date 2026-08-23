@@ -1,6 +1,9 @@
 package academy
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestSyllabusTopicsMapOnlyTheActiveMTSPostmanMailGuardPapers(t *testing.T) {
 	topics := syllabusTopics()
@@ -83,32 +86,44 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 	if len(units) < 5 {
 		t.Fatalf("expected the initial source-governed knowledge-unit set, got %d units", len(units))
 	}
-	var currentOrganisation, rmsUnit bool
+	var currentOrganisation, apsUnit, rmsUnit bool
 	for _, unit := range units {
 		if unit.SourceDocumentID == "dop-current-organisation" && unit.CurrentFactsAllowed {
 			currentOrganisation = true
+		}
+		if unit.ID == "ku-dop-current-aps-base-circle" && unit.SourceDocumentID == "dop-current-organisation" && unit.CurrentFactsAllowed {
+			apsUnit = true
 		}
 		if unit.SourceDocumentID == "postal-manual-vii" && !unit.CurrentFactsAllowed {
 			rmsUnit = true
 		}
 	}
-	if !currentOrganisation || !rmsUnit {
-		t.Fatal("expected current organisation and historic RMS units to keep their distinct source boundaries")
+	if !currentOrganisation || !apsUnit || !rmsUnit {
+		t.Fatal("expected current organisation, APS Base Circle, and historic RMS units to keep their distinct source boundaries")
 	}
 	visuals := topicVisualBlueprints()
 	if len(visuals) < 7 {
 		t.Fatalf("expected a visual curriculum for the key structural and procedural topics, got %d blueprints", len(visuals))
 	}
 	seen := map[string]bool{}
+	organisationVisualData := ""
 	for _, visual := range visuals {
 		seen[visual.TopicID] = true
 		if visual.VerificationStatus == "" || visual.SourceBasis == "" {
 			t.Fatalf("visual blueprint %s is missing its source boundary", visual.ID)
 		}
+		if visual.ID == "visual-p1-organisation-architecture" {
+			organisationVisualData = visual.VisualData
+		}
 	}
 	for _, topicID := range []string{"p1-organisation", "p1-posting-rules", "p2-delivery-mails", "p2-rms-mail-guard"} {
 		if !seen[topicID] {
 			t.Fatalf("expected a source-backed visual blueprint for %s", topicID)
+		}
+	}
+	for _, expected := range []string{"Army Postal Service", "Base Circle", "currentBoundary", "historicalBoundary"} {
+		if !strings.Contains(organisationVisualData, expected) {
+			t.Fatalf("expected APS-aware Organisation visual to include %q", expected)
 		}
 	}
 }
