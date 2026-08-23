@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-23T07:20:00.970Z",
+  "sourceFileCount": 11,
+  "documentCount": 911,
+  "moduleCounts": {
+    "academyChapters": 24,
+    "claimIntelligenceData": 29,
+    "dakOSData": 385,
+    "digitalNotesData": 18,
+    "examKnowledgeBank": 137,
+    "examTutorData": 93,
+    "postalCalendarData": 51,
+    "postalData": 87,
+    "productsData": 68,
+    "studyMaterialsData": 5,
+    "tariffData": 14
+  },
+  "contentTypeCounts": {
+    "calculation_logic": 30,
+    "calendar": 51,
+    "circular": 45,
+    "claim": 18,
+    "learning_aid": 72,
+    "manual": 20,
+    "product": 92,
+    "question": 222,
+    "reference": 270,
+    "rule": 10,
+    "study_material": 81
+  },
+  "verificationCounts": {
+    "legacy_unverified": 471,
+    "source_declared": 440
+  }
+}
