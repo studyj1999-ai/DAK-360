@@ -62,3 +62,18 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 		t.Fatal("expected the Letter Box Peon topic to retain a source-declared direct manual extract")
 	}
 }
+
+func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
+	questions := practiceQuestions()
+	if len(questions) == 0 {
+		t.Fatal("expected source-linked practice questions")
+	}
+	for _, question := range questions {
+		if question.QuestionKind != "practice" {
+			t.Fatalf("question %s must be a practice question, not a PYQ", question.ID)
+		}
+		if question.CorrectAnswer == "" || question.Explanation == "" || question.SourceReference == "" {
+			t.Fatalf("practice question %s must include answer, explanation, and source reference", question.ID)
+		}
+	}
+}

@@ -83,7 +83,34 @@ func Seed(db *sqlx.DB) error {
 			return fmt.Errorf("seed study material %s: %w", material.ID, err)
 		}
 	}
+	for _, question := range practiceQuestions() {
+		_, err = tx.Exec(`INSERT INTO academy_questions (id, topic_id, question_kind, question_text, correct_answer, explanation, source_reference, verification_status)
+			VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+			ON CONFLICT (id) DO UPDATE SET topic_id=EXCLUDED.topic_id, question_kind=EXCLUDED.question_kind, question_text=EXCLUDED.question_text, correct_answer=EXCLUDED.correct_answer, explanation=EXCLUDED.explanation, source_reference=EXCLUDED.source_reference, verification_status=EXCLUDED.verification_status`,
+			question.ID, question.TopicID, question.QuestionKind, question.QuestionText, question.CorrectAnswer, question.Explanation, question.SourceReference, question.VerificationStatus)
+		if err != nil {
+			return fmt.Errorf("seed practice question %s: %w", question.ID, err)
+		}
+	}
 	return tx.Commit()
+}
+
+func practiceQuestions() []Question {
+	return []Question{
+		{"practice-p1-organisation-1", "p1-organisation", "practice", "Which office class is described in the cited Guide as providing main postal work in a restricted manner?", "E.D. Branch Post Office.", "Clause 2 lists Head Post Offices, Sub-Post Offices and E.D. Branch Post Offices; it describes Branch Post Office work as restricted.", "Post Office Guide Part I, Clause 2", "generated_from_source"},
+		{"practice-p1-business-hours-1", "p1-business-hours", "practice", "According to the cited Business Hours rule, where are public business hours and mail timings made known?", "They are conspicuously notified at the concerned Post Office or RMS Office.", "Clause 5 focuses on local notification and local scheduling; it does not set a universal current timetable.", "Post Office Guide Part I, Clause 5", "generated_from_source"},
+		{"practice-p1-postage-stamps-1", "p1-postage-stamps", "practice", "Under the cited postage-stationery clause, how can a difference be made good when required postage exceeds the embossed value on postal stationery?", "By affixing additional postage stamps of the requisite value.", "This is the specific historical-source concept in Clause 10; it is not a current rate statement.", "Post Office Guide Part I, Clause 10", "generated_from_source"},
+		{"practice-p1-posting-rules-1", "p1-posting-rules", "practice", "Where should a postage stamp be affixed under the cited Clause 23 rule?", "Completely adherent to the article, at the right-hand top corner of the address side.", "Clause 23 also says it must not be affixed to contents or a separate attached label.", "Post Office Guide Part I, Clause 23", "generated_from_source"},
+		{"practice-p1-address-1", "p1-address", "practice", "What is the central address-quality principle stated in the cited Clause 26?", "The address should be complete and definite enough for easy transmission and delivery without elaborate enquiry.", "The clause links incomplete or incorrect addresses with delay and delivery mistakes.", "Post Office Guide Part I, Clause 26", "generated_from_source"},
+		{"practice-p1-letterbox-1", "p1-letterbox-peon", "practice", "What must a Letter Box Attendant do when observing damage or a defect in a letter box under the cited Rule 116?", "Bring it to the postmaster's notice.", "Rule 116 couples punctual clearance with reporting observed damage or defect.", "Postal Manual Volume VI Part III, Rule 116", "generated_from_source"},
+		{"practice-p1-prohibited-1", "p1-prohibited-articles", "practice", "How does the cited prohibition clause treat a sharp instrument that is not properly protected?", "It is a prohibited article for inland transmission under the cited clause.", "This is a historical source-based exam concept; live acceptance requires current rules.", "Post Office Guide Part I, Clause 209", "generated_from_source"},
+		{"practice-p1-definitions-1", "p1-definitions", "practice", "Which office is described as the main office of account for its group of sub and branch offices?", "Head Office.", "The Manual V definition distinguishes the Head Office through its group and accounts role.", "Postal Manual Volume V, Rule 5", "generated_from_source"},
+		{"practice-p1-products-1", "p1-products-services", "practice", "On the current India Post source map reviewed for this reader, under which category does e-Post appear?", "Business Services.", "The current Business Services page lists e-Post. Current availability and conditions must still be checked on that page.", "India Post Business Services page, reviewed 23 August 2026", "generated_from_current_source"},
+		{"practice-p1-arithmetic-1", "p1-basic-arithmetic", "practice", "Which foundation pair does the Academy revision ladder place before percentage and average?", "BODMAS and Unitary Method.", "This is a syllabus-aligned practice-planning cue, not a PYQ.", "Controlled syllabus, Paper I Part B", "generated_from_syllabus"},
+		{"practice-p2-delivery-1", "p2-delivery-mails", "practice", "What must happen before a registered article is delivered under the cited Clause 36?", "The addressee or an agent authorised in writing must sign the prescribed receipt.", "The cited source makes the receipt process part of delivery for a registered article.", "Post Office Guide Part I, Clause 36", "generated_from_source"},
+		{"practice-p2-head-postman-1", "p2-head-postman", "practice", "Before proceeding on a beat, what does cited Rule 89 require a postman to record in the Postman's Book?", "Particulars of entrusted e-money orders and other articles for payment or delivery.", "Rule 89 identifies Form Ms. 27 as the Postman's Book in the cited source.", "Postal Manual Volume VI Part III, Rule 89", "generated_from_source"},
+		{"practice-p2-rms-1", "p2-rms-mail-guard", "practice", "What date should a set's date stamps and seals show under the cited Manual VII rule?", "The day on which the working hours of the set begin.", "The answer follows Manual VII Chapter I, Rule 6.", "Postal Manual Volume VII, Chapter I, Rule 6", "generated_from_source"},
+	}
 }
 
 func studyMaterials() []StudyMaterial {
