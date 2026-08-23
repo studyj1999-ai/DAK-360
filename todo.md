@@ -44,3 +44,4 @@
 - [x] Present migrated Business records as readable backend previews instead of raw serialized JSON while retaining source-status labels.
 - [x] Add a repeatable Vitest unit test for backend-record previews and run it with the frontend validation suite.
 - [x] Keep available Business sections usable when one shared Memory Brain request fails, while showing an explicit unavailable state for only the affected section.
+- [x] Exclude unverified historical-rate records from the Business schemes view instead of presenting them as customer-facing information.

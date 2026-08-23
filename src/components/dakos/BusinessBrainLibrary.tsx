@@ -40,7 +40,7 @@ export default function BusinessBrainLibrary() {
       listTextDocuments({ module: "claimIntelligenceData", limit: 100 }),
     ]).then(([productsResult, insuranceResult, claimsResult]) => {
       if (!activeRequest) return;
-      const productRecords = productsResult.status === "fulfilled" ? productsResult.value.items.filter((record) => record.contentType === "product") : [];
+      const productRecords = productsResult.status === "fulfilled" ? productsResult.value.items.filter((record) => record.contentType === "product" && record.verificationStatus === "source_declared") : [];
       const insuranceRecords = insuranceResult.status === "fulfilled" ? insuranceResult.value.items : [];
       const claimRecords = claimsResult.status === "fulfilled" ? claimsResult.value.items.filter((record) => record.contentType === "claim") : [];
       const message = (result: PromiseSettledResult<unknown>) => result.status === "rejected" ? (result.reason instanceof Error ? result.reason.message : "The backend did not return this section.") : "";
