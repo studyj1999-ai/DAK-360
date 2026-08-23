@@ -10,4 +10,17 @@
 | `https://dak-os-backend.onrender.com/api/v1/academy/syllabus` | `200` | The restored legacy Academy syllabus handler remains live. |
 | `https://dak-os-backend.onrender.com/api/v1/academy/exams` | `404` | Expected on stable `main`: the new database Academy routes are not integrated there. The same endpoint is registered and unit-tested on the protected preview branch. |
 
-The live `404` must not be treated as a user-facing failure of the stable application. It is the deliberate consequence of reverting the unverified Academy deployment. Before integration, the preview branch must be deployed through a safe path or otherwise proven with the Render build context, then the live endpoint suite must be checked again after a controlled `main` update.
+The live `404` must not be treated as a user-facing failure of the stable application. It was the deliberate consequence of reverting the unverified Academy deployment.
+
+## Completed Release Verification
+
+> **Released and checked:** 23 August 2026 after the controlled `main` update.
+
+| Endpoint group | Result |
+|---|---|
+| Render health and Academy activation | Render health returned `200`. The new `/api/v1/academy/exams` route changed from the expected pre-release `404` to `200` on the third deployment poll. |
+| Render Academy API suite | `200` for exams, exam detail, syllabus, Paper I topic list, topic reader, topic questions, search, and Academy stats. |
+| Seeded chapter check | `p1-organisation` returned its backend-owned official extract and a source-linked Practice Question with answer, explanation, source reference, and non-PYQ status. |
+| Vercel homepage and proxy | `200` for the public homepage, health rewrite, Academy exams, syllabus, and topic-reader proxy paths. |
+
+The live source-backed Academy route is now active on both Render and through the Vercel `/api/v1/*` rewrite. Raw PDFs remain outside the repository and are not served by the website.
