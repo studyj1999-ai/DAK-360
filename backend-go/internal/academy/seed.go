@@ -21,6 +21,7 @@ func Seed(db *sqlx.DB) error {
 		{"postal-manual-v", "Postal Manual Volume V", "Department of Posts / user-provided copy", "manual", "", "POSTALMANUALVOLUMEV.pdf", "Fifth Edition; Chapter I Definitions", "source_declared"},
 		{"postal-manual-vi-iii", "Postal Manual Volume VI Part III", "Department of Posts / user-provided copy", "manual", "", "POSTALMANUALVOLUMEVIPARTlll.pdf", "Updated copy; PDF distribution headers require origin confirmation before verified extracts", "source_declared"},
 		{"postal-manual-vii", "Postal Manual Volume VII", "India Code", "manual", "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_37_95_00001_189806_1523337883021&type=regulation&filename=PM_VOL_7.pdf", "", "Railway Mail Service, Ninth Edition", "source_verified"},
+		{"india-post-current-products", "India Post current products and services", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/mailproducts", "", "Current first-party pages reviewed 23 August 2026; Mail Products, Banking Services, PLI and Business Services pages each state last reviewed 12 August 2026", "source_verified"},
 	}
 	for _, source := range sources {
 		_, err = tx.Exec(`INSERT INTO academy_source_documents (id, title, authority, source_kind, source_url, source_file_name, publication_note, verification_status)
@@ -192,6 +193,208 @@ The first two classes of offices normally transact all types of postal business.
 			TeachingAidLabel:    "Payment-method distinction", TeachingAidText: "Syllabus recall: normal stamps | embossed stationery + additional stamps if required | franking impression | limited cash cases in cited clauses. Current details require a current official source.",
 			VerificationStatus: "historical_source_verified", ContentVersion: 1,
 		},
+		{
+			ID: "material-p1-posting-rules-v1", TopicID: "p1-posting-rules",
+			OfficialExtract: `18. Letter Boxes – Letters, postcards, inland letter cards & packets may be posted in the letter-boxes in the post offices / mail offices, installed in public places, in mobile post offices and steamers provided the postage due and late-fee prescribed for the purposes are fully prepaid. Machine franked articles should not be posted in these letter boxes.
+
+19. Posting in Special Letter Boxes – Letter Boxes marked ‘For letters only’ should be used for the posting only of letters and postcards. Similarly, the special letter boxes provided in the cities for posting of Air Mail Articles QMS articles be used only for posting such classes of articles. Other articles if posted in such special letter-boxes, are liable to detention.
+
+21. Articles requiring special treatment. – Letters or other articles intended to be registered or insured, articles intended to be sent as “value-payable”, or with regard to which “certificates of posting” are required, must be presented at the post office at least half an hour before the time fixed for the closing of any particular mail, if it is intended that they should be forwarded by that mail.
+
+22. Desirability of posting early – If articles are posted just at the time the mails are due to be dispatched there is heavy congestion in Post Offices and R.M.S. Offices and there is likelihood of detention and delay. The public are, therefore, advised to post their mails as and when they are ready without waiting for the last clearance of mails.
+
+23. Manner of affixing postage stamps – Stamps affixed to a letter or packet must be completely adherent to the article itself and not to any part of its contents or any separate label or other device tied or attached to the article. The stamps should be affixed to the right hand top corner of the address side.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, selected Clauses 18–23 within the mapped Clauses 15–25", ExtractPageReference: "Uploaded PDF pages 25 onwards; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "This source set separates four exam ideas: use the right posting channel, obey a special letter-box label, present special-treatment articles early enough, and keep a stamp properly fixed on the address side. The early-posting rule explains risk of delay; it does not establish today’s cut-off time or present service conditions.",
+			ExplanationHinglish: "Is chapter mein four cues yaad rakho: correct letter box, special box ka correct use, special-treatment article ko jaldi present karna, aur stamp ko article ke address side par properly affix karna. ‘Posting early’ ka reason congestion aur delay avoid karna hai. Aaj ka actual cut-off time current office notice se hi check hoga.",
+			LearningObjective:   "Apply the cited posting-channel, early-presentation, and stamp-affixing rules to a syllabus question without inventing current cut-off or fee conditions.",
+			KeyDefinitions:      "Special letter box: a box marked for a limited class such as letters only.\nSpecial-treatment article: the cited registered, insured, value-payable, or certificate-of-posting category.\nAddress side: the side on which Clause 23 directs stamp placement.",
+			ExampleText:         "Practice distinction: the cited rule for a stamp is not merely ‘attach it somewhere’; it must be completely adherent to the article and on the right-hand top corner of the address side.",
+			ExamFocus:           "Current late-fee, current air-mail/QMS arrangements, registration requirements, and mail-closing times are not asserted by this historic extract.",
+			QuickRevision:       "Correct box → special box only for its marked class → special articles early → post early → stamp adherent at top-right address side.",
+			TeachingAidLabel:    "Posting decision flow", TeachingAidText: "Article type → correct posting channel → special treatment if required → present early → affix stamp correctly. Check current operating details from current official sources.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-address-v1", TopicID: "p1-address",
+			OfficialExtract: `26. Particulars to be furnished – (1) The prompt delivery of a postal article is greatly facilitated if it is addressed in the correct manner. Delay to correspondence and mistakes in delivery often result from an incorrect or incomplete postal address. The address should, therefore, be complete and definite enough to ensure the easy transmission of the article and its delivery at destination to the addressee without any elaborate enquiry.
+
+The Post town should be noted in block letter and according to the approved spelling in the List of Post Offices. It should, also be underlined. The PIN Code of the post town should be noted below.
+
+It is particularly important to note the District in cases where there is more than one Post town bearing the same name and if PIN is not noted. If the name of the district is the same as that of the Post town, the name of the State should be noted. Indications of route like ‘via’ should not be given.
+
+It is desirable to note the sender’s address preferably in the lower left-hand corner on the address side or failing that on the reverse of the article.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clause 26", ExtractPageReference: "Uploaded PDF page 47 onwards; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "The core exam principle is completeness and certainty of address. The clause links correct addressing with prompt delivery and links incomplete addressing with delay or mistakes. The cited source then emphasises post town, PIN Code, district where names could clash, and a clear sender address. Do not add a made-up mandatory format beyond the cited source.",
+			ExplanationHinglish: "Address question mein main answer ‘complete and definite address’ hai. Source ke hisaab se incomplete address se delay ya wrong delivery ho sakta hai. Post town aur PIN Code important hai; same-name town ka confusion ho to district/state cue helpful hai. Sender address ko bhi clearly note karna chahiye. Jo exact current form ya digital addressing rule ho, woh current source se verify hoga.",
+			LearningObjective:   "Identify the elements that make an address complete and definite under Clause 26, and explain why address completeness supports delivery.",
+			KeyDefinitions:      "Post town: the destination post town referenced in the clause.\nPIN Code: noted below the post town in the cited source.\nSender’s address: preferably lower-left on the address side or otherwise reverse, as stated in the clause.",
+			ExampleText:         "Practice distinction: where two towns can share a name and PIN is absent, the clause highlights the District; if district and post town are the same, note the State.",
+			ExamFocus:           "The reader teaches the historical syllabus clause; it does not replace present India Post addressing guidance for an actual mailing task.",
+			QuickRevision:       "Complete + definite address → post town + PIN → district/state where needed → sender address clear → no route ‘via’ indication in cited clause.",
+			TeachingAidLabel:    "Address completeness checklist", TeachingAidText: "Addressee → locality/house details → post town + PIN → district/state when needed → sender address. Use current guidance for live dispatches.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-boxes-bags-v1", TopicID: "p1-boxes-bags",
+			OfficialExtract: `55. Post Boxes. – Post Boxes are available on rent at certain Post offices as may be determined in this behalf by the Head of Circle. Only fully prepaid unregistered articles of the letter mail bearing the Post Box No. are delivered through post box.
+
+Registered, insured, V.P. articles as also money orders addressed payable to the particular person or firm in whose name the post box stands registered will be delivered/paid through the postman, so long the person/firm rents the Post Box.
+
+56. Post Bags. – (1) The system of delivery of Postal articles in a bag, which along with a lock and duplicate key is to be supplied by the renter, is available at all delivery post offices, whether post box system is available there or not.
+
+(2) The foregoing provisions relating to the renting of post boxes apply mutatis mutandis to the renting of post bags, except that locked post bags with the postal articles placed inside are handed over to the renter or messenger over the counter on production of the delivery ticket during prescribed window-delivery hours.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 55–56", ExtractPageReference: "Uploaded PDF pages 57 and 62; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "The important distinction is the delivery arrangement. A post box receives the eligible letter-mail articles addressed with its Post Box number. A post bag is a locked bag delivery arrangement and the cited clause links it to a delivery ticket and prescribed window hours. The source itself separates articles delivered through the postman from the basic post-box route.",
+			ExplanationHinglish: "Post Box aur Post Bag ko mix mat karo. Post Box ek designated box delivery arrangement hai; Post Bag locked bag arrangement hai. Source mein eligible post-box letter mail aur postman se delivered registered/insured/V.P. type articles alag dikhaye gaye hain. Post Bag ke liye delivery ticket aur window delivery cue yaad rakho.",
+			LearningObjective:   "Distinguish the basic post-box and post-bag delivery arrangements stated in Clauses 55–56.",
+			KeyDefinitions:      "Post Box: a rented box delivery facility under Clause 55.\nPost Bag: locked-bag delivery arrangement under Clause 56.\nDelivery ticket: the cited token required for stated bag handover.",
+			ExampleText:         "Practice distinction: a question asks which arrangement uses a locked bag supplied by the renter. The cited answer is Post Bag.",
+			ExamFocus:           "Do not infer any current rent, deposit, application procedure, or present availability from this historical extract.",
+			QuickRevision:       "Post Box = eligible addressed letter mail. Post Bag = locked bag + delivery ticket. Current conditions require current India Post source.",
+			TeachingAidLabel:    "Post Box vs Post Bag", TeachingAidText: "Post Box → box delivery. Post Bag → locked bag delivery. Check live availability and terms only from current official records.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-official-articles-v1", TopicID: "p1-official-articles",
+			OfficialExtract: `198. Conditions. – The rates of postage and conditions of transmission by post prescribed for the different classes of non-official postal articles and the rules under which such articles may be registered, insured, or sent value-payable are applicable also to official postal articles of the same classes.
+
+Official postal articles, whether the postage is prepaid or not, must bear the superscription “On India Government service” when posted by Government Officials authorized to use service postage stamps or “On Service” when posted by all others authorized to use service postage stamps. This superscription must be supported by the signature and official designation in the lower left-hand corner of the article of the officer who sends the article, or of the responsible officer assigned dispatch duty.
+
+Service stamps affixed to, impressed or embossed on, or impressions of stamping machine taken on an article which does not bear the prescribed superscription supported by the signature and official designation of the sender will not be recognized by the post office in payment of postage.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section III — Official Postal Articles, Clause 198", ExtractPageReference: "Uploaded PDF page 167 onwards; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "The examined idea is not that every government-related letter automatically becomes official postal mail. Clause 198 ties official treatment to the cited superscription, supporting signature, and official designation. It also says ordinary class conditions generally still apply. Learn the stated marking and support requirement; do not convert it into current dispatch advice.",
+			ExplanationHinglish: "Official postal article ka simple shortcut ‘Government ka letter’ nahi hai. Source mein required marking, signature aur official designation ka support diya gaya hai. ‘On India Government service’ aur ‘On Service’ wording ko exact source rule ke context mein yaad rakho. Current office dispatch procedure alag official source se verify hoga.",
+			LearningObjective:   "State the cited Clause 198 conditions distinguishing an official postal article from an unmarked ordinary article.",
+			KeyDefinitions:      "Superscription: the cited required service marking.\nOfficial designation: supporting designation in the stated lower-left position.\nService stamp: the stamp type referenced in the clause.",
+			ExampleText:         "Practice distinction: an article with service-stamp treatment but without the cited superscription, signature and designation does not meet the Clause 198 condition described in the extract.",
+			ExamFocus:           "No current service-stamp authorization, office-dispatch instruction, or rate is asserted from this historical Guide extract.",
+			QuickRevision:       "Official article cue: prescribed service wording + signature + official designation. Ordinary class conditions still generally apply.",
+			TeachingAidLabel:    "Official-article marking cue", TeachingAidText: "Source recall only: service wording → supporting signature → official designation. Verify any live office procedure from a current Department instruction.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-prohibited-articles-v1", TopicID: "p1-prohibited-articles",
+			OfficialExtract: `209. General Prohibitions. – The transmission by the Inland post of the undermentioned articles is prohibited: anything sent in contravention of any enactment in force; indecent or obscene material; articles bearing indecent, obscene, seditious, scurrilous, threatening or grossly offensive words, marks or design; explosive, inflammable, dangerous, filthy, noxious or deleterious substance; any sharp instrument not properly protected; and any living creature or other thing likely to injure a postal article in transmission, an officer, or the Post Office.
+
+The clause also names lottery-related material calculated to induce participation as prohibited.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section IV — Prohibited Postal Articles, Clause 209", ExtractPageReference: "Uploaded PDF page 169 onwards; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "For this syllabus topic, group the clause into legal contravention, objectionable content, hazardous material, unsafe sharp items, injury risk, and prohibited lottery material. Do not treat this short teaching grouping as a complete current mailing-dangerous-goods list.",
+			ExplanationHinglish: "Yaad karne ka easy way: illegal, obscene/offensive, dangerous, sharp without protection, injury-risk item, aur lottery inducement. Lekin actual parcel acceptability ka live decision is old Guide se nahi—current India Post rules aur office confirmation se hoga.",
+			LearningObjective:   "Recognise the prohibition categories listed in cited Clause 209 while keeping current dangerous-goods decisions outside this historical extract.",
+			KeyDefinitions:      "Prohibited article: article whose inland transmission is prohibited under the cited clause.\nSharp instrument: permitted only where the cited safety condition is met.\nHazardous substance: the cited explosive, inflammable, dangerous, filthy, noxious or deleterious category.",
+			ExampleText:         "Practice distinction: a sharp instrument without proper protection falls within the Clause 209 prohibition described in the extract.",
+			ExamFocus:           "This is a historical study extract, not a complete modern dangerous-goods or legal-compliance checklist.",
+			QuickRevision:       "Clause 209 categories: illegal | objectionable | hazardous | unsafe sharp | injury-risk | lottery inducement.",
+			TeachingAidLabel:    "Prohibition category map", TeachingAidText: "Exam grouping only: legal, content, hazard, safety, living/injury risk, lottery. Live acceptance: verify current rules.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p2-delivery-mails-v1", TopicID: "p2-delivery-mails",
+			OfficialExtract: `35. Definition. – The delivery of a postal article at the house or office of the addressee or to addressee or his servant or agent or other person considered to be authorized to receive the article according to the usual manner of delivering postal articles to the addressee is deemed to be delivered to the addressee under the Post Office Act.
+
+36. Delivery of registered articles – No registered articles of any kind will be delivered to the addressee unless and until he or his agent authorized in writing has signed a receipt for it, in the prescribed form which will be presented to him for signature by the postman who delivers the registered article.
+
+37. Refusal of registered articles presented for delivery – If the addressee, while refusing to take delivery on presentation of the registered article to him, makes an application in writing to the post office of delivery for the detention of the article or if the addressee is not found at the address given on the article, the article shall be detained in the post office for a period not exceeding seven days from the relevant presentation or delivery attempt. If the addressee fails to take delivery within that period, the article will be returned to the office of posting for delivery to the sender.
+
+47. Payment of Money Orders – The payment of a money order will ordinarily be made at the address of the payee on his signing the money order and acknowledgement and returning them to the postman.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — Delivery, selected Clauses 35–37 and 47", ExtractPageReference: "Uploaded PDF page 53 onwards; source text historically corrected up to 1 July 1985",
+			ExplanationEN:       "The chapter tests the source’s delivery chain: authorised receipt can amount to delivery, registered articles require the cited receipt process, a refused or unavailable registered article follows the cited detention/return path, and the money-order paragraph describes the source’s ordinary acknowledgement-based payment step. Do not use historic periods, amount thresholds, or procedures here as current service advice.",
+			ExplanationHinglish: "Paper II mein delivery ka flow yaad rakho: authorised recipient ka concept, registered article ke liye prescribed receipt, refusal/not-found case mein detention aur then return path, aur money-order payment ke liye acknowledgement. Current e-MO, ID, amount, delivery period ya service workflow ke liye fresh official source check karna mandatory hai.",
+			LearningObjective:   "Describe the cited registered-article receipt and refusal flow, and identify the acknowledgement step described for money-order payment.",
+			KeyDefinitions:      "Authorised recipient: person treated as authorised under the cited delivery definition.\nRegistered article: requires the cited prescribed receipt before delivery.\nOffice of posting: defined in the source note as the delivery post office serving the sender’s address.",
+			ExampleText:         "Practice distinction: a registered article is not treated in the cited clause as delivered merely because it arrived at an address; the required receipt step is part of the delivery rule.",
+			ExamFocus:           "Historic detention periods, financial thresholds, fees, identity checks, and e-money-order procedures are not current service guidance.",
+			QuickRevision:       "Delivery concept → registered receipt → refusal/not-found path → acknowledgement-based MO payment in cited rule.",
+			TeachingAidLabel:    "Registered-delivery flow", TeachingAidText: "Present article → prescribed receipt → delivery. Refusal/not found → cited detention route → return path. Live service details require current official instructions.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p2-rms-mail-guard-v1", TopicID: "p2-rms-mail-guard",
+			OfficialExtract: `Postal Manual Volume VII, Chapter I, Rule 6. Date on stamps and seals. – The date shown by the date stamps and seals of a set of section or mail office should be that of the day on which the working hours of the set begin.
+
+Rule 11. Receipts to be taken in hand-to-hand exchanges. – Whenever registered and parcel articles have to be transferred loose, the specified receipt procedure applies. Where the number of articles is large, they should be enclosed in a registered or parcel bag; where the number is small and can be counted within the time available, they may be made over loose under receipt on the duplicate copy of the registered or parcel list.
+
+The Manual’s listed RMS work papers include the Daily Report, Registered Abstract, Parcel Abstract, Sectional Mail List and Mail Abstract. The Daily Report is compiled by the Head Sorting Assistant, Mail Guard or Mail Agent from notes of irregularities taken during the working hours of the set and is written up during attendance hours.`,
+			ExtractSourceReference: "Postal Manual Volume VII (India Code), Chapter I Rules 6 and 11; listed RMS work-paper text", ExtractPageReference: "Official India Code source, Postal Manual Volume VII, Ninth Edition; retrieved 23 August 2026",
+			ExplanationEN:       "The Paper II RMS chapter is an operations-and-accountability topic. The cited rule connects stamps and seals to the working-day basis of the set; the exchange rule connects hand-to-hand transfer with receipt evidence; and the work-paper list connects field operations with recordkeeping. This is not a substitute for a current working order, local schedule, or safety instruction.",
+			ExplanationHinglish: "RMS chapter ka main logic chain hai: working set → correct date stamp/seal → hand-to-hand exchange ka receipt proof → daily record/work papers. Mail Guard ya RMS role mein sirf mail carry nahi; accountability aur documentation bhi exam focus hai. Actual live working order, route ya local timetable ke liye current departmental instruction dekho.",
+			LearningObjective:   "Explain the cited stamp-date, hand-to-hand receipt, Daily Report, and Mail Abstract concepts in the Manual VII RMS framework.",
+			KeyDefinitions:      "Set: the working unit referred to by the cited date rule.\nHand-to-hand exchange: transfer process requiring the cited receipt evidence.\nMail Abstract: one of the named RMS work papers.\nDaily Report: record compiled from irregularity notes during the set’s working hours.",
+			ExampleText:         "Practice distinction: when a small number of registered or parcel articles can be counted in available time, the cited rule permits loose transfer only under receipt on the duplicate relevant list.",
+			ExamFocus:           "Do not infer a present local mail schedule, staffing pattern, operational system, or procedural update from this Ninth Edition manual extract.",
+			QuickRevision:       "RMS cues: date = day set begins; exchange = receipt evidence; work papers = Daily Report + abstracts + mail list; reporting supports accountability.",
+			TeachingAidLabel:    "RMS accountability chain", TeachingAidText: "Set begins → date stamp/seal → exchange receipt → work papers / Daily Report. For live workflow, consult current departmental instructions.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-products-services-v1", TopicID: "p1-products-services",
+			OfficialExtract: `Current first-party India Post pages reviewed on 23 August 2026 identify the following syllabus-level service groups.
+
+Mail Products: domestic mail services include Letter, Letter Card, Post Card, Book Post, Literature for Blind, Periodical Post, Registered Newspaper, India Post Parcel (Retail), India Post Parcel Last Mile and Gyan Post.
+
+Banking Services: the India Post offering page lists Saving Schemes, ECS, IPPB, Net Banking, Mutual Funds, Door step Service, Handbooks and Senior Citizen Welfare Fund.
+
+Insurance Services: the India Post PLI page identifies Postal Life Insurance (PLI), Rural Postal Life Insurance (RPLI), PMSBY, PMJJBY and APY as offerings/navigation categories. Its PLI page describes PLI as a Department of Posts insurance offering.
+
+Business Services: the India Post Business Services page lists BNPL, Direct Marketing, Direct Post, Franking Solution, Media Post, e-Post, e-Payment and international money transfer.`,
+			ExtractSourceReference: "India Post current first-party pages: /mailproducts, /banking-services/netbanking, /insurance-services/pli, /business-services", ExtractPageReference: "Source pages reviewed 23 August 2026; each page reported last reviewed 12 August 2026",
+			ExplanationEN:       "Use this chapter as a current category map, not as a rate card. The exam syllabus asks for Mails, Banking and Remittances, Insurance, Stamps and Business. The current first-party pages show how those groups appear in the present India Post website. Open the current official page for any product-specific eligibility, price, availability, geographic coverage, claim condition, or application process.",
+			ExplanationHinglish: "Products & Services ke liye ek category map yaad rakho: Mail, Banking/Remittance, Insurance, Stamps aur Business. Yeh page current India Post website se category-level picture deta hai—rate card ya eligibility table nahi. Kisi actual product ka price, facility, condition, coverage ya form chahiye to current official page hi final source hai.",
+			LearningObjective:   "Classify a named India Post offering under the syllabus service groups and identify when a live current-source check is required.",
+			KeyDefinitions:      "Mail Products: current India Post group for domestic, international and retail mail services.\nPLI/RPLI: insurance offering labels shown by India Post.\nBusiness Services: current India Post group that includes named business offerings such as BNPL and Direct Post.",
+			ExampleText:         "Practice distinction: e-Post appears in the current Business Services list, whereas Net Banking appears under the cited Banking Services offering page.",
+			ExamFocus:           "This record deliberately omits fluctuating rates, thresholds, penalties, eligibility and service conditions. Those facts must be checked again on the linked current official page at the time they are used.",
+			QuickRevision:       "Current source map: Mail → mailproducts; Banking → Banking Services; Insurance → PLI/RPLI page; Business → Business Services. Recheck changing facts.",
+			TeachingAidLabel:    "Current-service source map", TeachingAidText: "Need a live fact? Start at the current first-party India Post page for the relevant category. Do not use historic guide text for current product terms.",
+			VerificationStatus: "current_source_verified", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-letterbox-peon-v1", TopicID: "p1-letterbox-peon",
+			OfficialExtract: `116. Duties of letter-box attendants. – Letter-box attendants are required to know the hours at which the letter-boxes in their beats are cleared and at which mails are despatched from, and delivered at, the post office. It is their duty punctually to clear the letter-boxes in their beats, and also to bring to the postmaster's notice any damage to, or defect in, any letter-box that may be observed by them.
+
+117. Clearance of outside letter-boxes. – When a letter-box attendant is about to proceed on rounds, the postmaster or responsible Assistant should make over the keys of letter-boxes, changeable hour plates when provided, and a bag for articles found in the letter-boxes. After the last letter-box has been cleared, the attendant must return without delay to the post office where the keys, hour-plates and bag are received back.
+
+118. Employment of letter-box attendants to carry mails. – Letter-box attendants employed in post offices that have town sub or branch offices attached may be employed, in addition to other duties, in conveying mails to and from those offices. Their services may also be utilised as packers.`,
+			ExtractSourceReference: "Postal Manual Volume VI Part III, Rules 116–118", ExtractPageReference: "Uploaded PDF pages 60–61; user-provided copy with third-party distribution headers, source-origin confirmation pending",
+			ExplanationEN:       "The chapter has three layers: know the beat’s clearance and mail timings, clear boxes punctually and report defects, then maintain the cited custody/return discipline for keys, hour plates and bag. Rule 118 adds that the attendant may have stated additional mail-conveyance or packing work. Do not add a local SOP or software procedure unless separately verified.",
+			ExplanationHinglish: "Letter Box Attendant ka core flow: beat ke clearance timings jaano → box time par clear karo → damage/defect postmaster ko report karo → keys/hour plates/bag ki custody-return discipline follow karo. Attached town SO/BO ke mails carry karna ya packing Rule 118 mein additional duty ke form mein diya gaya hai. Local app ya live SOP ko source ke bina assume mat karo.",
+			LearningObjective:   "State the cited Rules 116–118 duties for clearance knowledge, punctual collection, defect reporting, custody discipline and additional work.",
+			KeyDefinitions:      "Beat: the attendant’s letter-box clearance area.\nChangeable hour plate: item cited in the outside-box clearance procedure.\nCustody discipline: return of cited keys, plates and bag after the last clearance.",
+			ExampleText:         "Practice distinction: spotting damage to a letter box is not merely an observation; cited Rule 116 requires it to be brought to the postmaster’s notice.",
+			ExamFocus:           "The uploaded Manual VI copy is source-declared. Do not treat its old wording, named software reference, or local procedure as independently verified current instruction.",
+			QuickRevision:       "Know timings → clear punctually → report defect → return keys/plates/bag → additional mail/packing work only as cited.",
+			TeachingAidLabel:    "Letter-box clearance sequence", TeachingAidText: "Before round: keys / hour plates / bag. During: clear punctually, notice defects. After last box: return without delay. Verify current operational tools separately.",
+			VerificationStatus: "source_declared", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-general-awareness-v1", TopicID: "p1-general-awareness",
+			OfficialExtract:        `Paper I, Part B — General Awareness / Knowledge: Indian Geography; Civics; General knowledge; Indian culture and freedom struggle; Ethics and morale study.`,
+			ExtractSourceReference: "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B", ExtractPageReference: "Syllabus page 13",
+			ExplanationEN:       "This is a syllabus outline rather than a postal manual. Study it as five compact domains: India’s physical and political geography; constitutional and civic basics; general awareness; culture and freedom struggle; and ethical judgement. Each future practice item must be tagged Practice Question, not PYQ, unless a real previous-paper source is independently verified.",
+			ExplanationHinglish: "General Awareness ko ek long random subject mat samjho. Is syllabus mein five buckets hain: Geography, Civics, General Knowledge, Culture/Freedom Struggle, aur Ethics/Morale. Daily revision mein ek bucket pick karo aur facts ko current affairs se separate rakho. Generated question ko kabhi PYQ nahi bolenge—sirf Practice Question.",
+			LearningObjective:   "Organise Part B General Awareness preparation into the five named syllabus domains without claiming an unverified question source.",
+			KeyDefinitions:      "Civics: civic and constitutional basics for the syllabus domain.\nEthics and morale study: judgement and values domain named by the syllabus.",
+			ExampleText:         "Practice plan: revise one domain per session and write a one-line distinction—for example, physical geography versus civic institutions.",
+			ExamFocus:           "The syllabus names the domains but does not provide a verified PYQ bank or current-affairs cutoff. Such material must retain its own source/date label.",
+			QuickRevision:       "GA five: Geography | Civics | GK | Culture & freedom struggle | Ethics & morale.",
+			TeachingAidLabel:    "Five-bucket revision wheel", TeachingAidText: "Rotate Geography → Civics → GK → Culture/Freedom Struggle → Ethics/Morale. Keep dated current affairs separately sourced.",
+			VerificationStatus: "syllabus_source_declared", ContentVersion: 1,
+		},
+		{
+			ID: "material-p1-basic-arithmetic-v1", TopicID: "p1-basic-arithmetic",
+			OfficialExtract:        `Paper I, Part B — Basic Arithmetic: BODMAS; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method.`,
+			ExtractSourceReference: "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B", ExtractPageReference: "Syllabus page 13",
+			ExplanationEN:       "This is a syllabus outline. Build arithmetic revision in a dependency order: BODMAS and unitary method first, then percentage and average, then profit/loss and simple interest, followed by time/work and time/distance. The Academy can publish labelled Practice Questions for these concepts, but it will not call them PYQs without evidence.",
+			ExplanationHinglish: "Arithmetic ke liye sequence follow karo: BODMAS aur Unitary Method se base banao; phir Percentage aur Average; uske baad Profit/Loss aur Simple Interest; last mein Time/Work aur Time/Distance. Formula ya answer ko PYQ tabhi bolenge jab real previous-paper source verify ho—warna Practice Question.",
+			LearningObjective:   "Use the stated Basic Arithmetic sequence to plan topic-wise practice without mislabelling generated questions as PYQs.",
+			KeyDefinitions:      "BODMAS: order-of-operations topic named by the syllabus.\nUnitary method: one-unit reasoning topic named by the syllabus.\nSimple interest: named arithmetic topic; any formula exercise is labelled practice unless a PYQ source is verified.",
+			ExampleText:         "Practice plan: before solving a percentage problem, identify the base quantity; before time/work, define the unit of work. This is a method cue, not a claimed PYQ.",
+			ExamFocus:           "The current record preserves the exact syllabus topics. It does not assert a question distribution beyond the syllabus’s Part B allocation.",
+			QuickRevision:       "Arithmetic sequence: BODMAS → Unitary → Percentage/Average → Profit/Loss/SI → Time/Work → Time/Distance.",
+			TeachingAidLabel:    "Arithmetic dependency ladder", TeachingAidText: "Foundation: BODMAS + Unitary. Middle: Percentage + Average. Application: Profit/Loss, SI, Time/Work, Time/Distance.",
+			VerificationStatus: "syllabus_source_declared", ContentVersion: 1,
+		},
 	}
 }
 
@@ -208,7 +411,7 @@ func syllabusTopics() []Topic {
 		{"p1-letterbox-peon", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Syllabus topic; exact current source section pending", "", "Duties of Letter Box Peon", "Duties of Letter Box peon", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 7},
 		{"p1-official-articles", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section III, Clauses 198–208", "PDF page 167 onwards", "Official Postal Articles", "Official postal articles", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 8},
 		{"p1-prohibited-articles", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section IV, Clauses 209–214", "PDF page 169 onwards", "Prohibited Postal Articles", "Prohibited postal articles", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 9},
-		{"p1-products-services", p1, "Part A — Basic Postal Knowledge", "", "India Post official products and services", "Current first-party service pages required", "", "Products and Services", "Mails, Banking and Remittances, Insurance, Stamps and Business", "Part A: 23 questions from Post Office Guide Part I", "awaiting_current_source", 10},
+		{"p1-products-services", p1, "Part A — Basic Postal Knowledge", "india-post-current-products", "India Post current products and services", "Current first-party India Post pages", "Reviewed 23 August 2026", "Products and Services", "Mails, Banking and Remittances, Insurance, Stamps and Business", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 10},
 		{"p1-definitions", p1, "Part A — Basic Postal Knowledge", "postal-manual-v", "Postal Manual Volume V", "Chapter I, Rules 1–57", "PDF page 6 onwards", "Definitions", "Definitions", "Part A: 7 questions from Postal Manual Volume V", "source_mapped", 11},
 		{"p1-general-awareness", p1, "Part B — General Awareness / Knowledge", "mts-pm-mg-syllabus", "Uploaded syllabus", "Paper I Part B", "Syllabus page 13", "General Awareness / Knowledge", "Indian Geography; Civics; General knowledge; Indian culture and freedom struggle; Ethics and morale study", "10 questions", "syllabus_only", 12},
 		{"p1-basic-arithmetic", p1, "Part B — Basic Arithmetic", "mts-pm-mg-syllabus", "Uploaded syllabus", "Paper I Part B", "Syllabus page 13", "Basic Arithmetic", "BODMAS; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method", "10 questions", "syllabus_only", 13},

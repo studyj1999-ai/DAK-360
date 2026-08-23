@@ -31,8 +31,8 @@ func TestSyllabusTopicsMapOnlyTheActiveMTSPostmanMailGuardPapers(t *testing.T) {
 
 func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	materials := studyMaterials()
-	if len(materials) != 5 {
-		t.Fatalf("expected five reviewed study material records, got %d", len(materials))
+	if len(materials) != len(syllabusTopics()) {
+		t.Fatalf("expected one study material record for every syllabus topic, got %d materials for %d topics", len(materials), len(syllabusTopics()))
 	}
 
 	material := materials[0]
@@ -50,12 +50,15 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	for _, item := range materials {
 		byTopic[item.TopicID] = item
 	}
-	for _, topicID := range []string{"p1-organisation", "p1-business-hours", "p1-postage-stamps", "p1-definitions", "p2-head-postman"} {
+	for _, topicID := range []string{"p1-organisation", "p1-business-hours", "p1-postage-stamps", "p1-posting-rules", "p1-address", "p1-boxes-bags", "p1-official-articles", "p1-prohibited-articles", "p1-products-services", "p1-definitions", "p1-general-awareness", "p1-basic-arithmetic", "p2-delivery-mails", "p2-head-postman", "p2-rms-mail-guard"} {
 		if byTopic[topicID].OfficialExtract == "" {
 			t.Errorf("expected a bounded official extract for %s", topicID)
 		}
 	}
 	if byTopic["p1-definitions"].VerificationStatus != "source_declared" || byTopic["p2-head-postman"].VerificationStatus != "source_declared" {
 		t.Fatal("expected user-provided manual extracts to retain source-declared status")
+	}
+	if byTopic["p1-letterbox-peon"].OfficialExtract == "" || byTopic["p1-letterbox-peon"].VerificationStatus != "source_declared" {
+		t.Fatal("expected the Letter Box Peon topic to retain a source-declared direct manual extract")
 	}
 }

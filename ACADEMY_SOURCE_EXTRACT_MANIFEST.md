@@ -64,3 +64,56 @@ The raw source file remains solely in the user-upload area outside the repositor
 | Verification status | `historical_source_verified` |
 | Content version | `1` |
 | Currency boundary | Current rate, fee, eligibility, product availability, or procedure must be obtained from the latest official India Post / Government record. |
+
+| Academy record | `material-p1-posting-rules-v1` |
+|---|---|
+| Syllabus topic | `p1-posting-rules` — Packing, Sealing, Posting and Affixing Postage Stamps |
+| Source reference | Post Office Guide Part I, selected Clauses 18–23 within mapped Clauses 15–25 |
+| Source status | `historical_source_verified`; no current cut-off, fee or service assertion |
+
+| Academy record | `material-p1-address-v1` |
+|---|---|
+| Syllabus topic | `p1-address` — Methods of Address |
+| Source reference | Post Office Guide Part I, Clause 26 |
+| Source status | `historical_source_verified`; live dispatch guidance requires current official confirmation |
+
+| Academy record | `material-p1-boxes-bags-v1` |
+|---|---|
+| Source reference | Post Office Guide Part I, Clauses 55–56 |
+| Source status | `historical_source_verified`; no current rent, deposit, availability, or procedure claim |
+
+| Academy record | `material-p1-official-articles-v1` |
+|---|---|
+| Source reference | Post Office Guide Part I, Clause 198 |
+| Source status | `historical_source_verified`; no current service-stamp or dispatch authorization claim |
+
+| Academy record | `material-p1-prohibited-articles-v1` |
+|---|---|
+| Source reference | Post Office Guide Part I, Clause 209 |
+| Source status | `historical_source_verified`; not a complete current dangerous-goods checklist |
+
+| Academy record | `material-p2-delivery-mails-v1` |
+|---|---|
+| Source reference | Post Office Guide Part I, selected Delivery Clauses 35–37 and 47 |
+| Source status | `historical_source_verified`; no current e-MO, ID, threshold, fee, or delivery-period assertion |
+
+| Academy record | `material-p2-rms-mail-guard-v1` |
+|---|---|
+| Source reference | Postal Manual Volume VII, Ninth Edition, India Code: Chapter I Rules 6 and 11; listed RMS work papers |
+| Source status | `historical_source_verified`; no current route, schedule, staffing, or operating-instruction assertion |
+
+| Academy record | `material-p1-products-services-v1` |
+|---|---|
+| Source reference | Current first-party India Post pages: Mail Products, Banking Services, PLI, and Business Services; reviewed 23 August 2026 |
+| Source status | `current_source_verified`; source pages report last review 12 August 2026 |
+| Currency boundary | The record names current category-level offerings only. Rates, thresholds, eligibility, conditions and availability must be rechecked on the linked official page at use time. |
+
+| Academy record | `material-p1-letterbox-peon-v1` |
+|---|---|
+| Source reference | Postal Manual Volume VI Part III, Rules 116–118 |
+| Source status | `source_declared`; user-provided copy with third-party distribution headers, so independent origin confirmation remains pending |
+
+| Academy record | `material-p1-general-awareness-v1`, `material-p1-basic-arithmetic-v1` |
+|---|---|
+| Source reference | Controlled transcription of the uploaded syllabus, Paper I Part B |
+| Source status | `syllabus_source_declared`; these records preserve the syllabus outline and coaching structure, not a postal-manual extract or PYQ source |
