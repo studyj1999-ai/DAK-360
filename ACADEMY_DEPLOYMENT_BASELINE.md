@@ -194,3 +194,11 @@ Both the Vercel Products and Services topic proxy and the Render backend topic r
 Commit `da44a29` added `note-p1-products-63-ippb-qr-card`, the dedicated first-party IPPB QR Card source record and `visual-p1-products-ippb-qr-card-access-flow`. The compact card and map preserve the page’s QR account-identity concept, OTP-plus-OVD validation, three-step access sequence, listed transaction categories, current availability boundary and loss/theft support route. They do not recast the QR Card as a remembered-PIN card, recurring mandate or transfer rail.
 
 The Vercel Products and Services proxy and Render topic endpoint were both polled until the QR Card note and visual identifiers appeared. A cache-busted learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. In the rendered chapter, the reader search confirmed ordered card **63** and the source-bound **“IPPB QR Card: scan, validate identity, then complete the transaction”** access-flow map.
+
+## IPPB AePS: Aadhaar-Linked Biometric Business Correspondent Banking
+
+> **Released and checked:** 24 August 2026.
+
+Commit `9258dcb` added `note-p1-products-64-ippb-aeps`, the dedicated first-party IPPB AePS FAQ source record and `visual-p1-products-ippb-aeps-transaction-map`. The module separates Aadhaar-linked, biometric Business Correspondent banking from IPPB QR Card OTP/OVD access, BBPS collection and e-NACH mandates. It preserves the page-stated participating-bank, Aadhaar-linkage and biometric prerequisites; named service set; bank / primary-account selection boundaries; RRN record field; issuer-bank and NPCI limit boundary; and current charge, failure and dispute conditions.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the AePS note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **64** and the source-bound **“IPPB AePS: establish Aadhaar linkage, authenticate biometrically, then use the stated service”** transaction map.
