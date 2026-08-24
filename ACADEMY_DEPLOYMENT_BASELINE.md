@@ -258,3 +258,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `ff4f108` added `note-p1-products-71-ippb-celc-service`, the dedicated first-party IPPB CELC source record and `visual-p1-products-ippb-celc-service-map`. The module separates Aadhaar mobile-number update from child enrolment below five years, retaining the page-listed ₹75 including-tax update charge, nil child-enrolment charge, selected-Post-Office availability and assisted-service boundaries.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the CELC note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **71** and the source-bound **“IPPB CELC: choose Aadhaar mobile update or under-five child enrolment, then check the current assisted-service boundary”** map.
+
+## IPPB Merchant App: Current-Account Payment Acceptance
+
+> **Released and checked:** 24 August 2026.
+
+Commit `9e86930` added `note-p1-products-72-ippb-merchant-app`, the first-party IPPB Merchant source record and `visual-p1-products-ippb-merchant-app-flow`. The module preserves the Current Account / merchant-agreement condition, registered-mobile activation sequence, real-time linked-account settlement, Dashboard transaction-history and the narrow RRN/OTP void boundary.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Merchant App note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **72** and the source-bound **“IPPB Merchant App: register a current-account merchant, activate the app, then accept listed customer payments”** map.
