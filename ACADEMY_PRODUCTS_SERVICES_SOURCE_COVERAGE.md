@@ -165,6 +165,18 @@ The first-party **IPPB Missed Call Banking** page at `https://ippbonline.bank.in
 | Information services | The current page lists 9910223398 or 7799022509 for balance enquiry, and 9910285326 or 7799022708 for mini statement. The service scope is limited to those listed account-information outputs. |
 | Current boundary | Telephone numbers, linked-mobile status, call completion and service availability are current page fields; the learner card must direct a live check before action. |
 
+## 24 August 2026: IPPB Phone Banking Audit
+
+The first-party **IPPB Phone Banking** page at `https://ippbonline.bank.in/web/ippb/phone-banking1` is readable and supports a separate telephone-access module. It provides the current 155299 route, distinguishes IVR from agent-assisted handling and lists bounded account-information, query, statement and Doorstep Banking request functions.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Access route | The page directs a customer to call **155299** for Phone Banking. This is a phone-access route; it is distinct from registered-mobile SMS Banking, Missed Call Banking and Mobile Banking app access. |
+| Service model | Depending on the requested service, the page says Phone Banking may combine IVR (Interactive Voice Response) with teleoperator interaction. A requested transaction that cannot be completed through IVR is assisted by a dedicated Phone Banking Officer. |
+| Listed outcomes | The page lists account-related information, balance / transaction details, last five transactions, interest-rate queries, account-statement issuance, callback, product / service information, other banking queries and Doorstep Banking request booking. |
+| Availability and language statements | The page states 24×7 access to account information, 13 languages through IVR and eight languages through the agent-assisted channel. Number, language coverage, service availability and any live request condition remain direct current-page checks. |
+| Scope boundary | The source does not itself establish an unrestricted transfer, payment, app-activation or security-command channel. The Academy must not infer those powers from the listed information and assistance functions. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
