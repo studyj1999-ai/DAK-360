@@ -88,3 +88,9 @@ After a deployment wait, a fresh learner flow was opened again through **Academy
 Commit `b802d9b` added a separate, dated two-page Domestic Tariff source record, a core Letter/publication/Gyan Post rate note, and a responsive article-to-rate-band map. After the automatic deploy completed, both the Render Academy endpoint and the Vercel proxy returned `note-p1-products-41-domestic-tariff-core` and `visual-p1-products-domestic-tariff-map`. The reader-path visual verification is being completed through the normal Academy route; raw tariff PDF or binary assets remain absent.
 
 The final live learner route—**Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**—rendered the Domestic Tariff comparison map with its 12 August 2026 current-page boundary. It showed the Letter, Letter Card/Post Card, Book Post, Literature for the Blind, publication / Gyan Post and product-specific-addition distinctions without presenting unscoped additions as general rates. The milestone is live-verified for API payload and reader rendering.
+
+## Compact Mobile-First Reader
+
+Commit `d518f8c` compacted the Academy reader’s visual maps, note cards, source-boundary panels, official-text blocks and practice cards. The automatic public deployment reached the live DAK OS dashboard on 24 August 2026; the detailed Products and Services reader check is continuing through the standard learner route at mobile and desktop dimensions.
+
+The completed desktop learner route rendered the compact map headers, reduced-padding layer cards and smaller source-boundary panels for Products and Services. It also showed the released **India Post Parcel Last Mile** current-source map after the Domestic Tariff map. The CSS uses a single-column compact mobile base, two columns from the medium / landscape breakpoint, and three columns only on extra-wide desktop screens; dedicated phone-width inspection remains part of the responsive completion check.
