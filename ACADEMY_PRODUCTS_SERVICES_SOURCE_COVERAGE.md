@@ -177,6 +177,18 @@ The first-party **IPPB Phone Banking** page at `https://ippbonline.bank.in/web/i
 | Availability and language statements | The page states 24×7 access to account information, 13 languages through IVR and eight languages through the agent-assisted channel. Number, language coverage, service availability and any live request condition remain direct current-page checks. |
 | Scope boundary | The source does not itself establish an unrestricted transfer, payment, app-activation or security-command channel. The Academy must not infer those powers from the listed information and assistance functions. |
 
+## 24 August 2026: IPPB CELC Services Audit
+
+The first-party **IPPB Child Enrolment Lite Client (CELC) Services** page at `https://ippbonline.bank.in/web/ippb/celc-service` is readable and supports a bounded assisted-service module. IPPB presents CELC as a UIDAI-Registrar service using an Android-based application. The source has detailed panels for Aadhaar mobile-number update and child enrolment below five years; those panels are kept separate.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Service scope | The page lists child enrolment, Aadhaar mobile-number updation and Aadhaar search. The detailed Academy unit expands only the mobile-update and under-five child-enrolment panels, avoiding a broad claim about every Aadhaar service. |
+| Aadhaar mobile-number update | The page says citizens can add / update the Aadhaar mobile number through the UIDAI-developed CELC application. It lists a **₹75 charge including applicable taxes** and says the service is currently available at selected Post Offices only. |
+| Under-five enrolment | The panel applies to children below five years. It says fingerprint and iris are not captured, and describes photograph and demographic details plus biometric authentication of parents and the operator. Only Proof of Relationship (PoR) is stated as required. |
+| Assisted route and fee | The page directs the customer to a nearest Post Office or to contact the Postman / Gramin Dak Sevak. It lists nil service charge for child enrolment, but selected-office availability and process requirements remain direct current-page checks. |
+| Scope boundary | Do not treat CELC as a universal all-age demographic-update service, a bank-account-opening facility, or an unconditional nationwide doorstep promise. Availability, document handling, charges and service process require direct IPPB / UIDAI confirmation. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
