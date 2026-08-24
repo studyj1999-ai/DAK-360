@@ -170,3 +170,11 @@ The Vercel Products and Services API was polled until both the note and internat
 Commit `caaff00` added separate source-governed cards for **IPPB Direct Benefit Transfer** and **IPPB Bill Payments**, with `visual-p1-products-ippb-payment-routes`. The module keeps DBT’s Aadhaar-linked IPPB Savings Account benefit-credit route distinct from BBPS bill collection. It retains the current-page nature of billers, payment channels, limits, NPCI/biller override conditions, charges and doorstep availability.
 
 The Vercel topic API was polled until both note IDs and the payment-route map were deployed, while Render health remained healthy. A cache-busted public learner route was completed through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader visibly showed the DBT card, the BBPS bill-payment card and the visual decision map, each with its current-source boundary.
+
+## IPPB DoP Product Payment: Existing-Product Payment Route
+
+> **Released and checked:** 24 August 2026.
+
+Commit `5233c6f` added `note-p1-products-61-ippb-dop-product-payments`, its dedicated first-party IPPB source record and `visual-p1-products-ippb-dop-product-payments-route`. The compact card separates payment to active **SSA, PPF and RD** records and active **PLI/RPLI** policies from new-account opening, claims, withdrawal, balance viewing and closure. It preserves the page-stated record-identifier requirements, counter / doorstep / Mobile Banking route, PLI/RPLI standing-instruction feature, mobile-app exclusions and doorstep-charge boundary as current source fields.
+
+After GitHub authentication was restored, the queued IPPB DBT/BBPS documentation commit and this module were pushed to `main`; `HEAD` and `origin/main` both resolved to `5233c6f`. The Vercel `/api/v1/academy/topics/p1-products-services` proxy and Render topic endpoint were then polled until they both returned the new note and visual IDs. The real learner route was opened through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. In the rendered reader, the module appeared as ordered card **61** with its direct official source and the source-bound DoP Product Payment route map. No browser-side exception was captured on this clean learner path.
