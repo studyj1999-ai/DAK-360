@@ -1,5 +1,5 @@
 // =====================================================================
-// DAK OS — POSTAL EXAM KNOWLEDGE BANK
+// DAK 360 — POSTAL EXAM KNOWLEDGE BANK
 // Strict source-adherent study guide for MTS / Postman / Mail Guard / LDCE
 // Sources: PO Guide Part I, Postal Manual Vol II / V / VI Part III / VII
 // PYQ Sources: Telangana, West Bengal, Delhi, Maharashtra, Kerala, Odisha, AP 2025

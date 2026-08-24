@@ -92,7 +92,7 @@ export default function DakAssistant({ role, onXpEarn }: Props) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: `**Namaste! I am the DAK OS Postal Intelligence Engine & Exam Tutor** — your strict source-adherent AI assistant for India Post MTS, Postman, Mail Guard, PA/SA, IP, and PS Group B exams.
+      content: `**Namaste! I am the DAK 360 Postal Intelligence Engine & Exam Tutor** — your strict source-adherent AI assistant for India Post MTS, Postman, Mail Guard, PA/SA, IP, and PS Group B exams.
 
 **My Knowledge Base:**
 - PO Guide Part I (verified clause numbers)

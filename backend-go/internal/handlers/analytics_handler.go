@@ -1,4 +1,4 @@
-// Package handlers contains HTTP handlers for the DAK OS API analytics dashboard.
+// Package handlers contains HTTP handlers for the DAK 360 API analytics dashboard.
 // This handler provides aggregated API usage statistics for the admin panel,
 // including request counts, latency percentiles, error rates, top endpoints,
 // and hourly traffic patterns.

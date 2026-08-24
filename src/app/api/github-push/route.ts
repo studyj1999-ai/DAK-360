@@ -79,7 +79,7 @@ yarn-error.log*
 *.swp
 *.swo
 
-# OS
+# System files
 .DS_Store
 Thumbs.db
 
@@ -103,7 +103,7 @@ tool-results/
     // Step 4: Commit
     try {
       execSync(
-        `git commit -m "DAK OS v1.0 — Postal Intelligence & Learning Operating System by Shankar Jadhav" --allow-empty`,
+        `git commit -m "DAK 360 v1.0 — Postal Knowledge, Services & Learning by Shankar Jadhav" --allow-empty`,
         { cwd: projectDir, timeout: 30000 }
       );
     } catch (e) {
@@ -118,7 +118,7 @@ tool-results/
 
       // Create repo
       execSync(
-        `gh repo create ${repoName} ${visibilityFlag} --description "DAK OS — Postal Intelligence & Learning Operating System. The Digital Brain of India Post."`,
+        `gh repo create ${repoName} ${visibilityFlag} --description "DAK 360 — Postal Knowledge, Services & Learning. Postal Knowledge, Services & Learning."`,
         { timeout: 30000 }
       );
     } catch (e: any) {
@@ -199,7 +199,7 @@ tool-results/
 
     return NextResponse.json({
       success: true,
-      message: `Successfully pushed DAK OS to GitHub! Repository created as ${visibility} repo: ${username}/${repoName}`,
+      message: `Successfully pushed DAK 360 to GitHub! Repository created as ${visibility} repo: ${username}/${repoName}`,
       repoUrl: publicRepoUrl,
     });
   } catch (error: any) {

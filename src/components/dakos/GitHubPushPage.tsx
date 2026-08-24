@@ -118,7 +118,7 @@ export default function GitHubPushPage() {
             </h3>
             <div className="p-3 rounded-md bg-muted/30 border border-border text-xs space-y-1.5">
               <p>1. Go to <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener noreferrer" className="text-primary underline">github.com/settings/tokens/new</a></p>
-              <p>2. Note: type <code className="bg-muted px-1 rounded">DAK OS</code></p>
+              <p>2. Note: type <code className="bg-muted px-1 rounded">DAK 360</code></p>
               <p>3. Expiration: select <strong>30 days</strong></p>
               <p>4. Scopes: check <strong>✅ repo</strong> (all sub-items)</p>
               <p>5. Click <strong>Generate token</strong> → copy it</p>

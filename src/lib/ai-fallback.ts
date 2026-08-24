@@ -1,5 +1,5 @@
 /**
- * DAK OS — AI Provider Helper
+ * DAK 360 — AI Provider Helper
  * ------------------------------------------------------------------
  * Multi-layer AI fallback chain used across all chat / scoring routes.
  *
@@ -286,7 +286,7 @@ export async function callOpenRouter(
         Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
         "Content-Type": "application/json",
         "HTTP-Referer": "https://dak-os.vercel.app",
-        "X-Title": "DAK OS",
+        "X-Title": "DAK 360",
       },
       body: JSON.stringify({
         model: OPENROUTER_MODEL,

@@ -1,5 +1,5 @@
 /**
- * DAK OS — Real OTP Delivery Gateways
+ * DAK 360 — Real OTP Delivery Gateways
  *
  * Sends actual OTP via:
  * 1. Email — via Nodemailer (SMTP) to banjarasj18@gmail.com
@@ -41,13 +41,13 @@ export async function sendOTPEmail(otp: string, email: string): Promise<{ succes
     });
 
     const mailOptions = {
-      from: `"DAK OS Security" <${emailUser}>`,
+      from: `"DAK 360 Security" <${emailUser}>`,
       to: email,
-      subject: "DAK OS — Admin Login OTP",
+      subject: "DAK 360 — Admin Login OTP",
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px;">
           <div style="background: linear-gradient(135deg, #dc2626, #ea580c); padding: 20px; border-radius: 10px 10px 0 0;">
-            <h1 style="color: white; margin: 0; font-size: 22px;">DAK OS — 2FA Verification</h1>
+            <h1 style="color: white; margin: 0; font-size: 22px;">DAK 360 — 2FA Verification</h1>
           </div>
           <div style="background: #f9fafb; padding: 30px; border: 1px solid #e5e7eb; border-radius: 0 0 10px 10px;">
             <p style="color: #374151; font-size: 14px; margin-bottom: 20px;">
@@ -64,8 +64,8 @@ export async function sendOTPEmail(otp: string, email: string): Promise<{ succes
             </p>
             <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;">
             <p style="color: #9ca3af; font-size: 11px;">
-              DAK OS — Postal Intelligence & Learning Operating System<br>
-              The Digital Brain of India Post
+              DAK 360 — Postal Knowledge, Services & Learning<br>
+              Postal Knowledge, Services & Learning
             </p>
           </div>
         </div>
@@ -141,7 +141,7 @@ export async function deliverOTP(otp: string): Promise<DeliveryResult> {
   }
 
   // Log to server console as backup
-  console.log(`\n========== DAK OS 2FA OTP ==========`);
+  console.log(`\n========== DAK 360 2FA OTP ==========`);
   console.log(`OTP: ${otp}`);
   console.log(`Mobile: ${mobile}`);
   console.log(`Email: ${email}`);

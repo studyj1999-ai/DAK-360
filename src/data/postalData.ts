@@ -113,7 +113,7 @@ export const postalExams: PostalExam[] = [
               "MS Office (Word, Excel, PowerPoint)",
               "Internet & Email",
               "Computer Hardware Basics",
-              "Operating Systems",
+              "Postal Knowledge Platforms",
               "Networking Fundamentals",
             ],
           },

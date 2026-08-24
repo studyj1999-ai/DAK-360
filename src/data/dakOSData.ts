@@ -1,5 +1,5 @@
 /**
- * DAK OS — Postal Knowledge Universe
+ * DAK 360 — Postal Knowledge Universe
  * Comprehensive data store covering all India Post knowledge domains
  * Independent project by Shankar Jadhav
  */

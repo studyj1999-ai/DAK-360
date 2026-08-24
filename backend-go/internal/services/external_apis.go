@@ -34,7 +34,7 @@ func NewExternalAPIService() *ExternalAPIService {
 func (s *ExternalAPIService) LookupPincode(pincode string) (*models.PincodeResult, error) {
 	url := fmt.Sprintf("https://api.postalpincode.in/pincode/%s", pincode)
 
-	body, err := s.fetchWithUserAgent(url, "DAK-OS/1.0")
+	body, err := s.fetchWithUserAgent(url, "DAK 360/1.0")
 	if err != nil {
 		return nil, err
 	}
@@ -93,7 +93,7 @@ func (s *ExternalAPIService) LookupPincode(pincode string) (*models.PincodeResul
 func (s *ExternalAPIService) LookupPostOfficeByName(name string) (*models.PincodeResult, error) {
 	url := fmt.Sprintf("https://api.postalpincode.in/postoffice/%s", url.PathEscape(name))
 
-	body, err := s.fetchWithUserAgent(url, "DAK-OS/1.0")
+	body, err := s.fetchWithUserAgent(url, "DAK 360/1.0")
 	if err != nil {
 		return nil, err
 	}
@@ -250,7 +250,7 @@ func (s *ExternalAPIService) Geocode(query string) (*models.GeocodeResult, error
 		url.QueryEscape(query),
 	)
 
-	body, err := s.fetchWithUserAgent(url, "DAK-OS/1.0 (postal intelligence app)")
+	body, err := s.fetchWithUserAgent(url, "DAK 360/1.0 (postal intelligence app)")
 	if err != nil {
 		return nil, err
 	}

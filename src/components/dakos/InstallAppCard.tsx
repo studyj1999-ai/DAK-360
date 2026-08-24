@@ -68,7 +68,7 @@ export default function InstallAppCard() {
             <Check className="h-4 w-4 text-white" />
           </div>
           <div>
-            <div className="dak-row-title">DAK OS is installed</div>
+            <div className="dak-row-title">DAK 360 is installed</div>
             <div className="dak-row-desc">You're running it as an app, not a browser tab.</div>
           </div>
         </div>
@@ -84,13 +84,13 @@ export default function InstallAppCard() {
         </div>
         <div>
           <h3 className="dak-tile-title">Get the App</h3>
-          <p className="dak-tile-desc">Install DAK OS on your phone — works offline for static pages, opens like a real app, no app store needed.</p>
+          <p className="dak-tile-desc">Install DAK 360 on your phone — works offline for static pages, opens like a real app, no app store needed.</p>
         </div>
       </div>
 
       {deferredPrompt && (
         <Button className="w-full" onClick={install}>
-          <Download className="h-4 w-4 mr-2" /> Install DAK OS
+          <Download className="h-4 w-4 mr-2" /> Install DAK 360
         </Button>
       )}
 
@@ -100,7 +100,7 @@ export default function InstallAppCard() {
           <ol className="text-xs space-y-1.5 text-foreground/80">
             <li className="flex items-center gap-1.5"><Share className="h-3.5 w-3.5 flex-shrink-0" /> 1. Tap the Share button in Safari</li>
             <li>2. Scroll down and tap "Add to Home Screen"</li>
-            <li>3. Tap "Add" — DAK OS now opens like any other app</li>
+            <li>3. Tap "Add" — DAK 360 now opens like any other app</li>
           </ol>
         </div>
       )}

@@ -1,10 +1,10 @@
-# DAK OS Go Backend
+# DAK 360 Go Backend
 
-> **Postal Intelligence Operating System** — Go backend built with Gin, PostgreSQL (Supabase), and Clean Architecture.
+> **Postal Knowledge, Services & Learning** — Go backend built with Gin, PostgreSQL (Supabase), and Clean Architecture.
 
 ## Overview
 
-This is the Go backend for DAK OS, migrated from the original TypeScript/Next.js API routes. It follows enterprise-grade Go practices similar to those used by CEPT (Centre for Excellence in Postal Technology).
+This is the Go backend for DAK 360, migrated from the original TypeScript/Next.js API routes. It follows enterprise-grade Go practices similar to those used by CEPT (Centre for Excellence in Postal Technology).
 
 ## Tech Stack
 

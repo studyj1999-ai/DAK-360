@@ -35,4 +35,4 @@ The detailed notes will be supported only where diagrams make the operation easi
 
 ## Non-Negotiable Boundaries
 
-No raw PDF may be committed, hosted, or served from DAK OS. PDFs and pages are used only to extract bounded reviewable knowledge with source name, section or page reference, source status, and checked / effective date. Rate, interest, premium, benefit, amount, transaction limit, deadline, and eligibility condition must never be made timeless: it remains a dated current-detail record, with a direct source link for rechecking.
+No raw PDF may be committed, hosted, or served from DAK 360. PDFs and pages are used only to extract bounded reviewable knowledge with source name, section or page reference, source status, and checked / effective date. Rate, interest, premium, benefit, amount, transaction limit, deadline, and eligibility condition must never be made timeless: it remains a dated current-detail record, with a direct source link for rechecking.

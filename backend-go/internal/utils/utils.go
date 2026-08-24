@@ -1,5 +1,5 @@
 // Package utils provides shared utility functions for JWT, password hashing,
-// OTP generation, and string helpers used across the DAK OS backend.
+// OTP generation, and string helpers used across the DAK 360 backend.
 package utils
 
 import (
@@ -18,7 +18,7 @@ import (
 
 // ─── JWT ─────────────────────────────────────────────────────────────
 
-// JWTClaims defines the structure of a DAK OS JWT token.
+// JWTClaims defines the structure of a DAK 360 JWT token.
 type JWTClaims struct {
         UserID string          `json:"user_id"`
         Role   models.UserRole `json:"role"`

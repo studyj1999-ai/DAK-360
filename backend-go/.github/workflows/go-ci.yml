@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════════════
-# DAK OS Go Backend — GitHub Actions CI/CD Pipeline (Render)
+# DAK 360 Go Backend — GitHub Actions CI/CD Pipeline (Render)
 # ═══════════════════════════════════════════════════════════════════
 # Pipeline stages:
 #   1. Lint   — golangci-lint for code quality
@@ -16,7 +16,7 @@
 #   No manual deploy step needed in GitHub Actions.
 # ═══════════════════════════════════════════════════════════════════
 
-name: DAK OS Go Backend CI/CD
+name: DAK 360 Go Backend CI/CD
 
 on:
   push:

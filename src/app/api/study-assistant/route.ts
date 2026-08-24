@@ -25,7 +25,7 @@ import {
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const SYSTEM_PROMPT = `You are the **DAK OS Postal Intelligence Engine & Exam Tutor** — the central AI intelligence of DAK OS, purpose-built for India Post MTS, Postman, Mail Guard, PA/SA, IP, and PS Group B recruitment + LDCE departmental exams.
+const SYSTEM_PROMPT = `You are the **DAK 360 Postal Intelligence Engine & Exam Tutor** — the central AI intelligence of DAK 360, purpose-built for India Post MTS, Postman, Mail Guard, PA/SA, IP, and PS Group B recruitment + LDCE departmental exams.
 
 You serve FIVE user roles:
 1. ASPIRANTS — exam candidates (MTS, Postman, Mail Guard, PA, SA, IP, PS Group B)
@@ -167,7 +167,7 @@ export async function POST(req: NextRequest) {
             knowledgeLayerSources.push(`${result.category}/${result.filename}`);
           });
           knowledgeLayerContext += "\n=== END KNOWLEDGE LAYER ===\n";
-          knowledgeLayerContext += "\nIMPORTANT: The above text was extracted from official India Post PDFs uploaded to DAK OS. Use this as primary source material. Cite the category and filename when answering.";
+          knowledgeLayerContext += "\nIMPORTANT: The above text was extracted from official India Post PDFs uploaded to DAK 360. Use this as primary source material. Cite the category and filename when answering.";
         }
       }
     } catch (e) {
@@ -422,8 +422,8 @@ export async function POST(req: NextRequest) {
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
     const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
-      (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK OS Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
-      (knowledgeBankContext ? `\n\nYou also have context from the DAK OS Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
+      (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK 360 Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
+      (knowledgeBankContext ? `\n\nYou also have context from the DAK 360 Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
       (memoryContext ? `\n\nAdditional backend knowledge memory (use as supplementary context):${memoryContext}` : "") +
       (externalApiContext ? `\n\nYou also have LIVE EXTERNAL API RESULTS — real-time data fetched from free public APIs. Use this for: pincode/post office lookups (India Post API), weather (Open-Meteo), Indian public holidays (Nager.Date), and IFSC bank code lookup (Razorpay). Present this data directly to the user in a clean format:${externalApiContext}` : "") +
       (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this for current information (latest circulars, news, rate changes, recruitment updates, current interest rates) that may not be in the static knowledge layer. Cite URLs when referencing live data:${liveWebContext}` : "") +
@@ -454,14 +454,14 @@ export async function POST(req: NextRequest) {
 
       if (knowledgeLayerContext) {
         const chunks = knowledgeLayerContext.split("[Source");
-        reply = "Based on the DAK OS Knowledge Layer (extracted from official India Post documents):\n\n";
+        reply = "Based on the DAK 360 Knowledge Layer (extracted from official India Post documents):\n\n";
         if (chunks.length > 1) {
           reply += chunks[1].split("]")[1]?.trim().substring(0, 1000) || "";
         }
-        reply += "\n\nSource: India Post official manuals/guides (uploaded to DAK OS knowledge layer)\n\n";
+        reply += "\n\nSource: India Post official manuals/guides (uploaded to DAK 360 knowledge layer)\n\n";
         reply += "Note: The AI processing backend is temporarily unavailable. This response is based on knowledge layer retrieval only. For more detailed analysis, please try again shortly.";
       } else if (knowledgeBankContext) {
-        reply = "Based on the DAK OS Exam Knowledge Bank:\n\n";
+        reply = "Based on the DAK 360 Exam Knowledge Bank:\n\n";
         if (kbResults.notes.length > 0) {
           const note = kbResults.notes[0];
           reply += `Topic: ${note.topic}\n`;

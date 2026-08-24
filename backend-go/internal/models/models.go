@@ -1,4 +1,4 @@
-// Package models defines all data structures used across the DAK OS backend.
+// Package models defines all data structures used across the DAK 360 backend.
 // These types represent database entities, API request/response shapes,
 // and internal data transfer objects.
 package models
@@ -7,7 +7,7 @@ import "time"
 
 // ─── User Roles ─────────────────────────────────────────────────────
 
-// UserRole represents the five user types in DAK OS.
+// UserRole represents the five user types in DAK 360.
 type UserRole string
 
 const (

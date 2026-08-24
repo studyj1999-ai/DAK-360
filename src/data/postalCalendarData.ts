@@ -1,5 +1,5 @@
 /**
- * DAK OS — Postal Calendar 2026
+ * DAK 360 — Postal Calendar 2026
  * India Post holiday calendar with RH, restricted holidays, and important dates
  */
 

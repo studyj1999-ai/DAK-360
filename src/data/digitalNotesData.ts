@@ -1,5 +1,5 @@
 /**
- * DAK OS — Digital Study Notes (Syllabus-Organized)
+ * DAK 360 — Digital Study Notes (Syllabus-Organized)
  * Extracted from official Postal Manuals and user-uploaded notes
  * 
  * Sources:

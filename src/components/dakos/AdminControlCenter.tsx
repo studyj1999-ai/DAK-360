@@ -238,7 +238,7 @@ function UsersTab() {
         <Card className="p-8 text-center">
           <Users className="h-8 w-8 mx-auto text-muted-foreground mb-2 opacity-50" />
           <p className="text-sm font-semibold">No registered users yet</p>
-          <p className="text-xs text-muted-foreground mt-1">Users will appear here when they register on DAK OS.</p>
+          <p className="text-xs text-muted-foreground mt-1">Users will appear here when they register on DAK 360.</p>
         </Card>
       ) : (
       <Card className="p-0 overflow-hidden">

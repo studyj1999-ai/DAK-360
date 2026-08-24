@@ -1,5 +1,5 @@
 /**
- * DAK OS — Exam Tutor Knowledge Base
+ * DAK 360 — Exam Tutor Knowledge Base
  *
  * Strict-source exam tutor data for MTS / Postman / Mail Guard / PA / SA / IP / PS Group B exams.
  *

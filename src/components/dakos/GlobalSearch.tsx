@@ -250,7 +250,7 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
               )}
               {!loading && query.length < 2 && (
                 <div className="p-8 text-center text-xs text-muted-foreground">
-                  Type at least 2 characters to search across all DAK OS content
+                  Type at least 2 characters to search across all DAK 360 content
                 </div>
               )}
               {!loading && query.length >= 2 && results.length === 0 && (

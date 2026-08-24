@@ -1,4 +1,4 @@
-// DAK OS service worker — intentionally minimal.
+// DAK 360 service worker — intentionally minimal.
 // Goal: let the app be "installed" and survive a flaky connection for static
 // assets. It deliberately does NOT cache API routes (/api/*) so circulars,
 // knowledge search, and AI responses are never served stale.

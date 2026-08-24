@@ -1,6 +1,6 @@
 # Academy Official Source Research
 
-> **Purpose:** Research foundation for the DAK OS Memory Brain and the visual coaching-book Academy. This is an inventory and design-research record; it does not store raw PDFs or reproduce unbounded manuals.
+> **Purpose:** Research foundation for the DAK 360 Memory Brain and the visual coaching-book Academy. This is an inventory and design-research record; it does not store raw PDFs or reproduce unbounded manuals.
 
 ## Current Official Organisation Findings
 
@@ -162,9 +162,9 @@ The official `speedpostparcel` URL exposes the India Post shell and a 12 August 
 
 ### Postal ABC presentation review — non-authoritative reference checked 24 August 2026
 
-Postal ABC’s public pages present postal-exam preparation by exam pathway (MTS, PA and Postman), pairing theory / notes with prior-question, quiz, mock and revision formats. Its public book store also separates theory and question-paper products. This is useful **only** as a presentation reference for DAK OS: an exam-first entry, a clear theory-versus-practice separation, compact unit progression and focused revision rhythm.
+Postal ABC’s public pages present postal-exam preparation by exam pathway (MTS, PA and Postman), pairing theory / notes with prior-question, quiz, mock and revision formats. Its public book store also separates theory and question-paper products. This is useful **only** as a presentation reference for DAK 360: an exam-first entry, a clear theory-versus-practice separation, compact unit progression and focused revision rhythm.
 
-It is **not** an official Department of Posts or Government factual source. No rate, eligibility, policy, rule, question, answer, historical claim or book content from Postal ABC is copied into Academy. DAK OS keeps the user-approved three Academy functions—Syllabus Copy, Study Material, and PYQ + Practice—and sources all factual study material independently from first-party documents and pages.
+It is **not** an official Department of Posts or Government factual source. No rate, eligibility, policy, rule, question, answer, historical claim or book content from Postal ABC is copied into Academy. DAK 360 keeps the user-approved three Academy functions—Syllabus Copy, Study Material, and PYQ + Practice—and sources all factual study material independently from first-party documents and pages.
 
 ### Department of Posts organisation hierarchy — first-party page checked 24 August 2026
 
@@ -193,7 +193,7 @@ The current [India Post Philately page](https://www.indiapost.gov.in/featuredser
 
 The page links to the Philately Website, but the retrieved overview does **not** publish a current price list, stock position, account condition, ordering process or stamp-validity table. Academy use is therefore limited to the source-bounded prepayment-value versus collectible-value concept and the official onward link; no unshown customer-transaction term is added.
 
-## Existing DAK OS Presentation Reference — Not an Academy Source
+## Existing DAK 360 Presentation Reference — Not an Academy Source
 
 The existing frontend `productsData.ts` is a useful **coaching-book presentation reference**. It models each scheme with a long overview, eligibility, documents, rate / amount, tenure, benefits / closure process, FAQs, official references and a last-updated field. This is the detailed, scheme-by-scheme learner structure requested for the Academy.
 
@@ -379,9 +379,9 @@ The user-supplied functional-units tree matches the image published on the curre
 
 ## Study-Book Design Findings
 
-Public postal-exam study sources consistently organise material by **Paper → source book → topic**, then use short notes and question practice. They are useful for observing learner expectations, but their text and claims are not official Academy source text. The DAK OS version will add the missing value: source status, full bounded textbook extracts, connected architecture diagrams, process flows, and source-linked practice.
+Public postal-exam study sources consistently organise material by **Paper → source book → topic**, then use short notes and question practice. They are useful for observing learner expectations, but their text and claims are not official Academy source text. The DAK 360 version will add the missing value: source status, full bounded textbook extracts, connected architecture diagrams, process flows, and source-linked practice.
 
-| Learner need | DAK OS coaching-book response |
+| Learner need | DAK 360 coaching-book response |
 |---|---|
 | Raw manuals are difficult to navigate | A chapter begins with the exact syllabus topic and a visual map of where it sits in the Department. |
 | Structure is hard to imagine | Use deterministic hierarchy diagrams for Department, Postal, RMS, Circle, Division, HO, SO, and BO relationships. |

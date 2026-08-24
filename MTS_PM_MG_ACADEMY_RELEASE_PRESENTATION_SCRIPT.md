@@ -12,13 +12,13 @@
 
 **On screen**
 
-> **DAK OS Academy**  
+> **DAK 360 Academy**
 > **MTS / Postman / Mail Guard**  
 > *A source-traceable, exam-first learning system*
 
 **Speaker script**
 
-“Today I am presenting the completed DAK OS Academy release for the MTS, Postman, and Mail Guard examination journey. The objective was not to create another large content library. The objective was to build one focused, trustworthy study path that starts with the syllabus, preserves source boundaries, and helps a learner move from Paper to Book or Volume, then to a chapter reader and practice.”
+“Today I am presenting the completed DAK 360 Academy release for the MTS, Postman, and Mail Guard examination journey. The objective was not to create another large content library. The objective was to build one focused, trustworthy study path that starts with the syllabus, preserves source boundaries, and helps a learner move from Paper to Book or Volume, then to a chapter reader and practice.”
 
 ---
 
@@ -218,7 +218,7 @@
 
 **On screen**
 
-> **DAK OS Academy is now live.**  
+> **DAK 360 Academy is now live.**
 > *Study from the syllabus. Learn from the source. Practise with clarity.*
 
 **Speaker script**

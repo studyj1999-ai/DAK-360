@@ -1078,7 +1078,7 @@ export default function CalculusLab({ onNavigate }: { onNavigate?: (s: string) =
       <div className="bg-navy-900 text-paper-white py-2 px-4 flex items-center justify-between text-xs">
         <div className="flex items-center gap-2">
           <Spline className="h-3.5 w-3.5 text-derivative-orange" />
-          <span className="font-semibold tracking-wide">DAK OS · Calculus Lab</span>
+          <span className="font-semibold tracking-wide">DAK 360 · Calculus Lab</span>
           <Badge variant="outline" className="text-[9px] border-paper-white/30 text-paper-white/70">Mathematics · Visualized</Badge>
         </div>
         {onNavigate && (
@@ -1086,7 +1086,7 @@ export default function CalculusLab({ onNavigate }: { onNavigate?: (s: string) =
             onClick={() => onNavigate("dashboard")}
             className="text-paper-white/70 hover:text-paper-white transition-colors"
           >
-            ← Back to DAK OS
+            ← Back to DAK 360
           </button>
         )}
       </div>
@@ -1136,7 +1136,7 @@ export default function CalculusLab({ onNavigate }: { onNavigate?: (s: string) =
       </main>
 
       <footer className="bg-navy-900 text-paper-white/60 py-6 px-6 text-center text-xs">
-        DAK OS · Calculus Lab — rigorous, beautiful, intuitive, exam-ready
+        DAK 360 · Calculus Lab — rigorous, beautiful, intuitive, exam-ready
       </footer>
     </div>
   );

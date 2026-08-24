@@ -1,5 +1,5 @@
 /**
- * DAK OS — Products & Services Hub Data Store
+ * DAK 360 — Products & Services Hub Data Store
  * 11 product categories: Savings A/c, RD, TD, MIS, SCSS, NSC, KVP, SSA, PLI, RPLI, IPPB, Postal Services
  * Each with: overview, eligibility, documents, interest rates, claim process, FAQs, official references
  * Plus: historical interest rates (2015-2026) for Financial Intelligence

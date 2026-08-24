@@ -54,7 +54,7 @@ func (h *HealthHandler) Health(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{
 		"status":    status,
-		"service":   "DAK OS Go Backend",
+		"service":   "DAK 360 Go Backend",
 		"version":   "1.0.0",
 		"timestamp": time.Now().UTC().Format(time.RFC3339),
 		"database":  dbStatus,
@@ -333,7 +333,7 @@ func (h *ChatHandler) Chat(c *gin.Context) {
 			if len(capped) > 1000 {
 				capped = capped[:1000]
 			}
-			reply = "Based on the DAK OS Knowledge Layer:\n\n" + capped
+			reply = "Based on the DAK 360 Knowledge Layer:\n\n" + capped
 		} else {
 			reply = "I'm ready to help with postal exam preparation, rules, and procedures. Ask me about postal manuals, PYQs, savings schemes, or Speed Post tariffs."
 		}
@@ -459,7 +459,7 @@ func (h *ChatHandler) saveChatHistory(req models.ChatRequest, reply, actionType,
 func buildSystemPrompt(role models.UserRole, knowledgeCtx, externalAPICtx, webCtx string) string {
 	var b strings.Builder
 
-	b.WriteString(`You are DAK OS - the Postal Intelligence Engine for India Post. You serve five user roles: ASPIRANT (exam candidates), EMPLOYEE (postal staff), TRAINER (faculty), ADMINISTRATOR (governance), and KNOWLEDGE_MANAGER (content curators).
+	b.WriteString(`You are DAK 360 - the Postal Intelligence Engine for India Post. You serve five user roles: ASPIRANT (exam candidates), EMPLOYEE (postal staff), TRAINER (faculty), ADMINISTRATOR (governance), and KNOWLEDGE_MANAGER (content curators).
 
 Your knowledge covers:
 - PO Guide Part I & II, Postal Manuals Vol II/V/VI Part III/VII
@@ -555,7 +555,7 @@ func deliverOTPEmail(cfg *config.Config, otp string, logger *zap.Logger) {
 	}
 	// Production implementation with net/smtp:
 	//   auth := smtp.PlainAuth("", cfg.EmailUser, cfg.EmailAppPassword, "smtp.gmail.com")
-	//   msg := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: DAK OS OTP\r\n\r\nYour OTP: %s", cfg.EmailUser, cfg.AdminEmail, otp)
+	//   msg := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: DAK 360 OTP\r\n\r\nYour OTP: %s", cfg.EmailUser, cfg.AdminEmail, otp)
 	//   err := smtp.SendMail("smtp.gmail.com:587", auth, cfg.EmailUser, []string{cfg.AdminEmail}, []byte(msg))
 	//   if err != nil { logger.Warn("Email OTP delivery failed", zap.Error(err)) }
 	//

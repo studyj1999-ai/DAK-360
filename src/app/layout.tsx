@@ -24,11 +24,11 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "DAK OS — Postal Intelligence & Learning Operating System",
+  title: "DAK 360 — Postal Knowledge, Services & Learning",
   description:
-    "The Digital Brain of India Post. Unified platform for postal aspirants, employees, trainers, administrators, and knowledge managers. AI-powered knowledge engine, exam intelligence, learning suite, circular intelligence, analytics, calculators, and knowledge graph.",
+    "Postal Knowledge, Services & Learning. Unified platform for postal aspirants, employees, trainers, administrators, and knowledge managers. AI-powered knowledge engine, exam intelligence, learning suite, circular intelligence, analytics, calculators, and knowledge graph.",
   keywords: [
-    "DAK OS",
+    "DAK 360",
     "India Post",
     "Postal Intelligence",
     "Postal Exam",

@@ -1,5 +1,5 @@
 /**
- * DAK OS — Secure Auth Utilities
+ * DAK 360 — Secure Auth Utilities
  *
  * End-to-end encrypted admin authentication:
  * 1. Password is NEVER stored in plaintext — only SHA-256 hash

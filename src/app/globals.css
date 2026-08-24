@@ -169,7 +169,7 @@
   background: oklch(0.55 0.18 27 / 0.7);
 }
 
-/* DAK OS Tab System — modern pill design replacing horizontal scroll */
+/* DAK 360 Tab System — modern pill design replacing horizontal scroll */
 .dak-tabs {
   display: flex;
   align-items: center;
@@ -217,7 +217,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   DAK OS FUTURISTIC DESIGN SYSTEM — v2.0
+   DAK 360 FUTURISTIC DESIGN SYSTEM — v2.0
    Glassmorphism · Glow · Animated gradients · Micro-interactions
    ═══════════════════════════════════════════════════════════ */
 

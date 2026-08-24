@@ -1,5 +1,5 @@
-// Package services contains business logic for all DAK OS features.
-// This file implements the 3-layer AI fallback chain — the heart of DAK OS.
+// Package services contains business logic for all DAK 360 features.
+// This file implements the 3-layer AI fallback chain — the heart of DAK 360.
 package services
 
 import (
@@ -166,7 +166,7 @@ func (s *AIService) callOpenRouter(messages []ChatMessage, opts *ChatOptions) st
         req.Header.Set("Authorization", "Bearer "+s.cfg.OpenRouterAPIKey)
         req.Header.Set("Content-Type", "application/json")
         req.Header.Set("HTTP-Referer", "https://dak-os.vercel.app")
-        req.Header.Set("X-Title", "DAK OS")
+        req.Header.Set("X-Title", "DAK 360")
 
         resp, err := s.client.Do(req)
         if err != nil {

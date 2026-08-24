@@ -1,5 +1,5 @@
 /**
- * DAK OS — India Post Tariff Data
+ * DAK 360 — India Post Tariff Data
  * Real rates from India Post official tariff (w.e.f. 01.10.2020 + updates)
  * Source: indiapost.gov.in + official tariff sheets
  *

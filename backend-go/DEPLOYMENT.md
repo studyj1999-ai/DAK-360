@@ -1,7 +1,7 @@
 # ═══════════════════════════════════════════════════════════════════
-# DAK OS — Complete Free Deployment Guide (Render + Supabase + Vercel)
+# DAK 360 — Complete Free Deployment Guide (Render + Supabase + Vercel)
 # ═══════════════════════════════════════════════════════════════════
-# Deploy the ENTIRE DAK OS stack for $0/month:
+# Deploy the ENTIRE DAK 360 stack for $0/month:
 #
 #   Frontend  → Vercel (free — Next.js PWA)
 #   Backend   → Render (free — Go Docker container)
@@ -65,7 +65,7 @@
 
 1. Go to https://render.com and sign up (free, no credit card)
 2. Click "New +" → "Web Service"
-3. Connect your GitHub account → select the `studyj1999-ai/DAK-OS` repository
+3. Connect your GitHub account → select the `studyj1999-ai/DAK 360` repository
 4. Render will detect the `render.yaml` file in `backend-go/` — confirm the configuration
 5. Or manually configure:
    - **Name**: `dak-os-backend`
@@ -180,7 +180,7 @@ Set a Vercel environment variable:
 ```bash
 # 1. Backend health
 curl https://dak-os-backend.onrender.com/api/v1/health
-# Expected: {"status":"healthy","service":"DAK OS Go Backend",...}
+# Expected: {"status":"healthy","service":"DAK 360 Go Backend",...}
 
 # 2. Frontend loads
 open https://dak-os.vercel.app

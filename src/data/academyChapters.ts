@@ -1,5 +1,5 @@
 /**
- * DAK OS — Digital Postal Academy Educational Chapters
+ * DAK 360 — Digital Postal Academy Educational Chapters
  *
  * Educational content derived from:
  *   - Post Office Guide Part I (PO Guide Part I)

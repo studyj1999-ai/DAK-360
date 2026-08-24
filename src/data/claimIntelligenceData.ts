@@ -1,5 +1,5 @@
 /**
- * DAK OS — Claim Intelligence Data Store
+ * DAK 360 — Claim Intelligence Data Store
  * Claim procedures for 8 product types: PLI, RPLI, NSC, KVP, SB, RD, TD, MIS
  * Each product has 4 claim types: Maturity, Death, Premature Closure, Surrender (insurance only)
  */

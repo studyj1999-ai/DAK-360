@@ -1,4 +1,4 @@
-// Package knowledge is the DAK OS neural brain.
+// Package knowledge is the DAK 360 neural brain.
 // All postal knowledge lives here — one store, consumed by Academy, Mock Test, and DAK AI.
 // Data extracted from: PO Guide Part I, Vol II, Vol V, Vol VI Part III, Vol VII.
 package knowledge

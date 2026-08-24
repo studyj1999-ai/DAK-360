@@ -1,4 +1,4 @@
-// Package main is the entry point for the DAK OS Go backend.
+// Package main is the entry point for the DAK 360 Go backend.
 // It initializes configuration, knowledge brain, database, routes, and
 // starts the HTTP server with graceful shutdown support.
 package main
@@ -23,9 +23,9 @@ import (
 	"go.uber.org/zap"
 )
 
-// @title           DAK OS Go Backend API
+// @title           DAK 360 Go Backend API
 // @version         1.0.0
-// @description     Postal Intelligence Operating System — Go backend
+// @description     Postal Knowledge, Services & Learning — Go backend
 // @host            localhost:8080
 // @BasePath        /api/v1
 func main() {
@@ -44,7 +44,7 @@ func main() {
 	defer logger.Sync()
 
 	logger.Info("╔══════════════════════════════════════════════════════╗")
-	logger.Info("║  DAK OS Go Backend — Postal Intelligence OS          ║")
+	logger.Info("║  DAK 360 Go Backend — Postal Knowledge & Learning          ║")
 	logger.Info("║  Built with Gin + PostgreSQL + Clean Architecture    ║")
 	logger.Info("╚══════════════════════════════════════════════════════╝")
 

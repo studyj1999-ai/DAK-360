@@ -1,7 +1,7 @@
 {
-  "name": "DAK OS — Postal Intelligence & Learning Operating System",
-  "short_name": "DAK OS",
-  "description": "The Digital Brain of India Post — exam prep, knowledge engine, circulars, and PLI/RPLI tools in one app.",
+  "name": "DAK 360 — Postal Knowledge, Services & Learning",
+  "short_name": "DAK 360",
+  "description": "Postal Knowledge, Services & Learning — exam prep, knowledge engine, circulars, and PLI/RPLI tools in one app.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

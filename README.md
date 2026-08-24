@@ -1,6 +1,6 @@
-# DAK OS — Postal Intelligence & Learning Operating System
+# DAK 360 — Postal Knowledge, Services & Learning
 
-### The Digital Brain of India Post
+### Postal Knowledge, Services & Learning
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
 [![Go](https://img.shields.io/badge/Go-1.22-00ADD8?logo=go)](https://go.dev/)
@@ -16,9 +16,9 @@
 
 ## Overview
 
-**DAK OS** is a complete Postal Intelligence Operating System built for India Post employees, aspirants, trainers, and administrators. It transforms scattered postal knowledge into searchable, explainable, intelligent digital infrastructure — with a production-deployed Go backend, PostgreSQL database, and Next.js frontend, all running for **$0/month**.
+**DAK 360** is a complete Postal Knowledge, Services & Learning built for India Post employees, aspirants, trainers, and administrators. It transforms scattered postal knowledge into searchable, explainable, intelligent digital infrastructure — with a production-deployed Go backend, PostgreSQL database, and Next.js frontend, all running for **$0/month**.
 
-This is **not** an exam website. This is **not** a PDF repository. This is a complete operating system for postal knowledge.
+This is **not** an exam website. This is **not** a PDF repository. This is a complete postal knowledge platform for postal knowledge.
 
 ### Developer
 
@@ -143,7 +143,7 @@ All endpoints are accessible from the frontend at `dak-os.vercel.app/api/v1/*` v
 ## Project Structure
 
 ```
-DAK-OS/
+DAK 360/
 ├── backend-go/                        # Go backend (Gin + PostgreSQL)
 │   ├── cmd/server/main.go             # Entry point with graceful shutdown
 │   ├── internal/
@@ -166,7 +166,7 @@ DAK-OS/
 │
 ├── src/                               # Next.js 16 frontend
 │   ├── app/
-│   │   ├── layout.tsx                 # Root layout (DAK OS metadata, PWA)
+│   │   ├── layout.tsx                 # Root layout (DAK 360 metadata, PWA)
 │   │   ├── page.tsx                   # Main shell (role-based nav, XP, streak)
 │   │   ├── globals.css                # India Post red-orange theme
 │   │   └── api/                       # Next.js API routes (legacy + proxy)
@@ -210,9 +210,9 @@ DAK-OS/
 
 ---
 
-## Docker's Role in DAK OS
+## Docker's Role in DAK 360
 
-Docker is **actively used** in DAK OS for the Go backend deployment on Render:
+Docker is **actively used** in DAK 360 for the Go backend deployment on Render:
 
 - **Multi-stage Dockerfile**: Builds from `golang:1.22-alpine` (compile stage) to `alpine:3.20` (runtime), producing a ~15MB final image — no build tools, no source code, just the compiled binary and CA certificates.
 - **Render Deployment**: Render's free tier natively supports Docker. Every push to `main` triggers Render to build the Docker image and deploy it as a web service on port 10000.
@@ -230,7 +230,7 @@ CMD ["/server"]
 
 ## Kubernetes: Future Consideration
 
-Kubernetes is **not currently used** in the DAK OS deployment. The current $0/month stack (Vercel + Render + Supabase) is sufficient for development and early production use. Kubernetes would become relevant in a future scaling phase:
+Kubernetes is **not currently used** in the DAK 360 deployment. The current $0/month stack (Vercel + Render + Supabase) is sufficient for development and early production use. Kubernetes would become relevant in a future scaling phase:
 
 - **When to adopt K8s**: When you need always-on backends (Render free tier auto-sleeps), horizontal auto-scaling, or multi-region deployment.
 - **The Docker image is already K8s-ready**: Since the Go backend is containerized with a multi-stage Dockerfile, creating Kubernetes manifests (Deployment, Service, Ingress) would be straightforward — no code changes needed.
@@ -313,13 +313,13 @@ This project is developed by **Shankar Jadhav** as an independent, ambitious pro
 
 All postal rules, manual references, circular numbers, and exam patterns cited in this platform are publicly available factual information from the Department of Posts, Government of India, used here for educational and exam-preparation purposes.
 
-DAK OS is not affiliated with, endorsed by, or officially connected to the Department of Posts, Government of India, or any of its subsidiaries.
+DAK 360 is not affiliated with, endorsed by, or officially connected to the Department of Posts, Government of India, or any of its subsidiaries.
 
 ---
 
 ## Author
 
-**Shankar Jadhav** — Developer & Architect, Creator of DAK OS
+**Shankar Jadhav** — Developer & Architect, Creator of DAK 360
 GitHub: [@studyj1999-ai](https://github.com/studyj1999-ai)
 
 ---

@@ -28,7 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 /* ─────────────────────────────────────────────────────────────────────
- * Five modes — the heart of DAK OS
+ * Five modes — the heart of DAK 360
  * ───────────────────────────────────────────────────────────────────── */
 
 type Mode = {
@@ -278,7 +278,7 @@ function FloatingParticles({ count = 18 }: { count?: number }) {
  * ───────────────────────────────────────────────────────────────────── */
 
 function StaggeredHeadline() {
-  const line1 = ["DAK", "OS,"];
+  const line1 = ["DAK", "360,"];
   const line2 = ["breathed", "into"];
   const line3 = ["being."];
 
@@ -424,7 +424,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <Badge variant="outline" className="mb-5 border-primary/30 text-primary bg-primary/5">
-              <Sparkles className="h-3 w-3 mr-1" /> Postal Intelligence OS · v1.0.0
+              <Sparkles className="h-3 w-3 mr-1" /> Postal Knowledge & Learning · v1.0.0
             </Badge>
           </motion.div>
 
@@ -437,7 +437,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
             className="text-lg md:text-xl leading-relaxed mb-8 max-w-md text-muted-foreground"
             style={{ lineHeight: 1.6 }}
           >
-            One intelligent operating system for India Post — Academy, Office, Business, Citizen, and DAK AI
+            One intelligent postal knowledge platform for India Post — Academy, Office, Business, Citizen, and DAK AI
             in one calm, considered interface. Built for the rigorous, the curious, and the exam-ready.
           </motion.p>
 
@@ -463,7 +463,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
                 onClick={onEnter}
                 className="rounded-full px-7 dak-gradient text-white border-0"
               >
-                Enter DAK OS
+                Enter DAK 360
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
             </motion.div>
@@ -603,7 +603,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
                 <textPath href="#bottomArc" startOffset="50%" textAnchor="middle">भारतीय डाक</textPath>
               </text>
 
-              {/* Center top: DAK OS label */}
+              {/* Center top: DAK 360 label */}
               <text
                 x="100"
                 y="82"
@@ -614,7 +614,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
                 letterSpacing="2"
                 fontFamily="Inter, system-ui, sans-serif"
               >
-                DAK OS
+                DAK 360
               </text>
 
               {/* Upper divider line */}
@@ -700,7 +700,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * Modes section — six pillars of DAK OS
+ * Modes section — six pillars of DAK 360
  * ───────────────────────────────────────────────────────────────────── */
 
 function ModesSection() {
@@ -720,7 +720,7 @@ function ModesSection() {
             <Sparkles className="h-3 w-3 mr-1" /> Six modes
           </Badge>
           <h2 className="text-4xl md:text-5xl mb-4 font-bold tracking-tight">
-            One OS, <span className="dak-text-gradient">six</span> ways in
+            One platform, <span className="dak-text-gradient">six</span> ways in
           </h2>
           <p className="max-w-xl mx-auto text-base leading-relaxed text-muted-foreground" style={{ lineHeight: 1.7 }}>
             Every mode is a complete workspace — not a tab, not a page, but a way of being with postal work.
@@ -1054,7 +1054,7 @@ function EnterCTA({ onEnter }: { onEnter: () => void }) {
             onClick={onEnter}
             className="rounded-full px-8 dak-gradient text-white dak-glow-primary"
           >
-            Enter DAK OS Dashboard
+            Enter DAK 360 Dashboard
             <ArrowRight className="h-4 w-4 ml-2" />
           </Button>
 
@@ -1126,7 +1126,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate?: (s: string) 
           <div className="w-7 h-7 rounded-full flex items-center justify-center dak-gradient dak-glow-primary">
             <Mail className="h-3.5 w-3.5 text-white" />
           </div>
-          <span className="font-semibold tracking-wide text-foreground">DAK OS · Postal Intelligence</span>
+          <span className="font-semibold tracking-wide text-foreground">DAK 360 · Postal Intelligence</span>
           <Badge variant="outline" className="ml-2 text-[9px] border-primary/30 text-primary hidden sm:inline-flex">
             v1.0.0
           </Badge>
@@ -1162,7 +1162,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate?: (s: string) 
         <div className="max-w-2xl mx-auto">
           <div className="text-lg mb-2 italic text-foreground">"Intelligence, sent with intention."</div>
           <div className="text-xs text-muted-foreground">
-            DAK OS · Postal Intelligence Operating System · Built by Shankar Jadhav · v1.0.0
+            DAK 360 · Postal Knowledge, Services & Learning · Built by Shankar Jadhav · v1.0.0
           </div>
           <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-muted-foreground">
             <Calendar className="h-3 w-3" />

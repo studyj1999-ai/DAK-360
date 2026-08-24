@@ -167,7 +167,7 @@ export default function Home() {
     calculus: "Calculus Lab",
     boutique: "Boutique India Post",
   };
-  const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK OS";
+  const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK 360";
 
   // ── Full-page sections render without the sidebar/header chrome ──
   const isFullScreen = activeSection === "calculus" || activeSection === "boutique" || activeSection === "landing";
@@ -205,10 +205,10 @@ export default function Home() {
             </div>
             <div className="text-left">
               <div className="text-sm font-extrabold tracking-tight">
-                DAK <span className="text-primary">OS</span>
+                DAK <span className="text-primary">360</span>
               </div>
               <div className="text-[8px] uppercase tracking-widest text-muted-foreground">
-                Postal Intelligence OS
+                Postal Knowledge & Learning
               </div>
             </div>
           </button>
@@ -275,7 +275,7 @@ export default function Home() {
           {/* Version watermark below Settings */}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
             <div className="text-[9px] text-muted-foreground uppercase tracking-widest">v1.0.0</div>
-            <div className="text-[9px] text-muted-foreground">DAK OS</div>
+            <div className="text-[9px] text-muted-foreground">DAK 360</div>
           </div>
         </div>
       </aside>

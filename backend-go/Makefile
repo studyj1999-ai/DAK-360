@@ -1,8 +1,8 @@
 # ═══════════════════════════════════════════════════════════════════
-# DAK OS Go Backend — Makefile
+# DAK 360 Go Backend — Makefile
 # ═══════════════════════════════════════════════════════════════════
 # Common development commands for building, testing, and deploying
-# the DAK OS Go backend.
+# the DAK 360 Go backend.
 #
 # Usage:
 #   make run          — Start the server locally

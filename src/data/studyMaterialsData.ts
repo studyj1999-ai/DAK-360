@@ -1,5 +1,5 @@
 /**
- * DAK OS — Study Materials Data Store
+ * DAK 360 — Study Materials Data Store
  * Extracted from user-uploaded notes (210 pages, 335K+ chars)
  * Covers: Postal Manual Vol VI Part III, PO Guide Part I, Savings Schemes, PLI/RPLI
  * Source: Compiled by PostalKatta — topic-wise notes for LDCE/LGO/IP/Postman/Mail Guard exams

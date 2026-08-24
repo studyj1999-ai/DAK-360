@@ -35,16 +35,15 @@ import { Button } from "@/components/ui/button";
 type SettingsTab = "about" | "developer_info" | "tech" | "credits" | "admin";
 
 interface SettingsProps {
-  onReplayIntro?: () => void;
   onNavigate?: (s: any) => void;
 }
 
-export default function SettingsPage({ onReplayIntro, onNavigate }: SettingsProps = {}) {
+export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   const [activeTab, setActiveTab] = useState<SettingsTab>("about");
   const [copied, setCopied] = useState(false);
 
   const tabs = [
-    { id: "about" as SettingsTab, label: "About DAK OS", icon: Info },
+    { id: "about" as SettingsTab, label: "About DAK 360", icon: Info },
     { id: "developer_info" as SettingsTab, label: "Developer", icon: User },
     { id: "tech" as SettingsTab, label: "Tech Stack", icon: Code },
     { id: "credits" as SettingsTab, label: "Credits & License", icon: Shield },
@@ -67,20 +66,6 @@ export default function SettingsPage({ onReplayIntro, onNavigate }: SettingsProp
           </p>
         </div>
       </header>
-
-      {/* Replay Cinematic Intro button — visible if callback provided */}
-      {onReplayIntro && (
-        <Card className="p-3 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/20 dark:to-orange-950/20 border-amber-200 dark:border-amber-900">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="font-semibold text-sm">Cinematic Intro</div>
-              <div className="text-[11px] text-muted-foreground">Replay the DAK OS launch animation (6 scenes, 7 seconds)</div>
-            </div>
-            <Button size="sm" variant="outline" onClick={onReplayIntro}>
-            </Button>
-          </div>
-        </Card>
-      )}
 
       {/* Tabs */}
       <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll">
@@ -135,8 +120,8 @@ function AboutTab() {
             <span className="text-white font-extrabold text-xl">DAK</span>
           </div>
           <div>
-            <h2 className="text-2xl font-bold">DAK OS</h2>
-            <p className="text-sm text-muted-foreground">Postal Intelligence & Learning Operating System</p>
+            <h2 className="text-2xl font-bold">DAK 360</h2>
+            <p className="text-sm text-muted-foreground">Postal Knowledge, Services & Learning</p>
             <div className="flex items-center gap-2 mt-2 flex-wrap">
               <Badge variant="outline" className="text-[10px]">v1.0.0 MVP</Badge>
               <Badge variant="outline" className="text-[10px]">
@@ -152,18 +137,18 @@ function AboutTab() {
 
       <Card className="p-5">
         <h3 className="font-bold text-sm flex items-center gap-2 mb-3">
-          <Info className="h-4 w-4 text-primary" /> What is DAK OS?
+          <Info className="h-4 w-4 text-primary" /> What is DAK 360?
         </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          <strong className="text-foreground">DAK OS</strong> is an enterprise-grade Postal Intelligence &
-          Learning Operating System that transforms India Post's scattered knowledge into searchable,
+          <strong className="text-foreground">DAK 360</strong> is an enterprise-grade Postal Intelligence &
+          Learning Postal Knowledge Platform that transforms India Post's scattered knowledge into searchable,
           explainable, intelligent digital infrastructure. The platform integrates AI-powered knowledge
           search, exam intelligence with question scoring, circular impact analysis, financial projection
           engines, customer advisory systems, and an institutional knowledge graph — serving aspirants,
           employees, trainers, and administrators across 18 postal circles nationwide.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mt-3">
-          Built with Next.js 16, Go 1.22 (Gin), TypeScript, PostgreSQL, and GLM-4 AI, DAK OS demonstrates product
+          Built with Next.js 16, Go 1.22 (Gin), TypeScript, PostgreSQL, and GLM-4 AI, DAK 360 demonstrates product
           thinking, system design, domain expertise, and full-stack engineering capability across a decoupled
           frontend-backend architecture with 45+ React components, 24 Go backend endpoints, 6 PostgreSQL tables,
           in-memory Neural Knowledge Brain, 3-layer AI fallback chain, and PWA installable as a native app.
@@ -243,7 +228,7 @@ function AboutTab() {
 
 function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: boolean) => void }) {
   const copyContact = () => {
-    navigator.clipboard.writeText("Shankar Jadhav — Developer of DAK OS");
+    navigator.clipboard.writeText("Shankar Jadhav — Developer of DAK 360");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -258,7 +243,7 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
           <h2 className="text-2xl font-bold">Shankar Jadhav</h2>
           <p className="text-sm text-muted-foreground mt-1">Developer & Architect</p>
           <Badge className="mt-3 dak-gradient text-white border-0">
-            <Sparkles className="h-3 w-3 mr-1" /> Creator of DAK OS
+            <Sparkles className="h-3 w-3 mr-1" /> Creator of DAK 360
           </Badge>
           <p className="text-xs text-muted-foreground mt-4 max-w-md leading-relaxed">
             An independent, ambitious project built to transform India Post's scattered knowledge into a unified,
@@ -286,7 +271,7 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
             <div>
               <div className="text-xs font-semibold">Vision</div>
               <div className="text-xs text-muted-foreground mt-0.5">
-                To build the digital brain of India Post — a platform where every postal employee, aspirant, and
+                To build the postal knowledge, services and learning platform — a platform where every postal employee, aspirant, and
                 administrator can find any rule, circular, or answer in seconds, with full source traceability.
               </div>
             </div>
@@ -297,7 +282,7 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
               <div className="text-xs font-semibold">Motivation</div>
               <div className="text-xs text-muted-foreground mt-0.5">
                 Postal employees spend hours searching manuals for rules. Aspirants lack quality, source-cited study
-                material. DAK OS solves both by making knowledge searchable, explainable, and intelligent.
+                material. DAK 360 solves both by making knowledge searchable, explainable, and intelligent.
               </div>
             </div>
           </div>
@@ -347,7 +332,7 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
           <div>
             <div className="text-xs font-semibold mb-1">A Note from the Developer</div>
             <p className="text-xs text-muted-foreground leading-relaxed italic">
-              "DAK OS is my ambitious attempt to bring modern AI-powered infrastructure to India Post's knowledge
+              "DAK 360 is my ambitious attempt to bring modern AI-powered infrastructure to India Post's knowledge
               ecosystem. Every line of code, every data model, every UI component was built with the belief that
               postal employees and aspirants deserve better tools. This is just the beginning."
             </p>
@@ -476,7 +461,7 @@ function CreditsTab() {
               <div className="font-bold text-sm">Shankar Jadhav</div>
               <div className="text-xs text-muted-foreground">Developer · Architect · Designer</div>
               <div className="text-[10px] text-muted-foreground mt-0.5">
-                Sole creator of DAK OS — concept, architecture, code, data, UI/UX
+                Sole creator of DAK 360 — concept, architecture, code, data, UI/UX
               </div>
             </div>
           </div>
@@ -488,7 +473,7 @@ function CreditsTab() {
           <BookOpen className="h-4 w-4 text-primary" /> Knowledge Sources
         </h3>
         <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-          DAK OS references the following official India Post publications for educational purposes. All content is
+          DAK 360 references the following official India Post publications for educational purposes. All content is
           publicly available from the Department of Posts:
         </p>
         <div className="space-y-1.5">
@@ -518,7 +503,7 @@ function CreditsTab() {
           <div className="p-3 rounded-md bg-muted/30 border border-border">
             <div className="text-xs font-semibold mb-1">Project Status</div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              DAK OS is an independent, personal project. It is not affiliated with, endorsed by, or officially
+              DAK 360 is an independent, personal project. It is not affiliated with, endorsed by, or officially
               connected to the Department of Posts, Government of India, or any of its subsidiaries.
             </p>
           </div>

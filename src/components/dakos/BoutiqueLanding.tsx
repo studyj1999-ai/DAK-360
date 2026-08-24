@@ -834,7 +834,7 @@ export default function BoutiqueLanding({ onNavigate }: { onNavigate?: (s: strin
               onClick={() => onNavigate("dashboard")}
               className="hover:opacity-70 transition-opacity text-muted-foreground"
             >
-              ← Back to DAK OS
+              ← Back to DAK 360
             </button>
           )}
         </div>
@@ -851,7 +851,7 @@ export default function BoutiqueLanding({ onNavigate }: { onNavigate?: (s: strin
         <div className="max-w-2xl mx-auto">
           <div className="text-lg mb-2 italic text-foreground">"Send as if it matters."</div>
           <div className="text-xs text-muted-foreground">
-            India Post · Boutique Experience · An imagined reimagining · DAK OS
+            India Post · Boutique Experience · An imagined reimagining · DAK 360
           </div>
         </div>
       </footer>

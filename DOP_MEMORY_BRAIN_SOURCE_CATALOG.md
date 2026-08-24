@@ -1,6 +1,6 @@
 # Department of Posts Memory Brain — Official Source Catalogue
 
-> **Catalogue purpose:** This is the governing source register for Academy and future DAK OS knowledge. It tells the system what may be read, how it may be used, and what must be verified before any text becomes a learner-facing fact. It is deliberately not a PDF archive.
+> **Catalogue purpose:** This is the governing source register for Academy and future DAK 360 knowledge. It tells the system what may be read, how it may be used, and what must be verified before any text becomes a learner-facing fact. It is deliberately not a PDF archive.
 
 ## Source Classes
 

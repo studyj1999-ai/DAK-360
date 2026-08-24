@@ -462,7 +462,7 @@ function GitHubSyncPanel() {
         <h3 className="font-bold text-sm">Push to GitHub</h3>
       </div>
       <p className="text-xs text-muted-foreground mb-3">
-        Push the current DAK OS codebase to your GitHub repository. Token is used once and immediately cleared.
+        Push the current DAK 360 codebase to your GitHub repository. Token is used once and immediately cleared.
       </p>
       <div className="space-y-3">
         <div>
@@ -970,7 +970,7 @@ function DeploymentLogsPanel() {
       if (mounted) {
         // If no API, show live server start time
         setLogs((prev) => prev.length > 0 ? prev : [
-          `[${new Date().toISOString()}] DAK OS server running on port 3000`,
+          `[${new Date().toISOString()}] DAK 360 server running on port 3000`,
           `[${new Date().toISOString()}] Developer Console — Deployment Logs panel opened`,
         ]);
         setLoading(false);
@@ -1213,7 +1213,7 @@ function FeatureBuilderPanel() {
         <h3 className="font-bold text-sm">Feature Builder (AI-Assisted)</h3>
       </div>
       <p className="text-xs text-muted-foreground mb-3">
-        Describe a feature you want to add to DAK OS. AI will generate a specification you can hand to a developer.
+        Describe a feature you want to add to DAK 360. AI will generate a specification you can hand to a developer.
       </p>
       <div className="space-y-3">
         <textarea

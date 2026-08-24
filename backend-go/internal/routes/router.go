@@ -1,5 +1,5 @@
 // Package routes sets up the Gin router with all API endpoints.
-// This is the single source of truth for all API routes in DAK OS.
+// This is the single source of truth for all API routes in DAK 360.
 package routes
 
 import (
@@ -120,7 +120,7 @@ func SetupRouter(
 	// Root route — service metadata.
 	router.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{
-			"name":    "DAK OS Go Backend",
+			"name":    "DAK 360 Go Backend",
 			"version": "1.0.0",
 			"status":  "running",
 			"docs":    "/api/v1/health",

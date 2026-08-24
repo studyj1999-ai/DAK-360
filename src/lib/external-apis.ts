@@ -1,5 +1,5 @@
 /**
- * DAK OS — Free External APIs Integration
+ * DAK 360 — Free External APIs Integration
  * ------------------------------------------------------------------
  * All APIs here are 100% FREE and require NO API KEY.
  * Used for real-time pincode lookup, weather, geocoding/maps, holidays.
@@ -51,7 +51,7 @@ export async function lookupPincode(pincode: string): Promise<PincodeResult> {
 
   try {
     const res = await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`, {
-      headers: { "User-Agent": "DAK-OS/1.0 (postal intelligence app)" },
+      headers: { "User-Agent": "DAK 360/1.0 (postal intelligence app)" },
       next: { revalidate: 86400 }, // cache 24h — post offices rarely change
     });
     if (!res.ok) {
@@ -98,7 +98,7 @@ export async function lookupPostOfficeByName(name: string): Promise<PincodeResul
   try {
     const res = await fetch(
       `https://api.postalpincode.in/postoffice/${encodeURIComponent(name.trim())}`,
-      { headers: { "User-Agent": "DAK-OS/1.0" }, next: { revalidate: 86400 } }
+      { headers: { "User-Agent": "DAK 360/1.0" }, next: { revalidate: 86400 } }
     );
     if (!res.ok) {
       return { message: `India Post API returned HTTP ${res.status}`, status: "error", postOffices: [] };
@@ -273,7 +273,7 @@ export async function geocode(query: string, limit = 1): Promise<GeocodeResult |
   try {
     const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query.trim())}&format=json&addressdetails=1&limit=${limit}&countrycodes=in`;
     const res = await fetch(url, {
-      headers: { "User-Agent": "DAK-OS/1.0 (postal intelligence app)" },
+      headers: { "User-Agent": "DAK 360/1.0 (postal intelligence app)" },
       next: { revalidate: 3600 },
     });
     if (!res.ok) return null;
@@ -301,7 +301,7 @@ export async function reverseGeocode(lat: number, lon: number): Promise<GeocodeR
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&addressdetails=1`;
     const res = await fetch(url, {
-      headers: { "User-Agent": "DAK-OS/1.0" },
+      headers: { "User-Agent": "DAK 360/1.0" },
       next: { revalidate: 3600 },
     });
     if (!res.ok) return null;

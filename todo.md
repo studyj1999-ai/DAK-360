@@ -14,7 +14,7 @@
 - [x] Remove only data/PDF files that have verified backend text equivalents and no remaining consumer imports.
 - [ ] Push the completed migration branch, retain the rollback branch, and provide deployment-safe merge instructions.
 - [x] Create a feature and data duplication inventory that identifies repeated Academy, PYQ, study-note, knowledge-search, calculator, and AI paths.
-- [x] Reduce DAK OS to a lean set of accurate user journeys, retaining only features with a clear owner, backend data source, source status, and user purpose.
+- [x] Reduce DAK 360 to a lean set of accurate user journeys, retaining only features with a clear owner, backend data source, source status, and user purpose.
 - [x] Consolidate retained knowledge into the Go text catalog and retire duplicated frontend data and UI paths only after the replacement is verified.
 - [x] Replace broad feature navigation with a focused frontend that exposes only the approved useful journeys.
 - [x] Define and implement one Go-based Memory Brain contract that owns all migrated frontend knowledge, provenance, verification state, version fields, relationships, and retrieval connections.
@@ -72,7 +72,7 @@
 - [ ] Rebuild Academy chapters as coaching-book modules with topic-appropriate visuals: hierarchy diagrams for organisation, process flows for procedures, comparison tables for commonly confused concepts, and only short Hinglish guidance where the official text and visual still need support.
 - [x] Research official Department of Posts organisation and RMS architecture sources plus effective postal/coaching study-book patterns, then use the findings to make the Academy clearer and more attractive than raw manual reading.
 - [x] Build and review a complete official Department of Posts source inventory and priority curriculum map before expanding Academy chapters, ingesting only bounded source-traceable text into the backend Memory Brain.
-- [x] Remove stale public homepage claims about document counts, PYQ counts, mock tests, AI fallbacks, current rates, and unverified feature coverage; replace them with accurate source-governed DAK OS information.
+- [x] Remove stale public homepage claims about document counts, PYQ counts, mock tests, AI fallbacks, current rates, and unverified feature coverage; replace them with accurate source-governed DAK 360 information.
 - [x] Replace the remaining stale homepage metric counters for document count, PYQ count, and AI layers with accurate source-governed platform indicators.
 - [x] Replace stale live-dashboard quick-action and ticker claims about PYQs, mock tests, rates, notifications, schemes, and service availability with accurate source-governed scope messages.
 - [x] Audit the current Academy organisation model against official Department of Posts and Army Postal Service sources; do not publish an incomplete wing structure or unsupported administrative relationship.
@@ -86,7 +86,7 @@
 - [ ] Rebuild Products and Services as a detailed, source-governed chapter with separately explained current India Post services, financial schemes, insurance/pension links, IPPB scope, article categories, booking journeys, and dated rates or conditions where an official source supports them.
 - [ ] Establish a reusable chapter-completeness contract: official source map, full syllabus coverage, explained sub-topics, relationship/process visuals where useful, source date/status, and practice labelled separately from PYQs.
 - [ ] Replace remaining standalone explanation and revision-style widgets with integrated coaching-book notes: official source text, clear explanation, and any necessary example together in the chapter body.
-- [ ] Audit existing DAK OS frontend scheme, policy, Business, Citizen, and Office presentation data as a non-authoritative coaching-book format reference; revalidate each reused current fact against a first-party dated source.
+- [ ] Audit existing DAK 360 frontend scheme, policy, Business, Citizen, and Office presentation data as a non-authoritative coaching-book format reference; revalidate each reused current fact against a first-party dated source.
 - [ ] Build source-governed visual subchapters for article booking, parcel booking, stamps/postage, and franking machines, with end-to-end process maps and detailed notes only after each current or historical source boundary is verified.
 - [ ] Include every relevant Products and Services, scheme, policy, article-booking, parcel, stamp, franking, banking, insurance, remittance, pension, IPPB, Business, Citizen, and Office topic in detailed Academy notes, with direct official-source links or references but no raw-PDF hosting.
 - [x] Add a source-governed chapter-subtopic model so one syllabus topic can contain ordered detailed notes for every scheme, rule, process, eligibility / age criterion, amount, benefit, example, and source boundary without reviving generic explanation widgets.
@@ -120,6 +120,11 @@
 - [x] Apply a clean stylish straight font only within Academy Study Material readers; retain the existing font system across Dashboard, Office, Business, Citizen, DAK AI and Settings.
 - [x] Repair the current Academy seed compilation failure introduced during the official-chart visual insertion before any release attempt.
 - [x] Fix the live Organisation reader’s official-chart image delivery so the approved 2025 and 2022 chart images render directly on Vercel instead of falling back to alternative text.
+- [x] Replace the former public product name with the confirmed DAK 360 brand across app text, page metadata and visual labels, while retaining working deployment URLs, repository name, database identifiers and backend API contracts.
+- [x] Complete a repository-wide tracked-file audit and replace safe former-brand / outdated platform-claim references with DAK 360 in source, README, documentation, deployment descriptions and GitHub-facing copy; keep only deployment-critical identifiers that cannot be safely renamed in this release.
+- [x] Compare DAK 360, Postal Hub, DAK Postal Nexus and DAK Connect for obvious web-name collision risk, recall and postal-platform fit before locking the public rebrand.
+- [x] Define and obtain approval for a DAK 360 public-brand direction before applying the approved rebrand in the app; retain the successful existing logo treatment and colour palette rather than creating a separate new mark.
+- [x] Preserve the current successful colour palette and visual layout during the public DAK 360 rebrand; remove the legacy launch-animation control and retain neutral, accessible interaction motion where useful.
 - [x] Convert the remaining long savings-scheme, IPPB and Domestic Money Order note bodies into the same labelled current-data card format before claiming Products and Services is fully reformatted.
 - [x] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
 - [ ] Retain unreadable / redirecting Business and product pages as official catalogue leads; do not expand Direct Post, Media Post, e-Post, e-Payment, current remotely managed franking or Speed Post Parcel into factual learner notes until their individual official text is readable.

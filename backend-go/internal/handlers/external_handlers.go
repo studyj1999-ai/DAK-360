@@ -302,10 +302,10 @@ func NewKnowledgeHandler(cfg *config.Config, db *sqlx.DB, logger *zap.Logger) *K
 	}
 }
 
-// Query searches the DAK OS knowledge layer for relevant postal documents.
+// Query searches the DAK 360 knowledge layer for relevant postal documents.
 //
 //	@Summary     Search knowledge layer
-//	@Description Search the DAK OS knowledge layer (RAG) for relevant postal documents
+//	@Description Search the DAK 360 knowledge layer (RAG) for relevant postal documents
 //	@Tags        knowledge
 //	@Accept      json
 //	@Produce     json
