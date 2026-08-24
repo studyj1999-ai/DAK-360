@@ -10,7 +10,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED?logo=docker)](https://www.docker.com/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-**Live**: [dak-os.vercel.app](https://dak-os.vercel.app) | **API**: [dak-os-backend.onrender.com](https://dak-os-backend.onrender.com)
+**Live**: [dak-360.vercel.app](https://dak-os.vercel.app) | **API**: [dak-360-backend.onrender.com](https://dak-360-backend.onrender.com)
 
 ---
 
