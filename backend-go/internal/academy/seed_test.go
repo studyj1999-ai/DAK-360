@@ -89,7 +89,7 @@ func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.
 			productsNotes = append(productsNotes, note)
 		}
 	}
-	if len(productsNotes) < 49 {
+	if len(productsNotes) < 50 {
 		t.Fatalf("expected detailed Products and Services notes, got %d", len(productsNotes))
 	}
 	seen := map[string]bool{}
@@ -102,7 +102,7 @@ func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.
 		}
 		seen[note.ID] = true
 	}
-	for _, expected := range []string{"note-p1-products-02-letter", "note-p1-products-08-speed-post", "note-p1-products-09-postage-franking", "note-p1-products-12-pli", "note-p1-products-13-rpli", "note-p1-products-14-social-security", "note-p1-products-15-ippb-doorstep", "note-p1-products-16-business-services", "note-p1-products-17-mis", "note-p1-products-18-scss", "note-p1-products-19-ppf", "note-p1-products-20-ssa", "note-p1-products-21-td", "note-p1-products-22-kvp", "note-p1-products-23-mssc", "note-p1-products-24-nsc", "note-p1-products-25-pmcares", "note-p1-products-26-savings-rates-q2-2026", "note-p1-products-27-parcel-retail", "note-p1-products-28-domestic-money-order", "note-p1-products-29-pli-suraksha", "note-p1-products-34-pli-bal-jeevan-bima", "note-p1-products-35-rpli-gram-suraksha", "note-p1-products-40-rpli-bal-jeevan-bima", "note-p1-products-41-domestic-tariff-core", "note-p1-products-42-parcel-last-mile", "note-p1-products-43-ippb-accounts", "note-p1-products-44-ippb-posa-linkage", "note-p1-products-45-ippb-remittance-rails", "note-p1-products-46-ippb-doorstep-services", "note-p1-products-47-pmsby", "note-p1-products-48-pmjjby", "note-p1-products-49-apy"} {
+	for _, expected := range []string{"note-p1-products-02-letter", "note-p1-products-08-speed-post", "note-p1-products-09-postage-franking", "note-p1-products-12-pli", "note-p1-products-13-rpli", "note-p1-products-14-social-security", "note-p1-products-15-ippb-doorstep", "note-p1-products-16-business-services", "note-p1-products-17-mis", "note-p1-products-18-scss", "note-p1-products-19-ppf", "note-p1-products-20-ssa", "note-p1-products-21-td", "note-p1-products-22-kvp", "note-p1-products-23-mssc", "note-p1-products-24-nsc", "note-p1-products-25-pmcares", "note-p1-products-26-savings-rates-q2-2026", "note-p1-products-27-parcel-retail", "note-p1-products-28-domestic-money-order", "note-p1-products-29-pli-suraksha", "note-p1-products-34-pli-bal-jeevan-bima", "note-p1-products-35-rpli-gram-suraksha", "note-p1-products-40-rpli-bal-jeevan-bima", "note-p1-products-41-domestic-tariff-core", "note-p1-products-42-parcel-last-mile", "note-p1-products-43-ippb-accounts", "note-p1-products-44-ippb-posa-linkage", "note-p1-products-45-ippb-remittance-rails", "note-p1-products-46-ippb-doorstep-services", "note-p1-products-47-pmsby", "note-p1-products-48-pmjjby", "note-p1-products-49-apy", "note-p1-products-50-philately"} {
 		if !seen[expected] {
 			t.Fatalf("expected detailed Products and Services note %s", expected)
 		}
@@ -174,7 +174,7 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 			t.Fatalf("expected APS-aware Organisation visual to include %q", expected)
 		}
 	}
-	for _, expected := range []string{"visual-p1-products-parcel-retail-flow", "visual-p1-products-money-order-flow", "visual-p1-products-pli-rpli-map", "visual-p1-products-domestic-tariff-map", "visual-p1-products-parcel-last-mile-flow", "visual-p1-products-ippb-posa-payment-map", "visual-p1-products-jansuraksha-map"} {
+	for _, expected := range []string{"visual-p1-products-parcel-retail-flow", "visual-p1-products-money-order-flow", "visual-p1-products-pli-rpli-map", "visual-p1-products-domestic-tariff-map", "visual-p1-products-parcel-last-mile-flow", "visual-p1-products-ippb-posa-payment-map", "visual-p1-products-jansuraksha-map", "visual-p1-products-philately-concept-map"} {
 		if !visualIDs[expected] {
 			t.Fatalf("expected detailed Products and Services visual %s", expected)
 		}

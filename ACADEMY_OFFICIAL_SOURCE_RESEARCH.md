@@ -174,6 +174,12 @@ The same page labels its organisation chart **“As on 01.01.2025”** and state
 
 > **Organisation-map rule:** The Academy may teach the verified management path—Ministry of Communications → Department of Posts → Postal Services Board / Directorate support → circles—using this source. Postal and RMS office paths, Base Circle / APS context and historical PO Guide terminology must remain separately labelled by their own source and date; no unsupported branch, cadre or obsolete label is inserted merely to fill a visual box.
 
+### Philately and Stamps — first-party overview checked 24 August 2026
+
+The current [India Post Philately page](https://www.indiapost.gov.in/featuredservices/philately), owned by the Department of Posts and last reviewed 12 August 2026, describes postage stamps as originating as a receipt denoting a specified value and a token of prepayment for postal service. It also presents philately as engagement with stamps’ historical, artistic and cultural significance, and says a collectible stamp’s intrinsic and actual value may differ greatly from its postal value.
+
+The page links to the Philately Website, but the retrieved overview does **not** publish a current price list, stock position, account condition, ordering process or stamp-validity table. Academy use is therefore limited to the source-bounded prepayment-value versus collectible-value concept and the official onward link; no unshown customer-transaction term is added.
+
 ## Existing DAK OS Presentation Reference — Not an Academy Source
 
 The existing frontend `productsData.ts` is a useful **coaching-book presentation reference**. It models each scheme with a long overview, eligibility, documents, rate / amount, tenure, benefits / closure process, FAQs, official references and a last-updated field. This is the detailed, scheme-by-scheme learner structure requested for the Academy.
