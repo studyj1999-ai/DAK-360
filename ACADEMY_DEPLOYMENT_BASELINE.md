@@ -282,3 +282,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `33874d6` added `note-p1-products-74-ippb-premium-savings-account`, the first-party IPPB Premium Savings Account source record and `visual-p1-products-ippb-premium-savings-account-map`. The module preserves the stated 10+ KYC entry condition, subscription and renewal charges, ₹2 lakh / linked-POSA relationship, listed premium benefits, rate boundaries and the 90-day non-payment downgrade / 180-day cooling-period lifecycle.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Premium Savings Account note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **74** and the source-bound **“IPPB Premium Savings Account: qualify, retain the ₹2 lakh / POSA boundary, then protect the renewal lifecycle”** map.
+
+## IPPB SHG Savings Account: Group-Only Services and Exclusions
+
+> **Released and checked:** 24 August 2026.
+
+Commit `55902a1` added `note-p1-products-75-ippb-shg-savings-account`, the first-party IPPB SHG Savings Account source record and `visual-p1-products-ippb-shg-savings-account-map`. The module preserves group-only eligibility, paperless Postman/GDS assistance, the ₹2 lakh end-of-day cap, zero-cost and quarterly-interest fields, and the explicit unavailable-service boundary rather than borrowing personal-account functions.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the SHG Savings Account note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **75** and the source-bound **“IPPB SHG Savings Account: keep the group-only account purpose, ₹2 lakh limit and unavailable-service boundary together”** map.
