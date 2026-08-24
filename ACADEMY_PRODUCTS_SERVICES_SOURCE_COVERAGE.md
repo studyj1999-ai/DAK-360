@@ -88,6 +88,17 @@ The first-party **IPPB e-NACH** page is readable and supports a separate recurri
 | Scheduled debit and cancellation | The accepting entity raises an ACH Debit request on the due date under the registered mandate. The page directs a customer to the Merchant / Corporate / Collection Agency for cancellation. |
 | Current charges | The page lists ₹50 + GST for NACH Mandate Registration and ₹100 + GST for a debit returned due to insufficient balance. These are dated page fields, not permanent fee promises. |
 
+## 24 August 2026: IPPB QR Card Audit
+
+The first-party **IPPB QR Card** page is readable and supports a separate account-access module. It describes a QR Card as a unique account-identity method, OTP authentication plus validation of one officially valid document (OVD), a stated three-step scan-to-transaction sequence, and a bounded set of listed transaction uses. It also gives a loss/theft support route.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Access and authentication | Teach the card as an OTP-and-OVD-validated QR access method. Do not recast it as a conventional remembered-PIN card, a NACH mandate, or a fund-transfer rail. |
+| Stated sequence | Retain the page sequence: scan the code, complete OTP verification and OVD validation, then complete the transaction. The exact OVD list remains a direct current-page check. |
+| Stated uses | Cash transactions, money transfer, bill payments and cashless shopping are page-listed uses; they do not establish unlimited or universal transaction availability. |
+| Availability and support | Instant issuance, IPPB-counter / IPPB-merchant acceptance, app/counter availability, protection after loss/theft and support channel are changing operational fields and remain source-bound. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
