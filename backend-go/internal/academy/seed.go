@@ -258,7 +258,7 @@ func topicVisualBlueprints() []TopicVisualBlueprint {
 }
 
 func organisationChapterNotes() []ChapterNote {
-	return []ChapterNote{
+	notes := []ChapterNote{
 		{ID: "note-p1-organisation-01-source-boundary", TopicID: "p1-organisation", SourceDocumentID: "dop-current-organisation", NoteKind: "source_boundary", Title: "Read this chapter in two layers: current administration first, historical textbook terms second", Body: "- **Current layer:** Ministry of Communications → Department of Posts → Circle → Region / PMG → Postal or RMS Division comes from current India Post organisation information and official Circle structure illustrations.\n- **Historical textbook layer:** HO / SO / BO, E.D. office wording, and the cited Guide’s older Circle / RMS control language are still exam-study terms but are not silently converted into a current organisational chart.\n- **How to read the tree:** follow the main civil-administration line first; then follow the separate postal-office, RMS and APS branches only where their source label says to do so.", SourceReference: "India Post — Our Organisation and Structure of All Circles, checked 24 August 2026; PO Guide Part I, Clauses 1–2, historical boundary", SourceURL: "https://www.indiapost.gov.in/ministry/ourorganisation", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, EffectiveDate: "2026-08-12", ContentVersion: 2, SortOrder: 1},
 		{ID: "note-p1-organisation-02-ministry-department-hq", TopicID: "p1-organisation", SourceDocumentID: "dop-current-organisation", NoteKind: "current_detail", Title: "Ministry, Department, Board and Directorate: the national administration layer", Body: "- **Ministry of Communications:** the current India Post page places the Department of Posts under this Ministry.\n- **Department of Posts:** the Department is the national postal-administration layer shown below the Ministry.\n- **Postal Services Board:** the current page calls it the Department’s apex management body and records a Chairperson plus seven member portfolios.\n- **Directorate support:** the current page identifies the Board Secretary, DDGs, Directors and ADGs as functional / headquarters support.\n\nExam cue: this is the top administration chain. A Circle Office, a Regional Office and a Divisional Office come later in the field-administration path; they are not alternate names for the Postal Directorate.", SourceReference: "India Post — Our Organisation; current page last reviewed 12 August 2026", SourceURL: "https://www.indiapost.gov.in/ministry/ourorganisation", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, EffectiveDate: "2026-08-12", ContentVersion: 2, SortOrder: 2},
 		{ID: "note-p1-organisation-03-circle-office", TopicID: "p1-organisation", SourceDocumentID: "dop-current-circle-structures", NoteKind: "current_detail", Title: "Circle / Circle Office: the highest civil field-administration layer", Body: "- **Current all-India field fact:** India Post says the country has 23 Postal Circles, each headed by a Chief Postmaster General.\n- **Why “Circle Office” appears in practice:** the official Circle structure index publishes Circle documents, and the Delhi Circle document uses O/O CPMG / Circle Office wording.\n- **What the Circle layer does in this chapter:** it is the civil field-administration level below Department headquarters and above Region / PMG and Divisional Office layers.\n- **Boundary:** the source supports Circle and CPMG nationally. Local units, section names and staffing shown in a particular Circle chart are not copied as a nationwide pattern.\n\nExample: “CPMG” points to the Circle-level head; it is not the same as the Postmaster General who heads a Region.", SourceReference: "India Post — Our Organisation; Structure of All Circles and Delhi Circle organizational chart, checked 24 August 2026", SourceURL: "https://www.indiapost.gov.in/rti/structureofcircle", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, EffectiveDate: "2026-08-12", ContentVersion: 2, SortOrder: 3},
@@ -267,6 +267,57 @@ func organisationChapterNotes() []ChapterNote {
 		{ID: "note-p1-organisation-06-post-office-chain", TopicID: "p1-organisation", SourceDocumentID: "po-guide-part-i", NoteKind: "historical_syllabus", Title: "Head Office, Sub Office and Branch Office: the textbook service-office chain", Body: "- **Head Office (HO):** the cited Guide places Head Post Offices among the three stated office classes; the cited Manual V definition separately describes Head Office as the main office of account for its group.\n- **Sub Office (SO):** the cited Guide names Sub-Post Offices, including E.D. Sub-Offices; the cited Manual V definition explains a Sub Office as subordinate to and in account with its Head Office.\n- **Branch Office (BO):** the cited Guide names E.D. Branch Post Offices and says Branch Offices handle main items in a restricted manner; the cited Manual V definition describes the lower-status / accounts-office relationship.\n- **Do not flatten the chart:** HO → SO → BO is a post-office / account and service-office learning chain. It does not replace the current Circle → Region → Division administrative chain above it.\n\nHistorical boundary: E.D. office wording is preserved only as cited textbook terminology; it is not marked as current organisation data in this reader.", SourceReference: "Post Office Guide Part I, Section I, Clauses 1–2; Postal Manual Volume V definitions; historical / source-declared boundaries shown separately", SourceURL: "https://www.indiapost.gov.in/documents/documents/ManualsGuides/PO_Guide_Part-1.pdf", VerificationStatus: "historical_source_verified", CurrentFactsAllowed: false, EffectiveDate: "", ContentVersion: 2, SortOrder: 6},
 		{ID: "note-p1-organisation-07-rms-path", TopicID: "p1-organisation", SourceDocumentID: "po-guide-part-i", NoteKind: "historical_syllabus", Title: "RMS path: Division is the field layer; Mail Office / Section is the Manual VII work-unit study", Body: "- **Current field label:** the current central page lists RMS Divisions alongside Postal Divisions under the Region / field-unit description.\n- **Historical Guide wording:** the cited Guide names RMS Offices and Sections and places their control with Senior Superintendents or Superintendents RMS in its historic Circle setting.\n- **Manual VII study layer:** Mail Office, Transit Section, working set, departments, work papers and Mail Guard accountability are not HO / SO / BO terms; they are studied in the Paper II RMS module with an explicit historical/manual boundary.\n- **Exam distinction:** remember three different levels—RMS Division (field administration), RMS Office / Section (Guide work units), and Mail Office / Transit Section / set (Manual VII operational study terms).", SourceReference: "India Post — Our Organisation current field structure; PO Guide Part I Clause 1 and Postal Manual Volume VII historical/manual study boundaries", SourceURL: "https://www.indiapost.gov.in/ministry/ourorganisation", VerificationStatus: "historical_source_verified", CurrentFactsAllowed: false, EffectiveDate: "", ContentVersion: 2, SortOrder: 7},
 		{ID: "note-p1-organisation-08-base-circle-aps", TopicID: "p1-organisation", SourceDocumentID: "dop-current-organisation", NoteKind: "current_detail", Title: "Base Circle / APS: a separate current Armed Forces postal-communication route", Body: "- **Why it appears beside the civil chain:** besides the 23 Circles, the current page identifies Base Circle for the postal-communication needs of the Armed Forces.\n- **Leadership:** Base Circle is headed by an Additional Director General, Army Postal Service, in the rank of Major General.\n- **Personnel connection:** APS officers are on deputation from Civil Posts; the current page says 75% of other ranks are drawn from the Department of Posts and the remaining personnel are recruited by the Army.\n- **Do not place it below a Divisional Office:** APS / Base Circle is a separate current route, not an ordinary HO / SO / BO or Postal Division branch.\n\nExam cue: keep the APS label in the organisation tree, but do not invent a separate “wing” hierarchy beyond the source wording.", SourceReference: "India Post — Our Organisation, Base Circle / Army Postal Service current description", SourceURL: "https://www.indiapost.gov.in/ministry/ourorganisation", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, EffectiveDate: "2026-08-12", ContentVersion: 2, SortOrder: 8},
+	}
+	for i := range notes {
+		if body, ok := compactOrganisationBodies()[notes[i].ID]; ok {
+			notes[i].Body = body
+			notes[i].ContentVersion = 3
+		}
+	}
+	return notes
+}
+
+func compactOrganisationBodies() map[string]string {
+	return map[string]string{
+		"note-p1-organisation-01-source-boundary": `- **Read first:** Follow the top flowchart from Ministry to field office.
+- **Current hierarchy:** Ministry → Department → Circle → Region / PMG → Postal or RMS Division comes from current India Post sources.
+- **PO Guide terms:** HO / SO / BO and historical RMS Office / Section terms are read from the cited textbook source.
+- **Boundary:** Do not convert the Guide’s historic E.D. wording or older control wording into a current national chart.`,
+		"note-p1-organisation-02-ministry-department-hq": `- **Ministry:** Department of Posts is under Ministry of Communications.
+- **Department:** National postal-administration layer shown below the Ministry.
+- **Postal Services Board:** Current page calls it the Department’s apex management body.
+- **Directorate support:** Board Secretary, DDGs, Directors and ADGs provide stated functional support.
+- **Position in tree:** This is headquarters; Circle / Region / Division are field-administration layers below it.`,
+		"note-p1-organisation-03-circle-office": `- **Current field fact:** India Post has 23 Postal Circles.
+- **Head:** Each Circle is headed by a Chief Postmaster General (CPMG).
+- **Circle Office label:** Official Circle documents use O/O CPMG / Circle Office wording.
+- **Position in tree:** Below Department headquarters and above Region / PMG and Divisional Office.
+- **Boundary:** Local Circle chart staffing is not a nationwide staff pattern.`,
+		"note-p1-organisation-04-regional-pmg": `- **Unit:** A Circle is further divided into Regions.
+- **Head:** Each Region is headed by a Postmaster General (PMG).
+- **Official illustration:** AP Circle structure uses PMG Regional Office branches.
+- **Position in tree:** Circle / CPMG → Region / PMG → Postal or RMS Division.
+- **Naming boundary:** Use PMG = Postmaster General; do not introduce an undefined nationwide “PMO office” label.`,
+		"note-p1-organisation-05-divisional-office": `- **Current field unit:** Region contains Divisions—Postal Divisions and RMS Divisions.
+- **Divisional Office label:** Official Delhi Circle chart explicitly names an “Organizational Chart for Division Office.”
+- **Illustrative local chain:** SSPO’s / SSRM → Superintendent → ASP / ASRM and IP / IRM → OA / SA.
+- **Position in tree:** Region / PMG → Division / Divisional Office → relevant Postal or RMS path.
+- **Boundary:** The illustrated designations are Circle-specific, not a universal national staffing chart.`,
+		"note-p1-organisation-06-post-office-chain": `- **HO — official role:** Head Office is the main office of account for its group of Sub and Branch Offices in the cited Manual V definition.
+- **SO — official role:** Sub Office is subordinate to and in account with its Head Office in the cited Manual V definition.
+- **BO — official role:** Branch Office is the lower-level office in the cited account relationship; the cited Guide says it performs main postal work in a restricted manner.
+- **Guide office classes:** Head Post Office; Sub-Post Office including E.D. Sub-Office; E.D. Branch Post Office.
+- **Explanation boundary:** HO → SO → BO is the cited office / account and service path; it does not replace Circle → Region → Division above it.
+- **Historical boundary:** E.D. wording is preserved as cited textbook terminology only.`,
+		"note-p1-organisation-07-rms-path": `- **Current field label:** India Post names RMS Divisions alongside Postal Divisions.
+- **Guide terms:** RMS Offices and Sections are the historical Guide work-unit terms.
+- **Guide control wording:** Senior Superintendents or Superintendents RMS control the cited historic RMS Offices and Sections.
+- **Paper II link:** Mail Office, Transit Section, working set, work papers and Mail Guard duties are taught in the separate Manual VII unit.
+- **Do not merge:** RMS Division, RMS Office / Section and Mail Office / Transit Section are different study levels.`,
+		"note-p1-organisation-08-base-circle-aps": `- **Separate route:** Besides 23 Circles, Base Circle serves Armed Forces postal communication.
+- **Head:** Additional Director General, Army Postal Service, in the rank of Major General.
+- **Personnel link:** APS officers are on deputation from Civil Posts; current page states 75% of other ranks are drawn from Department of Posts.
+- **Position in tree:** Separate Base Circle / APS route; not below a normal Postal Division or HO / SO / BO chain.`,
 	}
 }
 
@@ -296,7 +347,7 @@ func chapterNotes() []ChapterNote {
 	newNote := func(id, sourceID, kind, title, body, ref, url, effective string, current bool, order int) ChapterNote {
 		return ChapterNote{ID: id, TopicID: topic, SourceDocumentID: sourceID, NoteKind: kind, Title: title, Body: body, SourceReference: ref, SourceURL: url, VerificationStatus: "current_source_verified", CurrentFactsAllowed: current, EffectiveDate: effective, ContentVersion: 1, SortOrder: order}
 	}
-	return append(append(organisationChapterNotes(), rmsChapterNotes()...), []ChapterNote{
+	notes := append(append(organisationChapterNotes(), rmsChapterNotes()...), []ChapterNote{
 		newNote("note-p1-products-01-study-method", currentSource, "source_boundary", "How to study this full chapter", "Products and Services is not a list of names. Study every service through one sequence: what it is → when it fits → eligibility or article test → booking or opening journey → record created → facts that can change.\n\nAmounts, age criteria, rates, benefits, limits and conditions are dated current details. Recheck the linked official source before any real transaction. Historic Guide wording is used only where a note says it is historical.", "DAK OS source-governed Products and Services curriculum, checked 23 August 2026", "https://www.indiapost.gov.in/mailproducts", checked, true, 1),
 		newNote("note-p1-products-02-letter", currentSource, "official_note", "Letter: securely closed personal correspondence", "A Letter is current or personal correspondence addressed to a person and transmitted by post with postage prepaid. The current India Post page requires secure closure, a 500-gram maximum and separate dimensions for roll and non-roll forms.\n\nThe exam concept has three parts: correspondence, prepayment and secure closure. Do not confuse a Letter with an open Post Card or a Letter Card, which has its own folded-form and enclosure rules.\n\nExample: a written personal communication inside a properly closed envelope begins as a Letter; the sender must still check current dimensions, address and tariff before booking.", "India Post — Letter; Post Office Regulations, 2024 references", "https://www.indiapost.gov.in/mailproducts/domesticservices/letter", checked, true, 2),
 		newNote("note-p1-products-03-letter-card", currentSource, "official_note", "Letter Card: a folded and closed writing sheet", "A Letter Card is a suitably folded and gummed writing sheet. The current page sets conditions for prepayment, weight, folded and unfolded dimensions, closure, the outside inscription and the rule that nothing may be attached or enclosed.\n\nThe distinction is the form: it is not an envelope-letter with an enclosure. If its stated conditions are not followed, the current page describes its treatment as a Letter for the prescribed charging purpose.\n\nExample: a privately made folded writing sheet fits this category only when it satisfies the current dimensions and effective closure conditions.", "India Post — Letter Card", "https://www.indiapost.gov.in/mailproducts/domesticservices/lettercard", checked, true, 3),
@@ -348,6 +399,186 @@ func chapterNotes() []ChapterNote {
 		newNote("note-p1-products-49-apy", "pfrda-current-apy", "current_detail", "APY: periodic contribution to a guaranteed-minimum pension path", "Atal Pension Yojana is a voluntary, periodic-contribution pension system administered by PFRDA. The official PFRDA overview states it is available to Indian citizens with a savings-bank account at a bank or Department of Posts, with entry age 18–40. It also states that from 1 October 2022, a citizen who is or has been an income-tax payer is not eligible to join APY.\n\nThe contribution journey is age-at-joining to age 60. The PFRDA page states the Central Government guaranteed minimum pension choices as ₹1,000, ₹2,000, ₹3,000, ₹4,000 or ₹5,000 per month from age 60 until the subscriber’s death. After the subscriber’s death, the spouse receives the same pension until the spouse’s death; after both deaths, accumulated pension wealth goes to the nominee.\n\nThe current India Post APY page adds the operational Post Office route: an eligible person may open in an authorised CBS Post Office, and the standing instruction debits monthly, in the first month of a quarter, or in the first month of a half-year according to the selected frequency. Example: APY is not a one-year insurance cover. It is a contribution-to-60 pension path with distinct subscriber, spouse and nominee stages. The exact contribution amount depends on age and chosen pension and must be rechecked from the official calculator / contribution material before enrolment.", "PFRDA — Atal Pension Yojana overview, checked 24 August 2026; India Post APY page last reviewed 12 August 2026", "https://pfrda.org.in/schemes/atal-pension-yojana-apy", "2026-08-24", true, 49),
 		newNote("note-p1-products-50-philately", "india-post-current-philately", "current_detail", "Philately and postage stamps: postal value is not the same as collectible value", "• **Postal-service origin:** the current India Post Philately overview describes a postage stamp as originating as a receipt denoting a specified value—a token of prepayment for a postal service.\n• **Philatelic meaning:** the same page describes stamps as holding historical, artistic and cultural significance, and as collectible items.\n• **Key distinction:** the page says a stamp’s intrinsic and actual collectible value may differ greatly from its postal value.\n• **Current-service boundary:** the retrieved overview links to the Philately Website but does not show a current ordering price, account condition, stock position or stamp-validity table. Use that official linked route for a live customer transaction instead of inventing terms here.\n\nExample: if an exam question contrasts a stamp’s postal value with a collector’s value, the official concept is that the two may differ; it does not mean that the Academy should assume a current selling price or postal-service condition.", "India Post — Philately overview, last reviewed 12 August 2026", "https://www.indiapost.gov.in/featuredservices/philately", "2026-08-12", true, 50),
 	}...)
+	for i := range notes {
+		if body, ok := compactProductsBodies()[notes[i].ID]; ok {
+			notes[i].Body = body
+			notes[i].ContentVersion = 2
+		}
+	}
+	return notes
+}
+
+func compactProductsBodies() map[string]string {
+	return map[string]string{
+		"note-p1-products-02-letter": `- **Article:** Personal or current correspondence addressed to a person and transmitted by post.
+- **Prepayment:** Postage must be prepaid under the current product conditions.
+- **Closure:** Secure closure is required.
+- **Maximum weight:** 500 g.
+- **Dimensions:** Use the current Letter page’s separate roll / non-roll dimensions before booking.
+- **Booking check:** Confirm article type, closure, address and current tariff; Letter is not an open Post Card or an enclosure-free Letter Card.`,
+		"note-p1-products-03-letter-card": `- **Article:** Suitably folded and gummed writing sheet.
+- **Form condition:** Folded and closed; it is not an envelope Letter with an enclosure.
+- **Prepayment:** Apply the current Letter Card prepayment condition.
+- **Attachment / enclosure:** Nothing may be attached or enclosed.
+- **Dimensions and weight:** Follow the current folded / unfolded dimensions and weight conditions.
+- **Exception:** A non-compliant item is treated as a Letter for the prescribed charging purpose on the current page.`,
+		"note-p1-products-04-post-card": `- **Article:** Open communication on a rectangular card of prescribed size.
+- **Form:** Open; this is the direct comparison point against folded and closed Letter Card.
+- **Address side:** Use the prescribed address-side allocation.
+- **Legend / prepayment:** Follow the current Post Card legend and prepayment conditions.
+- **Attachments:** Only the tightly controlled attachments listed on the current page are permitted.
+- **Booking check:** Confirm open form, size, weight, address side and attachment condition before applying tariff.`,
+		"note-p1-products-05-book-post": `- **Eligible content:** Books, cards, magazines, journals, publications, papers and documents described on the current page.
+- **Inscription:** “Book Post” is required.
+- **Cover condition:** Without a cover or in an unfastened cover that is easy to examine.
+- **Weight / dimensions:** Apply the current maximum weight and dimensions.
+- **Restriction:** Check the current page’s money-related-content restrictions.
+- **Exception:** A sealed packet that cannot be examined does not satisfy the core Book Post condition.`,
+		"note-p1-products-06-accessible-and-education-mail": `- **Literature for the Blind — eligible content:** Braille or other special-type material for blind persons described on the current page.
+- **Literature for the Blind — booking:** Use the stated outside inscription and open-examination method; check current weight and dimension limits.
+- **Literature for the Blind — postage:** Apply only the page’s limited zero-postage principle.
+- **Gyan Post — purpose:** Education-focused, trackable and address-specific product for the eligible books / packets.
+- **Gyan Post — booking:** Check current inscription, content, inspection, return-address and value-addition conditions.
+- **Boundary:** Gyan Post is not a general commercial-book or regular-magazine category.`,
+		"note-p1-products-07-publication-services": `- **Products:** Periodical Post and Registered Newspaper have their own publication-status test; they are not ordinary Book Post labels.
+- **Legal connection:** Current pages link both products to the Press and Registration of Periodicals Act, 2023, publication in India and Press Registrar General registration.
+- **Periodical Post:** The current page says separate postal registration is not required merely for transmission.
+- **Concessional newspaper route:** Apply the separate current postal registration / licence requirement where stated.
+- **Non-compliance:** Current page states the Book Post fallback.
+- **Exam check:** Regular publication alone is not enough; first test the current registration conditions.`,
+		"note-p1-products-08-speed-post": `- **Service:** Current premium document service with fast delivery, tracking and delivery updates.
+- **Article test:** Check the current document weight and dimension conditions.
+- **Booking data:** Write complete delivery and sender details.
+- **Value addition:** Select only an available current value addition.
+- **Record:** Retain booking / tracking record.
+- **Delivery boundary:** The source describes delivery as generally address-specific; tariff, insurance, compensation, availability and discounts are date-bound fields.`,
+		"note-p1-products-27-parcel-retail": `- **Customer type:** Individual and bulk customers.
+- **Accountability:** Every India Post Parcel (Retail) parcel is an accountable item.
+- **Article declaration:** A non-letter item is declared as “merchandise” by the customer.
+- **Weight / dimensions:** Current page states 500 g threshold, roll / non-roll minimums, maximum length 1.5 m, maximum length-and-girth 3 m, and maximum gross or defined volumetric weight 35 kg.
+- **Booking flow:** Package to current specification → prescribed India-destination declaration → write “India Post Parcel” → choose available value addition → prepay by a currently permitted mode → retain booking record.
+- **Carriage / delivery:** Ordinarily surface carriage; addressee-specific delivery, COD, insurance and proof of delivery are value additions subject to separate fee / instruction.
+- **Tariff date:** Retail tariff effective 1 August 2026; GST as applicable. Up to 500 g: ₹28 local, ₹65 within State, ₹70 Zone / Metro, ₹72 Other States.
+- **Additional 1 kg after 5 kg:** ₹30 / ₹50 / ₹70 / ₹90 respectively; read the official page for intermediate slabs before actual booking.`,
+		"note-p1-products-29-pli-suraksha": `- **Policy design:** PLI Whole Life Assurance.
+- **Entry age:** 19–55 years on the reviewed current panel.
+- **Sum assured:** ₹20,000 to ₹50 lakh.
+- **Benefit:** Sum assured with accrued bonus on earlier of age 80 or death, provided policy is in force at claim.
+- **Loan / surrender:** Loan after 4 years; surrender after 3 years.
+- **Conversion / premium age:** Current panel records Endowment conversion boundary and premium-paying ages 55, 58 or 60.
+- **Source boundary:** Last-declared bonus is a dated current-panel field, not a permanent figure.`,
+		"note-p1-products-30-pli-suvidha": `- **Policy design:** PLI Convertible Whole Life Assurance.
+- **Entry age:** 19–50 years on the reviewed current panel.
+- **Sum assured:** ₹20,000 to ₹50 lakh.
+- **Conversion:** Convert to Endowment Assurance after 5 years and not later than 6 years from taking the policy.
+- **If not converted:** Treated as Whole Life Assurance.
+- **Loan / surrender:** Loan after 4 years; surrender after 3 years.
+- **Source boundary:** Bonus treatment depends on conversion and remains a dated current-panel field.`,
+		"note-p1-products-31-pli-santosh": `- **Policy design:** PLI Endowment Assurance.
+- **Entry age:** 19–55 years on the reviewed current panel.
+- **Sum assured:** ₹20,000 to ₹50 lakh.
+- **Maturity ages:** 35, 40, 45, 50, 55, 58 or 60 years.
+- **Benefit:** Sum assured with accrued bonus at selected maturity age; current panel separately covers in-force death treatment.
+- **Loan / surrender:** Both after 3 years.
+- **Source boundary:** Bonus and surrender-bonus timing are current-panel data.`,
+		"note-p1-products-32-pli-yugal-suraksha": `- **Policy design:** PLI joint-life endowment for spouses.
+- **Eligibility:** One spouse must be eligible for PLI; cover is for both spouses with one premium.
+- **Entry age:** 21–45 years for spouses on the reviewed panel.
+- **Term:** Minimum 5 years; maximum 20 years.
+- **Sum assured:** ₹20,000 to ₹50 lakh.
+- **Loan / surrender:** Both after 3 years.
+- **Benefit:** Current panel says stated death benefit is paid to the survivor.`,
+		"note-p1-products-33-pli-sumangal": `- **Policy design:** PLI anticipated endowment / money-back.
+- **Terms:** 15 years or 20 years.
+- **15-year survival benefit:** 20% after 6, 9 and 12 years; 40% with accrued bonus at maturity.
+- **20-year survival benefit:** 20% after 8, 12 and 16 years; 40% with accrued bonus at maturity.
+- **Death exception:** Unexpected-death claim is full sum assured with accrued bonus without setting off survival payments.
+- **Source boundary:** Entry age, sum assured and bonus remain current-panel fields.`,
+		"note-p1-products-34-pli-bal-jeevan-bima": `- **Policy design:** Dependent child cover linked to a policy-holder parent.
+- **Eligible children:** Maximum 2.
+- **Child age:** 5–20 years on the current panel.
+- **Sum assured:** ₹3 lakh or parent’s sum assured, whichever is lower.
+- **Parent condition:** Parent must not exceed the stated age on the current panel.
+- **Loan / surrender:** No loan or surrender facility; paid-up treatment after stated continuous premium period.
+- **Parent-death effect:** No premium payable on child policy after parent death; stated maturity route continues.`,
+		"note-p1-products-35-rpli-gram-suraksha": `- **Policy design:** RPLI Whole Life Assurance.
+- **Entry age:** 19–55 years on the reviewed panel.
+- **Sum assured:** ₹10,000 to ₹10 lakh.
+- **Benefit:** Sum assured with accrued bonus on earlier of age 80 or death while policy is in force.
+- **Loan / surrender:** Loan after 4 years; surrender after 3 years.
+- **Other current fields:** Panel sets conversion, premium-paying-age and bonus conditions; do not substitute PLI figures.`,
+		"note-p1-products-36-rpli-gram-suvidha": `- **Policy design:** RPLI Convertible Whole Life Assurance.
+- **Entry age:** 19–45 years on the reviewed panel.
+- **Sum assured:** ₹10,000 to ₹10 lakh.
+- **Conversion:** To Endowment Assurance after 5 years and not later than 6 years from taking policy.
+- **If not converted:** Treated as Whole Life.
+- **Loan / surrender:** Loan after 4 years; surrender after 3 years.
+- **Source boundary:** Use Gram Suvidha panel for its separate bonus field.`,
+		"note-p1-products-37-rpli-gram-santosh": `- **Policy design:** RPLI Endowment Assurance.
+- **Entry age:** 19–55 years on the reviewed panel.
+- **Sum assured:** ₹10,000 to ₹10 lakh.
+- **Maturity ages:** 35, 40, 45, 50, 55, 58 and 60 years.
+- **Benefit:** Current panel separately records pre-determined-maturity and in-force death treatment.
+- **Loan / surrender:** Both after 3 years.
+- **Source boundary:** Bonus and surrender are current-panel data; do not replace with PLI Santosh values.`,
+		"note-p1-products-38-rpli-gram-priya": `- **Policy design:** Ten-year rural money-back policy.
+- **Entry age:** 20–45 years on the reviewed panel.
+- **Sum assured:** ₹10,000 to ₹10 lakh.
+- **Term:** 10-year life cover.
+- **Survival benefit:** 20% after 4 years, 20% after 7 years, and 60% with accrued bonus after 10 years.
+- **Exceptional arrears case:** No interest up to 1 year on premium arrears in stated natural-calamity circumstances.
+- **Exam cue:** Remember 4 / 7 / 10 timeline; do not merge with Gram Sumangal.`,
+		"note-p1-products-39-rpli-gram-sumangal": `- **Policy design:** RPLI anticipated endowment / money-back.
+- **Terms:** 15 years or 20 years.
+- **15-year survival benefit:** 20% after 6, 9 and 12 years; 40% with accrued bonus at maturity.
+- **20-year survival benefit:** 20% after 8, 12 and 16 years; 40% with accrued bonus at maturity.
+- **Death exception:** Full sum assured with accrued bonus without setting off survival payments.
+- **Source boundary:** Entry age, maximum sum assured and bonus are current-panel fields.`,
+		"note-p1-products-40-rpli-bal-jeevan-bima": `- **Policy design:** Child cover linked to a policy-holder parent.
+- **Eligible children:** Maximum 2.
+- **Sum assured:** ₹1 lakh or parent’s sum assured, whichever is lower.
+- **Eligibility:** Apply current panel’s child-age band and parent-age condition.
+- **Loan / surrender:** No loan or surrender facility.
+- **Paid-up / bonus:** Paid-up route after stated continuous premium period; bonus links to RPLI Gram Santosh Endowment field.
+- **Exam boundary:** PLI and RPLI Bal Jeevan Bima use different current sum-assured and bonus fields.`,
+		"note-p1-products-41-domestic-tariff-core": `- **Letter:** ₹5 up to 20 g; ₹5 for every additional 20 g or fraction.
+- **Letter Card:** ₹2.50.
+- **Post Card:** 50 paise.
+- **Book Post:** ₹4 for first 50 g or fraction; ₹3 for every additional 50 g or fraction.
+- **Literature for the Blind:** Exempted from postage on the current panel.
+- **Periodical Post — publication value ₹1–₹20:** ₹2 first 100 g / ₹3 each additional 100 g.
+- **Periodical Post — ₹21–₹50:** ₹4 / ₹5 per current first / additional 100 g band.
+- **Periodical Post — ₹51 and above:** ₹8 / ₹9 per current first / additional 100 g band.
+- **Registered Newspaper — one copy:** 25 paise up to 50 g; 50 paise over 50 g up to 100 g; 20 paise each additional 100 g or fraction.
+- **Gyan Post:** ₹20 up to 300 g; ₹25 for 301–500 g; ₹35 for 501–1000 g; ₹50 for 1001–2000 g; ₹65 for 2001–3000 g; ₹80 for 3001–4000 g; ₹100 for 4001–5000 g; taxes applicable separately.
+- **Source date:** Page last reviewed 12 August 2026; no separate effective date shown—recheck live before actual booking.`,
+		"note-p1-products-47-pmsby": `- **Scheme:** One-year renewable personal accident insurance.
+- **Age:** 18–70 years.
+- **Eligibility:** Bank-account holder; consent to join and auto-debit. India Post landing page adds participating-bank savings-account holder, one account only and Aadhaar as primary KYC.
+- **Annual premium:** ₹20.
+- **Risk period:** 1 June to 31 May.
+- **Benefit — death / permanent total disability:** ₹2 lakh.
+- **Benefit — partial disability:** ₹1 lakh.
+- **Source date:** DFS page last updated 5 February 2026; this is accident cover, not death-due-to-any-cause life cover.`,
+		"note-p1-products-48-pmjjby": `- **Scheme:** One-year renewable pure term life insurance for death due to any cause.
+- **Entry age:** 18–50 years for individual single or joint account holders at participating banks or Post Offices; join through one account only.
+- **Renewal boundary:** Entry after 50 is not possible; annual renewal can continue to stated age-55 termination point.
+- **Cover period:** 1 June to 31 May.
+- **Benefit:** ₹2 lakh on subscriber death due to any cause.
+- **Annual premium / renewal:** ₹436 by consented one-instalment auto-debit from designated bank or Post Office account.
+- **First-time mid-period premium:** ₹436 June–August; ₹342 September–November; ₹228 December–February; ₹114 March–May.
+- **Exceptional first-enrolment case:** Risk begins from auto-debit, but 30-day lien applies for non-accidental death; non-accidental death in that period is not claimable.
+- **Source date:** DFS FAQ last updated 5 January 2026.`,
+		"note-p1-products-49-apy": `- **Scheme:** Voluntary periodic-contribution pension system administered by PFRDA.
+- **Age:** 18–40 years.
+- **Eligibility:** Indian citizen with savings-bank account at a bank or Department of Posts.
+- **Ineligibility:** From 1 October 2022, a citizen who is or has been an income-tax payer cannot join.
+- **Contribution path:** Age at joining to age 60; exact contribution depends on age and chosen pension.
+- **Guaranteed minimum monthly pension from age 60:** ₹1,000 / ₹2,000 / ₹3,000 / ₹4,000 / ₹5,000.
+- **After subscriber death:** Same pension to spouse until spouse death; accumulated pension wealth to nominee after both deaths.
+- **Post Office route:** Authorised CBS Post Office; standing instruction may debit monthly, quarterly or half-yearly by selected frequency.
+- **Source date:** PFRDA page checked 24 August 2026; use official calculator / contribution material for exact contribution.`,
+	}
 }
 
 func practiceQuestions() []Question {

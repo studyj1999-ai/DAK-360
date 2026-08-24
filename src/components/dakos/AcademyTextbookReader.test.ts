@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, formatChapterNoteBody, readerSectionOrder } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, readerSectionOrder } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -22,6 +22,14 @@ describe("decodeBlueprint", () => {
 
 	it("renders stored point-wise note syntax as clean reader bullets", () => {
 		expect(formatChapterNoteBody("- **Current layer:** official page\n- **Historic layer:** guide")).toBe("• Current layer: official page\n• Historic layer: guide");
+	});
+
+	it("extracts direct official scheme facts into colourful compact-card data", () => {
+		expect(extractChapterFactCards("- **Age:** 18–70 years\n- **Annual premium:** ₹20\n- **Benefit:** ₹2 lakh for death or permanent total disability\n\nOnly use this prose for an exception.")).toEqual([
+			{ label: "Age", value: "18–70 years" },
+			{ label: "Annual premium", value: "₹20" },
+			{ label: "Benefit", value: "₹2 lakh for death or permanent total disability" },
+		]);
 	});
 
 	it("normalizes legacy string nodes and preserves a source-governed APS note", () => {
