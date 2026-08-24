@@ -128,6 +128,16 @@ func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T
 }
 
 func TestRMSChapterNotesAndVisualsRetainManualBoundaries(t *testing.T) {
+	var rmsTopic Topic
+	for _, topic := range syllabusTopics() {
+		if topic.ID == "p2-rms-mail-guard" {
+			rmsTopic = topic
+		}
+	}
+	if rmsTopic.SourceSection != "Chapters I–III; source-bounded rule study" || strings.Contains(rmsTopic.SourceSection, "pending") {
+		t.Fatalf("expected accurate released RMS source section, got %q", rmsTopic.SourceSection)
+	}
+
 	notes := map[string]ChapterNote{}
 	for _, note := range chapterNotes() {
 		if note.TopicID == "p2-rms-mail-guard" {

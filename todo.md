@@ -127,3 +127,4 @@
 - [x] Use the supplied 2019 functional-units chart only to improve Organisation diagram layout; independently verify every current Department, Circle, APS, RMS and field-office label before adding it to the Academy.
 - [x] Keep Academy study text and explanations English-only; do not add Hindi-script or bilingual coaching copy unless the user explicitly changes this preference.
 - [x] Correct the stale Paper I / Paper II contents subtitle so it describes the actual English-only official-first reader rather than removed Hinglish teaching content.
+- [x] Correct the RMS / Mail Guard Paper II source-section subtitle so it reflects the released bounded Manual VII rule study instead of saying rule-level extraction is pending.
