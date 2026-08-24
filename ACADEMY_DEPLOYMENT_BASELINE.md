@@ -226,3 +226,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `9da068f` added `note-p1-products-67-ippb-mobile-banking`, the dedicated first-party IPPB Mobile Banking source record and `visual-p1-products-ippb-mobile-banking-access-map`. The module distinguishes DigiSmart app opening for a new customer from mobile-banking activation for an existing IPPB account. It retains the current registered-mobile, account / CIF / DOB, OTP and MPIN sequence, together with the page-listed app facilities and availability boundary.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Mobile Banking note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **67** and the source-bound **“IPPB Mobile Banking: separate new DigiSmart opening from existing-customer activation”** access map.
+
+## IPPB SMS Banking: Registered-Mobile Commands
+
+> **Released and checked:** 24 August 2026.
+
+Commit `50cc130` added `note-p1-products-68-ippb-sms-banking`, the dedicated first-party IPPB SMS Banking source record and `visual-p1-products-ippb-sms-banking-command-map`. The module distinguishes registered-mobile SMS access from mobile-app activation, QR Card use and AePS. It preserves the source-listed no-internet / all-handset / 24×7 boundary, current command destination, information and protection commands, and the Virtual Debit Card renewal timeframe boundary.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the SMS Banking note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **68** and the source-bound **“IPPB SMS Banking: use the registered mobile, choose the stated command, then retain the current boundary”** map.
