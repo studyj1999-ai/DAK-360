@@ -189,6 +189,18 @@ The first-party **IPPB Child Enrolment Lite Client (CELC) Services** page at `ht
 | Assisted route and fee | The page directs the customer to a nearest Post Office or to contact the Postman / Gramin Dak Sevak. It lists nil service charge for child enrolment, but selected-office availability and process requirements remain direct current-page checks. |
 | Scope boundary | Do not treat CELC as a universal all-age demographic-update service, a bank-account-opening facility, or an unconditional nationwide doorstep promise. Availability, document handling, charges and service process require direct IPPB / UIDAI confirmation. |
 
+## 24 August 2026: IPPB Merchant App Audit
+
+The first-party **IPPB Merchant** overview and **FAQ's Merchant** pages are readable and support a separate current-account merchant-payment module. The FAQ anchors merchant identity, current-account eligibility, merchant-agreement registration, registered-mobile / OTP activation, real-time linked-account settlement, transaction-history and the narrow void route.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Merchant and app purpose | The FAQ defines a merchant as a person or company trading goods or services to a consumer. It says the Merchant App accepts customer payments for those goods/services and maintains / services the merchant account. |
+| Account and registration condition | The FAQ requires an IPPB Current Account. It states that merchant agreement may be submitted at an IPPB branch, Post Office or through GDS / Postman; an existing IPPB Current Account customer has the stated self-onboarding route. |
+| Activation and settlement | The source says approval is followed by an SMS to the registered mobile with account detail / app-download link. New-user activation uses registered mobile, OTP and password creation. Collected money is stated to transfer in real time to the linked IPPB Current Account. |
+| Records and void boundary | Transaction History is on the Dashboard. The FAQ’s void route refunds a completed transaction to an IPPB customer after RRN search, detail verification and OTP. It is not a generic cross-bank refund or comprehensive dispute process. |
+| Current boundary | The FAQ states active 2G / 3G / 4G / Wi-Fi is required, and that app download, registration and payment acceptance carry no app charge. Current-account status, approval, app/payment availability, refund scope and commercial conditions need direct current-page confirmation. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.

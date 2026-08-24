@@ -153,6 +153,36 @@ func TestProductsDirectFactCardBodiesStaySourceBound(t *testing.T) {
 	}
 }
 
+func TestMerchantAppModuleKeepsOfficialCurrentAccountAndVoidBoundaries(t *testing.T) {
+	var merchantNote ChapterNote
+	for _, note := range chapterNotes() {
+		if note.ID == "note-p1-products-72-ippb-merchant-app" {
+			merchantNote = note
+			break
+		}
+	}
+	for _, marker := range []string{"ippb-current-merchant-app", "- **Account condition:**", "- **Void boundary:**", "- **Internet / app-charge boundary:"} {
+		if !strings.Contains(merchantNote.SourceDocumentID+merchantNote.Body, marker) {
+			t.Fatalf("expected Merchant App note to retain %q, got %#v", marker, merchantNote)
+		}
+	}
+	if merchantNote.ContentVersion < 2 {
+		t.Fatalf("expected Merchant App compact card version, got %#v", merchantNote)
+	}
+
+	for _, visual := range topicVisualBlueprints() {
+		if visual.ID == "visual-p1-products-ippb-merchant-app-flow" {
+			for _, marker := range []string{"IPPB Current Account", "currentBoundary", "Transaction history and void boundary"} {
+				if !strings.Contains(visual.VisualData, marker) {
+					t.Fatalf("expected Merchant App visual to retain %q", marker)
+				}
+			}
+			return
+		}
+	}
+	t.Fatal("expected Merchant App source-bound visual")
+}
+
 func TestBusinessServicesExpansionUsesIndividualSourceBoundCards(t *testing.T) {
 	byID := map[string]ChapterNote{}
 	for _, note := range chapterNotes() {
