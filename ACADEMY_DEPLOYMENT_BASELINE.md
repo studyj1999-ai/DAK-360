@@ -218,3 +218,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `cfee953` added `note-p1-products-66-ippb-digital-life-certificate`, the dedicated first-party IPPB Digital Life Certificate source record and `visual-p1-products-ippb-digital-life-certificate-route`. The module distinguishes biometric life-certificate generation for an eligible pensioner from pension enrolment, payment, account opening and a universal agency-availability claim. It retains the stated pensioner / agency boundary, Aadhaar and mobile prerequisites, Post Office or doorstep request routes, required pension data, Pramaan ID result and current fee / doorstep-charge boundary.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Digital Life Certificate note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **66** and the source-bound **“IPPB Digital Life Certificate: check pension-agency availability, authenticate biometrically, then receive Pramaan ID”** service map.
+
+## IPPB Mobile Banking: DigiSmart Opening and Existing-Account Activation
+
+> **Released and checked:** 24 August 2026.
+
+Commit `9da068f` added `note-p1-products-67-ippb-mobile-banking`, the dedicated first-party IPPB Mobile Banking source record and `visual-p1-products-ippb-mobile-banking-access-map`. The module distinguishes DigiSmart app opening for a new customer from mobile-banking activation for an existing IPPB account. It retains the current registered-mobile, account / CIF / DOB, OTP and MPIN sequence, together with the page-listed app facilities and availability boundary.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Mobile Banking note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **67** and the source-bound **“IPPB Mobile Banking: separate new DigiSmart opening from existing-customer activation”** access map.
