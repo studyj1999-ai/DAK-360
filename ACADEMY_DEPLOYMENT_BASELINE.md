@@ -274,3 +274,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `2c9f432` added `note-p1-products-73-ippb-salary-account`, the first-party IPPB Salary Account source record and `visual-p1-products-ippb-salary-account-map`. The module preserves the ₹2 lakh balance cap, linked-POSA excess / no-POSA restriction, single-holder rule and EOD / quarterly interest timing. It expressly separates the detailed **Department of Posts staff** rate-and-charge table from general Salary Account FAQ claims.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Salary Account note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **73** and the source-bound **“IPPB Salary Account: keep the ₹2 lakh balance boundary, then apply the correct Salary Account source panel”** map.
+
+## IPPB Premium Savings Account: Subscription and Renewal Lifecycle
+
+> **Released and checked:** 24 August 2026.
+
+Commit `33874d6` added `note-p1-products-74-ippb-premium-savings-account`, the first-party IPPB Premium Savings Account source record and `visual-p1-products-ippb-premium-savings-account-map`. The module preserves the stated 10+ KYC entry condition, subscription and renewal charges, ₹2 lakh / linked-POSA relationship, listed premium benefits, rate boundaries and the 90-day non-payment downgrade / 180-day cooling-period lifecycle.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Premium Savings Account note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **74** and the source-bound **“IPPB Premium Savings Account: qualify, retain the ₹2 lakh / POSA boundary, then protect the renewal lifecycle”** map.
