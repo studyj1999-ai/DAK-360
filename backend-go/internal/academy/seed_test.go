@@ -127,6 +127,50 @@ func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T
 	}
 }
 
+func TestRMSChapterNotesAndVisualsRetainManualBoundaries(t *testing.T) {
+	notes := map[string]ChapterNote{}
+	for _, note := range chapterNotes() {
+		if note.TopicID == "p2-rms-mail-guard" {
+			notes[note.ID] = note
+		}
+	}
+
+	for _, expected := range []string{
+		"note-p2-rms-01-source-boundary",
+		"note-p2-rms-02-work-units",
+		"note-p2-rms-03-set-departments",
+		"note-p2-rms-04-supervision-and-allocation",
+		"note-p2-rms-05-stamps-and-custody",
+		"note-p2-rms-06-workpapers-daily-report",
+		"note-p2-rms-07-sorting-knowledge",
+		"note-p2-rms-08-close-of-duty",
+	} {
+		note, ok := notes[expected]
+		if !ok || note.Body == "" || note.SourceURL == "" || note.CurrentFactsAllowed || note.VerificationStatus != "historical_source_verified" {
+			t.Fatalf("expected bounded historical RMS note %s, got %#v", expected, note)
+		}
+	}
+
+	visuals := map[string]TopicVisualBlueprint{}
+	for _, visual := range topicVisualBlueprints() {
+		if visual.TopicID == "p2-rms-mail-guard" {
+			visuals[visual.ID] = visual
+		}
+	}
+	for _, expected := range []string{
+		"visual-p2-rms-set-architecture",
+		"visual-p2-rms-unit-comparison",
+		"visual-p2-rms-custody-handover",
+		"visual-p2-rms-workpaper-loop",
+		"visual-p2-rms-sorting-and-close",
+	} {
+		visual, ok := visuals[expected]
+		if !ok || !strings.Contains(visual.VisualData, "historicalBoundary") || visual.SourceDocumentID != "postal-manual-vii" {
+			t.Fatalf("expected source-bounded RMS visual %s, got %#v", expected, visual)
+		}
+	}
+}
+
 func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 	units := knowledgeUnits()
 	if len(units) < 5 {

@@ -102,4 +102,22 @@ describe("decodeBlueprint", () => {
 		expect(lastMile.layers[1]?.nodes).toHaveLength(2);
 		expect(lastMile.layers[3]?.nodes.map((node) => node.title)).toEqual(["Delivery-office induction", "Hub / centre induction"]);
 	});
+
+	it("keeps the richer bounded RMS visual curriculum readable without treating it as a current SOP", () => {
+		const rms = decodeBlueprint(visualData(JSON.stringify({
+			eyebrow: "Historical Manual VII study map · Chapter II and Rule 138",
+			historicalBoundary: "Historical/manual-rule syllabus text, not a current local operating instruction.",
+			layers: [
+				{ label: "1. Shared manual-rule frame", nodes: [{ title: "Common rule coverage", note: "Applies alike unless context makes a rule inapplicable." }] },
+				{ label: "2. Transit Section record rhythm", nodes: [{ title: "In / out trip bundles", note: "Separate monthly bundles." }] },
+				{ label: "3. Mail Office record rhythm", nodes: [{ title: "Daily work-paper bundles", note: "Name and date-stamp, then monthly office bundle." }] },
+				{ label: "4. Exam distinction", nodes: ["Use the cited unit and rule"] },
+			],
+		})));
+
+		expect(rms.historicalBoundary).toContain("not a current");
+		expect(rms.layers).toHaveLength(4);
+		expect(rms.layers[1]?.nodes[0]?.title).toBe("In / out trip bundles");
+		expect(rms.layers[3]?.nodes[0]).toEqual({ title: "Use the cited unit and rule" });
+	});
 });

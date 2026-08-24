@@ -80,8 +80,8 @@
 - [x] Correct the prior scope misunderstanding: KPSC was not requested and must not be added, restored, or represented in the Academy.
 - [x] Verify the user-identified three-wing model and record each wing’s official name, authority, function, and current-versus-historical boundary before changing the Organisation study map.
 - [x] Add frontend unit coverage for source-governed visual blueprint parsing, including legacy string nodes, richer APS node notes, and invalid-payload fallback.
-- [ ] Expand the RMS / Mail Guard chapter from bounded official Manual VII units into source-governed diagrams for purpose, Mail Office versus Section, sorting-set departments, named role holders, and custody/accountability flow.
-- [ ] Add direct frontend coverage for richer multi-map RMS visual payloads and retain safe fallback behavior for malformed data.
+- [x] Expand the RMS / Mail Guard chapter from bounded official Manual VII units into source-governed diagrams for purpose, Mail Office versus Section, sorting-set departments, named role holders, and custody/accountability flow.
+- [x] Add direct frontend coverage for richer multi-map RMS visual payloads and retain safe fallback behavior for malformed data.
 - [ ] Audit every active MTS / Postman / Mail Guard syllabus phrase against its current Academy chapter so no listed concept or sub-topic is left as a superficial summary.
 - [ ] Rebuild Products and Services as a detailed, source-governed chapter with separately explained current India Post services, financial schemes, insurance/pension links, IPPB scope, article categories, booking journeys, and dated rates or conditions where an official source supports them.
 - [ ] Establish a reusable chapter-completeness contract: official source map, full syllabus coverage, explained sub-topics, relationship/process visuals where useful, source date/status, and practice labelled separately from PYQs.
@@ -98,12 +98,12 @@
 - [ ] Add granular source-verified IPPB account, POSA linkage, remittance and service-access notes; do not reuse legacy balances, timings or fees without a current official source.
 - [ ] Resolve and add stamps / philately source-backed content, a clearly historical Franking Machine subchapter, and a current franking route only when the 2024 regulation text or equivalent first-party page is retrievable.
 - [ ] Add named Business service units—Direct Post, Media Post, e-Post, e-Payment, Franking Solution and parcel/logistics services—only after each official page or document is verifiably retrievable.
-- [ ] Build the RMS coaching-book reader with bounded Manual VII notes for scope, set departments, role responsibility, sorting, custody, work papers, daily reports and Mail Guard / Record Office accountability.
-- [ ] Add RMS visual blueprints for responsibility architecture, Mail Office / transit-section scope, custody and handover, work-paper control loop, and accountability / exception flow.
+- [x] Build the RMS coaching-book reader with bounded Manual VII notes for scope, set departments, role responsibility, sorting, custody, work papers, daily reports and Mail Guard / Record Office accountability.
+- [x] Add RMS visual blueprints for responsibility architecture, Mail Office / transit-section scope, custody and handover, work-paper control loop, and accountability / exception flow.
 - [x] Hide an absent current or historical source-boundary card instead of rendering an empty labelled banner in Academy visual maps.
 - [ ] Complete the Products and Services core as a data-first postal-service chapter—each Letter, Parcel, postage, stamp, franking, remittance and booking unit must retain its own current conditions, process, tariff / rate boundary and official source link.
 - [x] Add a bounded current Philately / postage-stamp Academy note that teaches the official page’s prepayment, postal-value and collectible-value distinction without inventing ordering, tariff or account terms not displayed by the source.
-- [ ] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
+- [x] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
 - [ ] Retain unreadable / redirecting Business and product pages as official catalogue leads; do not expand Direct Post, Media Post, e-Post, e-Payment, current remotely managed franking or Speed Post Parcel into factual learner notes until their individual official text is readable.
 - [ ] Keep financial schemes and insurance / pension policies as separately detailed Products and Services sub-units, connected to but not substituted for the core postal-product data chapter.
 - [ ] For every user-provided official link, verify its effective / last-reviewed date and reconcile any rate, fee, age, amount, benefit or condition against the current first-party page before learner publication.
