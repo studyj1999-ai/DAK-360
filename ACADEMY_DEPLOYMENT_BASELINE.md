@@ -138,3 +138,11 @@ The updated local learner flow visually confirms that each official chart now re
 DOM verification confirms that the 2025 image remains `1755` pixels wide inside an `877`-pixel horizontal viewport, and the dated 2022 image remains `1818` pixels wide inside an `892`-pixel horizontal viewport. Both viewports use `overflow-x: auto`; therefore, no landscape device is forced to downscale dense source labels to fit the available width.
 
 Commit `577fba8` was pushed to `main` on 24 August 2026. Vercel returned the live Organisation topic through the full learner route, and Render remained healthy. The deployed reader visibly shows the landscape instruction, the current 2025 source boundary, the dated 2022 source boundary, native-resolution official chart sheets, and a horizontal close-reading scrollbar. The final production check confirms the Functional Units chart is readable at close-view scale without altering its approved official source content.
+
+## Business Services: Individual Current-Source Cards
+
+> **Released and checked:** 24 August 2026.
+
+Commit `257269d` added a dedicated first-party India Post Business Services source record, six individually ordered current-source notes, and a compact decision map. The expansion separates **BNPL**, **Direct Marketing / Direct Post**, **Franking Solution**, **Media Post**, **e-Post**, and **e-Payment** instead of leaving them as a catalogue list. Each card uses labelled source-bound facts and retains an explicit boundary wherever a threshold, licence, tariff, agreement, network count, availability or commercial condition can change.
+
+The Vercel `p1-products-services` topic proxy was polled after deployment and returned both `note-p1-products-56-e-payment` and `visual-p1-products-business-services-map`; Render health remained healthy. The live learner route was then opened through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The chapter rendered normally with compact official-data cards, direct first-party source links and the new ordered Business Services sequence. The deployed e-Payment card visibly states the many-to-one collection concept and keeps biller-ID, tariff, network and live-eligibility fields behind its source boundary.

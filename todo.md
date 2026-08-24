@@ -130,7 +130,7 @@
 - [x] Make both official Organisation charts readable as full-width landscape study sheets with clear 2025-current and 2022-dated source boundaries for desktop and rotated mobile viewing.
 - [x] Audit Products and Services against the active syllabus and source-governed coverage gaps before selecting the next verified Academy expansion.
 - [x] Expand the next Products and Services units only from readable first-party current sources, using compact labelled study cards and source-bound visual aids where they materially improve learning.
-- [ ] Validate the expanded Products and Services reader through the live Academy learner route before starting the next syllabus chapter.
+- [x] Validate the expanded Products and Services reader through the live Academy learner route before starting the next syllabus chapter.
 - [x] Convert the remaining long savings-scheme, IPPB and Domestic Money Order note bodies into the same labelled current-data card format before claiming Products and Services is fully reformatted.
 - [x] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
 - [x] Retain unreadable / redirecting Business and product pages as official catalogue leads; expand Direct Post, Media Post, e-Post, e-Payment and Franking Solution only after their readable first-party India Post panel text was verified, while keeping Speed Post Parcel pending its own readable source.
