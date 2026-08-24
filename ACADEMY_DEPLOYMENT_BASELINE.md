@@ -162,3 +162,11 @@ The deployed Vercel topic proxy returned both the new note and visual IDs after 
 Commit `51b23da` added `note-p1-products-58-international-letter-post`, the corresponding first-party International Letter source record, and `visual-p1-products-international-mail-map`. The Academy material distinguishes International Letter Post, Parcel Post and EMS before any country or tariff decision. It intentionally excludes changeable tariff, country availability, foreign acceptance, registration-charge, compensation-value and SDR-conversion claims from timeless study text because the official panel displays a **29 April 2024** content-update date.
 
 The Vercel Products and Services API was polled until both the note and international-mail map IDs were present, while Render health remained healthy. The standard public learner route was refreshed through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The live reader visibly shows the International Letter Post compact card with the 2024 date boundary and the separate decision map instructing learners to identify the post category before consulting current destination rules.
+
+## IPPB DBT and BBPS Bill Payments: Separate Payment Concepts
+
+> **Released and checked:** 24 August 2026.
+
+Commit `caaff00` added separate source-governed cards for **IPPB Direct Benefit Transfer** and **IPPB Bill Payments**, with `visual-p1-products-ippb-payment-routes`. The module keeps DBT’s Aadhaar-linked IPPB Savings Account benefit-credit route distinct from BBPS bill collection. It retains the current-page nature of billers, payment channels, limits, NPCI/biller override conditions, charges and doorstep availability.
+
+The Vercel topic API was polled until both note IDs and the payment-route map were deployed, while Render health remained healthy. A cache-busted public learner route was completed through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader visibly showed the DBT card, the BBPS bill-payment card and the visual decision map, each with its current-source boundary.
