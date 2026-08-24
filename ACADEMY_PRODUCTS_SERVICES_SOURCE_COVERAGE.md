@@ -110,6 +110,17 @@ The first-party **IPPB AePS FAQ** is readable and supports a separate Aadhaar-an
 | Record and exception route | The page identifies a 12-digit RRN. Failed-transaction complaint, remote ON-US dispute and stated refund route depend on the transaction context and the bank holding the account. |
 | Current financial fields | Issuer-bank limits, the current NPCI single-financial-transaction maximum, transaction/doorstep charge, minor availability and joint-account conditions are source-bound fields, not permanent promises. |
 
+## 24 August 2026: IPPB Domestic Money Transfer Audit
+
+The first-party **IPPB Domestic Money Transfer** page is readable and supports a separate walk-in remittance module. It distinguishes a non-IPPB-account remitter’s cash-to-bank-account route from account-holder transfer rails and AePS. It provides a mobile-number remitter-registration route, beneficiary management, transfer, inquiry, refund and complaint steps, together with a stated current charge and a visible Full KYC availability boundary.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Customer and access route | Teach DMT as a walk-in cash-to-account service for non-IPPB-account remitters through the page-stated IPPB access-point / agent and Postman-GDS-counter technology route. |
+| Remitter and beneficiary journey | Preserve the current sequence of mobile-number registration, beneficiary registration, transfer, inquiry, refund and complaint handling. Do not collapse it into India Post Money Order or an IPPB customer transfer rail. |
+| Full KYC boundary | The page describes a mobile/Aadhaar/PAN upgrade for higher limits but explicitly marks Full KYC registration / upgradation as temporarily stopped. It must not be presented as a currently actionable enrollment route. |
+| Current commercial fields | The displayed 1% charge with a ₹10 minimum, linked limits, access-point availability, identification, KYC availability, refund and complaint conditions are direct current-page fields. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
