@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, organisationReaderSectionOrder, readerSectionOrder } from "./AcademyTextbookReader";
 
@@ -83,7 +84,22 @@ describe("decodeBlueprint", () => {
 			expect(blueprint.layers).toEqual([]);
 		});
 
-	it("returns an empty safe shape when a visual payload is invalid", () => {
+		it("keeps the manually numbered Postal Services Board panel out of an ordered-list container", () => {
+			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
+
+			expect(readerSource).toContain('<ul className="mt-2 grid list-none gap-1.5 p-0 text-xs leading-5 text-foreground sm:grid-cols-2">');
+			expect(readerSource).not.toContain('<ol className="mt-2 grid gap-1.5 text-xs leading-5 text-foreground sm:grid-cols-2"><>{blueprint.officialListItems');
+		});
+
+		it("keeps dense official charts in their direct source form with a landscape close-reading treatment", () => {
+			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
+
+			expect(readerSource).toContain("Landscape study sheet · native source resolution");
+			expect(readerSource).toContain("rotate your phone to landscape and swipe the sheet horizontally");
+			expect(readerSource).toContain('visual.id === "visual-p1-organisation-functional-units-2022-image" ? 1818 : 1755');
+		});
+
+		it("returns an empty safe shape when a visual payload is invalid", () => {
 		expect(decodeBlueprint(visualData("not-json"))).toEqual({ layers: [] });
 	});
 

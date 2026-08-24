@@ -114,3 +114,25 @@ The full public learner route was rechecked: **Academy → MTS / Postman / Mail 
 Commit `0455f83` added the bounded `note-p1-products-50-philately` note and its source-linked visual connection to the Products and Services reader. The Render backend topic endpoint and the Vercel `/api/v1/academy/topics/p1-products-services` proxy returned the release markers after deployment polling. The checked official India Post Philately overview supports the narrow learning claim that a postage stamp is a postal-service prepayment token with a specified postal value and may also have a collectible or intrinsic value that differs from that postal value. It does **not** support current ordering, stock, account, tariff, validity or availability claims, so none are presented as learner facts.
 
 The full learner route was re-entered cleanly on 24 August 2026: **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The English-only official-first reader loaded without an exception, retained the exact syllabus subtitle, and contained the Philately chapter note in its ordered source-linked sequence. A prior one-off client error followed an imprecise browser action; it did not recur on the clean route and no API or reader failure was reproduced.
+
+## Organisation Official Charts and Seed Recovery
+
+> **Released and visually checked:** 24 August 2026.
+
+Commit `9eebd50` repaired the Render startup conflict in the Academy seed by upserting chapter notes on the stable `(topic_id, sort_order)` key. This prevents renamed Organisation notes from colliding with earlier seed rows. Commit `11ce2c7` then introduced the learner-approved official Organisation charts, and commit `ddb2b0a` changed the chart delivery to direct first-party India Post image URLs after private asset paths did not render publicly.
+
+The live learner path was checked again through **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Organisation of the Department and Type of Post Offices**. The reader now starts with the direct official **Organisational Structure (As on 01.01.2025)** chart, the separately headed verbatim **Postal Services Board** member list, and the direct official **Department Of Posts — Functional Units (As on 01.12.2022)** chart. Both charts rendered as images rather than alternative text and remained clickable for full-size reading. Their current-versus-dated source boundaries were visible above the respective images. The Board list’s double-number presentation was corrected in the reader without changing the approved official names or order.
+
+### Readability assessment before landscape treatment
+
+The direct official 2025 Organisation chart is `1755 × 1241` pixels, while the direct official dated 2022 Functional Units chart is `1818 × 683` pixels. Both source images open successfully at their first-party URLs, but their dense labels are not comfortably readable at ordinary inline phone scale. The next reader update will preserve these official images as the authoritative originals and add an orientation-aware full-width landscape study-sheet presentation for close reading; the existing 2025-current and 2022-dated source boundaries will remain attached to the corresponding chart.
+
+The untouched originals were saved only in a temporary local audit folder for dimension and readability inspection; they will not be committed, hosted, or substituted for their direct first-party source URLs.
+
+Source-tile review confirms that the 2025 chart contains the official top-level Ministry / Minister of State, Secretary (Posts) / Chairperson Postal Services Board, Director General Postal Services, Postal Services Board member portfolios, and the `CPMsG of 23 Postal Circles` operation branch. The source will therefore remain visible as an original image rather than being replaced with a guessed reconstruction; the reader treatment will concentrate on clearer orientation, available viewport area and optional close viewing.
+
+All four overlapping source tiles were reviewed in row-major order. The lower branches confirm only the labels legible in the official image, including Directorate-level support and the chart’s own acronym legend. No additional hierarchy labels will be invented or expanded into a replacement diagram.
+
+The updated local learner flow visually confirms that each official chart now renders in a full-width, native-resolution landscape viewport with a visible horizontal scrollbar. The Functional Units sheet shows its official APS, CEPT, PLI, Postal Training Centre and RMS branches at readable close-view scale, while retaining its dated source boundary. The viewer’s landscape instruction and direct official-image link remain visible above the sheet.
+
+DOM verification confirms that the 2025 image remains `1755` pixels wide inside an `877`-pixel horizontal viewport, and the dated 2022 image remains `1818` pixels wide inside an `892`-pixel horizontal viewport. Both viewports use `overflow-x: auto`; therefore, no landscape device is forced to downscale dense source labels to fit the available width.

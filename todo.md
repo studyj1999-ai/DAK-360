@@ -125,6 +125,10 @@
 - [x] Compare DAK 360, Postal Hub, DAK Postal Nexus and DAK Connect for obvious web-name collision risk, recall and postal-platform fit before locking the public rebrand.
 - [x] Define and obtain approval for a DAK 360 public-brand direction before applying the approved rebrand in the app; retain the successful existing logo treatment and colour palette rather than creating a separate new mark.
 - [x] Preserve the current successful colour palette and visual layout during the public DAK 360 rebrand; remove the legacy launch-animation control and retain neutral, accessible interaction motion where useful.
+- [ ] Inspect and migrate the Vercel frontend and Render backend hostnames to DAK 360-compatible URLs, updating dependent rewrites, CORS and public documentation only after a safe cutover plan is confirmed.
+- [x] Complete the Organisation reader’s final live visual check, resolve the visible Board-list numbering issue, and record the Render seed repair plus official-chart delivery in the Academy deployment baseline.
+- [x] Make both official Organisation charts readable as full-width landscape study sheets with clear 2025-current and 2022-dated source boundaries for desktop and rotated mobile viewing.
+- [ ] Audit Products and Services against the active syllabus and source-governed coverage gaps before selecting the next verified Academy expansion.
 - [x] Convert the remaining long savings-scheme, IPPB and Domestic Money Order note bodies into the same labelled current-data card format before claiming Products and Services is fully reformatted.
 - [x] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
 - [ ] Retain unreadable / redirecting Business and product pages as official catalogue leads; do not expand Direct Post, Media Post, e-Post, e-Payment, current remotely managed franking or Speed Post Parcel into factual learner notes until their individual official text is readable.
