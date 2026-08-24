@@ -175,7 +175,7 @@ func knowledgeUnits() []KnowledgeUnit {
 }
 
 func topicVisualBlueprints() []TopicVisualBlueprint {
-	return []TopicVisualBlueprint{
+	visuals := []TopicVisualBlueprint{
 		{
 			ID: "visual-p1-organisation-architecture", TopicID: "p1-organisation", SourceDocumentID: "dop-current-organisation", VisualKind: "hierarchy", Title: "Department of Posts: one-page administrative flowchart", VisualData: `{"layout":"tree","eyebrow":"Current organisation tree · verified first-party sources","introduction":"Read this from top to bottom. The civil field chain is Ministry → Department → Circle → Region / PMG → Postal or RMS Division. The historic HO / SO / BO and RMS Office / Section study paths are shown only with their own boundary.","currentBoundary":"Current central India Post source: Ministry of Communications → Department of Posts → 23 Postal Circles headed by Chief Postmaster General → Regions headed by Postmaster General → Postal / RMS Divisions. Official Circle documents make the Circle Office / Regional Office / Divisional Office labels concrete, but do not create one national staff template.","historicalBoundary":"HO / SO / BO, E.D. office, RMS Office and Section wording comes from the historical Paper I Guide. It is used for the textbook terms, not as a current national administrative chart.","layers":[{"label":"1. Ministry level","description":"Government level","nodes":[{"title":"Ministry of Communications","note":"The current India Post page places the Department of Posts under this Ministry."}]},{"label":"2. Department level","description":"National postal administration","nodes":[{"title":"Department of Posts","note":"The Department carries the national postal administration role in the current hierarchy."}]},{"label":"3. Headquarters level","description":"Apex management and functional support","nodes":[{"title":"Postal Services Board","note":"The current page calls it the Department’s apex management body."},{"title":"Postal Directorate support","note":"DDGs, Directors and ADGs provide the stated functional support at headquarters."}]},{"label":"4. Circle-level routes","description":"Civil field administration plus separate Armed Forces route","nodes":[{"title":"Circle / Circle Office — CPMG","note":"The current source says each of 23 Postal Circles is headed by a Chief Postmaster General; official Circle charts use O/O CPMG / Circle Office labels."},{"title":"Base Circle — Army Postal Service (APS)","note":"A separate current Circle for Armed Forces postal communication, headed by Addl DG APS; it is not a normal Postal Division."}]},{"label":"5. Regional / PMG layer","description":"Civil field administration","nodes":[{"title":"Region / Regional Office — PMG","note":"The current page says each Region is headed by a Postmaster General. Official AP Circle structure illustrates PMG Regional Office branches; use PMG, not an undefined nationwide “PMO office” label."}]},{"label":"6. Divisional Office layer","description":"Field units under the Region","nodes":[{"title":"Postal Division / Divisional Office","note":"The current central page calls Divisions Postal / RMS field units. Official Delhi Circle chart specifically labels an Organizational Chart for Division Office; local staff designations vary by Circle."},{"title":"RMS Division","note":"The current central page names RMS Divisions alongside Postal Divisions; its detailed work structure is taught separately in Paper II Manual VII."}]},{"label":"7. Service and study paths below the division","description":"Keep post-office, RMS and APS paths distinct","nodes":[{"title":"Head Office → Sub Office → Branch Office","note":"Historical Guide / Manual textbook route for office class and accounts learning; do not treat E.D. wording as current terminology."},{"title":"RMS Office / Section","note":"Historical Guide work-unit terms; detailed Mail Office / Transit Section, set and Mail Guard rules are in Paper II Manual VII."},{"title":"APS connection","note":"Base Circle supports Armed Forces postal communication and stays separate from the ordinary HO / SO / BO chain."}]}]}`, SourceBasis: "Current India Post Our Organisation page; official Structure of All Circles index; Delhi Circle and Andhra Pradesh Circle first-party structure documents, checked 24 August 2026. HO/SO/BO and RMS Office/Section are separately bounded historical Guide study terms.", VerificationStatus: "current_source_verified", SortOrder: 1,
 		},
@@ -255,6 +255,23 @@ func topicVisualBlueprints() []TopicVisualBlueprint {
 			ID: "visual-p1-products-philately-concept-map", TopicID: "p1-products-services", SourceDocumentID: "india-post-current-philately", VisualKind: "comparison", Title: "Philately: separate postal prepayment value from collectible value", VisualData: `{"eyebrow":"Current India Post Philately overview · page reviewed 12 August 2026","currentBoundary":"The official overview supports these concepts and links to the Philately Website. It does not publish a current order price, account rule or stamp-validity table in the retrieved content.","layers":[{"label":"1. Postal-service origin","nodes":[{"title":"Specified-value receipt","note":"India Post describes postage stamps as originating as a receipt denoting a specified value."},{"title":"Prepayment connection","note":"The page connects that receipt concept to prepayment for postal service."}]},{"label":"2. Philatelic interest","nodes":[{"title":"History, art and culture","note":"The official overview describes stamps as carriers of historical, artistic and cultural expression."},{"title":"Collectible item","note":"Intrinsic and actual collectible value may differ greatly from postal value."}]},{"label":"3. Keep the question bounded","nodes":[{"title":"Concept question","note":"Use the postal-value versus collectible-value distinction."},{"title":"Live purchase or validity question","note":"Open the linked official Philately Website; do not infer price, ordering or current validity from this overview."}]}]}`, SourceBasis: "India Post — Philately overview, last reviewed 12 August 2026.", VerificationStatus: "current_source_verified", SortOrder: 13,
 		},
 	}
+	for i := range visuals {
+		if visuals[i].ID == "visual-p1-organisation-architecture" {
+			visuals[i].VisualKind = "official_chart"
+			visuals[i].Title = "Organisational Structure (As on 01.01.2025)"
+			visuals[i].VisualData = `{"imageUrl":"/manus-storage/department-of-posts-organisation-2025_86bbc724.png","imageAlt":"Official Department of Posts Organisational Structure as on 1 January 2025","eyebrow":"Official Department of Posts chart · As on 01.01.2025","introduction":"Direct official chart supplied by the learner. Open or zoom the image to read its reporting and acronym labels.","officialListTitle":"Postal Services Board","officialListItems":["Shri Subrat Das, Secretary, Department of Posts & Chairperson, Postal Services Board, Postal Services Board","Shri Jitendra Gupta, Director General Postal Services, Postal Services Board","Ms. Manisha Sinha, Member Financial Services, Postal Services Board","Shri Harpreet Singh, Member Operations, Postal Services Board","Col S.F.H. Rizvi, Member Human Resource Development, Postal Services Board","Shri K. Prakash, Member Personnel, Postal Services Board","Ms. Smriti Sharan, Member Customer Satisfaction, Postal Services Board","Ms. Pratibha Nath, Member Estates, Postal Services Board","Ms. Mariamma Thomas, Member Philatey, Media and Communication, Postal Services Board","Shri Shreeshail Malge, (Permanent invitee to the Board), Joint Secretary and Financial Advisor","Dr. Sachin Mittal, Secretary PSB, Postal Services Board"],"currentBoundary":"This is the current Organisation Structure shown on the Department of Posts page as on 01.01.2025. The page was reviewed 12 August 2026."}`
+			visuals[i].SourceBasis = "User-supplied official India Post Organisational Structure image, as on 01.01.2025; Department of Posts — Our Organisation page."
+		}
+	}
+	return append(visuals, organisationFunctionalUnitsChart())
+}
+
+func organisationFunctionalUnitsChart() TopicVisualBlueprint {
+	return TopicVisualBlueprint{
+		ID: "visual-p1-organisation-functional-units-2022-image", TopicID: "p1-organisation", SourceDocumentID: "dop-current-organisation", VisualKind: "official_chart", Title: "Department Of Posts — Functional Units (As on 01.12.2022)",
+		VisualData:  `{"imageUrl":"/manus-storage/department-of-posts-functional-units-2022_c9cc4141.png","imageAlt":"Official Department of Posts Functional Units chart as on 1 December 2022","eyebrow":"Official Department of Posts chart · As on 01.12.2022","introduction":"Direct official Functional Units chart supplied by the learner. Read it as the dated functional-unit map shown by India Post.","historicalBoundary":"This official chart is explicitly dated 01.12.2022. It is shown as-is for study; do not treat a dated functional branch or title as a current local staffing or SOP instruction."}`,
+		SourceBasis: "User-supplied official India Post Department of Posts Functional Units image, as on 01.12.2022; published on Department of Posts — Our Organisation page.", VerificationStatus: "historical_source_verified", SortOrder: 2,
+	}
 }
 
 func organisationChapterNotes() []ChapterNote {
@@ -274,6 +291,7 @@ func organisationChapterNotes() []ChapterNote {
 			notes[i].ContentVersion = 3
 		}
 	}
+	notes = append(notes, organisationAcronymNote())
 	return notes
 }
 
@@ -319,6 +337,10 @@ func compactOrganisationBodies() map[string]string {
 - **Personnel link:** APS officers are on deputation from Civil Posts; current page states 75% of other ranks are drawn from Department of Posts.
 - **Position in tree:** Separate Base Circle / APS route; not below a normal Postal Division or HO / SO / BO chain.`,
 	}
+}
+
+func organisationAcronymNote() ChapterNote {
+	return ChapterNote{ID: "note-p1-organisation-09-chart-acronyms", TopicID: "p1-organisation", SourceDocumentID: "dop-current-organisation", NoteKind: "current_detail", Title: "Chart acronyms: read the official labels first", Body: "- **CGM:** Chief General Manager.\n- **DDG:** Deputy Director General.\n- **GM:** General Manager.\n- **CPMG:** Chief Postmaster General.\n- **PMG:** Postmaster General.\n- **APS:** Army Postal Service.\n- **RMS:** Railway Mail Service.\n- **HO / SO / BO:** Head Office / Sub Office / Branch Office; these office-class terms are separately sourced from the historical PO Guide / Manual textbook route.", SourceReference: "Official India Post Organisational Structure as on 01.01.2025; Department of Posts Functional Units chart as on 01.12.2022; HO/SO/BO source boundary: PO Guide Part I and Postal Manual V", SourceURL: "https://www.indiapost.gov.in/ministry/ourorganisation", VerificationStatus: "current_source_verified", CurrentFactsAllowed: true, EffectiveDate: "2026-08-12", ContentVersion: 1, SortOrder: 9}
 }
 
 func rmsChapterNotes() []ChapterNote {
@@ -716,7 +738,7 @@ func practiceQuestions() []Question {
 }
 
 func studyMaterials() []StudyMaterial {
-	return []StudyMaterial{
+	materials := []StudyMaterial{
 		{
 			ID: "material-p1-organisation-v1", TopicID: "p1-organisation",
 			OfficialExtract: `ORGANISATION
@@ -1029,6 +1051,47 @@ Business Services: the India Post Business Services page lists BNPL, Direct Mark
 			VerificationStatus: "syllabus_source_declared", ContentVersion: 1,
 		},
 	}
+	for i := range materials {
+		if materials[i].TopicID == "p1-organisation" {
+			materials[i].OfficialExtract = organisationOfficialOrganisationText() + "\n\n--- Historical PO Guide Part I textbook extract ---\n\n" + materials[i].OfficialExtract
+			materials[i].ExtractSourceReference = "User-supplied official India Post Organisation Overview / Governance System / Postal Services Board / chart captions; Department of Posts — Our Organisation page, last reviewed 12 August 2026. Historical PO Guide Part I text follows under its own boundary."
+			materials[i].ExtractPageReference = "Official webpage text supplied by user; Organisational Structure (As on 01.01.2025); Functional Units (As on 01.12.2022)"
+			materials[i].ContentVersion = 3
+		}
+	}
+	return materials
+}
+
+func organisationOfficialOrganisationText() string {
+	return `Organization Overview
+
+The Department of Posts comes under the Ministry of Communications. The Postal Service Board, the apex management body of the Department, comprises the Chairman and seven Members. The seven members of the Board hold portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure and Service Quality& Marketing respectively. The Additional Secretary and Financial Advisor to the Department is a permanent invitee to the Board. The Board is assisted by a senior staff officer of the Directorate as Secretary to the Board. Deputy Directors General, Directors and Assistant Directors General provide the necessary functional support for the Board at the Headquarters.
+
+Governance System
+
+For providing postal services, the whole country has been divided into 23 postal circles. Each Circle is co-terminus with a State except for Gujarat Circle (which also administers the Union Territories of Daman & Diu and Dadra & Nagar Haveli), Kerala Circle (which includes the Union Territory of Lakshadweep) , Maharashtra Circle (which has within its jurisdiction the State of Goa), North East Circle (which comprises six North Eastern States - Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland & Tripura), Punjab Circle (which has within its administrative jurisdiction, the Union Territory of Chandigarh), Tamil Nadu Circle (which also administers the Union Territory of Pondicherry) and West Bengal Circle (which also administers the state of Sikkim and the Union Territory of Andaman and Nicobar Islands) . Each of these Circles is headed by a Chief Postmaster General. Each Circle is further divided into Regions comprising field units, called Divisions (Postal / RMS Divisions). Each Region is headed by a Postmaster General. In the Circles and Regions there are other functional units like Circle Stamp Depots, Postal Stores Depots and Mail Motor Service etc. Besides these 23 Circles, there is another Circle, called Base Circle, to cater to the postal communication needs of the Armed Forces. The Base Circle is headed by an Additional Director General, Army Postal Service in the rank of a Major General. The officer cadre of the Army Postal Service comprises officers on deputation from the Civil Posts. Seventy five percent of the other ranks of the Army Postal Service are also drawn from the Department of Posts and the remaining personnel are recruited by the Army.
+
+Postal Services Board
+
+Shri Subrat Das, Secretary, Department of Posts & Chairperson, Postal Services Board, Postal Services Board
+Shri Jitendra Gupta, Director General Postal Services, Postal Services Board
+Ms. Manisha Sinha, Member Financial Services, Postal Services Board
+Shri Harpreet Singh, Member Operations, Postal Services Board
+Col S.F.H. Rizvi, Member Human Resource Development, Postal Services Board
+Shri K. Prakash, Member Personnel, Postal Services Board
+Ms. Smriti Sharan, Member Customer Satisfaction, Postal Services Board
+Ms. Pratibha Nath, Member Estates, Postal Services Board
+Ms. Mariamma Thomas, Member Philatey, Media and Communication, Postal Services Board
+Shri Shreeshail Malge, (Permanent invitee to the Board), Joint Secretary and Financial Advisor
+Dr. Sachin Mittal, Secretary PSB, Postal Services Board
+
+Organizational Structure (As on 01.01.2025)
+
+Organisational structure of the Department of Posts as on 1 January 2025, showing the hierarchy from the Postal Service Board down through the seven member portfolios (Personnel, Operations, Technology, Financial Services, HRD, Infrastructure, and Service Quality & Marketing) and into the 23 postal circles.
+
+Department Of Posts-Functional Units (As on 01.12.2022)
+
+Functional units of the Department of Posts as on 1 December 2022, showing how the postal directorate is organised into business and operational units.`
 }
 
 func syllabusTopics() []Topic {

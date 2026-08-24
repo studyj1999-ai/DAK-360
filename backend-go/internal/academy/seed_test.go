@@ -153,7 +153,7 @@ func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T
 			officeChain = note
 		}
 	}
-	for _, expected := range []string{"note-p1-organisation-01-source-boundary", "note-p1-organisation-02-ministry-department-hq", "note-p1-organisation-03-circle-office", "note-p1-organisation-04-regional-pmg", "note-p1-organisation-05-divisional-office", "note-p1-organisation-06-post-office-chain", "note-p1-organisation-07-rms-path", "note-p1-organisation-08-base-circle-aps"} {
+	for _, expected := range []string{"note-p1-organisation-01-source-boundary", "note-p1-organisation-02-ministry-department-hq", "note-p1-organisation-03-circle-office", "note-p1-organisation-04-regional-pmg", "note-p1-organisation-05-divisional-office", "note-p1-organisation-06-post-office-chain", "note-p1-organisation-07-rms-path", "note-p1-organisation-08-base-circle-aps", "note-p1-organisation-09-chart-acronyms"} {
 		if !seen[expected] {
 			t.Fatalf("expected detailed Organisation note %s", expected)
 		}
@@ -264,10 +264,13 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 			t.Fatalf("expected a source-backed visual blueprint for %s", topicID)
 		}
 	}
-	for _, expected := range []string{"Army Postal Service", "Base Circle", "currentBoundary", "historicalBoundary", "23 Postal Circles", "Circle / Circle Office", "Region / Regional Office", "Divisional Office"} {
+	for _, expected := range []string{"imageUrl", "department-of-posts-organisation-2025", "Official Department of Posts Organisational Structure", "officialListTitle", "Postal Services Board", "currentBoundary"} {
 		if !strings.Contains(organisationVisualData, expected) {
-			t.Fatalf("expected APS-aware Organisation visual to include %q", expected)
+			t.Fatalf("expected official Organisation chart visual to include %q", expected)
 		}
+	}
+	if !visualIDs["visual-p1-organisation-functional-units-2022-image"] {
+		t.Fatal("expected direct official Organisation Functional Units chart visual")
 	}
 	for _, expected := range []string{"visual-p1-products-parcel-retail-flow", "visual-p1-products-money-order-flow", "visual-p1-products-pli-rpli-map", "visual-p1-products-domestic-tariff-map", "visual-p1-products-parcel-last-mile-flow", "visual-p1-products-ippb-posa-payment-map", "visual-p1-products-jansuraksha-map", "visual-p1-products-philately-concept-map"} {
 		if !visualIDs[expected] {

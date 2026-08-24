@@ -364,6 +364,19 @@ Government of India
 
 This diagram is an explanatory current-architecture representation based on the official organisation page. It will not alter or replace the historical Post Office Guide’s clause text, and it will be versioned because the current hierarchy, portfolios, circle count, and titles can change. The Academy must name APS directly as the Base Circle’s Army Postal Service context rather than reducing it to an unexplained “Base Circle”.
 
+### Department functional-units tree — first-party chart boundary confirmed 24 August 2026
+
+The user-supplied functional-units tree matches the image published on the current first-party **Our Organisation** page with the caption **“Department Of Posts-Functional Units (As on 01.12.2022)”**. The same page separately presents its organisational structure as on **1 January 2025** and its page footer states a review date of **12 August 2026**. The Academy may therefore use the supplied tree’s arrangement as the first-page diagram layout, but it must visibly label the functional-unit branches as a **functional chart dated 1 December 2022**, not as the current national reporting hierarchy.
+
+| Functional-tree layer | Source-governed Academy treatment |
+|---|---|
+| Secretary (Posts) / Chairperson, Postal Services Board; Director General Postal Services; Board member / coordination layer | Current official organisation page supports the Postal Services Board as apex management body, its Chairperson, seven member portfolios and Directorate support. Use a concise current headquarters label; do not make the 2022 diagram’s exact member-function grouping a current reporting claim. |
+| Army Postal Service; CPMG; PLI Directorate; Business Development Directorate; RAKNPA; Parcel Directorate | Render as **2022 functional-chart branches**. The current page independently supports Base Circle / APS and CPMG / Circle governance, while functional-chart labels remain historically dated unless a separate current first-party page supports the exact office role. |
+| Regional PMG; Postal / RMS Division; Circle Stamp Depot; Postal Stores Depot; Mail Motor Service | Current page supports Regions headed by PMG, Postal / RMS Divisions and names Circle Stamp Depots, Postal Stores Depots and Mail Motor Service as other functional units in Circles and Regions. The exact 2022 branch placement remains historical-functional-chart context. |
+| GPO, FPO, subdivision, HO / SO / BO, RMS Record Office / Mail Office / Section | Use as clearly separated study / functional paths. HO / SO / BO and RMS Office / Section definitions remain historical PO Guide / Manual study terms; the 2022 functional-chart placement must not be stated as current SOP or universal staffing. |
+
+> **Diagram rule:** The first visual may reproduce the functional-tree learning shape—headquarters functions, civil field hierarchy and APS branch—but every functional-chart label carries the visible **“Functional chart: 1 Dec 2022”** boundary. The current 2025 hierarchy and historical textbook terms retain their own labelled boundaries. No raw source image is committed, deployed or stored in the database.
+
 ## Study-Book Design Findings
 
 Public postal-exam study sources consistently organise material by **Paper → source book → topic**, then use short notes and question practice. They are useful for observing learner expectations, but their text and claims are not official Academy source text. The DAK OS version will add the missing value: source status, full bounded textbook extracts, connected architecture diagrams, process flows, and source-linked practice.

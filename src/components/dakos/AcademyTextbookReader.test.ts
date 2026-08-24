@@ -18,7 +18,7 @@ function visualData(visualData: string) {
 describe("decodeBlueprint", () => {
 	it("keeps the teacher-style reader sequence official-first and practice-last", () => {
 		expect(readerSectionOrder).toEqual(["source", "official", "notes", "visuals", "practice"]);
-		expect(organisationReaderSectionOrder).toEqual(["flowchart", "source", "official", "notes", "supporting-visuals", "practice"]);
+			expect(organisationReaderSectionOrder).toEqual(["official-charts", "source", "official", "notes", "supporting-visuals", "practice"]);
 	});
 
 	it("renders stored point-wise note syntax as clean reader bullets", () => {
@@ -52,7 +52,7 @@ describe("decodeBlueprint", () => {
 		expect(blueprint.historicalBoundary).toBe("Historical source boundary");
 	});
 
-	it("preserves the Organisation full-page tree layout and current field-administration labels", () => {
+		it("preserves the Organisation full-page tree layout and current field-administration labels", () => {
 		const blueprint = decodeBlueprint(visualData(JSON.stringify({
 			layout: "tree",
 			currentBoundary: "Circle → Region / PMG → Postal / RMS Division.",
@@ -65,8 +65,23 @@ describe("decodeBlueprint", () => {
 
 		expect(blueprint.layout).toBe("tree");
 		expect(blueprint.layers.map((layer) => layer.label)).toContain("Divisional Office layer");
-		expect(blueprint.currentBoundary).toContain("Region / PMG");
-	});
+			expect(blueprint.currentBoundary).toContain("Region / PMG");
+		});
+
+		it("keeps the user-approved official chart image and Postal Services Board list in backend visual data", () => {
+			const blueprint = decodeBlueprint(visualData(JSON.stringify({
+				imageUrl: "/manus-storage/department-of-posts-organisation-2025_86bbc724.png",
+				imageAlt: "Official Department of Posts Organisational Structure as on 1 January 2025",
+				officialListTitle: "Postal Services Board",
+				officialListItems: ["Shri Subrat Das, Secretary, Department of Posts & Chairperson, Postal Services Board, Postal Services Board"],
+				currentBoundary: "Current official chart as on 01.01.2025.",
+			})));
+
+			expect(blueprint.imageUrl).toContain("department-of-posts-organisation-2025");
+			expect(blueprint.officialListTitle).toBe("Postal Services Board");
+			expect(blueprint.officialListItems).toHaveLength(1);
+			expect(blueprint.layers).toEqual([]);
+		});
 
 	it("returns an empty safe shape when a visual payload is invalid", () => {
 		expect(decodeBlueprint(visualData("not-json"))).toEqual({ layers: [] });
