@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, readerSectionOrder } from "./AcademyTextbookReader";
+import { decodeBlueprint, formatChapterNoteBody, readerSectionOrder } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -20,7 +20,11 @@ describe("decodeBlueprint", () => {
 		expect(readerSectionOrder).toEqual(["source", "official", "notes", "visuals", "practice"]);
 	});
 
-  it("normalizes legacy string nodes and preserves a source-governed APS note", () => {
+	it("renders stored point-wise note syntax as clean reader bullets", () => {
+		expect(formatChapterNoteBody("- **Current layer:** official page\n- **Historic layer:** guide")).toBe("• Current layer: official page\n• Historic layer: guide");
+	});
+
+	  it("normalizes legacy string nodes and preserves a source-governed APS note", () => {
     const blueprint = decodeBlueprint(visualData(JSON.stringify({
       eyebrow: "Current organisation view · first-party source",
       currentBoundary: "Current source boundary",

@@ -166,6 +166,14 @@ Postal ABC’s public pages present postal-exam preparation by exam pathway (MTS
 
 It is **not** an official Department of Posts or Government factual source. No rate, eligibility, policy, rule, question, answer, historical claim or book content from Postal ABC is copied into Academy. DAK OS keeps the user-approved three Academy functions—Syllabus Copy, Study Material, and PYQ + Practice—and sources all factual study material independently from first-party documents and pages.
 
+### Department of Posts organisation hierarchy — first-party page checked 24 August 2026
+
+The current Department of Posts **Our Organisation** page states that the Department comes under the **Ministry of Communications**. It describes the **Postal Services Board** as the Department’s apex management body and says it comprises a Chairperson and seven members. The page names the Board portfolios as Personnel, Operations, Technology, Financial Services, HRD, Infrastructure, and Service Quality & Marketing; it identifies the Additional Secretary and Financial Advisor as permanent invitee, a Directorate senior staff officer as Secretary to the Board, and DDGs / Directors / ADGs as functional support at Headquarters.
+
+The same page labels its organisation chart **“As on 01.01.2025”** and states it extends into **23 postal circles**. This is the governing current architecture boundary for the Academy map. The page also exposes a separate Department functional-units image dated **1 December 2022**; it must be visibly distinguished from the 2025 hierarchy chart. Current page content itself was last reviewed 12 August 2026.
+
+> **Organisation-map rule:** The Academy may teach the verified management path—Ministry of Communications → Department of Posts → Postal Services Board / Directorate support → circles—using this source. Postal and RMS office paths, Base Circle / APS context and historical PO Guide terminology must remain separately labelled by their own source and date; no unsupported branch, cadre or obsolete label is inserted merely to fill a visual box.
+
 ## Existing DAK OS Presentation Reference — Not an Academy Source
 
 The existing frontend `productsData.ts` is a useful **coaching-book presentation reference**. It models each scheme with a long overview, eligibility, documents, rate / amount, tenure, benefits / closure process, FAQs, official references and a last-updated field. This is the detailed, scheme-by-scheme learner structure requested for the Academy.
