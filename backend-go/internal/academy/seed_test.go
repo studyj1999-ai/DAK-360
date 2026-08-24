@@ -1,6 +1,7 @@
 package academy
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -84,7 +85,13 @@ func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
 func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.T) {
 	notes := chapterNotes()
 	productsNotes := make([]ChapterNote, 0, len(notes))
+	seenTopicSort := map[string]bool{}
 	for _, note := range notes {
+		key := note.TopicID + ":" + strconv.Itoa(note.SortOrder)
+		if seenTopicSort[key] {
+			t.Fatalf("expected unique topic and sort order for every Academy note, got duplicate %s", key)
+		}
+		seenTopicSort[key] = true
 		if note.TopicID == "p1-products-services" {
 			productsNotes = append(productsNotes, note)
 		}
