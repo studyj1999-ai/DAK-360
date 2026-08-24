@@ -234,3 +234,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `50cc130` added `note-p1-products-68-ippb-sms-banking`, the dedicated first-party IPPB SMS Banking source record and `visual-p1-products-ippb-sms-banking-command-map`. The module distinguishes registered-mobile SMS access from mobile-app activation, QR Card use and AePS. It preserves the source-listed no-internet / all-handset / 24×7 boundary, current command destination, information and protection commands, and the Virtual Debit Card renewal timeframe boundary.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the SMS Banking note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **68** and the source-bound **“IPPB SMS Banking: use the registered mobile, choose the stated command, then retain the current boundary”** map.
+
+## IPPB Missed Call Banking: Linked-Mobile Account Information
+
+> **Released and checked:** 24 August 2026.
+
+Commit `c0af36b` added `note-p1-products-69-ippb-missed-call-banking`, the dedicated first-party IPPB Missed Call Banking source record and `visual-p1-products-ippb-missed-call-banking-number-map`. The module separates linked-mobile enrollment from subsequent balance-enquiry and mini-statement calls, preserving the current no-internet / all-handset / 24×7 boundary and all three number-pair roles.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Missed Call Banking note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **69** and the source-bound **“IPPB Missed Call Banking: register the linked mobile first, then use the separate account-information numbers”** map.
