@@ -105,3 +105,5 @@
 - [ ] Keep financial schemes and insurance / pension policies as separately detailed Products and Services sub-units, connected to but not substituted for the core postal-product data chapter.
 - [ ] For every user-provided official link, verify its effective / last-reviewed date and reconcile any rate, fee, age, amount, benefit or condition against the current first-party page before learner publication.
 - [x] Add the two-page India Post Domestic Tariff as a dated core Products and Services reference for Letter, Letter Card, Post Card, Book Post, special publications and Gyan Post; exclude unscoped value-addition fees from generic product claims.
+- [x] Add a current India Post Parcel Last Mile coaching-book unit that distinguishes its bulk / contractual local-delivery route, 5 kg boundary, value additions and separately priced induction channels from ordinary retail parcel booking.
+- [ ] Complete the current Parcel Last Mile release verification and provide its live Academy output for immediate user review before starting another Products and Services subtopic.

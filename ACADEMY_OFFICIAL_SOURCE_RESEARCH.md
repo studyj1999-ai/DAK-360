@@ -122,6 +122,21 @@ The direct-document review confirms the Academy should **not** use a single smal
 | Gyan Post | ₹20 up to 300 g; ₹25 for 301–500 g, exclusive of applicable taxes; page 2 continues its stated weight slabs: ₹35 / ₹50 / ₹65 / ₹80 / ₹100 for 501–1000 / 1001–2000 / 2001–3000 / 3001–4000 / 4001–5000 g. | Turn into one dated weight-slab table inside the Gyan Post note. |
 | Additional services on tariff page | Page 2 lists: air-mail fee; embossed envelope; registration; attested copy; Speed Post Parcel insurance; contractual COD; proof of delivery; and OTP-based delivery charges. | Do not attach a value-addition charge to another product until the page’s item-specific scope is clear; create only source-bounded notes where a full product link is also verified. |
 
+### India Post Parcel Last Mile — current page, checked 23 August 2026
+
+> **Current-fact boundary:** The official [India Post Parcel Last Mile](https://www.indiapost.gov.in/mailproducts/domesticservices/indiapostparcellastmile) page was last reviewed on **12 August 2026**. It states that the service was introduced with effect from **1 August 2026** through S.O. 4241(E), published in the Gazette on 31 July 2026. The page must be treated as the current product and tariff source for this note.
+
+| Aspect | Verified first-party statement | Academy use |
+|---|---|---|
+| Intended customer / journey | The service is suited to bulk or contractual customers, including e-commerce firms, seeking a last-mile solution. Parcels are booked at the delivery office or identified parcel hub / parcel processing centre for delivery in that office’s local jurisdiction. | Explain it as a local last-mile contractual / bulk path, not a normal nationwide walk-in retail parcel. |
+| Weight boundary | Maximum permissible weight is 5 kg. | Keep this as a current, source-dated product condition. |
+| Value additions | Proof of delivery, insurance, COD and other value-added services are available on payment of fee applicable to India Post Parcel. | Explain the link to the India Post Parcel fee framework but do not invent availability or fee details beyond the named source. |
+| Current tariff | Delivery-office induction: ₹15 up to 2,000 g and ₹22 for 2,001–5,000 g. Hub / processing-centre induction: ₹20 up to 2,000 g and ₹35 for 2,001–5,000 g. GST is applicable. | Place both induction-channel tariff columns together with their effective date. |
+
+### Speed Post Parcel URL — current-source retrieval limitation, checked 23 August 2026
+
+The official `speedpostparcel` URL exposes the India Post shell and a 12 August 2026 review footer, but no readable product detail in static extraction. It remains a **first-party discovery lead only**, not evidence for a detailed live Academy note or tariff. A detailed Speed Post Parcel unit requires a readable first-party panel, notification or other official source before publication.
+
 ## Existing DAK OS Presentation Reference — Not an Academy Source
 
 The existing frontend `productsData.ts` is a useful **coaching-book presentation reference**. It models each scheme with a long overview, eligibility, documents, rate / amount, tenure, benefits / closure process, FAQs, official references and a last-updated field. This is the detailed, scheme-by-scheme learner structure requested for the Academy.
