@@ -111,6 +111,7 @@ func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.
 
 func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T) {
 	seen := map[string]bool{}
+	var officeChain ChapterNote
 	for _, note := range chapterNotes() {
 		if note.TopicID != "p1-organisation" {
 			continue
@@ -119,11 +120,22 @@ func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T
 			t.Fatalf("expected complete Organisation chapter note, got %#v", note)
 		}
 		seen[note.ID] = true
+		if note.ID == "note-p1-organisation-06-post-office-chain" {
+			officeChain = note
+		}
 	}
 	for _, expected := range []string{"note-p1-organisation-01-source-boundary", "note-p1-organisation-02-ministry-department-hq", "note-p1-organisation-03-circle-office", "note-p1-organisation-04-regional-pmg", "note-p1-organisation-05-divisional-office", "note-p1-organisation-06-post-office-chain", "note-p1-organisation-07-rms-path", "note-p1-organisation-08-base-circle-aps"} {
 		if !seen[expected] {
 			t.Fatalf("expected detailed Organisation note %s", expected)
 		}
+	}
+	for _, expected := range []string{"- **HO — official role:**", "- **SO — official role:**", "- **BO — official role:**", "Historical boundary:"} {
+		if !strings.Contains(officeChain.Body, expected) {
+			t.Fatalf("expected concise source-linked office-chain point %q, got %q", expected, officeChain.Body)
+		}
+	}
+	if strings.Contains(officeChain.Body, "Exam cue:") {
+		t.Fatalf("expected concise office-chain cards without surplus coaching prose, got %q", officeChain.Body)
 	}
 }
 
