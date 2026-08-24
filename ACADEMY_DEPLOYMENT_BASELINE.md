@@ -186,3 +186,11 @@ After GitHub authentication was restored, the queued IPPB DBT/BBPS documentation
 Commit `9f105f1` added `note-p1-products-62-ippb-e-nach`, the first-party IPPB e-NACH source record and `visual-p1-products-ippb-e-nach-mandate-route`. The module keeps a recurring NACH e-Mandate distinct from one-time BBPS payment, DBT credit, transfer rails and DoP product payments. It retains the page-stated accepting-entity registration route, IPPB account / amount / frequency inputs, Aadhaar authorisation, bank alert, ACH Debit collection sequence, cancellation route, and current registration / insufficient-balance return charges.
 
 Both the Vercel Products and Services topic proxy and the Render backend topic response were polled until they returned the e-NACH note and map identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **62** and the source-bound **“IPPB e-NACH: authorise the mandate before the scheduled debit”** visual map in the deployed chapter.
+
+## IPPB QR Card: OTP-and-OVD-Validated Account Access
+
+> **Released and checked:** 24 August 2026.
+
+Commit `da44a29` added `note-p1-products-63-ippb-qr-card`, the dedicated first-party IPPB QR Card source record and `visual-p1-products-ippb-qr-card-access-flow`. The compact card and map preserve the page’s QR account-identity concept, OTP-plus-OVD validation, three-step access sequence, listed transaction categories, current availability boundary and loss/theft support route. They do not recast the QR Card as a remembered-PIN card, recurring mandate or transfer rail.
+
+The Vercel Products and Services proxy and Render topic endpoint were both polled until the QR Card note and visual identifiers appeared. A cache-busted learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. In the rendered chapter, the reader search confirmed ordered card **63** and the source-bound **“IPPB QR Card: scan, validate identity, then complete the transaction”** access-flow map.
