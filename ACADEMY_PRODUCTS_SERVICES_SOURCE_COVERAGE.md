@@ -212,6 +212,18 @@ The first-party **IPPB Salary Account FAQ** and separately labelled **Salary Acc
 | DoP Staff table distinction | The separate fee page explicitly lists **DoP Staff** eligibility. It lists its own nil initial deposit / minimum balance / MAB fields, rate tiers of 2.00% through ₹1 lakh and 2.25% above ₹1 lakh through ₹2 lakh, and table-specific service charges. Those figures must not be used for every Salary Account. |
 | Current fee boundary | The DoP Staff table says charges can change and doorstep charges can apply; tax treatment and card / statement / SMS charges have their own rows. The Academy requires a direct table check for the correct customer type and live charge. |
 
+## 24 August 2026: IPPB Premium Savings Account Audit
+
+The first-party **Premium Savings Account** fee table and the **Premium Khata** FAQ provide a sufficiently detailed current module. The Academy keeps its subscription, balance/POSA, rate, service and renewal claims in compact cards with a clear live-page boundary.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Entry condition | The fee table says anybody above 10 years with KYC, ₹149 plus GST opening/subscription charge, ₹200 initial minimum deposit and nil mandatory minimum balance. The FAQ names the product Premium Khata and gives its value-added service framing. |
+| Balance and POSA | The table lists a ₹2 lakh maximum end-of-day balance and POSA linkage. Its notes say excess transfers to linked POSA and state a ₹50,000 cumulative sweep-in limit for the first three days after linkage. |
+| Premium benefits and finance fields | The FAQ states unlimited free cash deposit / withdrawal and free Doorstep Banking. The table lists 2.00% through ₹1 lakh and 2.25% above ₹1 lakh through ₹2 lakh, quarterly payout, plus separate fee / GST rows. These are current-page fields, not permanent terms. |
+| Renewal lifecycle | The table lists ₹99 plus GST annual renewal. It says non-payment for 90 days results in automatic downgrade to a lower scheme, followed by a 180-day cooling period before upgrade eligibility. |
+| Current boundary | The source says charges and cashback benefits may change or be revised. Eligibility, KYC, fee, GST, benefit, rate, POSA availability, renewal status and any promotional cashback must be checked directly before action. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.

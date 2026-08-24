@@ -213,6 +213,36 @@ func TestSalaryAccountModuleKeepsDoPStaffFeeTableSeparate(t *testing.T) {
 	t.Fatal("expected Salary Account source-bound visual")
 }
 
+func TestPremiumSavingsAccountModuleKeepsRenewalLifecycleBounded(t *testing.T) {
+	var premiumNote ChapterNote
+	for _, note := range chapterNotes() {
+		if note.ID == "note-p1-products-74-ippb-premium-savings-account" {
+			premiumNote = note
+			break
+		}
+	}
+	for _, marker := range []string{"ippb-current-premium-savings-account", "- **Opening / renewal charge:**", "- **Renewal lifecycle:**", "₹2 lakh"} {
+		if !strings.Contains(premiumNote.SourceDocumentID+premiumNote.Body, marker) {
+			t.Fatalf("expected Premium Savings Account note to retain %q, got %#v", marker, premiumNote)
+		}
+	}
+	if premiumNote.ContentVersion < 2 {
+		t.Fatalf("expected Premium Savings Account compact card version, got %#v", premiumNote)
+	}
+
+	for _, visual := range topicVisualBlueprints() {
+		if visual.ID == "visual-p1-products-ippb-premium-savings-account-map" {
+			for _, marker := range []string{"Downgrade and cooling boundary", "₹2 lakh end-of-day cap", "currentBoundary"} {
+				if !strings.Contains(visual.VisualData, marker) {
+					t.Fatalf("expected Premium Savings Account visual to retain %q", marker)
+				}
+			}
+			return
+		}
+	}
+	t.Fatal("expected Premium Savings Account source-bound visual")
+}
+
 func TestBusinessServicesExpansionUsesIndividualSourceBoundCards(t *testing.T) {
 	byID := map[string]ChapterNote{}
 	for _, note := range chapterNotes() {
