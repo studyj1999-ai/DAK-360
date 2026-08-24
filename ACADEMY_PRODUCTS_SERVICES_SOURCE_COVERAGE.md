@@ -60,6 +60,12 @@ The present India Post Money Remittance page remains a readable **Domestic Money
 
 The current India Post **International Letter** page is readable and first-party. It can support a separately bounded international-mail module covering its named Letter Post and Parcel Post categories, Departmental Post Office booking statement, registration route, stated weight and size boundaries, and current page-dated compensation / enquiry concepts. Its tariff, destination availability, SDR conversion and foreign-country acceptance fields are changing or dated conditions, so they require explicit source boundaries and must not be copied as timeless customer advice.
 
+## 24 August 2026: IPPB DBT and Bill-Payment Audit
+
+IPPB provides readable first-party pages for two separate payment routes. **Direct Benefit Transfer** is an Aadhaar-linkage-to-IPPB-savings-account concept: the page states that a beneficiary links Aadhaar with an IPPB Savings Account to receive DBT credit in that account. **Bills Payments** is distinct: the current page identifies IPPB on NPCI’s BBPS platform, supports IPPB and stated non-IPPB customer payment routes, provides counter / doorstep / self-service channels, categories, page-stated transaction limits and biller-limit supersession boundary.
+
+The next learner module may therefore cover DBT and BBPS bill payments as separate concepts within one IPPB payments map. Every limit, charge, biller list, channel availability and NPCI/biller constraint must remain current-page-bound; no charge amount or customer eligibility may be invented beyond the retrieved IPPB pages.
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
