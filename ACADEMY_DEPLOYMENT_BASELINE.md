@@ -98,3 +98,11 @@ The completed desktop learner route rendered the compact map headers, reduced-pa
 ## English-Only, Official-First Reader
 
 Commits `e5e470c` and `fcc3ef5` were checked through the live learner route on 24 August 2026: **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader now renders **Textbook source → Official study text → Chapter notes** before the “Visual connections for difficult concepts” material, and the former separate Hinglish guidance widget is absent. The live Products and Services screen showed the exact Paper I syllabus subtitle—“Mails, Banking and Remittances, Insurance, Stamps and Business”—with compact English-only notes and source links.
+
+## Organisation Model Chapter: Point-Wise Architecture
+
+> **Released and checked:** 24 August 2026.
+
+Commit `cf6261c` expands the Organisation chapter into the reference coaching-book structure. Both the Render topic endpoint and the Vercel `/api/v1/academy/topics/p1-organisation` proxy returned the new source-bounded note IDs `note-p1-organisation-01-source-boundary` through `note-p1-organisation-05-historical-rms-path`, plus the focused `visual-p1-organisation-postal-field-path` and `visual-p1-organisation-rms-field-path` blueprints.
+
+The full public learner route was rechecked: **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Organisation of the Department and Type of Post Offices**. The reader displays point-wise English chapter notes before the visual material, with clean bullets rather than literal markdown markers. It keeps the current Ministry of Communications → Department of Posts → Postal Services Board / Directorate → 23 circles / Base Circle / APS view distinct from the historical Guide’s sixteen-circle, E.D. office and RMS control wording. The original large current map is followed by focused historical Postal field-office and RMS maps, each with an explicit source boundary; no screenshot, Scribd content or 2019 chart label was used as current factual authority.
