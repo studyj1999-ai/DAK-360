@@ -266,3 +266,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `9e86930` added `note-p1-products-72-ippb-merchant-app`, the first-party IPPB Merchant source record and `visual-p1-products-ippb-merchant-app-flow`. The module preserves the Current Account / merchant-agreement condition, registered-mobile activation sequence, real-time linked-account settlement, Dashboard transaction-history and the narrow RRN/OTP void boundary.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Merchant App note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **72** and the source-bound **“IPPB Merchant App: register a current-account merchant, activate the app, then accept listed customer payments”** map.
+
+## IPPB Salary Account: Balance Cap, POSA and DoP Staff Table Boundary
+
+> **Released and checked:** 24 August 2026.
+
+Commit `2c9f432` added `note-p1-products-73-ippb-salary-account`, the first-party IPPB Salary Account source record and `visual-p1-products-ippb-salary-account-map`. The module preserves the ₹2 lakh balance cap, linked-POSA excess / no-POSA restriction, single-holder rule and EOD / quarterly interest timing. It expressly separates the detailed **Department of Posts staff** rate-and-charge table from general Salary Account FAQ claims.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Salary Account note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **73** and the source-bound **“IPPB Salary Account: keep the ₹2 lakh balance boundary, then apply the correct Salary Account source panel”** map.
