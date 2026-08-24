@@ -250,3 +250,11 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `7c5d3b6` added `note-p1-products-70-ippb-phone-banking`, the dedicated first-party IPPB Phone Banking source record and `visual-p1-products-ippb-phone-banking-service-map`. The module preserves the 155299 call route, the IVR-versus-agent-assisted relationship, the page-listed 24×7 / language statements, and its bounded information, statement, query and Doorstep Banking-request functions.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Phone Banking note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **70** and the source-bound **“IPPB Phone Banking: call 155299, use IVR or agent assistance, then choose the listed service”** map.
+
+## IPPB CELC Services: Aadhaar Mobile Update and Under-Five Enrolment
+
+> **Released and checked:** 24 August 2026.
+
+Commit `ff4f108` added `note-p1-products-71-ippb-celc-service`, the dedicated first-party IPPB CELC source record and `visual-p1-products-ippb-celc-service-map`. The module separates Aadhaar mobile-number update from child enrolment below five years, retaining the page-listed ₹75 including-tax update charge, nil child-enrolment charge, selected-Post-Office availability and assisted-service boundaries.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the CELC note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **71** and the source-bound **“IPPB CELC: choose Aadhaar mobile update or under-five child enrolment, then check the current assisted-service boundary”** map.
