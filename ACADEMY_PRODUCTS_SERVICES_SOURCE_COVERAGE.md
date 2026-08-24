@@ -77,6 +77,17 @@ The first-party **IPPB DoP Product Payment** page is readable and supports a sep
 | Channel and recurring-payment route | Counter, doorstep and self-service Mobile Banking are page-stated payment channels, subject to the product / channel condition. The Standing Instruction feature is specifically stated for recurring / successive monthly PLI/RPLI premium payment. |
 | Mobile app and charge boundary | The page excludes the listed opening, claim / withdrawal, cumulative-balance and closure services from mobile access. It states no charge apart from applicable doorstep charge; both availability and charge are current-page fields. |
 
+## 24 August 2026: IPPB e-NACH Mandate Audit
+
+The first-party **IPPB e-NACH** page is readable and supports a separate recurring-direct-debit module. It describes an IPPB e-Mandate through NPCI’s NACH, a merchant / corporate / collection-agency registration path, Aadhaar authorisation, ACH Debit processing on the mandate due date, the stated cancellation route and two explicit current-page charges.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Mandate purpose | Teach e-NACH as a recurring mandate-based direct-debit route; do not merge it with a one-time BBPS bill payment, DBT credit, transfer rail or DoP product payment. |
+| Registration and authorisation | The accepting Merchant / Corporate / Collection Agency starts registration. The customer supplies IPPB account details and mandate amount / frequency; the page identifies Aadhaar authentication and a subsequent bank alert. |
+| Scheduled debit and cancellation | The accepting entity raises an ACH Debit request on the due date under the registered mandate. The page directs a customer to the Merchant / Corporate / Collection Agency for cancellation. |
+| Current charges | The page lists ₹50 + GST for NACH Mandate Registration and ₹100 + GST for a debit returned due to insufficient balance. These are dated page fields, not permanent fee promises. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
