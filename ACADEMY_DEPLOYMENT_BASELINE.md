@@ -202,3 +202,11 @@ The Vercel Products and Services proxy and Render topic endpoint were both polle
 Commit `9258dcb` added `note-p1-products-64-ippb-aeps`, the dedicated first-party IPPB AePS FAQ source record and `visual-p1-products-ippb-aeps-transaction-map`. The module separates Aadhaar-linked, biometric Business Correspondent banking from IPPB QR Card OTP/OVD access, BBPS collection and e-NACH mandates. It preserves the page-stated participating-bank, Aadhaar-linkage and biometric prerequisites; named service set; bank / primary-account selection boundaries; RRN record field; issuer-bank and NPCI limit boundary; and current charge, failure and dispute conditions.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the AePS note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **64** and the source-bound **“IPPB AePS: establish Aadhaar linkage, authenticate biometrically, then use the stated service”** transaction map.
+
+## IPPB Domestic Money Transfer: Walk-In Cash-to-Account Remittance
+
+> **Released and checked:** 24 August 2026.
+
+Commit `8a342f8` added `note-p1-products-65-ippb-domestic-money-transfer`, the dedicated first-party IPPB Domestic Money Transfer source record and `visual-p1-products-ippb-domestic-money-transfer-route`. The module separates a non-IPPB-account customer’s walk-in cash-to-account journey from IPPB account-holder transfer rails, AePS and India Post Money Order. It preserves the stated access-point / agent route, mobile-number remitter registration, beneficiary management, transfer and refund / complaint route, Full KYC temporary-pause boundary, and current service-charge boundary.
+
+The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the Domestic Money Transfer note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **65** and the source-bound **“IPPB Domestic Money Transfer: register the walk-in remitter, add the beneficiary, then transfer cash to account”** journey map.
