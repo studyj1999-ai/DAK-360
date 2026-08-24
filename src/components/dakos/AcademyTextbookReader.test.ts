@@ -77,4 +77,21 @@ describe("decodeBlueprint", () => {
 		expect(moneyOrder.layers).toHaveLength(2);
 		expect(moneyOrder.layers[1]?.label).toContain("exception");
 	});
+
+	it("retains the two induction routes and a compact four-stage map for Parcel Last Mile", () => {
+		const lastMile = decodeBlueprint(visualData(JSON.stringify({
+			eyebrow: "Current local last-mile product · tariff effective 1 August 2026",
+			currentBoundary: "Use the current product page before induction.",
+			layers: [
+				{ label: "1. Confirm the use case", nodes: ["Bulk / contractual customer"] },
+				{ label: "2. Choose the local induction point", nodes: ["Delivery Office", "Parcel hub or processing centre"] },
+				{ label: "3. Check the article and additions", nodes: [{ title: "Maximum 5 kg", note: "Current maximum permissible weight." }] },
+				{ label: "4. Apply the matching tariff", nodes: ["Delivery-office induction", "Hub / centre induction"] },
+			],
+		})));
+
+		expect(lastMile.layers).toHaveLength(4);
+		expect(lastMile.layers[1]?.nodes).toHaveLength(2);
+		expect(lastMile.layers[3]?.nodes.map((node) => node.title)).toEqual(["Delivery-office induction", "Hub / centre induction"]);
+	});
 });
