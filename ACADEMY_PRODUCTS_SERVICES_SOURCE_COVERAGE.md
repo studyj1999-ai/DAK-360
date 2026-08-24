@@ -121,6 +121,17 @@ The first-party **IPPB Domestic Money Transfer** page is readable and supports a
 | Full KYC boundary | The page describes a mobile/Aadhaar/PAN upgrade for higher limits but explicitly marks Full KYC registration / upgradation as temporarily stopped. It must not be presented as a currently actionable enrollment route. |
 | Current commercial fields | The displayed 1% charge with a ₹10 minimum, linked limits, access-point availability, identification, KYC availability, refund and complaint conditions are direct current-page fields. |
 
+## 24 August 2026: IPPB Digital Life Certificate Audit
+
+The first-party **IPPB Digital Life Certificate for Pensioner** page at `https://ippbonline.bank.in/web/ippb/digital-life-certificate1` is readable and supports a separate current-service module. It describes Jeevan Pramaan as biometric-enabled DLC generation for pensioners whose pension-disbursing agency is live for DLC, facilitated by IPPB in assisted mode through a National Informatics Centre integration.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Pensioner route | The page covers Central / State Government, EPFO and other Government-organisation pensioners only where the pension-disbursing agency is live for DLC. Do not promise the service to every pensioner without checking the current agency list. |
+| Access and outcome | A customer may contact a nearest Post Office or request a doorstep Postman / Grameen Dak Sevak visit. Successful processing generates a Pramaan ID, which NIC shares directly; download uses the linked Jeevan Pramaan route. |
+| Prerequisites | Aadhaar, an existing mobile number, Aadhaar registration with the pension-disbursing agency, and the stated pension / authority / agency / PPO / pension-account details are source conditions. Prior-year details may be auto-populated as stated by the page. |
+| Current commercial fields | The page lists ₹70 inclusive of GST / CESS for successful DLC generation and no doorstep charge for IPPB or non-IPPB customers. Fee, agency availability, request route and document requirements remain direct current-page checks. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
