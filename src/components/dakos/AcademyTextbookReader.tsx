@@ -15,6 +15,7 @@ type BlueprintData = {
 };
 
 export const readerSectionOrder = ["source", "official", "notes", "visuals", "practice"] as const;
+export const organisationReaderSectionOrder = ["flowchart", "source", "official", "notes", "supporting-visuals", "practice"] as const;
 
 export function formatChapterNoteBody(body: string) {
   return body.replace(/^-\s+\*\*(.*?)\*\*/gm, "• $1");

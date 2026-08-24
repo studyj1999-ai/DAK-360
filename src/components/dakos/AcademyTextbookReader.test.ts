@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, readerSectionOrder } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, organisationReaderSectionOrder, readerSectionOrder } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -18,6 +18,7 @@ function visualData(visualData: string) {
 describe("decodeBlueprint", () => {
 	it("keeps the teacher-style reader sequence official-first and practice-last", () => {
 		expect(readerSectionOrder).toEqual(["source", "official", "notes", "visuals", "practice"]);
+		expect(organisationReaderSectionOrder).toEqual(["flowchart", "source", "official", "notes", "supporting-visuals", "practice"]);
 	});
 
 	it("renders stored point-wise note syntax as clean reader bullets", () => {
