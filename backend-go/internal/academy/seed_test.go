@@ -120,7 +120,7 @@ func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T
 		}
 		seen[note.ID] = true
 	}
-	for _, expected := range []string{"note-p1-organisation-01-source-boundary", "note-p1-organisation-02-current-governance", "note-p1-organisation-03-base-circle-aps", "note-p1-organisation-04-historical-postal-field", "note-p1-organisation-05-historical-rms-path"} {
+	for _, expected := range []string{"note-p1-organisation-01-source-boundary", "note-p1-organisation-02-ministry-department-hq", "note-p1-organisation-03-circle-office", "note-p1-organisation-04-regional-pmg", "note-p1-organisation-05-divisional-office", "note-p1-organisation-06-post-office-chain", "note-p1-organisation-07-rms-path", "note-p1-organisation-08-base-circle-aps"} {
 		if !seen[expected] {
 			t.Fatalf("expected detailed Organisation note %s", expected)
 		}
@@ -223,7 +223,7 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 			t.Fatalf("expected a source-backed visual blueprint for %s", topicID)
 		}
 	}
-	for _, expected := range []string{"Army Postal Service", "Base Circle", "currentBoundary", "historicalBoundary", "23 Postal Circles"} {
+	for _, expected := range []string{"Army Postal Service", "Base Circle", "currentBoundary", "historicalBoundary", "23 Postal Circles", "Circle / Circle Office", "Region / Regional Office", "Divisional Office"} {
 		if !strings.Contains(organisationVisualData, expected) {
 			t.Fatalf("expected APS-aware Organisation visual to include %q", expected)
 		}

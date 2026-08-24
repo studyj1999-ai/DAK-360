@@ -24,7 +24,7 @@ describe("decodeBlueprint", () => {
 		expect(formatChapterNoteBody("- **Current layer:** official page\n- **Historic layer:** guide")).toBe("• Current layer: official page\n• Historic layer: guide");
 	});
 
-	  it("normalizes legacy string nodes and preserves a source-governed APS note", () => {
+	it("normalizes legacy string nodes and preserves a source-governed APS note", () => {
     const blueprint = decodeBlueprint(visualData(JSON.stringify({
       eyebrow: "Current organisation view · first-party source",
       currentBoundary: "Current source boundary",
@@ -40,8 +40,24 @@ describe("decodeBlueprint", () => {
       { label: "Base Circle — APS", nodes: [{ title: "Army Postal Service", note: "Supports Armed Forces postal communication." }] },
     ]);
     expect(blueprint.currentBoundary).toBe("Current source boundary");
-    expect(blueprint.historicalBoundary).toBe("Historical source boundary");
-  });
+		expect(blueprint.historicalBoundary).toBe("Historical source boundary");
+	});
+
+	it("preserves the Organisation full-page tree layout and current field-administration labels", () => {
+		const blueprint = decodeBlueprint(visualData(JSON.stringify({
+			layout: "tree",
+			currentBoundary: "Circle → Region / PMG → Postal / RMS Division.",
+			layers: [
+				{ label: "Circle / Circle Office — CPMG", nodes: [{ title: "Circle", note: "Headed by CPMG." }] },
+				{ label: "Regional / PMG layer", nodes: [{ title: "Region / Regional Office — PMG", note: "Headed by Postmaster General." }] },
+				{ label: "Divisional Office layer", nodes: [{ title: "Postal Division / Divisional Office", note: "Field unit under Region." }] },
+			],
+		})));
+
+		expect(blueprint.layout).toBe("tree");
+		expect(blueprint.layers.map((layer) => layer.label)).toContain("Divisional Office layer");
+		expect(blueprint.currentBoundary).toContain("Region / PMG");
+	});
 
 	it("returns an empty safe shape when a visual payload is invalid", () => {
 		expect(decodeBlueprint(visualData("not-json"))).toEqual({ layers: [] });
