@@ -94,3 +94,7 @@ The final live learner route—**Academy → MTS / Postman / Mail Guard → Stud
 Commit `d518f8c` compacted the Academy reader’s visual maps, note cards, source-boundary panels, official-text blocks and practice cards. The automatic public deployment reached the live DAK OS dashboard on 24 August 2026; the detailed Products and Services reader check is continuing through the standard learner route at mobile and desktop dimensions.
 
 The completed desktop learner route rendered the compact map headers, reduced-padding layer cards and smaller source-boundary panels for Products and Services. It also showed the released **India Post Parcel Last Mile** current-source map after the Domestic Tariff map. The CSS uses a single-column compact mobile base, two columns from the medium / landscape breakpoint, and three columns only on extra-wide desktop screens; dedicated phone-width inspection remains part of the responsive completion check.
+
+## English-Only, Official-First Reader
+
+Commits `e5e470c` and `fcc3ef5` were checked through the live learner route on 24 August 2026: **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader now renders **Textbook source → Official study text → Chapter notes** before the “Visual connections for difficult concepts” material, and the former separate Hinglish guidance widget is absent. The live Products and Services screen showed the exact Paper I syllabus subtitle—“Mails, Banking and Remittances, Insurance, Stamps and Business”—with compact English-only notes and source links.

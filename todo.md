@@ -111,7 +111,7 @@
 - [ ] Refine Academy visual maps and chapter-note presentation into compact mobile-first cards, with readable landscape / desktop multi-column layouts and no oversized screen-dominating cards.
 - [ ] Finish the Academy milestone before making non-essential feature work; after user review, perform only the requested Office removals / cleanup.
 - [ ] Complete IPPB as granular Academy units for account variants, POSA linkage, supported transfers / payments, assisted and doorstep services, current eligibility, benefit, limit, fee and timing fields from official IPPB pages.
-- [ ] Complete PMSBY, PMJJBY and APY as separately explained Academy scheme units with official current eligibility, coverage / pension benefit, premium or contribution, enrolment, claim and exit boundaries.
+- [x] Complete PMSBY, PMJJBY and APY as separately explained Academy scheme units with official current eligibility, coverage / pension benefit, premium or contribution, enrolment, claim and exit boundaries.
 - [ ] Audit all Academy savings, PLI/RPLI, social-security and IPPB current interest, tariff, fee, eligibility, amount and benefit fields against their linked official live pages before calling the financial-services chapter complete.
 - [x] Add detailed source-backed IPPB Academy units for Savings Account variants, POSA linkage / sweep logic, IMPS–NEFT–RTGS–UPI–AePS distinctions and Postman/GDS doorstep services; do not invent charges absent from the retrieved IPPB pages.
 - [x] Audit the Products and Services syllabus-copy wording and map every Academy unit to its official named sequence: Mails; Banking and Remittances; Insurance; Stamps and Business, with APY through the relevant official service route and Stationery retained as a separate Paper II RMS item.
