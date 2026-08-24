@@ -99,6 +99,17 @@ The first-party **IPPB QR Card** page is readable and supports a separate accoun
 | Stated uses | Cash transactions, money transfer, bill payments and cashless shopping are page-listed uses; they do not establish unlimited or universal transaction availability. |
 | Availability and support | Instant issuance, IPPB-counter / IPPB-merchant acceptance, app/counter availability, protection after loss/theft and support channel are changing operational fields and remain source-bound. |
 
+## 24 August 2026: IPPB AePS Audit
+
+The first-party **IPPB AePS FAQ** is readable and supports a separate Aadhaar-and-biometric banking module. It identifies the participating-bank account, Aadhaar-linkage and biometric-authentication prerequisites, named AePS services, bank-selection logic, primary-account boundary, record identifier, current transaction-limit condition, charge boundary and failure / dispute routes.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Access prerequisites | Teach AePS through a Business Correspondent only after a participating-bank account, Aadhaar linkage and biometric authentication are established. Do not confuse it with QR Card OTP/OVD access. |
+| Service and account selection | Retain the page’s cash withdrawal, balance enquiry, mini statement and Aadhaar-to-Aadhaar transfer list. Across banks, the customer selects the bank; within one selected bank, the primary Aadhaar-linked account is used. |
+| Record and exception route | The page identifies a 12-digit RRN. Failed-transaction complaint, remote ON-US dispute and stated refund route depend on the transaction context and the bank holding the account. |
+| Current financial fields | Issuer-bank limits, the current NPCI single-financial-transaction maximum, transaction/doorstep charge, minor availability and joint-account conditions are source-bound fields, not permanent promises. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
