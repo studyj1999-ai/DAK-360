@@ -2,6 +2,8 @@
 
 > **Purpose.** This is the working source map for the MTS / Postman / Mail Guard Academy chapter. It records the user-required coaching-book depth without converting unverified frontend values or raw PDFs into learner content. All live values must remain dated and linked to a first-party source.
 
+> **Syllabus boundary.** The stored official Paper I syllabus line is **“Products and Services: Mails, Banking and Remittances, Insurance, Stamps and Business.”** Pension / APY is taught through the relevant official Jansuraksha service route inside this chapter; **Stationery** remains a separate Paper II RMS / Mail Guard syllabus item under Postal Manual Volume VII and is not substituted for the Paper I **Business** category.
+
 ## Reader Standard
 
 The Academy chapter will render one continuous set of **ordered source-backed notes**. Each subtopic must teach the product or scheme's purpose, eligibility or article test, key conditions, booking or service journey, current details boundary, and a worked example only where it improves understanding. It must not create a separate generic English explanation, revision widget, definition widget, or duplicate Hinglish section.

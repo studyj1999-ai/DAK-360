@@ -150,6 +150,22 @@ The official `speedpostparcel` URL exposes the India Post shell and a 12 August 
 | Assisted UPI | The page says assisted UPI can be used without downloading a UPI app or debit-card registration, with a default VPA generated during account opening and communicated by SMS. | Explain as an assisted channel, not a separate bank account or substitute for all UPI conditions. |
 | Postman / GDS doorstep services | IPPB says GDS/Postman can onboard named account types, offer merchant onboarding, cash services, transfers, account servicing, listed third-party products and account updates at the customer’s communication address. Booking is through 155299 or the nearest Post Office. | Organise the Academy visual by onboarding → transaction → related products → account maintenance; only the named services and booking route are current-page claims. |
 
+### PMSBY, PMJJBY and APY landing pages — current first-party scope checked 24 August 2026
+
+| Scheme | Current India Post landing-page facts | Academy boundary |
+|---|---|---|
+| PMSBY | A one-year renewable accident-insurance cover for accidental death or disability. The page states savings-bank account holders aged 18–70 at participating banks can join through one savings account only; Aadhaar is primary KYC. | The page is last reviewed 12 August 2026. Its rules / FAQ route was CAPTCHA-gated in browser review, so premium, cover amount and detailed claim fields remain unresolved official-document leads and must not be invented. |
+| PMJJBY | A one-year renewable life-insurance cover for death due to any reason. The page states savings-bank account holders aged 18–50 at participating banks can join through one savings account only; Aadhaar is primary KYC. | The page is last reviewed 12 August 2026. Use landing-page scope only until a readable first-party rules / FAQ source confirms premium, cover amount and claim detail. |
+| APY | An individual or existing Swavalamban subscriber who is 18 or older and below 40 on application may open APY in an authorised CBS Post Office. The page specifies monthly, quarterly or half-yearly standing-instruction debit timing from Savings Account. | The page is last reviewed 12 August 2026. It lists FAQ, enrolment, SOP and voluntary-exit documents, but no retrieved current contribution table or pension-benefit value; retain those as source leads rather than Academy facts. |
+
+> **Official-document access limitation:** Selecting the PMSBY Rules document on the current India Post page opened a CAPTCHA-gated verification dialogue. This link remains a first-party evidence lead, but no raw document was downloaded, no CAPTCHA was bypassed, and no premium / benefit amount was placed in Academy data from that blocked route.
+
+### Postal ABC presentation review — non-authoritative reference checked 24 August 2026
+
+Postal ABC’s public pages present postal-exam preparation by exam pathway (MTS, PA and Postman), pairing theory / notes with prior-question, quiz, mock and revision formats. Its public book store also separates theory and question-paper products. This is useful **only** as a presentation reference for DAK OS: an exam-first entry, a clear theory-versus-practice separation, compact unit progression and focused revision rhythm.
+
+It is **not** an official Department of Posts or Government factual source. No rate, eligibility, policy, rule, question, answer, historical claim or book content from Postal ABC is copied into Academy. DAK OS keeps the user-approved three Academy functions—Syllabus Copy, Study Material, and PYQ + Practice—and sources all factual study material independently from first-party documents and pages.
+
 ## Existing DAK OS Presentation Reference — Not an Academy Source
 
 The existing frontend `productsData.ts` is a useful **coaching-book presentation reference**. It models each scheme with a long overview, eligibility, documents, rate / amount, tenure, benefits / closure process, FAQs, official references and a last-updated field. This is the detailed, scheme-by-scheme learner structure requested for the Academy.

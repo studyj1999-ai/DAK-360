@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint } from "./AcademyTextbookReader";
+import { decodeBlueprint, readerSectionOrder } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -16,6 +16,10 @@ function visualData(visualData: string) {
 }
 
 describe("decodeBlueprint", () => {
+	it("keeps the teacher-style reader sequence official-first and practice-last", () => {
+		expect(readerSectionOrder).toEqual(["source", "official", "notes", "visuals", "guidance", "practice"]);
+	});
+
   it("normalizes legacy string nodes and preserves a source-governed APS note", () => {
     const blueprint = decodeBlueprint(visualData(JSON.stringify({
       eyebrow: "Current organisation view · first-party source",
