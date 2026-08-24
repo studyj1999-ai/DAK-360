@@ -128,10 +128,12 @@
 - [ ] Inspect and migrate the Vercel frontend and Render backend hostnames to DAK 360-compatible URLs, updating dependent rewrites, CORS and public documentation only after a safe cutover plan is confirmed.
 - [x] Complete the Organisation reader’s final live visual check, resolve the visible Board-list numbering issue, and record the Render seed repair plus official-chart delivery in the Academy deployment baseline.
 - [x] Make both official Organisation charts readable as full-width landscape study sheets with clear 2025-current and 2022-dated source boundaries for desktop and rotated mobile viewing.
-- [ ] Audit Products and Services against the active syllabus and source-governed coverage gaps before selecting the next verified Academy expansion.
+- [x] Audit Products and Services against the active syllabus and source-governed coverage gaps before selecting the next verified Academy expansion.
+- [x] Expand the next Products and Services units only from readable first-party current sources, using compact labelled study cards and source-bound visual aids where they materially improve learning.
+- [ ] Validate the expanded Products and Services reader through the live Academy learner route before starting the next syllabus chapter.
 - [x] Convert the remaining long savings-scheme, IPPB and Domestic Money Order note bodies into the same labelled current-data card format before claiming Products and Services is fully reformatted.
 - [x] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
-- [ ] Retain unreadable / redirecting Business and product pages as official catalogue leads; do not expand Direct Post, Media Post, e-Post, e-Payment, current remotely managed franking or Speed Post Parcel into factual learner notes until their individual official text is readable.
+- [x] Retain unreadable / redirecting Business and product pages as official catalogue leads; expand Direct Post, Media Post, e-Post, e-Payment and Franking Solution only after their readable first-party India Post panel text was verified, while keeping Speed Post Parcel pending its own readable source.
 - [ ] Keep financial schemes and insurance / pension policies as separately detailed Products and Services sub-units, connected to but not substituted for the core postal-product data chapter.
 - [ ] For every user-provided official link, verify its effective / last-reviewed date and reconcile any rate, fee, age, amount, benefit or condition against the current first-party page before learner publication.
 - [x] Add the two-page India Post Domestic Tariff as a dated core Products and Services reference for Letter, Letter Card, Post Card, Book Post, special publications and Gyan Post; exclude unscoped value-addition fees from generic product claims.

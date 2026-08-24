@@ -138,6 +138,28 @@ func TestProductsDirectFactCardBodiesStaySourceBound(t *testing.T) {
 	}
 }
 
+func TestBusinessServicesExpansionUsesIndividualSourceBoundCards(t *testing.T) {
+	byID := map[string]ChapterNote{}
+	for _, note := range chapterNotes() {
+		if note.TopicID == "p1-products-services" {
+			byID[note.ID] = note
+		}
+	}
+	for id, marker := range map[string]string{
+		"note-p1-products-51-bnpl":              "- **Eligibility threshold:**",
+		"note-p1-products-52-direct-marketing":  "- **Address test:**",
+		"note-p1-products-53-franking-solution": "- **Source boundary:**",
+		"note-p1-products-54-media-post":        "- **Purpose:**",
+		"note-p1-products-55-e-post":            "- **Service design:**",
+		"note-p1-products-56-e-payment":         "- **Collection design:**",
+	} {
+		note, ok := byID[id]
+		if !ok || note.SourceDocumentID != "india-post-current-business-services" || !strings.Contains(note.Body, marker) || note.ContentVersion < 2 {
+			t.Fatalf("expected direct Business Services card %s with %q, got %#v", id, marker, note)
+		}
+	}
+}
+
 func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T) {
 	seen := map[string]bool{}
 	var officeChain ChapterNote
@@ -272,7 +294,7 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 	if !visualIDs["visual-p1-organisation-functional-units-2022-image"] {
 		t.Fatal("expected direct official Organisation Functional Units chart visual")
 	}
-	for _, expected := range []string{"visual-p1-products-parcel-retail-flow", "visual-p1-products-money-order-flow", "visual-p1-products-pli-rpli-map", "visual-p1-products-domestic-tariff-map", "visual-p1-products-parcel-last-mile-flow", "visual-p1-products-ippb-posa-payment-map", "visual-p1-products-jansuraksha-map", "visual-p1-products-philately-concept-map"} {
+	for _, expected := range []string{"visual-p1-products-parcel-retail-flow", "visual-p1-products-money-order-flow", "visual-p1-products-pli-rpli-map", "visual-p1-products-domestic-tariff-map", "visual-p1-products-parcel-last-mile-flow", "visual-p1-products-ippb-posa-payment-map", "visual-p1-products-jansuraksha-map", "visual-p1-products-philately-concept-map", "visual-p1-products-business-services-map"} {
 		if !visualIDs[expected] {
 			t.Fatalf("expected detailed Products and Services visual %s", expected)
 		}
