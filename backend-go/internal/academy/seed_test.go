@@ -183,6 +183,36 @@ func TestMerchantAppModuleKeepsOfficialCurrentAccountAndVoidBoundaries(t *testin
 	t.Fatal("expected Merchant App source-bound visual")
 }
 
+func TestSalaryAccountModuleKeepsDoPStaffFeeTableSeparate(t *testing.T) {
+	var salaryNote ChapterNote
+	for _, note := range chapterNotes() {
+		if note.ID == "note-p1-products-73-ippb-salary-account" {
+			salaryNote = note
+			break
+		}
+	}
+	for _, marker := range []string{"ippb-current-salary-account", "- **Maximum balance:**", "- **DoP Staff fee-table condition:**", "₹2 lakh"} {
+		if !strings.Contains(salaryNote.SourceDocumentID+salaryNote.Body, marker) {
+			t.Fatalf("expected Salary Account note to retain %q, got %#v", marker, salaryNote)
+		}
+	}
+	if salaryNote.ContentVersion < 2 {
+		t.Fatalf("expected Salary Account compact card version, got %#v", salaryNote)
+	}
+
+	for _, visual := range topicVisualBlueprints() {
+		if visual.ID == "visual-p1-products-ippb-salary-account-map" {
+			for _, marker := range []string{"DoP Staff fee table only", "₹2 lakh maximum balance", "currentBoundary"} {
+				if !strings.Contains(visual.VisualData, marker) {
+					t.Fatalf("expected Salary Account visual to retain %q", marker)
+				}
+			}
+			return
+		}
+	}
+	t.Fatal("expected Salary Account source-bound visual")
+}
+
 func TestBusinessServicesExpansionUsesIndividualSourceBoundCards(t *testing.T) {
 	byID := map[string]ChapterNote{}
 	for _, note := range chapterNotes() {

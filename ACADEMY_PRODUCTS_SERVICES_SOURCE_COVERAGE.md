@@ -201,6 +201,17 @@ The first-party **IPPB Merchant** overview and **FAQ's Merchant** pages are read
 | Records and void boundary | Transaction History is on the Dashboard. The FAQ’s void route refunds a completed transaction to an IPPB customer after RRN search, detail verification and OTP. It is not a generic cross-bank refund or comprehensive dispute process. |
 | Current boundary | The FAQ states active 2G / 3G / 4G / Wi-Fi is required, and that app download, registration and payment acceptance carry no app charge. Current-account status, approval, app/payment availability, refund scope and commercial conditions need direct current-page confirmation. |
 
+## 24 August 2026: IPPB Salary Account Audit
+
+The first-party **IPPB Salary Account FAQ** and separately labelled **Salary Account (Department of Post)** fee table are both readable. The Academy treats them as related but non-interchangeable source panels: the FAQ supports broad Salary Account balance, POSA, holding, interest-timing and facility boundaries; the fee table supports only its explicit DoP Staff fee/rate fields.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Core Salary Account boundary | The FAQ says no minimum deposit and a maximum balance of **₹2 lakh**. It says excess can move to linked POSA. Without POSA, it says the end-of-day account is restricted to ₹2 lakh and a transaction beyond the permissible limit is rejected. |
+| Ownership and facilities | The FAQ says the account is single-holder only, interest is accrued on end-of-day balance and paid quarterly, RuPay Virtual Debit Card is available through the IPPB app, QR Card is not an ATM debit card, and demand draft is not currently available. |
+| DoP Staff table distinction | The separate fee page explicitly lists **DoP Staff** eligibility. It lists its own nil initial deposit / minimum balance / MAB fields, rate tiers of 2.00% through ₹1 lakh and 2.25% above ₹1 lakh through ₹2 lakh, and table-specific service charges. Those figures must not be used for every Salary Account. |
+| Current fee boundary | The DoP Staff table says charges can change and doorstep charges can apply; tax treatment and card / statement / SMS charges have their own rows. The Academy requires a direct table check for the correct customer type and live charge. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
