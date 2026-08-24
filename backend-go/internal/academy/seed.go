@@ -552,6 +552,122 @@ func compactProductsBodies() map[string]string {
 - **Registered Newspaper — one copy:** 25 paise up to 50 g; 50 paise over 50 g up to 100 g; 20 paise each additional 100 g or fraction.
 - **Gyan Post:** ₹20 up to 300 g; ₹25 for 301–500 g; ₹35 for 501–1000 g; ₹50 for 1001–2000 g; ₹65 for 2001–3000 g; ₹80 for 3001–4000 g; ₹100 for 4001–5000 g; taxes applicable separately.
 - **Source date:** Page last reviewed 12 August 2026; no separate effective date shown—recheck live before actual booking.`,
+		"note-p1-products-17-mis": `- **Account:** Five-year deposit with displayed interest payable monthly.
+- **Rate shown on reviewed panel:** 7.4% per annum.
+- **Opening amount:** Multiples of ₹1,000.
+- **Maximum deposit:** ₹9 lakh single account; ₹15 lakh joint account.
+- **Eligibility:** Resident citizens; single adults; joint account up to 3 adults; guardian for minor / authorised account holder; minor aged 10 or above.
+- **Monthly interest:** POSA auto-credit or ECS under current conditions.
+- **Premature closure:** Not before 1 year; current panel states 2% deduction on or before 3 years and 1% after 3 years.
+- **Maturity:** 5 years; no extension.
+- **Source boundary:** Link to MIS Account Rules 2019 and named 2023 amendments; recheck current page before transaction.`,
+		"note-p1-products-18-scss": `- **Account:** Senior Citizens Savings Scheme.
+- **Rate shown on reviewed panel:** 8.2% per annum; interest payable quarterly.
+- **Opening amount:** One deposit in ₹1,000 multiples.
+- **Maximum deposit:** ₹30 lakh individual ceiling.
+- **Main age route:** Resident citizen aged 60 or above.
+- **Retirement exception:** Eligible person aged 55 to below 60 may open within 3 months of receiving retirement benefits with stated documents.
+- **Defence exception:** Eligible retired Defence Services personnel may open from age 50 under current conditions.
+- **Other stated route:** Spouse of government employee who died in harness.
+- **Source boundary:** Recheck current SCSS panel and linked Rules 2019 / 2023 amendments for deposit, TDS, closure and extension fields.`,
+		"note-p1-products-19-ppf": `- **Account:** Long-term individual saving scheme.
+- **Rate shown on reviewed panel:** 7.1% per annum.
+- **Deposit:** ₹500 minimum; ₹1.50 lakh financial-year maximum.
+- **Eligibility:** Resident citizen; guardian account for each minor or specified disabled person under current conditions.
+- **Joint account:** Not allowed.
+- **Loan stage:** Current panel describes limited loan route after stated first-year / before-five-year window.
+- **Withdrawal stage:** Current panel describes withdrawal after stated five-year window.
+- **Maturity:** 15 years; continuation / extension options under current scheme conditions.
+- **Source boundary:** Exact rate and loan / closure conditions require current PPF panel and Scheme 2019 check.`,
+		"note-p1-products-20-ssa": `- **Account:** Sukanya Samriddhi Account for resident-citizen girl child.
+- **Age at opening:** Girl child must not have reached 10 years.
+- **Operator:** Guardian opens / operates until holder is 18; holder operates after 18 with required documents.
+- **Family limit:** Standard two girl-child accounts, subject to stated multiple-birth exceptions.
+- **Deposit:** ₹250 minimum and ₹1.50 lakh maximum per financial year on reviewed panel.
+- **Deposit period:** Up to 15 years.
+- **Education withdrawal:** Current page ties it to stated age / Class 10 test and limited previous-year-balance share.
+- **Source boundary:** Default, maturity and premature closure conditions remain current SSA panel / Rules 2019 fields.`,
+		"note-p1-products-21-td": `- **Account:** National Savings Time Deposit.
+- **Tenure choices:** 1 year, 2 years, 3 years or 5 years.
+- **Eligibility:** Resident citizen; single, joint, guardian and minor routes under current conditions.
+- **Deposit:** ₹1,000 minimum in ₹100 multiples; no maximum investment limit on reviewed panel.
+- **Interest method:** Quarterly compounding with annual interest payment.
+- **Five-year distinction:** Current panel identifies a Section 80C connection.
+- **Other rules:** Pledge / transfer, premature closure, maturity and extension depend on the selected tenure.
+- **Source boundary:** Visible sub-rate table was for an older stated period; use current interest-rate source for live rate.`,
+		"note-p1-products-22-kvp": `- **Account:** Kisan Vikas Patra long-term deposit.
+- **Maturity concept:** Deposit doubles on maturity period applicable to the interest rate on opening date.
+- **Eligibility:** Resident citizen single, joint, guardian and minor-at-ten routes.
+- **Deposit:** ₹1,000 minimum in ₹100 multiples; no maximum; any number of accounts under current rules.
+- **Transfer / pledge:** Only through named permitted routes, including stated death / nominee / legal-heir and pledge conditions.
+- **Exam boundary:** Do not memorise an old doubling period as permanent.
+- **Source boundary:** Current rate and maturity period must be checked from live official rate source and KVP Rules 2019.`,
+		"note-p1-products-23-mssc": `- **Scheme boundary:** Official India Post panel states MSSC was available only until 31 March 2025; this is syllabus knowledge, not a live new-opening offer.
+- **Eligible account holder in stated scheme:** Resident woman’s own account or guardian account for minor girl.
+- **Deposit:** ₹1,000 minimum; ₹2 lakh maximum.
+- **Account spacing:** 3-month gap between accounts.
+- **Interest / term:** Quarterly-compounded interest; 2-year maturity.
+- **Withdrawal:** One withdrawal up to 40% after 1 year.
+- **Source link:** Scheme 2023 and SB Order 03/2025; always recheck current availability before customer guidance.`,
+		"note-p1-products-24-nsc": `- **Account:** National Savings Certificate (VIII Issue), five-year certificate account.
+- **Deposit:** ₹1,000 minimum in ₹100 multiples; no maximum.
+- **Eligibility:** Resident citizen single, joint, guardian and minor-at-ten routes.
+- **Tax link:** Current panel identifies Section 80C connection.
+- **Interest:** Annual accrual and deemed reinvestment through end of fourth year.
+- **Transfer / pledge:** Only listed authority or event routes, including death, court order, pledge or surviving joint holder.
+- **Maturity:** 5 years.
+- **Source boundary:** Current rate, closure consequences and SB Order 08/2025 need live official check.`,
+		"note-p1-products-25-pmcares": `- **Scheme:** PM CARES for Children; not a general walk-in child account.
+- **Beneficiary:** Specified child under 18 who lost parents / adoptive parents / sole legal guardian to COVID-19 during stated event period.
+- **Joint account holder / guardian:** Concerned District Magistrate.
+- **Lifecycle at 18:** Beneficiary account becomes ₹10 lakh single account.
+- **Age 18 to 23:** Interest linked to MIS and monthly stipend under current panel description.
+- **Age 23:** Stated ₹10 lakh payment due.
+- **Source boundary:** Apply official notification and current PM CARES panel only.`,
+		"note-p1-products-26-savings-rates-q2-2026": `- **Effective period:** 1 July 2026 to 30 September 2026 only.
+- **SB:** 4.0%.
+- **TD — 1 / 2 / 3 / 5 year:** 6.9% / 7.0% / 7.1% / 7.5%.
+- **RD:** 6.7%.
+- **SCSS / MIS:** 8.2% / 7.4%.
+- **NSC VIII / PPF / KVP / MSSC / SSA:** 7.7% / 7.1% / 7.5% / 7.5% / 8.2%.
+- **Boundary:** This is a dated rate reference, not a permanent table; open current official rate panel after the effective period ends.`,
+		"note-p1-products-28-domestic-money-order": `- **Service:** Order issued by Post Office for payment to named payee.
+- **Maximum:** ₹10,000 for one Money Order; no fraction of a rupee.
+- **Certificate of payment:** Request route within 3 months of booking.
+- **Ordinary payment:** At payee address to payee or authorised person.
+- **Redirection:** Payee may request free redirection with stated request and identity proof; payee name cannot be changed.
+- **Stop / return:** Remitter may request only before delivery post office issues MO to postman; amount, not commission, refunded on valid stop.
+- **Refusal / undelivered:** Amount returned excluding commission; if payee not found / cannot take payment, hold no more than 7 days then return on next working day.
+- **Void / forfeiture:** Unpaid MO void at end of second month after issue month; unpaid amount beyond 3 years from booking forfeited as Government revenue.
+- **Source boundary:** Live administrative instructions must be rechecked before remittance.`,
+		"note-p1-products-43-ippb-accounts": `- **Account variants:** Basic, Premium, Regular, DigiSmart, Premium Aarogya and SHG Savings Accounts.
+- **Basic Savings Account:** Regular features except current page states 4 free customer-induced debit transactions in a month.
+- **Regular Savings Account:** Available at IPPB access points and doorstep; current page lists deposit / withdrawal, remittance, interest and unlimited cash withdrawals.
+- **DigiSmart:** App-opening route for individuals aged 18 or above with Aadhaar and PAN.
+- **Premium / Premium Aarogya / SHG:** Their own stated value-added or group-purpose features; do not assume every benefit applies to all variants.
+- **Fee / interest boundary:** Retrieved page does not publish one universal fee or interest table; check selected live account page.`,
+		"note-p1-products-44-ippb-posa-linkage": `- **Account relationship:** IPPB Savings Account and POSA remain separate accounts.
+- **Linkage eligibility:** Active individual POSA required; request during / after IPPB account opening through doorstep service or IPPB Access Point with stated passbook process.
+- **Linkage confirmation:** Successful link produces SMS to registered mobile number.
+- **Automatic sweep:** IPPB balance above ₹2 lakh at end of day transfers excess to linked POSA.
+- **Digital Savings boundary:** Cannot use POSA linkage until conversion to Savings Account.
+- **First-3-day sweep-in limit:** Cumulative ₹50,000 after successful linkage.
+- **Charges / timing:** No extra sweep-in / sweep-out charge; sweep-in bank beginning-of-day to 11 PM subject to funds, sweep-out 24×7.
+- **Source boundary:** Exact bank beginning-of-day may vary operationally; recheck current page before transaction.`,
+		"note-p1-products-45-ippb-remittance-rails": `- **IMPS:** 24×7 immediate transfer to another bank account through IPPB app, access-point counter or doorstep banking.
+- **NEFT:** Nationwide facility using account number and IFSC through app, access point or doorstep banking.
+- **RTGS:** High-value transactions above ₹2 lakh through IPPB Mobile Banking and selected access points.
+- **UPI:** Instant smartphone payment using VPA; IPPB Mobile Banking, DakPay and MicroATM assisted mode named as platforms.
+- **Assisted UPI:** Customer may transact without downloading UPI app or debit-card registration; default VPA generated at account opening and sent by SMS.
+- **AePS:** Aadhaar-based balance enquiry, cash withdrawal and remittance through Business Correspondent.
+- **Fee boundary:** Page links separate charge details but does not provide fee table; no fee is stated here.`,
+		"note-p1-products-46-ippb-doorstep-services": `- **Where available:** Customer residential or shop / business communication address.
+- **Service groups:** Account onboarding, merchant onboarding, account services, third-party products and account maintenance.
+- **Onboarding:** Basic Savings, Regular Savings, Salary and Current Account; current page states Current Account may be opened in addition to one of stated first three types.
+- **Account services:** Cash deposit / withdrawal, instant transfers, own / other IPPB transfers, bill payments, account modification and Domestic Money Transfer.
+- **Maintenance / third-party examples:** Term insurance, named DoP-product payments, DLC, PAN / nominee updates, statements, standing instructions, QR-card reissue, Aadhaar linking, upgrade / personal-detail update and sweep services.
+- **Booking route:** Call 155299 or contact nearest Post Office.
+- **Source boundary:** Exact eligibility, limits, fees and availability require the precise current IPPB page.`,
 		"note-p1-products-47-pmsby": `- **Scheme:** One-year renewable personal accident insurance.
 - **Age:** 18–70 years.
 - **Eligibility:** Bank-account holder; consent to join and auto-debit. India Post landing page adds participating-bank savings-account holder, one account only and Aadhaar as primary KYC.

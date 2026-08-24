@@ -109,6 +109,28 @@ func TestProductsAndServicesChapterNotesAreDetailedAndSourceGoverned(t *testing.
 	}
 }
 
+func TestProductsDirectFactCardBodiesStaySourceBound(t *testing.T) {
+	byID := map[string]ChapterNote{}
+	for _, note := range chapterNotes() {
+		if note.TopicID == "p1-products-services" {
+			byID[note.ID] = note
+		}
+	}
+	for id, marker := range map[string]string{
+		"note-p1-products-17-mis":                    "- **Maximum deposit:**",
+		"note-p1-products-28-domestic-money-order":   "- **Void / forfeiture:**",
+		"note-p1-products-43-ippb-accounts":          "- **Account variants:**",
+		"note-p1-products-44-ippb-posa-linkage":      "- **Automatic sweep:**",
+		"note-p1-products-45-ippb-remittance-rails":  "- **RTGS:**",
+		"note-p1-products-46-ippb-doorstep-services": "- **Booking route:**",
+	} {
+		note, ok := byID[id]
+		if !ok || !strings.Contains(note.Body, marker) || note.ContentVersion < 2 {
+			t.Fatalf("expected direct current-data card %s with %q, got %#v", id, marker, note)
+		}
+	}
+}
+
 func TestOrganisationChapterNotesKeepCurrentAndHistoricalBoundaries(t *testing.T) {
 	seen := map[string]bool{}
 	var officeChain ChapterNote

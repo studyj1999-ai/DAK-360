@@ -106,11 +106,11 @@
 - [ ] Audit Products and Services notes that still read as long paragraphs and identify scheme facts and article-booking steps that should become labelled coaching-book points.
 - [x] Add a compact backend-owned fact-card syntax and reader presentation for current scheme fields such as age, eligibility, premium / deposit, benefit, coverage, important condition and source date.
 - [x] Reformat current mail article and letter-booking material into small source-backed article / tariff / booking-flow cards rather than paragraph-only notes.
-- [ ] Convert existing source-verified social-security, insurance, banking and remittance scheme notes into the compact labelled format without changing any official fact, date or source boundary.
+- [x] Convert existing source-verified social-security, insurance, banking and remittance scheme notes into the compact labelled format without changing any official fact, date or source boundary.
 - [x] Make direct official facts the default Products and Services presentation: compact colourful cards and labelled bullets first, with explanatory prose only for a verified exception, comparison or confusing operational decision.
 - [x] Keep Organisation explanations limited to 1–2 source-linked clarifying points for official HO, SO, BO and RMS duties / control relationships; do not add extra unofficial process claims.
 - [x] Simplify the Organisation chapter into a diagram-first PO Guide coaching page: full structural flowchart first, then concise official point cards only, with no unnecessary explanatory prose.
-- [ ] Convert the remaining long savings-scheme, IPPB and Domestic Money Order note bodies into the same labelled current-data card format before claiming Products and Services is fully reformatted.
+- [x] Convert the remaining long savings-scheme, IPPB and Domestic Money Order note bodies into the same labelled current-data card format before claiming Products and Services is fully reformatted.
 - [x] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
 - [ ] Retain unreadable / redirecting Business and product pages as official catalogue leads; do not expand Direct Post, Media Post, e-Post, e-Payment, current remotely managed franking or Speed Post Parcel into factual learner notes until their individual official text is readable.
 - [ ] Keep financial schemes and insurance / pension policies as separately detailed Products and Services sub-units, connected to but not substituted for the core postal-product data chapter.
