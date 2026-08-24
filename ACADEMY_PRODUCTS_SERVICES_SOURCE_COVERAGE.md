@@ -224,6 +224,17 @@ The first-party **Premium Savings Account** fee table and the **Premium Khata** 
 | Renewal lifecycle | The table lists ₹99 plus GST annual renewal. It says non-payment for 90 days results in automatic downgrade to a lower scheme, followed by a 180-day cooling period before upgrade eligibility. |
 | Current boundary | The source says charges and cashback benefits may change or be revised. Eligibility, KYC, fee, GST, benefit, rate, POSA availability, renewal status and any promotional cashback must be checked directly before action. |
 
+## 24 August 2026: IPPB SHG Savings Account Audit
+
+The first-party **IPPB SHG Savings Account** overview and **Service Charges / Fees for SHG** table are supported by the dated [PIB launch release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2256923) of 30 April 2026. The Academy keeps the group-only purpose, assisted digital onboarding, current finance fields and prohibited-service list together rather than borrowing features from personal IPPB accounts.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Group identity and onboarding | The fee table lists **Self Help Groups** as eligible. The overview describes paperless digitally enabled onboarding assisted by Postman / GDS and group-focused rural micro-enterprise use. |
+| Account balance and basic benefits | Sources list zero subscription charge, nil initial deposit / MAB, a ₹2 lakh maximum end-of-day balance, quarterly interest at applicable savings rates, free deposits and withdrawals, one free physical monthly statement, free QR Card and no closure charge. |
+| Explicitly unavailable services | The overview says no mobile banking, nomination, POSA linkage, standing instruction, bill payments/mobile recharge or Virtual Debit Card issuance. Those exclusions are preserved as core exam distinctions. |
+| Current fee and doorstep boundary | The fee table has separate SMS / certificate / GST rows, says charges can change and says doorstep charges apply for services availed at doorstep. The Academy does not convert the overview’s assisted onboarding language into a blanket free-doorstep promise. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
