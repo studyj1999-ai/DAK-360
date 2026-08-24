@@ -132,6 +132,17 @@ The first-party **IPPB Digital Life Certificate for Pensioner** page at `https:/
 | Prerequisites | Aadhaar, an existing mobile number, Aadhaar registration with the pension-disbursing agency, and the stated pension / authority / agency / PPO / pension-account details are source conditions. Prior-year details may be auto-populated as stated by the page. |
 | Current commercial fields | The page lists ₹70 inclusive of GST / CESS for successful DLC generation and no doorstep charge for IPPB or non-IPPB customers. Fee, agency availability, request route and document requirements remain direct current-page checks. |
 
+## 24 August 2026: IPPB Mobile Banking Audit
+
+The first-party **IPPB Mobile Banking** page is readable and supports a separate access-channel module. It distinguishes the DigiSmart new-customer route from existing-account mobile-banking activation, describes the registered-mobile OTP and MPIN sequence, and provides a bounded current list of in-app facilities.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Customer path | A new customer follows the DigiSmart Savings Account app-opening path; an existing customer activates mobile banking for an IPPB account already opened at a Post Office or through Postman / GDS doorstep service. These paths must not be merged. |
+| Registration data and security | The existing-customer route uses account number, CIF, date of birth and registered mobile number. The page sequences OTP delivery to that registered number, MPIN setup and OTP entry. |
+| Listed facilities | Balance and statement access, transfers, bills, recharge, eligible DoP-scheme payments, BHIM UPI and linked POSA sweep features are page-listed facilities; they are not a promise of every product, fee, limit or feature in every app session. |
+| Current availability | App-store listing, registered-mobile status, current in-app instructions, feature availability, limits, fees, UPI and POSA conditions must be checked directly at the point of action. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
