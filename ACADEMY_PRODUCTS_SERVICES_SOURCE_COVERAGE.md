@@ -66,6 +66,17 @@ IPPB provides readable first-party pages for two separate payment routes. **Dire
 
 The next learner module may therefore cover DBT and BBPS bill payments as separate concepts within one IPPB payments map. Every limit, charge, biller list, channel availability and NPCI/biller constraint must remain current-page-bound; no charge amount or customer eligibility may be invented beyond the retrieved IPPB pages.
 
+## 24 August 2026: IPPB DoP Product Payment Audit
+
+The first-party **IPPB DoP Product Payment** page is readable and supports a separate, bounded payment-facility module. It lists payment to active Sukanya Samriddhi, PPF and Recurring Deposit accounts, plus online premium payment to active PLI/RPLI policies. It names the record identifiers required for each route, the counter / doorstep / mobile-payment channels, a standing-instruction feature for recurring PLI/RPLI premiums, specified mobile-app exclusions and the stated charge boundary.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Existing DoP product record | Teach payment to active SSA, PPF, RD and PLI/RPLI records; do not represent the page as an account-opening, claim, withdrawal, cumulative-balance or closure service. |
+| Required identifiers | For the named SSA / PPF / RD instant-payment route, retain the page’s account-number and Customer-ID prerequisite. For PLI/RPLI, retain policy number and date of birth. |
+| Channel and recurring-payment route | Counter, doorstep and self-service Mobile Banking are page-stated payment channels, subject to the product / channel condition. The Standing Instruction feature is specifically stated for recurring / successive monthly PLI/RPLI premium payment. |
+| Mobile app and charge boundary | The page excludes the listed opening, claim / withdrawal, cumulative-balance and closure services from mobile access. It states no charge apart from applicable doorstep charge; both availability and charge are current-page fields. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
