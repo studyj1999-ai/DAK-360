@@ -54,6 +54,12 @@ The official India Post **Premium → Speed Post Parcel** panel is a readable fi
 | **Tariff** | The tariff panel separately lists Retail and Contractual Speed Post Parcel slabs, effective **1 August 2026** under the named Gazette notification. Include only a bounded headline comparison and direct source link; do not turn the full table into an unqualified general rate claim. |
 | **Proof of Delivery** | The tariff panel states a separate per-article POD charge. It must be shown only with its current tariff boundary and never as a universal “included” feature. |
 
+## 24 August 2026: Remittance / International Mail Source Triage
+
+The present India Post Money Remittance page remains a readable **Domestic Money Order-only** source; that service is already seeded in the Academy. Its older International Money Transfer route did not provide readable current content and therefore remains a catalogue lead rather than learner material.
+
+The current India Post **International Letter** page is readable and first-party. It can support a separately bounded international-mail module covering its named Letter Post and Parcel Post categories, Departmental Post Office booking statement, registration route, stated weight and size boundaries, and current page-dated compensation / enquiry concepts. Its tariff, destination availability, SDR conversion and foreign-country acceptance fields are changing or dated conditions, so they require explicit source boundaries and must not be copied as timeless customer advice.
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
