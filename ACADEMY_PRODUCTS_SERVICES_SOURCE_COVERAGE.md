@@ -42,6 +42,18 @@ The current India Post **Business Services** page is a readable first-party sour
 | e-Post | The page describes a combined electronic transmission and hard-copy delivery service; it states the message is sent electronically and delivered as a hard copy at the destination. | The stated per-page charge and network count are changing facts, so they must be stored only as dated current-source fields with the page link. |
 | e-Payment | The page describes a many-to-one collection service in which a biller receives consolidated electronic information and central payment through a selected post office; it distinguishes National and Circle Biller enrolment routes. | Do not copy the linked Biller-ID PDF, tariff or post-office list into the repository. The quoted network count remains dated and must not be treated as timeless. |
 
+## 24 August 2026: Speed Post Parcel Audit
+
+The official India Post **Premium → Speed Post Parcel** panel is a readable first-party current source, last reviewed **12 August 2026**. It supports a separate Premium Service module rather than a guessed extension of India Post Parcel (Retail).
+
+| Source-supported field | Academy boundary |
+|---|---|
+| **Service and maximum weight** | The official overview describes domestic express, time-bound delivery of letters and parcels up to **35 kg**. This is distinct from the 35 kg Retail Parcel article test and must retain its premium-service source link. |
+| **Value additions** | The panel identifies insurance up to **₹1 lakh**, selected-office 24-hour booking, track-and-trace, SMS delivery information, free corporate/bulk pick-up, BNPL, volume-based discounts and COD. Each remains subject to stated availability and current administrative conditions. |
+| **Compensation** | The panel shows the stated current delay and loss / pilferage / damage treatment. It is a dated current field, not a permanent entitlement. |
+| **Tariff** | The tariff panel separately lists Retail and Contractual Speed Post Parcel slabs, effective **1 August 2026** under the named Gazette notification. Include only a bounded headline comparison and direct source link; do not turn the full table into an unqualified general rate claim. |
+| **Proof of Delivery** | The tariff panel states a separate per-article POD charge. It must be shown only with its current tariff boundary and never as a universal “included” feature. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
