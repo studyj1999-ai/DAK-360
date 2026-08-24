@@ -143,6 +143,17 @@ The first-party **IPPB Mobile Banking** page is readable and supports a separate
 | Listed facilities | Balance and statement access, transfers, bills, recharge, eligible DoP-scheme payments, BHIM UPI and linked POSA sweep features are page-listed facilities; they are not a promise of every product, fee, limit or feature in every app session. |
 | Current availability | App-store listing, registered-mobile status, current in-app instructions, feature availability, limits, fees, UPI and POSA conditions must be checked directly at the point of action. |
 
+## 24 August 2026: IPPB SMS Banking Audit
+
+The first-party **IPPB SMS Banking** page at `https://ippbonline.bank.in/web/ippb/sms-banking2` is readable and supports a distinct no-internet remote-access module. It identifies the current official SMS Banking numbers, registered-mobile enrollment condition, all-handset / 24×7 claims and a bounded set of current information, account-protection and virtual-debit-card commands.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Access condition | The page states SMS Banking is compatible with all mobile handsets, requires no internet and is accessible 24×7. The customer must register the mobile number and send the REGISTER keyword from the number linked to the IPPB savings/current account. |
+| Account-information commands | BAL, MINI and GETCIF are page-listed commands. GETCIF uses the page-stated date-of-birth format; the current official numbers and exact syntax must be rechecked directly. |
+| Protection commands | FREEZE requires the 12-digit IPPB account number. BLOCKCARD is a page-listed virtual-debit-card blocking command; neither command should be presented as a universal non-IPPB card or account-control route. |
+| Renewal boundary | STOP RENEWAL is a page-listed virtual-debit-card auto-renewal opt-out command, subject to the timeframe communicated by the bank. Numbers, commands, number-linked-account status and timing are current page fields. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
