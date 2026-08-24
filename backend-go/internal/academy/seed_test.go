@@ -264,7 +264,7 @@ func TestMemoryBrainUnitsAndVisualBlueprintsAreSourceGoverned(t *testing.T) {
 			t.Fatalf("expected a source-backed visual blueprint for %s", topicID)
 		}
 	}
-	for _, expected := range []string{"imageUrl", "department-of-posts-organisation-2025", "Official Department of Posts Organisational Structure", "officialListTitle", "Postal Services Board", "currentBoundary"} {
+	for _, expected := range []string{"imageUrl", "OrganizationChart.jpg", "Official Department of Posts Organisational Structure", "officialListTitle", "Postal Services Board", "currentBoundary"} {
 		if !strings.Contains(organisationVisualData, expected) {
 			t.Fatalf("expected official Organisation chart visual to include %q", expected)
 		}

@@ -119,6 +119,7 @@
 - [x] Present the user-supplied Postal Services Board heading and member list as a separate verbatim official section in the first Organisation chapter before the chart images.
 - [x] Apply a clean stylish straight font only within Academy Study Material readers; retain the existing font system across Dashboard, Office, Business, Citizen, DAK AI and Settings.
 - [x] Repair the current Academy seed compilation failure introduced during the official-chart visual insertion before any release attempt.
+- [x] Fix the live Organisation reader’s official-chart image delivery so the approved 2025 and 2022 chart images render directly on Vercel instead of falling back to alternative text.
 - [x] Convert the remaining long savings-scheme, IPPB and Domestic Money Order note bodies into the same labelled current-data card format before claiming Products and Services is fully reformatted.
 - [x] Build the RMS / Mail Guard model unit from bounded Manual VII rules: scope, Mail Office versus transit section, sorting-set departments, accountable roles, custody, work-paper / daily-report control and close-of-duty flow, all visibly historical-manual bounded.
 - [ ] Retain unreadable / redirecting Business and product pages as official catalogue leads; do not expand Direct Post, Media Post, e-Post, e-Payment, current remotely managed franking or Speed Post Parcel into factual learner notes until their individual official text is readable.

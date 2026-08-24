@@ -70,14 +70,14 @@ describe("decodeBlueprint", () => {
 
 		it("keeps the user-approved official chart image and Postal Services Board list in backend visual data", () => {
 			const blueprint = decodeBlueprint(visualData(JSON.stringify({
-				imageUrl: "/manus-storage/department-of-posts-organisation-2025_86bbc724.png",
+				imageUrl: "https://www.indiapost.gov.in/images/aboutus/OrganizationChart.jpg",
 				imageAlt: "Official Department of Posts Organisational Structure as on 1 January 2025",
 				officialListTitle: "Postal Services Board",
 				officialListItems: ["Shri Subrat Das, Secretary, Department of Posts & Chairperson, Postal Services Board, Postal Services Board"],
 				currentBoundary: "Current official chart as on 01.01.2025.",
 			})));
 
-			expect(blueprint.imageUrl).toContain("department-of-posts-organisation-2025");
+			expect(blueprint.imageUrl).toContain("OrganizationChart.jpg");
 			expect(blueprint.officialListTitle).toBe("Postal Services Board");
 			expect(blueprint.officialListItems).toHaveLength(1);
 			expect(blueprint.layers).toEqual([]);
