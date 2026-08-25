@@ -111,6 +111,9 @@ func SetupRouter(
 			business.GET("/catalog", businessHandler.Catalog)
 			business.GET("/advisor", businessHandler.Advisor)
 			business.GET("/claims", businessHandler.Claims)
+			business.GET("/legacy/products", businessHandler.LegacyProducts)
+			business.GET("/legacy/claims", businessHandler.LegacyClaims)
+			business.GET("/legacy/:dataset", businessHandler.LegacyDataset)
 		}
 
 		// External APIs (all free, no API keys required — public access)
