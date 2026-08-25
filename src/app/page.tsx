@@ -36,10 +36,7 @@ import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
 import CalculatorsHub from "@/components/dakos/CalculatorsHub";
 import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
 import AdminControlCenter from "@/components/dakos/AdminControlCenter";
-import ProductsServicesHub from "@/components/dakos/ProductsServicesHub";
-import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 import SettingsPage from "@/components/dakos/SettingsPage";
-import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
 import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
@@ -55,7 +52,6 @@ import DakOSLanding from "@/components/dakos/DakOSLanding";
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "graph" | "calculators"
-	| "products" | "advisory" | "claims"
   | "calendar"
   | "settings" | "github" | "admin"
   | "academy" | "office" | "business" | "citizen" | "developer"
@@ -155,13 +151,10 @@ export default function Home() {
     knowledge: "Knowledge Engine",
     graph: "Knowledge Graph",
     calculators: "Calculators",
-    claims: "Claim Intelligence",
     calendar: "Postal Calendar",
     analytics: "Analytics",
     github: "Push to GitHub",
     admin: "Admin Control",
-    advisory: "Advisory Intelligence",
-    products: "Products & Services",
     circulars: "Circular Intelligence",
     developer: "Developer Console",
     calculus: "Calculus Lab",
@@ -345,14 +338,6 @@ export default function Home() {
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
               {activeSection === "analytics" && <AnalyticsEngine role={role} />}
               {activeSection === "calculators" && <CalculatorsHub />}
-              {activeSection === "products" && (
-                <ProductsServicesHub
-					  onNavigateCalculators={() => setActiveSection("calculators")}
-                  onNavigateAdvisory={() => setActiveSection("advisory")}
-                />
-              )}
-              {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
-              {activeSection === "claims" && <ClaimIntelligence />}
               {activeSection === "graph" && <KnowledgeGraphExplorer />}
               {activeSection === "settings" && <SettingsPage onNavigate={navigateTo} />}
               {activeSection === "github" && <GitHubPushPage />}

@@ -33,7 +33,6 @@ import {
 
 interface Props {
   onNavigateCalculators?: () => void;
-  onNavigateAdvisory?: () => void;
 }
 
 const categoryFilters: (ProductCategory | "All")[] = [
@@ -64,7 +63,7 @@ const tagColors: Record<ProductTag, string> = {
   "Long Term": "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300",
 };
 
-export default function ProductsServicesHub({ onNavigateCalculators, onNavigateAdvisory }: Props) {
+export default function ProductsServicesHub({ onNavigateCalculators }: Props) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<ProductCategory | "All">("All");
   const [selected, setSelected] = useState<Product | null>(null);

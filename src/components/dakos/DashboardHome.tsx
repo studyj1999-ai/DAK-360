@@ -35,7 +35,6 @@ import { roleProfiles, type UserRole } from "@/data/dakOSData";
 type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "calculators" | "graph"
-	| "products" | "advisory" | "claims"
   | "calendar" | "settings" | "github" | "admin"
   | "academy" | "office" | "business" | "citizen" | "developer"
   | "calculus" | "boutique";
@@ -122,7 +121,6 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
     { label: "FAQs", description: "Common questions answered", icon: HelpCircle, section: "citizen" },
     { label: "Customer Support", description: "Ask DAK AI for help", icon: Headphones, section: "citizen" },
     { label: "Postal Calendar", description: "Holidays & events 2026", icon: FileStack, section: "calendar" },
-    { label: "Claims", description: "Claim procedures & status", icon: FileCheck, section: "claims" },
   ],
 };
 

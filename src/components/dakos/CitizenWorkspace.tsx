@@ -507,16 +507,14 @@ function ServiceGuide() {
     { name: "Parcel Post", desc: "Inland & foreign (max 20 kg)" },
     { name: "Money Order", desc: "Send money across India" },
     { name: "IPO", desc: "Indian Postal Orders (max Rs 100)" },
-    { name: "Savings Bank", desc: "POSB account" },
     { name: "Bill Mail", desc: "Discounted rate for bills" },
     { name: "Magazine Post", desc: "Concessional periodicals" },
     { name: "Gyan Post", desc: "Discounted educational books" },
     { name: "Philately", desc: "Stamp collection" },
-    { name: "PLI / RPLI", desc: "Postal Life Insurance" },
   ];
   return (
     <div className="space-y-0.5">
-      <div className="text-[9px] uppercase text-muted-foreground font-semibold mb-0.5">Service Guide · 12 services</div>
+			<div className="text-[9px] uppercase text-muted-foreground font-semibold mb-0.5">Service Guide · 10 services</div>
       <div className="grid grid-cols-3 md:grid-cols-4 gap-0.5">
         {services.map((s, i) => (
           <div key={i} className="p-1 rounded border border-border bg-card">
@@ -534,7 +532,7 @@ function ServiceGuide() {
 // ============================================================================
 function ComplaintAssistant() {
   const [type, setType] = useState("");
-  const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "SB complaint", "PLI/RPLI claim", "Other"];
+	const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "Other"];
   return (
     <Card className="p-4">
       <div className="flex items-center gap-2 mb-3"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Register a Complaint</h3></div>

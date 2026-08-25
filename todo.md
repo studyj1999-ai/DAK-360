@@ -260,3 +260,6 @@
 - [x] Define one DOB-based Scheme Eligibility Check using only source-governed policy rules, explicit eligible or unavailable outcomes, and a current-source verification boundary.
 - [x] Implement, test, publicly verify, and push the consolidated Citizen eligibility path with compact mobile-first results.
 - [x] Verify the deployed Citizen route on 25 August 2026: no embedded calculator or duplicate savings-policy entry remains, and the single DOB eligibility screen shows the non-recommendation and current-source verification boundary before displaying results.
+- [x] Inventory every active scheme, policy, calculator and financial-content occurrence across Citizen, Office, Business, Dashboard, product details and global routes.
+- [x] Establish one canonical source-governed home for each scheme or policy, removing repeated display blocks and retaining only clear cross-menu handoffs where required.
+- [ ] Add global duplicate-content regression coverage, verify the cleaned routes in production, and push the final canonical-menu update.
