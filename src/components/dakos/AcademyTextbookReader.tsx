@@ -134,6 +134,16 @@ export function guideSourceTableForTopic(topicId: string) {
 	return openingGuideSourceTables[topicId];
 }
 
+export function officialSourceTextForDisplay(topicId: string, text: string) {
+	if (topicId === "p1-organisation") {
+		return text.replace(/\n\s*Circle\s+Jurisdiction\s+Head Quarters\s*\n[\s\S]*?(?=\n\s*\(ii\) In each Circle)/, "\n");
+	}
+	if (topicId === "p1-business-hours") {
+		return text.replace(/\nFor Reference and enquiries,[\s\S]*?telephone bills\. Etc\.\s*(?=\n\s*\(ii\) Post Offices)/, "\n");
+	}
+	return text;
+}
+
 export function structureOfficialStudyText(text: string): OfficialStudyBlock[] {
 	return text.split(/\n\s*\n/).map((raw) => raw.trim()).filter(Boolean).map((block) => {
 		const clause = block.match(/^((?:\d+\.|\([ivxlcdm]+\)|[A-Z][A-Z /&-]{4,})[^\n]*?(?:[.–]|:))\s*([\s\S]*)$/i);
@@ -153,8 +163,9 @@ function GuideSourceTableView({ table }: { table: GuideSourceTable }) {
 }
 
 export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
-	const { topic, studyMaterial } = detail;
-	const organisationCharts = topic.id === "p1-organisation" ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
-	const guideSourceTable = guideSourceTableForTopic(topic.id);
-	return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && <GuideSourceTableView table={guideSourceTable} />}{studyMaterial.officialExtract ? <OfficialStudyText text={studyMaterial.officialExtract} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
+		const { topic, studyMaterial } = detail;
+		const organisationCharts = topic.id === "p1-organisation" ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
+		const guideSourceTable = guideSourceTableForTopic(topic.id);
+		const displayText = officialSourceTextForDisplay(topic.id, studyMaterial.officialExtract ?? "");
+		return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && <GuideSourceTableView table={guideSourceTable} />}{studyMaterial.officialExtract ? <OfficialStudyText text={displayText} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
 }

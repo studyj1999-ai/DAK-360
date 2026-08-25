@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, guideSourceTableForTopic, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, guideSourceTableForTopic, officialSourceTextForDisplay, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -26,8 +26,8 @@ describe("decodeBlueprint", () => {
 			expect(readerSource).not.toContain("Practice after reading");
 			expect(readerSource).not.toContain("Visual connections for difficult concepts");
 			expect(readerSource).toContain("organisationCharts.map");
-			expect(readerSource).toContain("<OfficialStudyText text={studyMaterial.officialExtract} />");
-			expect(readerSource).toContain("<OfficialStudyText text={studyMaterial.officialExtract} /> :");
+			expect(readerSource).toContain("<OfficialStudyText text={displayText} />");
+			expect(readerSource).toContain("const displayText = officialSourceTextForDisplay");
 		});
 
 		it("renders stored point-wise note syntax as clean reader bullets", () => {
@@ -58,6 +58,22 @@ describe("decodeBlueprint", () => {
 			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
 			expect(readerSource).toContain("GuideSourceTableView");
 			expect(readerSource).toContain("overflow-x-auto");
+		});
+
+		it("replaces each displayed Guide table instead of rendering a second flattened source copy", () => {
+			const organisation = `ORGANISATION\n\nCircle                    Jurisdiction                      Head Quarters\n1. Andhra Pradesh            Andhra Pradesh and Yanam          Hyderabad-500001\n16. West Bengal              West Bengal, Andaman and\n                               Nicobar Islands and Sikkim        Calcutta-700001.\n\n       (ii) In each Circle there are a number of Postal Divisions.`;
+			const businessHours = `5.Normal week days.- (i) The business hours are generally as indicated below.\nFor Reference and enquiries, sale of the During the entire working hour of the office.\npostage stamps and stationery and grant of\ncertificate of posting\nFor issue of money orders, sale and payment of For about five hours (One Saturdays for three\ntelephone bills. Etc.\n      (ii) Post Offices in charge of extra-departmental agents are kept open.`;
+
+			const organisationDisplay = officialSourceTextForDisplay("p1-organisation", organisation);
+			const businessHoursDisplay = officialSourceTextForDisplay("p1-business-hours", businessHours);
+
+			expect(organisationDisplay).not.toContain("Circle                    Jurisdiction");
+			expect(organisationDisplay).not.toContain("16. West Bengal");
+			expect(organisationDisplay).toContain("(ii) In each Circle");
+			expect(businessHoursDisplay).not.toContain("For Reference and enquiries");
+			expect(businessHoursDisplay).not.toContain("telephone bills. Etc.");
+			expect(businessHoursDisplay).toContain("(ii) Post Offices in charge");
+			expect(officialSourceTextForDisplay("p1-address", "26. Particulars to be furnished.")).toBe("26. Particulars to be furnished.");
 		});
 
 	it("extracts direct official scheme facts into colourful compact-card data", () => {
