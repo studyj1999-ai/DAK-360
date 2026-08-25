@@ -6,7 +6,7 @@ describe("Business navigation", () => {
 		const workspace = readFileSync(new URL("./BusinessWorkspace.tsx", import.meta.url), "utf8");
 		expect(workspace).toContain("Products & Services");
 		expect(workspace).toContain("Use source-bound records before giving customer guidance");
-		for (const legacy of ["Customer Advisor", "Financial Intelligence", "Claims Intelligence", "Calculators", "best scheme match", "40 quarters", "11 calculators"]) expect(workspace).not.toContain(legacy);
+		for (const legacy of ["Customer Advisor", "Financial Intelligence", "Claims Intelligence", "best scheme match", "40 quarters", "11 calculators"]) expect(workspace).not.toContain(legacy);
 		expect((workspace.match(/id: "/g) ?? []).length).toBe(1);
 	});
 

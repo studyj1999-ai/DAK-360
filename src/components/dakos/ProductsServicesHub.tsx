@@ -127,7 +127,7 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
       </Card>
 
       {/* Product Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+	  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
         {filtered.map((p, i) => (
           <motion.div
             key={p.id}
@@ -136,12 +136,12 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
             transition={{ delay: i * 0.04 }}
           >
             <Card
-              className="p-4 h-full dak-card-hover cursor-pointer"
+			  className="p-3 h-full min-h-0 rounded-lg dak-card-hover cursor-pointer"
               onClick={() => setSelected(p)}
             >
-              <div className="flex items-start justify-between mb-2">
-                <div
-                  className="h-11 w-11 rounded-lg flex items-center justify-center text-2xl"
+			  <div className="flex items-start justify-between gap-2 mb-1.5">
+				<div
+				  className="h-9 w-9 rounded-lg flex items-center justify-center text-xl"
                   style={{ backgroundColor: `${p.color}20` }}
                 >
                   {p.icon}
@@ -154,16 +154,15 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
                   ))}
                 </div>
               </div>
-              <h3 className="font-bold text-sm">{p.name}</h3>
-              <p className="text-[10px] text-muted-foreground line-clamp-1">{p.fullName}</p>
-              <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2">{p.tagline}</p>
+			  <h3 className="font-bold text-sm leading-tight">{p.name}</h3>
+			  <p className="text-[10px] text-muted-foreground mt-0.5 line-clamp-1">{p.fullName}</p>
               {p.interestRateValue !== null && (
-                <div className="mt-2 p-1.5 rounded-md bg-primary/5 border border-primary/20">
+				<div className="mt-1.5 px-1.5 py-1 rounded-md bg-primary/5 border border-primary/20">
                   <div className="text-[9px] uppercase text-muted-foreground">Interest Rate</div>
                   <div className="text-sm font-bold text-primary">{p.interestRate}</div>
                 </div>
               )}
-              <div className="flex items-center gap-1.5 mt-2 flex-wrap text-[10px]">
+			  <div className="flex items-center gap-1 mt-1.5 flex-wrap text-[10px]">
                 {p.taxBenefit && (
                   <Badge variant="outline" className="text-[9px] py-0 border-green-400 text-green-700 dark:text-green-300">
                     <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> 80C

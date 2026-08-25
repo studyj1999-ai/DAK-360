@@ -10,13 +10,13 @@ import ProductsServicesHub from "./ProductsServicesHub";
 
 type Feature = "home" | "products";
 
-interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
+interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; onNavigate: (section: "calculators") => void; }
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
 	{ id: "products", label: "Products & Services", desc: "Browse postal, banking and insurance records with their shown source references", icon: Package, gradient: "from-teal-500 to-cyan-500" },
 ];
 
-export default function BusinessWorkspace({ role, onXpEarn }: Props) {
+export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props) {
   const [feature, setFeature] = useState<Feature>("home");
 
   if (feature === "home") {
@@ -74,7 +74,7 @@ export default function BusinessWorkspace({ role, onXpEarn }: Props) {
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-				{feature === "products" && <ProductsServicesHub />}
+				{feature === "products" && <ProductsServicesHub onNavigateCalculators={() => onNavigate("calculators")} />}
         </motion.div>
       </AnimatePresence>
     </div>

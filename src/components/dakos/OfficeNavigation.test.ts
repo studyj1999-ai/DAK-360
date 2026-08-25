@@ -8,11 +8,10 @@ describe("Office navigation", () => {
 			"Manual & Rule Search",
 			"Circulars & Orders",
 			"Draft Email & Duty Lists",
-			"Office Tools & Calculators",
 			"Operations Overview",
 		]) expect(source).toContain(label);
 		for (const legacy of ["Knowledge Graph", "Search 62 documents", "25,862 text chunks", "11 calculators", 'id: "graph"']) expect(source).not.toContain(legacy);
-		expect((source.match(/id: "/g) ?? []).length).toBe(5);
+		expect((source.match(/id: "/g) ?? []).length).toBe(4);
 	});
 
 	it("opens Office directly from Dashboard instead of showing a second conflicting Office submenu", () => {

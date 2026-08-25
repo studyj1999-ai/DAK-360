@@ -17,6 +17,7 @@ import {
   Bell,
   Check,
   ChevronRight,
+  Calculator,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -36,7 +37,6 @@ import CalculatorsHub from "@/components/dakos/CalculatorsHub";
 import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
 import AdminControlCenter from "@/components/dakos/AdminControlCenter";
 import ProductsServicesHub from "@/components/dakos/ProductsServicesHub";
-import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
 import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 import SettingsPage from "@/components/dakos/SettingsPage";
 import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
@@ -55,7 +55,7 @@ import DakOSLanding from "@/components/dakos/DakOSLanding";
 export type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "graph" | "calculators"
-  | "products" | "financial" | "advisory" | "claims"
+	| "products" | "advisory" | "claims"
   | "calendar"
   | "settings" | "github" | "admin"
   | "academy" | "office" | "business" | "citizen" | "developer"
@@ -78,6 +78,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "academy", label: "Academy", icon: GraduationCap, roles: ALL_ROLES },
   { id: "office", label: "Office", icon: Briefcase, roles: ALL_ROLES },
   { id: "business", label: "Business", icon: Users, roles: ALL_ROLES },
+  { id: "calculators", label: "Calculators", icon: Calculator, roles: ALL_ROLES },
   { id: "citizen", label: "Citizen", icon: Globe, roles: ALL_ROLES },
   { id: "assistant", label: "DAK AI", icon: Bot, roles: ALL_ROLES },
   { id: "settings", label: "Settings", icon: Settings, roles: ALL_ROLES },
@@ -154,7 +155,6 @@ export default function Home() {
     knowledge: "Knowledge Engine",
     graph: "Knowledge Graph",
     calculators: "Calculators",
-    financial: "Financial Intelligence",
     claims: "Claim Intelligence",
     calendar: "Postal Calendar",
     analytics: "Analytics",
@@ -337,7 +337,7 @@ export default function Home() {
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
 				{activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} />}
-              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
+				{activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={(section) => navigateTo(section)} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
@@ -347,11 +347,10 @@ export default function Home() {
               {activeSection === "calculators" && <CalculatorsHub />}
               {activeSection === "products" && (
                 <ProductsServicesHub
-                  onNavigateCalculators={() => setActiveSection("financial")}
+					  onNavigateCalculators={() => setActiveSection("calculators")}
                   onNavigateAdvisory={() => setActiveSection("advisory")}
                 />
               )}
-              {activeSection === "financial" && <FinancialIntelligence />}
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}
               {activeSection === "graph" && <KnowledgeGraphExplorer />}
