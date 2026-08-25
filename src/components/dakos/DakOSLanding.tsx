@@ -49,7 +49,7 @@ const MODES: Mode[] = [
     hindi: "अकादमी",
 	  tagline: "Learn & Prepare",
 	  description:
-	    "A source-traceable study path for MTS, Postman and Mail Guard: read-only syllabus, Book/Volume index, official textbook extracts, visual study maps, and clearly labelled Practice Questions. PA/SA and IPO are coming soon.",
+	    "A source-traceable study path for MTS, Postman and Mail Guard: read-only syllabus, Book/Volume index, and complete Guide or Manual source text presented once in source order. PA/SA and IPO are coming soon.",
     quote: "Learn like the exam is tomorrow.",
     icon: GraduationCap,
     accent: "from-red-500 to-orange-500",
@@ -134,8 +134,8 @@ const ROLES: Role[] = [
     years: "MTS · Postman · PA/SA · IP",
     initial: "AS",
     accent: "from-red-500 to-orange-500",
-	    quote: "Start with one active examination, see the complete syllabus, then study the exact Guide or Manual chapter before attempting Practice Questions.",
-	    bio: "MTS / Postman / Mail Guard Academy with source status, visual study maps, and topic-level Practice Questions.",
+	    quote: "Start with one active examination, see the complete syllabus, then study the exact Guide or Manual chapter in source order.",
+	    bio: "MTS / Postman / Mail Guard Academy with source status and source-faithful tables where the book uses tables.",
   },
   {
     id: "employee",
@@ -154,7 +154,7 @@ const ROLES: Role[] = [
     years: "Faculty · Assessor",
     initial: "TR",
     accent: "from-amber-500 to-yellow-500",
-	    quote: "Use the textbook-first chapter structure to build a learner-facing study module: official text, the right diagram, and only the explanation a difficult concept needs.",
+	    quote: "Use the textbook-first chapter structure: official source text and source-faithful tables presented once in the syllabus order.",
 	    bio: "The Academy uses source-backed chapter readers rather than invented PYQ or mock-test claims.",
   },
 ];
@@ -186,8 +186,8 @@ const FEATURES: Feature[] = [
     category: "Exam",
 	    title: "Exam-First Academy",
 	    stat: "Syllabus → Book → chapter",
-	    detail: "The active MTS / Postman / Mail Guard path keeps the syllabus read-only, then leads learners through Paper, Book or Volume, chapter, official study text, visual map, and source-linked Practice Questions.",
-	    prerequisite: "Practice Questions are not called PYQs unless their previous-year source is independently verified.",
+	    detail: "The active MTS / Postman / Mail Guard path keeps the syllabus read-only, then leads learners through Paper, Book or Volume, chapter, and complete official study text in source order.",
+	    prerequisite: "Each Guide or Manual fact is presented once as source text, a source-faithful table, or an approved official chart.",
   },
   {
     id: "f3",

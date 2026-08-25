@@ -235,3 +235,4 @@
 - [ ] Enforce a three-pass chapter gate before completion: exact source-range and word-preservation check, duplicate-content check, and clause/rule/table/continuation order check; keep any failed or unavailable range explicitly pending.
 - [ ] Render each syllabus-mapped Guide or Manual range once only as direct source text; remove parallel table, summary, card, or duplicate presentation paths before moving to the next topic.
 - [ ] Use source-faithful cards, tables, and ordered points to present actual Guide/Manual data attractively, while ensuring each source fact appears once only and no wording is skipped or invented.
+- [x] Remove stale public Academy homepage and dashboard labels that promise visual study maps or practice questions while the current reader is official-source-only.

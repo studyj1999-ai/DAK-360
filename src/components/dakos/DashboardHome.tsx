@@ -68,7 +68,7 @@ const MISSIONS: Array<{
     id: "academy",
     emoji: "📚",
     title: "Learn & Prepare",
-    subtitle: "Official text, visual maps, Practice Questions",
+    subtitle: "Official Guide and Manual text",
     gradient: "from-orange-500 to-red-500",
     icon: GraduationCap,
   },
@@ -109,8 +109,8 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
     { label: "Open Study Material", description: "Paper → Book/Volume → chapter", icon: BookOpen, section: "academy" },
     { label: "Active Exam", description: "MTS / Postman / Mail Guard", icon: GraduationCap, section: "academy" },
     { label: "Syllabus Copy", description: "Read-only Paper I–IV exam sheet", icon: FileCheck, section: "academy" },
-    { label: "Practice Questions", description: "Source-linked practice, not PYQs", icon: Trophy, section: "academy" },
-    { label: "Visual Study Maps", description: "Organisation, RMS and process diagrams", icon: Spline, section: "academy" },
+    { label: "Official Source Tables", description: "Source-faithful tables and ordered points", icon: Trophy, section: "academy" },
+    { label: "Approved Organisation Charts", description: "Official Organisation charts only", icon: Spline, section: "academy" },
     { label: "Source Status", description: "See historical, current and source-declared boundaries", icon: Bell, section: "academy" },
     { label: "Coming Next", description: "PA/SA and IPO follow after the active exam journey", icon: Clock, section: "academy" },
   ],
@@ -252,7 +252,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               {[
                 "MTS / Postman / Mail Guard Academy: active",
                 "Study flow: Syllabus → Book/Volume → chapter",
-                "Practice Questions are not labelled as PYQs",
+                "Official source text is shown once only",
                 "Current services require first-party source review",
               ].map((notice, i) => (
                 <span key={notice} className="flex items-center gap-1">
