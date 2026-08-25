@@ -78,6 +78,49 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	}
 }
 
+func TestPaperIPartBSyllabusUnitsStayExactAndSourceOnly(t *testing.T) {
+	materialsByTopic := map[string]StudyMaterial{}
+	for _, material := range studyMaterials() {
+		materialsByTopic[material.TopicID] = material
+	}
+	expectedExtracts := map[string]string{
+		"p1-general-awareness": `Paper I, Part B — General Awareness / Knowledge: Indian Geography; Civics; General knowledge; Indian culture and freedom struggle; Ethics and morale study.`,
+		"p1-basic-arithmetic":  `Paper I, Part B — Basic Arithmetic: BODMAS; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method.`,
+	}
+	for topicID, expectedExtract := range expectedExtracts {
+		material, ok := materialsByTopic[topicID]
+		if !ok {
+			t.Fatalf("expected syllabus-only study material for %s", topicID)
+		}
+		if material.OfficialExtract != expectedExtract {
+			t.Fatalf("expected exact controlling-syllabus extract for %s, got %q", topicID, material.OfficialExtract)
+		}
+		if material.VerificationStatus != "syllabus_source_declared" || material.ContentVersion != 2 {
+			t.Fatalf("expected versioned syllabus-source status for %s, got %#v", topicID, material)
+		}
+		if material.ExtractSourceReference != "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B" || material.ExtractPageReference != "Syllabus page 13" {
+			t.Fatalf("expected syllabus source metadata for %s, got %#v", topicID, material)
+		}
+		if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.LearningObjective != "" || material.KeyDefinitions != "" || material.ExampleText != "" || material.ExamFocus != "" || material.QuickRevision != "" || material.TeachingAidLabel != "" || material.TeachingAidText != "" {
+			t.Fatalf("expected source-only Paper I Part B material for %s, got assistant fields in %#v", topicID, material)
+		}
+	}
+
+	topics := syllabusTopics()
+	var generalAwareness, arithmetic Topic
+	for _, topic := range topics {
+		if topic.ID == "p1-general-awareness" {
+			generalAwareness = topic
+		}
+		if topic.ID == "p1-basic-arithmetic" {
+			arithmetic = topic
+		}
+	}
+	if generalAwareness.SortOrder != 12 || arithmetic.SortOrder != 13 || generalAwareness.SortOrder >= arithmetic.SortOrder {
+		t.Fatalf("expected Part B syllabus order General Awareness then Basic Arithmetic, got %#v and %#v", generalAwareness, arithmetic)
+	}
+}
+
 func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
 	questions := practiceQuestions()
 	if len(questions) == 0 {

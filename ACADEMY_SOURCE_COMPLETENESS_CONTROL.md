@@ -23,7 +23,7 @@
 | Syllabus area | Completion rule |
 |---|---|
 | Products and Services | Current facts must come from dated first-party India Post or Government pages. The 25 August 2026 batch preserves the retrieved first-party text for Mails; Banking and Remittances; Insurance; Stamps; and Business in that order, with the domestic tariff table rendered once. It must not be represented as a historical Guide/Manual transcription; changing facts require fresh first-party verification. |
-| Paper I Part B | The supplied syllabus is the controlling source for its outline. It has no corresponding Postal Guide or Manual text range. |
+| Paper I Part B | The supplied syllabus is the controlling source for its outline. General Awareness / Knowledge then Basic Arithmetic are stored in that exact Paper I order as source-only syllabus records; no corresponding Postal Guide or Manual text range exists. |
 | Paper III and Paper IV | The supplied syllabus is the controlling source for paper structure. No Guide or Manual chapter may be invented for these papers. |
 
 ## Evidence required for every future source update
