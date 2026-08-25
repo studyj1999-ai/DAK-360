@@ -3,15 +3,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-		Briefcase, Search, FileStack, ChevronRight, ArrowLeft,
+		Briefcase, FileStack, ChevronRight, ArrowLeft,
 } from "lucide-react";
 import CircularIntelligence from "./CircularIntelligence";
-import RuleSearch from "./RuleSearch";
 
-type Feature = "home" | "rules" | "circulars";
+type Feature = "home" | "circulars";
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-		{ id: "rules", label: "Rule Search", desc: "Find an indexed rule number, title or text", icon: Search, gradient: "from-blue-500 to-cyan-500" },
 		{ id: "circulars", label: "Circular Intelligence", desc: "Review compact circular references and source status", icon: FileStack, gradient: "from-indigo-500 to-blue-500" },
 ];
 
@@ -71,7 +69,6 @@ export default function OfficeWorkspace() {
 
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-					{feature === "rules" && <RuleSearch />}
 					{feature === "circulars" && <CircularIntelligence />}
         </motion.div>
       </AnimatePresence>
