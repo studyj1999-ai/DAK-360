@@ -188,3 +188,8 @@
 - [ ] Consolidate Products and Services scheme/policy material into small source-dated criteria, rate or premium, benefit, term, and exception cards; avoid adding further deep IPPB service modules.
 - [ ] Add compact source-dated stamps, philately, postage-prepayment and stationery tariff/booking cards where current first-party tables are available.
 - [ ] Keep Business Services at brief first-party online-description level—service purpose plus one key condition only—rather than adding agreement, commercial-model, ACL, or other deep operational detail.
+- [ ] Add a dedicated Franking Machine Products and Services teaching module with a verified current-fact boundary, a clear stamp-versus-franking-versus-counter-prepayment comparison, compact fact cards, and a stepwise article-to-impression-to-booking workflow visual.
+- [ ] Audit every Paper I PO Guide Part I syllabus topic in clause order and replace shallow source-label treatment with official-core-text-first, point-wise chapter material and only necessary explanations.
+- [ ] Build Business Hours and Night Post Office as a high-quality PO Guide Part I chapter module with clause-based core text, clear distinctions, compact cards and a source-bounded visual teaching aid.
+- [ ] Keep every active study-material chapter official-text-first: store the relevant source clause or current India Post data in the backend, then add only concise necessary explanation, with no raw PDFs and no generic filler.
+- [x] Audit the Organisation chapter against the supplied PO Guide and add concise, missing explanations for every office and term needed to understand the approved organisation flowchart.
