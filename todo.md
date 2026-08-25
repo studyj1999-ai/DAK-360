@@ -225,3 +225,6 @@
 - [x] Add boundary, order, source-table, and no-substitution regression coverage for every newly completed Guide or Manual chapter, then refresh the Paper I–IV source audit.
 - [x] Remove legacy stored assistant commentary from the PO Guide Letter Box Peon material and guard that direct Guide chapter as official-text-only data.
 - [ ] Push the five validated local Academy commits to GitHub `main`, then verify the Render backend and Vercel public reader deployment against the released commit.
+- [ ] Guide the user through a direct Vercel redeploy of GitHub commit `8ad48ed` and verify the refreshed public Academy reader after the deployment completes.
+- [ ] Finish every remaining Academy syllabus item from its approved source type, commit and push the completed batch to GitHub `main`, then begin the next DAK 360 module in priority order.
+- [x] Create and enforce a chapter-level completeness checklist requiring exact source start/end boundaries, every continuation, rule/clause order, source tables, and source-only data before a Guide or Manual chapter can be marked complete.

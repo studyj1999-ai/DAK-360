@@ -12,10 +12,13 @@ func TestPaperIGuideUnitsUseCompleteOfficialClauseRangesWithoutExplanation(t *te
 	}
 
 	expected := map[string][]string{
+		"p1-organisation":        {"ORGANISATION", "16. West Bengal", "Head of the Army Postal Services", "2. Types of Offices", "Value-payable articles and money orders will not be booked"},
+		"p1-business-hours":      {"3.Night Post Offices", "4. Mobile Post offices", "5.Normal week days", "7. Business done on Sundays and P.O. holidays", "8. Post offices Holidays"},
 		"p1-postage-stamps":      {"9.Desirability of prepayment of postage", "14."},
 		"p1-posting-rules":       {"15. Packing.", "25."},
 		"p1-address":             {"26. Particulars to be furnished", "31."},
 		"p1-boxes-bags":          {"55. Post Boxes.", "56. Post Bags."},
+		"p1-letterbox-peon":      {"18. Letter Boxes", "19. Posting in Special Letter Boxes", "QMS articles should bear full PIN"},
 		"p1-official-articles":   {"198. Conditions.", "207. Articles for persons accompanying High Officers on tour."},
 		"p1-prohibited-articles": {"209. General Prohibitions.", "214."},
 	}

@@ -8,8 +8,8 @@
 
 | Syllabus topic group | Official source | Exact clauses / rules | Uploaded PDF pages | Academy unit |
 |---|---|---|---:|---|
-| Organisation of the Department; Type of Post Offices | Post Office Guide Part I, Section I | Clauses 1–4; Postal Manual Volume V definitions for office types | PO Guide 17 onwards; Manual V 6–10 | `paper-1/po-guide/organisation-and-office-types` |
-| Business Hours | Post Office Guide Part I, Section I | Clauses 5–8 | 19 onwards | `paper-1/po-guide/business-hours` |
+| Organisation of the Department; Type of Post Offices | Post Office Guide Part I, Section I | Clauses 1–2; Postal Manual Volume V definitions for office types | PO Guide 17 onwards; Manual V 6–10 | `paper-1/po-guide/organisation-and-office-types` |
+| Business Hours | Post Office Guide Part I, Section I | Clauses 3–8 | 19 onwards | `paper-1/po-guide/business-hours` |
 | Payment of postage, stamps and stationery | Post Office Guide Part I, Section I | Clauses 9–14 | 21 onwards | `paper-1/po-guide/postage-stamps-and-stationery` |
 | Packing, sealing, posting, affixing stamps | Post Office Guide Part I, Section I | Clauses 15–25 | 25 onwards | `paper-1/po-guide/general-rules-for-posting` |
 | Methods of address | Post Office Guide Part I, Section I | Clauses 26–31 | 47 onwards | `paper-1/po-guide/method-of-address` |
