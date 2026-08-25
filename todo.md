@@ -256,3 +256,6 @@
 - [x] Standardize scheme and service listings as compact mobile-first cards with concise source-status context, avoiding oversized screen-dominating card layouts.
 - [x] Validate the single Calculator workspace, compact card layouts, and public route before pushing the cleanup to main.
 - [x] Verify the deployed calculator consolidation on 25 August 2026: the public sidebar exposes Calculators once, Business contains no duplicate calculator entry, and Products and Services renders compact scheme and service cards in a responsive multi-column grid.
+- [x] Audit Citizen calculator, scheme and policy entry points, then remove duplicate routes that overlap with the separate global Calculator workspace or Business product library.
+- [x] Define one DOB-based Scheme Eligibility Check using only source-governed policy rules, explicit eligible or unavailable outcomes, and a current-source verification boundary.
+- [ ] Implement, test, publicly verify, and push the consolidated Citizen eligibility path with compact mobile-first results.

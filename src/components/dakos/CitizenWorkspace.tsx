@@ -3,26 +3,21 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Globe, Search, MapPin, Package, Calculator, PiggyBank,
+  Globe, Search, MapPin, Package, PiggyBank,
   HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  calculateLetterPostage, calculateParcelPostage,
-  calculateSpeedPostDocument, calculateSpeedPostParcel,
-  distanceLabels, type DistanceZone,
-} from "@/data/tariffData";
-
-type CitizenFeature = "home" | "track" | "find" | "services" | "postage" | "savings" | "complaints" | "faq" | "help";
+import { ageOnDate } from "@/lib/citizen-eligibility";
+type CitizenFeature = "home" | "track" | "find" | "services" | "eligibility" | "complaints" | "faq" | "help";
 
 interface Props { onNavigate?: (s: any) => void; }
 
 const FEATURES = [
   { id: "track" as CitizenFeature, label: "Track Article", desc: "Track Speed Post, registered post, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
-  { id: "postage" as CitizenFeature, label: "Postage Calculator", desc: "Accurate rates — letter, parcel, Speed Post with GST", icon: Calculator, gradient: "from-violet-500 to-fuchsia-500" },
+  { id: "eligibility" as CitizenFeature, label: "Scheme Eligibility Check", desc: "DOB screen for SCSS and Sukanya conditions", icon: PiggyBank, gradient: "from-violet-500 to-fuchsia-500" },
   { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search 1.55 lakh post offices by PIN code", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
   { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 citizen-facing postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
   { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions about postal services answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
@@ -62,21 +57,6 @@ export default function CitizenWorkspace({ onNavigate }: Props) {
               </button>
             );
           })}
-
-          {/* Savings Schemes → navigates to Business mode */}
-          {onNavigate && (
-            <button onClick={() => onNavigate("business")}
-              className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left">
-              <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <PiggyBank className="h-4 w-4 text-white" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm">Savings Schemes</div>
-                <div className="text-[11px] text-muted-foreground line-clamp-1">SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF</div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-            </button>
-          )}
 
           {/* Citizen Help → navigates to DAK AI */}
           {onNavigate && (
@@ -120,12 +100,77 @@ export default function CitizenWorkspace({ onNavigate }: Props) {
           {feature === "track" && <TrackArticle />}
           {feature === "find" && <FindPostOffice />}
           {feature === "services" && <ServiceGuide />}
-          {feature === "postage" && <PostageCalculator />}
+				{feature === "eligibility" && <SchemeEligibilityCheck />}
           {feature === "complaints" && <ComplaintAssistant />}
           {feature === "faq" && <FaqCenter />}
         </motion.div>
       </AnimatePresence>
     </div>
+  );
+}
+
+// ============================================================================
+// DOB-BASED SCHEME ELIGIBILITY SCREEN
+// ============================================================================
+const SAVINGS_SOURCE_URL = "https://www.indiapost.gov.in/banking-services/savings";
+const NSI_OVERVIEW_URL = "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=27";
+const SCSS_RULES_URL = "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=168";
+
+function SchemeEligibilityCheck() {
+  const [dob, setDob] = useState("");
+  const age = ageOnDate(dob);
+
+  return (
+    <div className="space-y-2.5">
+      <Card className="p-3">
+        <div className="flex items-start gap-2">
+          <PiggyBank className="h-4 w-4 mt-0.5 text-primary shrink-0" />
+          <div>
+            <h3 className="font-bold text-sm">Scheme Eligibility Check</h3>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Enter a date of birth to screen official age conditions. This is not a final opening decision or a financial recommendation.</p>
+          </div>
+        </div>
+        <label className="block mt-3 text-[10px] uppercase tracking-wide text-muted-foreground font-semibold" htmlFor="scheme-dob">Date of birth</label>
+        <Input id="scheme-dob" className="mt-1 h-9 text-sm" type="date" max={new Date().toISOString().slice(0, 10)} value={dob} onChange={(event) => setDob(event.target.value)} />
+      </Card>
+			{age !== null && (
+				<div className="grid gap-2 md:grid-cols-2">
+					<EligibilityCard title="Senior Citizens’ Savings Scheme" sourceLabel="SCSS Rules" sourceUrl={SCSS_RULES_URL} tone={age >= 60 ? "pass" : age >= 50 ? "conditional" : "review"}>
+						{age >= 60 ? "Age screen passed: the official rule permits an individual who has attained age 60 on the account-opening date." : age >= 55 ? "Conditional: ages 55–59 require the official retirement, timing and evidence conditions; Defence personnel conditions are separate." : age >= 50 ? "Conditional: this age range may apply only to retired Defence Services personnel, subject to the official conditions and evidence." : "Age screen not met for the standard or stated conditional SCSS categories."}
+					</EligibilityCard>
+					<EligibilityCard title="Sukanya Samriddhi Account" sourceLabel="National Savings overview" sourceUrl={NSI_OVERVIEW_URL} tone={age < 10 ? "conditional" : "review"}>
+						{age < 10 ? "Age condition is within the official under-10 limit only if this DOB is for a girl child and a qualifying guardian opens the account." : "The official age condition is not met because the girl child must be under 10 at account opening."}
+					</EligibilityCard>
+					<EligibilityCard title="Other small-savings routes" sourceLabel="India Post Saving Schemes" sourceUrl={SAVINGS_SOURCE_URL} tone="review">
+						{age < 18 ? "Minor-account and guardian conditions must be verified for the specific product. DOB alone cannot determine account-opening eligibility." : "SB, RD, TD, MIS, NSC, KVP and PPF require the specific current scheme rules and account-holder conditions; DOB alone is not a final eligibility test."}
+					</EligibilityCard>
+					<EligibilityCard title="Postal Life Insurance" sourceLabel="India Post PLI" sourceUrl="https://www.indiapost.gov.in/insurance-services/pli" tone="review">
+						The retrieved current PLI source does not state a DOB-only entry criterion. Verify the covered employment category, applicable plan and current official source before proceeding.
+					</EligibilityCard>
+				</div>
+			)}
+
+			<div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 text-[10px] leading-relaxed text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/20 dark:text-amber-100">
+				Source review date: 25 August 2026. Rates, eligibility, documents and account-opening terms may change. Open the linked official page and confirm the current first-party rule before opening an account or policy.
+			</div>
+    </div>
+  );
+}
+
+function EligibilityCard({ title, sourceLabel, sourceUrl, tone, children }: { title: string; sourceLabel: string; sourceUrl: string; tone: "pass" | "conditional" | "review"; children: React.ReactNode }) {
+  const toneClass = tone === "pass" ? "border-emerald-200 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/20" : tone === "conditional" ? "border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20" : "border-border bg-card";
+  const label = tone === "pass" ? "Age screen passed" : tone === "conditional" ? "Further conditions" : "Source review required";
+  return (
+    <Card className={`p-3 ${toneClass}`}>
+      <div className="flex items-start justify-between gap-2">
+        <h4 className="font-semibold text-xs leading-snug">{title}</h4>
+        <Badge variant="outline" className="shrink-0 text-[8px] py-0">{label}</Badge>
+      </div>
+      <p className="mt-1.5 text-[10px] leading-relaxed text-muted-foreground">{children}</p>
+      <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-primary hover:underline" href={sourceUrl} target="_blank" rel="noreferrer">
+        {sourceLabel} <ExternalLink className="h-2.5 w-2.5" />
+      </a>
+    </Card>
   );
 }
 
@@ -485,84 +530,6 @@ function ServiceGuide() {
 }
 
 // ============================================================================
-// POSTAGE CALCULATOR (accurate tariff)
-// ============================================================================
-function PostageCalculator() {
-  const [weight, setWeight] = useState("");
-  const [type, setType] = useState<"letter" | "parcel" | "speedpost_doc" | "speedpost_parcel">("letter");
-  const [zone, setZone] = useState<DistanceZone>("local");
-  const [otpDelivery, setOtpDelivery] = useState(false);
-  const [proofOfDelivery, setProofOfDelivery] = useState(false);
-
-  const calc = () => {
-    const w = parseInt(weight) || 0;
-    if (w <= 0) return null;
-    if (type === "letter") return calculateLetterPostage(w);
-    if (type === "parcel") return calculateParcelPostage(w);
-    if (type === "speedpost_doc") return calculateSpeedPostDocument(w, zone, { otpDelivery, proofOfDelivery });
-    if (type === "speedpost_parcel") return calculateSpeedPostParcel(w, zone);
-    return null;
-  };
-
-  const result = calc();
-  const showZone = type === "speedpost_doc" || type === "speedpost_parcel";
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <Calculator className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">Postage Calculator</h3>
-        <Badge variant="outline" className="text-[8px] py-0 ml-auto">India Post Tariff</Badge>
-      </div>
-      <p className="text-xs text-muted-foreground mb-3">Accurate rates based on official India Post tariff (w.e.f. 01.10.2020). GST included.</p>
-      <div className="space-y-3">
-        <div>
-          <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Article Type</div>
-          <div className="grid grid-cols-2 gap-1.5">
-            {([{"v":"letter","l":"Letter"},{"v":"parcel","l":"Parcel"},{"v":"speedpost_doc","l":"Speed Post Doc"},{"v":"speedpost_parcel","l":"Speed Post Parcel"}] as const).map((t) => (
-              <Button key={t.v} variant={type === t.v ? "default" : "outline"} size="sm" onClick={() => setType(t.v)} className="text-[11px] h-8">{t.l}</Button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Weight (grams)</div>
-          <Input type="number" inputMode="numeric" placeholder="Enter weight in grams" value={weight} onChange={(e) => setWeight(e.target.value.replace(/[^0-9]/g, ""))} />
-        </div>
-        {showZone && (
-          <div>
-            <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Distance Zone</div>
-            <select value={zone} onChange={(e) => setZone(e.target.value as DistanceZone)} className="w-full px-2 py-1.5 rounded-md border border-border bg-background text-xs">
-              {Object.entries(distanceLabels).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
-            </select>
-          </div>
-        )}
-        {type === "speedpost_doc" && (
-          <div className="flex gap-3">
-            <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={otpDelivery} onChange={(e) => setOtpDelivery(e.target.checked)} className="h-3.5 w-3.5" /><span className="text-[11px]">OTP Delivery (+Rs 5)</span></label>
-            <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={proofOfDelivery} onChange={(e) => setProofOfDelivery(e.target.checked)} className="h-3.5 w-3.5" /><span className="text-[11px]">Proof of Delivery (+Rs 5)</span></label>
-          </div>
-        )}
-        {result && (
-          <div className="p-3 rounded-lg dak-gradient text-white">
-            <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Total Postage (incl. GST)</div>
-            <div className="text-2xl font-extrabold">Rs. {"total" in result ? result.total : 0}</div>
-            <div className="text-[10px] text-white/80 mt-1">For {weight}g {type === "letter" ? "letter" : type === "parcel" ? "parcel" : type === "speedpost_doc" ? "Speed Post document" : "Speed Post parcel"}{showZone && ` · ${distanceLabels[zone]}`}</div>
-            {"breakdown" in result && result.breakdown.length > 0 && (
-              <div className="mt-2 pt-2 border-t border-white/20 space-y-0.5">
-                {result.breakdown.map((line, i) => (<div key={i} className="text-[9px] text-white/70">{line}</div>))}
-              </div>
-            )}
-          </div>
-        )}
-        <div className="text-[10px] text-muted-foreground p-2 rounded-md bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900">
-          Rates from India Post tariff (w.e.f. 01.10.2020). GST 18% included. For insurance, visit nearest post office.
-        </div>
-      </div>
-    </Card>
-  );
-}
-
-// ============================================================================
 // COMPLAINTS
 // ============================================================================
 function ComplaintAssistant() {
@@ -592,8 +559,6 @@ function FaqCenter() {
     { q: "Registered Post vs Speed Post?", a: "Registered Post provides tracked delivery with acknowledgment. Speed Post is express time-bound delivery with end-to-end tracking." },
     { q: "Can I redirect my mail?", a: "Yes. Submit written redirection instructions at your post office. Free for letters within India; parcels charged half prepaid rate (NIL for troops). Valid 3 months." },
     { q: "How do I track my Speed Post article?", a: "Visit indiapost.gov.in and enter your 13-character tracking number (e.g. EM123456789IN)." },
-    { q: "What savings schemes does India Post offer?", a: "9 schemes: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF. Plus PLI/RPLI for insurance." },
-    { q: "How do I open Sukanya Samriddhi account?", a: "Visit post office with child's birth certificate + parent's Aadhaar/PAN. For girl child under 10. Min Rs 250/year, max Rs 1.5L/year. 8.2% interest." },
   ];
   return (
     <div className="space-y-1">
