@@ -290,3 +290,13 @@ The Vercel Products and Services proxy and Render topic endpoint were polled unt
 Commit `55902a1` added `note-p1-products-75-ippb-shg-savings-account`, the first-party IPPB SHG Savings Account source record and `visual-p1-products-ippb-shg-savings-account-map`. The module preserves group-only eligibility, paperless Postman/GDS assistance, the ₹2 lakh end-of-day cap, zero-cost and quarterly-interest fields, and the explicit unavailable-service boundary rather than borrowing personal-account functions.
 
 The Vercel Products and Services proxy and Render topic endpoint were polled until they both returned the SHG Savings Account note and visual identifiers. A cache-busted real learner route completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services**. The reader search confirmed ordered card **75** and the source-bound **“IPPB SHG Savings Account: keep the group-only account purpose, ₹2 lakh limit and unavailable-service boundary together”** map.
+
+## Compact Domestic Booking Tariff Charts: Article, Weight and Destination Bands
+
+> **Released and checked:** 25 August 2026.
+
+Commit `4522286` added compact backend-owned rate tables for the current Domestic Tariff page, India Post Parcel (Retail), Speed Post Parcel (Retail), and the opening Speed Post Document slab. The reader now supports a responsive tariff-table blueprint: a small-screen learner can swipe the table horizontally without losing Local, Within State, Zone / Metro, or Other States columns. The card keeps basic Letter, Letter Card, Post Card, Book Post, Gyan Post and Literature for the Blind rates close to their product conditions.
+
+Both `https://dak-360.vercel.app/api/v1/academy/topics/p1-products-services` and `https://dak-os-backend.onrender.com/api/v1/academy/topics/p1-products-services` were polled until they returned `note-p1-products-77-domestic-tariff-compact-charts` and `visual-p1-products-domestic-tariff-charts-2026`. The real live learner route then completed **Academy → MTS / Postman / Mail Guard → Study Material → Paper I → Products and Services** on the renamed frontend. The reader contained the compact card and rendered the **India Post Parcel (Retail) — rates effective 01.08.2026** table with all four destination bands and every 500 g–5 kg / additional-kg row.
+
+The chart preserves two separate date boundaries: the Domestic Tariff page is last reviewed 12 August 2026 and does not state its own tariff-effective date; the Retail parcel pages state 1 August 2026 effectiveness under S.O. 4241(E), with GST as applicable. The live rate tables are revision aids, not a substitute for direct source checking of locality, zone, GST, acceptance and service availability at booking time.
