@@ -20,4 +20,6 @@ The subsequent main-branch documentation push also did not change the served fro
 
 The local Next.js build remains available on port 3001 for retained-workspace verification independently of the stale public Vercel frontend deployment.
 
+After the restored Business release was pushed, the public Vercel dashboard still served the preceding frontend build, while the live Go backend Business catalog endpoint and the locally verified restored Business cards were available. Public Business-card verification remains blocked only by the stale Vercel frontend deployment.
+
 Before release, legacy descriptive snippets and stored reference issue dates must be presented as unverified metadata or suppressed. They must not read as confirmed rate changes, effective dates, operational scope, eligibility conditions, payment claims or other current instructions while the original circular remains unavailable.
