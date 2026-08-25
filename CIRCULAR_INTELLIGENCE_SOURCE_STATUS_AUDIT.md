@@ -16,4 +16,6 @@ At the first public UI check, the browser continued to render the preceding four
 
 A second public check after an additional propagation wait still returned the preceding frontend build. The backend release is live; the Vercel frontend deployment requires a separate refresh/redeploy check before the reduced Office UI can be verified publicly.
 
+The subsequent main-branch documentation push also did not change the served frontend dashboard. The pushed commits and backend endpoint are available, but the public Vercel UI is still on the prior build at the time of this automated verification.
+
 Before release, legacy descriptive snippets and stored reference issue dates must be presented as unverified metadata or suppressed. They must not read as confirmed rate changes, effective dates, operational scope, eligibility conditions, payment claims or other current instructions while the original circular remains unavailable.
