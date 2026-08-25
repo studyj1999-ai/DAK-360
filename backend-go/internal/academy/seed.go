@@ -1069,21 +1069,8 @@ func studyMaterials() []StudyMaterial {
 	materials := []StudyMaterial{
 		{
 			ID: "material-p1-organisation-v1", TopicID: "p1-organisation",
-			OfficialExtract: `ORGANISATION
-
-1. Control – The Postal Department is under the administrative control of the Director General of Posts, New Delhi. The DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. For purposes of administration, the entire country has been divided into sixteen Postal Circles under a Postmaster General.
-
-In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices who directly control the working of all the Post Offices under their jurisdiction. The R.M.S. (Railway Mail Service) Offices and Sections are similarly controlled by the Senior Superintendents or Superintendents RMS in each Circle.
-
-2. Types of Offices – Post Offices are divided into three classes:
-(a) Head Post Offices.
-(b) Sub-Post Offices including E.D. Sub-Offices, and
-(c) E.D. Branch Post Offices.
-
-The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of postal work like delivery and dispatch of mails, booking of registered articles and parcels, accepting SB deposits and effecting SB withdrawals, and issue and payment of money orders, though in a restricted manner.
-
-So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed are found in the list of Post Offices published as Part III of this Guide.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–2", ExtractPageReference: "Uploaded PDF pages 17–18; source text historically corrected up to 1 July 1985",
+			OfficialExtract:        paperIGuideOrganisation,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–2", ExtractPageReference: "User-supplied PO Guide Part I; complete bounded syllabus clause range",
 			ExplanationEN:       "",
 			ExplanationHinglish: "",
 			LearningObjective:   "",
@@ -1397,6 +1384,25 @@ Business Services: the India Post Business Services page lists BNPL, Direct Mark
 			materials[i].ContentVersion = 4
 		}
 	}
+	for index := range materials {
+		switch materials[index].TopicID {
+		case "p1-organisation":
+			materials[index].OfficialExtract = "POST OFFICE GUIDE PART I — ORGANISATION AND TYPE OF POST OFFICES\n\n" + paperIGuideOrganisation + "\n\n--- OFFICIAL INDIA POST WEBSITE DATA ---\n\n" + organisationOfficialOrganisationText()
+			materials[index].ExtractSourceReference = "Post Office Guide Part I, Section I — General, Clauses 1–2; official India Post Organisation Overview / Governance System / Postal Services Board / chart captions"
+			materials[index].ExtractPageReference = "PO Guide Part I: user-supplied pages 17–18; complete bounded clause range; India Post official Organisation text and charts supplied by user"
+			materials[index].ExplanationEN = ""
+			materials[index].ExplanationHinglish = ""
+			materials[index].ContentVersion = 5
+		case "p1-business-hours":
+			materials[index].OfficialExtract = paperIGuideBusinessHours
+			materials[index].ExtractSourceReference = "Post Office Guide Part I, Section I — General, Clauses 3–8"
+			materials[index].ExtractPageReference = "User-supplied PO Guide Part I; complete bounded syllabus clause range"
+			materials[index].ExplanationEN = ""
+			materials[index].ExplanationHinglish = ""
+			materials[index].ContentVersion = 3
+		}
+	}
+
 	return materials
 }
 

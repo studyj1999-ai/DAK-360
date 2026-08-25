@@ -46,8 +46,13 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if material.ExtractSourceReference == "" || material.ExtractPageReference == "" || material.OfficialExtract == "" {
 		t.Fatal("expected source reference, page reference, and bounded official extract")
 	}
-	if !strings.HasPrefix(material.OfficialExtract, "POST OFFICE GUIDE PART I — ORGANISATION AND TYPE OF POST OFFICES\n\nORGANISATION\n\n1. Control") || !strings.Contains(material.OfficialExtract, "--- OFFICIAL INDIA POST WEBSITE DATA ---") {
+	if !strings.HasPrefix(material.OfficialExtract, "POST OFFICE GUIDE PART I — ORGANISATION AND TYPE OF POST OFFICES\n\n") || !strings.Contains(material.OfficialExtract, "SECTION I – GENERAL") || !strings.Contains(material.OfficialExtract, "ORGANISATION") || !strings.Contains(material.OfficialExtract, "--- OFFICIAL INDIA POST WEBSITE DATA ---") {
 		t.Fatal("expected Organisation to begin with the PO Guide Part I text and retain approved official website data after it")
+	}
+	for _, requiredText := range []string{"16. West Bengal", "Head of the Army Postal Services", "2. Types of Offices", "Value-payable articles and money orders will not be booked"} {
+		if !strings.Contains(material.OfficialExtract, requiredText) {
+			t.Fatalf("expected complete Organisation Guide text to contain %q", requiredText)
+		}
 	}
 	if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.TeachingAidText != "" || material.KeyDefinitions != "" || material.ExamFocus != "" || material.QuickRevision != "" {
 		t.Fatal("expected the Organisation chapter to use official source text only with no assistant explanation block")
