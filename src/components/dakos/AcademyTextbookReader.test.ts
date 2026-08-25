@@ -17,10 +17,15 @@ function visualData(visualData: string) {
 }
 
 describe("decodeBlueprint", () => {
-	it("keeps the teacher-style reader sequence official-first and practice-last", () => {
-		expect(readerSectionOrder).toEqual(["source", "official", "notes", "visuals", "practice"]);
-			expect(organisationReaderSectionOrder).toEqual(["official-charts", "source", "official", "notes", "supporting-visuals", "practice"]);
-	});
+		it("keeps the learner reader to official text followed only by explanation", () => {
+			expect(readerSectionOrder).toEqual(["official", "explanation"]);
+				expect(organisationReaderSectionOrder).toEqual(["official", "explanation"]);
+			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
+			expect(readerSource).toContain('<h2 className="text-lg font-extrabold">Official study text</h2>');
+			expect(readerSource).toContain('<h2 className="text-lg font-extrabold">Explanation</h2>');
+			expect(readerSource).not.toContain("Practice after reading");
+			expect(readerSource).not.toContain("Visual connections for difficult concepts");
+		});
 
 	it("renders stored point-wise note syntax as clean reader bullets", () => {
 		expect(formatChapterNoteBody("- **Current layer:** official page\n- **Historic layer:** guide")).toBe("• Current layer: official page\n• Historic layer: guide");

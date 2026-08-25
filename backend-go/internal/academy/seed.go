@@ -1084,7 +1084,27 @@ The first two classes of offices normally transact all types of postal business.
 
 So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed are found in the list of Post Offices published as Part III of this Guide.`,
 			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–2", ExtractPageReference: "Uploaded PDF pages 17–18; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "",
+			ExplanationEN: `Read the two organisation layers separately.
+
+**Current administration path**
+- Ministry of Communications → Department of Posts → Postal Services Board / Directorate → Circle → Region → Postal or RMS Division.
+- A **Circle** is headed by the **Chief Postmaster General (CPMG)**.
+- A **Region** is headed by the **Postmaster General (PMG)**.
+- A **Divisional Office** is the field-administration level below the Region. Do not jump directly from Circle to HO / SO / BO.
+
+**Post-office classes in the Guide**
+- **Head Post Office (HO):** the main office of account for its group of Sub and Branch Offices.
+- **Sub Post Office (SO):** subordinate to, and in account with, its Head Office.
+- **Branch Post Office (BO):** a lower-status office; the Guide describes its main postal work as restricted.
+- Therefore, **HO → SO → BO** is the service-office and account relationship. It is not the same as the current Circle → Region → Division administration path.
+
+**RMS and APS**
+- **RMS Division** is a field-administration label. **RMS Office / RMS Section** are Guide work-unit labels; detailed Mail Guard work is studied separately in Paper II.
+- **Base Circle / Army Postal Service (APS)** is a separate route for Armed Forces postal communication. It is not below an ordinary Postal Division or the HO → SO → BO chain.
+
+**Officer-title cue**
+- CPMG = Circle level; PMG = Region level.
+- The Guide’s SSPO / SPO and SSRM / SRM wording helps read the historical Division-level control map. Do not treat an old Guide or a dated chart as a current nationwide staffing list.`,
 			ExplanationHinglish: "",
 			LearningObjective:   "",
 			KeyDefinitions:      "",

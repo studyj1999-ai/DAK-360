@@ -46,8 +46,8 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if material.ExtractSourceReference == "" || material.ExtractPageReference == "" || material.OfficialExtract == "" {
 		t.Fatal("expected source reference, page reference, and bounded official extract")
 	}
-	if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.TeachingAidText != "" {
-		t.Fatal("expected the Organisation reference chapter to remain official-textbook-first without routine explanation widgets")
+	if material.ExplanationEN == "" || material.ExplanationHinglish != "" || material.TeachingAidText != "" || material.KeyDefinitions != "" || material.ExamFocus != "" || material.QuickRevision != "" {
+		t.Fatal("expected the Organisation chapter to use only official text followed by one concise English explanation block")
 	}
 
 	byTopic := map[string]StudyMaterial{}

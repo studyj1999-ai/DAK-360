@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, ExternalLink, FileText, NotebookPen, Sparkles } from "lucide-react";
+import { FileText, NotebookPen, Sparkles } from "lucide-react";
 import type { TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
 
 type BlueprintNode = { title: string; note?: string };
@@ -20,8 +20,8 @@ type BlueprintData = {
 	layers: BlueprintLayer[];
 };
 
-export const readerSectionOrder = ["source", "official", "notes", "visuals", "practice"] as const;
-export const organisationReaderSectionOrder = ["official-charts", "source", "official", "notes", "supporting-visuals", "practice"] as const;
+export const readerSectionOrder = ["official", "explanation"] as const;
+export const organisationReaderSectionOrder = ["official", "explanation"] as const;
 
 export function formatChapterNoteBody(body: string) {
   return body.replace(/^-\s+\*\*(.*?)\*\*/gm, "• $1");
@@ -35,10 +35,6 @@ export function extractChapterFactCards(body: string): ChapterFactCard[] {
     if (!match) return [];
     return [{ label: match[1].trim(), value: match[2].trim() }];
   });
-}
-
-function StudySource({ detail }: { detail: TopicDetail }) {
-  return <div className="rounded-xl border border-amber-400/25 bg-amber-50/70 px-3 py-2 text-xs text-amber-950 dark:bg-amber-950/20 dark:text-amber-100"><div className="flex items-center gap-1.5 font-bold"><BookOpen className="h-3.5 w-3.5" /> Textbook source</div><p className="mt-1 leading-5">{detail.topic.sourceLabel}</p></div>;
 }
 
 export function decodeBlueprint(visual: TopicVisualBlueprint): BlueprintData {
@@ -107,30 +103,14 @@ function BlueprintDiagram({ visual }: { visual: TopicVisualBlueprint }) {
   </section>;
 }
 
-function DirectFactCards({ cards }: { cards: ChapterFactCard[] }) {
-  const shades = [
-    "border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-900 dark:bg-indigo-950/35 dark:text-indigo-100",
-    "border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-900 dark:bg-sky-950/35 dark:text-sky-100",
-    "border-emerald-200 bg-emerald-50 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/35 dark:text-emerald-100",
-    "border-orange-200 bg-orange-50 text-orange-950 dark:border-orange-900 dark:bg-orange-950/35 dark:text-orange-100",
-  ];
-
-  return <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{cards.map((card, index) => <div key={`${card.label}-${index}`} className={`rounded-xl border px-3 py-2.5 shadow-sm ${shades[index % shades.length]}`}><p className="text-[9px] font-black uppercase tracking-[0.1em] opacity-70">{card.label}</p><p className="mt-1 text-xs font-semibold leading-5 sm:text-[13px]">{card.value}</p></div>)}</div>;
-}
-
-function ChapterNotes({ detail }: { detail: TopicDetail }) {
-  const notes = detail.chapterNotes ?? [];
-	const isProducts = detail.topic.id === "p1-products-services";
-	const isOrganisation = detail.topic.id === "p1-organisation";
-  if (!notes.length) return null;
-	return <section className="mt-5"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><div><h2 className="text-lg font-extrabold">Chapter notes</h2><p className="mt-0.5 text-xs text-muted-foreground">{isProducts ? "Official facts first. Read the source date before using a current field." : isOrganisation ? "Read each official term below the diagram. No extra process claims are added." : "Read in order. Current figures always retain their source boundary."}</p></div></div><div className="mt-3 space-y-3">{notes.map((note, index) => { const factCards = isProducts || isOrganisation ? extractChapterFactCards(note.body) : []; const showCards = factCards.length >= 2; return <section key={note.id} className="rounded-xl border bg-background/70 p-3 sm:p-4"><div className="flex items-start gap-2.5"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/10 text-[10px] font-black text-primary">{index + 1}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-1.5"><h3 className="text-sm font-black leading-5 sm:text-base">{note.title}</h3>{!note.currentFactsAllowed && <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-950 dark:bg-amber-950/40 dark:text-amber-100">Source boundary</span>}{note.effectiveDate && <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold text-emerald-950 dark:bg-emerald-950/40 dark:text-emerald-100">Current: {note.effectiveDate}</span>}</div>{showCards ? <DirectFactCards cards={factCards} /> : <div className="mt-1.5 whitespace-pre-wrap text-[13px] leading-6 text-foreground sm:text-sm">{formatChapterNoteBody(note.body)}</div>}<div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] leading-4 text-muted-foreground"><span>{note.sourceReference || detail.topic.sourceLabel}</span>{note.sourceUrl && <a href={note.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">Official source <ExternalLink className="h-3 w-3" /></a>}</div></div></div></section>; })}</div></section>;
+function ChapterExplanation({ text }: { text: string }) {
+  if (!text.trim()) return null;
+  return <section className="mt-5"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Explanation</h2></div><div className="mt-3 whitespace-pre-wrap rounded-xl border border-indigo-200/80 bg-indigo-50/60 p-3 text-[13px] leading-6 text-foreground dark:border-indigo-900/70 dark:bg-indigo-950/20 sm:p-4 sm:text-sm sm:leading-7">{text}</div></section>;
 }
 
 export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
-		const { topic, studyMaterial, questions } = detail;
-		const visuals = detail.visuals ?? [];
-			const isOrganisation = topic.id === "p1-organisation";
-			const organisationCharts = isOrganisation ? visuals.filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
-			const supportingVisuals = organisationCharts.length ? visuals.filter((visual) => !organisationCharts.some((chart) => chart.id === visual.id)) : visuals;
-		return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5">{organisationCharts.length > 0 && <section><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /><div><h2 className="text-lg font-extrabold">Official organisation charts</h2><p className="mt-0.5 text-xs text-muted-foreground">Open the charts to read every official reporting and functional-unit label.</p></div></div>{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section>}<StudySource detail={detail} /><section className="mt-5"><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section><ChapterNotes detail={detail} />{supportingVisuals.length > 0 && <section className="mt-5"><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /><div><h2 className="text-lg font-extrabold">Visual connections for difficult concepts</h2><p className="mt-0.5 text-xs text-muted-foreground">Use these only when the official text needs a relationship, process or comparison made clearer.</p></div></div>{supportingVisuals.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section>}{questions.length > 0 && <section className="mt-6 border-t pt-5"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Practice after reading</h2></div><p className="mt-1 text-xs text-muted-foreground">Source-linked Practice Questions only; not PYQs.</p><div className="mt-3 space-y-2">{questions.map((question) => <details key={question.id} className="rounded-xl border p-3"><summary className="cursor-pointer list-none text-sm font-semibold">{question.questionText}</summary><div className="mt-2 border-t pt-2 text-sm"><p className="font-bold text-primary">Answer: {question.correctAnswer}</p><p className="mt-1 leading-6 text-muted-foreground">{question.explanation}</p></div></details>)}</div></section>}</div></article>;
+	const { topic, studyMaterial } = detail;
+	const isOrganisation = topic.id === "p1-organisation";
+	const organisationCharts = isOrganisation ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
+	return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section><ChapterExplanation text={studyMaterial.explanationEn ?? ""} /></div></article>;
 }
