@@ -16,6 +16,26 @@ function visualData(visualData: string) {
   };
 }
 
+const guideSource = readFileSync(new URL("../../../backend-go/internal/academy/paper_i_opening_guide_excerpts.go", import.meta.url), "utf8");
+
+function goRawConstant(name: string) {
+	const prefix = `const ${name} = \``;
+	const start = guideSource.indexOf(prefix);
+	if (start < 0) throw new Error(`missing ${name}`);
+	const valueStart = start + prefix.length;
+	const end = guideSource.indexOf("`", valueStart);
+	if (end < 0) throw new Error(`unterminated ${name}`);
+	return guideSource.slice(valueStart, end);
+}
+
+function normalizedSourceText(value: string) {
+	return value.replace(/\s+/g, " ").trim();
+}
+
+function sourceWords(value: string) {
+	return (value.toLowerCase().match(/[a-z0-9&.-]+/g) ?? []).map((word) => word.replace(/[.]+$/, ""));
+}
+
 describe("decodeBlueprint", () => {
 		it("keeps the learner reader to official text only until an explanation is explicitly requested", () => {
 			expect(readerSectionOrder).toEqual(["official"]);
@@ -74,6 +94,33 @@ describe("decodeBlueprint", () => {
 			expect(businessHoursDisplay).not.toContain("telephone bills. Etc.");
 			expect(businessHoursDisplay).toContain("(ii) Post Offices in charge");
 			expect(officialSourceTextForDisplay("p1-address", "26. Particulars to be furnished.")).toBe("26. Particulars to be furnished.");
+		});
+
+		it("keeps every rendered Guide table cell source-faithful while retaining adjacent official wording exactly once", () => {
+			const organisationSource = goRawConstant("paperIGuideOrganisation");
+			const businessHoursSource = goRawConstant("paperIGuideBusinessHours");
+			const organisationTable = guideSourceTableForTopic("p1-organisation")!;
+			const businessHoursTable = guideSourceTableForTopic("p1-business-hours")!;
+			const organisationWords = new Set(sourceWords(organisationSource));
+			const businessHoursWords = new Set(sourceWords(businessHoursSource));
+
+			for (const cell of organisationTable.rows.flat()) {
+				for (const word of sourceWords(cell)) expect(organisationWords).toContain(word);
+			}
+			for (const cell of businessHoursTable.rows.flat()) {
+				for (const word of sourceWords(cell)) expect(businessHoursWords).toContain(word);
+			}
+
+			const organisationDisplay = officialSourceTextForDisplay("p1-organisation", organisationSource);
+			const businessHoursDisplay = officialSourceTextForDisplay("p1-business-hours", businessHoursSource);
+			expect(organisationDisplay).toContain("For purposes of administration");
+			expect(organisationDisplay).toContain("Note :- The Head of the Army Postal Services");
+			expect(organisationDisplay).toContain("2. Types of Offices");
+			expect(organisationDisplay).not.toContain("Circle                    Jurisdiction                      Head Quarters");
+			expect(businessHoursDisplay).toContain("5.Normal week days");
+			expect(businessHoursDisplay).toContain("(ii) Post Offices in charge of extra-departmental agents");
+			expect(businessHoursDisplay).toContain("7. Business done on Sundays and P.O. holidays");
+			expect(businessHoursDisplay).not.toContain("For Reference and enquiries, sale of the During the entire working hour");
 		});
 
 	it("extracts direct official scheme facts into colourful compact-card data", () => {
