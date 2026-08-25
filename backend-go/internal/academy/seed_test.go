@@ -62,8 +62,8 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if byTopic["p1-definitions"].VerificationStatus != "source_declared" || byTopic["p2-head-postman"].VerificationStatus != "source_declared" {
 		t.Fatal("expected user-provided manual extracts to retain source-declared status")
 	}
-	if byTopic["p1-letterbox-peon"].OfficialExtract == "" || byTopic["p1-letterbox-peon"].VerificationStatus != "source_declared" {
-		t.Fatal("expected the Letter Box Peon topic to retain a source-declared direct manual extract")
+	if byTopic["p1-letterbox-peon"].OfficialExtract == "" || byTopic["p1-letterbox-peon"].VerificationStatus != "historical_source_verified" {
+		t.Fatal("expected the Letter Box Peon topic to use the PO Guide Part I source text shown by the Paper I syllabus")
 	}
 }
 
