@@ -224,3 +224,4 @@
 - [x] Add every remaining mapped uploaded-source range to the relevant Academy chapter in exact source order with no omitted wording, fabricated content, raw-file storage, or assistant explanation.
 - [x] Add boundary, order, source-table, and no-substitution regression coverage for every newly completed Guide or Manual chapter, then refresh the Paper I–IV source audit.
 - [x] Remove legacy stored assistant commentary from the PO Guide Letter Box Peon material and guard that direct Guide chapter as official-text-only data.
+- [ ] Push the five validated local Academy commits to GitHub `main`, then verify the Render backend and Vercel public reader deployment against the released commit.
