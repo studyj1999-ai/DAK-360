@@ -235,6 +235,18 @@ The first-party **IPPB SHG Savings Account** overview and **Service Charges / Fe
 | Explicitly unavailable services | The overview says no mobile banking, nomination, POSA linkage, standing instruction, bill payments/mobile recharge or Virtual Debit Card issuance. Those exclusions are preserved as core exam distinctions. |
 | Current fee and doorstep boundary | The fee table has separate SMS / certificate / GST rows, says charges can change and says doorstep charges apply for services availed at doorstep. The Academy does not convert the overview’s assisted onboarding language into a blanket free-doorstep promise. |
 
+## 24 August 2026: IPPB DigiSmart Savings Account Audit
+
+The first-party **Service Charges / Fees for DigiSmart Savings Account** page provides a distinct source-supported digital-account lifecycle. The Academy keeps activation and KYC constraints visible rather than treating a digital opening as unrestricted banking from the outset.
+
+| Source-supported field | Academy boundary |
+|---|---|
+| Entry and balance | The table lists 18+ Aadhaar/PAN eligibility, ₹149 plus GST subscription charge, ₹200 initial minimum deposit after opening, nil MAB and a ₹1 lakh maximum end-of-day balance. |
+| Activation and funding | The notes say the account opens with negative lien of ₹149 plus GST and debit freeze, operates only after subscription debit, accepts post-opening funding only from a KYC-complied account, and has a non-refundable subscription charge. |
+| Full-KYC / upgrade lifecycle | Full KYC must be completed within one year or closure can result. The page directs customers seeking unrestricted banking to upgrade to Premium Savings Account within one year at an IPPB access point and lists biometric doorstep service for full KYC. |
+| Payment-limit boundary | The stated ₹10,000 cumulative monthly limit applies **only** to Bill Payments, e-commerce Payments and eligible Post Office Savings Schemes / Services payments. It is not documented as a blanket ceiling for all DigiSmart activity. |
+| Current boundary | Rates, subscription, KYC, upgrade, fee, GST, cashback, payment limit and operational availability may change. The page must be checked directly before a real action. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.
