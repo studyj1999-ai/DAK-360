@@ -1,0 +1,6 @@
+export type BusinessProduct = { id:string; code:string; name:string; fullName:string; category:string; icon:string; color:string; tagline:string; overview:string; eligibility:string[]; documents:string[]; highlights:string[]; claimSummary:string[]; sourceUrl:string; rateStatus:string; contentStatus:string };
+export type AdvisorRoute = { id:string; icon:string; title:string; detail:string; customerPrompt:string; productCodes:string[]; nextStep:string };
+export type ClaimProcedure = { id:string; productCode:string; productName:string; icon:string; claimType:string; description:string; documents:string[]; steps:string[]; forms:string[]; timeline:string; notes:string[]; contentStatus:string };
+type Envelope<T> = { status:string; data:T };
+async function request<T>(path:string):Promise<T> { const response=await fetch(`/api/v1/business${path}`,{cache:"no-store"}); const body=await response.json() as Envelope<T>; if(!response.ok||body.status!=="success") throw new Error("Business records are unavailable."); return body.data; }
+export const businessApi={ catalog:()=>request<BusinessProduct[]>("/catalog"), advisor:()=>request<AdvisorRoute[]>("/advisor"), claims:()=>request<ClaimProcedure[]>("/claims") };

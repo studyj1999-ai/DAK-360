@@ -16,9 +16,7 @@ describe("calculator consolidation and compact cards", () => {
 	});
 
 	it("keeps the global Calculator workspace source-safe while financial formulas await backend verification", () => {
-		const hub = readFileSync(new URL("./ProductsServicesHub.tsx", import.meta.url), "utf8");
 		const calculators = readFileSync(new URL("./CalculatorsHub.tsx", import.meta.url), "utf8");
-		expect(hub).toContain("grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2");
 		for (const required of ["ONE GLOBAL WORKSPACE", "Source validation in progress", "formula, rate, date, term and eligibility condition"]) expect(calculators).toContain(required);
 		for (const stale of ["productsData", "pliRateTable", "FY26 rates", "Estimated Maturity", "annualPremium"]) expect(calculators).not.toContain(stale);
 	});

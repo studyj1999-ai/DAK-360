@@ -1,68 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ExternalLink, FileText, Loader2, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ExternalLink, FileText, Loader2, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { academyApi, type TopicDetail } from "@/lib/academy";
-
-const sections = [
-	{ id: "mails", title: "Mails", start: "Mail Products", end: "Banking Services" },
-	{ id: "banking", title: "Banking & Remittances", start: "Banking Services", end: "Insurance Services" },
-	{ id: "insurance", title: "Insurance", start: "Insurance Services", end: "Stamps" },
-	{ id: "stamps", title: "Stamps", start: "Stamps", end: "Business Services" },
-	{ id: "business", title: "Business", start: "Business Services", end: "" },
-] as const;
-
-function sourceSection(source: string, start: string, end: string) {
-	const startIndex = source.indexOf(start);
-	if (startIndex < 0) return "";
-	const endIndex = end ? source.indexOf(end, startIndex + start.length) : -1;
-	return source.slice(startIndex, endIndex >= 0 ? endIndex : undefined).trim();
-}
-
-function linksFromReference(reference: string) {
-	return Array.from(new Set(reference.match(/https?:\/\/[^\s;]+/g) ?? []));
-}
+import { businessApi, type BusinessProduct } from "@/lib/business";
 
 export default function ProductsServicesHub() {
-	const [detail, setDetail] = useState<TopicDetail | null>(null);
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState("");
-	const [requestId, setRequestId] = useState(0);
-	const [selected, setSelected] = useState<(typeof sections)[number]["id"]>("mails");
-
-	useEffect(() => {
-		let active = true;
-		setLoading(true);
-		setError("");
-		academyApi.getTopic("p1-products-services").then((value) => {
-			if (!active) return;
-			setDetail(value);
-			setLoading(false);
-		}).catch(() => {
-			if (!active) return;
-			setError("The current Products and Services source record is unavailable right now. Please retry before giving customer guidance.");
-			setLoading(false);
-		});
-		return () => { active = false; };
-	}, [requestId]);
-
-	const extract = detail?.studyMaterial.officialExtract ?? "";
-	const current = sections.find((section) => section.id === selected) ?? sections[0];
-	const content = useMemo(() => sourceSection(extract, current.start, current.end), [extract, current]);
-	const sources = linksFromReference(detail?.studyMaterial.extractSourceReference ?? "");
-
-	return (
-		<div className="space-y-3">
-			<Card className="p-3"><div className="flex items-start gap-2"><ShieldCheck className="h-4 w-4 text-primary mt-0.5" /><div><div className="flex items-center gap-1.5 flex-wrap"><h2 className="text-sm font-bold">Products & Services</h2><Badge variant="outline" className="text-[9px] py-0">CURRENT FIRST-PARTY SOURCE</Badge></div><p className="text-[11px] text-muted-foreground mt-0.5">Read the selected India Post source section exactly as retrieved. Verify its linked first-party page again before a booking, account, policy or customer decision.</p></div></div></Card>
-			{loading && <Card className="p-5 flex items-center justify-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" />Loading source record…</Card>}
-			{error && <Card className="p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-destructive"><span>{error}</span><button type="button" onClick={() => setRequestId((value) => value + 1)} className="rounded-md border border-destructive/30 px-2 py-1 text-[10px] font-semibold text-destructive hover:bg-destructive/5">Retry source record</button></Card>}
-			{detail && <>
-				<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">{sections.map((section) => <button key={section.id} onClick={() => setSelected(section.id)} className={`rounded-lg border p-2.5 text-left transition-colors ${selected === section.id ? "border-primary bg-primary/5" : "border-border bg-card hover:border-primary/40"}`}><div className="text-[11px] font-semibold">{section.title}</div><div className="text-[9px] text-muted-foreground mt-0.5">Official source section</div></button>)}</div>
-				<Card className="p-3"><div className="flex items-center gap-1.5"><FileText className="h-4 w-4 text-primary" /><h3 className="text-sm font-bold">{current.title}</h3></div><div className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-foreground">{content || "The selected source section could not be located in the current record."}</div></Card>
-				<Card className="p-3"><div className="text-[10px] uppercase font-semibold text-muted-foreground">Source record</div><p className="text-[10px] text-muted-foreground mt-1">{detail.studyMaterial.extractPageReference}</p><div className="mt-2 flex flex-wrap gap-2">{sources.map((url) => <a key={url} href={url} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-1 rounded-md border border-border px-2 py-1 text-[10px] font-medium break-all hover:border-primary/40">Open source<ExternalLink className="h-2.5 w-2.5 shrink-0" /></a>)}</div></Card>
-			</>}
-		</div>
-	);
+  const [products,setProducts]=useState<BusinessProduct[]>([]); const [selected,setSelected]=useState("SB"); const [loading,setLoading]=useState(true); const [error,setError]=useState("");
+  const load=()=>{setLoading(true);setError("");businessApi.catalog().then((rows)=>{setProducts(rows); if(!rows.some((row)=>row.code===selected)) setSelected(rows[0]?.code??"");}).catch(()=>setError("Business product records are unavailable. No frontend fallback is used.")).finally(()=>setLoading(false));};
+  useEffect(()=>{load();},[]);
+  const product=useMemo(()=>products.find((row)=>row.code===selected),[products,selected]);
+  return <div className="space-y-3">
+    <Card className="p-3"><div className="flex items-start gap-2"><ShieldCheck className="h-4 w-4 text-primary mt-0.5"/><div><div className="flex flex-wrap items-center gap-1.5"><h2 className="text-sm font-bold">Products, Schemes & Services</h2><Badge variant="outline" className="text-[9px] py-0">BUSINESS CATALOG</Badge></div><p className="mt-0.5 text-[11px] text-muted-foreground">Choose a card to discuss its legacy product view. Rate fields are separately marked for current-source review; you can review each scheme card and request corrections.</p></div></div></Card>
+    {loading&&<Card className="p-5 flex items-center justify-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin"/>Loading backend Business catalog…</Card>}
+    {error&&<Card className="p-3 flex items-center justify-between gap-2 text-xs text-destructive"><span>{error}</span><button className="rounded border border-destructive/30 px-2 py-1 text-[10px]" onClick={load}>Retry</button></Card>}
+    {!loading&&!error&&<><div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">{products.map((row)=><button key={row.code} onClick={()=>setSelected(row.code)} className={`text-left ${selected===row.code?"ring-2 ring-primary/40 rounded-xl":""}`}><Card className="h-full p-2.5 dak-card-hover"><div className="flex items-center gap-2"><div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg" style={{background:`linear-gradient(135deg, ${row.color}, ${row.color}bb)`}}>{row.icon}</div><div className="min-w-0"><div className="truncate text-xs font-bold">{row.name}</div><div className="line-clamp-1 text-[9px] text-muted-foreground">{row.tagline}</div></div></div></Card></button>)}</div>
+    {product&&<Card className="overflow-hidden"><div className="border-b border-border p-3" style={{background:`linear-gradient(135deg, ${product.color}18, transparent)`}}><div className="flex items-start justify-between gap-2"><div className="flex items-center gap-2"><div className="flex h-10 w-10 items-center justify-center rounded-xl text-xl" style={{background:product.color}}>{product.icon}</div><div><h3 className="text-base font-bold">{product.fullName}</h3><p className="text-[10px] text-muted-foreground">{product.tagline}</p></div></div><Badge variant="outline" className="text-[8px] py-0">{product.category}</Badge></div></div><div className="grid gap-3 p-3 lg:grid-cols-2"><div><div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Overview</div><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{product.overview}</p><div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">{product.highlights.map((item)=><div key={item} className="rounded-lg border border-primary/20 bg-primary/5 p-2 text-[10px] font-medium"><CheckCircle2 className="mr-1 inline h-3 w-3 text-primary"/>{item}</div>)}</div></div><div className="space-y-3"><InfoList title="Eligibility / customer checks" items={product.eligibility}/><InfoList title="Legacy document checklist" items={product.documents}/><InfoList title="Claim or service note" items={product.claimSummary}/></div></div><div className="flex flex-wrap items-center gap-2 border-t border-border p-3"><Badge variant="outline" className="text-[9px] py-0">Rate status: {product.rateStatus.replaceAll("_"," ")}</Badge><Badge variant="outline" className="text-[9px] py-0">Content: {product.contentStatus.replaceAll("_"," ")}</Badge><a href={product.sourceUrl} target="_blank" rel="noreferrer" className="ml-auto inline-flex items-center gap-1 text-[10px] font-semibold text-primary hover:underline">Open current official source <ExternalLink className="h-3 w-3"/></a></div></Card>}</>}
+  </div>;
 }
+function InfoList({title,items}:{title:string;items:string[]}) { return <div><div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground"><FileText className="h-3 w-3"/>{title}</div><ul className="mt-1.5 space-y-1">{items.map((item)=><li key={item} className="rounded-md bg-muted/45 px-2 py-1.5 text-[10px] leading-relaxed text-muted-foreground">{item}</li>)}</ul></div>; }

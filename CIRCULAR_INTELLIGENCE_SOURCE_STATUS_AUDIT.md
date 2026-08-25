@@ -18,4 +18,6 @@ A second public check after an additional propagation wait still returned the pr
 
 The subsequent main-branch documentation push also did not change the served frontend dashboard. The pushed commits and backend endpoint are available, but the public Vercel UI is still on the prior build at the time of this automated verification.
 
+The local Next.js build remains available on port 3001 for retained-workspace verification independently of the stale public Vercel frontend deployment.
+
 Before release, legacy descriptive snippets and stored reference issue dates must be presented as unverified metadata or suppressed. They must not read as confirmed rate changes, effective dates, operational scope, eligibility conditions, payment claims or other current instructions while the original circular remains unavailable.
