@@ -19,7 +19,7 @@ func TestPaperIGuideUnitsUseCompleteOfficialClauseRangesWithoutExplanation(t *te
 		"p1-address":             {"26. Particulars to be furnished", "31."},
 		"p1-boxes-bags":          {"55. Post Boxes.", "56. Post Bags."},
 		"p1-letterbox-peon":      {"18. Letter Boxes", "19. Posting in Special Letter Boxes", "QMS articles should bear full PIN"},
-		"p1-official-articles":   {"198. Conditions.", "207. Articles for persons accompanying High Officers on tour."},
+		"p1-official-articles":   {"198. Conditions.", "207. Articles for persons accompanying High Officers on tour.", "208. Deleted."},
 		"p1-prohibited-articles": {"209. General Prohibitions.", "214."},
 	}
 

@@ -1731,6 +1731,8 @@ list referred to above is to regard it, in the absence of other orders, as instr
 redirection of the correspondence of the persons named in it received at the headquarters of the
 high officer concerned.
 
+208. Deleted.
+
                                 SECTION IV – PROHIBITED ARTICLES`
 
 const paperIGuideProhibitedArticles = `209. General Prohibitions. – The transmission by the Inland post of the undermentioned

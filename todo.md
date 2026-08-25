@@ -228,7 +228,7 @@
 - [ ] Guide the user through a direct Vercel redeploy of GitHub commit `8ad48ed` and verify the refreshed public Academy reader after the deployment completes.
 - [ ] Finish every remaining Academy syllabus item from its approved source type, commit and push the completed batch to GitHub `main`, then begin the next DAK 360 module in priority order.
 - [x] Create and enforce a chapter-level completeness checklist requiring exact source start/end boundaries, every continuation, rule/clause order, source tables, and source-only data before a Guide or Manual chapter can be marked complete.
-- [ ] Verify the supplied PO Guide text immediately after Official Postal Articles Clause 207, resolve the syllabus reference to Clause 208, and add the exact source text if Clause 208 is present.
+- [x] Verify the supplied PO Guide text immediately after Official Postal Articles Clause 207, resolve the syllabus reference to Clause 208, and add the exact source text if Clause 208 is present.
 - [x] Replace the live Study Material paper-choice copy that still promises an explanation with the approved official-text-only reader description.
 - [x] Remove the legacy AcademyWorkspace reader’s Hinglish/English explanation placeholders, practice panels, coaching labels, and visual-study-map promises; render only the official source text, source reference, and approved Organisation charts.
 - [x] Replace duplicate Postal Circles and Business Hours raw-table rendering with a single source-faithful responsive table in the Guide reader; preserve all original wording and clause order without a second flattened copy.
