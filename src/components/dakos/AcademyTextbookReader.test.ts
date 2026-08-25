@@ -34,7 +34,7 @@ describe("decodeBlueprint", () => {
 			expect(formatChapterNoteBody("- **Current layer:** official page\n- **Historic layer:** guide")).toBe("• Current layer: official page\n• Historic layer: guide");
 		});
 
-		it("keeps every official word while presenting clause titles as dark headings and sentences as ordered points", () => {
+		it("keeps every official word while presenting clause titles as dark headings and source fragments without generated list numbers", () => {
 			const blocks = structureOfficialStudyText("1. Control – The Postal Department is under administrative control. The DG also functions as Chairman.\n\n2. Types of Offices – Post Offices are divided into three classes.");
 
 			expect(blocks).toEqual([
@@ -42,7 +42,9 @@ describe("decodeBlueprint", () => {
 				{ heading: "2. Types of Offices –", points: ["Post Offices are divided into three classes."] },
 			]);
 			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
-			expect(readerSource).toContain('point.replace(/^\\d+\\.\\s*/, "")');
+			expect(readerSource).toContain('className="whitespace-pre-line"');
+			expect(readerSource).not.toContain('grid-cols-[1.35rem_1fr]');
+			expect(readerSource).not.toContain('point.replace(/^\\d+\\.\\s*/, "")');
 		});
 
 		it("renders the supplied Organisation and Business Hours schedules as responsive source tables rather than flattened text", () => {
