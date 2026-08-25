@@ -3,16 +3,16 @@ import type { AcademyExam, AcademyPaper, AcademyTopic } from "@/lib/academy";
 type SyllabusRow = { text: string; marks: string };
 
 const paperThreeStandard: SyllabusRow[] = [
-  { text: "Translation of words from English to local language (Multiple choice question)", marks: "15 questions of 1 mark each" },
-  { text: "Translation of words from local language to English (Multiple choice question)", marks: "15 questions of 1 mark each" },
-  { text: "Letter writing in local language in 40 to 50 words (1 question to be attempted out of 3 options)", marks: "10 marks" },
-  { text: "Paragraph / short essay in local language in 40 to 50 words (1 question to be attempted out of 3 options)", marks: "10 marks" },
+	{ text: "English to local language translation", marks: "15 multiple-choice questions of 1 mark each" },
+	{ text: "Local language to English translation", marks: "15 multiple-choice questions of 1 mark each" },
+	{ text: "Letter writing in local language", marks: "40 to 50 words; one question attempted out of three options; 10 marks" },
+	{ text: "Paragraph or short essay in local language", marks: "40 to 50 words; one question attempted out of three options; 10 marks" },
 ];
 
 const paperThreeNorthEast: SyllabusRow[] = [
-  { text: "Comprehension passage in English with Multiple Choice Questions", marks: "10 questions of 2 marks each" },
-  { text: "Letter writing in English (1 question to be attempted out of 3 options)", marks: "15 marks" },
-  { text: "Paragraph / short essay in local language (1 question to be attempted out of 3 options)", marks: "15 marks" },
+	{ text: "English comprehension", marks: "Multiple-choice questions; 10 questions of 2 marks each" },
+	{ text: "Letter writing in English", marks: "One question attempted out of three options; 15 marks" },
+	{ text: "Paragraph or short essay in local language", marks: "One question attempted out of three options; 15 marks" },
 ];
 
 function splitItems(text: string) {
@@ -70,7 +70,7 @@ function PaperThree() {
 }
 
 function PaperFour() {
-  return <article className="overflow-hidden rounded-2xl border border-slate-800 bg-white shadow-sm dark:border-slate-700 dark:bg-card"><PaperHeading title="Paper-IV: Data Entry Skill Test" duration="15 Minutes" appointmentNote="For appointment to the posts of Postman / Mail Guard only" /><div className="grid grid-cols-[5.8rem_1fr] sm:grid-cols-[8.5rem_1fr]"><MarksCell>Maximum Marks – 25</MarksCell><p className="border-b border-l border-slate-800 p-4 text-center text-sm font-semibold leading-6 dark:border-slate-700">Skill test of data entry for 15 minutes on computer.<br />[Data entry of 600 key depressions (±5%)]</p></div></article>;
+	return <article className="overflow-hidden rounded-2xl border border-slate-800 bg-white shadow-sm dark:border-slate-700 dark:bg-card"><PaperHeading title="Paper-IV: Data Entry Skill Test" duration="15 Minutes" appointmentNote="For appointment to the posts of Postman / Mail Guard only" /><div className="grid grid-cols-[5.8rem_1fr] sm:grid-cols-[8.5rem_1fr]"><MarksCell>Maximum Marks – 25</MarksCell><p className="border-b border-l border-slate-800 p-4 text-center text-sm font-semibold leading-6 dark:border-slate-700">Data entry on computer: 600 key depressions, plus or minus 5 percent</p></div></article>;
 }
 
 export function AcademySyllabusSheet({ exam, papers, topics }: { exam: AcademyExam; papers: AcademyPaper[]; topics: AcademyTopic[] }) {
