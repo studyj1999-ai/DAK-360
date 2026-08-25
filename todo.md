@@ -251,7 +251,8 @@
 - [x] Consolidate Business into a mobile-first feature hierarchy that distinguishes products and services, financial schemes, and customer guidance without duplicate menu paths or unsupported current-fact claims.
 - [x] Remove the stale Dashboard Business-mode submenu, which still exposes legacy advisory, static scheme, comparison and calculator labels instead of opening the consolidated Business workspace directly.
 - [ ] Implement, test, publicly verify, and push the revised Business navigation before moving to Citizen.
-- [ ] Redeploy Vercel from GitHub commit `8012243` and recheck Dashboard → Serve Customers; the 25 August 2026 production probe reached Vercel but the public route still served the previous Business submenu.
+- [x] Recheck Vercel after the Business navigation push: the later calculator-consolidation deployment propagated the direct Business flow and the public sidebar now exposes one separate Calculators destination.
 - [x] Inventory and remove duplicate calculator paths across Dashboard, Office, Business, Product details and any other active menu; retain one separate Calculator workspace only.
 - [x] Standardize scheme and service listings as compact mobile-first cards with concise source-status context, avoiding oversized screen-dominating card layouts.
-- [ ] Validate the single Calculator workspace, compact card layouts, and public route before pushing the cleanup to main.
+- [x] Validate the single Calculator workspace, compact card layouts, and public route before pushing the cleanup to main.
+- [x] Verify the deployed calculator consolidation on 25 August 2026: the public sidebar exposes Calculators once, Business contains no duplicate calculator entry, and Products and Services renders compact scheme and service cards in a responsive multi-column grid.
