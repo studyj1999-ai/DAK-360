@@ -1,7 +1,7 @@
 import { BookOpen, ChevronRight, LibraryBig } from "lucide-react";
 import type { AcademyPaper, AcademyTopic } from "@/lib/academy";
 
-export const academyBookIndexReaderSummary = "Each reader presents official source text first, followed by concise English notes, source-bound visuals and Practice.";
+export const academyBookIndexReaderSummary = "Each reader presents complete official source text in syllabus order. No assistant explanation, visual study map, or practice block is shown unless specifically requested later.";
 
 export function AcademyBookIndex({ paper, topics, onSelect }: { paper: AcademyPaper; topics: AcademyTopic[]; onSelect: (topic: AcademyTopic) => void }) {
   const groups = topics.reduce<Record<string, AcademyTopic[]>>((all, topic) => {
