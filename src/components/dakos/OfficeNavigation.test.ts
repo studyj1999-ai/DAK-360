@@ -17,7 +17,7 @@ describe("Office navigation", () => {
 
 	it("opens Office directly from Dashboard instead of showing a second conflicting Office submenu", () => {
 		const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
-		expect(dashboard).toContain('m.id === "office" ? onNavigate("office") : setMode(m.id)');
+		expect(dashboard).toContain('m.id === "office" || m.id === "business" ? onNavigate(m.id) : setMode(m.id)');
 		expect(dashboard).not.toContain("office: [");
 		for (const duplicate of ["Generate Email", "Duty Lists", "Knowledge Base"]) expect(dashboard).not.toContain(duplicate);
 	});

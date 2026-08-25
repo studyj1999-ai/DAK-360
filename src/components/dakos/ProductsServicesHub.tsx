@@ -26,8 +26,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   products,
-  productHubStats,
-  type Product,
+	  type Product,
   type ProductCategory,
   type ProductTag,
 } from "@/data/productsData";
@@ -90,52 +89,13 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
           <Package className="h-6 w-6 text-white" />
         </div>
         <div className="flex-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-base font-bold tracking-tight">Products & Services Hub</h1>
-            <Badge variant="outline" className="text-[10px] py-0">KNOWLEDGE UNIVERSE</Badge>
-          </div>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            {productHubStats.totalProducts} products · {productHubStats.savingsSchemes} savings schemes · {productHubStats.insuranceSchemes} insurance · {productHubStats.bankingServices} banking · {productHubStats.postalServices} postal
-          </p>
-        </div>
-      </header>
-
-      {/* Quick navigation cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <Card className="p-3 dak-card-hover cursor-pointer" onClick={onNavigateCalculators}>
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-              <Sparkles className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-xs">Financial Intelligence</div>
-              <div className="text-[10px] text-muted-foreground">Advanced calculators · Historical rates · Growth charts · Comparison</div>
-            </div>
-          </div>
-        </Card>
-        <Card className="p-3 dak-card-hover cursor-pointer" onClick={onNavigateAdvisory}>
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-              <User className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-xs">Postal Advisory Intelligence</div>
-              <div className="text-[10px] text-muted-foreground">Customer profiling · Scheme recommendation · Growth simulator</div>
-            </div>
-          </div>
-        </Card>
-        <Card className="p-3 bg-muted/30">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
-              <Shield className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-xs">{productHubStats.sovereignGuaranteed} Sovereign Guaranteed</div>
-              <div className="text-[10px] text-muted-foreground">All savings & insurance backed by Government of India</div>
-            </div>
-          </div>
-        </Card>
-      </div>
+		  <div className="flex items-center gap-2 flex-wrap">
+			<h1 className="text-base font-bold tracking-tight">Products & Services</h1>
+			<Badge variant="outline" className="text-[10px] py-0">SOURCE REVIEW REQUIRED</Badge>
+		  </div>
+		  <p className="text-xs text-muted-foreground mt-0.5">Browse available product records. Verify current rates, eligibility, benefits and conditions from the linked first-party source before customer use.</p>
+		</div>
+	  </header>
 
       {/* Search + Filters */}
       <Card className="p-3">

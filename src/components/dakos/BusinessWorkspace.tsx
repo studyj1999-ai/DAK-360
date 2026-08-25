@@ -3,25 +3,17 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Users, Package, Sparkles, ShieldCheck, Calculator,
-  ChevronRight, ArrowLeft,
+	Users, Package, FileText,
+	ChevronRight, ArrowLeft,
 } from "lucide-react";
 import ProductsServicesHub from "./ProductsServicesHub";
-import FinancialIntelligence from "./FinancialIntelligence";
-import ClaimIntelligence from "./ClaimIntelligence";
-import CalculatorsHub from "./CalculatorsHub";
-import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
 
-type Feature = "home" | "advisory" | "products" | "financial" | "claims" | "calculators";
+type Feature = "home" | "products";
 
 interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-  { id: "advisory", label: "Customer Advisor", desc: "Enter DOB + amount to get best scheme match + customer pitch", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
-  { id: "products", label: "Products & Services", desc: "21 products - savings, insurance, postal services with full details", icon: Package, gradient: "from-teal-500 to-cyan-500" },
-  { id: "financial", label: "Financial Intelligence", desc: "40 quarters of interest rates + projection + scheme comparison", icon: Sparkles, gradient: "from-green-500 to-emerald-500" },
-  { id: "claims", label: "Claims Intelligence", desc: "8 products x 15 claim procedures with eligibility checks", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
-  { id: "calculators", label: "Calculators", desc: "11 calculators - RD, TD, MIS, SCSS, NSC, KVP, PPF, SSY, SB, PLI, RPLI", icon: Calculator, gradient: "from-teal-600 to-emerald-600" },
+	{ id: "products", label: "Products & Services", desc: "Browse postal, banking and insurance records with their shown source references", icon: Package, gradient: "from-teal-500 to-cyan-500" },
 ];
 
 export default function BusinessWorkspace({ role, onXpEarn }: Props) {
@@ -34,11 +26,15 @@ export default function BusinessWorkspace({ role, onXpEarn }: Props) {
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-md dak-glow">
             <Users className="h-5 w-5 text-white" />
           </div>
-          <div>
-            <h1 className="text-base font-bold">Business</h1>
-            <p className="text-[11px] text-muted-foreground">Select a feature to serve customers</p>
-          </div>
-        </div>
+				<div>
+					<h1 className="text-base font-bold">Business</h1>
+					<p className="text-[11px] text-muted-foreground">Use source-bound records before giving customer guidance</p>
+				</div>
+			</div>
+			<div className="flex gap-2 rounded-xl border border-amber-300/60 bg-amber-50/70 p-2.5 text-[11px] leading-4 text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/20 dark:text-amber-100">
+				<FileText className="mt-0.5 h-4 w-4 shrink-0" />
+				<p>Rates, eligibility, benefits and claim conditions can change. Open the shown source reference and verify the current first-party page before advising a customer.</p>
+			</div>
         <div className="dak-stagger space-y-1.5">
           {FEATURES.map((f) => {
             const Icon = f.icon;
@@ -78,11 +74,7 @@ export default function BusinessWorkspace({ role, onXpEarn }: Props) {
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-          {feature === "advisory" && <PostalAdvisoryIntelligence />}
-          {feature === "products" && <ProductsServicesHub onNavigateCalculators={() => setFeature("financial")} onNavigateAdvisory={() => setFeature("advisory")} />}
-          {feature === "financial" && <FinancialIntelligence />}
-          {feature === "claims" && <ClaimIntelligence />}
-          {feature === "calculators" && <CalculatorsHub />}
+				{feature === "products" && <ProductsServicesHub />}
         </motion.div>
       </AnimatePresence>
     </div>
