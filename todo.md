@@ -218,3 +218,4 @@
 - [x] Add regression coverage that guards manual opening/end markers, source-table rows, clause/rule order and the absence of assistant-authored substitutions in every completed manual chapter.
 - [ ] Re-audit and publish the Paper I–IV Academy coverage report only after verified source-text and responsive-formatting completion; retain explicit partial-status labels for any source range not yet complete.
 - [x] Remove duplicate visual list numbering and awkward line splitting in the generic official-text renderer for complete Manual V, Manual VI, Manual VII and Paper II Delivery chapters, without changing any stored source text.
+- [ ] When Vercel dashboard access is restored, connect the DAK 360 project to `studyj1999-ai/DAK-360` on `main`, deploy commit `b79e382` or newer, and visually verify that the public RMS reader has no generated ordered-list numbering.
