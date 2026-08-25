@@ -104,6 +104,35 @@ function BlueprintDiagram({ visual }: { visual: TopicVisualBlueprint }) {
 }
 
 export type OfficialStudyBlock = { heading?: string; points: string[] };
+export type GuideSourceTable = { title: string; columns: string[]; rows: string[][] };
+
+const openingGuideSourceTables: Record<string, GuideSourceTable> = {
+	"p1-organisation": {
+		title: "Postal Circles — Clause 1 (as shown in the Guide)",
+		columns: ["Circle", "Jurisdiction", "Head Quarters"],
+		rows: [
+			["1. Andhra Pradesh", "Andhra Pradesh and Yanam", "Hyderabad-500001"],
+			["2. North Eastern", "Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram.", "Shillong-793001"],
+			["3. Bihar", "Bihar State", "Patna-800001"], ["4. Delhi", "Delhi U.T.", "New Delhi-110001"], ["5. Gujarat", "Gujarat State, Daman & Diu", "Ahmedabad-380020"], ["6. J&K", "Jammu & Kashmir State", "Srinagar-190001"],
+			["7. Kerala", "Kerala State and Laccadive Islands.", "Trivandrum-695001"], ["8. Madhya Pradesh", "Madhya Pradesh State", "Bhopal-460012"], ["9. Maharashtra", "Maharashtra State & Goa Union Territory", "Bombay-400001"], ["10. Karnataka", "Karnataka State", "Bangalore-560001"],
+			["11. Orissa", "Orissa State", "Bhubaneshwar-751001"], ["12. North Western", "Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory.", "Ambala Cantt-133001"], ["13. Rajasthan", "Rajasthan State", "Jaipur-302007"],
+			["14. Tamil Nadu", "Tamil Nadu State and Pondicherry U.T. (except Yanam)", "Madras-600002"], ["15. Uttar Pradesh", "Uttar Pradesh State", "Lucknow-226001"], ["16. West Bengal", "West Bengal, Andaman and Nicobar Islands and Sikkim", "Calcutta-700001."],
+		],
+	},
+	"p1-business-hours": {
+		title: "Normal week days — Clause 5 (as shown in the Guide)",
+		columns: ["Business", "Hours"],
+		rows: [
+			["For Reference and enquiries, sale of the postage stamps and stationery and grant of certificate of posting", "During the entire working hour of the office."],
+			["For booking of registered and insured articles, including value payable articles parcels and telegraphic money orders.", "For about six to seven hours (On Saturdays usually for five hours stopping at 3 pm)"],
+			["For issue of money orders, sale and payment of postal orders, Savings Bank and Post Office Certificate transactions and payment of telephone bills. Etc.", "For about five hours (One Saturdays for three hours stopping at 1 p.m.)"],
+		],
+	},
+};
+
+export function guideSourceTableForTopic(topicId: string) {
+	return openingGuideSourceTables[topicId];
+}
 
 export function structureOfficialStudyText(text: string): OfficialStudyBlock[] {
 	return text.split(/\n\s*\n/).map((raw) => raw.trim()).filter(Boolean).map((block) => {
@@ -119,8 +148,13 @@ function OfficialStudyText({ text }: { text: string }) {
 	return <div className="mt-3 space-y-3 rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{structureOfficialStudyText(text).map((block, index) => <section key={`${block.heading ?? "official"}-${index}`} className="rounded-lg border border-amber-200/80 bg-white/70 p-3 dark:border-amber-900/60 dark:bg-slate-950/20"><>{block.heading && <h3 className="border-b border-slate-800 pb-1 text-sm font-black leading-5 text-slate-950 dark:border-slate-300 dark:text-slate-100">{block.heading}</h3>}</><ol className={`${block.heading ? "mt-2" : ""} space-y-2`}>{block.points.map((point, pointIndex) => { const displayPoint = point.replace(/^\d+\.\s*/, ""); return <li key={`${index}-${pointIndex}`} className="grid grid-cols-[1.35rem_1fr] gap-1.5"><span className="font-black text-slate-700 dark:text-slate-300">{pointIndex + 1}.</span><span>{displayPoint}</span></li>; })}</ol></section>)}</div>;
 }
 
+function GuideSourceTableView({ table }: { table: GuideSourceTable }) {
+	return <section className="mt-3 overflow-hidden rounded-xl border border-slate-700 bg-white dark:border-slate-500 dark:bg-slate-950"><div className="border-b border-slate-700 bg-slate-950 px-3 py-2 text-white dark:border-slate-500 dark:bg-slate-100 dark:text-slate-950"><h3 className="text-xs font-black leading-4">{table.title}</h3></div><div className="overflow-x-auto"><table className="w-full min-w-[600px] border-collapse text-left text-[11px] leading-4 sm:text-xs"><thead className="bg-slate-100 text-slate-950 dark:bg-slate-900 dark:text-slate-100"><tr>{table.columns.map((column) => <th key={column} className="border-b border-slate-400 px-2.5 py-2 font-black">{column}</th>)}</tr></thead><tbody>{table.rows.map((row, rowIndex) => <tr key={`${table.title}-${rowIndex}`} className={rowIndex % 2 ? "bg-slate-50 dark:bg-slate-900/40" : "bg-white dark:bg-slate-950"}>{row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`} className={`border-b border-slate-200 px-2.5 py-2 align-top dark:border-slate-700 ${cellIndex === 0 ? "font-bold text-slate-950 dark:text-slate-100" : "font-medium text-slate-700 dark:text-slate-300"}`}>{cell}</td>)}</tr>)}</tbody></table></div></section>;
+}
+
 export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
 	const { topic, studyMaterial } = detail;
 	const organisationCharts = topic.id === "p1-organisation" ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
-	return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{studyMaterial.officialExtract ? <OfficialStudyText text={studyMaterial.officialExtract} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
+	const guideSourceTable = guideSourceTableForTopic(topic.id);
+	return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && <GuideSourceTableView table={guideSourceTable} />}{studyMaterial.officialExtract ? <OfficialStudyText text={studyMaterial.officialExtract} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
 }

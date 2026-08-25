@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, guideSourceTableForTopic, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -43,6 +43,19 @@ describe("decodeBlueprint", () => {
 			]);
 			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
 			expect(readerSource).toContain('point.replace(/^\\d+\\.\\s*/, "")');
+		});
+
+		it("renders the supplied Organisation and Business Hours schedules as responsive source tables rather than flattened text", () => {
+			const circles = guideSourceTableForTopic("p1-organisation");
+			const businessHours = guideSourceTableForTopic("p1-business-hours");
+
+			expect(circles?.columns).toEqual(["Circle", "Jurisdiction", "Head Quarters"]);
+			expect(circles?.rows).toContainEqual(["16. West Bengal", "West Bengal, Andaman and Nicobar Islands and Sikkim", "Calcutta-700001."]);
+			expect(businessHours?.columns).toEqual(["Business", "Hours"]);
+			expect(businessHours?.rows[0]?.[1]).toBe("During the entire working hour of the office.");
+			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
+			expect(readerSource).toContain("GuideSourceTableView");
+			expect(readerSource).toContain("overflow-x-auto");
 		});
 
 	it("extracts direct official scheme facts into colourful compact-card data", () => {
