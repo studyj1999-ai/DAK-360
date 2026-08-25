@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, NotebookPen, Sparkles } from "lucide-react";
+import { FileText, Sparkles } from "lucide-react";
 import type { TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
 
 type BlueprintNode = { title: string; note?: string };
@@ -20,8 +20,8 @@ type BlueprintData = {
 	layers: BlueprintLayer[];
 };
 
-export const readerSectionOrder = ["official", "explanation"] as const;
-export const organisationReaderSectionOrder = ["official", "explanation"] as const;
+export const readerSectionOrder = ["official"] as const;
+export const organisationReaderSectionOrder = ["official"] as const;
 
 export function formatChapterNoteBody(body: string) {
   return body.replace(/^-\s+\*\*(.*?)\*\*/gm, "• $1");
@@ -103,14 +103,24 @@ function BlueprintDiagram({ visual }: { visual: TopicVisualBlueprint }) {
   </section>;
 }
 
-function ChapterExplanation({ text }: { text: string }) {
-  if (!text.trim()) return null;
-  return <section className="mt-5"><div className="flex items-center gap-2"><NotebookPen className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Explanation</h2></div><div className="mt-3 whitespace-pre-wrap rounded-xl border border-indigo-200/80 bg-indigo-50/60 p-3 text-[13px] leading-6 text-foreground dark:border-indigo-900/70 dark:bg-indigo-950/20 sm:p-4 sm:text-sm sm:leading-7">{text}</div></section>;
+export type OfficialStudyBlock = { heading?: string; points: string[] };
+
+export function structureOfficialStudyText(text: string): OfficialStudyBlock[] {
+	return text.split(/\n\s*\n/).map((raw) => raw.trim()).filter(Boolean).map((block) => {
+		const clause = block.match(/^((?:\d+\.|\([ivxlcdm]+\)|[A-Z][A-Z /&-]{4,})[^\n]*?(?:[.–]|:))\s*([\s\S]*)$/i);
+		const heading = clause?.[1].trim();
+		const body = (clause?.[2] ?? block).trim();
+		const points = body.split(/(?<=\.)\s+(?=(?:[A-Z(]|\d+\.))/).map((point) => point.trim()).filter(Boolean);
+		return { ...(heading ? { heading } : {}), points: points.length ? points : [body] };
+	});
+}
+
+function OfficialStudyText({ text }: { text: string }) {
+	return <div className="mt-3 space-y-3 rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{structureOfficialStudyText(text).map((block, index) => <section key={`${block.heading ?? "official"}-${index}`} className="rounded-lg border border-amber-200/80 bg-white/70 p-3 dark:border-amber-900/60 dark:bg-slate-950/20"><>{block.heading && <h3 className="border-b border-slate-800 pb-1 text-sm font-black leading-5 text-slate-950 dark:border-slate-300 dark:text-slate-100">{block.heading}</h3>}</><ol className={`${block.heading ? "mt-2" : ""} space-y-2`}>{block.points.map((point, pointIndex) => <li key={`${index}-${pointIndex}`} className="grid grid-cols-[1.35rem_1fr] gap-1.5"><span className="font-black text-slate-700 dark:text-slate-300">{pointIndex + 1}.</span><span>{point}</span></li>)}</ol></section>)}</div>;
 }
 
 export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
 	const { topic, studyMaterial } = detail;
-	const isOrganisation = topic.id === "p1-organisation";
-	const organisationCharts = isOrganisation ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
-	return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}{studyMaterial.officialExtract ? <div className="mt-3 whitespace-pre-wrap rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{studyMaterial.officialExtract}</div> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section><ChapterExplanation text={studyMaterial.explanationEn ?? ""} /></div></article>;
+	const organisationCharts = topic.id === "p1-organisation" ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
+	return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{studyMaterial.officialExtract ? <OfficialStudyText text={studyMaterial.officialExtract} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
 }

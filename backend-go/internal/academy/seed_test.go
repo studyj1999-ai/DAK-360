@@ -46,8 +46,11 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if material.ExtractSourceReference == "" || material.ExtractPageReference == "" || material.OfficialExtract == "" {
 		t.Fatal("expected source reference, page reference, and bounded official extract")
 	}
-	if material.ExplanationEN == "" || material.ExplanationHinglish != "" || material.TeachingAidText != "" || material.KeyDefinitions != "" || material.ExamFocus != "" || material.QuickRevision != "" {
-		t.Fatal("expected the Organisation chapter to use only official text followed by one concise English explanation block")
+	if !strings.HasPrefix(material.OfficialExtract, "POST OFFICE GUIDE PART I — ORGANISATION AND TYPE OF POST OFFICES\n\nORGANISATION\n\n1. Control") || !strings.Contains(material.OfficialExtract, "--- OFFICIAL INDIA POST WEBSITE DATA ---") {
+		t.Fatal("expected Organisation to begin with the PO Guide Part I text and retain approved official website data after it")
+	}
+	if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.TeachingAidText != "" || material.KeyDefinitions != "" || material.ExamFocus != "" || material.QuickRevision != "" {
+		t.Fatal("expected the Organisation chapter to use official source text only with no assistant explanation block")
 	}
 
 	byTopic := map[string]StudyMaterial{}

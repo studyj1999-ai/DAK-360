@@ -1084,27 +1084,7 @@ The first two classes of offices normally transact all types of postal business.
 
 So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed are found in the list of Post Offices published as Part III of this Guide.`,
 			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–2", ExtractPageReference: "Uploaded PDF pages 17–18; source text historically corrected up to 1 July 1985",
-			ExplanationEN: `Read the two organisation layers separately.
-
-**Current administration path**
-- Ministry of Communications → Department of Posts → Postal Services Board / Directorate → Circle → Region → Postal or RMS Division.
-- A **Circle** is headed by the **Chief Postmaster General (CPMG)**.
-- A **Region** is headed by the **Postmaster General (PMG)**.
-- A **Divisional Office** is the field-administration level below the Region. Do not jump directly from Circle to HO / SO / BO.
-
-**Post-office classes in the Guide**
-- **Head Post Office (HO):** the main office of account for its group of Sub and Branch Offices.
-- **Sub Post Office (SO):** subordinate to, and in account with, its Head Office.
-- **Branch Post Office (BO):** a lower-status office; the Guide describes its main postal work as restricted.
-- Therefore, **HO → SO → BO** is the service-office and account relationship. It is not the same as the current Circle → Region → Division administration path.
-
-**RMS and APS**
-- **RMS Division** is a field-administration label. **RMS Office / RMS Section** are Guide work-unit labels; detailed Mail Guard work is studied separately in Paper II.
-- **Base Circle / Army Postal Service (APS)** is a separate route for Armed Forces postal communication. It is not below an ordinary Postal Division or the HO → SO → BO chain.
-
-**Officer-title cue**
-- CPMG = Circle level; PMG = Region level.
-- The Guide’s SSPO / SPO and SSRM / SRM wording helps read the historical Division-level control map. Do not treat an old Guide or a dated chart as a current nationwide staffing list.`,
+			ExplanationEN:       "",
 			ExplanationHinglish: "",
 			LearningObjective:   "",
 			KeyDefinitions:      "",
@@ -1116,23 +1096,60 @@ So far as the public is concerned, there is generally no difference in the chara
 		},
 		{
 			ID: "material-p1-business-hours-v1", TopicID: "p1-business-hours",
-			OfficialExtract: `5. Normal week days. – (i) At every Post Office and RMS Office, the hours during which business is transacted with the public and the times at which mails are delivered and dispatched are conspicuously notified. The public business hours are fixed with regard to local convenience and the arrival and departure timings of the mails and all work at the Post Office counters is stopped precisely at the latest hours fixed.
+			OfficialExtract: `3. Night Post Offices. – (i) The working hours of the post offices are generally fixed by the Head of the Circle according to the timings given in clause 5 of the Post Office Guide. However the Director-General may extend the working hours of any post office up to 8:30 P.M. and keep them open on Sundays also. These post offices will be termed ‘night post offices’ and will transact those transactions which have been authorized by the Director-General in this behalf.
+
+(ii) During the extended hours, these post offices will generally book registered articles including V.P. articles, issue T.M.Os, and sell I.P.Os. and postage stamps. Deposits into Savings Bank Account and sale of cash certificates will be available upto 7.00 p.m. on week days only. Payment of T.M.Os will also be effected upto 6 p.m.
+
+(iii) On Sundays and National Holidays as well as other P.O. holidays the Night Post Offices function and observe restricted working hours. These offices work for one shift only from 10:00 to 17.00 hours. The delivery functions of the offices are entirely suspended as well as the payment of Money Orders and Saving Banks and post office Certificates are also suspended on these days.
+
+(iv) Night Post Offices are indicated in the list of Post Offices in Part III of this Guide.
+
+5. Normal week days. – (i) At every Post Office and RMS Office, the hours during which business is transacted with the public and the times at which mails are delivered and dispatched are conspicuously notified. The public business hours are fixed with regard to local convenience and the arrival and departure timings of the mails and all work at the Post Office counters is stopped precisely at the latest hours fixed.
+
+The business hours in the principal Post Offices are generally as indicated below on normal week days, which are not post office holidays:
+- For reference and enquiries, sale of postage stamps and stationery and grant of certificate of posting: during the entire working hour of the office.
+- For booking of registered and insured articles, including value payable articles, parcels and telegraphic money orders: for about six to seven hours; on Saturdays usually for five hours stopping at 3 p.m.
+- For issue of money orders, sale and payment of postal orders, Savings Bank and Post Office Certificate transactions and payment of telephone bills etc.: for about five hours; on Saturdays for three hours stopping at 1 p.m.
 
 (ii) Post Offices in charge of extra-departmental agents are kept open for a maximum period of five hours only.
 
-(iii) Arrangements have been made in most stationery RMS offices for the booking of registered articles of letter mail, RD articles and the sale of postage stamps and stationery. The hours during which these services will be available are notified at each office.
+NOTE. – The delivery of registered, insured and V.P. articles, and payment of money orders at the window of the Post Office usually be attended to between the hours fixed for the booking of the respective classes of articles.
 
-(iv) Facilities are provided at all important offices for the posting of correspondence and for the booking of registered letters for a limited period beyond the normal scheduled hours on payment of a late fee.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clause 5", ExtractPageReference: "Uploaded PDF pages 19–20; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "The exam concept is not a fixed national timetable. Clause 5 says that public business hours and mail timings are notified at the concerned office, are fixed with local convenience and mail movement in mind, and that counter work stops at the notified latest hour. Read the clause as a rule about notification and local scheduling, not as proof of any current opening time or late-fee arrangement.",
-			ExplanationHinglish: "Isme ek fixed all-India timing yaad nahi karni hai. Main point yeh hai ki public business hours aur mail delivery/dispatch timings concerned Post Office ya RMS Office mein notify hote hain. Timing local convenience aur mail arrival-departure se linked hoti hai. Counter ka kaam notified last time par stop hota hai. Aaj ka exact timing ya late fee iss historical Guide se nahi lena hai—current office notice ya official website se hi verify hoga.",
-			LearningObjective:   "Explain why Clause 5 requires local notification of business and mail timings, and distinguish this historical rule from a current office-hours notice.",
-			KeyDefinitions:      "Public business hours: hours during which business is transacted with the public, as notified at the office.\nLatest hour fixed: the notified point at which counter work stops.\nRMS Office: a Railway Mail Service office named in the clause.",
-			ExampleText:         "Practice distinction: a question asking where the relevant public hours and mail timings are made known should be answered from the clause’s rule of conspicuous notification at the concerned Post Office or RMS Office—not by guessing a universal time.",
-			ExamFocus:           "Do not state any historic late-fee rate, specific service hours, or today’s business hours as current information. Clause 5 is used here only for the source-mapped examination concept.",
-			QuickRevision:       "Clause 5: office/RMS timings are notified; local convenience plus mail movement matter; counter work stops at the notified latest hour; do not infer a current national timetable.",
-			TeachingAidLabel:    "Decision cue — timing question", TeachingAidText: "Asked about current opening hours? Check the current office notice / India Post official source. Asked about the syllabus clause? Remember: notified locally at the concerned Post Office or RMS Office.",
-			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+(iii) Arrangements have been made in most stationery RMS offices for the booking of registered articles of letter mail, RD articles and the sale of postage stamps and stationery. The hours during which these services will be available are notified at each office. A list of R.M.S. Offices doing such Post Office work will be found in Part III of this Guide.
+
+(iv) Facilities are provided at all important offices for the posting of correspondence and for the booking of registered letters for a limited period beyond the normal scheduled hours on payment of a late fee. The rates of late fee charged are indicated in the Appendix to this Part.
+
+7. Business done on Sundays and P.O. holidays.
+(a) Except the Night Post Offices all post offices and Mobile Post Offices are generally closed on Sundays and P.O. Holidays and no business transacted with the public. There is also no clearance of street letter post boxes or delivery of mails on such days.
+
+(b) Facilities are provided for the posting of letters on which the prescribed late fee is paid during certain specific hours in the letter boxes at RMS offices and at selected offices. Such postings can also be made in the letter boxes of the mail vans of R.M.S. Sections. Machine franked articles should not be posted either in the Post Office letter box or the mail van letter box.
+
+(c) Registered newspapers and packets of registered newspapers are accepted on Sundays and P.O. holidays without payment of any late fee in Press Sorting Offices, R.M.S. offices and at Night Post Offices.
+
+(d) Generally, all RMS offices sell stamps and postal stationery and grant certificates of posting and book registered articles on payment of usual late fee during specified hours on Sundays and P.O. holidays.
+
+NOTE 1. – Postage stamps, postcards, inland letters, and envelopes are also sold at the telegraph branches of the combined post and telegraph offices during the hours they are open to public.
+
+8. Post Office Holidays. – The following holidays are observed as Post Office holidays:
+(1) Republic Day (26th January); (2) Independence Day (15th August); (3) Mahatma Gandhi’s Birthday (2nd October); (4) Idul-Zuha (Bakr-Id); (5) Muharram; (6) Idul-Fitr; (7) Good Friday (Friday before Easter Sunday); (8) Christmas Day (25th December); (9) Budha Purnima; (10) Guru Nanak Birthday; and (11) Mahavir Jayanti.
+
+In addition the post offices observe post office holidays on five other days which vary from Circle to Circle.`,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clause 3 and Clauses 5, 7–8", ExtractPageReference: "User-supplied PDF pages 18–21; historical/manual syllabus text",
+			ExplanationEN: `**Read the chapter as a relationship between normal hours, extended hours and holiday exceptions.**
+
+- **Normal Post Office / RMS Office:** the central rule is local notification. The Guide does not give one permanent all-India public timetable; it says hours depend on local convenience and mail arrival / departure.
+- **Night Post Office:** this is not every office open late. In the Guide it is an office whose hours may be extended by the Director-General and which performs only the transactions authorised for it.
+- **Sunday and holiday rule:** ordinary offices are generally closed, but the Guide states specific exceptions for Night Post Offices, selected RMS / letter-box posting routes and listed newspaper acceptance.
+- **Service-by-service distinction:** booking, counter delivery, savings-bank work and money-order payment do not automatically have the same hours. Read the named service and the exact condition in the clause.
+- **Historical boundary:** the stated times, holiday list, late-fee arrangement, E.D. terminology and combined Post-and-Telegraph references are historical Guide text for syllabus study. For a current opening hour, holiday or service-availability question, check the concerned Post Office’s current official notice or India Post service channel.`,
+			ExplanationHinglish: "",
+			LearningObjective:   "",
+			KeyDefinitions:      "",
+			ExampleText:         "",
+			ExamFocus:           "",
+			QuickRevision:       "",
+			TeachingAidLabel:    "", TeachingAidText: "",
+			VerificationStatus: "historical_source_verified", ContentVersion: 2,
 		},
 		{
 			ID: "material-p1-definitions-v1", TopicID: "p1-definitions",
@@ -1404,10 +1421,10 @@ Business Services: the India Post Business Services page lists BNPL, Direct Mark
 	}
 	for i := range materials {
 		if materials[i].TopicID == "p1-organisation" {
-			materials[i].OfficialExtract = organisationOfficialOrganisationText() + "\n\n--- Historical PO Guide Part I textbook extract ---\n\n" + materials[i].OfficialExtract
-			materials[i].ExtractSourceReference = "User-supplied official India Post Organisation Overview / Governance System / Postal Services Board / chart captions; Department of Posts — Our Organisation page, last reviewed 12 August 2026. Historical PO Guide Part I text follows under its own boundary."
-			materials[i].ExtractPageReference = "Official webpage text supplied by user; Organisational Structure (As on 01.01.2025); Functional Units (As on 01.12.2022)"
-			materials[i].ContentVersion = 3
+			materials[i].OfficialExtract = "POST OFFICE GUIDE PART I — ORGANISATION AND TYPE OF POST OFFICES\n\n" + materials[i].OfficialExtract + "\n\n--- OFFICIAL INDIA POST WEBSITE DATA ---\n\n" + organisationOfficialOrganisationText()
+			materials[i].ExtractSourceReference = "Post Office Guide Part I, Section I — General, Clauses 1–2; official India Post Organisation Overview / Governance System / Postal Services Board / chart captions"
+			materials[i].ExtractPageReference = "PO Guide Part I: user-supplied PDF pages 17–18; India Post website text and Organisation charts supplied by user"
+			materials[i].ContentVersion = 4
 		}
 	}
 	return materials

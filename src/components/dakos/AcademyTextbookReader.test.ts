@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, organisationReaderSectionOrder, readerSectionOrder } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -17,19 +17,31 @@ function visualData(visualData: string) {
 }
 
 describe("decodeBlueprint", () => {
-		it("keeps the learner reader to official text followed only by explanation", () => {
-			expect(readerSectionOrder).toEqual(["official", "explanation"]);
-				expect(organisationReaderSectionOrder).toEqual(["official", "explanation"]);
+		it("keeps the learner reader to official text only until an explanation is explicitly requested", () => {
+			expect(readerSectionOrder).toEqual(["official"]);
+				expect(organisationReaderSectionOrder).toEqual(["official"]);
 			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
 			expect(readerSource).toContain('<h2 className="text-lg font-extrabold">Official study text</h2>');
-			expect(readerSource).toContain('<h2 className="text-lg font-extrabold">Explanation</h2>');
+			expect(readerSource).not.toContain('<h2 className="text-lg font-extrabold">Explanation</h2>');
 			expect(readerSource).not.toContain("Practice after reading");
 			expect(readerSource).not.toContain("Visual connections for difficult concepts");
+			expect(readerSource).toContain("organisationCharts.map");
+			expect(readerSource).toContain("<OfficialStudyText text={studyMaterial.officialExtract} />");
+			expect(readerSource).toContain("<OfficialStudyText text={studyMaterial.officialExtract} /> :");
 		});
 
-	it("renders stored point-wise note syntax as clean reader bullets", () => {
-		expect(formatChapterNoteBody("- **Current layer:** official page\n- **Historic layer:** guide")).toBe("• Current layer: official page\n• Historic layer: guide");
-	});
+		it("renders stored point-wise note syntax as clean reader bullets", () => {
+			expect(formatChapterNoteBody("- **Current layer:** official page\n- **Historic layer:** guide")).toBe("• Current layer: official page\n• Historic layer: guide");
+		});
+
+		it("keeps every official word while presenting clause titles as dark headings and sentences as ordered points", () => {
+			const blocks = structureOfficialStudyText("1. Control – The Postal Department is under administrative control. The DG also functions as Chairman.\n\n2. Types of Offices – Post Offices are divided into three classes.");
+
+			expect(blocks).toEqual([
+				{ heading: "1. Control –", points: ["The Postal Department is under administrative control.", "The DG also functions as Chairman."] },
+				{ heading: "2. Types of Offices –", points: ["Post Offices are divided into three classes."] },
+			]);
+		});
 
 	it("extracts direct official scheme facts into colourful compact-card data", () => {
 		expect(extractChapterFactCards("- **Age:** 18–70 years\n- **Annual premium:** ₹20\n- **Benefit:** ₹2 lakh for death or permanent total disability\n\nOnly use this prose for an exception.")).toEqual([
