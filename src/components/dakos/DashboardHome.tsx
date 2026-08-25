@@ -50,14 +50,15 @@ interface Props {
   streak?: number;
 }
 
-type Mode = "select" | "academy" | "office" | "business" | "citizen";
+type Mode = "select" | "academy" | "business" | "citizen";
+type MissionId = Exclude<Mode, "select"> | "office";
 
 // ============================================================
 // MISSION DEFINITIONS
 // ============================================================
 
 const MISSIONS: Array<{
-  id: Mode;
+  id: MissionId;
   emoji: string;
   title: string;
   subtitle: string;
@@ -114,14 +115,6 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
     { label: "Source Status", description: "See historical, current and source-declared boundaries", icon: Bell, section: "academy" },
     { label: "Coming Next", description: "PA/SA and IPO follow after the active exam journey", icon: Clock, section: "academy" },
   ],
-  office: [
-    { label: "Generate Email", description: "AI-drafted official emails", icon: Mail, section: "office" },
-    { label: "Duty Lists", description: "Generate duty rosters", icon: ListChecks, section: "office" },
-    { label: "Circulars", description: "Latest circulars & orders", icon: FileStack, section: "office" },
-    { label: "Orders", description: "Departmental orders", icon: FileCheck, section: "office" },
-    { label: "Office Tools", description: "Calculators & references", icon: Wrench, section: "office" },
-    { label: "Knowledge Base", description: "Search manuals & rules", icon: Search, section: "office" },
-  ],
   business: [
     { label: "Customer Advisor", description: "Recommend schemes from DOB + amount", icon: User, section: "business" },
     { label: "Savings Schemes", description: "12 products with full details", icon: PiggyBank, section: "business" },
@@ -143,7 +136,6 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
 
 const MODE_LABELS: Record<Exclude<Mode, "select">, { emoji: string; label: string }> = {
   academy: { emoji: "📚", label: "Academy Mode" },
-  office: { emoji: "🏢", label: "Office Mode" },
   business: { emoji: "💼", label: "Business Mode" },
   citizen: { emoji: "🌐", label: "Citizen Mode" },
 };
@@ -190,7 +182,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               return (
                 <motion.button
                   key={m.id}
-                  onClick={() => setMode(m.id)}
+				onClick={() => m.id === "office" ? onNavigate("office") : setMode(m.id)}
                   className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left"
                 >
                   {/* Icon — gradient with glow */}

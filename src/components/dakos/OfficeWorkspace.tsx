@@ -3,42 +3,40 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Briefcase, Search, FileStack, Network, Wrench, Mail,
-  BarChart3, ChevronRight, ArrowLeft, BookOpen,
+	Briefcase, Search, FileStack, Wrench, Mail,
+	BarChart3, ChevronRight, ArrowLeft, BookOpen,
 } from "lucide-react";
 import KnowledgeEngine from "./KnowledgeEngine";
 import CircularIntelligence from "./CircularIntelligence";
-import KnowledgeGraphExplorer from "./KnowledgeGraphExplorer";
 import CalculatorsHub from "./CalculatorsHub";
 import AnalyticsEngine from "./AnalyticsEngine";
 import OfficeGenerator from "./OfficeGenerator";
 
-type Feature = "home" | "knowledge" | "circulars" | "generator" | "graph" | "tools" | "analytics";
+type Feature = "home" | "knowledge" | "circulars" | "generator" | "tools" | "analytics";
 
-interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; onNavigate?: (s: any) => void; }
+interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-  { id: "knowledge", label: "Rule Search", desc: "Search 62 documents, 25,862 text chunks from postal manuals", icon: Search, gradient: "from-blue-500 to-cyan-500" },
-  { id: "circulars", label: "Circulars", desc: "Latest circulars, orders, AI impact analysis", icon: FileStack, gradient: "from-indigo-500 to-blue-500" },
-  { id: "generator", label: "Email & Duty Generator", desc: "AI-drafted official emails + weekly duty rosters", icon: Mail, gradient: "from-cyan-600 to-blue-600" },
-  { id: "graph", label: "Knowledge Graph", desc: "Visualize connections between rules, manuals, circulars", icon: Network, gradient: "from-cyan-500 to-teal-500" },
-  { id: "tools", label: "Office Tools", desc: "11 calculators - RD, TD, MIS, SCSS, NSC, KVP, PPF, SSY, SB, PLI, RPLI", icon: Wrench, gradient: "from-indigo-600 to-purple-600" },
-  { id: "analytics", label: "Analytics", desc: "Operational performance metrics and trends", icon: BarChart3, gradient: "from-blue-700 to-indigo-700" },
+	{ id: "knowledge", label: "Manual & Rule Search", desc: "Search available manuals and rule records", icon: Search, gradient: "from-blue-500 to-cyan-500" },
+	{ id: "circulars", label: "Circulars & Orders", desc: "Browse published circulars and departmental orders", icon: FileStack, gradient: "from-indigo-500 to-blue-500" },
+	{ id: "generator", label: "Draft Email & Duty Lists", desc: "One workspace for official email drafts and duty rosters", icon: Mail, gradient: "from-cyan-600 to-blue-600" },
+	{ id: "tools", label: "Office Tools & Calculators", desc: "Open working references and available calculators", icon: Wrench, gradient: "from-indigo-600 to-purple-600" },
+	{ id: "analytics", label: "Operations Overview", desc: "View available operational indicators", icon: BarChart3, gradient: "from-blue-700 to-indigo-700" },
 ];
 
-export default function OfficeWorkspace({ role, onXpEarn, onNavigate }: Props) {
+export default function OfficeWorkspace({ role, onXpEarn }: Props) {
   const [feature, setFeature] = useState<Feature>("home");
 
   if (feature === "home") {
     return (
       <div className="space-y-3">
-        <div className="flex items-center gap-2.5">
+			<div className="flex items-center gap-2.5">
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center shadow-md dak-glow">
             <Briefcase className="h-5 w-5 text-white" />
           </div>
-          <div>
-            <h1 className="text-base font-bold">Office</h1>
-            <p className="text-[11px] text-muted-foreground">Select a feature to start working</p>
+				<div>
+					<h1 className="text-base font-bold">Office</h1>
+					<p className="text-[11px] text-muted-foreground">Choose one workspace to start working</p>
           </div>
         </div>
 
@@ -82,11 +80,10 @@ export default function OfficeWorkspace({ role, onXpEarn, onNavigate }: Props) {
 
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-          {feature === "knowledge" && <KnowledgeEngine onXpEarn={onXpEarn} />}
-          {feature === "circulars" && <CircularIntelligence onXpEarn={onXpEarn} />}
-          {feature === "generator" && <OfficeGenerator />}
-          {feature === "graph" && <KnowledgeGraphExplorer />}
-          {feature === "tools" && <CalculatorsHub />}
+				{feature === "knowledge" && <KnowledgeEngine onXpEarn={onXpEarn} />}
+				{feature === "circulars" && <CircularIntelligence onXpEarn={onXpEarn} />}
+				{feature === "generator" && <OfficeGenerator />}
+				{feature === "tools" && <CalculatorsHub />}
           {feature === "analytics" && <AnalyticsEngine role={role as any} />}
         </motion.div>
       </AnimatePresence>

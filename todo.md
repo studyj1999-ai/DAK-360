@@ -243,3 +243,6 @@
 - [x] Correct Paper I source labels and Part B text against the controlled uploaded syllabus: Organisation Clauses 1–2, Business Hours Clauses 3–8, General Knowledge capitalization, and the complete BODMAS expansion.
 - [x] Complete the active-reader three-pass source audit: one traceable source-only material record per active syllabus topic, controlled Guide/Manual/current-source/syllabus ordering checks, responsive source-table replacement checks, and no retained assistant presentation fields.
 - [x] Verify the deployed Payment of Postage learner chapter after the final source-only cleanup: the official Clauses 9–14 flow, including Franking Machine, is rendered directly with no assistant explanation, revision, practice, or duplicate panel.
+- [x] Audit the current Office home, Office dashboard and sidebar menu definitions against the supplied mobile references; identify duplicated or conflicting entry points before changing the navigation.
+- [x] Consolidate Office into one mobile-first feature hierarchy with distinct source-governed purposes, removing repeated menu labels and unsupported feature claims.
+- [ ] Implement and test the unified Office home and sidebar behavior on mobile and desktop, then verify the public route before pushing to main.

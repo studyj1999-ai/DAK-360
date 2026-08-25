@@ -336,7 +336,7 @@ export default function Home() {
                 />
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
-              {activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
+				{activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} />}
               {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
               {activeSection === "developer" && <DeveloperConsole />}
