@@ -126,6 +126,32 @@ const openingGuideSourceTables: Record<string, GuideSourceTable> = {
 			["For Reference and enquiries, sale of the postage stamps and stationery and grant of certificate of posting", "During the entire working hour of the office."],
 			["For booking of registered and insured articles, including value payable articles parcels and telegraphic money orders.", "For about six to seven hours (On Saturdays usually for five hours stopping at 3 pm)"],
 			["For issue of money orders, sale and payment of postal orders, Savings Bank and Post Office Certificate transactions and payment of telephone bills. Etc.", "For about five hours (One Saturdays for three hours stopping at 1 p.m.)"],
+			],
+		},
+	"p1-products-services": {
+		title: "Domestic Tariff",
+		columns: ["Item Category", "Description", "Rate"],
+		rows: [
+			["Letters", "Weight not exceeding twenty grams", "₹ 5/-"],
+			["", "Every twenty grams or fraction thereof", "₹ 5/-"],
+			["Letter Cards", "For a letter card", "₹ 2.50/-"],
+			["Postcards", "For a Postcard", "50 paise"],
+			["Book Post", "First fifty grams or fraction thereof", "₹ 4/-"],
+			["", "Every additional fifty grams or fraction thereof in excess of fifty grams", "₹ 3/-"],
+			["Periodical Post Value between (₹1-₹20)", "First 100 gms and part thereof", "₹ 2/-"],
+			["", "Every additional 100 grams and part thereof", "₹ 3/-"],
+			["Periodical Post Value between (₹21-₹50)", "First 100 gms and part thereof", "₹ 4/-"],
+			["", "Every additional 100 gms and part thereof", "₹ 5/-"],
+			["Periodical Post Value of (₹51 and above)", "First 100 gms and part thereof", "₹ 8/-"],
+			["", "Every additional 100 gms and part thereof", "₹ 9/-"],
+			["Literature for the Blind", "Literature for the blind", "Exempted from postage"],
+			["Registered Newspapers (Single Copy)", "Weight not exceeding fifty grams", "25 paise"],
+			["", "Weight exceeding fifty grams but not exceeding one hundred grams", "50 paise"],
+			["", "Every additional one hundred grams or fraction thereof exceeding one hundred grams", "20 paise"],
+			["Registered Newspapers (In the case of more than one copy of the same issue of a registered newspaper being carried in the same packet)", "Weight not exceeding 100 grams", "50 paise"],
+			["", "Every additional one hundred grams or fraction thereof, exceeding one hundred gms.", "20 paise"],
+			["Gyan Post", "Upto 300 grams", "₹ 20/-"],
+			["", "Between 301 to 500 gms", "₹ 25/-"],
 		],
 	},
 };
@@ -141,6 +167,9 @@ export function officialSourceTextForDisplay(topicId: string, text: string) {
 	if (topicId === "p1-business-hours") {
 		return text.replace(/\nFor Reference and enquiries,[\s\S]*?telephone bills\. Etc\.\s*(?=\n\s*\(ii\) Post Offices)/, "\n");
 	}
+	if (topicId === "p1-products-services") {
+		return text.replace(/\nItem Category \| Description \| Rate\n[\s\S]*?Between 301 to 500 gms \| ₹ 25\/-(?=\n\nNote: For registered newspapers)/, "\n\n[[DAK_SOURCE_TABLE:p1-products-services]]");
+	}
 	return text;
 }
 
@@ -155,7 +184,14 @@ export function structureOfficialStudyText(text: string): OfficialStudyBlock[] {
 }
 
 function OfficialStudyText({ text }: { text: string }) {
-	return <div className="mt-3 space-y-3 rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{structureOfficialStudyText(text).map((block, index) => <section key={`${block.heading ?? "official"}-${index}`} className="rounded-lg border border-amber-200/80 bg-white/70 p-3 dark:border-amber-900/60 dark:bg-slate-950/20"><>{block.heading && <h3 className="border-b border-slate-800 pb-1 text-sm font-black leading-5 text-slate-950 dark:border-slate-300 dark:text-slate-100">{block.heading}</h3>}</><div className={`${block.heading ? "mt-2" : ""} space-y-2`}>{block.points.map((point, pointIndex) => <p key={`${index}-${pointIndex}`} className="whitespace-pre-line">{point}</p>)}</div></section>)}</div>;
+	return <div className="mt-3 space-y-3 rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{text.split(/\n\s*\n/).map((raw, index) => {
+		const tableToken = raw.trim().match(/^\[\[DAK_SOURCE_TABLE:([^\]]+)\]\]$/);
+		const table = tableToken ? guideSourceTableForTopic(tableToken[1]) : undefined;
+		if (table) return <GuideSourceTableView key={`source-table-${tableToken![1]}`} table={table} />;
+		const block = structureOfficialStudyText(raw)[0];
+		if (!block) return null;
+		return <section key={`${block.heading ?? "official"}-${index}`} className="rounded-lg border border-amber-200/80 bg-white/70 p-3 dark:border-amber-900/60 dark:bg-slate-950/20"><>{block.heading && <h3 className="border-b border-slate-800 pb-1 text-sm font-black leading-5 text-slate-950 dark:border-slate-300 dark:text-slate-100">{block.heading}</h3>}</><div className={`${block.heading ? "mt-2" : ""} space-y-2`}>{block.points.map((point, pointIndex) => <p key={`${index}-${pointIndex}`} className="whitespace-pre-line">{point}</p>)}</div></section>;
+	})}</div>;
 }
 
 function GuideSourceTableView({ table }: { table: GuideSourceTable }) {
@@ -167,5 +203,5 @@ export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
 		const organisationCharts = topic.id === "p1-organisation" ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
 		const guideSourceTable = guideSourceTableForTopic(topic.id);
 		const displayText = officialSourceTextForDisplay(topic.id, studyMaterial.officialExtract ?? "");
-		return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && <GuideSourceTableView table={guideSourceTable} />}{studyMaterial.officialExtract ? <OfficialStudyText text={displayText} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
+			return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && topic.id !== "p1-products-services" && <GuideSourceTableView table={guideSourceTable} />}{studyMaterial.officialExtract ? <OfficialStudyText text={displayText} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
 }

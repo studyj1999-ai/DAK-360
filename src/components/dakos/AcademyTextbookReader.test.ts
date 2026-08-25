@@ -17,15 +17,16 @@ function visualData(visualData: string) {
 }
 
 const guideSource = readFileSync(new URL("../../../backend-go/internal/academy/paper_i_opening_guide_excerpts.go", import.meta.url), "utf8");
+const currentProductsSource = readFileSync(new URL("../../../backend-go/internal/academy/current_products_services_sources.go", import.meta.url), "utf8");
 
-function goRawConstant(name: string) {
+function goRawConstant(source: string, name: string) {
 	const prefix = `const ${name} = \``;
-	const start = guideSource.indexOf(prefix);
+	const start = source.indexOf(prefix);
 	if (start < 0) throw new Error(`missing ${name}`);
 	const valueStart = start + prefix.length;
-	const end = guideSource.indexOf("`", valueStart);
+	const end = source.indexOf("`", valueStart);
 	if (end < 0) throw new Error(`unterminated ${name}`);
-	return guideSource.slice(valueStart, end);
+	return source.slice(valueStart, end);
 }
 
 function normalizedSourceText(value: string) {
@@ -67,25 +68,30 @@ describe("decodeBlueprint", () => {
 			expect(readerSource).not.toContain('point.replace(/^\\d+\\.\\s*/, "")');
 		});
 
-		it("renders the supplied Organisation and Business Hours schedules as responsive source tables rather than flattened text", () => {
+		it("renders the supplied Organisation, Business Hours and Domestic Tariff schedules as responsive source tables rather than flattened text", () => {
 			const circles = guideSourceTableForTopic("p1-organisation");
 			const businessHours = guideSourceTableForTopic("p1-business-hours");
+			const domesticTariff = guideSourceTableForTopic("p1-products-services");
 
 			expect(circles?.columns).toEqual(["Circle", "Jurisdiction", "Head Quarters"]);
 			expect(circles?.rows).toContainEqual(["16. West Bengal", "West Bengal, Andaman and Nicobar Islands and Sikkim", "Calcutta-700001."]);
 			expect(businessHours?.columns).toEqual(["Business", "Hours"]);
 			expect(businessHours?.rows[0]?.[1]).toBe("During the entire working hour of the office.");
+			expect(domesticTariff?.columns).toEqual(["Item Category", "Description", "Rate"]);
+			expect(domesticTariff?.rows).toContainEqual(["Gyan Post", "Upto 300 grams", "₹ 20/-"]);
 			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
 			expect(readerSource).toContain("GuideSourceTableView");
 			expect(readerSource).toContain("overflow-x-auto");
 		});
 
-		it("replaces each displayed Guide table instead of rendering a second flattened source copy", () => {
+		it("replaces each displayed source table instead of rendering a second flattened source copy", () => {
 			const organisation = `ORGANISATION\n\nCircle                    Jurisdiction                      Head Quarters\n1. Andhra Pradesh            Andhra Pradesh and Yanam          Hyderabad-500001\n16. West Bengal              West Bengal, Andaman and\n                               Nicobar Islands and Sikkim        Calcutta-700001.\n\n       (ii) In each Circle there are a number of Postal Divisions.`;
 			const businessHours = `5.Normal week days.- (i) The business hours are generally as indicated below.\nFor Reference and enquiries, sale of the During the entire working hour of the office.\npostage stamps and stationery and grant of\ncertificate of posting\nFor issue of money orders, sale and payment of For about five hours (One Saturdays for three\ntelephone bills. Etc.\n      (ii) Post Offices in charge of extra-departmental agents are kept open.`;
 
 			const organisationDisplay = officialSourceTextForDisplay("p1-organisation", organisation);
 			const businessHoursDisplay = officialSourceTextForDisplay("p1-business-hours", businessHours);
+			const domesticTariff = `Domestic Tariff\n\nThe following rates of postage shall be chargeable on below mentioned items:\n\nItem Category | Description | Rate\nLetters | Weight not exceeding twenty grams | ₹ 5/-\nBetween 301 to 500 gms | ₹ 25/-\n\nNote: For registered newspapers, packets shall not be delivered at any addressee's residence but shall be given to a recognized agent at the post office.`;
+			const domesticTariffDisplay = officialSourceTextForDisplay("p1-products-services", domesticTariff);
 
 			expect(organisationDisplay).not.toContain("Circle                    Jurisdiction");
 			expect(organisationDisplay).not.toContain("16. West Bengal");
@@ -93,16 +99,23 @@ describe("decodeBlueprint", () => {
 			expect(businessHoursDisplay).not.toContain("For Reference and enquiries");
 			expect(businessHoursDisplay).not.toContain("telephone bills. Etc.");
 			expect(businessHoursDisplay).toContain("(ii) Post Offices in charge");
+			expect(domesticTariffDisplay).not.toContain("Item Category | Description | Rate");
+			expect(domesticTariffDisplay).not.toContain("Between 301 to 500 gms | ₹ 25/-");
+			expect(domesticTariffDisplay).toContain("[[DAK_SOURCE_TABLE:p1-products-services]]");
+			expect(domesticTariffDisplay).toContain("Note: For registered newspapers");
 			expect(officialSourceTextForDisplay("p1-address", "26. Particulars to be furnished.")).toBe("26. Particulars to be furnished.");
 		});
 
 		it("keeps every rendered Guide table cell source-faithful while retaining adjacent official wording exactly once", () => {
-			const organisationSource = goRawConstant("paperIGuideOrganisation");
-			const businessHoursSource = goRawConstant("paperIGuideBusinessHours");
+			const organisationSource = goRawConstant(guideSource, "paperIGuideOrganisation");
+			const businessHoursSource = goRawConstant(guideSource, "paperIGuideBusinessHours");
+			const domesticTariffSource = goRawConstant(currentProductsSource, "currentProductsAndServicesSources");
 			const organisationTable = guideSourceTableForTopic("p1-organisation")!;
 			const businessHoursTable = guideSourceTableForTopic("p1-business-hours")!;
+			const domesticTariffTable = guideSourceTableForTopic("p1-products-services")!;
 			const organisationWords = new Set(sourceWords(organisationSource));
 			const businessHoursWords = new Set(sourceWords(businessHoursSource));
+			const domesticTariffWords = new Set(sourceWords(domesticTariffSource));
 
 			for (const cell of organisationTable.rows.flat()) {
 				for (const word of sourceWords(cell)) expect(organisationWords).toContain(word);
@@ -110,9 +123,13 @@ describe("decodeBlueprint", () => {
 			for (const cell of businessHoursTable.rows.flat()) {
 				for (const word of sourceWords(cell)) expect(businessHoursWords).toContain(word);
 			}
+			for (const cell of [...domesticTariffTable.columns, ...domesticTariffTable.rows.flat()]) {
+				for (const word of sourceWords(cell)) expect(domesticTariffWords).toContain(word);
+			}
 
 			const organisationDisplay = officialSourceTextForDisplay("p1-organisation", organisationSource);
 			const businessHoursDisplay = officialSourceTextForDisplay("p1-business-hours", businessHoursSource);
+			const domesticTariffDisplay = officialSourceTextForDisplay("p1-products-services", domesticTariffSource);
 			expect(organisationDisplay).toContain("For purposes of administration");
 			expect(organisationDisplay).toContain("Note :- The Head of the Army Postal Services");
 			expect(organisationDisplay).toContain("2. Types of Offices");
@@ -121,6 +138,10 @@ describe("decodeBlueprint", () => {
 			expect(businessHoursDisplay).toContain("(ii) Post Offices in charge of extra-departmental agents");
 			expect(businessHoursDisplay).toContain("7. Business done on Sundays and P.O. holidays");
 			expect(businessHoursDisplay).not.toContain("For Reference and enquiries, sale of the During the entire working hour");
+			expect(domesticTariffDisplay).toContain("The following rates of postage shall be chargeable on below mentioned items:");
+			expect(domesticTariffDisplay).toContain("Note: For registered newspapers");
+			expect(domesticTariffDisplay).toContain("Note: The rates for Gyan Post are exclusive of applicable taxes.");
+			expect(domesticTariffDisplay).not.toContain("Item Category | Description | Rate");
 		});
 
 	it("extracts direct official scheme facts into colourful compact-card data", () => {
