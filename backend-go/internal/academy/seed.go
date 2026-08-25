@@ -1197,14 +1197,10 @@ In addition the post offices observe post office holidays on five other days whi
 		},
 		{
 			ID: "material-p1-postage-stamps-v1", TopicID: "p1-postage-stamps",
-			OfficialExtract: `9. Desirability of prepayment of postage – It is the endeavour of the Post Office to forward by the earliest possible mail and effect delivery as expeditiously as possible of all fully prepaid postal articles. Unpaid articles or articles on which the postage is not fully prepaid are not afforded any greater security in transmission over other unregistered mail. On the other hand, such articles are liable to detention for the purpose of taxing the postage due on them.
-
-10. Postage Stamps and Stationery. – (i) Payment of postage is normally to be effected by means of postage stamps issued by the Indian Post Office under the authority of the Govt. of India. The Post Office issues, also, certain items of stationery like envelopes, inland letter cards, postcards with the value of the requisite stamps embossed on them. If the postage required on such embossed postal stationery is more than the value of the stamp printed on the article, the difference can be made good by affixing additional postage stamps of the requisite value.
-
-(iii) Postage charges can, also, be paid by means of a proper impression or impressions of a franking machine or in certain cases in cash as indicated in Clauses 11 and 12 respectively.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 9–10", ExtractPageReference: "Uploaded PDF pages 21–22; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "The syllabus point tests the source’s concepts of prepayment and permitted payment media, not any historic amount. Clause 9 contrasts a fully prepaid article with an unpaid or insufficiently prepaid one. Clause 10 describes ordinary stamps, embossed postal stationery, additional stamps for a difference, franking impressions, and limited cash cases. Treat every present-day rate, fee, eligibility condition, and product availability as a separate current-source question.",
-			ExplanationHinglish: "Yahan exam point amount ya rate nahi hai. Pehle samjho: fully prepaid article ka meaning required postage pehle se complete hona. Embossed stationery par stamp value printed hoti hai; agar required postage usse zyada ho, source ke example mein difference additional stamps se make good kiya jata hai. Franking machine bhi source mein payment medium ke roop mein named hai. Lekin aaj ka rate, current stationery, ya cash facility iss old Guide se confirm nahi hoti.",
+			OfficialExtract:        paperIGuidePaymentPostage,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 9–14", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
+			ExplanationEN:       "",
+			ExplanationHinglish: "",
 			LearningObjective:   "Distinguish prepayment, embossed postal stationery, additional postage stamps, and franking as concepts named in Clauses 9–10 without treating historical conditions as current public-service advice.",
 			KeyDefinitions:      "Fully prepaid postal article: the term used in Clause 9.\nEmbossed postal stationery: stationery with the value of requisite stamps embossed on it, as described in Clause 10.\nFranking machine: named in Clause 10 as a payment medium through a proper impression.",
 			ExampleText:         "Practice distinction: if the question asks how the source says a difference on embossed postal stationery can be made good, answer: by affixing additional postage stamps of the requisite value. Do not insert a current rate.",
@@ -1215,18 +1211,10 @@ In addition the post offices observe post office holidays on five other days whi
 		},
 		{
 			ID: "material-p1-posting-rules-v1", TopicID: "p1-posting-rules",
-			OfficialExtract: `18. Letter Boxes – Letters, postcards, inland letter cards & packets may be posted in the letter-boxes in the post offices / mail offices, installed in public places, in mobile post offices and steamers provided the postage due and late-fee prescribed for the purposes are fully prepaid. Machine franked articles should not be posted in these letter boxes.
-
-19. Posting in Special Letter Boxes – Letter Boxes marked ‘For letters only’ should be used for the posting only of letters and postcards. Similarly, the special letter boxes provided in the cities for posting of Air Mail Articles QMS articles be used only for posting such classes of articles. Other articles if posted in such special letter-boxes, are liable to detention.
-
-21. Articles requiring special treatment. – Letters or other articles intended to be registered or insured, articles intended to be sent as “value-payable”, or with regard to which “certificates of posting” are required, must be presented at the post office at least half an hour before the time fixed for the closing of any particular mail, if it is intended that they should be forwarded by that mail.
-
-22. Desirability of posting early – If articles are posted just at the time the mails are due to be dispatched there is heavy congestion in Post Offices and R.M.S. Offices and there is likelihood of detention and delay. The public are, therefore, advised to post their mails as and when they are ready without waiting for the last clearance of mails.
-
-23. Manner of affixing postage stamps – Stamps affixed to a letter or packet must be completely adherent to the article itself and not to any part of its contents or any separate label or other device tied or attached to the article. The stamps should be affixed to the right hand top corner of the address side.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, selected Clauses 18–23 within the mapped Clauses 15–25", ExtractPageReference: "Uploaded PDF pages 25 onwards; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "This source set separates four exam ideas: use the right posting channel, obey a special letter-box label, present special-treatment articles early enough, and keep a stamp properly fixed on the address side. The early-posting rule explains risk of delay; it does not establish today’s cut-off time or present service conditions.",
-			ExplanationHinglish: "Is chapter mein four cues yaad rakho: correct letter box, special box ka correct use, special-treatment article ko jaldi present karna, aur stamp ko article ke address side par properly affix karna. ‘Posting early’ ka reason congestion aur delay avoid karna hai. Aaj ka actual cut-off time current office notice se hi check hoga.",
+			OfficialExtract:        paperIGuidePackingPosting,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 15–25", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
+			ExplanationEN:       "",
+			ExplanationHinglish: "",
 			LearningObjective:   "Apply the cited posting-channel, early-presentation, and stamp-affixing rules to a syllabus question without inventing current cut-off or fee conditions.",
 			KeyDefinitions:      "Special letter box: a box marked for a limited class such as letters only.\nSpecial-treatment article: the cited registered, insured, value-payable, or certificate-of-posting category.\nAddress side: the side on which Clause 23 directs stamp placement.",
 			ExampleText:         "Practice distinction: the cited rule for a stamp is not merely ‘attach it somewhere’; it must be completely adherent to the article and on the right-hand top corner of the address side.",
@@ -1237,16 +1225,10 @@ In addition the post offices observe post office holidays on five other days whi
 		},
 		{
 			ID: "material-p1-address-v1", TopicID: "p1-address",
-			OfficialExtract: `26. Particulars to be furnished – (1) The prompt delivery of a postal article is greatly facilitated if it is addressed in the correct manner. Delay to correspondence and mistakes in delivery often result from an incorrect or incomplete postal address. The address should, therefore, be complete and definite enough to ensure the easy transmission of the article and its delivery at destination to the addressee without any elaborate enquiry.
-
-The Post town should be noted in block letter and according to the approved spelling in the List of Post Offices. It should, also be underlined. The PIN Code of the post town should be noted below.
-
-It is particularly important to note the District in cases where there is more than one Post town bearing the same name and if PIN is not noted. If the name of the district is the same as that of the Post town, the name of the State should be noted. Indications of route like ‘via’ should not be given.
-
-It is desirable to note the sender’s address preferably in the lower left-hand corner on the address side or failing that on the reverse of the article.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clause 26", ExtractPageReference: "Uploaded PDF page 47 onwards; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "The core exam principle is completeness and certainty of address. The clause links correct addressing with prompt delivery and links incomplete addressing with delay or mistakes. The cited source then emphasises post town, PIN Code, district where names could clash, and a clear sender address. Do not add a made-up mandatory format beyond the cited source.",
-			ExplanationHinglish: "Address question mein main answer ‘complete and definite address’ hai. Source ke hisaab se incomplete address se delay ya wrong delivery ho sakta hai. Post town aur PIN Code important hai; same-name town ka confusion ho to district/state cue helpful hai. Sender address ko bhi clearly note karna chahiye. Jo exact current form ya digital addressing rule ho, woh current source se verify hoga.",
+			OfficialExtract:        paperIGuideMethodsAddress,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 26–31", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
+			ExplanationEN:       "",
+			ExplanationHinglish: "",
 			LearningObjective:   "Identify the elements that make an address complete and definite under Clause 26, and explain why address completeness supports delivery.",
 			KeyDefinitions:      "Post town: the destination post town referenced in the clause.\nPIN Code: noted below the post town in the cited source.\nSender’s address: preferably lower-left on the address side or otherwise reverse, as stated in the clause.",
 			ExampleText:         "Practice distinction: where two towns can share a name and PIN is absent, the clause highlights the District; if district and post town are the same, note the State.",
@@ -1257,16 +1239,10 @@ It is desirable to note the sender’s address preferably in the lower left-hand
 		},
 		{
 			ID: "material-p1-boxes-bags-v1", TopicID: "p1-boxes-bags",
-			OfficialExtract: `55. Post Boxes. – Post Boxes are available on rent at certain Post offices as may be determined in this behalf by the Head of Circle. Only fully prepaid unregistered articles of the letter mail bearing the Post Box No. are delivered through post box.
-
-Registered, insured, V.P. articles as also money orders addressed payable to the particular person or firm in whose name the post box stands registered will be delivered/paid through the postman, so long the person/firm rents the Post Box.
-
-56. Post Bags. – (1) The system of delivery of Postal articles in a bag, which along with a lock and duplicate key is to be supplied by the renter, is available at all delivery post offices, whether post box system is available there or not.
-
-(2) The foregoing provisions relating to the renting of post boxes apply mutatis mutandis to the renting of post bags, except that locked post bags with the postal articles placed inside are handed over to the renter or messenger over the counter on production of the delivery ticket during prescribed window-delivery hours.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 55–56", ExtractPageReference: "Uploaded PDF pages 57 and 62; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "The important distinction is the delivery arrangement. A post box receives the eligible letter-mail articles addressed with its Post Box number. A post bag is a locked bag delivery arrangement and the cited clause links it to a delivery ticket and prescribed window hours. The source itself separates articles delivered through the postman from the basic post-box route.",
-			ExplanationHinglish: "Post Box aur Post Bag ko mix mat karo. Post Box ek designated box delivery arrangement hai; Post Bag locked bag arrangement hai. Source mein eligible post-box letter mail aur postman se delivered registered/insured/V.P. type articles alag dikhaye gaye hain. Post Bag ke liye delivery ticket aur window delivery cue yaad rakho.",
+			OfficialExtract:        paperIGuidePostBoxesBags,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 55–56", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
+			ExplanationEN:       "",
+			ExplanationHinglish: "",
 			LearningObjective:   "Distinguish the basic post-box and post-bag delivery arrangements stated in Clauses 55–56.",
 			KeyDefinitions:      "Post Box: a rented box delivery facility under Clause 55.\nPost Bag: locked-bag delivery arrangement under Clause 56.\nDelivery ticket: the cited token required for stated bag handover.",
 			ExampleText:         "Practice distinction: a question asks which arrangement uses a locked bag supplied by the renter. The cited answer is Post Bag.",
@@ -1277,14 +1253,10 @@ Registered, insured, V.P. articles as also money orders addressed payable to the
 		},
 		{
 			ID: "material-p1-official-articles-v1", TopicID: "p1-official-articles",
-			OfficialExtract: `198. Conditions. – The rates of postage and conditions of transmission by post prescribed for the different classes of non-official postal articles and the rules under which such articles may be registered, insured, or sent value-payable are applicable also to official postal articles of the same classes.
-
-Official postal articles, whether the postage is prepaid or not, must bear the superscription “On India Government service” when posted by Government Officials authorized to use service postage stamps or “On Service” when posted by all others authorized to use service postage stamps. This superscription must be supported by the signature and official designation in the lower left-hand corner of the article of the officer who sends the article, or of the responsible officer assigned dispatch duty.
-
-Service stamps affixed to, impressed or embossed on, or impressions of stamping machine taken on an article which does not bear the prescribed superscription supported by the signature and official designation of the sender will not be recognized by the post office in payment of postage.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section III — Official Postal Articles, Clause 198", ExtractPageReference: "Uploaded PDF page 167 onwards; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "The examined idea is not that every government-related letter automatically becomes official postal mail. Clause 198 ties official treatment to the cited superscription, supporting signature, and official designation. It also says ordinary class conditions generally still apply. Learn the stated marking and support requirement; do not convert it into current dispatch advice.",
-			ExplanationHinglish: "Official postal article ka simple shortcut ‘Government ka letter’ nahi hai. Source mein required marking, signature aur official designation ka support diya gaya hai. ‘On India Government service’ aur ‘On Service’ wording ko exact source rule ke context mein yaad rakho. Current office dispatch procedure alag official source se verify hoga.",
+			OfficialExtract:        paperIGuideOfficialArticles,
+			ExtractSourceReference: "Post Office Guide Part I, Section III — Official Postal Articles, Clauses 198–208", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
+			ExplanationEN:       "",
+			ExplanationHinglish: "",
 			LearningObjective:   "State the cited Clause 198 conditions distinguishing an official postal article from an unmarked ordinary article.",
 			KeyDefinitions:      "Superscription: the cited required service marking.\nOfficial designation: supporting designation in the stated lower-left position.\nService stamp: the stamp type referenced in the clause.",
 			ExampleText:         "Practice distinction: an article with service-stamp treatment but without the cited superscription, signature and designation does not meet the Clause 198 condition described in the extract.",
@@ -1295,12 +1267,10 @@ Service stamps affixed to, impressed or embossed on, or impressions of stamping 
 		},
 		{
 			ID: "material-p1-prohibited-articles-v1", TopicID: "p1-prohibited-articles",
-			OfficialExtract: `209. General Prohibitions. – The transmission by the Inland post of the undermentioned articles is prohibited: anything sent in contravention of any enactment in force; indecent or obscene material; articles bearing indecent, obscene, seditious, scurrilous, threatening or grossly offensive words, marks or design; explosive, inflammable, dangerous, filthy, noxious or deleterious substance; any sharp instrument not properly protected; and any living creature or other thing likely to injure a postal article in transmission, an officer, or the Post Office.
-
-The clause also names lottery-related material calculated to induce participation as prohibited.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section IV — Prohibited Postal Articles, Clause 209", ExtractPageReference: "Uploaded PDF page 169 onwards; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "For this syllabus topic, group the clause into legal contravention, objectionable content, hazardous material, unsafe sharp items, injury risk, and prohibited lottery material. Do not treat this short teaching grouping as a complete current mailing-dangerous-goods list.",
-			ExplanationHinglish: "Yaad karne ka easy way: illegal, obscene/offensive, dangerous, sharp without protection, injury-risk item, aur lottery inducement. Lekin actual parcel acceptability ka live decision is old Guide se nahi—current India Post rules aur office confirmation se hoga.",
+			OfficialExtract:        paperIGuideProhibitedArticles,
+			ExtractSourceReference: "Post Office Guide Part I, Section IV — Prohibited Postal Articles, Clauses 209–214", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
+			ExplanationEN:       "",
+			ExplanationHinglish: "",
 			LearningObjective:   "Recognise the prohibition categories listed in cited Clause 209 while keeping current dangerous-goods decisions outside this historical extract.",
 			KeyDefinitions:      "Prohibited article: article whose inland transmission is prohibited under the cited clause.\nSharp instrument: permitted only where the cited safety condition is met.\nHazardous substance: the cited explosive, inflammable, dangerous, filthy, noxious or deleterious category.",
 			ExampleText:         "Practice distinction: a sharp instrument without proper protection falls within the Clause 209 prohibition described in the extract.",

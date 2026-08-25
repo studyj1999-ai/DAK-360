@@ -1,0 +1,37 @@
+package academy
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestPaperIGuideUnitsUseCompleteOfficialClauseRangesWithoutExplanation(t *testing.T) {
+	materials := map[string]StudyMaterial{}
+	for _, material := range studyMaterials() {
+		materials[material.TopicID] = material
+	}
+
+	expected := map[string][]string{
+		"p1-postage-stamps":      {"9.Desirability of prepayment of postage", "14."},
+		"p1-posting-rules":       {"15. Packing.", "25."},
+		"p1-address":             {"26. Particulars to be furnished", "31."},
+		"p1-boxes-bags":          {"55. Post Boxes.", "56. Post Bags."},
+		"p1-official-articles":   {"198. Conditions.", "207. Articles for persons accompanying High Officers on tour."},
+		"p1-prohibited-articles": {"209. General Prohibitions.", "214."},
+	}
+
+	for topicID, requiredText := range expected {
+		material, ok := materials[topicID]
+		if !ok {
+			t.Fatalf("missing material for %s", topicID)
+		}
+		if material.ExplanationEN != "" || material.ExplanationHinglish != "" {
+			t.Fatalf("expected no assistant explanation for %s", topicID)
+		}
+		for _, text := range requiredText {
+			if !strings.Contains(material.OfficialExtract, text) {
+				t.Fatalf("expected %s to retain official text %q", topicID, text)
+			}
+		}
+	}
+}
