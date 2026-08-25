@@ -26,3 +26,5 @@ On 25 August 2026, the local dashboard showed **Calculators** as its own primary
 The local Citizen menu was also checked on 25 August 2026. It shows a single **Scheme Eligibility Check** entry, no Citizen postage calculator and no separate savings-scheme handoff; its initial DOB screen displays the source-review boundary before any result is calculated.
 
 For the implementation check, a controlled ISO DOB value of `1960-01-01` produced age **66** and the SCSS **Age screen passed** state in the local runtime. This verifies the calculation itself independently of the browser date-picker’s locale-specific text formatting.
+
+The production dashboard was rechecked on 25 August 2026 after the Citizen deployment probe. It presents **Calculators** as a separate primary destination beside **Citizen**, matching the intended single-calculator navigation model before the Citizen detail path is opened.
