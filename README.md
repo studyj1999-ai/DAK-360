@@ -10,7 +10,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED?logo=docker)](https://www.docker.com/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-**Live**: [dak-360.vercel.app](https://dak-os.vercel.app) | **API**: [dak-360-backend.onrender.com](https://dak-360-backend.onrender.com)
+**Live**: [dak-360.vercel.app](https://dak-360.vercel.app) | **API (current working host)**: [dak-os-backend.onrender.com](https://dak-os-backend.onrender.com)
 
 ---
 
@@ -32,7 +32,7 @@ This is **not** an exam website. This is **not** a PDF repository. This is a com
 GitHub (push to main)
     |
     +---> Vercel (auto-deploy) ---> Next.js 16 PWA Frontend
-    |                               dak-os.vercel.app
+    |                               dak-360.vercel.app
     |
     +---> Render (auto-deploy) ---> Go Backend (Docker, ~15MB image)
     |                               dak-os-backend.onrender.com
@@ -136,7 +136,7 @@ Total cost: $0/month (Vercel free + Render free + Supabase free 500MB)
 | GET | `/api/v1/external/ifsc` | Bank branch details by IFSC code | No |
 | GET | `/api/v1/calculators/postage` | India Post postage calculator | No |
 
-All endpoints are accessible from the frontend at `dak-os.vercel.app/api/v1/*` via Vercel rewrites.
+All endpoints are accessible from the frontend at `dak-360.vercel.app/api/v1/*` via Vercel rewrites.
 
 ---
 

@@ -17,7 +17,7 @@
 │   Vercel        │ ─────────────→ │   Render         │ ──────────→  │   Supabase      │
 │   (Frontend)    │   /api/v1/*    │   (Go Backend)   │   6543       │   (PostgreSQL)  │
 │   Next.js 16    │                │   Gin + sqlx     │   SSL        │   + Auth + API  │
-│   dak-os.vercel │                │   .onrender.com  │              │   .supabase.co  │
+│   dak-360.vercel│                │   .onrender.com  │              │   .supabase.co  │
 │   FREE          │                │   FREE           │              │   FREE (500MB)  │
 └─────────────────┘                └──────────────────┘              └─────────────────┘
 ```
@@ -28,7 +28,7 @@
 1. Push code to GitHub (main branch)
        │
        ├──→ Vercel detects push → auto-builds Next.js → deploys frontend
-       │                                          dak-os.vercel.app
+       │                                          dak-360.vercel.app
        │
        └──→ Render detects push → builds Docker → deploys Go backend
                                                 dak-os-backend.onrender.com
@@ -82,7 +82,7 @@ Go to your service → Environment → add the following variables:
 | `APP_ENV` | `production` | |
 | `GIN_MODE` | `release` | Disable debug output |
 | `SERVER_PORT` | `10000` | Render's default port |
-| `CORS_ALLOWED_ORIGINS` | `https://dak-os.vercel.app` | Your Vercel URL |
+| `CORS_ALLOWED_ORIGINS` | `https://dak-360.vercel.app` | Your Vercel URL |
 | `DB_HOST` | `aws-0-ap-southeast-1.pooler.supabase.com` | From Supabase → Settings → Database → Connection Pooler |
 | `DB_PORT` | `6543` | Supabase Connection Pooler port (NOT 5432) |
 | `DB_USER` | `postgres` | |
@@ -183,14 +183,14 @@ curl https://dak-os-backend.onrender.com/api/v1/health
 # Expected: {"status":"healthy","service":"DAK 360 Go Backend",...}
 
 # 2. Frontend loads
-open https://dak-os.vercel.app
+open https://dak-360.vercel.app
 
 # 3. API proxy works (via Vercel)
-curl https://dak-os.vercel.app/api/v1/health
+curl https://dak-360.vercel.app/api/v1/health
 # Should return same as #1
 
 # 4. DAK AI chat works
-curl -X POST https://dak-os.vercel.app/api/v1/chat \
+curl -X POST https://dak-360.vercel.app/api/v1/chat \
   -H "Content-Type: application/json" \
   -d '{"message":"What is PIN code 560001?"}'
 ```

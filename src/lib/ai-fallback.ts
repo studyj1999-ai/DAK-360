@@ -285,7 +285,7 @@ export async function callOpenRouter(
       headers: {
         Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://dak-os.vercel.app",
+        "HTTP-Referer": "https://dak-360.vercel.app",
         "X-Title": "DAK 360",
       },
       body: JSON.stringify({

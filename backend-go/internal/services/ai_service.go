@@ -165,7 +165,7 @@ func (s *AIService) callOpenRouter(messages []ChatMessage, opts *ChatOptions) st
         }
         req.Header.Set("Authorization", "Bearer "+s.cfg.OpenRouterAPIKey)
         req.Header.Set("Content-Type", "application/json")
-        req.Header.Set("HTTP-Referer", "https://dak-os.vercel.app")
+        req.Header.Set("HTTP-Referer", "https://dak-360.vercel.app")
         req.Header.Set("X-Title", "DAK 360")
 
         resp, err := s.client.Do(req)

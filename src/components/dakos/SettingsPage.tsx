@@ -312,12 +312,12 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
             </div>
           </Button>
           <div className="flex gap-2">
-            <a href="https://github.com/studyj1999-ai/dak-os" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/studyj1999-ai/DAK-360" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" size="sm" className="flex-1 h-10">
               <Github className="h-3.5 w-3.5 mr-1.5" /> GitHub Repo
             </Button>
           </a>
-            <a href="https://dak-os.vercel.app" target="_blank" rel="noopener noreferrer">
+            <a href="https://dak-360.vercel.app" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" size="sm" className="flex-1 h-10">
               <ExternalLink className="h-3.5 w-3.5 mr-1.5" /> Live App
             </Button>
