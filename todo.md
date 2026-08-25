@@ -245,4 +245,5 @@
 - [x] Verify the deployed Payment of Postage learner chapter after the final source-only cleanup: the official Clauses 9–14 flow, including Franking Machine, is rendered directly with no assistant explanation, revision, practice, or duplicate panel.
 - [x] Audit the current Office home, Office dashboard and sidebar menu definitions against the supplied mobile references; identify duplicated or conflicting entry points before changing the navigation.
 - [x] Consolidate Office into one mobile-first feature hierarchy with distinct source-governed purposes, removing repeated menu labels and unsupported feature claims.
-- [ ] Implement and test the unified Office home and sidebar behavior on mobile and desktop, then verify the public route before pushing to main.
+- [x] Implement and test the unified Office home and sidebar behavior on mobile and desktop, then verify the public route before pushing to main.
+- [x] Verify the deployed Office route on 25 August 2026: Dashboard Work & Operations opens one Office workspace directly, with Manual & Rule Search, Circulars & Orders, Draft Email & Duty Lists, Office Tools & Calculators, and Operations Overview shown once each.
