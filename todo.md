@@ -237,3 +237,4 @@
 - [ ] Use source-faithful cards, tables, and ordered points to present actual Guide/Manual data attractively, while ensuring each source fact appears once only and no wording is skipped or invented.
 - [x] Remove stale public Academy homepage and dashboard labels that promise visual study maps or practice questions while the current reader is official-source-only.
 - [x] Replace the former Products and Services category summary with a bounded 25 August 2026 first-party India Post source batch for Mails; Banking and Remittances; Insurance; Stamps; and Business, retaining source order, current tariff rows, dates and no assistant explanation.
+- [x] Verify the public Academy learner path on 25 August 2026: Products and Services renders the Domestic Tariff once as a responsive source table, retains the source lead and both following notes, and does not show the flattened table a second time.
