@@ -247,6 +247,18 @@ The first-party **Service Charges / Fees for DigiSmart Savings Account** page pr
 | Payment-limit boundary | The stated ₹10,000 cumulative monthly limit applies **only** to Bill Payments, e-commerce Payments and eligible Post Office Savings Schemes / Services payments. It is not documented as a blanket ceiling for all DigiSmart activity. |
 | Current boundary | Rates, subscription, KYC, upgrade, fee, GST, cashback, payment limit and operational availability may change. The page must be checked directly before a real action. |
 
+## 25 August 2026: Domestic Article and Parcel Tariff Chart Audit
+
+The Academy now keeps the high-value current domestic rates **with the product** instead of leaving rate facts as scattered prose. The bundle uses only readable first-party India Post tables and keeps three separate source boundaries: the basic Domestic Tariff panel, India Post Parcel (Retail), and Speed Post Parcel (Domestic).
+
+| Source-supported chart field | Academy boundary |
+|---|---|
+| Basic letter articles | The Domestic Tariff page lists Letter, Letter Card, Post Card, Book Post, Gyan Post, Literature for the Blind, Periodical Post and Registered Newspaper rows. The compact card presents the direct Letter / Card / Book Post / Gyan Post / Literature for the Blind rates without inventing a common effective date; the page is last reviewed 12 August 2026 but does not state a separate tariff-effective date. |
+| India Post Parcel (Retail) | The official Retail page lists 500 g–5 kg slabs plus each additional 1 kg for Local, Within State, Zone / Metro and Other States. It states GST as applicable and rates effective 01.08.2026 under S.O. 4241(E), Gazette dated 31.07.2026. Article test, packaging, merchandise declaration, inscription and prepayment remain separate booking conditions. |
+| Speed Post Parcel (Retail) | The official page lists its own 500 g–5 kg and additional-kg Local / Within State / Zone-Metro / Other States table. It also states GST as applicable, 01.08.2026 effectiveness and a ₹10 Proof of Delivery charge in addition to Speed Post charges; the Academy does not fold that add-on into the slab tariff. |
+| Speed Post Document distinction | The Premium Services page separately lists ₹19 local and ₹47 across the country for consignments up to 50 g, plus GST as applicable, and a 500 g document maximum. The chart keeps this opening document slab separate from parcel pricing. |
+| Live calculation boundary | A compact chart supports exam revision; an actual counter calculation still requires the direct page for article acceptance, precise zone/locality classification, GST and current service availability. |
+
 ## Mandatory Visuals
 
 The detailed notes will be supported only where diagrams make the operation easier to learn. The current visual inventory must include an **article-selection / booking flow**, an **India Post Parcel flow**, a **stamp-to-prepayment concept map**, a **franking-machine flow with current-versus-historical boundary**, a **savings-scheme decision map**, an **IPPB–POSA relationship map**, and an **insurance / pension document-path map**. Each diagram must be supplied from backend blueprint data, not hardcoded in the reader.

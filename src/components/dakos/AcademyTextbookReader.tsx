@@ -5,6 +5,7 @@ import type { TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
 
 type BlueprintNode = { title: string; note?: string };
 type BlueprintLayer = { label: string; description?: string; nodes: BlueprintNode[] };
+type BlueprintTariffTable = { title: string; columns: string[]; rows: string[][]; note?: string };
 type BlueprintData = {
   eyebrow?: string;
   introduction?: string;
@@ -14,6 +15,7 @@ type BlueprintData = {
 	imageAlt?: string;
 	officialListTitle?: string;
 	officialListItems?: string[];
+  tariffTables?: BlueprintTariffTable[];
   layout?: "tree";
 	layers: BlueprintLayer[];
 };
@@ -41,7 +43,7 @@ function StudySource({ detail }: { detail: TopicDetail }) {
 
 export function decodeBlueprint(visual: TopicVisualBlueprint): BlueprintData {
 	try {
-			const parsed = JSON.parse(visual.visualData) as { eyebrow?: unknown; introduction?: unknown; currentBoundary?: unknown; historicalBoundary?: unknown; imageUrl?: unknown; imageAlt?: unknown; officialListTitle?: unknown; officialListItems?: unknown; layout?: unknown; layers?: unknown };
+		const parsed = JSON.parse(visual.visualData) as { eyebrow?: unknown; introduction?: unknown; currentBoundary?: unknown; historicalBoundary?: unknown; imageUrl?: unknown; imageAlt?: unknown; officialListTitle?: unknown; officialListItems?: unknown; tariffTables?: unknown; layout?: unknown; layers?: unknown };
     const layers = Array.isArray(parsed.layers) ? parsed.layers.flatMap((layer) => {
       if (!layer || typeof layer !== "object") return [];
       const candidate = layer as { label?: unknown; description?: unknown; nodes?: unknown };
@@ -54,9 +56,17 @@ export function decodeBlueprint(visual: TopicVisualBlueprint): BlueprintData {
         }
         return [];
       });
-      return nodes.length ? [{ label: candidate.label, ...(typeof candidate.description === "string" ? { description: candidate.description } : {}), nodes }] : [];
-    }) : [];
-    return {
+			return nodes.length ? [{ label: candidate.label, ...(typeof candidate.description === "string" ? { description: candidate.description } : {}), nodes }] : [];
+		}) : [];
+		const tariffTables = Array.isArray(parsed.tariffTables) ? parsed.tariffTables.flatMap((table) => {
+			if (!table || typeof table !== "object") return [];
+			const candidate = table as { title?: unknown; columns?: unknown; rows?: unknown; note?: unknown };
+			if (typeof candidate.title !== "string" || !Array.isArray(candidate.columns) || !Array.isArray(candidate.rows)) return [];
+			const columns = candidate.columns.filter((column): column is string => typeof column === "string" && column.trim().length > 0);
+			const rows = candidate.rows.flatMap((row): string[][] => Array.isArray(row) && row.length === columns.length && row.every((cell) => typeof cell === "string") ? [row] : []);
+			return columns.length && rows.length ? [{ title: candidate.title, columns, rows, ...(typeof candidate.note === "string" ? { note: candidate.note } : {}) }] : [];
+		}) : [];
+		return {
       ...(typeof parsed.eyebrow === "string" ? { eyebrow: parsed.eyebrow } : {}),
       ...(typeof parsed.introduction === "string" ? { introduction: parsed.introduction } : {}),
 				...(typeof parsed.currentBoundary === "string" ? { currentBoundary: parsed.currentBoundary } : {}),
@@ -65,6 +75,7 @@ export function decodeBlueprint(visual: TopicVisualBlueprint): BlueprintData {
 				...(typeof parsed.imageAlt === "string" ? { imageAlt: parsed.imageAlt } : {}),
 				...(typeof parsed.officialListTitle === "string" ? { officialListTitle: parsed.officialListTitle } : {}),
 				...(Array.isArray(parsed.officialListItems) ? { officialListItems: parsed.officialListItems.filter((item): item is string => typeof item === "string" && item.trim().length > 0) } : {}),
+				...(tariffTables.length ? { tariffTables } : {}),
 				...(parsed.layout === "tree" ? { layout: "tree" as const } : {}),
 			layers,
     };
@@ -86,12 +97,12 @@ function BlueprintDiagram({ visual }: { visual: TopicVisualBlueprint }) {
 		<a href={blueprint.imageUrl} target="_blank" rel="noreferrer" className="block bg-slate-950 p-2.5 dark:bg-black/40 sm:p-4"><div className="max-h-[78svh] overflow-auto rounded-lg border border-slate-600 bg-white shadow-inner"><img src={blueprint.imageUrl} alt={blueprint.imageAlt ?? visual.title} className="h-auto max-w-none bg-white object-contain" style={{ width: nativeImageWidth }} loading="lazy" /></div></a>
 		{visual.sourceBasis && <p className="border-t border-sky-100 px-3 py-2 text-[10px] leading-4 text-muted-foreground dark:border-sky-900/50 sm:px-4">Diagram basis: {visual.sourceBasis}</p>}
 	</section>;
-	  if (!blueprint.layers.length) return null;
+	  if (!blueprint.layers.length && !blueprint.tariffTables?.length) return null;
 
   return <section className="mt-4 overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-indigo-50 shadow-sm dark:border-sky-900/50 dark:from-sky-950/30 dark:via-background dark:to-indigo-950/20 sm:mt-5">
     <div className="border-b border-sky-100 p-3.5 dark:border-sky-900/50 sm:p-4"><div className="flex items-start gap-2.5"><div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-sky-600 text-white shadow-sm"><Sparkles className="h-4 w-4" /></div><div><p className="text-[9px] font-bold uppercase tracking-[0.12em] text-sky-700 dark:text-sky-300">{blueprint.eyebrow ?? "Visual study map"}</p><h2 className="mt-0.5 text-base font-black leading-5 sm:text-lg">{visual.title}</h2><p className="mt-1 text-xs leading-5 text-muted-foreground">{blueprint.introduction ?? "See the relationship first, then read the source-backed chapter note."}</p></div></div></div>
 		{(blueprint.currentBoundary || blueprint.historicalBoundary) && <div className="grid gap-2 border-b border-sky-100 bg-white/70 p-3 text-[11px] leading-4.5 dark:border-sky-900/50 dark:bg-slate-950/20 sm:grid-cols-2 sm:p-4">{blueprint.currentBoundary && <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5 text-emerald-950 dark:border-emerald-900/60 dark:bg-emerald-950/20 dark:text-emerald-100"><p className="font-black uppercase tracking-[0.08em]">Current source boundary</p><p className="mt-1">{blueprint.currentBoundary}</p></div>}{blueprint.historicalBoundary && <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100"><p className="font-black uppercase tracking-[0.08em]">Historical textbook boundary</p><p className="mt-1">{blueprint.historicalBoundary}</p></div>}</div>}
-	    <div className="p-3 sm:p-4"><div className={isTree ? "mx-auto flex max-w-5xl flex-col items-stretch gap-1.5" : "grid gap-2 md:grid-cols-2 xl:grid-cols-3"}>{blueprint.layers.map((layer, index) => <div key={layer.label} className={isTree ? "contents" : ""}><section className={`relative overflow-hidden rounded-xl border border-sky-100 bg-white/80 shadow-sm dark:border-sky-900/50 dark:bg-slate-950/15 ${isTree ? "w-full" : ""}`}><div className="flex items-start gap-2 bg-slate-900 px-2.5 py-2 text-white dark:bg-slate-100 dark:text-slate-900"><span className="grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full bg-white/15 text-[9px] font-black dark:bg-slate-900/10">{index + 1}</span><div><p className="text-[9px] font-black uppercase tracking-[0.08em]">{layer.label}</p>{layer.description && <p className="mt-0.5 text-[9px] font-medium leading-3.5 text-slate-300 dark:text-slate-600">{layer.description}</p>}</div></div><div className={`gap-2 p-2 ${isTree ? "flex flex-wrap justify-center" : "flex flex-col"}`}>{layer.nodes.map((node) => <div key={node.title} className={`rounded-lg border px-2.5 py-2 text-left shadow-sm ${shades[index % shades.length]} ${isTree ? "min-w-42 max-w-sm flex-1" : ""}`}><p className="text-xs font-bold leading-4">{node.title}</p>{node.note && <p className="mt-0.5 text-[10px] font-medium leading-4 opacity-80">{node.note}</p>}</div>)}</div></section>{isTree && index < blueprint.layers.length - 1 && <div aria-hidden className="grid h-5 place-items-center text-base font-black leading-none text-sky-600 dark:text-sky-300">↓</div>}</div>)}</div></div>
+	    <div className="space-y-3 p-3 sm:p-4">{blueprint.tariffTables?.map((table) => <section key={table.title} className="overflow-hidden rounded-xl border border-sky-100 bg-white/85 shadow-sm dark:border-sky-900/50 dark:bg-slate-950/15"><div className="border-b border-sky-100 bg-slate-900 px-3 py-2 text-white dark:border-sky-900/50 dark:bg-slate-100 dark:text-slate-900"><h3 className="text-xs font-black leading-4">{table.title}</h3></div><div className="overflow-x-auto"><table className="w-full min-w-[560px] border-collapse text-left text-[11px] leading-4"><thead className="bg-sky-50 text-sky-950 dark:bg-sky-950/35 dark:text-sky-100"><tr>{table.columns.map((column) => <th key={column} className="border-b border-sky-100 px-2.5 py-2 font-black">{column}</th>)}</tr></thead><tbody>{table.rows.map((row, rowIndex) => <tr key={`${table.title}-${rowIndex}`} className={rowIndex % 2 ? "bg-slate-50/70 dark:bg-slate-950/10" : "bg-white/80 dark:bg-transparent"}>{row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`} className={`border-b border-sky-50 px-2.5 py-2 align-top ${cellIndex === 0 ? "font-bold text-slate-950 dark:text-slate-100" : "font-medium text-slate-700 dark:text-slate-300"}`}>{cell}</td>)}</tr>)}</tbody></table></div>{table.note && <p className="border-t border-sky-100 bg-amber-50/70 px-3 py-2 text-[10px] font-medium leading-4 text-amber-950 dark:border-sky-900/50 dark:bg-amber-950/20 dark:text-amber-100">{table.note}</p>}</section>)}{blueprint.layers.length > 0 && <div className={isTree ? "mx-auto flex max-w-5xl flex-col items-stretch gap-1.5" : "grid gap-2 md:grid-cols-2 xl:grid-cols-3"}>{blueprint.layers.map((layer, index) => <div key={layer.label} className={isTree ? "contents" : ""}><section className={`relative overflow-hidden rounded-xl border border-sky-100 bg-white/80 shadow-sm dark:border-sky-900/50 dark:bg-slate-950/15 ${isTree ? "w-full" : ""}`}><div className="flex items-start gap-2 bg-slate-900 px-2.5 py-2 text-white dark:bg-slate-100 dark:text-slate-900"><span className="grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full bg-white/15 text-[9px] font-black dark:bg-slate-900/10">{index + 1}</span><div><p className="text-[9px] font-black uppercase tracking-[0.08em]">{layer.label}</p>{layer.description && <p className="mt-0.5 text-[9px] font-medium leading-3.5 text-slate-300 dark:text-slate-600">{layer.description}</p>}</div></div><div className={`gap-2 p-2 ${isTree ? "flex flex-wrap justify-center" : "flex flex-col"}`}>{layer.nodes.map((node) => <div key={node.title} className={`rounded-lg border px-2.5 py-2 text-left shadow-sm ${shades[index % shades.length]} ${isTree ? "min-w-42 max-w-sm flex-1" : ""}`}><p className="text-xs font-bold leading-4">{node.title}</p>{node.note && <p className="mt-0.5 text-[10px] font-medium leading-4 opacity-80">{node.note}</p>}</div>)}</div></section>{isTree && index < blueprint.layers.length - 1 && <div aria-hidden className="grid h-5 place-items-center text-base font-black leading-none text-sky-600 dark:text-sky-300">↓</div>}</div>)}</div>}</div>
     {visual.sourceBasis && <p className="border-t border-sky-100 px-3 py-2 text-[10px] leading-4 text-muted-foreground dark:border-sky-900/50 sm:px-4">Diagram basis: {visual.sourceBasis}</p>}
   </section>;
 }

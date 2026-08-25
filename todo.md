@@ -183,3 +183,8 @@
 - [x] Add a source-governed IPPB DigiSmart Savings Account module covering Aadhaar/PAN and 18+ opening conditions, ₹1 lakh balance cap, negative-lien / debit-freeze activation boundary, full-KYC / upgrade timeframe, stated ₹10,000 monthly payment limit, and a compact digital-account lifecycle map.
 - [x] Remove the duplicate Postal Services Board person-name presentation from the Organisation chapter while preserving the canonical official organisation-chart Board list and all non-duplicated Organisation explanations.
 - [x] Set the GitHub repository website and documentation live link to verified `https://dak-360.vercel.app`, update safe frontend-origin references, and retain the working backend URL until the renamed Render hostname is independently live.
+- [x] Add source-dated compact domestic article, Speed Post and India Post Parcel tariff charts with article/weight/distance or zone fields, effective dates, booking boundaries and direct first-party source links.
+- [ ] Add a bounded compact international article and parcel category/tariff chart only where current first-party tables are readable, with destination/category/date boundaries rather than invented universal rates.
+- [ ] Consolidate Products and Services scheme/policy material into small source-dated criteria, rate or premium, benefit, term, and exception cards; avoid adding further deep IPPB service modules.
+- [ ] Add compact source-dated stamps, philately, postage-prepayment and stationery tariff/booking cards where current first-party tables are available.
+- [ ] Keep Business Services at brief first-party online-description level—service purpose plus one key condition only—rather than adding agreement, commercial-model, ACL, or other deep operational detail.

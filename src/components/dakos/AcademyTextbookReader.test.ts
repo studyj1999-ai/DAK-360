@@ -159,7 +159,7 @@ describe("decodeBlueprint", () => {
 		expect(lastMile.layers[3]?.nodes.map((node) => node.title)).toEqual(["Delivery-office induction", "Hub / centre induction"]);
 	});
 
-	it("keeps the richer bounded RMS visual curriculum readable without treating it as a current SOP", () => {
+		it("keeps the richer bounded RMS visual curriculum readable without treating it as a current SOP", () => {
 		const rms = decodeBlueprint(visualData(JSON.stringify({
 			eyebrow: "Historical Manual VII study map · Chapter II and Rule 138",
 			historicalBoundary: "Historical/manual-rule syllabus text, not a current local operating instruction.",
@@ -174,6 +174,23 @@ describe("decodeBlueprint", () => {
 		expect(rms.historicalBoundary).toContain("not a current");
 		expect(rms.layers).toHaveLength(4);
 		expect(rms.layers[1]?.nodes[0]?.title).toBe("In / out trip bundles");
-		expect(rms.layers[3]?.nodes[0]).toEqual({ title: "Use the cited unit and rule" });
+			expect(rms.layers[3]?.nodes[0]).toEqual({ title: "Use the cited unit and rule" });
+		});
+
+		it("decodes compact source-bound tariff tables while rejecting malformed rate rows", () => {
+			const blueprint = decodeBlueprint(visualData(JSON.stringify({
+				currentBoundary: "Rates are source-dated and must be rechecked before booking.",
+				tariffTables: [
+					{ title: "India Post Parcel — Retail", columns: ["Weight", "Local", "Other States"], rows: [["Up to 500 g", "₹28", "₹72"], ["Invalid", "₹0"]], note: "GST applies as stated on the source." },
+				],
+			})));
+
+			expect(blueprint.tariffTables).toEqual([{
+				title: "India Post Parcel — Retail",
+				columns: ["Weight", "Local", "Other States"],
+				rows: [["Up to 500 g", "₹28", "₹72"]],
+				note: "GST applies as stated on the source.",
+			}]);
+			expect(blueprint.currentBoundary).toContain("source-dated");
+		});
 	});
-});
