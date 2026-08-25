@@ -101,7 +101,7 @@ type ApiEnvelope<T> = { status: string; data: T; message?: string };
 
 async function academyRequest<T>(path: string): Promise<T> {
   const controller = new AbortController();
-  const timeout = globalThis.setTimeout(() => controller.abort(), 8_000);
+  const timeout = globalThis.setTimeout(() => controller.abort(), 20_000);
   try {
     const response = await fetch(`/api/v1/academy${path}`, { signal: controller.signal, cache: "no-store" });
     const payload = (await response.json()) as ApiEnvelope<T>;

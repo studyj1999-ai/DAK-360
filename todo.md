@@ -266,3 +266,17 @@
 - [x] Complete direct production checks of the canonical Business product library and the Citizen public-service menu after the 25 August 2026 duplicate-route deployment.
 - [x] Verify the canonical Business product library in production on 25 August 2026: schemes and policies are presented only in the source-review-required Products and Services library reached from Business.
 - [x] Verify the Citizen service guide in production on 25 August 2026: it contains ten non-financial postal services only; Savings Bank, PLI/RPLI and financial complaint categories no longer duplicate Business scheme or policy content.
+- [ ] Audit active Office, Business and Citizen routes, component capabilities and source boundaries before the requested redesign.
+- [ ] Reduce Office to Rule Search and enhanced Circular Intelligence; remove Knowledge Search, Knowledge Graph, Office Tools and Analytics entry paths.
+- [ ] Retain and improve Business Customer Advisor, Products & Services, Claim Intelligence and the separate Calculator workspace without creating duplicate scheme or policy screens.
+- [ ] Select and retain only the most useful source-governed Citizen public-service journeys; remove the rest after route and source review.
+- [ ] Add tests, verify mobile and public navigation, and push the consolidated Office, Business and Citizen feature map.
+- [ ] Audit and correct verified DOB thresholds, date calculations, identity-document wording, source dates, scheme labels and card display defects in the retained Business and Citizen features.
+- [ ] Add deterministic regression coverage for corrected DOB boundaries, source-date labels, document wording and compact responsive card rendering before the feature-by-feature review.
+- [ ] Complete local visual checks of Office Rule Search and Circular Intelligence, Business Advisor, Products and Services and Claim Procedure Guide, plus the four retained Citizen journeys, before release validation.
+- [ ] Inventory all active Office, Business and Citizen frontend-owned data modules, inline records and their consuming routes; classify each item as retained, duplicate, unsupported, historical-only or current-source-bound before backend migration.
+- [ ] Define backend-owned Go/PostgreSQL record contracts and read endpoints for the retained Office rule references, circular source-status records, Business advisor routes, product-source sections, claim-source guides and Citizen public-service journeys.
+- [ ] Migrate only approved retained content to backend ownership with source/provenance and verification boundaries; remove active frontend data ownership only after its backend replacement and tests are verified.
+- [ ] Preserve the compact mobile-first card presentation and convert retained journeys into focused click-through readers, so a user opens only the requested feature rather than a crowded menu or duplicate scheme screen.
+- [ ] Remove unwanted active Office, Business and Citizen features after migration review; keep one canonical location for each retained scheme, policy, calculator, claim guide and public-service journey.
+- [ ] Execute the remaining retained-feature audit, source-safe UI fixes, test/build checks and release steps in parallel where independent; do not mark any feature complete without passing its relevant validation gate.

@@ -3,26 +3,19 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-	Briefcase, Search, FileStack, Mail,
-	BarChart3, ChevronRight, ArrowLeft, BookOpen,
+		Briefcase, Search, FileStack, ChevronRight, ArrowLeft,
 } from "lucide-react";
-import KnowledgeEngine from "./KnowledgeEngine";
 import CircularIntelligence from "./CircularIntelligence";
-import AnalyticsEngine from "./AnalyticsEngine";
-import OfficeGenerator from "./OfficeGenerator";
+import RuleSearch from "./RuleSearch";
 
-type Feature = "home" | "knowledge" | "circulars" | "generator" | "analytics";
-
-interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
+type Feature = "home" | "rules" | "circulars";
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-	{ id: "knowledge", label: "Manual & Rule Search", desc: "Search available manuals and rule records", icon: Search, gradient: "from-blue-500 to-cyan-500" },
-	{ id: "circulars", label: "Circulars & Orders", desc: "Browse published circulars and departmental orders", icon: FileStack, gradient: "from-indigo-500 to-blue-500" },
-	{ id: "generator", label: "Draft Email & Duty Lists", desc: "One workspace for official email drafts and duty rosters", icon: Mail, gradient: "from-cyan-600 to-blue-600" },
-	{ id: "analytics", label: "Operations Overview", desc: "View available operational indicators", icon: BarChart3, gradient: "from-blue-700 to-indigo-700" },
+		{ id: "rules", label: "Rule Search", desc: "Find an indexed rule number, title or text", icon: Search, gradient: "from-blue-500 to-cyan-500" },
+		{ id: "circulars", label: "Circular Intelligence", desc: "Review compact circular references and source status", icon: FileStack, gradient: "from-indigo-500 to-blue-500" },
 ];
 
-export default function OfficeWorkspace({ role, onXpEarn }: Props) {
+export default function OfficeWorkspace() {
   const [feature, setFeature] = useState<Feature>("home");
 
   if (feature === "home") {
@@ -78,10 +71,8 @@ export default function OfficeWorkspace({ role, onXpEarn }: Props) {
 
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-				{feature === "knowledge" && <KnowledgeEngine onXpEarn={onXpEarn} />}
-				{feature === "circulars" && <CircularIntelligence onXpEarn={onXpEarn} />}
-				{feature === "generator" && <OfficeGenerator />}
-          {feature === "analytics" && <AnalyticsEngine role={role as any} />}
+					{feature === "rules" && <RuleSearch />}
+					{feature === "circulars" && <CircularIntelligence />}
         </motion.div>
       </AnimatePresence>
     </div>

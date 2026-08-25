@@ -11,13 +11,15 @@ describe("calculator consolidation and compact cards", () => {
 		expect(page).not.toContain('setActiveSection("financial")');
 		expect(office).not.toContain("CalculatorsHub");
 		expect(office).not.toContain("Office Tools & Calculators");
-		expect(business).toContain('onNavigateCalculators={() => onNavigate("calculators")}');
+		expect(business).not.toContain("CalculatorsHub");
+		expect(business).not.toContain("onNavigateCalculators");
 	});
 
-	it("uses compact product cards instead of oversized scheme cards", () => {
+	it("keeps the global Calculator workspace source-safe while financial formulas await backend verification", () => {
 		const hub = readFileSync(new URL("./ProductsServicesHub.tsx", import.meta.url), "utf8");
-		expect(hub).toContain("grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2");
-		expect(hub).toContain("p-3 h-full min-h-0 rounded-lg");
-		expect(hub).not.toContain("className=\"p-4 h-full dak-card-hover cursor-pointer\"");
+		const calculators = readFileSync(new URL("./CalculatorsHub.tsx", import.meta.url), "utf8");
+		expect(hub).toContain("grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2");
+		for (const required of ["ONE GLOBAL WORKSPACE", "Source validation in progress", "formula, rate, date, term and eligibility condition"]) expect(calculators).toContain(required);
+		for (const stale of ["productsData", "pliRateTable", "FY26 rates", "Estimated Maturity", "annualPremium"]) expect(calculators).not.toContain(stale);
 	});
 });

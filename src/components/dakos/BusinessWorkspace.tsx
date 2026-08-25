@@ -3,20 +3,22 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-	Users, Package, FileText,
-	ChevronRight, ArrowLeft,
+		Users, Package, FileText, MessageSquareText, ShieldCheck,
+		ChevronRight, ArrowLeft,
 } from "lucide-react";
 import ProductsServicesHub from "./ProductsServicesHub";
+import BusinessCustomerAdvisor from "./BusinessCustomerAdvisor";
+import BusinessClaimGuide from "./BusinessClaimGuide";
 
-type Feature = "home" | "products";
-
-interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; onNavigate: (section: "calculators") => void; }
+type Feature = "home" | "advisor" | "products" | "claims";
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-	{ id: "products", label: "Products & Services", desc: "Browse postal, banking and insurance records with their shown source references", icon: Package, gradient: "from-teal-500 to-cyan-500" },
+	{ id: "advisor", label: "Customer Advisor", desc: "Route a customer need to the correct verified source", icon: MessageSquareText, gradient: "from-emerald-500 to-teal-500" },
+	{ id: "products", label: "Products & Services", desc: "Current source-governed postal, banking and insurance records", icon: Package, gradient: "from-teal-500 to-cyan-500" },
+	{ id: "claims", label: "Claim Procedure Guide", desc: "Start from the applicable official claim or grievance source", icon: ShieldCheck, gradient: "from-cyan-600 to-blue-600" },
 ];
 
-export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props) {
+export default function BusinessWorkspace() {
   const [feature, setFeature] = useState<Feature>("home");
 
   if (feature === "home") {
@@ -74,7 +76,9 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props)
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-				{feature === "products" && <ProductsServicesHub onNavigateCalculators={() => onNavigate("calculators")} />}
+				{feature === "advisor" && <BusinessCustomerAdvisor />}
+				{feature === "products" && <ProductsServicesHub />}
+				{feature === "claims" && <BusinessClaimGuide />}
         </motion.div>
       </AnimatePresence>
     </div>

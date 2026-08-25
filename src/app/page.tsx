@@ -30,11 +30,7 @@ import {
 
 import DashboardHome from "@/components/dakos/DashboardHome";
 import DakAssistant from "@/components/dakos/DakAssistant";
-import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
-import CircularIntelligence from "@/components/dakos/CircularIntelligence";
-import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
 import CalculatorsHub from "@/components/dakos/CalculatorsHub";
-import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
 import AdminControlCenter from "@/components/dakos/AdminControlCenter";
 import SettingsPage from "@/components/dakos/SettingsPage";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
@@ -50,8 +46,7 @@ import BoutiqueLanding from "@/components/dakos/BoutiqueLanding";
 import DakOSLanding from "@/components/dakos/DakOSLanding";
 
 export type SectionId =
-  | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
-  | "circulars" | "analytics" | "graph" | "calculators"
+  | "dashboard" | "assistant" | "exam" | "learning" | "calculators"
   | "calendar"
   | "settings" | "github" | "admin"
   | "academy" | "office" | "business" | "citizen" | "developer"
@@ -129,7 +124,7 @@ export default function Home() {
 
   const navigateTo = (section: SectionId) => {
     const resolvedSection = section === "exam" || section === "learning" ? "academy" : section;
-    // Allow hidden sections (knowledge, learning, graph, calculators, financial, claims, calendar, analytics, github, admin)
+    // Allow retained hidden sections (learning, calculators, calendar, github and admin)
     // to be navigated via dashboard quick links even though they're not in the sidebar
     const navItem = NAV_ITEMS.find((n) => n.id === resolvedSection);
     if (navItem && !navItem.roles.includes(role)) {
@@ -148,14 +143,10 @@ export default function Home() {
 
   // Friendly title for hidden sections (not in sidebar but accessible via dashboard)
   const HIDDEN_TITLES: Partial<Record<SectionId, string>> = {
-    knowledge: "Knowledge Engine",
-    graph: "Knowledge Graph",
     calculators: "Calculators",
     calendar: "Postal Calendar",
-    analytics: "Analytics",
     github: "Push to GitHub",
     admin: "Admin Control",
-    circulars: "Circular Intelligence",
     developer: "Developer Console",
     calculus: "Calculus Lab",
     boutique: "Boutique India Post",
@@ -329,16 +320,12 @@ export default function Home() {
                 />
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
-				{activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} />}
-				{activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={(section) => navigateTo(section)} />}
-              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
+					{activeSection === "office" && <OfficeWorkspace />}
+						{activeSection === "business" && <BusinessWorkspace />}
+              {activeSection === "citizen" && <CitizenWorkspace />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
-              {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
-              {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
-              {activeSection === "analytics" && <AnalyticsEngine role={role} />}
               {activeSection === "calculators" && <CalculatorsHub />}
-              {activeSection === "graph" && <KnowledgeGraphExplorer />}
               {activeSection === "settings" && <SettingsPage onNavigate={navigateTo} />}
               {activeSection === "github" && <GitHubPushPage />}
               {activeSection === "admin" && <AdminControlCenter />}
@@ -410,7 +397,7 @@ export default function Home() {
                       }`}
                       onClick={() => {
                         setNotifOpen(false);
-                        navigateTo("circulars");
+                        navigateTo("office");
                       }}
                     >
                       <div className="flex items-start gap-2">
@@ -440,7 +427,7 @@ export default function Home() {
                 <button
                   onClick={() => {
                     setNotifOpen(false);
-                    navigateTo("circulars");
+                    navigateTo("office");
                   }}
                   className="text-[11px] text-primary hover:underline font-medium"
                 >

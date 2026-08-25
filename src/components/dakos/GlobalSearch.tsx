@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, X, BookOpen, Trophy, Database, Package, HelpCircle, ArrowRight } from "lucide-react";
+import { Search, X, Database, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
 interface SearchResult {
-  type: "chapter" | "pyq" | "knowledge" | "product" | "faq";
+  type: "knowledge";
   title: string;
   description: string;
   source: string;
@@ -52,47 +52,7 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
     setLoading(true);
     const allResults: SearchResult[] = [];
 
-    // 1. Search academy chapters (client-side)
-    try {
-      const { academyChapters } = await import("@/data/academyChapters");
-      academyChapters.forEach((c) => {
-        if (
-          c.syllabusTopic.toLowerCase().includes(q.toLowerCase()) ||
-          c.beginnerExplanation.toLowerCase().includes(q.toLowerCase()) ||
-          c.detailedExplanation.toLowerCase().includes(q.toLowerCase())
-        ) {
-          allResults.push({
-            type: "chapter",
-            title: c.syllabusTopic,
-            description: c.beginnerExplanation.slice(0, 100) + "...",
-            source: `Academy · Chapter ${c.chapterNumber}`,
-            action: () => { onNavigate("academy"); onClose(); },
-          });
-        }
-      });
-    } catch {}
-
-    // 2. Search PYQs (client-side)
-    try {
-      const { pyqBank } = await import("@/data/examTutorData");
-      pyqBank.forEach((p) => {
-        if (
-          p.question.toLowerCase().includes(q.toLowerCase()) ||
-          p.topic.toLowerCase().includes(q.toLowerCase()) ||
-          p.source.toLowerCase().includes(q.toLowerCase())
-        ) {
-          allResults.push({
-            type: "pyq",
-            title: p.question,
-            description: `${p.circle} ${p.year} · ${p.topic} · Answer: ${p.correctAnswer}`,
-            source: `PYQ · ${p.id}`,
-            action: () => { onNavigate("academy"); onClose(); },
-          });
-        }
-      });
-    } catch {}
-
-    // 3. Search knowledge layer (server-side)
+    // Search the backend-owned source-governed record layer only.
     try {
       const res = await fetch("/api/knowledge/query", {
         method: "POST",
@@ -100,93 +60,23 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
         body: JSON.stringify({ query: q, maxResults: 5 }),
       });
       const data = await res.json();
-      if (data.status === "success" && data.data) {
+      if (res.ok && data.status === "success" && data.data) {
         data.data.forEach((r: any) => {
           allResults.push({
             type: "knowledge",
             title: r.text.slice(0, 80) + "...",
             description: r.text.slice(80, 200) + "...",
-            source: `Knowledge · ${r.category}/${r.filename}`,
+            source: `Source record · ${r.category}/${r.filename}`,
             action: () => { onNavigate("office"); onClose(); },
           });
         });
       }
-    } catch {}
-
-    // 4. Search products (client-side)
-    try {
-      const { products } = await import("@/data/productsData");
-      products.forEach((p) => {
-        if (
-          p.name.toLowerCase().includes(q.toLowerCase()) ||
-          p.tagline.toLowerCase().includes(q.toLowerCase())
-        ) {
-          allResults.push({
-            type: "product",
-            title: p.name,
-            description: p.tagline,
-            source: `Product · ${p.fullName}`,
-            action: () => { onNavigate("business"); onClose(); },
-          });
-        }
-      });
-    } catch {}
-
-    // 5. Search FAQs (static)
-    const faqs = [
-      { q: "What is the maximum weight of a letter?", a: "A letter can weigh up to 2 kg." },
-      { q: "Where should I affix postage stamps?", a: "Right-hand top corner of the address side." },
-      { q: "How long does Speed Post take?", a: "24-72 hours for domestic delivery." },
-      { q: "What savings schemes does India Post offer?", a: "9 schemes: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF." },
-      { q: "How do I open Sukanya Samriddhi account?", a: "Visit post office with child's birth certificate + parent's Aadhaar/PAN." },
-    ];
-    faqs.forEach((f) => {
-      if (f.q.toLowerCase().includes(q.toLowerCase()) || f.a.toLowerCase().includes(q.toLowerCase())) {
-        allResults.push({
-          type: "faq",
-          title: f.q,
-          description: f.a,
-          source: "FAQ · Citizen Mode",
-          action: () => { onNavigate("citizen"); onClose(); },
-        });
-      }
-    });
-
-    // 6. Static feature entries — Calculus Lab + Boutique Experience
-    const staticFeatures = [
-      {
-        title: "Calculus Lab",
-        keywords: "calculus derivative integral limit riemann tangent epsilon delta math visualization",
-        description: "Visualize derivatives, integrals, and limits with KaTeX-rendered formulas on graph paper.",
-        source: "Feature · Academy",
-        section: "calculus",
-      },
-      {
-        title: "Boutique India Post",
-        keywords: "boutique calm sanctuary yoga postal speed post registered parcel savings philately landing",
-        description: "A calmer way to send — India Post reimagined as a sanctuary. Slow, deliberate, considered.",
-        source: "Feature · Citizen",
-        section: "boutique",
-      },
-    ];
-    staticFeatures.forEach((f) => {
-      if (
-        f.title.toLowerCase().includes(q.toLowerCase()) ||
-        f.keywords.toLowerCase().includes(q.toLowerCase()) ||
-        f.description.toLowerCase().includes(q.toLowerCase())
-      ) {
-        allResults.push({
-          type: "chapter",
-          title: f.title,
-          description: f.description,
-          source: f.source,
-          action: () => { onNavigate(f.section); onClose(); },
-        });
-      }
-    });
-
-    setResults(allResults.slice(0, 20));
-    setLoading(false);
+    } catch {
+      // An unavailable source layer has no client-side fallback.
+    } finally {
+      setResults(allResults.slice(0, 20));
+      setLoading(false);
+    }
   }, [onNavigate, onClose]);
 
   useEffect(() => {
@@ -194,21 +84,8 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
     return () => clearTimeout(debounce);
   }, [query, search]);
 
-  const typeIcons = {
-    chapter: BookOpen,
-    pyq: Trophy,
-    knowledge: Database,
-    product: Package,
-    faq: HelpCircle,
-  };
-
-  const typeColors = {
-    chapter: "text-orange-600",
-    pyq: "text-amber-600",
-    knowledge: "text-blue-600",
-    product: "text-emerald-600",
-    faq: "text-purple-600",
-  };
+  const typeIcons = { knowledge: Database };
+  const typeColors = { knowledge: "text-blue-600" };
 
   return (
     <AnimatePresence>
@@ -234,7 +111,7 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search academy, PYQs, manuals, products, FAQs..."
+                placeholder="Search source-governed records..."
                 className="border-0 focus-visible:ring-0 text-sm"
               />
               <Badge variant="outline" className="text-[9px] py-0 flex-shrink-0">ESC</Badge>
@@ -250,7 +127,7 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
               )}
               {!loading && query.length < 2 && (
                 <div className="p-8 text-center text-xs text-muted-foreground">
-                  Type at least 2 characters to search across all DAK 360 content
+                  Type at least 2 characters to search backend-owned source records
                 </div>
               )}
               {!loading && query.length >= 2 && results.length === 0 && (

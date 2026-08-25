@@ -20,4 +20,10 @@ describe("Citizen navigation and DOB eligibility", () => {
 		expect(source).toContain("not a final opening decision or a financial recommendation");
 		expect(source).toContain("Source review date: 25 August 2026");
 	});
+
+	it("keeps only four focused public journeys and avoids unsupported local service, count and weather claims", () => {
+		for (const required of ["Track Article", "Scheme Eligibility Check", "Find Post Office", "Complaints", "DAK 360 does not retrieve or store tracking events", "DAK 360 does not collect grievance details"]) expect(source).toContain(required);
+		for (const removed of ["Search 1.55 lakh", "Current Weather", "OpenStreetMap", "function ServiceGuide", "function FaqCenter", "24-72 hours", "9-digit RN"]) expect(source).not.toContain(removed);
+		expect((source.match(/id: "(track|eligibility|find|complaints)"/g) ?? []).length).toBe(4);
+	});
 });

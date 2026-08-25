@@ -33,8 +33,7 @@ import { Badge } from "@/components/ui/badge";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
 type SectionId =
-  | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
-  | "circulars" | "analytics" | "calculators" | "graph"
+  | "dashboard" | "assistant" | "exam" | "learning" | "calculators"
   | "calendar" | "settings" | "github" | "admin"
   | "academy" | "office" | "business" | "citizen" | "developer"
   | "calculus" | "boutique";

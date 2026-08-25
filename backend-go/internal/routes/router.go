@@ -10,6 +10,7 @@ import (
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/database"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/handlers"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/middleware"
+	"github.com/studyj1999-ai/dak-os/backend-go/internal/office"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jmoiron/sqlx"
@@ -92,6 +93,14 @@ func SetupRouter(
 			academy.POST("/mock-test/submit", academyHandler.PracticeUnavailable)
 			academy.GET("/search", academyHandler.Search)
 			academy.GET("/brain/stats", academyHandler.Stats)
+		}
+
+		// Office — backend-owned reference metadata. Original source attachment is required before use.
+		officeHandler := office.NewHandler()
+		office := v1.Group("/office")
+		{
+			office.GET("/rules", officeHandler.ListRuleReferences)
+			office.GET("/circulars", officeHandler.ListCircularReferences)
 		}
 
 		// External APIs (all free, no API keys required — public access)

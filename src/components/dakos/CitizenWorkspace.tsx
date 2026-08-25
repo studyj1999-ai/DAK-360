@@ -2,116 +2,57 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Globe, Search, MapPin, Package, PiggyBank,
-  HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2,
-} from "lucide-react";
+import { Globe, Search, MapPin, PiggyBank, HelpCircle, ChevronRight, ArrowLeft, ExternalLink, Loader2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ageOnDate } from "@/lib/citizen-eligibility";
-type CitizenFeature = "home" | "track" | "find" | "services" | "eligibility" | "complaints" | "faq" | "help";
 
-interface Props { onNavigate?: (s: any) => void; }
+type CitizenFeature = "home" | "track" | "find" | "eligibility" | "complaints";
 
 const FEATURES = [
-  { id: "track" as CitizenFeature, label: "Track Article", desc: "Track Speed Post, registered post, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
+  { id: "track" as CitizenFeature, label: "Track Article", desc: "Open the official India Post tracking journey", icon: Search, gradient: "from-purple-500 to-pink-500" },
   { id: "eligibility" as CitizenFeature, label: "Scheme Eligibility Check", desc: "DOB screen for SCSS and Sukanya conditions", icon: PiggyBank, gradient: "from-violet-500 to-fuchsia-500" },
-  { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search 1.55 lakh post offices by PIN code", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
-  { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 citizen-facing postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
-  { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions about postal services answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
-  { id: "complaints" as CitizenFeature, label: "Complaints", desc: "Register complaints via CPGRAMS portal", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
+  { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search by PIN code or post-office name", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
+  { id: "complaints" as CitizenFeature, label: "Complaints", desc: "Open the official CPGRAMS grievance portal", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
 ];
 
-export default function CitizenWorkspace({ onNavigate }: Props) {
+export default function CitizenWorkspace() {
   const [feature, setFeature] = useState<CitizenFeature>("home");
 
   if (feature === "home") {
     return (
       <div className="space-y-3">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-md dak-glow">
-            <Globe className="h-5 w-5 text-white" />
-          </div>
-          <div>
-            <h1 className="text-base font-bold">Citizen</h1>
-            <p className="text-[11px] text-muted-foreground">Select a service to continue</p>
-          </div>
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-md dak-glow"><Globe className="h-5 w-5 text-white" /></div>
+          <div><h1 className="text-base font-bold">Citizen</h1><p className="text-[11px] text-muted-foreground">Select a public-service journey to continue</p></div>
         </div>
-
         <div className="dak-stagger space-y-1.5">
-          {FEATURES.map((f) => {
-            const Icon = f.icon;
-            return (
-              <button key={f.id} onClick={() => setFeature(f.id)}
-                className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left">
-                <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${f.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                  <Icon className="h-4 w-4 text-white" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-sm">{f.label}</div>
-                  <div className="text-[11px] text-muted-foreground line-clamp-1">{f.desc}</div>
-                </div>
-                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-              </button>
-            );
+          {FEATURES.map((item) => {
+            const Icon = item.icon;
+            return <button key={item.id} onClick={() => setFeature(item.id)} className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left"><div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${item.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}><Icon className="h-4 w-4 text-white" /></div><div className="flex-1 min-w-0"><div className="font-semibold text-sm">{item.label}</div><div className="text-[11px] text-muted-foreground line-clamp-1">{item.desc}</div></div><ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" /></button>;
           })}
-
-          {/* Citizen Help → navigates to DAK AI */}
-          {onNavigate && (
-            <button onClick={() => onNavigate("assistant")}
-              className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/5 to-transparent transition-all text-left">
-              <div className="h-9 w-9 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
-                <Headphones className="h-4 w-4 text-white" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm">Ask DAK AI</div>
-                <div className="text-[11px] text-muted-foreground line-clamp-1">Get instant help with any postal question</div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-primary group-hover:translate-x-0.5 transition-all" />
-            </button>
-          )}
         </div>
       </div>
     );
   }
 
-  const currentFeature = FEATURES.find(f => f.id === feature);
+  const currentFeature = FEATURES.find((item) => item.id === feature);
   const Icon = currentFeature?.icon;
-
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-2">
-        <button onClick={() => setFeature("home")}
-          className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted/50">
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
-        </button>
-        {Icon && (
-          <div className={`h-6 w-6 rounded bg-gradient-to-br ${currentFeature?.gradient} flex items-center justify-center`}>
-            <Icon className="h-3 w-3 text-white" />
-          </div>
-        )}
-        <span className="text-sm font-bold">{currentFeature?.label}</span>
-      </div>
-
-      <AnimatePresence mode="wait">
-        <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-          {feature === "track" && <TrackArticle />}
-          {feature === "find" && <FindPostOffice />}
-          {feature === "services" && <ServiceGuide />}
-				{feature === "eligibility" && <SchemeEligibilityCheck />}
-          {feature === "complaints" && <ComplaintAssistant />}
-          {feature === "faq" && <FaqCenter />}
-        </motion.div>
-      </AnimatePresence>
+      <div className="flex items-center gap-2"><button onClick={() => setFeature("home")} className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted/50"><ArrowLeft className="h-3.5 w-3.5" /> Back</button>{Icon && <div className={`h-6 w-6 rounded bg-gradient-to-br ${currentFeature?.gradient} flex items-center justify-center`}><Icon className="h-3 w-3 text-white" /></div>}<span className="text-sm font-bold">{currentFeature?.label}</span></div>
+      <AnimatePresence mode="wait"><motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
+        {feature === "track" && <TrackArticle />}
+        {feature === "find" && <FindPostOffice />}
+        {feature === "eligibility" && <SchemeEligibilityCheck />}
+        {feature === "complaints" && <ComplaintPortal />}
+      </motion.div></AnimatePresence>
     </div>
   );
 }
 
-// ============================================================================
-// DOB-BASED SCHEME ELIGIBILITY SCREEN
-// ============================================================================
 const SAVINGS_SOURCE_URL = "https://www.indiapost.gov.in/banking-services/savings";
 const NSI_OVERVIEW_URL = "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=27";
 const SCSS_RULES_URL = "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=168";
@@ -119,459 +60,43 @@ const SCSS_RULES_URL = "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=168"
 function SchemeEligibilityCheck() {
   const [dob, setDob] = useState("");
   const age = ageOnDate(dob);
-
-  return (
-    <div className="space-y-2.5">
-      <Card className="p-3">
-        <div className="flex items-start gap-2">
-          <PiggyBank className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-          <div>
-            <h3 className="font-bold text-sm">Scheme Eligibility Check</h3>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Enter a date of birth to screen official age conditions. This is not a final opening decision or a financial recommendation.</p>
-          </div>
-        </div>
-        <label className="block mt-3 text-[10px] uppercase tracking-wide text-muted-foreground font-semibold" htmlFor="scheme-dob">Date of birth</label>
-        <Input id="scheme-dob" className="mt-1 h-9 text-sm" type="date" max={new Date().toISOString().slice(0, 10)} value={dob} onChange={(event) => setDob(event.target.value)} />
-      </Card>
-			{age !== null && (
-				<div className="grid gap-2 md:grid-cols-2">
-					<EligibilityCard title="Senior Citizens’ Savings Scheme" sourceLabel="SCSS Rules" sourceUrl={SCSS_RULES_URL} tone={age >= 60 ? "pass" : age >= 50 ? "conditional" : "review"}>
-						{age >= 60 ? "Age screen passed: the official rule permits an individual who has attained age 60 on the account-opening date." : age >= 55 ? "Conditional: ages 55–59 require the official retirement, timing and evidence conditions; Defence personnel conditions are separate." : age >= 50 ? "Conditional: this age range may apply only to retired Defence Services personnel, subject to the official conditions and evidence." : "Age screen not met for the standard or stated conditional SCSS categories."}
-					</EligibilityCard>
-					<EligibilityCard title="Sukanya Samriddhi Account" sourceLabel="National Savings overview" sourceUrl={NSI_OVERVIEW_URL} tone={age < 10 ? "conditional" : "review"}>
-						{age < 10 ? "Age condition is within the official under-10 limit only if this DOB is for a girl child and a qualifying guardian opens the account." : "The official age condition is not met because the girl child must be under 10 at account opening."}
-					</EligibilityCard>
-					<EligibilityCard title="Other small-savings routes" sourceLabel="India Post Saving Schemes" sourceUrl={SAVINGS_SOURCE_URL} tone="review">
-						{age < 18 ? "Minor-account and guardian conditions must be verified for the specific product. DOB alone cannot determine account-opening eligibility." : "SB, RD, TD, MIS, NSC, KVP and PPF require the specific current scheme rules and account-holder conditions; DOB alone is not a final eligibility test."}
-					</EligibilityCard>
-					<EligibilityCard title="Postal Life Insurance" sourceLabel="India Post PLI" sourceUrl="https://www.indiapost.gov.in/insurance-services/pli" tone="review">
-						The retrieved current PLI source does not state a DOB-only entry criterion. Verify the covered employment category, applicable plan and current official source before proceeding.
-					</EligibilityCard>
-				</div>
-			)}
-
-			<div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 text-[10px] leading-relaxed text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/20 dark:text-amber-100">
-				Source review date: 25 August 2026. Rates, eligibility, documents and account-opening terms may change. Open the linked official page and confirm the current first-party rule before opening an account or policy.
-			</div>
-    </div>
-  );
+  return <div className="space-y-2.5">
+    <Card className="p-3"><div className="flex items-start gap-2"><PiggyBank className="h-4 w-4 mt-0.5 text-primary shrink-0" /><div><h3 className="font-bold text-sm">Scheme Eligibility Check</h3><p className="text-[11px] text-muted-foreground mt-0.5">Enter a date of birth to screen official age conditions. This is not a final opening decision or a financial recommendation.</p></div></div><label className="block mt-3 text-[10px] uppercase tracking-wide text-muted-foreground font-semibold" htmlFor="scheme-dob">Date of birth</label><Input id="scheme-dob" className="mt-1 h-9 text-sm" type="date" max={new Date().toISOString().slice(0, 10)} value={dob} onChange={(event) => setDob(event.target.value)} /></Card>
+    {age !== null && <div className="grid gap-2 md:grid-cols-2">
+      <EligibilityCard title="Senior Citizens’ Savings Scheme" sourceLabel="SCSS Rules" sourceUrl={SCSS_RULES_URL} tone={age >= 60 ? "pass" : age >= 50 ? "conditional" : "review"}>{age >= 60 ? "Age screen passed: the official rule permits an individual who has attained age 60 on the account-opening date." : age >= 55 ? "Conditional: ages 55–59 require the official retirement, timing and evidence conditions; Defence personnel conditions are separate." : age >= 50 ? "Conditional: this age range may apply only to retired Defence Services personnel, subject to the official conditions and evidence." : "Age screen not met for the standard or stated conditional SCSS categories."}</EligibilityCard>
+      <EligibilityCard title="Sukanya Samriddhi Account" sourceLabel="National Savings overview" sourceUrl={NSI_OVERVIEW_URL} tone={age < 10 ? "conditional" : "review"}>{age < 10 ? "Age condition is within the official under-10 limit only if this DOB is for a girl child and a qualifying guardian opens the account." : "The official age condition is not met because the girl child must be under 10 at account opening."}</EligibilityCard>
+      <EligibilityCard title="Other small-savings routes" sourceLabel="India Post Saving Schemes" sourceUrl={SAVINGS_SOURCE_URL} tone="review">{age < 18 ? "Minor-account and guardian conditions must be verified for the specific product. DOB alone cannot determine account-opening eligibility." : "SB, RD, TD, MIS, NSC, KVP and PPF require the specific current scheme rules and account-holder conditions; DOB alone is not a final eligibility test."}</EligibilityCard>
+      <EligibilityCard title="Postal Life Insurance" sourceLabel="India Post PLI" sourceUrl="https://www.indiapost.gov.in/insurance-services/pli" tone="review">The retrieved current PLI source does not state a DOB-only entry criterion. Verify the covered employment category, applicable plan and current official source before proceeding.</EligibilityCard>
+    </div>}
+    <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 text-[10px] leading-relaxed text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/20 dark:text-amber-100">Source review date: 25 August 2026. Rates, eligibility, documents and account-opening terms may change. Open the linked official page and confirm the current first-party rule before opening an account or policy.</div>
+  </div>;
 }
 
 function EligibilityCard({ title, sourceLabel, sourceUrl, tone, children }: { title: string; sourceLabel: string; sourceUrl: string; tone: "pass" | "conditional" | "review"; children: React.ReactNode }) {
   const toneClass = tone === "pass" ? "border-emerald-200 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/20" : tone === "conditional" ? "border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20" : "border-border bg-card";
   const label = tone === "pass" ? "Age screen passed" : tone === "conditional" ? "Further conditions" : "Source review required";
-  return (
-    <Card className={`p-3 ${toneClass}`}>
-      <div className="flex items-start justify-between gap-2">
-        <h4 className="font-semibold text-xs leading-snug">{title}</h4>
-        <Badge variant="outline" className="shrink-0 text-[8px] py-0">{label}</Badge>
-      </div>
-      <p className="mt-1.5 text-[10px] leading-relaxed text-muted-foreground">{children}</p>
-      <a className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-primary hover:underline" href={sourceUrl} target="_blank" rel="noreferrer">
-        {sourceLabel} <ExternalLink className="h-2.5 w-2.5" />
-      </a>
-    </Card>
-  );
+  return <Card className={`p-3 ${toneClass}`}><div className="flex items-start justify-between gap-2"><h4 className="font-semibold text-xs leading-snug">{title}</h4><Badge variant="outline" className="shrink-0 text-[8px] py-0">{label}</Badge></div><p className="mt-1.5 text-[10px] leading-relaxed text-muted-foreground">{children}</p><a className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-primary hover:underline" href={sourceUrl} target="_blank" rel="noreferrer">{sourceLabel} <ExternalLink className="h-2.5 w-2.5" /></a></Card>;
 }
 
-// ============================================================================
-// TRACK ARTICLE
-// ============================================================================
 function TrackArticle() {
   const [trackingId, setTrackingId] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ status: string; message: string; details?: string[] } | null>(null);
-
-  const track = async () => {
-    if (!trackingId.trim()) return;
-    setLoading(true); setResult(null);
-    try {
-      const res = await fetch(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`);
-      if (res.ok) {
-        setResult({ status: "found", message: "Opening India Post tracking portal..." });
-        setTimeout(() => { window.open(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`, "_blank"); }, 1500);
-      } else {
-        setResult({ status: "error", message: "India Post tracking unavailable. Try directly on indiapost.gov.in." });
-      }
-    } catch {
-      setResult({ status: "offline", message: "Cannot connect to India Post.", details: ["Click below to open tracking directly."] });
-    } finally { setLoading(false); }
-  };
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3"><Search className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Track Your Article</h3></div>
-      <p className="text-xs text-muted-foreground mb-3">Enter your Speed Post / Registered Post / Parcel tracking number.</p>
-      <div className="flex gap-2">
-        <Input placeholder="e.g. EM123456789IN" value={trackingId} onChange={(e) => setTrackingId(e.target.value.toUpperCase())} onKeyDown={(e) => e.key === "Enter" && track()} className="flex-1" />
-        <Button onClick={track} disabled={!trackingId.trim() || loading}>
-          {loading ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" /> Tracking...</> : <>Track <Search className="h-3 w-3 ml-1" /></>}
-        </Button>
-      </div>
-      {result && (
-        <div className={`mt-3 p-3 rounded-md border text-xs ${result.status === "found" ? "bg-green-50 dark:bg-green-950/20 border-green-200 text-green-700" : result.status === "offline" ? "bg-orange-50 dark:bg-orange-950/20 border-orange-200 text-orange-700" : "bg-red-50 dark:bg-red-950/20 border-red-200 text-red-700"}`}>
-          <div className="font-semibold mb-1">{result.status === "found" ? "Found" : result.status === "offline" ? "Connection Error" : "Error"}</div>
-          <p>{result.message}</p>
-          {result.status === "offline" && <Button size="sm" variant="outline" className="mt-2 h-7 text-[10px]" onClick={() => window.open(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`, "_blank")}>Open India Post <ExternalLink className="h-2.5 w-2.5 ml-1" /></Button>}
-        </div>
-      )}
-      <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-        <div className="p-2 rounded-md bg-muted/30"><div className="font-semibold">Speed Post</div><div className="text-muted-foreground">13-char (e.g. EM123456789IN)</div></div>
-        <div className="p-2 rounded-md bg-muted/30"><div className="font-semibold">Registered Post</div><div className="text-muted-foreground">9-digit RN (e.g. RN123456789IN)</div></div>
-      </div>
-    </Card>
-  );
+  const trackingUrl = `https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId.trim())}`;
+  return <Card className="p-3"><div className="flex items-center gap-2"><Search className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Track Article</h3></div><p className="mt-2 text-[11px] text-muted-foreground">Enter the article or consignment number exactly as issued, then continue on the official India Post tracking portal. DAK 360 does not retrieve or store tracking events.</p><div className="mt-3 flex gap-2"><Input aria-label="Article or consignment number" placeholder="Enter article or consignment number" value={trackingId} onChange={(event) => setTrackingId(event.target.value.toUpperCase())} onKeyDown={(event) => event.key === "Enter" && trackingId.trim() && window.open(trackingUrl, "_blank", "noopener,noreferrer")} /><Button disabled={!trackingId.trim()} onClick={() => window.open(trackingUrl, "_blank", "noopener,noreferrer")}>Open official tracking <ExternalLink className="h-3 w-3 ml-1" /></Button></div></Card>;
 }
 
-// ============================================================================
-// FIND POST OFFICE
-// ============================================================================
+type PostOfficeRecord = { name: string; pincode: string; district?: string; state?: string; branchType?: string; division?: string; region?: string; circle?: string; deliveryStatus?: string; };
+
 function FindPostOffice() {
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"pin" | "name">("pin");
   const [loading, setLoading] = useState(false);
-  const [postOffices, setPostOffices] = useState<any[]>([]);
+  const [postOffices, setPostOffices] = useState<PostOfficeRecord[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
-  const [selected, setSelected] = useState<any | null>(null);
-  const [weather, setWeather] = useState<any | null>(null);
-  const [geo, setGeo] = useState<any | null>(null);
-  const [weatherLoading, setWeatherLoading] = useState(false);
-
-  const handleSearch = async () => {
-    const q = query.trim();
-    if (!q) return;
-    setLoading(true);
-    setErrorMsg("");
-    setPostOffices([]);
-    setSelected(null);
-    setWeather(null);
-    setGeo(null);
-
-    try {
-      const res = await fetch(`/api/pincode?q=${encodeURIComponent(q)}`);
-      const data = await res.json();
-      if (data.status === "success" && data.postOffices?.length > 0) {
-        setPostOffices(data.postOffices);
-      } else {
-        setErrorMsg(data.message || "No post offices found. Try a different PIN code or name.");
-      }
-    } catch (e) {
-      setErrorMsg("Failed to fetch post office data. Check your internet connection.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleSelectPostOffice = async (po: any) => {
-    setSelected(po);
-    setWeather(null);
-    setGeo(null);
-    setWeatherLoading(true);
-
-    // Build a search query from the post office details
-    const placeQuery = `${po.name}, ${po.district}, ${po.state}, ${po.pincode}, India`;
-
-    try {
-      // Geocode the post office to get coordinates
-      const geoRes = await fetch(`/api/geocode?q=${encodeURIComponent(placeQuery)}`);
-      const geoData = await geoRes.json();
-      if (geoData.status === "success" && geoData.location) {
-        setGeo(geoData.location);
-        // Fetch weather using the geocoded coordinates
-        const wRes = await fetch(`/api/weather?lat=${geoData.location.lat}&lon=${geoData.location.lon}`);
-        const wData = await wRes.json();
-        if (wData.status === "success") {
-          setWeather(wData.weather);
-        }
-      }
-    } catch (e) {
-      console.log("Weather/geo fetch failed");
-    } finally {
-      setWeatherLoading(false);
-    }
-  };
-
-  // OSM map embed URL (free, no key) — uses bbox around the post office
-  const mapSrc = geo
-    ? `https://www.openstreetmap.org/export/embed.html?bbox=${geo.lon - 0.02}%2C${geo.lat - 0.02}%2C${geo.lon + 0.02}%2C${geo.lat + 0.02}&layer=mapnik&marker=${geo.lat}%2C${geo.lon}`
-    : null;
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <MapPin className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">Find Post Office</h3>
-        <Badge variant="outline" className="text-[8px] py-0 ml-auto">Live India Post API</Badge>
-      </div>
-      <p className="text-xs text-muted-foreground mb-3">
-        Search India&apos;s 1.55 lakh+ post offices by PIN code or name — results, map &amp; weather shown inline.
-      </p>
-
-      {/* Mode toggle */}
-      <div className="flex gap-1 mb-2 p-0.5 bg-muted rounded-md">
-        <button
-          onClick={() => { setSearchMode("pin"); setQuery(""); setPostOffices([]); setErrorMsg(""); }}
-          className={`flex-1 py-1 text-xs font-medium rounded transition-colors ${searchMode === "pin" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}
-        >
-          Search by PIN
-        </button>
-        <button
-          onClick={() => { setSearchMode("name"); setQuery(""); setPostOffices([]); setErrorMsg(""); }}
-          className={`flex-1 py-1 text-xs font-medium rounded transition-colors ${searchMode === "name" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}
-        >
-          Search by Name
-        </button>
-      </div>
-
-      {/* Search input */}
-      <div className="flex gap-2 mb-3">
-        <Input
-          placeholder={searchMode === "pin" ? "Enter 6-digit PIN code (e.g., 110001)" : "Enter post office name (e.g., Connaught)"}
-          value={query}
-          onChange={(e) => {
-            if (searchMode === "pin") {
-              setQuery(e.target.value.replace(/[^0-9]/g, "").slice(0, 6));
-            } else {
-              setQuery(e.target.value.slice(0, 60));
-            }
-          }}
-          onKeyDown={(e) => { if (e.key === "Enter") handleSearch(); }}
-          className="flex-1"
-          maxLength={searchMode === "pin" ? 6 : 60}
-        />
-        <Button
-          disabled={!query || loading || (searchMode === "pin" && query.length !== 6)}
-          onClick={handleSearch}
-        >
-          {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : <Search className="h-3 w-3" />}
-          <span className="ml-1">Search</span>
-        </Button>
-      </div>
-
-      {/* Error message */}
-      {errorMsg && (
-        <div className="p-2 text-xs text-red-600 bg-red-50 dark:bg-red-950/30 dark:text-red-400 rounded-md mb-3">
-          {errorMsg}
-        </div>
-      )}
-
-      {/* Post office results list */}
-      {postOffices.length > 0 && (
-        <div className="space-y-1.5 mb-3 max-h-64 overflow-y-auto dak-scroll">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">
-            {postOffices.length} post office{postOffices.length > 1 ? "s" : ""} found
-          </div>
-          {postOffices.map((po, i) => (
-            <button
-              key={i}
-              onClick={() => handleSelectPostOffice(po)}
-              className={`w-full text-left p-2 rounded-md border transition-all ${
-                selected?.name === po.name && selected?.pincode === po.pincode
-                  ? "border-primary bg-primary/5"
-                  : "border-border bg-card hover:border-primary/40 hover:bg-muted/40"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <MapPin className="h-3 w-3 text-primary flex-shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-xs truncate">{po.name} <span className="text-muted-foreground font-normal">· {po.pincode}</span></div>
-                  <div className="text-[10px] text-muted-foreground truncate">{po.district}, {po.state}</div>
-                </div>
-                {po.deliveryStatus === "Delivery" && (
-                  <Badge variant="outline" className="text-[8px] py-0 border-emerald-500/40 text-emerald-600">Delivery</Badge>
-                )}
-              </div>
-              <div className="mt-1 text-[9px] text-muted-foreground">
-                {po.branchType} · {po.division} Division · {po.region} Region · {po.circle} Circle
-              </div>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Selected post office details + map + weather */}
-      {selected && (
-        <div className="space-y-3 border-t border-border pt-3">
-          <div className="text-[10px] uppercase tracking-widest text-primary font-semibold">
-            Selected: {selected.name} · PIN {selected.pincode}
-          </div>
-
-          {/* Details grid */}
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-2 bg-muted/40 rounded">
-              <div className="text-[9px] uppercase text-muted-foreground">District</div>
-              <div className="font-semibold">{selected.district}</div>
-            </div>
-            <div className="p-2 bg-muted/40 rounded">
-              <div className="text-[9px] uppercase text-muted-foreground">State</div>
-              <div className="font-semibold">{selected.state}</div>
-            </div>
-            <div className="p-2 bg-muted/40 rounded">
-              <div className="text-[9px] uppercase text-muted-foreground">Division</div>
-              <div className="font-semibold">{selected.division}</div>
-            </div>
-            <div className="p-2 bg-muted/40 rounded">
-              <div className="text-[9px] uppercase text-muted-foreground">Branch Type</div>
-              <div className="font-semibold">{selected.branchType}</div>
-            </div>
-          </div>
-
-          {/* Map (OpenStreetMap embed — free, no API key) */}
-          {mapSrc ? (
-            <div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold mb-1">Location Map</div>
-              <iframe
-                src={mapSrc}
-                className="w-full h-48 rounded-md border border-border"
-                title={`Map of ${selected.name}`}
-                loading="lazy"
-              />
-              <div className="text-[9px] text-muted-foreground mt-1 flex items-center justify-between">
-                <span>📍 {geo?.lat.toFixed(4)}, {geo?.lon.toFixed(4)}</span>
-                <a
-                  href={`https://www.openstreetmap.org/?mlat=${geo?.lat}&mlon=${geo?.lon}#map=15/${geo?.lat}/${geo?.lon}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline inline-flex items-center gap-0.5"
-                >
-                  Open in OSM <ExternalLink className="h-2.5 w-2.5" />
-                </a>
-              </div>
-            </div>
-          ) : weatherLoading ? (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="h-3 w-3 animate-spin" /> Locating on map...
-            </div>
-          ) : null}
-
-          {/* Weather widget */}
-          {weatherLoading ? (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="h-3 w-3 animate-spin" /> Fetching current weather...
-            </div>
-          ) : weather ? (
-            <div className="p-3 rounded-md bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30 border border-blue-200/50 dark:border-blue-800/40">
-              <div className="text-[10px] uppercase tracking-widest text-blue-700 dark:text-blue-300 font-semibold mb-2 flex items-center gap-1">
-                <span>🌤️</span> Current Weather
-              </div>
-              <div className="grid grid-cols-3 gap-2 text-xs">
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Temp</div>
-                  <div className="font-bold text-lg text-foreground">{weather.temperature.toFixed(1)}°C</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Condition</div>
-                  <div className="font-semibold text-[11px]">{weather.weatherDescription}</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Feels like</div>
-                  <div className="font-semibold">{weather.apparentTemperature.toFixed(1)}°C</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Humidity</div>
-                  <div className="font-semibold">{weather.humidity}%</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Wind</div>
-                  <div className="font-semibold">{weather.windSpeed.toFixed(1)} km/h</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Cloud</div>
-                  <div className="font-semibold">{weather.cloudCover}%</div>
-                </div>
-              </div>
-              {weather.daily && (
-                <div className="mt-2 pt-2 border-t border-blue-200/50 dark:border-blue-800/40 text-[10px] text-muted-foreground">
-                  🌡️ H: {weather.daily.maxTemp?.toFixed(1)}°C · L: {weather.daily.minTemp?.toFixed(1)}°C
-                  &nbsp;·&nbsp;🌅 {weather.daily.sunrise ? new Date(weather.daily.sunrise).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
-                  &nbsp;·&nbsp;🌇 {weather.daily.sunset ? new Date(weather.daily.sunset).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
-                </div>
-              )}
-            </div>
-          ) : null}
-        </div>
-      )}
-    </Card>
-  );
+  const [selected, setSelected] = useState<PostOfficeRecord | null>(null);
+  const handleSearch = async () => { const value = query.trim(); if (!value) return; setLoading(true); setErrorMsg(""); setPostOffices([]); setSelected(null); try { const response = await fetch(`/api/pincode?q=${encodeURIComponent(value)}`); const data = await response.json(); if (response.ok && data.status === "success" && data.postOffices?.length > 0) setPostOffices(data.postOffices); else setErrorMsg(data.message || "No post offices found. Try a different PIN code or name."); } catch { setErrorMsg("Post-office lookup is unavailable right now. Please retry or use the official India Post website."); } finally { setLoading(false); } };
+  return <Card className="p-3"><div className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Find Post Office</h3><Badge variant="outline" className="text-[8px] py-0 ml-auto">LOOKUP RESULTS REQUIRE RECHECK</Badge></div><p className="mt-2 text-[11px] text-muted-foreground">Search by PIN code or post-office name. Verify a current official India Post source before travel or any service decision.</p><div className="mt-3 flex gap-1 p-0.5 bg-muted rounded-md"><button onClick={() => { setSearchMode("pin"); setQuery(""); setPostOffices([]); setErrorMsg(""); }} className={`flex-1 py-1 text-xs font-medium rounded transition-colors ${searchMode === "pin" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}>Search by PIN</button><button onClick={() => { setSearchMode("name"); setQuery(""); setPostOffices([]); setErrorMsg(""); }} className={`flex-1 py-1 text-xs font-medium rounded transition-colors ${searchMode === "name" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}>Search by name</button></div><div className="mt-2 flex gap-2"><Input placeholder={searchMode === "pin" ? "Enter 6-digit PIN code" : "Enter post-office name"} value={query} onChange={(event) => setQuery(searchMode === "pin" ? event.target.value.replace(/[^0-9]/g, "").slice(0, 6) : event.target.value.slice(0, 60))} onKeyDown={(event) => event.key === "Enter" && handleSearch()} maxLength={searchMode === "pin" ? 6 : 60} /><Button disabled={!query || loading || (searchMode === "pin" && query.length !== 6)} onClick={handleSearch}>{loading ? <Loader2 className="h-3 w-3 animate-spin" /> : <Search className="h-3 w-3" />}<span className="ml-1">Search</span></Button></div>{errorMsg && <div className="mt-3 p-2 text-xs text-red-600 bg-red-50 dark:bg-red-950/30 dark:text-red-400 rounded-md">{errorMsg}</div>}{postOffices.length > 0 && <div className="mt-3 space-y-1.5 max-h-64 overflow-y-auto dak-scroll">{postOffices.map((office) => <button key={`${office.name}-${office.pincode}`} onClick={() => setSelected(office)} className={`w-full text-left p-2 rounded-md border transition-all ${selected?.name === office.name && selected?.pincode === office.pincode ? "border-primary bg-primary/5" : "border-border bg-card hover:border-primary/40 hover:bg-muted/40"}`}><div className="flex items-center gap-2"><MapPin className="h-3 w-3 text-primary shrink-0" /><div className="min-w-0 flex-1"><div className="font-semibold text-xs truncate">{office.name} <span className="text-muted-foreground font-normal">· {office.pincode}</span></div><div className="text-[10px] text-muted-foreground truncate">{[office.district, office.state].filter(Boolean).join(", ") || "Details returned by lookup"}</div></div>{office.deliveryStatus === "Delivery" && <Badge variant="outline" className="text-[8px] py-0 border-emerald-500/40 text-emerald-600">Delivery</Badge>}</div></button>)}</div>}{selected && <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3 text-xs"><Detail label="District" value={selected.district} /><Detail label="State" value={selected.state} /><Detail label="Division" value={selected.division} /><Detail label="Branch type" value={selected.branchType} /></div>}</Card>;
 }
 
+function Detail({ label, value }: { label: string; value?: string }) { return <div className="p-2 bg-muted/40 rounded"><div className="text-[9px] uppercase text-muted-foreground">{label}</div><div className="font-semibold">{value || "Not returned"}</div></div>; }
 
-// ============================================================================
-// SERVICE GUIDE
-// ============================================================================
-function ServiceGuide() {
-  const services = [
-    { name: "Letter Post", desc: "Inland letters, postcards" },
-    { name: "Registered Post", desc: "Tracked delivery with ack" },
-    { name: "Speed Post", desc: "Express (max 35 kg)" },
-    { name: "Parcel Post", desc: "Inland & foreign (max 20 kg)" },
-    { name: "Money Order", desc: "Send money across India" },
-    { name: "IPO", desc: "Indian Postal Orders (max Rs 100)" },
-    { name: "Bill Mail", desc: "Discounted rate for bills" },
-    { name: "Magazine Post", desc: "Concessional periodicals" },
-    { name: "Gyan Post", desc: "Discounted educational books" },
-    { name: "Philately", desc: "Stamp collection" },
-  ];
-  return (
-    <div className="space-y-0.5">
-			<div className="text-[9px] uppercase text-muted-foreground font-semibold mb-0.5">Service Guide · 10 services</div>
-      <div className="grid grid-cols-3 md:grid-cols-4 gap-0.5">
-        {services.map((s, i) => (
-          <div key={i} className="p-1 rounded border border-border bg-card">
-            <div className="font-semibold text-[10px]">{s.name}</div>
-            <p className="text-[8px] text-muted-foreground line-clamp-1">{s.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// COMPLAINTS
-// ============================================================================
-function ComplaintAssistant() {
-  const [type, setType] = useState("");
-	const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "Other"];
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Register a Complaint</h3></div>
-      <p className="text-xs text-muted-foreground mb-3">India Post uses CPGRAMS for all citizen complaints.</p>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-1 mb-3">
-        {types.map((t) => (<button key={t} onClick={() => setType(t)} className={`px-1.5 py-1 rounded text-[9px] font-medium text-left ${type === t ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70"}`}>{t}</button>))}
-      </div>
-      <Button className="w-full" disabled={!type} onClick={() => window.open("https://pgportal.gov.in/", "_blank")}><ExternalLink className="h-3.5 w-3.5 mr-1" /> Open CPGRAMS Portal</Button>
-    </Card>
-  );
-}
-
-// ============================================================================
-// FAQ CENTER
-// ============================================================================
-function FaqCenter() {
-  const [expanded, setExpanded] = useState<number | null>(0);
-  const faqs = [
-    { q: "What is the maximum weight of a letter?", a: "A letter can weigh up to 2 kg. Beyond this, it must be sent as a parcel." },
-    { q: "Where should I affix postage stamps?", a: "Right-hand top corner of the address side." },
-    { q: "How long does Speed Post take?", a: "24-72 hours for domestic delivery." },
-    { q: "Registered Post vs Speed Post?", a: "Registered Post provides tracked delivery with acknowledgment. Speed Post is express time-bound delivery with end-to-end tracking." },
-    { q: "Can I redirect my mail?", a: "Yes. Submit written redirection instructions at your post office. Free for letters within India; parcels charged half prepaid rate (NIL for troops). Valid 3 months." },
-    { q: "How do I track my Speed Post article?", a: "Visit indiapost.gov.in and enter your 13-character tracking number (e.g. EM123456789IN)." },
-  ];
-  return (
-    <div className="space-y-1">
-      <div className="text-[9px] uppercase text-muted-foreground font-semibold mb-0.5">FAQ · {faqs.length} questions</div>
-      {faqs.map((f, i) => {
-        const isOpen = expanded === i;
-        return (
-          <Card key={i} className="overflow-hidden">
-            <button onClick={() => setExpanded(isOpen ? null : i)} className="w-full text-left p-2 hover:bg-muted/30 transition-colors">
-              <div className="flex items-center justify-between gap-2"><span className="text-[11px] font-semibold">{f.q}</span><ChevronRight className={`h-3 w-3 text-muted-foreground flex-shrink-0 transition-transform ${isOpen ? "rotate-90" : ""}`} /></div>
-            </button>
-            {isOpen && <div className="px-2 pb-2 text-[10px] text-muted-foreground leading-relaxed">{f.a}</div>}
-          </Card>
-        );
-      })}
-    </div>
-  );
-}
+function ComplaintPortal() { return <Card className="p-3"><div className="flex items-center gap-2"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Complaints</h3></div><p className="mt-2 text-[11px] text-muted-foreground">Open the official CPGRAMS portal to register or review a grievance. DAK 360 does not collect grievance details, decide a complaint or submit it on your behalf.</p><Button className="mt-3 w-full" onClick={() => window.open("https://pgportal.gov.in/", "_blank", "noopener,noreferrer")}><ExternalLink className="h-3.5 w-3.5 mr-1" /> Open CPGRAMS portal</Button></Card>; }
