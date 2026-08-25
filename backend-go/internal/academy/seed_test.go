@@ -84,8 +84,8 @@ func TestPaperIPartBSyllabusUnitsStayExactAndSourceOnly(t *testing.T) {
 		materialsByTopic[material.TopicID] = material
 	}
 	expectedExtracts := map[string]string{
-		"p1-general-awareness": `Paper I, Part B — General Awareness / Knowledge: Indian Geography; Civics; General knowledge; Indian culture and freedom struggle; Ethics and morale study.`,
-		"p1-basic-arithmetic":  `Paper I, Part B — Basic Arithmetic: BODMAS; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method.`,
+		"p1-general-awareness": `Paper I, Part B — General Awareness / Knowledge: Indian Geography; Civics; General Knowledge; Indian culture and freedom struggle; Ethics and morale study.`,
+		"p1-basic-arithmetic":  `Paper I, Part B — Basic Arithmetic: BODMAS: brackets, orders, division, multiplication, addition and subtraction; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method.`,
 	}
 	for topicID, expectedExtract := range expectedExtracts {
 		material, ok := materialsByTopic[topicID]
@@ -95,7 +95,7 @@ func TestPaperIPartBSyllabusUnitsStayExactAndSourceOnly(t *testing.T) {
 		if material.OfficialExtract != expectedExtract {
 			t.Fatalf("expected exact controlling-syllabus extract for %s, got %q", topicID, material.OfficialExtract)
 		}
-		if material.VerificationStatus != "syllabus_source_declared" || material.ContentVersion != 2 {
+		if material.VerificationStatus != "syllabus_source_declared" || material.ContentVersion != 3 {
 			t.Fatalf("expected versioned syllabus-source status for %s, got %#v", topicID, material)
 		}
 		if material.ExtractSourceReference != "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B" || material.ExtractPageReference != "Syllabus page 13" {
@@ -118,6 +118,12 @@ func TestPaperIPartBSyllabusUnitsStayExactAndSourceOnly(t *testing.T) {
 	}
 	if generalAwareness.SortOrder != 12 || arithmetic.SortOrder != 13 || generalAwareness.SortOrder >= arithmetic.SortOrder {
 		t.Fatalf("expected Part B syllabus order General Awareness then Basic Arithmetic, got %#v and %#v", generalAwareness, arithmetic)
+	}
+	if generalAwareness.SyllabusText != "Indian Geography; Civics; General Knowledge; Indian culture and freedom struggle; Ethics and morale study" || arithmetic.SyllabusText != "BODMAS: brackets, orders, division, multiplication, addition and subtraction; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method" {
+		t.Fatalf("expected full Paper I Part B wording in topic records, got %#v and %#v", generalAwareness, arithmetic)
+	}
+	if topics[0].SourceSection != "Section I, Clauses 1–2" || topics[1].SourceSection != "Section I, Clauses 3–8" {
+		t.Fatalf("expected the exact Guide ranges for Organisation and Business Hours, got %#v and %#v", topics[0], topics[1])
 	}
 }
 

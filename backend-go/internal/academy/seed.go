@@ -1273,7 +1273,7 @@ func studyMaterials() []StudyMaterial {
 		},
 		{
 			ID: "material-p1-general-awareness-v1", TopicID: "p1-general-awareness",
-			OfficialExtract:        `Paper I, Part B — General Awareness / Knowledge: Indian Geography; Civics; General knowledge; Indian culture and freedom struggle; Ethics and morale study.`,
+			OfficialExtract:        `Paper I, Part B — General Awareness / Knowledge: Indian Geography; Civics; General Knowledge; Indian culture and freedom struggle; Ethics and morale study.`,
 			ExtractSourceReference: "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B", ExtractPageReference: "Syllabus page 13",
 			ExplanationEN:       "",
 			ExplanationHinglish: "",
@@ -1283,11 +1283,11 @@ func studyMaterials() []StudyMaterial {
 			ExamFocus:           "",
 			QuickRevision:       "",
 			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "syllabus_source_declared", ContentVersion: 2,
+			VerificationStatus: "syllabus_source_declared", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-basic-arithmetic-v1", TopicID: "p1-basic-arithmetic",
-			OfficialExtract:        `Paper I, Part B — Basic Arithmetic: BODMAS; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method.`,
+			OfficialExtract:        `Paper I, Part B — Basic Arithmetic: BODMAS: brackets, orders, division, multiplication, addition and subtraction; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method.`,
 			ExtractSourceReference: "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B", ExtractPageReference: "Syllabus page 13",
 			ExplanationEN:       "",
 			ExplanationHinglish: "",
@@ -1297,7 +1297,7 @@ func studyMaterials() []StudyMaterial {
 			ExamFocus:           "",
 			QuickRevision:       "",
 			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "syllabus_source_declared", ContentVersion: 2,
+			VerificationStatus: "syllabus_source_declared", ContentVersion: 3,
 		},
 	}
 	for i := range materials {
@@ -1352,8 +1352,8 @@ func syllabusTopics() []Topic {
 	const p1 = "mts-pm-mg-paper-i"
 	const p2 = "mts-pm-mg-paper-ii"
 	return []Topic{
-		{"p1-organisation", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 1–4", "PDF pages 17 onwards", "Organisation of the Department and Type of Post Offices", "Organisation of the Department; Type of Post Offices", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 1},
-		{"p1-business-hours", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 5–8", "PDF page 19 onwards", "Business Hours", "Business Hours", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 2},
+		{"p1-organisation", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 1–2", "PDF pages 17 onwards", "Organisation of the Department and Type of Post Offices", "Organisation of the Department; Type of Post Offices", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 1},
+		{"p1-business-hours", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 3–8", "PDF page 19 onwards", "Business Hours", "Business Hours", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 2},
 		{"p1-postage-stamps", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 9–14", "PDF page 21 onwards", "Payment of Postage, Stamps and Stationery", "Payment of postage, stamps and stationery", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 3},
 		{"p1-posting-rules", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 15–25", "PDF page 25 onwards", "Packing, Sealing, Posting and Affixing Postage Stamps", "General rules as to packing, sealing and posting; manner of affixing postage stamps", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 4},
 		{"p1-address", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 26–31", "PDF page 47 onwards", "Methods of Address", "Methods of address", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 5},
@@ -1363,8 +1363,8 @@ func syllabusTopics() []Topic {
 		{"p1-prohibited-articles", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section IV, Clauses 209–214", "PDF page 169 onwards", "Prohibited Postal Articles", "Prohibited postal articles", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 9},
 		{"p1-products-services", p1, "Part A — Basic Postal Knowledge", "india-post-current-products", "India Post current products and services", "Current first-party India Post pages", "Reviewed 23 August 2026", "Products and Services", "Mails, Banking and Remittances, Insurance, Stamps and Business", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 10},
 		{"p1-definitions", p1, "Part A — Basic Postal Knowledge", "postal-manual-v", "Postal Manual Volume V", "Chapter I, Rules 1–57", "PDF page 6 onwards", "Definitions", "Definitions", "Part A: 7 questions from Postal Manual Volume V", "source_mapped", 11},
-		{"p1-general-awareness", p1, "Part B — General Awareness / Knowledge", "mts-pm-mg-syllabus", "Uploaded syllabus", "Paper I Part B", "Syllabus page 13", "General Awareness / Knowledge", "Indian Geography; Civics; General knowledge; Indian culture and freedom struggle; Ethics and morale study", "10 questions", "syllabus_only", 12},
-		{"p1-basic-arithmetic", p1, "Part B — Basic Arithmetic", "mts-pm-mg-syllabus", "Uploaded syllabus", "Paper I Part B", "Syllabus page 13", "Basic Arithmetic", "BODMAS; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method", "10 questions", "syllabus_only", 13},
+		{"p1-general-awareness", p1, "Part B — General Awareness / Knowledge", "mts-pm-mg-syllabus", "Uploaded syllabus", "Paper I Part B", "Syllabus page 13", "General Awareness / Knowledge", "Indian Geography; Civics; General Knowledge; Indian culture and freedom struggle; Ethics and morale study", "10 questions", "syllabus_only", 12},
+		{"p1-basic-arithmetic", p1, "Part B — Basic Arithmetic", "mts-pm-mg-syllabus", "Uploaded syllabus", "Paper I Part B", "Syllabus page 13", "Basic Arithmetic", "BODMAS: brackets, orders, division, multiplication, addition and subtraction; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method", "10 questions", "syllabus_only", 13},
 		{"p2-delivery-mails", p2, "Post Office Guide Part I", "po-guide-part-i", "Post Office Guide Part I", "Section I, Delivery Clauses 35–50", "PDF page 53 onwards", "Delivery and Customer-Facing Postal Operations", "Delivery of mails; Refusal of article; Payment of e-Money Order; Redirection; Instructions regarding address change; Articles addressed to deceased person; Liability to detention of certain mails; Facilities provided by Postman in rural areas", "5 questions", "source_mapped", 1},
 		{"p2-head-postman", p2, "Postal Manual Volume VI — Part III", "postal-manual-vi-iii", "Postal Manual Volume VI Part III", "Rules 86–120", "PDF pages 51–66", "Head Postman and Postman Operations", "Head Postman; Knowledge of Postal Business; Supply of forms to be carried out; Sale of stamps; Postman's Book; Address to be noted on Postal Articles; Damaged articles to be noticed; Receipts for articles issued for delivery; Book of receipts for intimations and notices delivery; Instruction for delivery; Realization of postage before delivery; Receipts of addresses for registered articles; Delivery to illiterate addressees and Pardanashin women; Delivery of insured articles addressed to minors; Payment of e-Money Orders; e-Money Orders addressed to minors; Payment of e-MO and delivery of registered letters to lunatics; Duties of Village Postman", "10 questions", "source_mapped", 2},
 		{"p2-rms-mail-guard", p2, "Postal Manual Volume VII", "postal-manual-vii", "Postal Manual Volume VII", "Chapters I–III; source-bounded rule study", "Official India Code PDF", "RMS and Mail Guard Operations", "Stamps and Seals; Portfolio and its contents; Stationery; Preparation of daily report; Mail Abstract; Exchange of Mails; Cage TB; Disposal of Mails addressed to a section or a mail office; Closing of transit bags; Duties and responsibilities of Mail Guard/Agent; Final duties before quitting Van or office; ‘A’ order and ‘B’ order", "10 questions", "source_mapped", 3},

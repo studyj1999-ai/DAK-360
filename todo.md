@@ -240,3 +240,4 @@
 - [x] Verify the public Academy learner path on 25 August 2026: Products and Services renders the Domestic Tariff once as a responsive source table, retains the source lead and both following notes, and does not show the flattened table a second time.
 - [x] Convert Paper I Part B General Awareness / Knowledge and Basic Arithmetic to exact uploaded-syllabus records only, in source order and with no retained assistant explanation, revision, practice-planning, or teaching-aid fields.
 - [x] Align Paper III Local Language standard and North-East variants plus Paper IV Data Entry Skill Test with the controlled uploaded-syllabus extraction, preserving all requirements in order and adding no invented study material.
+- [x] Correct Paper I source labels and Part B text against the controlled uploaded syllabus: Organisation Clauses 1–2, Business Hours Clauses 3–8, General Knowledge capitalization, and the complete BODMAS expansion.
