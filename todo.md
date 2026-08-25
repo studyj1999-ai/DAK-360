@@ -220,3 +220,6 @@
 - [x] Remove duplicate visual list numbering and awkward line splitting in the generic official-text renderer for complete Manual V, Manual VI, Manual VII and Paper II Delivery chapters, without changing any stored source text.
 - [ ] When Vercel dashboard access is restored, connect the DAK 360 project to `studyj1999-ai/DAK-360` on `main`, deploy commit `b79e382` or newer, and visually verify that the public RMS reader has no generated ordered-list numbering.
 - [x] Remove legacy public Academy index language that promises English notes, visual maps, or Practice after official source text; retain only the approved official-text-only reader description.
+- [x] Inventory every remaining uploaded Postal Guide and Manual source, map each to its exact Paper I–IV syllabus chapter, and identify every unseeded rule, clause, sub-rule, source table, and continuation.
+- [x] Add every remaining mapped uploaded-source range to the relevant Academy chapter in exact source order with no omitted wording, fabricated content, raw-file storage, or assistant explanation.
+- [x] Add boundary, order, source-table, and no-substitution regression coverage for every newly completed Guide or Manual chapter, then refresh the Paper I–IV source audit.

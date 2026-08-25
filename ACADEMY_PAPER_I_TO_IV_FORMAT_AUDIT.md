@@ -10,7 +10,7 @@ The Academy reader is configured to display **official study text only**. It doe
 | Paper | Source-coverage status | Reader / publication boundary |
 |---|---|---|
 | Paper I | The syllabus-ordered PO Guide Part I units use complete mapped direct clause ranges. Postal Manual Volume V Definitions now stores complete Chapter I Rules 1–57, including printed lettered rules. | Historical manual and Guide text is study material, not current tariff, service, eligibility, or operational advice. |
-| Paper II | Delivery now stores complete Guide Clauses 35–50, 67–73 and 89–91. Postal Manual Volume VI Part III stores complete Rules 86–120. Postal Manual Volume VII stores complete Chapters I–III from the official India Code text. | Manual VI remains `source_declared` because the user-provided scan carries third-party distribution headers; those non-manual headers are not stored. |
+| Paper II | Delivery now stores complete Guide Clauses 35–50, 67–73 and 89–91. Postal Manual Volume VI Part III stores complete Rules 86–120. Postal Manual Volume VII stores complete Chapters I–VIII from the official India Code text. | Manual VI remains `source_declared` because the user-provided scan carries third-party distribution headers; those non-manual headers are not stored. |
 | Paper III | Standard and North-East Language-test variants are rendered in Syllabus Copy with duration, marks, question structure, and writing requirements. | **Syllabus Copy only.** No language chapter materials are seeded. |
 | Paper IV | Data Entry Skill Test duration, marks, and 600-key-depression requirement are rendered in Syllabus Copy. | **Syllabus Copy only.** No skill-test lesson materials are seeded. |
 
@@ -32,7 +32,7 @@ The Academy reader is configured to display **official study text only**. It doe
 |---|---|---|
 | Delivery and customer-facing postal operations | PO Guide Part I, complete Delivery Clauses 35–50; Re-direction Clauses 67–73; Notes for Public Information Clauses 89–91. | **Complete mapped Guide text.** |
 | Head Postman and Postman Operations | Postal Manual Volume VI Part III, complete Rules 86–120. | **Complete mapped Manual text.** User-provided copy remains `source_declared`; third-party scan headers are excluded. |
-| RMS and Mail Guard Operations | Postal Manual Volume VII, Ninth Edition, complete Chapters I–III from official India Code text. | **Complete mapped Manual text.** Historical/manual boundary remains visible through source metadata. |
+| RMS and Mail Guard Operations | Postal Manual Volume VII, Ninth Edition, complete Chapters I–VIII from official India Code text. | **Complete mapped Manual text.** Historical/manual boundary remains visible through source metadata. |
 
 ## Formatting and verification boundaries
 

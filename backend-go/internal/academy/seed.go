@@ -1227,9 +1227,9 @@ func studyMaterials() []StudyMaterial {
 		},
 		{
 			ID: "material-p2-rms-mail-guard-v1", TopicID: "p2-rms-mail-guard",
-			OfficialExtract:        manualVIIChaptersIToIII,
-			ExtractSourceReference: "Postal Manual Volume VII, Ninth Edition, official India Code text, complete Chapters I–III",
-			ExtractPageReference:   "Official India Code source retrieved 25 August 2026; complete bounded Chapters I–III text. The source PDF is not stored, served or linked from the Academy reader.",
+			OfficialExtract:        manualVIIChaptersIToVIII,
+			ExtractSourceReference: "Postal Manual Volume VII, Ninth Edition, official India Code text, complete Chapters I–VIII",
+			ExtractPageReference:   "Official India Code source retrieved 25 August 2026; complete bounded Chapters I–VIII text. The source PDF is not stored, served or linked from the Academy reader.",
 			ExplanationEN:          "",
 			ExplanationHinglish:    "",
 			LearningObjective:      "",
@@ -1238,7 +1238,7 @@ func studyMaterials() []StudyMaterial {
 			ExamFocus:              "",
 			QuickRevision:          "",
 			TeachingAidLabel:       "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-products-services-v1", TopicID: "p1-products-services",

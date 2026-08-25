@@ -57,13 +57,19 @@ func TestManualSyllabusRangesRemainCompleteAndOfficialOnly(t *testing.T) {
 		},
 		{
 			topicID: "p2-rms-mail-guard",
-			minimum: 150000,
+			minimum: 280000,
 			markers: []string{
 				"CHAPTER I Miscellaneous Rules",
 				"a) Mail Department Head Sorting Assistant",
 				"11. Receipts to be taken in hand to hand exchanges.",
 				"CHAPTER 2 GENERAL RULES FOR TRANSIT SECTION AND MAIL OFFICES",
 				"CHAPER 3 SORTING MAIL OFFICES",
+				"CHAPTER 4 TRANSIT SECTIONS AND TRANSIT MAIL OFFICES",
+				"CHAPTER 5 RECORD OFFICES",
+				"CHAPTER 6 MAILMAN AND VAN ATTENDANTS",
+				"CHAPTER 7 MAIL OPERATIONS",
+				"CHAPTER 8 BAG ACCOUNTING",
+				"18.Money Order Check slip 19. Weighment system label",
 			},
 		},
 	}

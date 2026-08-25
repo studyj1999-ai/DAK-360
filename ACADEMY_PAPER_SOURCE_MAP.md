@@ -36,7 +36,7 @@ These syllabus items remain visible under Paper I. They do not use postal manual
 |---|---|---|---:|---|
 | Delivery of mails; refusal; payment of money order; redirection; address change; deceased addressee; detention; rural facilities | Post Office Guide Part I, Section I | Delivery Clauses 35–50; Redirection Clauses 67–73; Notes for Public Information Clauses 89–91 | Delivery 53 onwards; Redirection 67 onwards; notes page 72 | `paper-2/po-guide/delivery-and-public-information` |
 | Head Postman; postal business; forms; Postman's Book; address; damaged articles; delivery; receipts; e-money orders; Village Postman | Postal Manual Volume VI Part III | Rules 86–120; core syllabus rules 86–100 and relevant related rules | Head Postman 51; postal business/forms 52; Postman's Book 52–54; address/damaged articles 54; delivery 56; illiterate delivery 58; e-money orders 61–62; letter-box duties 66 | `paper-2/manual-vi-iii/postman-operations` |
-| Stamps and seals; portfolio; stationery; daily report; mail abstract; exchange of mails; cage TB; mail disposal; transit bags; Mail Guard/Agent duties; A/B Orders | Postal Manual Volume VII | Official India Code Volume VII chapters 1–8, with rule-level mapping to be created from the official PDF before extracts are published | Official India Code PDF | `paper-2/manual-vii/rms-and-mail-guard-operations` |
+| Stamps and seals; portfolio; stationery; daily report; mail abstract; exchange of mails; cage TB; mail disposal; transit bags; Mail Guard/Agent duties; A/B Orders | Postal Manual Volume VII | Complete official India Code Volume VII Chapters I–VIII | Official India Code PDF | `paper-2/manual-vii/rms-and-mail-guard-operations` |
 
 ## Source Status Rules
 
