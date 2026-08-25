@@ -1083,104 +1083,48 @@ func studyMaterials() []StudyMaterial {
 		},
 		{
 			ID: "material-p1-business-hours-v1", TopicID: "p1-business-hours",
-			OfficialExtract: `3. Night Post Offices. – (i) The working hours of the post offices are generally fixed by the Head of the Circle according to the timings given in clause 5 of the Post Office Guide. However the Director-General may extend the working hours of any post office up to 8:30 P.M. and keep them open on Sundays also. These post offices will be termed ‘night post offices’ and will transact those transactions which have been authorized by the Director-General in this behalf.
-
-(ii) During the extended hours, these post offices will generally book registered articles including V.P. articles, issue T.M.Os, and sell I.P.Os. and postage stamps. Deposits into Savings Bank Account and sale of cash certificates will be available upto 7.00 p.m. on week days only. Payment of T.M.Os will also be effected upto 6 p.m.
-
-(iii) On Sundays and National Holidays as well as other P.O. holidays the Night Post Offices function and observe restricted working hours. These offices work for one shift only from 10:00 to 17.00 hours. The delivery functions of the offices are entirely suspended as well as the payment of Money Orders and Saving Banks and post office Certificates are also suspended on these days.
-
-(iv) Night Post Offices are indicated in the list of Post Offices in Part III of this Guide.
-
-5. Normal week days. – (i) At every Post Office and RMS Office, the hours during which business is transacted with the public and the times at which mails are delivered and dispatched are conspicuously notified. The public business hours are fixed with regard to local convenience and the arrival and departure timings of the mails and all work at the Post Office counters is stopped precisely at the latest hours fixed.
-
-The business hours in the principal Post Offices are generally as indicated below on normal week days, which are not post office holidays:
-- For reference and enquiries, sale of postage stamps and stationery and grant of certificate of posting: during the entire working hour of the office.
-- For booking of registered and insured articles, including value payable articles, parcels and telegraphic money orders: for about six to seven hours; on Saturdays usually for five hours stopping at 3 p.m.
-- For issue of money orders, sale and payment of postal orders, Savings Bank and Post Office Certificate transactions and payment of telephone bills etc.: for about five hours; on Saturdays for three hours stopping at 1 p.m.
-
-(ii) Post Offices in charge of extra-departmental agents are kept open for a maximum period of five hours only.
-
-NOTE. – The delivery of registered, insured and V.P. articles, and payment of money orders at the window of the Post Office usually be attended to between the hours fixed for the booking of the respective classes of articles.
-
-(iii) Arrangements have been made in most stationery RMS offices for the booking of registered articles of letter mail, RD articles and the sale of postage stamps and stationery. The hours during which these services will be available are notified at each office. A list of R.M.S. Offices doing such Post Office work will be found in Part III of this Guide.
-
-(iv) Facilities are provided at all important offices for the posting of correspondence and for the booking of registered letters for a limited period beyond the normal scheduled hours on payment of a late fee. The rates of late fee charged are indicated in the Appendix to this Part.
-
-7. Business done on Sundays and P.O. holidays.
-(a) Except the Night Post Offices all post offices and Mobile Post Offices are generally closed on Sundays and P.O. Holidays and no business transacted with the public. There is also no clearance of street letter post boxes or delivery of mails on such days.
-
-(b) Facilities are provided for the posting of letters on which the prescribed late fee is paid during certain specific hours in the letter boxes at RMS offices and at selected offices. Such postings can also be made in the letter boxes of the mail vans of R.M.S. Sections. Machine franked articles should not be posted either in the Post Office letter box or the mail van letter box.
-
-(c) Registered newspapers and packets of registered newspapers are accepted on Sundays and P.O. holidays without payment of any late fee in Press Sorting Offices, R.M.S. offices and at Night Post Offices.
-
-(d) Generally, all RMS offices sell stamps and postal stationery and grant certificates of posting and book registered articles on payment of usual late fee during specified hours on Sundays and P.O. holidays.
-
-NOTE 1. – Postage stamps, postcards, inland letters, and envelopes are also sold at the telegraph branches of the combined post and telegraph offices during the hours they are open to public.
-
-8. Post Office Holidays. – The following holidays are observed as Post Office holidays:
-(1) Republic Day (26th January); (2) Independence Day (15th August); (3) Mahatma Gandhi’s Birthday (2nd October); (4) Idul-Zuha (Bakr-Id); (5) Muharram; (6) Idul-Fitr; (7) Good Friday (Friday before Easter Sunday); (8) Christmas Day (25th December); (9) Budha Purnima; (10) Guru Nanak Birthday; and (11) Mahavir Jayanti.
-
-In addition the post offices observe post office holidays on five other days which vary from Circle to Circle.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clause 3 and Clauses 5, 7–8", ExtractPageReference: "User-supplied PDF pages 18–21; historical/manual syllabus text",
-			ExplanationEN: `**Read the chapter as a relationship between normal hours, extended hours and holiday exceptions.**
-
-- **Normal Post Office / RMS Office:** the central rule is local notification. The Guide does not give one permanent all-India public timetable; it says hours depend on local convenience and mail arrival / departure.
-- **Night Post Office:** this is not every office open late. In the Guide it is an office whose hours may be extended by the Director-General and which performs only the transactions authorised for it.
-- **Sunday and holiday rule:** ordinary offices are generally closed, but the Guide states specific exceptions for Night Post Offices, selected RMS / letter-box posting routes and listed newspaper acceptance.
-- **Service-by-service distinction:** booking, counter delivery, savings-bank work and money-order payment do not automatically have the same hours. Read the named service and the exact condition in the clause.
-- **Historical boundary:** the stated times, holiday list, late-fee arrangement, E.D. terminology and combined Post-and-Telegraph references are historical Guide text for syllabus study. For a current opening hour, holiday or service-availability question, check the concerned Post Office’s current official notice or India Post service channel.`,
-			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			OfficialExtract:        paperIGuideBusinessHours,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, complete Clauses 3–8",
+			ExtractPageReference:   "User-provided PO Guide Part I; complete bounded syllabus clause range. The source PDF remains outside the repository, database and website.",
+			ExplanationEN:          "",
+			ExplanationHinglish:    "",
+			LearningObjective:      "",
+			KeyDefinitions:         "",
+			ExampleText:            "",
+			ExamFocus:              "",
+			QuickRevision:          "",
+			TeachingAidLabel:       "", TeachingAidText: "",
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-definitions-v1", TopicID: "p1-definitions",
-			OfficialExtract: `1. Postmaster-General. – The expression ‘Postmaster-General’ means a Principal Chief Postmaster-General, Chief Postmaster-General, Regional Postmaster General, or a Director of Postal Services and includes any other officer exercising the powers of the Principal Chief Postmaster-General, Chief Postmaster-General or Regional Postmaster-General.
-
-2. Railway Mail Service. – The expression Railway Mail Service means the service responsible for the carriage of mails by rail, road, river and air and for the collection and distribution of mails received from Post Offices by Mail Offices and sections.
-
-4. Superintendent. – Superintendent of Post Offices is the Chief Officer in charge of a Postal Division and Superintendent of RMS is the Officer holding a similar position of a RMS Division.
-
-5. Head Office. – A Head Office is the main office of a group Post Offices consisting of itself and a number of small offices called sub and branch offices which have been placed under its Accounts jurisdiction. It is the main office of account for itself and for all the sub and branch offices within the group.
-
-7. Sub-Office. – (1) A sub-office is Post Office subordinate to and in account with a Head Office and its monetary transaction are incorporated in the accounts of the latter office.
-
-8. Branch Office. – (1) A Branch Office is a Post Office of lower status than a sub-office. It is in direct account with a Head or sub-office which is termed its accounts office and its monetary transactions are incorporated in the accounts of the latter office.`,
-			ExtractSourceReference: "Postal Manual Volume V, Chapter I — Definitions, Rules 1, 2, 4, 5, 7 and 8", ExtractPageReference: "Uploaded PDF pages 6–9; user-provided copy, source origin confirmation pending",
-			ExplanationEN:       "This lesson groups related definitions rather than treating them as isolated words. Rules 1 and 4 name levels of administrative responsibility. Rule 2 explains RMS as the mail-carriage and mail-distribution service. Rules 5, 7 and 8 distinguish a Head Office, Sub-Office and Branch Office through their stated account relationships. Use the exact rule text for exam recall, and do not turn these historical definitions into a claim about current organisational design without a current official source.",
-			ExplanationHinglish: "Definitions ko sirf word-by-word yaad mat karo. Is set mein do ideas hain: pehla administration aur RMS role; doosra account relationship of HPO, SO aur BO. HPO group ka main accounts office hota hai. SO Head Office ke under aur account mein hota hai. BO, SO se lower status ka hota hai aur Head/SO accounts office se direct account mein hota hai. Exam mein HPO–SO–BO ki accounting relationship ko mix nahi karna.",
-			LearningObjective:   "Recall the manual’s definitions for Postmaster-General, RMS, Superintendent, Head Office, Sub-Office and Branch Office, while separating administrative responsibility from accounts relationship.",
-			KeyDefinitions:      "RMS: carriage of mails by rail, road, river and air, plus collection and distribution through Mail Offices and sections.\nHead Office: main office of the stated group and main office of account.\nSub-Office: subordinate to and in account with a Head Office.\nBranch Office: lower status than a Sub-Office and in direct account with its stated accounts office.",
-			ExampleText:         "Practice distinction: if a question asks which office is described as the main office of account for a group, identify Head Office. If it asks which is subordinate to and in account with a Head Office, identify Sub-Office.",
-			ExamFocus:           "This manual copy is stored as source-declared, not independently source-verified. Use the record for syllabus study with its visible status; do not cite it as a current service or organisational policy.",
-			QuickRevision:       "Manual V: RMS = carriage plus collection/distribution. HPO = main office of account. SO = subordinate to and in account with HPO. BO = lower than SO, direct account with its accounts office.",
-			TeachingAidLabel:    "Account relationship map", TeachingAidText: "Exam cue: Head Office → Sub-Office → Branch Office. Read the rule wording carefully: the relevant distinction here is the accounts relationship, not an assumption about every service currently available.",
-			VerificationStatus: "source_declared", ContentVersion: 1,
+			OfficialExtract:        manualVDefinitionsRules1To57,
+			ExtractSourceReference: "Postal Manual Volume V, Chapter I — Definitions, complete Rules 1–57 including printed lettered rules",
+			ExtractPageReference:   "User-provided Postal Manual Volume V; complete bounded Chapter I rule range. The source PDF remains outside the repository, database and website.",
+			ExplanationEN:          "",
+			ExplanationHinglish:    "",
+			LearningObjective:      "",
+			KeyDefinitions:         "",
+			ExampleText:            "",
+			ExamFocus:              "",
+			QuickRevision:          "",
+			TeachingAidLabel:       "", TeachingAidText: "",
+			VerificationStatus: "source_declared", ContentVersion: 2,
 		},
 		{
 			ID: "material-p2-head-postman-v1", TopicID: "p2-head-postman",
-			OfficialExtract: `86. Head Postmen. – (1) In the larger offices, there are usually one or more postmen designated head postmen who are entrusted with the duty of conveying money to and from the treasury, sub-treasury or Bank or town S.Os. Head postmen may also be required to take out for delivery articles that have been returned by other postmen as unclaimed or refused and to take up the work of any postman who may be temporarily absent.
-
-(2) For the sake of greater security, a head postman may be ordered by the postmaster to accompany a postman to whom several insured articles or e-money orders of considerable aggregate value have been made over for delivery or payment.
-
-(3) Head postmen may be employed to make enquiries into minor complaints, verify payment of e-money orders and test the work of postmen and letter-box attendants when they can be spared for such a purpose.
-
-89. Postman's book. – (1) Every postman must keep a book in Form Ms. 27, in which, before proceeding on his beat, he should enter particulars of the e-money orders and other articles entrusted to him for payment or delivery.`,
-			ExtractSourceReference: "Postal Manual Volume VI Part III, Rules 86 and 89", ExtractPageReference: "Uploaded PDF pages 51–52; user-provided copy with third-party distribution headers, source-origin confirmation pending",
-			ExplanationEN:       "Rule 86 gives the Head Postman an operational support and control role in larger offices: specified money conveyance, helping with returned or unattended work, additional security accompaniment when ordered, limited enquiries, verification of e-money-order payment, and work testing. Rule 89 adds a documentation habit: the Postman’s Book records entrusted articles and e-money orders before the beat starts. Learn each responsibility from the rule; do not infer an unmentioned authority or current workflow from it.",
-			ExplanationHinglish: "Head Postman ko sirf senior delivery staff samajhkar answer mat dena. Rule 86 mein specific kaam diye hain—certain money conveyance, unclaimed/refused returned articles ka delivery support, absent postman ka work, order par security accompaniment, minor complaint enquiry, e-MO payment verification aur work testing. Rule 89 ka key point: beat start hone se pehle entrusted articles aur e-MO details Postman’s Book mein enter hoti hain. Rule mein jo nahi likha, woh assume nahi karna.",
-			LearningObjective:   "List the cited Rule 86 Head Postman functions and explain the pre-beat recording purpose of the cited Rule 89 Postman’s Book text.",
-			KeyDefinitions:      "Head Postman: the designated postman described in Rule 86 for the listed duties in larger offices.\nPostman’s Book: Form Ms. 27, in which Rule 89 requires particulars of entrusted e-money orders and other articles before the beat.\nBeat: the delivery round referenced by Rule 89.",
-			ExampleText:         "Practice distinction: a question asks what must be done before proceeding on the beat under the cited Rule 89. The answer is to enter the particulars of entrusted e-money orders and other articles in the Postman’s Book—not to guess a new digital process.",
-			ExamFocus:           "The uploaded Manual VI copy carries third-party distribution headers and is marked source-declared. No figure, rate, current authority, or modern process should be inferred from it without an independently verified current Department of Posts source.",
-			QuickRevision:       "Rule 86: Head Postman support, security, enquiry, verification, testing. Rule 89: before the beat, record entrusted e-MOs and articles in Form Ms. 27.",
-			TeachingAidLabel:    "Beat-start checklist", TeachingAidText: "Before beat: Postman’s Book → record entrusted e-MOs / articles. Operational support: Head Postman duties only as listed in Rule 86.",
-			VerificationStatus: "source_declared", ContentVersion: 1,
+			OfficialExtract:        manualVIPartIIIRules86To120,
+			ExtractSourceReference: "Postal Manual Volume VI Part III, complete Rules 86–120",
+			ExtractPageReference:   "User-provided Postal Manual Volume VI Part III; complete bounded rule range. Third-party distribution headers were excluded as non-manual scan artefacts; the source PDF remains outside the repository, database and website.",
+			ExplanationEN:          "",
+			ExplanationHinglish:    "",
+			LearningObjective:      "",
+			KeyDefinitions:         "",
+			ExampleText:            "",
+			ExamFocus:              "",
+			QuickRevision:          "",
+			TeachingAidLabel:       "", TeachingAidText: "",
+			VerificationStatus: "source_declared", ContentVersion: 2,
 		},
 		{
 			ID: "material-p1-postage-stamps-v1", TopicID: "p1-postage-stamps",
@@ -1268,41 +1212,33 @@ In addition the post offices observe post office holidays on five other days whi
 		},
 		{
 			ID: "material-p2-delivery-mails-v1", TopicID: "p2-delivery-mails",
-			OfficialExtract: `35. Definition. – The delivery of a postal article at the house or office of the addressee or to addressee or his servant or agent or other person considered to be authorized to receive the article according to the usual manner of delivering postal articles to the addressee is deemed to be delivered to the addressee under the Post Office Act.
-
-36. Delivery of registered articles – No registered articles of any kind will be delivered to the addressee unless and until he or his agent authorized in writing has signed a receipt for it, in the prescribed form which will be presented to him for signature by the postman who delivers the registered article.
-
-37. Refusal of registered articles presented for delivery – If the addressee, while refusing to take delivery on presentation of the registered article to him, makes an application in writing to the post office of delivery for the detention of the article or if the addressee is not found at the address given on the article, the article shall be detained in the post office for a period not exceeding seven days from the relevant presentation or delivery attempt. If the addressee fails to take delivery within that period, the article will be returned to the office of posting for delivery to the sender.
-
-47. Payment of Money Orders – The payment of a money order will ordinarily be made at the address of the payee on his signing the money order and acknowledgement and returning them to the postman.`,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — Delivery, selected Clauses 35–37 and 47", ExtractPageReference: "Uploaded PDF page 53 onwards; source text historically corrected up to 1 July 1985",
-			ExplanationEN:       "The chapter tests the source’s delivery chain: authorised receipt can amount to delivery, registered articles require the cited receipt process, a refused or unavailable registered article follows the cited detention/return path, and the money-order paragraph describes the source’s ordinary acknowledgement-based payment step. Do not use historic periods, amount thresholds, or procedures here as current service advice.",
-			ExplanationHinglish: "Paper II mein delivery ka flow yaad rakho: authorised recipient ka concept, registered article ke liye prescribed receipt, refusal/not-found case mein detention aur then return path, aur money-order payment ke liye acknowledgement. Current e-MO, ID, amount, delivery period ya service workflow ke liye fresh official source check karna mandatory hai.",
-			LearningObjective:   "Describe the cited registered-article receipt and refusal flow, and identify the acknowledgement step described for money-order payment.",
-			KeyDefinitions:      "Authorised recipient: person treated as authorised under the cited delivery definition.\nRegistered article: requires the cited prescribed receipt before delivery.\nOffice of posting: defined in the source note as the delivery post office serving the sender’s address.",
-			ExampleText:         "Practice distinction: a registered article is not treated in the cited clause as delivered merely because it arrived at an address; the required receipt step is part of the delivery rule.",
-			ExamFocus:           "Historic detention periods, financial thresholds, fees, identity checks, and e-money-order procedures are not current service guidance.",
-			QuickRevision:       "Delivery concept → registered receipt → refusal/not-found path → acknowledgement-based MO payment in cited rule.",
-			TeachingAidLabel:    "Registered-delivery flow", TeachingAidText: "Present article → prescribed receipt → delivery. Refusal/not found → cited detention route → return path. Live service details require current official instructions.",
-			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+			OfficialExtract:        paperIIGuideDeliveryAndPublicInformation,
+			ExtractSourceReference: "Post Office Guide Part I, Section I: Delivery Clauses 35–50; Re-direction Clauses 67–73; Notes for Public Information Clauses 89–91",
+			ExtractPageReference:   "User-provided PO Guide Part I; complete bounded Paper II syllabus clause ranges. The source PDF remains outside the repository, database and website.",
+			ExplanationEN:          "",
+			ExplanationHinglish:    "",
+			LearningObjective:      "",
+			KeyDefinitions:         "",
+			ExampleText:            "",
+			ExamFocus:              "",
+			QuickRevision:          "",
+			TeachingAidLabel:       "", TeachingAidText: "",
+			VerificationStatus: "historical_source_verified", ContentVersion: 2,
 		},
 		{
 			ID: "material-p2-rms-mail-guard-v1", TopicID: "p2-rms-mail-guard",
-			OfficialExtract: `Postal Manual Volume VII, Chapter I, Rule 6. Date on stamps and seals. – The date shown by the date stamps and seals of a set of section or mail office should be that of the day on which the working hours of the set begin.
-
-Rule 11. Receipts to be taken in hand-to-hand exchanges. – Whenever registered and parcel articles have to be transferred loose, the specified receipt procedure applies. Where the number of articles is large, they should be enclosed in a registered or parcel bag; where the number is small and can be counted within the time available, they may be made over loose under receipt on the duplicate copy of the registered or parcel list.
-
-The Manual’s listed RMS work papers include the Daily Report, Registered Abstract, Parcel Abstract, Sectional Mail List and Mail Abstract. The Daily Report is compiled by the Head Sorting Assistant, Mail Guard or Mail Agent from notes of irregularities taken during the working hours of the set and is written up during attendance hours.`,
-			ExtractSourceReference: "Postal Manual Volume VII (India Code), Chapter I Rules 6 and 11; listed RMS work-paper text", ExtractPageReference: "Official India Code source, Postal Manual Volume VII, Ninth Edition; retrieved 23 August 2026",
-			ExplanationEN:       "The Paper II RMS chapter is an operations-and-accountability topic. The cited rule connects stamps and seals to the working-day basis of the set; the exchange rule connects hand-to-hand transfer with receipt evidence; and the work-paper list connects field operations with recordkeeping. This is not a substitute for a current working order, local schedule, or safety instruction.",
-			ExplanationHinglish: "RMS chapter ka main logic chain hai: working set → correct date stamp/seal → hand-to-hand exchange ka receipt proof → daily record/work papers. Mail Guard ya RMS role mein sirf mail carry nahi; accountability aur documentation bhi exam focus hai. Actual live working order, route ya local timetable ke liye current departmental instruction dekho.",
-			LearningObjective:   "Explain the cited stamp-date, hand-to-hand receipt, Daily Report, and Mail Abstract concepts in the Manual VII RMS framework.",
-			KeyDefinitions:      "Set: the working unit referred to by the cited date rule.\nHand-to-hand exchange: transfer process requiring the cited receipt evidence.\nMail Abstract: one of the named RMS work papers.\nDaily Report: record compiled from irregularity notes during the set’s working hours.",
-			ExampleText:         "Practice distinction: when a small number of registered or parcel articles can be counted in available time, the cited rule permits loose transfer only under receipt on the duplicate relevant list.",
-			ExamFocus:           "Do not infer a present local mail schedule, staffing pattern, operational system, or procedural update from this Ninth Edition manual extract.",
-			QuickRevision:       "RMS cues: date = day set begins; exchange = receipt evidence; work papers = Daily Report + abstracts + mail list; reporting supports accountability.",
-			TeachingAidLabel:    "RMS accountability chain", TeachingAidText: "Set begins → date stamp/seal → exchange receipt → work papers / Daily Report. For live workflow, consult current departmental instructions.",
-			VerificationStatus: "historical_source_verified", ContentVersion: 1,
+			OfficialExtract:        manualVIIChaptersIToIII,
+			ExtractSourceReference: "Postal Manual Volume VII, Ninth Edition, official India Code text, complete Chapters I–III",
+			ExtractPageReference:   "Official India Code source retrieved 25 August 2026; complete bounded Chapters I–III text. The source PDF is not stored, served or linked from the Academy reader.",
+			ExplanationEN:          "",
+			ExplanationHinglish:    "",
+			LearningObjective:      "",
+			KeyDefinitions:         "",
+			ExampleText:            "",
+			ExamFocus:              "",
+			QuickRevision:          "",
+			TeachingAidLabel:       "", TeachingAidText: "",
+			VerificationStatus: "historical_source_verified", ContentVersion: 2,
 		},
 		{
 			ID: "material-p1-products-services-v1", TopicID: "p1-products-services",

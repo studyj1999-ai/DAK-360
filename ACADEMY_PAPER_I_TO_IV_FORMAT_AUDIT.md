@@ -1,47 +1,41 @@
-# Academy Paper I–IV: Final Formatting and Source Audit
+# Academy Paper I–IV: Source and Formatting Audit
 
 **Audit date:** 25 August 2026
-**Scope:** The live MTS / Postman / Mail Guard Academy syllabus and reader records.
+**Scope:** MTS / Postman / Mail Guard Academy syllabus records and official-text reader.
 
-## Executive result
+## Result
 
-The **Paper I PO Guide Part I sequence is source-led and available with direct Guide text**. The Syllabus Copy grouping now follows the supplied examination images, including the correction that **Duties of Letter Box Peon is shown under Post Office Guide Part I**.
+The Academy reader is configured to display **official study text only**. It does not render explanation, practice, revision, or generic visual fields. The approved official India Post Organisation material and charts remain the sole Organisation-specific visual exception.
 
-However, the audit does **not** support a claim that every remaining Postal Manual chapter is already complete official text as-is. The current Postal Manual Volume V, Volume VI Part III and Volume VII records have direct source-backed extracts, but their stored length and stated rule/chapter range show that they are **bounded extracts**, not complete transcriptions of every mapped rule or chapter. Paper III and Paper IV currently have a correct Syllabus Copy presentation, but no chapter-note records are seeded yet.
+| Paper | Source-coverage status | Reader / publication boundary |
+|---|---|---|
+| Paper I | The syllabus-ordered PO Guide Part I units use complete mapped direct clause ranges. Postal Manual Volume V Definitions now stores complete Chapter I Rules 1–57, including printed lettered rules. | Historical manual and Guide text is study material, not current tariff, service, eligibility, or operational advice. |
+| Paper II | Delivery now stores complete Guide Clauses 35–50, 67–73 and 89–91. Postal Manual Volume VI Part III stores complete Rules 86–120. Postal Manual Volume VII stores complete Chapters I–III from the official India Code text. | Manual VI remains `source_declared` because the user-provided scan carries third-party distribution headers; those non-manual headers are not stored. |
+| Paper III | Standard and North-East Language-test variants are rendered in Syllabus Copy with duration, marks, question structure, and writing requirements. | **Syllabus Copy only.** No language chapter materials are seeded. |
+| Paper IV | Data Entry Skill Test duration, marks, and 600-key-depression requirement are rendered in Syllabus Copy. | **Syllabus Copy only.** No skill-test lesson materials are seeded. |
 
 ## Paper I
 
-| Syllabus group | Current formatting / source status | Audit result |
+| Syllabus group | Controlled direct source range | Audit status |
 |---|---|---|
-| Post Office Guide Part I: Organisation through Prohibited Postal Articles | Dark official headings and ordered source text. The reader hides assistant explanation. Organisation retains approved official India Post data and charts. | **Ready as direct syllabus-linked Guide text.** |
-| Payment of Postage, Stamps and Stationery | Full bounded source range for Clauses 9–14 is present, including the Guide’s historical Franking Machine text under Clause 11. | **Ready as direct Guide text.** |
-| Products and Services | Uses current first-party India Post source grouping. | Current-source section; not a PO Guide transcription. |
-| Postal Manual Volume V: Definitions (Rules 1–57) | Direct extract is present and source-mapped, but the stored record is a short bounded extract rather than all Rules 1–57. | **Needs full official-manual expansion before calling it complete as-is.** |
-| Part B: General Awareness and Basic Arithmetic | Correctly shown in the Syllabus Copy as syllabus topics. | **No official manual chapter notes seeded.** |
+| Organisation and Type of Post Offices | PO Guide Part I, Clauses 1–2; approved official India Post Organisation material follows the Guide text. | **Complete mapped Guide text.** The 16-Circle and normal-hours source tables have dedicated responsive renderers. |
+| Business Hours | PO Guide Part I, Clauses 3–8. | **Complete mapped Guide text.** Includes Night Post Offices, Mobile Post Offices, normal-weekday schedule, Sunday/holiday rules, and holiday list. |
+| Payment of Postage, Stamps and Stationery | PO Guide Part I, Clauses 9–14. | **Complete mapped Guide text.** Franking Machine remains inside historical Clause 11 under this topic. |
+| Posting, Address, Post Boxes/Bags, Letter Box Peon, Official Articles, Prohibited Articles | PO Guide Part I, mapped ranges: 15–25, 26–31, 55–56, 18–19, 198–207, and 209–214. | **Complete mapped Guide text.** Letter Box Peon remains grouped under PO Guide Part I in Syllabus Copy. |
+| Products and Services | Dated first-party India Post source records. | Current-source category content; it is not presented as a historical Guide transcription. |
+| Definitions | Postal Manual Volume V, Chapter I, complete Rules 1–57 including printed lettered rules. | **Complete mapped Manual text.** User-provided source status remains `source_declared`. |
+| Part B — General Awareness and Basic Arithmetic | Supplied syllabus transcription. | **Syllabus outline only.** It is not a postal manual source range. |
 
 ## Paper II
 
-| Syllabus group | Current formatting / source status | Audit result |
+| Syllabus group | Controlled direct source range | Audit status |
 |---|---|---|
-| Post Office Guide Part I: Delivery and customer-facing operations (Clauses 35–50) | Source-backed direct extract exists. | **Bounded extract; needs full clause-range expansion for complete as-is coverage.** |
-| Postal Manual Volume VI Part III: Head Postman and Postman Operations (Rules 86–120) | Source-backed direct extract exists. | **Bounded extract; needs full official Rules 86–120 text for complete as-is coverage.** |
-| Postal Manual Volume VII: RMS and Mail Guard Operations (Chapters I–III) | Source-backed direct extract exists. | **Bounded extract; needs full official Chapters I–III text for complete as-is coverage.** |
+| Delivery and customer-facing postal operations | PO Guide Part I, complete Delivery Clauses 35–50; Re-direction Clauses 67–73; Notes for Public Information Clauses 89–91. | **Complete mapped Guide text.** |
+| Head Postman and Postman Operations | Postal Manual Volume VI Part III, complete Rules 86–120. | **Complete mapped Manual text.** User-provided copy remains `source_declared`; third-party scan headers are excluded. |
+| RMS and Mail Guard Operations | Postal Manual Volume VII, Ninth Edition, complete Chapters I–III from official India Code text. | **Complete mapped Manual text.** Historical/manual boundary remains visible through source metadata. |
 
-## Paper III and Paper IV
+## Formatting and verification boundaries
 
-| Paper | Current presentation | Audit result |
-|---|---|---|
-| Paper III: Knowledge of Local Language | The Syllabus Copy renders both the standard and North-East-circle variants, with duration, marks, question structure and writing requirements from the supplied image. | **Syllabus formatting is ready. No chapter notes are seeded.** |
-| Paper IV: Data Entry Skill Test | The Syllabus Copy renders the 15-minute, 25-mark test and 600 key-depressions requirement from the supplied image. | **Syllabus formatting is ready. No chapter notes are seeded.** |
+The reader keeps backend source strings intact while applying dark clause/rule headings and responsive tables where table source material is known. The current public Vercel URL was still serving an older frontend bundle at the prior deployment probe; the table-rendering commit and all subsequent source work are pushed to `main`, but **public visual verification must be repeated after the renewed Vercel connection propagates the fresh bundle**.
 
-## Formatting findings
-
-The reader code renders one **Official study text** block, with dark clause headings and ordered source points. It does not render either assistant explanation field or generic topic visuals. The only retained visual exception is the approved official Organisation chart set. The live API is current for the expanded Paper I Guide ranges. At the last browser check, the frontend still showed a duplicate visual numeral pattern such as `1. 1.` in the Payment of Postage page, even after the cleanup commit was pushed; this is a frontend deployment/cache timing issue to re-check after the newest static bundle reaches the public site.
-
-## Required next correction order
-
-1. Expand **Postal Manual Volume V Definitions** from the official Manual V source, Rules 1–57.
-2. Expand **Paper II PO Guide Delivery** from the official Guide source, Clauses 35–50.
-3. Expand **Postal Manual Volume VI Part III** from the official manual, Rules 86–120.
-4. Expand **Postal Manual Volume VII** from the official manual, Chapters I–III.
-5. Only after official source expansion, add any explanation when specifically requested.
+No raw PDF, DOC, or DOCX is stored in the repository, database, or Academy website. The Go seed contains only bounded text required by the mapped syllabus ranges. Regression tests protect start/end markers, intermediate rules, chapter order, removal of non-manual scan headers, minimum source length, and absence of assistant-authored explanation in each expanded direct-source material record.
