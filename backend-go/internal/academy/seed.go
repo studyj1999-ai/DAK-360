@@ -1268,12 +1268,7 @@ Business Services: the India Post Business Services page lists BNPL, Direct Mark
 
 19. Posting in Special Letter Boxes – Letter Boxes marked ‘For letters only’ should be used for the posting only of letters and postcards. Similarly, the special letter boxes provided in the cities for posting of Air Mail Articles and QMS articles be used only for posting such classes of articles. Other articles if posted in such special letter-boxes are liable to detention. QMS articles should bear full PIN below the name of the town of destination.`,
 			ExtractSourceReference: "Post Office Guide Part I, Section I, Clauses 18–19; the supplied Paper I syllabus places Duties of Letter Box Peon under Post Office Guide Part I", ExtractPageReference: "User-supplied PO Guide Part I, Clauses 18–19; supplied syllabus image page 13",
-			ExplanationEN: `**Use the PO Guide Part I text because this syllabus subject is listed under that Guide.**
-
-- **Ordinary letter boxes:** the Guide permits the named articles only when the prescribed postage and late fee, where applicable, are fully prepaid.
-- **Machine franking:** Clause 18 says that machine franked articles should not be posted in these letter boxes.
-- **Special letter boxes:** a box marked for a particular class may be used only for that class. A wrong article may be detained.
-- **Source boundary:** this accessible Guide extract supplies the letter-box rules. No duties from a different manual are inserted into this Paper I Guide chapter. Any current local clearance arrangement must be checked through the concerned Post Office’s official notice.`,
+			ExplanationEN:       "",
 			ExplanationHinglish: "",
 			LearningObjective:   "",
 			KeyDefinitions:      "",

@@ -223,3 +223,4 @@
 - [x] Inventory every remaining uploaded Postal Guide and Manual source, map each to its exact Paper I–IV syllabus chapter, and identify every unseeded rule, clause, sub-rule, source table, and continuation.
 - [x] Add every remaining mapped uploaded-source range to the relevant Academy chapter in exact source order with no omitted wording, fabricated content, raw-file storage, or assistant explanation.
 - [x] Add boundary, order, source-table, and no-substitution regression coverage for every newly completed Guide or Manual chapter, then refresh the Paper I–IV source audit.
+- [x] Remove legacy stored assistant commentary from the PO Guide Letter Box Peon material and guard that direct Guide chapter as official-text-only data.

@@ -73,6 +73,9 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if byTopic["p1-letterbox-peon"].OfficialExtract == "" || byTopic["p1-letterbox-peon"].VerificationStatus != "historical_source_verified" {
 		t.Fatal("expected the Letter Box Peon topic to use the PO Guide Part I source text shown by the Paper I syllabus")
 	}
+	if byTopic["p1-letterbox-peon"].ExplanationEN != "" || byTopic["p1-letterbox-peon"].ExplanationHinglish != "" {
+		t.Fatal("expected the Letter Box Peon topic to remain official-text-only with no stored assistant commentary")
+	}
 }
 
 func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
