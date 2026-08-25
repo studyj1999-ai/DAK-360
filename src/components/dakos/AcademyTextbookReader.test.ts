@@ -41,6 +41,8 @@ describe("decodeBlueprint", () => {
 				{ heading: "1. Control –", points: ["The Postal Department is under administrative control.", "The DG also functions as Chairman."] },
 				{ heading: "2. Types of Offices –", points: ["Post Offices are divided into three classes."] },
 			]);
+			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
+			expect(readerSource).toContain('point.replace(/^\\d+\\.\\s*/, "")');
 		});
 
 	it("extracts direct official scheme facts into colourful compact-card data", () => {
