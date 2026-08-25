@@ -17,7 +17,7 @@
 | `material-p2-delivery-mails-v1` | Post Office Guide Part I: Delivery 35–50; Re-direction 67–73; Notes for Public Information 89–91 | Complete mapped clause ranges. | `historical_source_verified` |
 | `material-p2-head-postman-v1` | Postal Manual Volume VI Part III, Rules 86–120 | Complete mapped rules and source-table text. Non-manual scan headers are excluded. | `source_declared` |
 | `material-p2-rms-mail-guard-v1` | Postal Manual Volume VII, Ninth Edition, official India Code, Chapters I–VIII | Complete mapped chapters, including source tables and the final source entries. | `historical_source_verified` |
-| `material-p1-products-services-v1` | Dated first-party India Post pages | Current category-level source record only. Current rates, eligibility, terms and availability need the applicable dated first-party page at use time. | `current_source_verified` |
+| `material-p1-products-services-v1` | Date-stamped first-party India Post pages for Mail Products, Domestic Tariff, International Letter, Savings, Domestic Money Order, PLI, RPLI, SPARSH/Philately and Business Services | Bounded current-source batch in syllabus order: Mails; Banking and Remittances; Insurance; Stamps; Business. It retains the retrieved source text and tables once, with source URLs and page review dates on the material record. Current rates, eligibility, terms and availability need a fresh applicable first-party page at use time. | `current_source_verified` |
 | `material-p1-general-awareness-v1`, `material-p1-basic-arithmetic-v1` | Supplied Paper I Part B syllabus | Syllabus outline only; no postal Guide or Manual source range exists for these non-postal domains. | `syllabus_source_declared` |
 
 ## Source boundaries

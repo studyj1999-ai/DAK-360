@@ -1242,25 +1242,18 @@ func studyMaterials() []StudyMaterial {
 		},
 		{
 			ID: "material-p1-products-services-v1", TopicID: "p1-products-services",
-			OfficialExtract: `Current first-party India Post pages reviewed on 23 August 2026 identify the following syllabus-level service groups.
-
-Mail Products: domestic mail services include Letter, Letter Card, Post Card, Book Post, Literature for Blind, Periodical Post, Registered Newspaper, India Post Parcel (Retail), India Post Parcel Last Mile and Gyan Post.
-
-Banking Services: the India Post offering page lists Saving Schemes, ECS, IPPB, Net Banking, Mutual Funds, Door step Service, Handbooks and Senior Citizen Welfare Fund.
-
-Insurance Services: the India Post PLI page identifies Postal Life Insurance (PLI), Rural Postal Life Insurance (RPLI), PMSBY, PMJJBY and APY as offerings/navigation categories. Its PLI page describes PLI as a Department of Posts insurance offering.
-
-Business Services: the India Post Business Services page lists BNPL, Direct Marketing, Direct Post, Franking Solution, Media Post, e-Post, e-Payment and international money transfer.`,
-			ExtractSourceReference: "India Post current first-party pages: /mailproducts, /banking-services/netbanking, /insurance-services/pli, /business-services", ExtractPageReference: "Source pages reviewed 23 August 2026; each page reported last reviewed 12 August 2026",
-			ExplanationEN:       "",
-			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "current_source_verified", ContentVersion: 1,
+			OfficialExtract:        currentProductsAndServicesSources,
+			ExtractSourceReference: "India Post first-party pages: https://www.indiapost.gov.in/mailproducts ; https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff ; https://www.indiapost.gov.in/mailproducts/internationalservices ; https://www.indiapost.gov.in/banking-services/savings ; https://www.indiapost.gov.in/moneyremittance ; https://www.indiapost.gov.in/insurance-services/pli ; https://www.indiapost.gov.in/insurance-services/rpli ; https://www.indiapost.gov.in/sparsh-philately ; https://www.indiapost.gov.in/business-services",
+			ExtractPageReference:   "First-party pages retrieved 25 August 2026. India Post pages state ‘Last reviewed and updated on 12 August, 2026’; the SPARSH/Philately block itself states ‘Last Updated: 14 Feb 2022’ and is retained with that source date.",
+			ExplanationEN:          "",
+			ExplanationHinglish:    "",
+			LearningObjective:      "",
+			KeyDefinitions:         "",
+			ExampleText:            "",
+			ExamFocus:              "",
+			QuickRevision:          "",
+			TeachingAidLabel:       "", TeachingAidText: "",
+			VerificationStatus: "current_source_verified", ContentVersion: 2,
 		},
 		{
 			ID: "material-p1-letterbox-peon-v1", TopicID: "p1-letterbox-peon",
