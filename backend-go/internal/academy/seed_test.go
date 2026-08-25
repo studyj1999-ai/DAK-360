@@ -127,6 +127,42 @@ func TestPaperIPartBSyllabusUnitsStayExactAndSourceOnly(t *testing.T) {
 	}
 }
 
+func TestEveryActiveReaderMaterialIsUniqueSourceOnlyAndTraceable(t *testing.T) {
+	topicsByID := map[string]Topic{}
+	for _, topic := range syllabusTopics() {
+		if _, exists := topicsByID[topic.ID]; exists {
+			t.Fatalf("duplicate active syllabus topic %s", topic.ID)
+		}
+		topicsByID[topic.ID] = topic
+	}
+
+	seenMaterials := map[string]bool{}
+	allowedStatuses := map[string]bool{
+		"historical_source_verified": true,
+		"current_source_verified":    true,
+		"source_declared":            true,
+		"syllabus_source_declared":   true,
+	}
+	for _, material := range studyMaterials() {
+		if _, exists := topicsByID[material.TopicID]; !exists {
+			t.Fatalf("material %s is not bound to an active syllabus topic", material.ID)
+		}
+		if seenMaterials[material.TopicID] {
+			t.Fatalf("duplicate active reader material for topic %s", material.TopicID)
+		}
+		seenMaterials[material.TopicID] = true
+		if material.OfficialExtract == "" || material.ExtractSourceReference == "" || material.ExtractPageReference == "" || !allowedStatuses[material.VerificationStatus] {
+			t.Fatalf("material %s lacks a complete source boundary: %#v", material.ID, material)
+		}
+		if material.ExplanationEN != "" || material.ExplanationHI != "" || material.ExplanationHinglish != "" || material.LearningObjective != "" || material.KeyDefinitions != "" || material.ExampleText != "" || material.ExamFocus != "" || material.QuickRevision != "" || material.TeachingAidLabel != "" || material.TeachingAidText != "" {
+			t.Fatalf("material %s contains an assistant presentation field instead of source-only text", material.ID)
+		}
+	}
+	if len(seenMaterials) != len(topicsByID) {
+		t.Fatalf("expected one source-only material for each active topic, got %d materials for %d topics", len(seenMaterials), len(topicsByID))
+	}
+}
+
 func TestPracticeQuestionsAreNeverSeededAsPYQs(t *testing.T) {
 	questions := practiceQuestions()
 	if len(questions) == 0 {
