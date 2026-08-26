@@ -64,15 +64,15 @@ export default function CalculatorsHub() {
       </header>
 
       {/* Calculator grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2">
         {CALCULATORS.map((c) => (
           <button key={c.code} onClick={() => setActive(c.code)} className="text-left">
-            <Card className={`p-3 h-full dak-card-hover ${active === c.code ? "ring-2 ring-primary/40" : ""}`}>
-              <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${c.color} flex items-center justify-center text-lg mb-1.5`}>
+            <Card className={`p-2 min-h-[68px] h-full dak-card-hover ${active === c.code ? "ring-2 ring-primary/40" : ""}`}>
+              <div className={`h-7 w-7 rounded-md bg-gradient-to-br ${c.color} flex items-center justify-center text-base mb-1`}>
                 {c.icon}
               </div>
-              <div className="font-bold text-xs">{c.name}</div>
-              <div className="text-[10px] text-muted-foreground mt-0.5 line-clamp-1">{c.description}</div>
+              <div className="font-bold text-[11px] leading-tight truncate">{c.name}</div>
+              <div className="hidden sm:block text-[10px] text-muted-foreground mt-0.5 line-clamp-1">{c.description}</div>
             </Card>
           </button>
         ))}
