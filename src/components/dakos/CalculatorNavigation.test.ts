@@ -1,5 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import {
+  calculateAgeFromDob,
+  calculatePostalProjection,
+  findPremiumAgeBand,
+  formatTenure,
+  getTenureOptions,
+} from "../../lib/postalCalculator";
 
 describe("Calculator navigation", () => {
   it("exposes the existing Calculator workspace globally and keeps it out of Office and Business menus", () => {
@@ -22,5 +29,43 @@ describe("Calculator navigation", () => {
     expect(calculators).toContain('p-2 min-h-[68px] h-full dak-card-hover');
     expect(calculators).toContain('h-7 w-7 rounded-md');
     expect(calculators).toContain('hidden sm:block text-[10px] text-muted-foreground');
+  });
+
+  it("derives an existing PLI/RPLI premium age band from a valid date of birth", () => {
+    const beforeBirthday = new Date(2026, 7, 26);
+    const age = calculateAgeFromDob("1995-08-27", beforeBirthday);
+
+    expect(age).toBe(30);
+    expect(findPremiumAgeBand(age, ["20-25", "26-30", "31-35"])).toBe("26-30");
+    expect(findPremiumAgeBand(19, ["20-25", "26-30"])).toBeNull();
+    expect(calculateAgeFromDob("2026-08-27", beforeBirthday)).toBeNull();
+  });
+
+  it("uses clear tenure choices and produces non-negative scheme projections", () => {
+    expect(formatTenure(115)).toBe("9 years 7 months");
+    expect(getTenureOptions("TD")).toEqual([12, 24, 36, 60]);
+
+    const rd = calculatePostalProjection({ code: "RD", interestRate: 6.7, compounding: "quarterly", principal: 0, monthlyDeposit: 1000, months: 60 });
+    const sb = calculatePostalProjection({ code: "SB", interestRate: 4, compounding: "yearly", principal: 100000, monthlyDeposit: 0, months: 12 });
+    const td = calculatePostalProjection({ code: "TD", interestRate: 7.5, compounding: "quarterly", principal: 100000, monthlyDeposit: 0, months: 60 });
+    const mis = calculatePostalProjection({ code: "MIS", interestRate: 7.4, compounding: "monthly", principal: 100000, monthlyDeposit: 0, months: 60 });
+    const scss = calculatePostalProjection({ code: "SCSS", interestRate: 8.2, compounding: "quarterly", principal: 100000, monthlyDeposit: 0, months: 60 });
+    const nsc = calculatePostalProjection({ code: "NSC", interestRate: 7.7, compounding: "half-yearly", principal: 100000, monthlyDeposit: 0, months: 60 });
+    const kvp = calculatePostalProjection({ code: "KVP", interestRate: 7.5, compounding: "yearly", principal: 100000, monthlyDeposit: 0, months: 115 });
+    const ppf = calculatePostalProjection({ code: "PPF", interestRate: 7.1, compounding: "yearly", principal: 100000, monthlyDeposit: 0, months: 180 });
+    const ssy = calculatePostalProjection({ code: "SSY", interestRate: 8.2, compounding: "yearly", principal: 100000, monthlyDeposit: 0, months: 252 });
+
+    expect(rd?.totalInvestment).toBe(60000);
+    expect(rd?.maturityValue).toBeGreaterThan(rd?.totalInvestment ?? 0);
+    expect(sb?.maturityValue).toBeGreaterThan(100000);
+    expect(td?.maturityValue).toBeGreaterThan(100000);
+    expect(mis?.periodicPayout).toBeGreaterThan(0);
+    expect(scss?.periodicPayout).toBeGreaterThan(0);
+    expect(nsc?.maturityValue).toBeGreaterThan(100000);
+    expect(kvp?.maturityValue).toBe(200000);
+    expect(ppf?.totalInvestment).toBe(1500000);
+    expect(ppf?.maturityValue).toBeGreaterThan(ppf?.totalInvestment ?? 0);
+    expect(ssy?.totalInvestment).toBe(1500000);
+    expect(ssy?.maturityValue).toBeGreaterThan(ssy?.totalInvestment ?? 0);
   });
 });

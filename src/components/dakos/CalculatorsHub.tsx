@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Calculator,
@@ -18,6 +18,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { schemes, pliRateTable, type SchemeConfig } from "@/data/dakOSData";
+import {
+  calculateAgeFromDob,
+  calculatePostalProjection,
+  findPremiumAgeBand,
+  formatTenure,
+  getTenureOptions,
+  type PostalCalculatorCode,
+} from "@/lib/postalCalculator";
 
 type CalcType = "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "SB" | "PLI" | "RPLI";
 
@@ -108,73 +116,14 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
 
   const result = useMemo(() => {
     if (!scheme) return null;
-    if (scheme.code === "RD" && monthlyDeposit <= 0) return null;
-    if (scheme.code !== "RD" && principal <= 0) return null;
-    const rate = scheme.interestRate / 100;
-    let maturityValue = 0;
-    let interestEarned = 0;
-    let monthlyPayout = 0;
-
-    if (scheme.code === "RD") {
-      // RD: monthly compounding quarterly
-      const n = 4; // quarterly
-      const r = rate / n;
-      const t = months / 12;
-      // FV = P * (((1+i)^n - 1) / i) * (1+i)
-      const i = rate / 4;
-      const totalMonths = months;
-      maturityValue = monthlyDeposit * (((Math.pow(1 + i, totalMonths / 3) - 1) / i) * (1 + i));
-      interestEarned = maturityValue - monthlyDeposit * totalMonths;
-    } else if (scheme.code === "SB") {
-      // Simple interest on min balance
-      interestEarned = principal * rate * (months / 12);
-      maturityValue = principal + interestEarned;
-    } else if (scheme.code === "MIS") {
-      // Monthly payout, principal returned at maturity
-      monthlyPayout = (principal * rate) / 12;
-      interestEarned = monthlyPayout * months;
-      maturityValue = principal; // principal returned at maturity
-    } else if (scheme.code === "SCSS") {
-      // Quarterly payout
-      monthlyPayout = (principal * rate) / 4; // quarterly
-      interestEarned = monthlyPayout * (months / 3);
-      maturityValue = principal;
-    } else if (scheme.code === "KVP") {
-      // KVP doubles in 115 months
-      const doublingPeriod = 115;
-      maturityValue = principal * Math.pow(2, months / doublingPeriod);
-      interestEarned = maturityValue - principal;
-    } else if (scheme.code === "PPF") {
-      // Yearly compounding
-      maturityValue = principal * Math.pow(1 + rate, months / 12);
-      interestEarned = maturityValue - principal;
-    } else if (scheme.code === "SSY") {
-      // Yearly compounding, deposits for 15 years, mature at 21 years
-      const depositYears = Math.min(15, months / 12);
-      const totalYears = months / 12;
-      let bal = 0;
-      for (let y = 0; y < depositYears; y++) {
-        bal = (bal + principal) * (1 + rate);
-      }
-      for (let y = depositYears; y < totalYears; y++) {
-        bal = bal * (1 + rate);
-      }
-      maturityValue = bal;
-      interestEarned = maturityValue - principal * depositYears;
-    } else {
-      // TD, NSC: quarterly/half-yearly compounding
-      const n = scheme.compounding === "half-yearly" ? 2 : scheme.compounding === "quarterly" ? 4 : 1;
-      const r = rate / n;
-      const t = months / 12;
-      maturityValue = principal * Math.pow(1 + r, n * t);
-      interestEarned = maturityValue - principal;
-    }
-
-    return {
-      maturityValue: Math.round(maturityValue),
-      interestEarned: Math.round(interestEarned),
-      monthlyPayout: Math.round(monthlyPayout),
-    };
+    return calculatePostalProjection({
+      code: scheme.code as PostalCalculatorCode,
+      interestRate: scheme.interestRate,
+      compounding: scheme.compounding,
+      principal,
+      monthlyDeposit,
+      months,
+    });
   }, [scheme, principal, months, monthlyDeposit]);
 
   if (!scheme) return null;
@@ -216,7 +165,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
             </div>
           ) : (
             <div>
-              <Label className="text-xs">Principal / Deposit Amount (₹)</Label>
+              <Label className="text-xs">{scheme.code === "PPF" || scheme.code === "SSY" ? "Annual Deposit Amount (₹)" : "Principal / Deposit Amount (₹)"}</Label>
               <Input
                 type="number"
                 inputMode="numeric"
@@ -230,27 +179,13 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
                 className="mt-1"
               />
               <p className="text-[10px] text-muted-foreground mt-0.5">
-                Min: ₹{scheme.minAmount.toLocaleString()}
+                Min: ₹{scheme.minAmount.toLocaleString()}{(scheme.code === "PPF" || scheme.code === "SSY") && "/year"}
                 {scheme.maxAmount > 0 && ` · Max: ₹${scheme.maxAmount.toLocaleString()}`}
               </p>
             </div>
           )}
 
-          <div>
-            <Label className="text-xs">Tenure (months): {months}</Label>
-            <input
-              type="range"
-              min={scheme.minTenureMonths || 1}
-              max={scheme.maxTenureMonths || 360}
-              value={months}
-              onChange={(e) => setMonths(parseInt(e.target.value))}
-              className="w-full mt-2"
-            />
-            <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
-              <span>{scheme.minTenureMonths} mo</span>
-              <span>{scheme.maxTenureMonths || 360} mo</span>
-            </div>
-          </div>
+          <TenureControl scheme={scheme} months={months} onChange={setMonths} />
 
           <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
             <div className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-300 mb-1 flex items-center gap-1">
@@ -260,7 +195,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               <li>Interest: <strong>{scheme.interestRate}% p.a.</strong></li>
               <li>Compounding: <strong>{scheme.compounding}</strong></li>
               {scheme.taxBenefit && <li><strong>✓ 80C tax benefit</strong> eligible</li>}
-              <li>Tenure: <strong>{scheme.minTenureMonths / 12} year(s)</strong></li>
+              <li>Tenure: <strong>{formatTenure(months)}</strong></li>
             </ul>
           </div>
         </div>
@@ -284,7 +219,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               <IndianRupee className="h-6 w-6" />
               {result.maturityValue.toLocaleString("en-IN")}
             </div>
-            <div className="text-xs text-white/80 mt-1">after {months} months</div>
+            <div className="text-xs text-white/80 mt-1">after {formatTenure(months)}</div>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -302,7 +237,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
                 </div>
                 <div className="text-lg font-bold text-orange-600 flex items-center gap-0.5">
                   <IndianRupee className="h-4 w-4" />
-                  {result.monthlyPayout.toLocaleString("en-IN")}
+                  {result.periodicPayout.toLocaleString("en-IN")}
                 </div>
               </div>
             )}
@@ -319,11 +254,11 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               <Sparkles className="h-3 w-3" /> Visualization
             </div>
             <div className="flex h-3 rounded-full overflow-hidden bg-muted">
-              <div className="bg-blue-500" style={{ width: `${(principal / result.maturityValue) * 100}%` }} title="Principal" />
+              <div className="bg-blue-500" style={{ width: `${Math.min(100, (result.totalInvestment / result.maturityValue) * 100)}%` }} title="Total investment" />
               <div className="bg-green-500" style={{ width: `${(result.interestEarned / result.maturityValue) * 100}%` }} title="Interest" />
             </div>
             <div className="flex justify-between text-[10px] mt-1.5">
-              <span className="flex items-center gap-1"><span className="h-2 w-2 rounded bg-blue-500" /> Principal</span>
+              <span className="flex items-center gap-1"><span className="h-2 w-2 rounded bg-blue-500" /> Investment</span>
               <span className="flex items-center gap-1"><span className="h-2 w-2 rounded bg-green-500" /> Interest</span>
             </div>
           </div>
@@ -335,12 +270,69 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
   );
 }
 
+function TenureControl({ scheme, months, onChange }: { scheme: SchemeConfig; months: number; onChange: (months: number) => void }) {
+  const termOptions = getTenureOptions(scheme.code as PostalCalculatorCode);
+  const isFixedTerm = scheme.minTenureMonths > 0 && scheme.minTenureMonths === scheme.maxTenureMonths;
+
+  if (termOptions) {
+    return (
+      <div>
+        <Label className="text-xs">Investment period</Label>
+        <div className="grid grid-cols-4 gap-1.5 mt-1">
+          {termOptions.map((term) => (
+            <Button
+              key={term}
+              type="button"
+              variant={months === term ? "default" : "outline"}
+              size="sm"
+              className="h-8 text-[11px]"
+              onClick={() => onChange(term)}
+            >
+              {formatTenure(term)}
+            </Button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (isFixedTerm) {
+    return (
+      <div className="rounded-md border border-border bg-muted/30 px-3 py-2">
+        <div className="text-[10px] uppercase font-bold text-muted-foreground">Fixed tenure</div>
+        <div className="text-sm font-semibold mt-0.5">{formatTenure(months)}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <Label className="text-xs">Investment period: {formatTenure(months)}</Label>
+      <input
+        type="range"
+        min={1}
+        max={360}
+        value={months}
+        onChange={(e) => onChange(parseInt(e.target.value, 10))}
+        className="w-full mt-2"
+      />
+      <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
+        <span>1 month</span>
+        <span>30 years</span>
+      </div>
+    </div>
+  );
+}
+
 function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
   const [ageBand, setAgeBand] = useState(pliRateTable[1].ageBand);
+  const [dateOfBirth, setDateOfBirth] = useState("");
   const [sumAssuredStr, setSumAssuredStr] = useState<string>("100000");
   const [policyType, setPolicyType] = useState<"WLA" | "EA" | "AEA">("EA");
 
   const sumAssured = parseInt(sumAssuredStr) || 0;
+  const calculatedAge = calculateAgeFromDob(dateOfBirth);
+  const dobAgeBand = findPremiumAgeBand(calculatedAge, pliRateTable.map((entry) => entry.ageBand));
   const rate = pliRateTable.find((r) => r.ageBand === ageBand) || pliRateTable[0];
   const isRPLI = type === "RPLI";
   // RPLI rates ~ 5% higher
@@ -349,6 +341,10 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
   const bonusRate = isRPLI ? 70 : 75; // per 1000 SA per year (EA example)
   const bonusAtMaturity = sumAssured > 0 ? Math.round((sumAssured / 1000) * bonusRate * 20) : 0; // 20-yr EA policy
   const maturityValue = sumAssured + bonusAtMaturity;
+
+  useEffect(() => {
+    if (dobAgeBand) setAgeBand(dobAgeBand);
+  }, [dobAgeBand]);
 
   return (
     <Card className="p-3">
@@ -370,7 +366,26 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="space-y-3">
           <div>
-            <Label className="text-xs">Age Band</Label>
+            <Label className="text-xs">Date of Birth</Label>
+            <Input
+              type="date"
+              value={dateOfBirth}
+              onChange={(e) => setDateOfBirth(e.target.value)}
+              className="mt-1"
+            />
+            {dateOfBirth && calculatedAge !== null && (
+              <p className="text-[10px] text-muted-foreground mt-0.5">
+                Current age: {calculatedAge} years
+                {dobAgeBand ? ` · ${dobAgeBand} premium band selected` : " · No matching age band in this estimate table"}
+              </p>
+            )}
+            {dateOfBirth && calculatedAge === null && (
+              <p className="text-[10px] text-destructive mt-0.5">Enter a valid past date.</p>
+            )}
+          </div>
+
+          <div>
+            <Label className="text-xs">Age Band (or adjust manually)</Label>
             <select
               value={ageBand}
               onChange={(e) => setAgeBand(e.target.value)}
