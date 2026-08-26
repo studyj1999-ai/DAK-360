@@ -252,19 +252,16 @@ function DefinitionsStudyCards({ cards }: { cards: DefinitionStudyCard[] }) {
 		"border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-violet-50 text-indigo-950 dark:border-indigo-900/70 dark:from-indigo-950/35 dark:via-slate-950/30 dark:to-violet-950/25 dark:text-indigo-100",
 		"border-fuchsia-200 bg-gradient-to-br from-fuchsia-50 via-white to-purple-50 text-fuchsia-950 dark:border-fuchsia-900/70 dark:from-fuchsia-950/35 dark:via-slate-950/30 dark:to-purple-950/25 dark:text-fuchsia-100",
 	];
-	const badgePalettes = ["bg-rose-600", "bg-amber-600", "bg-emerald-600", "bg-sky-600", "bg-indigo-600", "bg-fuchsia-600"];
-
 	return <section className="mt-3 overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-sky-50 shadow-sm dark:border-violet-900/70 dark:from-violet-950/35 dark:via-background dark:to-sky-950/25">
 		<div className="border-b border-violet-100 bg-slate-950 p-3.5 text-white dark:border-violet-900/70 dark:bg-slate-100 dark:text-slate-950 sm:p-4">
 			<div className="flex items-start gap-2.5">
-				<div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-indigo-500 text-sm font-black shadow-lg">57</div>
-				<div className="min-w-0"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-violet-200 dark:text-violet-700">Postal Manual Volume V · Chapter I</p><h3 className="mt-0.5 text-base font-black leading-5 sm:text-lg">Definitions — colour revision cards</h3><p className="mt-1 text-[11px] leading-4 text-slate-300 dark:text-slate-600">Read one official definition at a time. Source rule numbers and lettered rules stay exactly in sequence for quick revision.</p></div>
+				<div className="min-w-0"><p className="text-[9px] font-black uppercase tracking-[0.14em] text-violet-200 dark:text-violet-700">Postal Manual Volume V · Chapter I · 57 source rules</p><h3 className="mt-0.5 text-base font-black leading-5 sm:text-lg">Definitions — colour revision cards</h3><p className="mt-1 text-[11px] leading-4 text-slate-300 dark:text-slate-600">Read one official definition at a time. Rule labels stay quiet so the definition remains the first thing you see.</p></div>
 			</div>
 		</div>
-		<div className="grid gap-2.5 p-3 sm:grid-cols-2 sm:p-4 xl:grid-cols-3">
-			{cards.map((card, index) => <article key={card.rule} className={`group min-w-0 rounded-xl border p-3 shadow-sm transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-md ${card.isDeleted ? "border-slate-200 bg-slate-50 text-slate-600 opacity-90 dark:border-slate-700 dark:bg-slate-950/40 dark:text-slate-300" : palettes[index % palettes.length]}`}>
-				<div className="flex items-start gap-2.5"><span className={`grid h-8 min-w-8 shrink-0 place-items-center rounded-lg px-1.5 text-[10px] font-black text-white shadow-sm ${card.isDeleted ? "bg-slate-500" : badgePalettes[index % badgePalettes.length]}`}>{card.rule}</span><div className="min-w-0"><p className="break-words text-sm font-black leading-5">{card.title}</p><p className={`mt-0.5 text-[9px] font-bold uppercase tracking-[0.11em] ${card.isDeleted ? "text-slate-500 dark:text-slate-400" : "opacity-70"}`}>{card.isDeleted ? "Source status" : `Definition ${index + 1}`}</p></div></div>
-				<p className="mt-3 break-words text-[12px] font-medium leading-5.5 [overflow-wrap:anywhere] sm:text-[13px]">{card.body}</p>
+		<div className="grid gap-2 p-2.5 sm:grid-cols-2 sm:p-3 xl:grid-cols-3">
+			{cards.map((card, index) => <article key={card.rule} className={`min-w-0 rounded-xl border shadow-sm ${card.isDeleted ? "w-fit max-w-full justify-self-start border-dashed border-slate-300 bg-slate-50 px-2.5 py-2 text-slate-600 dark:border-slate-700 dark:bg-slate-950/40 dark:text-slate-300" : `p-2.5 transition-shadow hover:shadow-md ${palettes[index % palettes.length]}`} `}>
+				<div className="flex items-start gap-2"><span className="shrink-0 pt-0.5 text-[10px] font-semibold tabular-nums text-slate-500 dark:text-slate-400">{card.rule}</span><div className="min-w-0"><p className="break-words text-[13px] font-black leading-5 sm:text-sm">{card.title}</p>{card.isDeleted && <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">Source status</p>}</div></div>
+				<p className={`break-words font-medium leading-5 [overflow-wrap:anywhere] ${card.isDeleted ? "mt-1 text-[11px]" : "mt-2 text-[12px] sm:text-[13px]"}`}>{card.body}</p>
 			</article>)}
 		</div>
 	</section>;

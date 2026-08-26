@@ -33,6 +33,7 @@
 - [ ] Create a discussion-ready, same-day Business module implementation plan that preserves rich cards and detail panels while consolidating duplicated scheme, calculator and claim paths.
 - [x] Repair the reported Academy source-card grouping and Business mobile layout, then validate Vercel frontend and Render backend deployment paths before the next main-branch push.
 - [x] Audit and improve every active Paper II chapter as a premium, compact, mobile-readable, source-backed study experience before the next validated release.
+- [x] Reduce visual dominance of Academy serial-number markers, compact deleted-definition presentation, and tighten oversized Academy and scheme cards for mobile reading.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
 - [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.

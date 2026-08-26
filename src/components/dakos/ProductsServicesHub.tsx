@@ -156,7 +156,7 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
       </Card>
 
       {/* Product Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+	      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {filtered.map((p, i) => (
           <motion.div
             key={p.id}
@@ -165,18 +165,18 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
             transition={{ delay: i * 0.04 }}
           >
             <Card
-              className="p-4 h-full dak-card-hover cursor-pointer"
+	              className="h-full p-2.5 dak-card-hover cursor-pointer sm:p-3"
               onClick={() => setSelected(p)}
             >
-              <div className="flex items-start justify-between mb-2">
-                <div
-                  className="h-11 w-11 rounded-lg flex items-center justify-center text-2xl"
+	              <div className="mb-1.5 flex items-start justify-between gap-1.5">
+	                <div
+	                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xl"
                   style={{ backgroundColor: `${p.color}20` }}
                 >
                   {p.icon}
                 </div>
                 <div className="flex flex-wrap gap-1 justify-end">
-                  {p.tags.slice(0, 2).map((t) => (
+	                  {p.tags.slice(0, 1).map((t) => (
                     <Badge key={t} variant="outline" className={`text-[9px] py-0 ${tagColors[t]}`}>
                       {t}
                     </Badge>
@@ -185,14 +185,14 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
               </div>
               <h3 className="font-bold text-sm">{p.name}</h3>
               <p className="text-[10px] text-muted-foreground line-clamp-1">{p.fullName}</p>
-              <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2">{p.tagline}</p>
-              {p.interestRateValue !== null && (
-                <div className="mt-2 p-1.5 rounded-md bg-primary/5 border border-primary/20">
+	              <p className="mt-1 text-[11px] text-muted-foreground line-clamp-1">{p.tagline}</p>
+	              {p.interestRateValue !== null && (
+	                <div className="mt-1.5 rounded-md border border-primary/20 bg-primary/5 p-1.5">
                   <div className="text-[9px] uppercase text-muted-foreground">Interest Rate</div>
                   <div className="text-sm font-bold text-primary">{currentRateLabel(p)}</div>
                 </div>
               )}
-              <div className="flex items-center gap-1.5 mt-2 flex-wrap text-[10px]">
+	              <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px]">
                 {p.taxBenefit && (
                   <Badge variant="outline" className="text-[9px] py-0 border-green-400 text-green-700 dark:text-green-300">
                     <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> 80C
@@ -269,11 +269,11 @@ function ProductDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-5 border-b border-border" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
+	        <div className="border-b border-border p-3 sm:p-4" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
-              <div
-                className="h-14 w-14 rounded-xl flex items-center justify-center text-3xl flex-shrink-0"
+	              <div
+	                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-2xl sm:h-12 sm:w-12"
                 style={{ backgroundColor: `${p.color}25` }}
               >
                 {p.icon}
@@ -286,7 +286,7 @@ function ProductDetailModal({
                     </Badge>
                   ))}
                 </div>
-                <h2 className="text-xl font-bold leading-tight">{p.fullName}</h2>
+	                <h2 className="text-base font-bold leading-tight sm:text-xl">{p.fullName}</h2>
                 <p className="text-xs text-muted-foreground mt-0.5">{p.tagline}</p>
               </div>
             </div>
