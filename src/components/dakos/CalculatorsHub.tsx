@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { schemes, type SchemeConfig } from "@/data/dakOSData";
+import { CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate } from "@/data/currentSchemeRates";
 import {
   calculateAgeFromDob,
   calculatePostalProjection,
@@ -66,7 +67,7 @@ export default function CalculatorsHub() {
             <Badge variant="outline" className="text-[10px] py-0">PRODUCTIVITY HUB</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            9 savings scheme calculators + PLI/RPLI eligibility and official quote access · FY26 rates
+            9 savings scheme calculators + PLI/RPLI eligibility and official quote access · rates verified for Jul–Sep 2026
           </p>
         </div>
       </header>
@@ -113,18 +114,21 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
 
   const principal = parseInt(principalStr) || 0;
   const monthlyDeposit = parseInt(monthlyDepositStr) || 0;
+  const currentRate = getCurrentSchemeRate(schemeCode, months);
+  const appliedRate = currentRate?.rate ?? scheme.interestRate;
+  const taxBenefitEligible = scheme.taxBenefit && (scheme.code !== "TD" || months === 60);
 
   const result = useMemo(() => {
     if (!scheme) return null;
     return calculatePostalProjection({
       code: scheme.code as PostalCalculatorCode,
-      interestRate: scheme.interestRate,
+      interestRate: appliedRate,
       compounding: scheme.compounding,
       principal,
       monthlyDeposit,
       months,
     });
-  }, [scheme, principal, months, monthlyDeposit]);
+  }, [scheme, principal, months, monthlyDeposit, appliedRate]);
 
   if (!scheme) return null;
 
@@ -139,7 +143,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
           <p className="text-xs text-muted-foreground mt-0.5">{scheme.notes}</p>
         </div>
         <Badge variant="secondary" className="text-sm">
-          {scheme.interestRate}% p.a. · {scheme.compounding}
+          {currentRate?.label ?? `${scheme.interestRate}% p.a.`} · {scheme.compounding}
         </Badge>
       </div>
 
@@ -192,11 +196,21 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               <Info className="h-3 w-3" /> Scheme Details
             </div>
             <ul className="text-xs space-y-0.5">
-              <li>Interest: <strong>{scheme.interestRate}% p.a.</strong></li>
+              <li>Interest: <strong>{currentRate?.label ?? `${scheme.interestRate}% p.a.`}</strong></li>
               <li>Compounding: <strong>{scheme.compounding}</strong></li>
-              {scheme.taxBenefit && <li><strong>✓ 80C tax benefit</strong> eligible</li>}
+              {taxBenefitEligible && <li><strong>✓ 80C tax benefit</strong> eligible</li>}
               <li>Tenure: <strong>{formatTenure(months)}</strong></li>
             </ul>
+            {currentRate && (
+              <a
+                href={currentRate.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-block text-[10px] text-primary hover:underline"
+              >
+                Official rate source · valid through {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
+              </a>
+            )}
           </div>
         </div>
 
@@ -241,7 +255,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
                 </div>
               </div>
             )}
-            {scheme.taxBenefit && (
+            {taxBenefitEligible && (
               <div className="p-3 rounded-lg border border-green-300 bg-green-50/50 dark:bg-green-950/20">
                 <div className="text-[10px] uppercase font-bold text-green-700 dark:text-green-300 mb-1">Tax Benefit</div>
                 <div className="text-sm font-bold text-green-700 dark:text-green-300">80C eligible</div>

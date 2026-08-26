@@ -8,12 +8,18 @@ import {
   getTenureOptions,
   isRpliEntryAgeEligible,
 } from "../../lib/postalCalculator";
+import {
+  CURRENT_SCHEME_RATES,
+  CURRENT_SMALL_SAVINGS_SOURCE,
+  getCurrentSchemeRate,
+} from "../../data/currentSchemeRates";
 
 describe("Calculator navigation", () => {
   it("exposes the existing Calculator workspace globally and keeps it out of Office and Business menus", () => {
     const page = readFileSync(new URL("../../app/page.tsx", import.meta.url), "utf8");
     const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
     const office = readFileSync(new URL("./OfficeWorkspace.tsx", import.meta.url), "utf8");
+    const business = readFileSync(new URL("./BusinessWorkspace.tsx", import.meta.url), "utf8");
 
     expect(page).toContain('{ id: "calculators", label: "Calculators", icon: Calculator');
     expect(page).toContain('{activeSection === "calculators" && <CalculatorsHub />}');
@@ -21,6 +27,8 @@ describe("Calculator navigation", () => {
     expect(dashboard).toContain('onNavigate(m.id)');
     expect(dashboard).not.toContain('{ label: "Calculators", description: "Maturity & premium calculators"');
     expect(office).not.toContain("Office Tools & Calculators");
+    expect(business).not.toContain('label: "Calculators"');
+    expect(business).toContain('onNavigate?.("calculators")');
   });
 
   it("keeps Calculator selection cards compact so the active calculator is visible sooner on mobile", () => {
@@ -80,5 +88,30 @@ describe("Calculator navigation", () => {
     expect(ppf?.maturityValue).toBeGreaterThan(ppf?.totalInvestment ?? 0);
     expect(ssy?.totalInvestment).toBe(1500000);
     expect(ssy?.maturityValue).toBeGreaterThan(ssy?.totalInvestment ?? 0);
+  });
+
+  it("uses verified current Q2 FY 2026–27 rates and the selected TD tenure rate", () => {
+    expect(CURRENT_SMALL_SAVINGS_SOURCE.effectiveFrom).toBe("2026-07-01");
+    expect(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toBe("2026-09-30");
+    expect(CURRENT_SCHEME_RATES.RD.rate).toBe(6.7);
+    expect(CURRENT_SCHEME_RATES.MIS.rate).toBe(7.4);
+    expect(CURRENT_SCHEME_RATES.SCSS.rate).toBe(8.2);
+    expect(CURRENT_SCHEME_RATES.SSY.rate).toBe(8.2);
+    expect(getCurrentSchemeRate("TD", 12)?.rate).toBe(6.9);
+    expect(getCurrentSchemeRate("TD", 24)?.rate).toBe(7.0);
+    expect(getCurrentSchemeRate("TD", 36)?.rate).toBe(7.1);
+    expect(getCurrentSchemeRate("TD", 60)?.rate).toBe(7.5);
+  });
+
+  it("keeps official external handoffs truthful instead of simulating tracking or circular ingestion", () => {
+    const citizen = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta.url), "utf8");
+    const circulars = readFileSync(new URL("./CircularIntelligence.tsx", import.meta.url), "utf8");
+
+    expect(citizen).toContain('Track on India Post');
+    expect(citizen).toContain('Official tracking opened');
+    expect(citizen).not.toContain('Cannot connect to India Post.');
+    expect(circulars).toContain('Manual import is not active yet');
+    expect(circulars).not.toContain('Click to simulate PDF upload');
+    expect(circulars).not.toContain('Circular processed successfully!');
   });
 });

@@ -137,20 +137,11 @@ function TrackArticle() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ status: string; message: string; details?: string[] } | null>(null);
 
-  const track = async () => {
+  const track = () => {
     if (!trackingId.trim()) return;
-    setLoading(true); setResult(null);
-    try {
-      const res = await fetch(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`);
-      if (res.ok) {
-        setResult({ status: "found", message: "Opening India Post tracking portal..." });
-        setTimeout(() => { window.open(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`, "_blank"); }, 1500);
-      } else {
-        setResult({ status: "error", message: "India Post tracking unavailable. Try directly on indiapost.gov.in." });
-      }
-    } catch {
-      setResult({ status: "offline", message: "Cannot connect to India Post.", details: ["Click below to open tracking directly."] });
-    } finally { setLoading(false); }
+    const trackingUrl = `https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`;
+    window.open(trackingUrl, "_blank", "noopener,noreferrer");
+    setResult({ status: "official", message: "Opened the official India Post tracking portal with your tracking number." });
   };
 
   return (
@@ -159,15 +150,14 @@ function TrackArticle() {
       <p className="text-xs text-muted-foreground mb-3">Enter your Speed Post / Registered Post / Parcel tracking number.</p>
       <div className="flex gap-2">
         <Input placeholder="e.g. EM123456789IN" value={trackingId} onChange={(e) => setTrackingId(e.target.value.toUpperCase())} onKeyDown={(e) => e.key === "Enter" && track()} className="flex-1" />
-        <Button onClick={track} disabled={!trackingId.trim() || loading}>
-          {loading ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" /> Tracking...</> : <>Track <Search className="h-3 w-3 ml-1" /></>}
+        <Button onClick={track} disabled={!trackingId.trim()}>
+          <>Track on India Post <ExternalLink className="h-3 w-3 ml-1" /></>
         </Button>
       </div>
       {result && (
-        <div className={`mt-3 p-3 rounded-md border text-xs ${result.status === "found" ? "bg-green-50 dark:bg-green-950/20 border-green-200 text-green-700" : result.status === "offline" ? "bg-orange-50 dark:bg-orange-950/20 border-orange-200 text-orange-700" : "bg-red-50 dark:bg-red-950/20 border-red-200 text-red-700"}`}>
-          <div className="font-semibold mb-1">{result.status === "found" ? "Found" : result.status === "offline" ? "Connection Error" : "Error"}</div>
+        <div className={`mt-3 p-3 rounded-md border text-xs ${result.status === "official" ? "bg-green-50 dark:bg-green-950/20 border-green-200 text-green-700" : "bg-red-50 dark:bg-red-950/20 border-red-200 text-red-700"}`}>
+          <div className="font-semibold mb-1">{result.status === "official" ? "Official tracking opened" : "Error"}</div>
           <p>{result.message}</p>
-          {result.status === "offline" && <Button size="sm" variant="outline" className="mt-2 h-7 text-[10px]" onClick={() => window.open(`https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`, "_blank")}>Open India Post <ExternalLink className="h-2.5 w-2.5 ml-1" /></Button>}
         </div>
       )}
       <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
@@ -256,7 +246,7 @@ function FindPostOffice() {
       <div className="flex items-center gap-2 mb-3">
         <MapPin className="h-4 w-4 text-primary" />
         <h3 className="font-bold text-sm">Find Post Office</h3>
-        <Badge variant="outline" className="text-[8px] py-0 ml-auto">Live India Post API</Badge>
+        <Badge variant="outline" className="text-[8px] py-0 ml-auto">India Post source</Badge>
       </div>
       <p className="text-xs text-muted-foreground mb-3">
         Search India&apos;s 1.55 lakh+ post offices by PIN code or name — results, map &amp; weather shown inline.

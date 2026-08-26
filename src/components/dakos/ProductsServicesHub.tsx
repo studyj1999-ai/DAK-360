@@ -31,6 +31,7 @@ import {
   type ProductCategory,
   type ProductTag,
 } from "@/data/productsData";
+import { CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate } from "@/data/currentSchemeRates";
 
 interface Props {
   onNavigateCalculators?: () => void;
@@ -65,6 +66,10 @@ const tagColors: Record<ProductTag, string> = {
   "Long Term": "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300",
 };
 
+function currentRateLabel(product: Product) {
+  return getCurrentSchemeRate(product.code)?.label ?? product.interestRate;
+}
+
 export default function ProductsServicesHub({ onNavigateCalculators, onNavigateAdvisory }: Props) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<ProductCategory | "All">("All");
@@ -97,6 +102,7 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
           <p className="text-xs text-muted-foreground mt-0.5">
             {productHubStats.totalProducts} products · {productHubStats.savingsSchemes} savings schemes · {productHubStats.insuranceSchemes} insurance · {productHubStats.bankingServices} banking · {productHubStats.postalServices} postal
           </p>
+          <p className="text-[10px] text-primary mt-1">Savings rates verified for 1 Jul–30 Sep 2026 from India Post / Ministry of Finance.</p>
         </div>
       </header>
 
@@ -107,10 +113,10 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
             <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-white" />
             </div>
-            <div>
-              <div className="font-bold text-xs">Financial Intelligence</div>
-              <div className="text-[10px] text-muted-foreground">Advanced calculators · Historical rates · Growth charts · Comparison</div>
-            </div>
+              <div>
+                <div className="font-bold text-xs">Postal Calculators</div>
+                <div className="text-[10px] text-muted-foreground">Current scheme rates · maturity estimates · payout checks</div>
+              </div>
           </div>
         </Card>
         <Card className="p-3 dak-card-hover cursor-pointer" onClick={onNavigateAdvisory}>
@@ -200,7 +206,7 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
               {p.interestRateValue !== null && (
                 <div className="mt-2 p-1.5 rounded-md bg-primary/5 border border-primary/20">
                   <div className="text-[9px] uppercase text-muted-foreground">Interest Rate</div>
-                  <div className="text-sm font-bold text-primary">{p.interestRate}</div>
+                  <div className="text-sm font-bold text-primary">{currentRateLabel(p)}</div>
                 </div>
               )}
               <div className="flex items-center gap-1.5 mt-2 flex-wrap text-[10px]">
@@ -341,6 +347,11 @@ function ProductDetailModal({
             >
               {activeTab === "overview" && (
                 <div className="space-y-3">
+                  {(p.code === "PLI" || p.code === "RPLI") && (
+                    <div className="p-3 rounded-md bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-100">
+                      <strong>Official quote required.</strong> Premium, maturity and bonus benefits depend on the selected policy, entry age, sum assured, term and underwriting. Use the official PLI/RPLI quote path before relying on any benefit amount.
+                    </div>
+                  )}
                   <p className="text-sm leading-relaxed">{p.overview}</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">
                     <Stat label="Risk Level" value={p.riskLevel} icon={Shield} />
@@ -396,8 +407,13 @@ function ProductDetailModal({
 
               {activeTab === "rates" && (
                 <div className="space-y-3">
+                  {(p.code === "PLI" || p.code === "RPLI") && (
+                    <div className="p-3 rounded-md bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-100">
+                      Premium and policy benefits are policy-specific. This product profile is not an official premium table or maturity quote.
+                    </div>
+                  )}
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                    <Stat label="Interest Rate" value={p.interestRate} icon={IndianRupee} highlight />
+                    <Stat label="Interest Rate" value={currentRateLabel(p)} icon={IndianRupee} highlight />
                     <Stat label="Compounding" value={p.compounding} icon={Clock} />
                     <Stat label="Min Investment" value={p.minInvestment} icon={IndianRupee} />
                     <Stat label="Max Investment" value={p.maxInvestment} icon={IndianRupee} />
@@ -407,7 +423,9 @@ function ProductDetailModal({
                   <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
                     <div className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-300 mb-1">Note</div>
                     <p className="text-xs text-muted-foreground">
-                      Interest rates are revised quarterly by the Ministry of Finance. The rate shown above is for Q2 FY26 (1 July 2025 to 30 September 2025). Always verify the current rate at the time of account opening.
+                      {getCurrentSchemeRate(p.code)
+                        ? <>The rate shown is verified for 1 July–30 September 2026. <a href={CURRENT_SMALL_SAVINGS_SOURCE.notificationUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">View the Ministry of Finance notification</a> before opening an account.</>
+                        : <>Insurance, IPPB and postal-service terms are not calculated from this rate feed. Use the product&apos;s official reference or quote flow to confirm current terms before acting.</>}
                     </p>
                   </div>
                 </div>

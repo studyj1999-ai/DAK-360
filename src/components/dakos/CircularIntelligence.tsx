@@ -19,8 +19,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { circulars, rules, manuals, type Circular } from "@/data/dakOSData";
+import { circulars, rules, manuals } from "@/data/dakOSData";
 
 interface Props {
   onXpEarn: (amount: number, reason?: string) => void;
@@ -33,57 +32,8 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
   const [filter, setFilter] = useState<string>("All");
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  // Upload simulation state
-  const [uploading, setUploading] = useState(false);
-  const [uploadStage, setUploadStage] = useState<string>("");
-  const [uploadedCircular, setUploadedCircular] = useState<Circular | null>(null);
-
   const categories = ["All", "SB Order", "PLI", "Establishment", "IT", "Mail Operations", "Parcel", "Recruitment", "Training"];
   const filtered = filter === "All" ? circulars : circulars.filter((c) => c.category === filter);
-
-  const simulateUpload = () => {
-    setUploading(true);
-    setUploadStage("Uploading PDF...");
-    setTimeout(() => setUploadStage("Running OCR (Tesseract + Indic pack)..."), 800);
-    setTimeout(() => setUploadStage("Extracting text & metadata..."), 1600);
-    setTimeout(() => setUploadStage("Chunking & embedding (384-dim)..."), 2400);
-    setTimeout(() => setUploadStage("Generating AI summary..."), 3200);
-    setTimeout(() => setUploadStage("Detecting impacted rules..."), 4000);
-    setTimeout(() => setUploadStage("Linking to knowledge graph..."), 4800);
-    setTimeout(() => {
-      setUploadStage("");
-      setUploading(false);
-      setUploadedCircular({
-        id: "cir-new",
-        circularNo: "SB Order 18/2025",
-        title: "Revision of TD interest rates for Q3 FY26",
-        issueDate: "2025-09-30",
-        subject: "TD rates revised for Oct-Dec 2025",
-        category: "SB Order",
-        circle: null,
-        content: "Government of India notifies revised interest rates for Time Deposit scheme for Q3 FY26 effective 1 October 2025. 1-yr TD: 6.9%, 2-yr TD: 7.0%, 3-yr TD: 7.1%, 5-yr TD: 7.5% (unchanged). All post offices to update CBS systems by 30 September 2025 EOD.",
-        summary: "Q3 FY26 TD rates: 1yr 6.9%, 2yr 7.0%, 3yr 7.1%, 5yr 7.5% (unchanged). CBS update by 30 Sep EOD.",
-        impactAnalysis: {
-          affectedRules: ["TD Rule 4"],
-          affectedManuals: ["SB_MANUAL"],
-          keyChanges: [
-            "1-yr TD rate: 6.9% (no change)",
-            "2-yr TD rate: 7.0% (no change)",
-            "3-yr TD rate: 7.1% (no change)",
-            "5-yr TD rate: 7.5% (no change)",
-          ],
-          actionRequired: [
-            "Update CBS with effective dates",
-            "Display revised TD rates at counters",
-            "Inform SB officials",
-          ],
-        },
-        relatedRuleIds: [],
-        uploadedBy: "You",
-      });
-      onXpEarn(30, "Processed new circular via AI pipeline");
-    }, 5600);
-  };
 
   return (
     <div className="space-y-4">
@@ -97,7 +47,7 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
             <Badge variant="outline" className="text-[10px] py-0">SYSTEM 5</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Transform circulars into intelligence · AI-extract metadata, impact analysis, rule-linking
+            Reference library with source boundaries · live official-feed and file ingestion are not connected yet
           </p>
         </div>
       </header>
@@ -289,91 +239,18 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
                 <h3 className="font-bold text-sm">Circular Ingestion Pipeline</h3>
               </div>
               <p className="text-xs text-muted-foreground mb-4">
-                Upload a PDF circular. The AI pipeline will OCR it, extract metadata, generate summary, detect changes, link to rules & manuals, and add to the knowledge graph.
+                This reference screen previously animated a fabricated extraction result. It no longer claims that a file was uploaded, OCR&apos;d or added to a knowledge graph.
               </p>
-
-              {!uploading && !uploadedCircular && (
-                <div
-                  onClick={simulateUpload}
-                  className="border-2 border-dashed border-primary/40 rounded-xl p-10 text-center cursor-pointer hover:bg-primary/5 transition-colors"
-                >
-                  <Upload className="h-7 w-7 mx-auto text-primary mb-2 opacity-70" />
-                  <p className="font-semibold text-sm">Click to simulate PDF upload</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Supports: PDF, DOCX, PPT, scanned images · OCR with Indic language pack
-                  </p>
-                </div>
-              )}
-
-              {uploading && (
-                <div className="space-y-3">
-                  <div className="flex items-center justify-center py-6">
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-                      className="h-9 w-9 rounded-full border-4 border-primary border-t-transparent"
-                    />
-                  </div>
-                  <div className="text-center text-sm font-semibold">{uploadStage}</div>
-                  <Progress value={70} className="h-1.5" />
-                  <p className="text-[10px] text-center text-muted-foreground">
-                    Processing on RAG pipeline · ~6 sec total
-                  </p>
-                </div>
-              )}
-
-              {uploadedCircular && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-3"
-                >
-                  <div className="p-3 rounded-md bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-900 flex items-center gap-2">
-                    <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0" />
-                    <div>
-                      <div className="font-semibold text-sm text-green-900 dark:text-green-100">Circular processed successfully!</div>
-                      <div className="text-xs text-green-700 dark:text-green-300">
-                        Added to knowledge graph · {uploadedCircular.impactAnalysis.affectedRules.length} rules linked
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-lg border border-border bg-muted/30">
-                    <div className="flex items-center gap-2 mb-2 flex-wrap">
-                      <Badge variant="secondary" className="text-[10px] py-0 font-mono">{uploadedCircular.circularNo}</Badge>
-                      <Badge variant="outline" className="text-[10px] py-0">{uploadedCircular.category}</Badge>
-                      <Badge variant="outline" className="text-[10px] py-0">
-                        <Calendar className="h-2.5 w-2.5 mr-0.5" /> {uploadedCircular.issueDate}
-                      </Badge>
-                    </div>
-                    <h4 className="font-bold text-sm mb-1">{uploadedCircular.title}</h4>
-                    <p className="text-xs text-muted-foreground mb-2">{uploadedCircular.summary}</p>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-3">
-                      <div className="p-2 rounded bg-orange-50/50 dark:bg-orange-950/20 border border-orange-200 dark:border-orange-900">
-                        <div className="text-[10px] uppercase font-bold text-orange-700 dark:text-orange-300 mb-1">AI Detected Changes</div>
-                        <ul className="space-y-0.5 text-[11px]">
-                          {uploadedCircular.impactAnalysis.keyChanges.map((k, i) => (
-                            <li key={i}>• {k}</li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="p-2 rounded bg-red-50/50 dark:bg-red-950/20 border border-red-200 dark:border-red-900">
-                        <div className="text-[10px] uppercase font-bold text-red-700 dark:text-red-300 mb-1">Action Required</div>
-                        <ul className="space-y-0.5 text-[11px]">
-                          {uploadedCircular.impactAnalysis.actionRequired.map((a, i) => (
-                            <li key={i}>✓ {a}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  <Button variant="outline" onClick={() => { setUploadedCircular(null); }} className="w-full">
-                    <Zap className="h-3.5 w-3.5 mr-2" /> Process Another Circular
-                  </Button>
-                </motion.div>
-              )}
+              <div className="border-2 border-dashed border-amber-300 dark:border-amber-800 rounded-xl p-8 text-center bg-amber-50/50 dark:bg-amber-950/10">
+                <AlertTriangle className="h-7 w-7 mx-auto text-amber-600 mb-2" />
+                <p className="font-semibold text-sm">Manual import is not active yet</p>
+                <p className="text-xs text-muted-foreground mt-1 max-w-lg mx-auto">
+                  A real version needs secure file storage, OCR/extraction, source review, approval and backend persistence. Until then, use the library as reference only and verify documents at the official India Post source.
+                </p>
+                <a href="https://www.indiapost.gov.in/documents/ordersandnotices" target="_blank" rel="noreferrer" className="inline-flex mt-4 text-xs text-primary hover:underline">
+                  Open official Orders and Notices <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                </a>
+              </div>
             </Card>
           )}
         </motion.div>

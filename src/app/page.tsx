@@ -339,7 +339,7 @@ export default function Home() {
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
 				{activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} />}
-              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} />}
+              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
@@ -349,7 +349,7 @@ export default function Home() {
               {activeSection === "calculators" && <CalculatorsHub />}
               {activeSection === "products" && (
                 <ProductsServicesHub
-                  onNavigateCalculators={() => setActiveSection("financial")}
+                  onNavigateCalculators={() => navigateTo("calculators")}
                   onNavigateAdvisory={() => setActiveSection("advisory")}
                 />
               )}
