@@ -50,8 +50,8 @@ interface Props {
   streak?: number;
 }
 
-type Mode = "select" | "academy" | "citizen";
-type MissionId = Exclude<Mode, "select"> | "office" | "business";
+type Mode = "select" | "academy" | "business" | "citizen";
+type MissionId = Exclude<Mode, "select"> | "office";
 
 // ============================================================
 // MISSION DEFINITIONS
@@ -115,6 +115,14 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
     { label: "Source Status", description: "See historical, current and source-declared boundaries", icon: Bell, section: "academy" },
     { label: "Coming Next", description: "PA/SA and IPO follow after the active exam journey", icon: Clock, section: "academy" },
   ],
+  business: [
+    { label: "Customer Advisor", description: "Recommend schemes from DOB + amount", icon: User, section: "business" },
+    { label: "Savings Schemes", description: "12 products with full details", icon: PiggyBank, section: "business" },
+    { label: "PLI", description: "Postal Life Insurance plans", icon: Shield, section: "business" },
+    { label: "RPLI", description: "Rural Postal Life Insurance", icon: Shield, section: "business" },
+    { label: "Product Comparison", description: "Compare schemes side by side", icon: Scale, section: "business" },
+    { label: "Calculators", description: "Maturity & premium calculators", icon: PiggyBank, section: "business" },
+  ],
   citizen: [
     { label: "Track Article", description: "Track speed post & parcels", icon: Search, section: "citizen" },
     { label: "Services", description: "Browse all postal services", icon: Globe, section: "citizen" },
@@ -128,6 +136,7 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
 
 const MODE_LABELS: Record<Exclude<Mode, "select">, { emoji: string; label: string }> = {
   academy: { emoji: "📚", label: "Academy Mode" },
+  business: { emoji: "💼", label: "Business Mode" },
   citizen: { emoji: "🌐", label: "Citizen Mode" },
 };
 
@@ -173,7 +182,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               return (
                 <motion.button
                   key={m.id}
-				onClick={() => m.id === "office" || m.id === "business" ? onNavigate(m.id) : setMode(m.id)}
+				onClick={() => m.id === "office" ? onNavigate("office") : setMode(m.id)}
                   className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left"
                 >
                   {/* Icon — gradient with glow */}
