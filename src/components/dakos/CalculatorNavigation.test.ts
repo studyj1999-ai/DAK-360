@@ -24,7 +24,7 @@ describe("Calculator navigation", () => {
     expect(page).toContain('{ id: "calculators", label: "Calculators", icon: Calculator');
     expect(page).toContain('{activeSection === "calculators" && <CalculatorsHub />}');
     expect(dashboard).toContain('title: "Postal Calculators"');
-    expect(dashboard).toContain('onNavigate(m.id)');
+    expect(dashboard).toContain('onNavigate(action.section)');
     expect(dashboard).not.toContain('{ label: "Calculators", description: "Maturity & premium calculators"');
     expect(office).not.toContain("Office Tools & Calculators");
     expect(business).not.toContain('label: "Calculators"');

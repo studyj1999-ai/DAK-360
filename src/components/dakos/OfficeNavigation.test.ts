@@ -10,9 +10,10 @@ describe("Office navigation", () => {
 		expect((source.match(/id: "/g) ?? []).length).toBe(1);
 	});
 
-	it("opens Office directly from Dashboard instead of showing a second conflicting Office submenu", () => {
+	it("keeps Office in the sidebar instead of duplicating an Office submenu on Dashboard", () => {
 		const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
-		expect(dashboard).toContain('m.id === "office" || m.id === "calculators" ? onNavigate(m.id) : setMode(m.id)');
+		expect(dashboard).not.toContain('section: "office"');
+		expect(dashboard).toContain("full workspace list remains in the sidebar");
 		expect(dashboard).not.toContain("office: [");
 		for (const duplicate of ["Generate Email", "Duty Lists", "Knowledge Base"]) expect(dashboard).not.toContain(duplicate);
 	});

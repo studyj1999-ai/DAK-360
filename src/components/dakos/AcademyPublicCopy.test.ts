@@ -13,9 +13,10 @@ describe("public Academy source-only copy", () => {
     expect(landingSource).not.toContain("before attempting Practice Questions");
   });
 
-  it("states that source material is presented once in source order", () => {
-    expect(dashboardSource).toContain("Official source text is shown once only");
-    expect(landingSource).toContain("complete Guide or Manual source text presented once in source order");
-    expect(landingSource).toContain("Each Guide or Manual fact is presented once");
-  });
+	it("keeps detailed source-order claims in Academy-facing copy rather than duplicating them on Dashboard", () => {
+		expect(dashboardSource).toContain('title: "Academy"');
+		expect(dashboardSource).not.toContain("Official source text is shown once only");
+		expect(landingSource).toContain("complete Guide or Manual source text presented once in source order");
+		expect(landingSource).toContain("Each Guide or Manual fact is presented once");
+	});
 });
