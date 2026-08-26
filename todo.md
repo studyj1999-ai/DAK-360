@@ -4,7 +4,25 @@
 - [ ] Before any further Office removal, inspect the actual feature screen, behavior and dependencies—especially the original Overview—then present the finding for approval.
 - [x] Remove only these three active Office menu features now: Manuals & Rules Search, separate Circulars & Orders, and the final Overview option; leave every other restored screen untouched.
 - [ ] Office discussion decision: move Circulars, Orders and latest Post Office updates into the top-right notification bell with unread status; remove the separate Analytics feature after the user finishes naming removals.
+- [ ] Verify whether the current notification bell shows Circulars/Orders, opens their details and connects to the upload/extraction flow; report status without changing code.
+- [ ] Research and propose a reliable free official India Post/Government API or source-feed integration for current Circulars, Orders and notifications; do not use unverified third-party feeds.
 - [x] Relocate the existing Calculator workspace unchanged from Office to a separate global sidebar and Dashboard/Home feature entry; preserve all cards, calculator interactions, formulas and visual design exactly.
+- [x] Reduce only Calculator scheme-card height and spacing so lower cards/content appear sooner on mobile; preserve all selected calculator views and result logic unchanged.
+- [x] Add a Date of Birth input to PLI/RPLI calculators that calculates current age and automatically selects the matching existing premium age band; retain the manual selector and existing premium logic.
+- [x] Audit and correct RD, TD, MIS and all other scheme calculators for tenure/years scrolling, visible duration labels, calculator-specific formulas, and mobile result clarity without redesigning the card experience.
+- [x] Verify PLI/RPLI calculator age-band selection, premium table and maturity/bonus benefit math against official India Post sources; correct unsupported calculations and labels before presenting them as usable estimates.
+- [x] Audit every active DAK 360 route and interaction, repair confirmed broken flows while retaining the rich reference UI, and add regression coverage for each repaired behavior.
+- [x] Refresh scheme rates, tenure, limits, eligibility and policy-benefit references using current official India Post/Government sources; record source dates and preserve official-quote boundaries where exact calculations are unavailable.
+- [x] Restore the approved global-only Calculator location by removing the reintroduced duplicate Business Calculator entry and routing Products & Services calculator actions to the global Calculator screen.
+- [x] Replace the Citizen tracking cross-origin probe with a direct official India Post tracking handoff and a truthful success state.
+- [x] Remove the simulated Circular Intelligence import claim from the active UI until a real file-ingestion and extraction backend is approved and implemented.
+- [ ] Inspect Financial Intelligence panel-by-panel and decide through discussion whether source-verified comparison panels belong inside the global Postal Calculators or should remain a separate reference view.
+- [x] Simplify Dashboard/Home to show only sidebar-aligned, high-value shortcuts; remove duplicate or misrouted feature cards, add a clear DAK 360 brand block, and give DAK AI a larger primary workspace.
+- [x] Repair Academy point alignment so no words or sentences are visually cut off, and complete the Organisation chapter—including Night Post Office—in the exact syllabus order and source-backed structure.
+- [x] Audit and update Academy Mails, Savings Bank and Post Office Life Insurance chapters against syllabus mappings and current official India Post/Government sources; preserve complete source-backed text, clear dates and readable formatting.
+- [x] Compare DAK AI and legacy DAK Assistant routes, behaviors and source boundaries; agree a staged single-assistant merge plan before any route or UI removal.
+- [x] Merge DAK AI Home entry and legacy DAK Assistant into one Postal Intelligence & Exam Tutor workspace with focused starter actions, unified source badges and verified financial/insurance boundaries.
+- [x] Review and push all remaining task-log and official-source research notes requested by the user, excluding generated artifacts and unrelated files.
 - [ ] Inspect and preserve the existing Circulars/Orders image-upload notification-detail extraction flow; decide only after discussion how it should be exposed through the notification bell.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
