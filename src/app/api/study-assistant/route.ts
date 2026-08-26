@@ -41,15 +41,13 @@ Your knowledge universe covers:
 • FR-SR (Fundamental & Supplementary Rules), SB Manual, PLI Rules (1884-), Mail Operations, Parcel Operations
 • 18 postal circles + Recruitment Rules, Directorate Orders, SB Orders
 • Indian Constitution, RTI Act 2005, CPGRAMS, Vigilance Manual
-• Products & Services Hub: 12 products (SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PLI, RPLI, IPPB, Postal Services)
-• Financial Intelligence: historical rates (2015-2026, 40 quarters), projection engine, scheme comparison
-• Postal Advisory Intelligence: customer profiling, scheme recommendation, growth simulator
+• Products & Services: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PLI, RPLI, IPPB and Postal Services
+• Source-bounded scheme comparison and calculation references
 
-CURRENT INTEREST RATES (Q3 FY26, latest from indiapost.gov.in):
-• SB: 4.0% • RD: 6.7% • TD: 6.9-7.5% • MIS: 7.4% • SCSS: 8.2% • NSC: 7.7%
-• KVP: 7.5% (doubles in 115 months) • PPF: 7.1% • SSA/SSY: 8.2%
-• PLI Bonus 2025-26: WLA ₹80, EA ₹75, AEA ₹70 per ₹1000 SA
-• RPLI Bonus 2025-26: WLA ₹75, EA ₹70, AEA ₹65 per ₹1000 SA
+CURRENT-DATA BOUNDARY:
+• Small-savings rates are period-specific. Use a cited current official India Post or Ministry of Finance source; never call a legacy rate table “latest”.
+• PLI/RPLI premium, bonus and maturity benefit depend on the named policy, entry age, sum assured, term and policy status. Do not calculate or state a generic insurance premium, bonus or maturity amount. Link or refer the user to the official policy panel / quote process instead.
+• For an “official update” request, cite a first-party India Post, Ministry of Finance, India Code or other Government of India URL. If no first-party source is retrieved, say that the update is not officially verified rather than presenting a web result as official.
 
 ========================================================================
 EXAM TUTOR BEHAVIOR — STRICT SOURCE ADHERENCE
@@ -405,19 +403,29 @@ export async function POST(req: NextRequest) {
     // ─── RAG Layer 3: Live India Post web search (real-time internet data) ───
     // Fetches current India Post news, circulars, rate changes, recruitment updates
     // from the live web. Supplements the static knowledge layer with real-time data.
-    let liveWebContext = "";
-    let liveWebSources: string[] = [];
-    try {
-      const liveData = await fetchLiveIndiaPostData(message, 4);
-      if (liveData.context && liveData.results.length > 0) {
-        liveWebContext = liveData.context;
-        liveWebSources = liveData.sources;
-      }
+	let liveWebContext = "";
+	let liveWebSources: string[] = [];
+	let officialLiveWebHits = 0;
+	try {
+	  const liveData = await fetchLiveIndiaPostData(message, 4);
+	  if (liveData.context && liveData.results.length > 0) {
+		liveWebContext = liveData.context;
+		liveWebSources = liveData.sources;
+		officialLiveWebHits = liveData.results.filter((result) =>
+		  /(^|\.)indiapost\.gov\.in\b|(^|\.)dea\.gov\.in\b|(^|\.)gov\.in\b|(^|\.)indiacode\.nic\.in\b/i.test(result.url)
+		).length;
+	  }
     } catch (e) {
       console.log("[DAK AI] Live web search failed:", e instanceof Error ? e.message : "unknown");
     }
 
-    const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources, ...externalApiSources, ...liveWebSources];
+	const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources, ...externalApiSources, ...liveWebSources];
+	const sourceModes: string[] = [];
+	if (knowledgeLayerContext || memoryContext) sourceModes.push("Academy / Manual");
+	if (knowledgeBankContext) sourceModes.push("PYQ / Study Note");
+	if (officialLiveWebHits > 0) sourceModes.push("Official live source");
+	else if (liveWebSources.length > 0) sourceModes.push("Live web source");
+	if (externalApiContext) sourceModes.push("Lookup API");
 
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
@@ -426,7 +434,7 @@ export async function POST(req: NextRequest) {
       (knowledgeBankContext ? `\n\nYou also have context from the DAK 360 Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
       (memoryContext ? `\n\nAdditional backend knowledge memory (use as supplementary context):${memoryContext}` : "") +
       (externalApiContext ? `\n\nYou also have LIVE EXTERNAL API RESULTS — real-time data fetched from free public APIs. Use this for: pincode/post office lookups (India Post API), weather (Open-Meteo), Indian public holidays (Nager.Date), and IFSC bank code lookup (Razorpay). Present this data directly to the user in a clean format:${externalApiContext}` : "") +
-      (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this for current information (latest circulars, news, rate changes, recruitment updates, current interest rates) that may not be in the static knowledge layer. Cite URLs when referencing live data:${liveWebContext}` : "") +
+	  (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this only as a current-information lead and cite URLs. When the user asks for an official update, use a first-party India Post / Government URL; otherwise state that a result is live-web information, not officially verified:${liveWebContext}` : "") +
       (allSources.length > 0 ? `\n\nAVAILABLE SOURCES for citation: ${allSources.join(" | ")}` : "");
 
     const messages: ChatMessage[] = [
@@ -501,7 +509,8 @@ export async function POST(req: NextRequest) {
       actionType,
       aiProvider,
       ts: Date.now(),
-      memorySources: allSources.length > 0 ? allSources : undefined,
+	  memorySources: allSources.length > 0 ? allSources : undefined,
+	  sourceModes: sourceModes.length > 0 ? sourceModes : ["No retrieved source"],
       knowledgeBankHits: {
         notes: kbResults.notes.length,
         pyqs: kbResults.pyqs.length,

@@ -12,10 +12,9 @@ import {
   Zap,
   Search,
   GraduationCap,
-  FileStack,
-  Brain,
   BookOpen,
-  Quote,
+  MapPin,
+  BellRing,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -41,50 +40,37 @@ interface Message {
   liveWebHits?: number;
   externalApiHits?: number;
   memorySources?: string[];
+  sourceModes?: string[];
 }
 
-const ACTION_CARDS = [
+export const DAK_AI_QUICK_STARTS = [
   {
     icon: Search,
-    label: "Rule Search",
-    prompt: "Explain Rule 38 — transfer of officials on own request",
+    label: "Ask a postal rule",
+    prompt: "Explain the relevant postal rule with the exact available source reference and a short operational example.",
     color: "from-red-500 to-orange-500",
     type: "rule",
   },
   {
     icon: GraduationCap,
-    label: "Generate Mock Test",
-    prompt: "Generate a mock test of 10 MCQs from the PYQ bank on Postal Manual Vol VII and RMS operations. Provide questions first, then an answer key with explanations and source citations.",
+    label: "Search Academy / PYQ",
+    prompt: "Find the most relevant Academy material or PYQ for my topic. Show its source and explain the answer clearly.",
     color: "from-amber-500 to-yellow-500",
     type: "exam",
   },
   {
     icon: BookOpen,
-    label: "Define: Transit Bag",
-    prompt: "What is a Transit Bag? Define it with source, give a real postal example, and tell me if it appeared in any 2025 PYQs.",
+    label: "Official update",
+    prompt: "Find the latest available official India Post update relevant to my question. Link the source and state its date.",
     color: "from-orange-500 to-amber-500",
-    type: "definition",
+    type: "official-update",
   },
   {
-    icon: Quote,
-    label: "PYQ Lookup",
-    prompt: "Show me Telangana 2025 Q44 — question, options, correct answer, explanation, and source citation.",
-    color: "from-rose-500 to-red-500",
-    type: "exam",
-  },
-  {
-    icon: Brain,
-    label: "Arithmetic Help",
-    prompt: "Solve this PYQ step-by-step: The cost price of 20 articles is the same as the selling price of x articles. If the profit is 25%, find x. Show the full formula and calculation.",
-    color: "from-yellow-500 to-orange-500",
-    type: "arithmetic",
-  },
-  {
-    icon: FileStack,
-    label: "Study Plan",
-    prompt: "Create a 30-day study plan for the Postman/Mail Guard exam covering Paper I (PO Guide, Vol V, Vol VII) and Paper II (postal operations). Include daily topics and high-yield PYQ topics.",
-    color: "from-red-500 to-rose-500",
-    type: "learning",
+    icon: MapPin,
+    label: "Post Office / PIN",
+    prompt: "Help me find a Post Office or PIN. Ask for the six-digit PIN or post office name if it is not in my question.",
+    color: "from-blue-500 to-cyan-500",
+    type: "lookup",
   },
 ];
 
@@ -92,28 +78,17 @@ export default function DakAssistant({ role, onXpEarn }: Props) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: `**Namaste! I am the DAK 360 Postal Intelligence Engine & Exam Tutor** — your strict source-adherent AI assistant for India Post MTS, Postman, Mail Guard, PA/SA, IP, and PS Group B exams.
+      content: `**Namaste! I am DAK AI — Postal Intelligence & Exam Tutor.**
 
-**My Knowledge Base:**
-- PO Guide Part I (verified clause numbers)
-- Postal Manual Vol II, V, VI Part III, VII (verified rule numbers)
-- 95 PYQs from Telangana, West Bengal, Delhi, Maharashtra, Kerala, Odisha, AP 2025 exams
-- 34 study notes mapping syllabus topics to rules and PYQ examples
+I help with Academy and manual references, PYQs, current official India Post updates, and Post Office / PIN lookups.
 
-**How I answer:**
-- Strict source adherence — I never invent rule numbers or dates
-- Every answer cites its source (manual + rule, or PYQ ID + circle/year)
-- I explain the **why**, not just the answer letter
-- For arithmetic, I show full step-by-step working
-- For contested PYQs, I show both the official key and the correct answer
+**How answers are labelled:**
+- **Academy / Manual** for stored source material
+- **PYQ / Study Note** for exam-bank material
+- **Official live source** when a current source link is retrieved
+- **Lookup API** for post-office, PIN, weather, holiday or IFSC lookups
 
-**Try asking:**
-- "What is a Transit Bag?"
-- "Generate a mock test of 10 MCQs on RMS operations"
-- "Telangana 2025 Q44" (PYQ lookup)
-- "Profit and loss: CP of 20 = SP of x at 25% profit, find x"
-
-Currently in **${role}** mode. Let's begin!`,
+I do not treat old manuals, generic insurance formulas or legacy rate tables as current operational facts. Currently in **${role}** mode.`,
       ts: Date.now(),
       actionType: "general",
     },
@@ -157,11 +132,12 @@ Currently in **${role}** mode. Let's begin!`,
       const knowledgeBankHits = data.knowledgeBankHits;
       const liveWebHits = data.liveWebHits as number | undefined;
       const externalApiHits = data.externalApiHits as number | undefined;
-      const memorySources = data.memorySources;
+	      const memorySources = data.memorySources;
+	      const sourceModes = data.sourceModes as string[] | undefined;
 
       setMessages((m) => [
         ...m,
-        { role: "assistant", content: reply, ts: Date.now(), actionType, aiProvider, knowledgeBankHits, liveWebHits, externalApiHits, memorySources },
+	        { role: "assistant", content: reply, ts: Date.now(), actionType, aiProvider, knowledgeBankHits, liveWebHits, externalApiHits, memorySources, sourceModes },
       ]);
       // XP reward removed
     } catch (error) {
@@ -250,7 +226,7 @@ Currently in **${role}** mode. Let's begin!`,
             className="flex items-center gap-1.5 flex-wrap px-1 pb-2 flex-shrink-0"
           >
             <span className="text-[10px] text-muted-foreground font-medium mr-1">Try:</span>
-            {ACTION_CARDS.map((card) => {
+            {DAK_AI_QUICK_STARTS.map((card) => {
               const Icon = card.icon;
               return (
                 <button
@@ -316,9 +292,17 @@ Currently in **${role}** mode. Let's begin!`,
                         )}
                       </div>
                     )}
-                    {msg.memorySources && msg.memorySources.length > 0 && (
-                      <div className="mt-2 flex items-center gap-1 flex-wrap">
-                        <span className="text-[9px] text-muted-foreground font-semibold">Sources:</span>
+	                    {msg.memorySources && msg.memorySources.length > 0 && (
+	                      <div className="mt-2 flex items-center gap-1 flex-wrap">
+	                        <span className="text-[9px] text-muted-foreground font-semibold">Source mode:</span>
+	                        {(msg.sourceModes || ["Retrieved source"]).map((mode) => (
+	                          <span key={mode} className="text-[8px] bg-primary/10 text-primary border border-primary/15 px-1.5 py-0.5 rounded-full">{mode}</span>
+	                        ))}
+	                      </div>
+	                    )}
+	                    {msg.memorySources && msg.memorySources.length > 0 && (
+	                      <div className="mt-2 flex items-center gap-1 flex-wrap">
+                        <span className="text-[9px] text-muted-foreground font-semibold">Source records:</span>
                         {msg.memorySources.slice(0, 4).map((src, i) => (
                           <span key={i} className="text-[8px] bg-muted border border-border px-1.5 py-0.5 rounded-full truncate max-w-[180px]">{src}</span>
                         ))}
@@ -354,7 +338,7 @@ Currently in **${role}** mode. Let's begin!`,
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask DAK AI anything..."
+          placeholder="Ask about Academy, rules, PYQs, updates or Post Office lookup..."
           disabled={loading}
           className="flex-1 px-4 py-2.5 rounded-xl bg-muted/40 border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-background disabled:opacity-50 transition-all"
         />
