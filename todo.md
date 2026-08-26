@@ -30,6 +30,9 @@
 - [ ] Inspect and preserve the existing Circulars/Orders image-upload notification-detail extraction flow; decide only after discussion how it should be exposed through the notification bell.
 - [x] Redesign the Academy Definitions chapter so all 57 source-preserving definitions appear as readable numbered cards with varied, light, accessible colours for study-by-scrolling.
 - [x] Prioritize high-impact, source-preserving Academy reading upgrades that create a premium, repeat-use study experience before beginning the next Business improvement batch.
+- [ ] Create a discussion-ready, same-day Business module implementation plan that preserves rich cards and detail panels while consolidating duplicated scheme, calculator and claim paths.
+- [x] Repair the reported Academy source-card grouping and Business mobile layout, then validate Vercel frontend and Render backend deployment paths before the next main-branch push.
+- [x] Audit and improve every active Paper II chapter as a premium, compact, mobile-readable, source-backed study experience before the next validated release.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
 - [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.

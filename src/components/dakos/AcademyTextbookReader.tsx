@@ -188,6 +188,29 @@ export function structureOfficialStudyText(text: string): OfficialStudyBlock[] {
 	});
 }
 
+export function isMicroOfficialStudyBlock(block: OfficialStudyBlock) {
+	return !block.heading && block.points.join(" ").trim().split(/\s+/).filter(Boolean).length <= 6;
+}
+
+export type GroupedOfficialStudyBlock = { raw: string; block: OfficialStudyBlock };
+
+export function groupOfficialStudyBlocks(text: string): GroupedOfficialStudyBlock[] {
+	const grouped: GroupedOfficialStudyBlock[] = [];
+	for (const raw of normalizeOfficialStudyText(text).split(/\n\s*\n/)) {
+		const block = structureOfficialStudyText(raw)[0];
+		if (!block) continue;
+		const isTableToken = raw.includes("[[DAK_SOURCE_TABLE:");
+		const previous = grouped[grouped.length - 1];
+		if (isMicroOfficialStudyBlock(block) && !isTableToken && previous && !previous.raw.includes("[[DAK_SOURCE_TABLE:")) {
+			previous.block.points.push(...block.points);
+			previous.raw = `${previous.raw}\n\n${raw}`;
+			continue;
+		}
+		grouped.push({ raw, block: { ...block, points: [...block.points] } });
+	}
+	return grouped;
+}
+
 export type DefinitionStudyCard = {
 	rule: string;
 	title: string;
@@ -249,22 +272,23 @@ function DefinitionsStudyCards({ cards }: { cards: DefinitionStudyCard[] }) {
 
 function OfficialStudyText({ text }: { text: string }) {
 	const normalizedText = normalizeOfficialStudyText(text);
-	const cardPalettes = [
-		"border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 dark:border-amber-900/70 dark:from-amber-950/35 dark:via-slate-950/30 dark:to-orange-950/25",
-		"border-sky-200 bg-gradient-to-br from-sky-50 via-white to-cyan-50 dark:border-sky-900/70 dark:from-sky-950/35 dark:via-slate-950/30 dark:to-cyan-950/25",
-		"border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:border-emerald-900/70 dark:from-emerald-950/35 dark:via-slate-950/30 dark:to-teal-950/25",
-		"border-violet-200 bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 dark:border-violet-900/70 dark:from-violet-950/35 dark:via-slate-950/30 dark:to-fuchsia-950/25",
-	];
-	const numberPalettes = ["bg-amber-600", "bg-sky-600", "bg-emerald-600", "bg-violet-600"];
-	return <div className="mt-3 grid gap-3 text-[13px] leading-6 text-foreground sm:grid-cols-2 sm:text-sm sm:leading-7">{normalizedText.split(/\n\s*\n/).map((raw, index) => {
+	const blocks = groupOfficialStudyBlocks(normalizedText);
+	return <section className="mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-indigo-50/40 shadow-sm dark:border-slate-800 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/20">
+		<div className="border-b border-slate-200 bg-slate-950 px-3.5 py-3 text-white dark:border-slate-800 dark:bg-slate-100 dark:text-slate-950 sm:px-4">
+			<p className="text-[9px] font-black uppercase tracking-[0.13em] text-indigo-200 dark:text-indigo-700">Source-faithful reader</p>
+			<p className="mt-0.5 text-xs font-semibold leading-5 text-slate-200 dark:text-slate-700">Read the official extract in source order. Short list fields stay with the surrounding rule instead of becoming separate oversized cards.</p>
+		</div>
+		<div className="space-y-4 p-3.5 text-[15px] leading-7 text-slate-900 dark:text-slate-100 sm:p-5 sm:text-[16px] sm:leading-8">{blocks.map(({ block, raw }, index) => {
 		const tableToken = raw.trim().match(/^\[\[DAK_SOURCE_TABLE:([^\]]+)\]\]$/);
 		const table = tableToken ? guideSourceTableForTopic(tableToken[1]) : undefined;
-		if (table) return <div key={`source-table-${tableToken![1]}`} className="sm:col-span-2"><GuideSourceTableView table={table} /></div>;
-		const block = structureOfficialStudyText(raw)[0];
-		if (!block) return null;
-		const isLong = block.points.join(" ").length > 420;
-			return <section key={`${block.heading ?? "official"}-${index}`} className={`min-w-0 overflow-hidden rounded-xl border p-3 shadow-sm transition-shadow hover:shadow-md ${cardPalettes[index % cardPalettes.length]} ${isLong ? "sm:col-span-2" : ""}`}><div className="flex items-start gap-2.5"><span className={`grid h-7 min-w-7 shrink-0 place-items-center rounded-lg px-1 text-[10px] font-black text-white shadow-sm ${numberPalettes[index % numberPalettes.length]}`}>{index + 1}</span><div className="min-w-0 flex-1">{block.heading ? <h3 className="break-words border-b border-current/15 pb-1 text-sm font-black leading-5 text-slate-950 dark:text-slate-100">{block.heading}</h3> : <p className="text-[9px] font-black uppercase tracking-[0.12em] opacity-60">Official source point</p>}<div className={`${block.heading ? "mt-2" : "mt-1"} min-w-0 space-y-2`}>{block.points.map((point, pointIndex) => <p key={`${index}-${pointIndex}`} className="whitespace-pre-line break-words [overflow-wrap:anywhere]">{point}</p>)}</div></div></div></section>;
-	})}</div>;
+		if (table) return <GuideSourceTableView key={`source-table-${tableToken![1]}`} table={table} />;
+		if (isMicroOfficialStudyBlock(block)) return <p key={`${block.heading ?? "official"}-${index}`} className="border-l-2 border-indigo-300 pl-3 font-medium leading-7 text-slate-700 dark:border-indigo-700 dark:text-slate-300">{block.points.join(" ")}</p>;
+		return <section key={`${block.heading ?? "official"}-${index}`} className={block.heading ? "border-l-4 border-indigo-500 pl-3.5 sm:pl-4" : ""}>
+			{block.heading && <h3 className="break-words text-base font-black leading-6 text-slate-950 dark:text-white sm:text-lg sm:leading-7">{block.heading}</h3>}
+			<div className={`${block.heading ? "mt-2" : ""} space-y-3`}>{block.points.map((point, pointIndex) => <p key={`${index}-${pointIndex}`} className="whitespace-pre-line break-words [overflow-wrap:anywhere]">{point}</p>)}</div>
+		</section>;
+		})}</div>
+	</section>;
 }
 
 function GuideSourceTableView({ table }: { table: GuideSourceTable }) {
@@ -273,9 +297,10 @@ function GuideSourceTableView({ table }: { table: GuideSourceTable }) {
 
 export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
 		const { topic, studyMaterial } = detail;
-		const organisationCharts = topic.id === "p1-organisation" ? (detail.visuals ?? []).filter((visual) => Boolean(decodeBlueprint(visual).imageUrl)) : [];
+		const topicVisuals = detail.visuals ?? [];
+		const isPaperII = topic.id.startsWith("p2-");
 		const guideSourceTable = guideSourceTableForTopic(topic.id);
 		const displayText = officialSourceTextForDisplay(topic.id, studyMaterial.officialExtract ?? "");
 		const definitionCards = topic.id === "p1-definitions" ? extractDefinitionStudyCards(studyMaterial.officialExtract ?? "") : [];
-			return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p></div><div className="p-3 sm:p-5"><section><div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && topic.id !== "p1-products-services" && <GuideSourceTableView table={guideSourceTable} />}{definitionCards.length ? <DefinitionsStudyCards cards={definitionCards} /> : studyMaterial.officialExtract ? <OfficialStudyText text={displayText} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}{organisationCharts.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</section></div></article>;
+			return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p>{isPaperII && <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 py-2 text-[10px] font-bold leading-4 text-indigo-50"><Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />Field operations study sequence: visual map first, then complete official rule text.</div>}</div><div className="p-3 sm:p-5"><section>{topicVisuals.length > 0 && <div className="mb-4 space-y-3">{topicVisuals.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</div>}<div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && topic.id !== "p1-products-services" && <GuideSourceTableView table={guideSourceTable} />}{definitionCards.length ? <DefinitionsStudyCards cards={definitionCards} /> : studyMaterial.officialExtract ? <OfficialStudyText text={displayText} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section></div></article>;
 }

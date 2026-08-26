@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, extractChapterFactCards, extractDefinitionStudyCards, formatChapterNoteBody, guideSourceTableForTopic, normalizeOfficialStudyText, officialSourceTextForDisplay, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, extractDefinitionStudyCards, formatChapterNoteBody, groupOfficialStudyBlocks, guideSourceTableForTopic, normalizeOfficialStudyText, officialSourceTextForDisplay, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -47,7 +47,8 @@ describe("decodeBlueprint", () => {
 			expect(readerSource).not.toContain('<h2 className="text-lg font-extrabold">Explanation</h2>');
 			expect(readerSource).not.toContain("Practice after reading");
 			expect(readerSource).not.toContain("Visual connections for difficult concepts");
-			expect(readerSource).toContain("organisationCharts.map");
+			expect(readerSource).toContain("topicVisuals.map");
+			expect(readerSource).toContain("Field operations study sequence: visual map first");
 			expect(readerSource).toContain("<OfficialStudyText text={displayText} />");
 			expect(readerSource).toContain("const displayText = officialSourceTextForDisplay");
 		});
@@ -74,6 +75,12 @@ describe("decodeBlueprint", () => {
 		it("repairs source-PDF line wraps so displayed official points are complete sentences", () => {
 			expect(normalizeOfficialStudyText("These offices work for one\n\nshift only from 10:00 to 17.00 hours.")).toBe("These offices work for one shift only from 10:00 to 17.00 hours.");
 			expect(normalizeOfficialStudyText("The Director-General may extend\nthe working hours of any post office.")).toBe("The Director-General may extend the working hours of any post office.");
+		});
+
+		it("keeps short source-list fields with the preceding rule instead of turning them into separate cards", () => {
+			const grouped = groupOfficialStudyBlocks("Mails for Defence Services Personnel – The following particulars should be furnished.\n\nNo.\n\nRank\n\nName\n\nUnit");
+			expect(grouped).toHaveLength(1);
+			expect(grouped[0]?.block.points.join(" ")).toContain("No. Rank Name Unit");
 		});
 
 		it("renders the supplied Organisation, Business Hours and Domestic Tariff schedules as responsive source tables rather than flattened text", () => {

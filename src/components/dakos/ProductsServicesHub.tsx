@@ -90,80 +90,63 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
 
   return (
     <div className="space-y-4">
-      <header className="flex items-center gap-3">
-        <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
-          <Package className="h-6 w-6 text-white" />
-        </div>
-        <div className="flex-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-base font-bold tracking-tight">Products & Services Hub</h1>
-            <Badge variant="outline" className="text-[10px] py-0">KNOWLEDGE UNIVERSE</Badge>
-          </div>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            {productHubStats.totalProducts} products · {productHubStats.savingsSchemes} savings schemes · {productHubStats.insuranceSchemes} insurance · {productHubStats.bankingServices} banking · {productHubStats.postalServices} postal
-          </p>
-          <p className="text-[10px] text-primary mt-1">Savings rates verified for 1 Jul–30 Sep 2026 from India Post / Ministry of Finance.</p>
-        </div>
-      </header>
+		<header className="rounded-xl border border-primary/15 bg-primary/[0.035] px-3 py-2.5">
+			<div className="flex items-center gap-2.5">
+				<div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Package className="h-4 w-4" /></div>
+				<div className="min-w-0">
+					<div className="flex flex-wrap items-center gap-1.5"><p className="text-xs font-black">Find a scheme or service</p><Badge variant="outline" className="h-5 px-1.5 text-[8px]">SOURCE-AWARE</Badge></div>
+					<p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{productHubStats.totalProducts} products · current small-savings rates: 1 Jul–30 Sep 2026.</p>
+				</div>
+			</div>
+		</header>
 
       {/* Quick navigation cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <Card className="p-3 dak-card-hover cursor-pointer" onClick={onNavigateCalculators}>
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-              <Sparkles className="h-4 w-4 text-white" />
-            </div>
-              <div>
-                <div className="font-bold text-xs">Postal Calculators</div>
-                <div className="text-[10px] text-muted-foreground">Current scheme rates · maturity estimates · payout checks</div>
-              </div>
-          </div>
-        </Card>
-        <Card className="p-3 dak-card-hover cursor-pointer" onClick={onNavigateAdvisory}>
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-              <User className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-xs">Postal Advisory Intelligence</div>
-              <div className="text-[10px] text-muted-foreground">Customer profiling · Scheme recommendation · Growth simulator</div>
-            </div>
-          </div>
-        </Card>
-        <Card className="p-3 bg-muted/30">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
-              <Shield className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-xs">{productHubStats.sovereignGuaranteed} Sovereign Guaranteed</div>
-              <div className="text-[10px] text-muted-foreground">All savings & insurance backed by Government of India</div>
-            </div>
-          </div>
-        </Card>
-      </div>
+		<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+			<Card className="p-2.5 dak-card-hover cursor-pointer" onClick={onNavigateCalculators}>
+				<div className="flex items-center gap-3">
+					<div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+						<Sparkles className="h-3.5 w-3.5 text-white" />
+					</div>
+					  <div>
+						<div className="font-bold text-xs">Postal Calculators</div>
+						<div className="text-[10px] leading-4 text-muted-foreground">One verified calculator workspace</div>
+					  </div>
+				</div>
+			</Card>
+			<Card className="p-2.5 dak-card-hover cursor-pointer" onClick={onNavigateAdvisory}>
+				<div className="flex items-center gap-3">
+					<div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+						<User className="h-3.5 w-3.5 text-white" />
+					</div>
+					<div>
+						<div className="font-bold text-xs">Customer Advisor</div>
+						<div className="text-[10px] leading-4 text-muted-foreground">Customer profile and scheme discussion</div>
+					</div>
+				</div>
+			</Card>
+		</div>
 
       {/* Search + Filters */}
-      <Card className="p-3">
+		<Card className="p-2.5 sm:p-3">
         <div className="space-y-2">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search products by name, tagline, or category..."
+				<Input
+					placeholder="Search schemes or services…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-10 h-10 text-sm"
             />
           </div>
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <Filter className="h-3.5 w-3.5 text-muted-foreground flex-shrink-0" />
-            {categoryFilters.map((c) => (
+				<div className="flex items-center gap-1.5 overflow-x-auto pb-1 dak-scroll">
+					<Filter className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+					{categoryFilters.map((c) => (
               <Button
                 key={c}
                 variant={filter === c ? "default" : "outline"}
                 size="sm"
                 onClick={() => setFilter(c)}
-                className="text-xs h-7"
+						className="h-7 shrink-0 text-xs"
               >
                 {c}
               </Button>
