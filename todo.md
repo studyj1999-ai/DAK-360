@@ -23,7 +23,13 @@
 - [x] Compare DAK AI and legacy DAK Assistant routes, behaviors and source boundaries; agree a staged single-assistant merge plan before any route or UI removal.
 - [x] Merge DAK AI Home entry and legacy DAK Assistant into one Postal Intelligence & Exam Tutor workspace with focused starter actions, unified source badges and verified financial/insurance boundaries.
 - [x] Review and push all remaining task-log and official-source research notes requested by the user, excluding generated artifacts and unrelated files.
+- [ ] Inspect Claim Intelligence product cards, claim types, documents, eligibility checks and timelines; identify duplicate or conflicting claim content across Business, Citizen and insurance modules before any cleanup decision.
+- [ ] Clearly distinguish Citizen CPGRAMS service grievances from PLI/RPLI maturity, death and surrender claim guidance with separate labels and direct navigation cues.
+- [ ] Map and consolidate duplicated scheme information, calculators, documents and claim guidance into one canonical per-scheme experience with contextual handoffs from Academy, Citizen, Business and Home.
+- [ ] Audit the remaining Office module for distinct value and decide through discussion whether to retain, consolidate or retire it in favor of Academy, Business and Citizen.
 - [ ] Inspect and preserve the existing Circulars/Orders image-upload notification-detail extraction flow; decide only after discussion how it should be exposed through the notification bell.
+- [x] Redesign the Academy Definitions chapter so all 57 source-preserving definitions appear as readable numbered cards with varied, light, accessible colours for study-by-scrolling.
+- [x] Prioritize high-impact, source-preserving Academy reading upgrades that create a premium, repeat-use study experience before beginning the next Business improvement batch.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
 - [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.

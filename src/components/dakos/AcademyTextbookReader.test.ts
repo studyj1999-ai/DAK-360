@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, guideSourceTableForTopic, normalizeOfficialStudyText, officialSourceTextForDisplay, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, extractDefinitionStudyCards, formatChapterNoteBody, guideSourceTableForTopic, normalizeOfficialStudyText, officialSourceTextForDisplay, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -18,6 +18,7 @@ function visualData(visualData: string) {
 
 const guideSource = readFileSync(new URL("../../../backend-go/internal/academy/paper_i_opening_guide_excerpts.go", import.meta.url), "utf8");
 const currentProductsSource = readFileSync(new URL("../../../backend-go/internal/academy/current_products_services_sources.go", import.meta.url), "utf8");
+const manualDefinitionsSource = readFileSync(new URL("../../../backend-go/internal/academy/manual_syllabus_excerpts.go", import.meta.url), "utf8");
 
 function goRawConstant(source: string, name: string) {
 	const prefix = `const ${name} = \``;
@@ -317,5 +318,18 @@ describe("decodeBlueprint", () => {
 				note: "GST applies as stated on the source.",
 			}]);
 			expect(blueprint.currentBoundary).toContain("source-dated");
+		});
+
+		it("turns every Definitions source rule into a colourful-card record without dropping lettered or deleted entries", () => {
+			const definitions = goRawConstant(manualDefinitionsSource, "manualVDefinitionsRules1To57");
+			const cards = extractDefinitionStudyCards(definitions);
+			const lexicalWords = (value: string) => value.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) ?? [];
+			const renderedWords = new Set(lexicalWords(cards.map((card) => `${card.rule}. ${card.title}. ${card.body}`).join(" ")));
+
+			expect(cards[0]).toMatchObject({ rule: "1", title: "Postmaster-General", isDeleted: false });
+			expect(cards.find((card) => card.rule === "5-A")).toMatchObject({ title: "V-SAT Stations", isDeleted: false });
+			expect(cards.find((card) => card.rule === "52-A")).toMatchObject({ title: "Due Mail and Sorting List", isDeleted: false });
+			expect(cards.find((card) => card.rule === "3")).toMatchObject({ title: "Deleted", isDeleted: true });
+			for (const word of lexicalWords(definitions)) expect(renderedWords).toContain(word);
 		});
 	});
