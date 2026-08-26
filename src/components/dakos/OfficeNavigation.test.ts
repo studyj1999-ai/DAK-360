@@ -2,17 +2,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("Office navigation", () => {
-	it("uses one distinct Office feature list without legacy graph, count, or duplicate labels", () => {
+	it("keeps only the two retained Office features", () => {
 		const source = readFileSync(new URL("./OfficeWorkspace.tsx", import.meta.url), "utf8");
-		for (const label of [
-			"Manual & Rule Search",
-			"Circulars & Orders",
-			"Draft Email & Duty Lists",
-			"Office Tools & Calculators",
-			"Operations Overview",
-		]) expect(source).toContain(label);
+		for (const label of ["Draft Email & Duty Lists", "Office Tools & Calculators"]) expect(source).toContain(label);
+		for (const removed of ["Manual & Rule Search", "Circulars & Orders", "Operations Overview"]) expect(source).not.toContain(removed);
 		for (const legacy of ["Knowledge Graph", "Search 62 documents", "25,862 text chunks", "11 calculators", 'id: "graph"']) expect(source).not.toContain(legacy);
-		expect((source.match(/id: "/g) ?? []).length).toBe(5);
+		expect((source.match(/id: "/g) ?? []).length).toBe(2);
 	});
 
 	it("opens Office directly from Dashboard instead of showing a second conflicting Office submenu", () => {

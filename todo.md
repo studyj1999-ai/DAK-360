@@ -1,6 +1,9 @@
 # Project TODO
 
 - [x] Preserve the current `main` revision as a rollback baseline and perform all work on `migration/text-backend-unification`.
+- [x] Remove only these three active Office menu features now: Manuals & Rules Search, separate Circulars & Orders, and the final Overview option; leave every other restored screen untouched.
+- [ ] Office discussion decision: move Circulars, Orders and latest Post Office updates into the top-right notification bell with unread status; remove the separate Analytics feature after the user finishes naming removals.
+- [ ] Inspect and preserve the existing Circulars/Orders image-upload notification-detail extraction flow; decide only after discussion how it should be exposed through the notification bell.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
 - [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.
