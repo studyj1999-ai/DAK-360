@@ -28,6 +28,7 @@ import {
   ChevronRight,
   Spline,
   Leaf,
+  Calculator,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
@@ -51,7 +52,7 @@ interface Props {
 }
 
 type Mode = "select" | "academy" | "business" | "citizen";
-type MissionId = Exclude<Mode, "select"> | "office";
+type MissionId = Exclude<Mode, "select"> | "office" | "calculators";
 
 // ============================================================
 // MISSION DEFINITIONS
@@ -97,6 +98,14 @@ const MISSIONS: Array<{
     gradient: "from-purple-500 to-pink-500",
     icon: Globe,
   },
+  {
+    id: "calculators",
+    emoji: "🧮",
+    title: "Postal Calculators",
+    subtitle: "Savings, premium and postage calculations",
+    gradient: "from-indigo-600 to-purple-600",
+    icon: Calculator,
+  },
 ];
 
 // Mode sub-menus — what shows AFTER user taps a mission
@@ -121,7 +130,6 @@ const MODE_MENUS: Record<Exclude<Mode, "select">, Array<{
     { label: "PLI", description: "Postal Life Insurance plans", icon: Shield, section: "business" },
     { label: "RPLI", description: "Rural Postal Life Insurance", icon: Shield, section: "business" },
     { label: "Product Comparison", description: "Compare schemes side by side", icon: Scale, section: "business" },
-    { label: "Calculators", description: "Maturity & premium calculators", icon: PiggyBank, section: "business" },
   ],
   citizen: [
     { label: "Track Article", description: "Track speed post & parcels", icon: Search, section: "citizen" },
@@ -182,7 +190,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
               return (
                 <motion.button
                   key={m.id}
-				onClick={() => m.id === "office" ? onNavigate("office") : setMode(m.id)}
+					onClick={() => m.id === "office" || m.id === "calculators" ? onNavigate(m.id) : setMode(m.id)}
                   className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left"
                 >
                   {/* Icon — gradient with glow */}

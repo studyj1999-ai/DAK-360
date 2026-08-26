@@ -3,18 +3,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-	Briefcase, Wrench, Mail, ChevronRight, ArrowLeft,
+	Briefcase, Mail, ChevronRight, ArrowLeft,
 } from "lucide-react";
-import CalculatorsHub from "./CalculatorsHub";
 import OfficeGenerator from "./OfficeGenerator";
 
-type Feature = "home" | "generator" | "tools";
+type Feature = "home" | "generator";
 
 interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
 	{ id: "generator", label: "Draft Email & Duty Lists", desc: "One workspace for official email drafts and duty rosters", icon: Mail, gradient: "from-cyan-600 to-blue-600" },
-	{ id: "tools", label: "Office Tools & Calculators", desc: "Open working references and available calculators", icon: Wrench, gradient: "from-indigo-600 to-purple-600" },
 ];
 
 export default function OfficeWorkspace({ role, onXpEarn }: Props) {
@@ -74,7 +72,6 @@ export default function OfficeWorkspace({ role, onXpEarn }: Props) {
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
 					{feature === "generator" && <OfficeGenerator />}
-					{feature === "tools" && <CalculatorsHub />}
         </motion.div>
       </AnimatePresence>
     </div>

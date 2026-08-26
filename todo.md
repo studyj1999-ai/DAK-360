@@ -1,8 +1,10 @@
 # Project TODO
 
 - [x] Preserve the current `main` revision as a rollback baseline and perform all work on `migration/text-backend-unification`.
+- [ ] Before any further Office removal, inspect the actual feature screen, behavior and dependencies—especially the original Overview—then present the finding for approval.
 - [x] Remove only these three active Office menu features now: Manuals & Rules Search, separate Circulars & Orders, and the final Overview option; leave every other restored screen untouched.
 - [ ] Office discussion decision: move Circulars, Orders and latest Post Office updates into the top-right notification bell with unread status; remove the separate Analytics feature after the user finishes naming removals.
+- [x] Relocate the existing Calculator workspace unchanged from Office to a separate global sidebar and Dashboard/Home feature entry; preserve all cards, calculator interactions, formulas and visual design exactly.
 - [ ] Inspect and preserve the existing Circulars/Orders image-upload notification-detail extraction flow; decide only after discussion how it should be exposed through the notification bell.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.

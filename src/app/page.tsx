@@ -12,6 +12,7 @@ import {
   Globe,
   Settings,
   Mail,
+  Calculator,
   Menu,
   X,
   Bell,
@@ -79,6 +80,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "office", label: "Office", icon: Briefcase, roles: ALL_ROLES },
   { id: "business", label: "Business", icon: Users, roles: ALL_ROLES },
   { id: "citizen", label: "Citizen", icon: Globe, roles: ALL_ROLES },
+  { id: "calculators", label: "Calculators", icon: Calculator, roles: ALL_ROLES },
   { id: "assistant", label: "DAK AI", icon: Bot, roles: ALL_ROLES },
   { id: "settings", label: "Settings", icon: Settings, roles: ALL_ROLES },
 ];
