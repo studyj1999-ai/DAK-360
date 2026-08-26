@@ -46,10 +46,10 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if material.ExtractSourceReference == "" || material.ExtractPageReference == "" || material.OfficialExtract == "" {
 		t.Fatal("expected source reference, page reference, and bounded official extract")
 	}
-	if !strings.HasPrefix(material.OfficialExtract, "POST OFFICE GUIDE PART I — ORGANISATION AND TYPE OF POST OFFICES\n\n") || !strings.Contains(material.OfficialExtract, "SECTION I – GENERAL") || !strings.Contains(material.OfficialExtract, "ORGANISATION") || !strings.Contains(material.OfficialExtract, "--- OFFICIAL INDIA POST WEBSITE DATA ---") {
+	if !strings.HasPrefix(material.OfficialExtract, "POST OFFICE GUIDE PART I — ORGANISATION, TYPE OF POST OFFICES AND NIGHT POST OFFICES\n\n") || !strings.Contains(material.OfficialExtract, "SECTION I – GENERAL") || !strings.Contains(material.OfficialExtract, "ORGANISATION") || !strings.Contains(material.OfficialExtract, "--- OFFICIAL INDIA POST WEBSITE DATA ---") {
 		t.Fatal("expected Organisation to begin with the PO Guide Part I text and retain approved official website data after it")
 	}
-	for _, requiredText := range []string{"16. West Bengal", "Head of the Army Postal Services", "2. Types of Offices", "Value-payable articles and money orders will not be booked"} {
+	for _, requiredText := range []string{"16. West Bengal", "Head of the Army Postal Services", "2. Types of Offices", "Value-payable articles and money orders will not be booked", "3.Night Post Offices", "shift only from 10:00 to 17.00 hours"} {
 		if !strings.Contains(material.OfficialExtract, requiredText) {
 			t.Fatalf("expected complete Organisation Guide text to contain %q", requiredText)
 		}
@@ -122,7 +122,7 @@ func TestPaperIPartBSyllabusUnitsStayExactAndSourceOnly(t *testing.T) {
 	if generalAwareness.SyllabusText != "Indian Geography; Civics; General Knowledge; Indian culture and freedom struggle; Ethics and morale study" || arithmetic.SyllabusText != "BODMAS: brackets, orders, division, multiplication, addition and subtraction; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method" {
 		t.Fatalf("expected full Paper I Part B wording in topic records, got %#v and %#v", generalAwareness, arithmetic)
 	}
-	if topics[0].SourceSection != "Section I, Clauses 1–2" || topics[1].SourceSection != "Section I, Clauses 3–8" {
+	if topics[0].SourceSection != "Section I, Clauses 1–3" || topics[1].SourceSection != "Section I, Clauses 4–8" {
 		t.Fatalf("expected the exact Guide ranges for Organisation and Business Hours, got %#v and %#v", topics[0], topics[1])
 	}
 }

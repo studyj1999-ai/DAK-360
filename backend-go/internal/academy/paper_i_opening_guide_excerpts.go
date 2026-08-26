@@ -78,7 +78,7 @@ Guide.
       Note:-    Value-payable articles and money orders will not be booked to the
                 address of Army Post Offices.`
 
-const paperIGuideBusinessHours = `3.Night Post Offices- (i) The working hours of the post offices are generally
+const paperIGuideNightPostOffices = `3.Night Post Offices- (i) The working hours of the post offices are generally
 fixed by the Head of the Circle according to the timings given in clause 5 of the Post
 Office Guide. However the Director-General may extend the working hours of any post
 office up to 8:30 P.M. and keep them open on Sundays also. These post offices will be
@@ -100,7 +100,9 @@ Certificates are also suspended on these days.
          (iv) Night Post Offices are indicated in the list of Post Offices in Part III of this
 Guide.
 
-         4. Mobile Post offices – Mobile Post Offices are functioning at Bombay,
+`
+
+const paperIGuideBusinessHours = `4. Mobile Post offices – Mobile Post Offices are functioning at Bombay,
 Calcutta, Delhi, Madras, Ahmedabad, Nagpur, Hyderabad, Bangalore, Kanpur, Poona,
 Jaipur and Bhilai Industrial Township. These Mobile Post Offices are intended to
 provide the facility of late posting in the different areas of the cities at different timings

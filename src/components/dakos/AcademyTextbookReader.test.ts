@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, guideSourceTableForTopic, officialSourceTextForDisplay, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
+import { decodeBlueprint, extractChapterFactCards, formatChapterNoteBody, guideSourceTableForTopic, normalizeOfficialStudyText, officialSourceTextForDisplay, organisationReaderSectionOrder, readerSectionOrder, structureOfficialStudyText } from "./AcademyTextbookReader";
 
 function visualData(visualData: string) {
   return {
@@ -63,9 +63,16 @@ describe("decodeBlueprint", () => {
 				{ heading: "2. Types of Offices –", points: ["Post Offices are divided into three classes."] },
 			]);
 			const readerSource = readFileSync(new URL("./AcademyTextbookReader.tsx", import.meta.url), "utf8");
-			expect(readerSource).toContain('className="whitespace-pre-line"');
+			expect(readerSource).toContain('className="whitespace-pre-line break-words [overflow-wrap:anywhere]"');
+			expect(readerSource).toContain("[overflow-wrap:anywhere]");
+			expect(readerSource).toContain("break-words");
 			expect(readerSource).not.toContain('grid-cols-[1.35rem_1fr]');
 			expect(readerSource).not.toContain('point.replace(/^\\d+\\.\\s*/, "")');
+		});
+
+		it("repairs source-PDF line wraps so displayed official points are complete sentences", () => {
+			expect(normalizeOfficialStudyText("These offices work for one\n\nshift only from 10:00 to 17.00 hours.")).toBe("These offices work for one shift only from 10:00 to 17.00 hours.");
+			expect(normalizeOfficialStudyText("The Director-General may extend\nthe working hours of any post office.")).toBe("The Director-General may extend the working hours of any post office.");
 		});
 
 		it("renders the supplied Organisation, Business Hours and Domestic Tariff schedules as responsive source tables rather than flattened text", () => {

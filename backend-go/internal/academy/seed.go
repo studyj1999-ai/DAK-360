@@ -1069,8 +1069,8 @@ func studyMaterials() []StudyMaterial {
 	materials := []StudyMaterial{
 		{
 			ID: "material-p1-organisation-v1", TopicID: "p1-organisation",
-			OfficialExtract:        paperIGuideOrganisation,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–2", ExtractPageReference: "User-supplied PO Guide Part I; complete bounded syllabus clause range",
+			OfficialExtract:        paperIGuideOrganisation + "\n\n" + paperIGuideNightPostOffices,
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 1–3", ExtractPageReference: "User-supplied PO Guide Part I; complete bounded syllabus clause range",
 			ExplanationEN:       "",
 			ExplanationHinglish: "",
 			LearningObjective:   "",
@@ -1084,7 +1084,7 @@ func studyMaterials() []StudyMaterial {
 		{
 			ID: "material-p1-business-hours-v1", TopicID: "p1-business-hours",
 			OfficialExtract:        paperIGuideBusinessHours,
-			ExtractSourceReference: "Post Office Guide Part I, Section I — General, complete Clauses 3–8",
+			ExtractSourceReference: "Post Office Guide Part I, Section I — General, complete Clauses 4–8",
 			ExtractPageReference:   "User-provided PO Guide Part I; complete bounded syllabus clause range. The source PDF remains outside the repository, database and website.",
 			ExplanationEN:          "",
 			ExplanationHinglish:    "",
@@ -1311,19 +1311,19 @@ func studyMaterials() []StudyMaterial {
 	for index := range materials {
 		switch materials[index].TopicID {
 		case "p1-organisation":
-			materials[index].OfficialExtract = "POST OFFICE GUIDE PART I — ORGANISATION AND TYPE OF POST OFFICES\n\n" + paperIGuideOrganisation + "\n\n--- OFFICIAL INDIA POST WEBSITE DATA ---\n\n" + organisationOfficialOrganisationText()
-			materials[index].ExtractSourceReference = "Post Office Guide Part I, Section I — General, Clauses 1–2; official India Post Organisation Overview / Governance System / Postal Services Board / chart captions"
-			materials[index].ExtractPageReference = "PO Guide Part I: user-supplied pages 17–18; complete bounded clause range; India Post official Organisation text and charts supplied by user"
+			materials[index].OfficialExtract = "POST OFFICE GUIDE PART I — ORGANISATION, TYPE OF POST OFFICES AND NIGHT POST OFFICES\n\n" + paperIGuideOrganisation + "\n\n" + paperIGuideNightPostOffices + "\n\n--- OFFICIAL INDIA POST WEBSITE DATA ---\n\n" + organisationOfficialOrganisationText()
+			materials[index].ExtractSourceReference = "Post Office Guide Part I, Section I — General, Clauses 1–3; official India Post Organisation Overview / Governance System / Postal Services Board / chart captions"
+			materials[index].ExtractPageReference = "PO Guide Part I: user-supplied pages 17–19; complete bounded clause range; India Post official Organisation text and charts supplied by user"
 			materials[index].ExplanationEN = ""
 			materials[index].ExplanationHinglish = ""
-			materials[index].ContentVersion = 5
+			materials[index].ContentVersion = 6
 		case "p1-business-hours":
 			materials[index].OfficialExtract = paperIGuideBusinessHours
-			materials[index].ExtractSourceReference = "Post Office Guide Part I, Section I — General, Clauses 3–8"
+			materials[index].ExtractSourceReference = "Post Office Guide Part I, Section I — General, Clauses 4–8"
 			materials[index].ExtractPageReference = "User-supplied PO Guide Part I; complete bounded syllabus clause range"
 			materials[index].ExplanationEN = ""
 			materials[index].ExplanationHinglish = ""
-			materials[index].ContentVersion = 3
+			materials[index].ContentVersion = 4
 		}
 	}
 
@@ -1352,8 +1352,8 @@ func syllabusTopics() []Topic {
 	const p1 = "mts-pm-mg-paper-i"
 	const p2 = "mts-pm-mg-paper-ii"
 	return []Topic{
-		{"p1-organisation", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 1–2", "PDF pages 17 onwards", "Organisation of the Department and Type of Post Offices", "Organisation of the Department; Type of Post Offices", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 1},
-		{"p1-business-hours", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 3–8", "PDF page 19 onwards", "Business Hours", "Business Hours", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 2},
+		{"p1-organisation", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 1–3", "PDF pages 17 onwards", "Organisation of the Department and Type of Post Offices", "Organisation of the Department; Type of Post Offices", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 1},
+		{"p1-business-hours", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 4–8", "PDF page 19 onwards", "Business Hours", "Business Hours", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 2},
 		{"p1-postage-stamps", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 9–14", "PDF page 21 onwards", "Payment of Postage, Stamps and Stationery", "Payment of postage, stamps and stationery", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 3},
 		{"p1-posting-rules", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 15–25", "PDF page 25 onwards", "Packing, Sealing, Posting and Affixing Postage Stamps", "General rules as to packing, sealing and posting; manner of affixing postage stamps", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 4},
 		{"p1-address", p1, "Part A — Basic Postal Knowledge", "po-guide-part-i", "Post Office Guide Part I", "Section I, Clauses 26–31", "PDF page 47 onwards", "Methods of Address", "Methods of address", "Part A: 23 questions from Post Office Guide Part I", "source_mapped", 5},

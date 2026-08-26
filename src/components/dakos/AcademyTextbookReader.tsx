@@ -160,6 +160,11 @@ export function guideSourceTableForTopic(topicId: string) {
 	return openingGuideSourceTables[topicId];
 }
 
+export function normalizeOfficialStudyText(text: string) {
+	const repairedPageWraps = text.replace(/([a-z])\n\s*\n\s*([a-z])/g, "$1 $2");
+	return repairedPageWraps.split(/\n\s*\n/).map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").replace(/[ \t]{2,}/g, " ").trim()).filter(Boolean).join("\n\n");
+}
+
 export function officialSourceTextForDisplay(topicId: string, text: string) {
 	if (topicId === "p1-organisation") {
 		return text.replace(/\n\s*Circle\s+Jurisdiction\s+Head Quarters\s*\n[\s\S]*?(?=\n\s*\(ii\) In each Circle)/, "\n");
@@ -174,7 +179,7 @@ export function officialSourceTextForDisplay(topicId: string, text: string) {
 }
 
 export function structureOfficialStudyText(text: string): OfficialStudyBlock[] {
-	return text.split(/\n\s*\n/).map((raw) => raw.trim()).filter(Boolean).map((block) => {
+	return normalizeOfficialStudyText(text).split(/\n\s*\n/).map((raw) => raw.trim()).filter(Boolean).map((block) => {
 		const clause = block.match(/^((?:\d+\.|\([ivxlcdm]+\)|[A-Z][A-Z /&-]{4,})[^\n]*?(?:[.–]|:))\s*([\s\S]*)$/i);
 		const heading = clause?.[1].trim();
 		const body = (clause?.[2] ?? block).trim();
@@ -184,13 +189,14 @@ export function structureOfficialStudyText(text: string): OfficialStudyBlock[] {
 }
 
 function OfficialStudyText({ text }: { text: string }) {
-	return <div className="mt-3 space-y-3 rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{text.split(/\n\s*\n/).map((raw, index) => {
+	const normalizedText = normalizeOfficialStudyText(text);
+	return <div className="mt-3 space-y-3 overflow-hidden rounded-xl border border-amber-300/60 bg-amber-50/70 p-3 text-[13px] leading-6 text-foreground dark:border-amber-900/70 dark:bg-amber-950/20 sm:p-4 sm:text-sm sm:leading-7">{normalizedText.split(/\n\s*\n/).map((raw, index) => {
 		const tableToken = raw.trim().match(/^\[\[DAK_SOURCE_TABLE:([^\]]+)\]\]$/);
 		const table = tableToken ? guideSourceTableForTopic(tableToken[1]) : undefined;
 		if (table) return <GuideSourceTableView key={`source-table-${tableToken![1]}`} table={table} />;
 		const block = structureOfficialStudyText(raw)[0];
 		if (!block) return null;
-		return <section key={`${block.heading ?? "official"}-${index}`} className="rounded-lg border border-amber-200/80 bg-white/70 p-3 dark:border-amber-900/60 dark:bg-slate-950/20"><>{block.heading && <h3 className="border-b border-slate-800 pb-1 text-sm font-black leading-5 text-slate-950 dark:border-slate-300 dark:text-slate-100">{block.heading}</h3>}</><div className={`${block.heading ? "mt-2" : ""} space-y-2`}>{block.points.map((point, pointIndex) => <p key={`${index}-${pointIndex}`} className="whitespace-pre-line">{point}</p>)}</div></section>;
+			return <section key={`${block.heading ?? "official"}-${index}`} className="min-w-0 rounded-lg border border-amber-200/80 bg-white/70 p-3 dark:border-amber-900/60 dark:bg-slate-950/20"><>{block.heading && <h3 className="break-words border-b border-slate-800 pb-1 text-sm font-black leading-5 text-slate-950 dark:border-slate-300 dark:text-slate-100">{block.heading}</h3>}</><div className={`${block.heading ? "mt-2" : ""} min-w-0 space-y-2`}>{block.points.map((point, pointIndex) => <p key={`${index}-${pointIndex}`} className="whitespace-pre-line break-words [overflow-wrap:anywhere]">{point}</p>)}</div></section>;
 	})}</div>;
 }
 
