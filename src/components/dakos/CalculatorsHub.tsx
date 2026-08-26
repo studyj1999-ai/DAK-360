@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Calculator,
@@ -17,13 +17,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { schemes, pliRateTable, type SchemeConfig } from "@/data/dakOSData";
+import { schemes, type SchemeConfig } from "@/data/dakOSData";
 import {
   calculateAgeFromDob,
   calculatePostalProjection,
-  findPremiumAgeBand,
   formatTenure,
   getTenureOptions,
+  isRpliEntryAgeEligible,
   type PostalCalculatorCode,
 } from "@/lib/postalCalculator";
 
@@ -47,8 +47,8 @@ const CALCULATORS: CalcMeta[] = [
   { code: "PPF", name: "PPF Calculator", icon: "🏦", description: "Public Provident Fund", color: "from-orange-500 to-red-500" },
   { code: "SSY", name: "SSY Calculator", icon: "👧", description: "Sukanya Samriddhi Yojana", color: "from-amber-500 to-orange-500" },
   { code: "SB", name: "SB Calculator", icon: "🏦", description: "Savings Bank interest", color: "from-yellow-500 to-red-500" },
-  { code: "PLI", name: "PLI Calculator", icon: "🛡️", description: "Postal Life Insurance premium", color: "from-red-500 to-amber-500" },
-  { code: "RPLI", name: "RPLI Calculator", icon: "🛡️", description: "Rural PLI premium", color: "from-rose-500 to-orange-500" },
+  { code: "PLI", name: "PLI Calculator", icon: "🛡️", description: "Eligibility & official quote", color: "from-red-500 to-amber-500" },
+  { code: "RPLI", name: "RPLI Calculator", icon: "🛡️", description: "Rural eligibility & official quote", color: "from-rose-500 to-orange-500" },
 ];
 
 export default function CalculatorsHub() {
@@ -66,7 +66,7 @@ export default function CalculatorsHub() {
             <Badge variant="outline" className="text-[10px] py-0">PRODUCTIVITY HUB</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            9 savings scheme calculators + PLI/RPLI premium calculator · FY26 rates
+            9 savings scheme calculators + PLI/RPLI eligibility and official quote access · FY26 rates
           </p>
         </div>
       </header>
@@ -325,26 +325,10 @@ function TenureControl({ scheme, months, onChange }: { scheme: SchemeConfig; mon
 }
 
 function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
-  const [ageBand, setAgeBand] = useState(pliRateTable[1].ageBand);
   const [dateOfBirth, setDateOfBirth] = useState("");
-  const [sumAssuredStr, setSumAssuredStr] = useState<string>("100000");
-  const [policyType, setPolicyType] = useState<"WLA" | "EA" | "AEA">("EA");
-
-  const sumAssured = parseInt(sumAssuredStr) || 0;
   const calculatedAge = calculateAgeFromDob(dateOfBirth);
-  const dobAgeBand = findPremiumAgeBand(calculatedAge, pliRateTable.map((entry) => entry.ageBand));
-  const rate = pliRateTable.find((r) => r.ageBand === ageBand) || pliRateTable[0];
   const isRPLI = type === "RPLI";
-  // RPLI rates ~ 5% higher
-  const baseRate = isRPLI ? rate[policyType] * 1.05 : rate[policyType];
-  const annualPremium = sumAssured > 0 ? Math.round((sumAssured / 1000) * baseRate) : 0;
-  const bonusRate = isRPLI ? 70 : 75; // per 1000 SA per year (EA example)
-  const bonusAtMaturity = sumAssured > 0 ? Math.round((sumAssured / 1000) * bonusRate * 20) : 0; // 20-yr EA policy
-  const maturityValue = sumAssured + bonusAtMaturity;
-
-  useEffect(() => {
-    if (dobAgeBand) setAgeBand(dobAgeBand);
-  }, [dobAgeBand]);
+  const rpliAgeEligible = isRpliEntryAgeEligible(calculatedAge);
 
   return (
     <Card className="p-3">
@@ -352,14 +336,14 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
         <div>
           <h3 className="font-bold text-base flex items-center gap-2">
             <Heart className="h-5 w-5 text-primary" />
-            {type === "PLI" ? "Postal Life Insurance" : "Rural PLI"} Premium Calculator
+            {type === "PLI" ? "Postal Life Insurance" : "Rural PLI"} Eligibility & Official Quote
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Approximate premium · 2025-26 bonus rates · For exact premium use official PLI calculator
+            Premium and maturity benefits depend on policy type, entry age, term and the applicable official table.
           </p>
         </div>
         <Badge variant="secondary" className="text-sm">
-          {isRPLI ? "Rural" : "Standard"} · Est. 1884
+          {isRPLI ? "Rural insurance" : "Eligible occupations"}
         </Badge>
       </div>
 
@@ -374,122 +358,45 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
               className="mt-1"
             />
             {dateOfBirth && calculatedAge !== null && (
-              <p className="text-[10px] text-muted-foreground mt-0.5">
-                Current age: {calculatedAge} years
-                {dobAgeBand ? ` · ${dobAgeBand} premium band selected` : " · No matching age band in this estimate table"}
-              </p>
+              <p className="text-[10px] text-muted-foreground mt-0.5">Current age: {calculatedAge} years</p>
             )}
             {dateOfBirth && calculatedAge === null && (
               <p className="text-[10px] text-destructive mt-0.5">Enter a valid past date.</p>
             )}
           </div>
 
-          <div>
-            <Label className="text-xs">Age Band (or adjust manually)</Label>
-            <select
-              value={ageBand}
-              onChange={(e) => setAgeBand(e.target.value)}
-              className="w-full mt-1 px-2 py-1.5 rounded-md border border-border bg-background text-sm"
-            >
-              {pliRateTable.map((r) => (
-                <option key={r.ageBand} value={r.ageBand}>{r.ageBand} years</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <Label className="text-xs">Policy Type</Label>
-            <div className="grid grid-cols-3 gap-1.5 mt-1">
-              {(["WLA", "EA", "AEA"] as const).map((p) => (
-                <Button
-                  key={p}
-                  variant={policyType === p ? "default" : "outline"}
-                  size="sm"
-                  className="text-xs h-9"
-                  onClick={() => setPolicyType(p)}
-                >
-                  {p === "WLA" ? "Whole Life" : p === "EA" ? "Endowment" : "Anticipated EA"}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <Label className="text-xs">Sum Assured (₹)</Label>
-            <Input
-              type="number"
-              inputMode="numeric"
-              placeholder="Enter sum assured"
-              value={sumAssuredStr}
-              onChange={(e) => {
-                // Allow empty state, no forced 0 prefix
-                const v = e.target.value.replace(/[^0-9]/g, "");
-                setSumAssuredStr(v);
-              }}
-              className="mt-1"
-            />
-            <p className="text-[10px] text-muted-foreground mt-0.5">Min ₹10,000 · multiples of ₹10,000</p>
-          </div>
-
-          <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
-            <div className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-300 mb-1">Rate Table ({ageBand})</div>
-            <div className="text-xs space-y-0.5">
-              <div>WLA: ₹{rate.WLA}/1000 SA</div>
-              <div>EA: ₹{rate.EA}/1000 SA</div>
-              <div>AEA: ₹{rate.AEA}/1000 SA</div>
-              {isRPLI && <div className="text-orange-600 font-semibold mt-1">+5% rural loading applied</div>}
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          {sumAssured <= 0 && (
-            <div className="p-4 rounded-md bg-muted/40 border border-dashed border-border text-center">
-              <p className="text-xs text-muted-foreground">
-                Enter sum assured above to see premium, monthly payment, and maturity value.
+          {isRPLI && rpliAgeEligible !== null && (
+            <div className={`rounded-md border p-3 ${rpliAgeEligible ? "border-green-200 bg-green-50/60 dark:border-green-900 dark:bg-green-950/20" : "border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20"}`}>
+              <div className="text-xs font-semibold">{rpliAgeEligible ? "RPLI age condition met" : "RPLI age condition not met"}</div>
+              <p className="text-[10px] text-muted-foreground mt-1">
+                RPLI entry age is 19–55 years. Permanent rural residence, ordinary residence in India and official underwriting conditions still apply.
               </p>
             </div>
           )}
-          {sumAssured > 0 && (
-            <>
-          <div className="p-3 rounded-md dak-gradient text-white">
-            <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Annual Premium</div>
-            <div className="text-2xl font-extrabold flex items-center gap-1">
-              <IndianRupee className="h-6 w-6" />
-              {annualPremium.toLocaleString("en-IN")}
-            </div>
-            <div className="text-xs text-white/80 mt-1">per year · {policyType} policy</div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="p-3 rounded-lg border border-blue-200 bg-blue-50/60 dark:border-blue-900 dark:bg-blue-950/20">
+            <div className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-300 mb-1">Why no generic maturity amount?</div>
+            <p className="text-xs text-muted-foreground">
+              Whole Life, Endowment and Money Back policies have different maturity ages, terms, survival benefits and declared bonuses. A universal 20-year benefit would be misleading.
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <div className="p-3 rounded-lg border border-border bg-muted/30">
-              <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Monthly Premium</div>
-              <div className="text-lg font-bold flex items-center gap-0.5">
-                <IndianRupee className="h-4 w-4" />
-                {Math.round(annualPremium / 12).toLocaleString("en-IN")}
-              </div>
-            </div>
-            <div className="p-3 rounded-lg border border-border bg-muted/30">
-              <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Quarterly</div>
-              <div className="text-lg font-bold flex items-center gap-0.5">
-                <IndianRupee className="h-4 w-4" />
-                {Math.round(annualPremium / 4).toLocaleString("en-IN")}
-              </div>
-            </div>
+          <div className="p-3 rounded-lg border border-border bg-muted/30">
+            <div className="text-xs font-semibold">Use the official India Post quote</div>
+            <p className="text-[10px] text-muted-foreground mt-1">
+              Enter product type, policy, sum assured, DOB and maturity or premium-ceasing date in the official flow for the applicable premium and policy benefits.
+            </p>
+            <a
+              href="https://pli.indiapost.gov.in/CustomerPortal/loadQuotePage.action"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex mt-3 h-8 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Open official PLI/RPLI quote
+            </a>
           </div>
-
-          <div className="p-3 rounded-lg bg-green-50/50 dark:bg-green-950/20 border border-green-200 dark:border-green-900">
-            <div className="text-[10px] uppercase font-bold text-green-700 dark:text-green-300 mb-1">Estimated Maturity (20-yr EA)</div>
-            <div className="text-xl font-bold text-green-700 dark:text-green-100 flex items-center gap-0.5">
-              <IndianRupee className="h-5 w-5" />
-              {maturityValue.toLocaleString("en-IN")}
-            </div>
-            <div className="text-[10px] text-green-700 dark:text-green-300 mt-1">
-              SA + Bonus ({bonusRate}/1000/yr × 20 yrs)
-            </div>
-          </div>
-            </>
-          )}
         </div>
       </div>
     </Card>

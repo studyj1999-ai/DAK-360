@@ -64,6 +64,11 @@ export function findPremiumAgeBand(age: number | null, ageBands: string[]): stri
   }) ?? null;
 }
 
+export function isRpliEntryAgeEligible(age: number | null): boolean | null {
+  if (age === null) return null;
+  return age >= 19 && age <= 55;
+}
+
 export function calculatePostalProjection({
   code,
   interestRate,

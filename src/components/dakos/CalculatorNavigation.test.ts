@@ -6,6 +6,7 @@ import {
   findPremiumAgeBand,
   formatTenure,
   getTenureOptions,
+  isRpliEntryAgeEligible,
 } from "../../lib/postalCalculator";
 
 describe("Calculator navigation", () => {
@@ -39,6 +40,18 @@ describe("Calculator navigation", () => {
     expect(findPremiumAgeBand(age, ["20-25", "26-30", "31-35"])).toBe("26-30");
     expect(findPremiumAgeBand(19, ["20-25", "26-30"])).toBeNull();
     expect(calculateAgeFromDob("2026-08-27", beforeBirthday)).toBeNull();
+    expect(isRpliEntryAgeEligible(19)).toBe(true);
+    expect(isRpliEntryAgeEligible(55)).toBe(true);
+    expect(isRpliEntryAgeEligible(56)).toBe(false);
+  });
+
+  it("keeps PLI/RPLI results within the verified official-quote boundary", () => {
+    const calculators = readFileSync(new URL("./CalculatorsHub.tsx", import.meta.url), "utf8");
+
+    expect(calculators).toContain("Open official PLI/RPLI quote");
+    expect(calculators).toContain("RPLI entry age is 19–55 years");
+    expect(calculators).not.toContain("Estimated Maturity (20-yr EA)");
+    expect(calculators).not.toContain("RPLI rates ~ 5% higher");
   });
 
   it("uses clear tenure choices and produces non-negative scheme projections", () => {
