@@ -6,12 +6,10 @@ import (
 	"time"
 
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/academy"
-	"github.com/studyj1999-ai/dak-os/backend-go/internal/business"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/config"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/database"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/handlers"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/middleware"
-	"github.com/studyj1999-ai/dak-os/backend-go/internal/office"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jmoiron/sqlx"
@@ -94,26 +92,6 @@ func SetupRouter(
 			academy.POST("/mock-test/submit", academyHandler.PracticeUnavailable)
 			academy.GET("/search", academyHandler.Search)
 			academy.GET("/brain/stats", academyHandler.Stats)
-		}
-
-		// Office — backend-owned reference metadata. Original source attachment is required before use.
-		officeHandler := office.NewHandler()
-		office := v1.Group("/office")
-		{
-			office.GET("/rules", officeHandler.ListRuleReferences)
-			office.GET("/circulars", officeHandler.ListCircularReferences)
-		}
-
-		// Business — legacy-style catalog and procedure cards served from backend records.
-		businessHandler := business.NewHandler()
-		business := v1.Group("/business")
-		{
-			business.GET("/catalog", businessHandler.Catalog)
-			business.GET("/advisor", businessHandler.Advisor)
-			business.GET("/claims", businessHandler.Claims)
-			business.GET("/legacy/products", businessHandler.LegacyProducts)
-			business.GET("/legacy/claims", businessHandler.LegacyClaims)
-			business.GET("/legacy/:dataset", businessHandler.LegacyDataset)
 		}
 
 		// External APIs (all free, no API keys required — public access)

@@ -3,17 +3,28 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-		Briefcase, FileStack, ChevronRight, ArrowLeft,
+	Briefcase, Search, FileStack, Wrench, Mail,
+	BarChart3, ChevronRight, ArrowLeft, BookOpen,
 } from "lucide-react";
+import KnowledgeEngine from "./KnowledgeEngine";
 import CircularIntelligence from "./CircularIntelligence";
+import CalculatorsHub from "./CalculatorsHub";
+import AnalyticsEngine from "./AnalyticsEngine";
+import OfficeGenerator from "./OfficeGenerator";
 
-type Feature = "home" | "circulars";
+type Feature = "home" | "knowledge" | "circulars" | "generator" | "tools" | "analytics";
+
+interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; }
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-		{ id: "circulars", label: "Circular Intelligence", desc: "Review compact circular references and source status", icon: FileStack, gradient: "from-indigo-500 to-blue-500" },
+	{ id: "knowledge", label: "Manual & Rule Search", desc: "Search available manuals and rule records", icon: Search, gradient: "from-blue-500 to-cyan-500" },
+	{ id: "circulars", label: "Circulars & Orders", desc: "Browse published circulars and departmental orders", icon: FileStack, gradient: "from-indigo-500 to-blue-500" },
+	{ id: "generator", label: "Draft Email & Duty Lists", desc: "One workspace for official email drafts and duty rosters", icon: Mail, gradient: "from-cyan-600 to-blue-600" },
+	{ id: "tools", label: "Office Tools & Calculators", desc: "Open working references and available calculators", icon: Wrench, gradient: "from-indigo-600 to-purple-600" },
+	{ id: "analytics", label: "Operations Overview", desc: "View available operational indicators", icon: BarChart3, gradient: "from-blue-700 to-indigo-700" },
 ];
 
-export default function OfficeWorkspace() {
+export default function OfficeWorkspace({ role, onXpEarn }: Props) {
   const [feature, setFeature] = useState<Feature>("home");
 
   if (feature === "home") {
@@ -69,7 +80,11 @@ export default function OfficeWorkspace() {
 
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-					{feature === "circulars" && <CircularIntelligence />}
+				{feature === "knowledge" && <KnowledgeEngine onXpEarn={onXpEarn} />}
+				{feature === "circulars" && <CircularIntelligence onXpEarn={onXpEarn} />}
+				{feature === "generator" && <OfficeGenerator />}
+				{feature === "tools" && <CalculatorsHub />}
+          {feature === "analytics" && <AnalyticsEngine role={role as any} />}
         </motion.div>
       </AnimatePresence>
     </div>
