@@ -33,6 +33,8 @@ India Post Parcel Last Mile
 
 Gyan Post
 
+Source status: The Department of Posts Mail Products page lists these domestic-mail categories and states it was last reviewed on 12 August 2026. Tariff, acceptance, weight, destination and operational conditions must be checked from the linked current product page before booking.
+
 Domestic Tariff
 
 The following rates of postage shall be chargeable on below mentioned items:
@@ -182,6 +184,10 @@ National Savings Certificates (VIII Issue) (NSC)
 Rate of Interest: 7.7 %
 
 payable at maturity (compounded yearly)
+
+Current rate-period boundary
+
+For the 1 July 2026 to 30 September 2026 period, the official small-savings rate notification records: SB 4.0%; RD 6.7%; TD 1 / 2 / 3 / 5 year 6.9% / 7.0% / 7.1% / 7.5%; MIS 7.4%; SCSS 8.2%; PPF 7.1%; SSA 8.2%; NSC 7.7%; and KVP 7.5%, with the stated 115-month doubling period. This is a dated rate reference, not a permanent table. The Department of Posts Saving Schemes page was last reviewed on 12 August 2026; use the current Ministry of Finance notification after the stated period.
 
 PM CARES for Children Scheme, 2021
 
@@ -440,6 +446,30 @@ Rural Postal Life Insurance (RPLI)
 Rural Postal Life Insurance (RPLI) was introduced on 24.03.1995 for rural people of India. The Malhotra Committee had observed in 1993 that only 22% of the insurable population in this country had been insured; life insurance funds accounted for only 10% of the gross household savings. The Government accepted the recommendations of the Malhotra Committee and allowed Postal Life Insurance to extend its coverage to rural areas to transact life insurance business, mainly because of the vast network of Post Offices in the rural areas and low cost of operations.
 
 The prime objective of the scheme is to provide insurance cover to the rural public in general— especially weaker sections and women workers—and to spread insurance awareness among the rural population.
+
+Current PLI scheme panel — page last reviewed 12 August 2026
+
+Whole Life Assurance (Suraksha): entry age 19-55 years; sum assured ₹20,000 to ₹50 lakh; loan after 4 years; surrender after 3 years; last declared bonus ₹76 per ₹1,000 sum assured per year. The assured amount with accrued bonus is payable at age 80 or on earlier death, subject to the policy being in force.
+
+Convertible Whole Life Assurance (Suvidha): entry age 19-50 years; sum assured ₹20,000 to ₹50 lakh; conversion to Endowment Assurance after 5 years and not later than 6 years from taking policy; otherwise it is treated as Whole Life Assurance.
+
+Endowment Assurance (Santosh): entry age 19-55 years; sum assured ₹20,000 to ₹50 lakh; maturity ages 35, 40, 45, 50, 55, 58 or 60; loan and surrender after 3 years; last declared bonus ₹52 per ₹1,000 sum assured per year.
+
+Joint Life Assurance (Yugal Suraksha): joint-life endowment where one spouse should be eligible for PLI; spouse entry ages 21-45 years; term 5-20 years; sum assured ₹20,000 to ₹50 lakh.
+
+Anticipated Endowment Assurance (Sumangal): 15-year or 20-year money-back policy. The 15-year route pays 20% after 6, 9 and 12 years and 40% with accrued bonus at maturity. The 20-year route pays 20% after 8, 12 and 16 years and 40% with accrued bonus at maturity.
+
+Children Policy (Bal Jeevan Bima): cover for a maximum of two children of a policy holder; child age 5-20 years; sum assured up to ₹3 lakh or the parent’s sum assured, whichever is lower. No generic premium or maturity calculation should be inferred from this summary.
+
+Current RPLI scheme panel — page last reviewed 12 August 2026
+
+RPLI is a distinct rural insurance family. Gram Suraksha, Gram Suvidha, Gram Santosh, Gram Priya, Gram Sumangal and RPLI Bal Jeevan Bima use their own policy fields. The official panel lists ₹10,000 to ₹10 lakh for several stated schemes; these figures must not be replaced with PLI values.
+
+Gram Priya is the ten-year rural money-back policy: 20% survival benefit after 4 years, 20% after 7 years and 60% with accrued bonus after 10 years. Entry age is 20-45 years and the stated sum assured range is ₹10,000 to ₹10 lakh.
+
+Gram Sumangal is the rural anticipated-endowment / money-back route: for 15 years, 20% after 6, 9 and 12 years and 40% with accrued bonus at maturity; for 20 years, 20% after 8, 12 and 16 years and 40% with accrued bonus at maturity.
+
+Insurance boundary: premium, maturity payment and bonus depend on the named PLI/RPLI policy, entry age, sum assured, term and policy status. Use the official premium table and quote / policy process for an actual policy figure; do not calculate them from one generic rate.
 
 Stamps
 

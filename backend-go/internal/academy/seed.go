@@ -21,7 +21,7 @@ func Seed(db *sqlx.DB) error {
 		{"postal-manual-v", "Postal Manual Volume V", "Department of Posts / user-provided copy", "manual", "", "POSTALMANUALVOLUMEV.pdf", "Fifth Edition; Chapter I Definitions", "source_declared"},
 		{"postal-manual-vi-iii", "Postal Manual Volume VI Part III", "Department of Posts / user-provided copy", "manual", "", "POSTALMANUALVOLUMEVIPARTlll.pdf", "Updated copy; PDF distribution headers require origin confirmation before verified extracts", "source_declared"},
 		{"postal-manual-vii", "Postal Manual Volume VII", "India Code", "manual", "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_37_95_00001_189806_1523337883021&type=regulation&filename=PM_VOL_7.pdf", "", "Railway Mail Service, Ninth Edition", "source_verified"},
-		{"india-post-current-products", "India Post current products and services", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/mailproducts", "", "Current first-party pages reviewed 23 August 2026; Mail Products, Banking Services, PLI and Business Services pages each state last reviewed 12 August 2026", "source_verified"},
+		{"india-post-current-products", "India Post current products and services", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/mailproducts", "", "Current first-party Mail Products, Saving Schemes, PLI and RPLI pages reviewed 26 August 2026; each displayed page states last reviewed 12 August 2026. Quarter-specific savings rates remain bounded to the Ministry of Finance Q2 FY 2026–27 notification.", "source_verified"},
 		{"india-post-current-business-services", "India Post Business Services", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/business-services", "", "First-party Business Services page last reviewed 12 August 2026; BNPL, Direct Marketing / Direct Post, Franking Solution, Media Post, e-Post and e-Payment are panel-specific, changing service fields", "source_verified"},
 		{"india-post-current-speed-post-parcel", "India Post Speed Post Parcel", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/mailproducts/premiumservices/speedpostparcel", "", "First-party Premium Speed Post Parcel overview and tariff panels last reviewed 12 August 2026; current retail / contractual tariffs effective 1 August 2026, as stated on the page", "source_verified"},
 		{"india-post-current-international-letter", "India Post International Letter Post", "Department of Posts, Ministry of Communications, Government of India", "web", "https://www.indiapost.gov.in/mailproducts/internationalservices", "", "First-party International Letter panel checked 24 August 2026; panel displays last update 29 April 2024 and changing tariff, destination, foreign-acceptance and SDR conversion fields remain bounded to the linked live source", "source_verified"},
@@ -1243,8 +1243,8 @@ func studyMaterials() []StudyMaterial {
 		{
 			ID: "material-p1-products-services-v1", TopicID: "p1-products-services",
 			OfficialExtract:        currentProductsAndServicesSources,
-			ExtractSourceReference: "India Post first-party pages: https://www.indiapost.gov.in/mailproducts ; https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff ; https://www.indiapost.gov.in/mailproducts/internationalservices ; https://www.indiapost.gov.in/banking-services/savings ; https://www.indiapost.gov.in/moneyremittance ; https://www.indiapost.gov.in/insurance-services/pli ; https://www.indiapost.gov.in/insurance-services/rpli ; https://www.indiapost.gov.in/sparsh-philately ; https://www.indiapost.gov.in/business-services",
-			ExtractPageReference:   "First-party pages retrieved 25 August 2026. India Post pages state ‘Last reviewed and updated on 12 August, 2026’; the SPARSH/Philately block itself states ‘Last Updated: 14 Feb 2022’ and is retained with that source date.",
+			ExtractSourceReference: "India Post first-party pages: https://www.indiapost.gov.in/mailproducts ; https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff ; https://www.indiapost.gov.in/mailproducts/internationalservices ; https://www.indiapost.gov.in/banking-services/savings ; https://www.indiapost.gov.in/moneyremittance ; https://www.indiapost.gov.in/insurance-services/pli ; https://www.indiapost.gov.in/insurance-services/rpli ; https://www.indiapost.gov.in/sparsh-philately ; https://www.indiapost.gov.in/business-services ; Ministry of Finance Q2 FY 2026–27 rate notification: https://dea.gov.in/files/budget_division_documents/Q2ROI.pdf",
+			ExtractPageReference:   "First-party pages rechecked 26 August 2026. India Post Mails, Saving Schemes, PLI and RPLI pages state ‘Last reviewed and updated on 12 August, 2026’; the rate paragraph is expressly limited to 1 July 2026 to 30 September 2026. The SPARSH/Philately block itself states ‘Last Updated: 14 Feb 2022’ and is retained with that source date.",
 			ExplanationEN:          "",
 			ExplanationHinglish:    "",
 			LearningObjective:      "",
@@ -1253,7 +1253,7 @@ func studyMaterials() []StudyMaterial {
 			ExamFocus:              "",
 			QuickRevision:          "",
 			TeachingAidLabel:       "", TeachingAidText: "",
-			VerificationStatus: "current_source_verified", ContentVersion: 2,
+			VerificationStatus: "current_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-letterbox-peon-v1", TopicID: "p1-letterbox-peon",

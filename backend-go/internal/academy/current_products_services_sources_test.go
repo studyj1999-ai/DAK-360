@@ -37,7 +37,7 @@ func TestCurrentProductsAndServicesSourceBatchIsFirstPartyAndSourceOnly(t *testi
 	if material.OfficialExtract != currentProductsAndServicesSources {
 		t.Fatal("expected Products and Services material to bind the source-preserving current source batch unchanged")
 	}
-	if material.VerificationStatus != "current_source_verified" || material.ContentVersion != 2 {
+	if material.VerificationStatus != "current_source_verified" || material.ContentVersion != 3 {
 		t.Fatalf("expected versioned current-source verification, got status=%q version=%d", material.VerificationStatus, material.ContentVersion)
 	}
 	for _, sourceURL := range []string{
@@ -50,6 +50,7 @@ func TestCurrentProductsAndServicesSourceBatchIsFirstPartyAndSourceOnly(t *testi
 		"https://www.indiapost.gov.in/insurance-services/rpli",
 		"https://www.indiapost.gov.in/sparsh-philately",
 		"https://www.indiapost.gov.in/business-services",
+		"https://dea.gov.in/files/budget_division_documents/Q2ROI.pdf",
 	} {
 		if !strings.Contains(material.ExtractSourceReference, sourceURL) {
 			t.Fatalf("expected first-party source URL %q", sourceURL)
@@ -75,6 +76,8 @@ func TestCurrentProductsAndServicesSourceBatchKeepsSourceOrderAndTablesOnce(t *t
 		"Insurance Services",
 		"PLI",
 		"RPLI",
+		"Current PLI scheme panel",
+		"Current RPLI scheme panel",
 		"Stamps",
 		"SPARSH/Philately",
 		"Business Services",
@@ -88,12 +91,16 @@ func TestCurrentProductsAndServicesSourceBatchKeepsSourceOrderAndTablesOnce(t *t
 		"Letters, Printed papers up to 2 kg",
 		"Registration charges @ Rs.150/- per article (except M Bag)",
 		"Rate of Interest: 4% per annum",
+		"For the 1 July 2026 to 30 September 2026 period",
 		"Amount Invested doubles in 115 months (9 years & 7 months)",
 		"Investment over ₹10 lakh needs source of funds proof (as per PMLA 2002)",
 		"The maximum amount for which a single money order may be issued shall not exceed ten thousand rupees",
 		"The amount or value of money order unpaid beyond three years from the date of booking shall be forfeited",
 		"It now covers employees of Central & State Governments",
 		"The prime objective of the scheme is to provide insurance cover to the rural public in general",
+		"Whole Life Assurance (Suraksha): entry age 19-55 years",
+		"Gram Priya is the ten-year rural money-back policy",
+		"Insurance boundary: premium, maturity payment and bonus depend on the named PLI/RPLI policy",
 		"Philately is the collection and study of Postage stamps.",
 		"Bulk customer is eligible for credit facility provided he enters in to an agreement with the Department.",
 	} {
@@ -108,6 +115,8 @@ func TestCurrentProductsAndServicesSourceBatchKeepsSourceOrderAndTablesOnce(t *t
 		"Domestic Money Order":                         "\n\nDomestic Money Order\n\n(1) Money order",
 		"Postal Life Insurance":                        "\n\nPostal Life Insurance\n\nPostal Life Insurance (PLI) was introduced",
 		"Rural Postal Life Insurance (RPLI)":           "\n\nRural Postal Life Insurance (RPLI)\n\nRural Postal Life Insurance (RPLI) was introduced",
+		"Current PLI scheme panel":                     "\n\nCurrent PLI scheme panel — page last reviewed 12 August 2026",
+		"Current RPLI scheme panel":                    "\n\nCurrent RPLI scheme panel — page last reviewed 12 August 2026",
 		"SPARSH/Philately":                             "\n\nSPARSH/Philately\n\nDeen Dayal SPARSH Yojana",
 		"Overview of Book Now Pay Later (BNPL Scheme)": "\n\nOverview of Book Now Pay Later (BNPL Scheme)\n\nBulk customer is eligible",
 	} {
