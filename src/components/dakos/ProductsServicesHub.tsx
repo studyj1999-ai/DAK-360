@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
 	Package,
@@ -154,7 +154,7 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
             transition={{ delay: i * 0.04 }}
           >
 	            <Card
-	              className="h-full min-h-[142px] p-2 dak-card-hover cursor-pointer sm:min-h-[150px] sm:p-2.5"
+	              className="h-[142px] overflow-hidden p-2 dak-card-hover cursor-pointer sm:h-[150px] sm:p-2.5"
               onClick={() => setSelected(p)}
             >
 	              <div className="mb-1 flex items-start justify-between gap-1.5">
@@ -225,6 +225,7 @@ function ProductDetailModal({
 	onClose: () => void;
 }) {
   const [activeTab, setActiveTab] = useState<"overview" | "eligibility" | "documents" | "rates" | "claim" | "faqs" | "references">("overview");
+	const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
 
   const tabs = [
     { id: "overview" as const, label: "Overview", icon: BookOpen },
@@ -235,24 +236,41 @@ function ProductDetailModal({
     { id: "faqs" as const, label: "FAQs", icon: HelpCircle },
     { id: "references" as const, label: "References", icon: Award },
   ];
+	const activeTabIndex = tabs.findIndex((tab) => tab.id === activeTab);
+	const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+		if (!touchStart) return;
+		const touch = event.changedTouches[0];
+		const deltaX = touch.clientX - touchStart.x;
+		const deltaY = touch.clientY - touchStart.y;
+		setTouchStart(null);
+		if (Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+		const nextIndex = deltaX < 0 ? activeTabIndex + 1 : activeTabIndex - 1;
+		if (nextIndex >= 0 && nextIndex < tabs.length) setActiveTab(tabs[nextIndex].id);
+	};
+
+	useEffect(() => {
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		return () => { document.body.style.overflow = previousOverflow; };
+	}, []);
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/60 backdrop-blur-sm"
+	      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2 backdrop-blur-sm overscroll-contain sm:p-3"
       onClick={onClose}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
-	        className="flex max-h-[90vh] w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+	        className="flex h-[calc(100dvh-1rem)] w-full max-w-4xl min-w-0 max-h-[46rem] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl sm:h-[calc(100dvh-1.5rem)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-	        <div className="relative border-b border-border p-3 pr-11 sm:p-4 sm:pr-12" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
+	        <div className="relative shrink-0 border-b border-border p-3 pr-11 sm:p-4 sm:pr-12" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
 	          <div className="flex items-start justify-between gap-3">
 	            <div className="flex min-w-0 items-start gap-3">
 	              <div
@@ -280,7 +298,7 @@ function ProductDetailModal({
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-border bg-muted/20 px-3 flex gap-0.5 overflow-x-auto dak-scroll">
+	        <div className="flex shrink-0 gap-0.5 overflow-x-auto border-b border-border bg-muted/20 px-3 dak-scroll overscroll-x-contain">
           {tabs.map((t) => {
             const Icon = t.icon;
             return (
@@ -302,7 +320,14 @@ function ProductDetailModal({
         </div>
 
         {/* Body */}
-	        <div className="dak-scroll min-w-0 flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-5">
+	        <div
+			className="dak-scroll min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-3 sm:p-5"
+			onTouchStart={(event) => {
+				const touch = event.touches[0];
+				setTouchStart({ x: touch.clientX, y: touch.clientY });
+			}}
+			onTouchEnd={handleTouchEnd}
+		>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}

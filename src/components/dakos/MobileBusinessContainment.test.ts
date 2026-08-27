@@ -13,7 +13,16 @@ describe("Business mobile containment", () => {
 	    expect(products).toContain('aria-label="Close scheme details"');
 	    expect(products).toContain('absolute right-2 top-2 z-10 h-8 w-8');
 	    expect(products).toContain('border-2 border-primary/35 bg-card text-foreground shadow-md');
-	    expect(products).toContain('min-w-0 flex-1 overflow-x-hidden overflow-y-auto');
+	    expect(products).toContain('h-[calc(100dvh-1rem)]');
+	    expect(products).toContain('document.body.style.overflow = "hidden"');
+	    expect(products).toContain('min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain');
+	    expect(products).toContain('onTouchEnd={handleTouchEnd}');
+	    expect(products).toContain('Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY)');
+	  });
+
+	  it("keeps Savings scheme cards equal in height while preserving their detail access", () => {
+	    expect(products).toContain('h-[142px] overflow-hidden p-2 dak-card-hover cursor-pointer');
+	    expect(products).toContain('sm:h-[150px] sm:p-2.5');
 	  });
 
 	it("prevents the preparation-review screen from creating page-level overflow", () => {
