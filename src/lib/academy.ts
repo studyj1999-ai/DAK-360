@@ -99,9 +99,14 @@ export type TopicDetail = {
 
 type ApiEnvelope<T> = { status: string; data: T; message?: string };
 
+// The free Render service can take longer than a few seconds to wake before
+// the first Academy request. Keep the source reader available through that
+// cold start instead of showing an aborted-request fallback prematurely.
+export const ACADEMY_REQUEST_TIMEOUT_MS = 20_000;
+
 async function academyRequest<T>(path: string): Promise<T> {
   const controller = new AbortController();
-  const timeout = globalThis.setTimeout(() => controller.abort(), 8_000);
+  const timeout = globalThis.setTimeout(() => controller.abort(), ACADEMY_REQUEST_TIMEOUT_MS);
   try {
     const response = await fetch(`/api/v1/academy${path}`, { signal: controller.signal, cache: "no-store" });
     const payload = (await response.json()) as ApiEnvelope<T>;

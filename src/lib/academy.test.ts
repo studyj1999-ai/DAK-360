@@ -1,12 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { academyApi } from "./academy";
+import { ACADEMY_REQUEST_TIMEOUT_MS, academyApi } from "./academy";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe("academyApi", () => {
-  it("requests the Go syllabus endpoint with the selected exam and paper", async () => {
+	it("allows enough time for the first Academy request to wake the hosted backend", () => {
+		expect(ACADEMY_REQUEST_TIMEOUT_MS).toBe(20_000);
+	});
+
+	it("requests the Go syllabus endpoint with the selected exam and paper", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ status: "success", data: { exam: {}, papers: [], topics: [] } }),
