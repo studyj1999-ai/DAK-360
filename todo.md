@@ -39,6 +39,7 @@
 - [x] Route Citizen savings entry to the canonical Savings Schemes journey and split the Business product area into Savings Schemes, Postal Insurance, and Postal Articles & Booking Services with item-specific guidance panels.
 - [x] Remove the Citizen Savings Schemes card and make Savings Schemes the dedicated Business section with per-scheme eligibility, documents, calculator handoff and claim-guidance access.
 - [x] Build only Savings Schemes, Postal Insurance and Postal Articles & Booking in this Business pass; leave Claim Intelligence and Financial Intelligence unchanged, then compact Savings Scheme cards for readability.
+- [x] Diagnose the reported Vercel and Render deployment failures from actual build or runtime evidence, apply only the verified fix, and confirm both production paths before pushing.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
 - [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.

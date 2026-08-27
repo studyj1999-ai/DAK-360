@@ -25,6 +25,7 @@ services:
     plan: free                    # Free tier: 512MB RAM, 750 hrs/month
     region: singapore             # Closest to India with free tier
     dockerfilePath: ./backend-go/Dockerfile  # Dockerfile path from repo root
+    dockerContext: ./backend-go              # Matches Dockerfile COPY . ./
     healthCheckPath: /api/v1/health
     autoDeploy: true              # Auto-deploy on every push to main
     envVars:

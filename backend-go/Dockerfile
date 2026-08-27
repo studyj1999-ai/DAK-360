@@ -14,8 +14,9 @@ WORKDIR /build
 ARG CACHEBUST=1
 RUN echo "Build timestamp: ${CACHEBUST}"
 
-# Copy ONLY the backend-go directory (not the entire repo)
-COPY backend-go/ ./
+# The Docker build context is backend-go in both Render blueprints and CI.
+# Keep this relative so `go.mod` and the server source are always present.
+COPY . ./
 
 # Resolve all dependencies
 RUN go mod tidy && go mod download

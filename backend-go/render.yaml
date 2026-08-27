@@ -4,7 +4,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    dockerfilePath: backend-go/Dockerfile
+    dockerfilePath: Dockerfile
     dockerContext: .
     healthCheckPath: /api/v1/health
     autoDeploy: true
