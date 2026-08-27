@@ -85,7 +85,7 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props)
 					{feature === "articles" && <BookingRateFinder />}
 					{feature === "advisory" && <PostalAdvisoryIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
 					{feature === "financial" && <FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
-				{feature === "claims" && <ClaimIntelligence />}
+					{feature === "claims" && <ClaimIntelligence onOpenInsurance={() => setFeature("insurance")} />}
         </motion.div>
       </AnimatePresence>
     </div>

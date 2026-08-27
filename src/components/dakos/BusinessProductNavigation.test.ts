@@ -28,6 +28,6 @@ describe("Business product navigation", () => {
 
 	it("retains the existing Claims and Financial Intelligence feature screens", () => {
 		expect(businessSource).toContain('<FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
-		expect(businessSource).toContain('<ClaimIntelligence />');
+		expect(businessSource).toContain('<ClaimIntelligence onOpenInsurance={() => setFeature("insurance")} />');
 	});
 });

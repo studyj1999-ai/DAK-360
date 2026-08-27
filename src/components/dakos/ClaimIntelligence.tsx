@@ -22,7 +22,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  claimProcedures,
   claimProductList,
   claimStats,
   getClaimsByProduct,
@@ -31,8 +30,12 @@ import {
   type ClaimProcedure,
 } from "@/data/claimIntelligenceData";
 
-export default function ClaimIntelligence() {
-  const [selectedProduct, setSelectedProduct] = useState<ClaimProductCode>("PLI");
+interface Props { onOpenInsurance?: () => void; }
+
+const genericClaimProductList = claimProductList.filter((product) => product.code !== "PLI" && product.code !== "RPLI");
+
+export default function ClaimIntelligence({ onOpenInsurance }: Props) {
+  const [selectedProduct, setSelectedProduct] = useState<ClaimProductCode>("SB");
   const [selectedClaimType, setSelectedClaimType] = useState<ClaimType | null>(null);
   const [eligibilityValues, setEligibilityValues] = useState<Record<string, any>>({});
   const [eligibilityChecked, setEligibilityChecked] = useState(false);
@@ -75,19 +78,21 @@ export default function ClaimIntelligence() {
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="text-base font-bold tracking-tight">Claim Intelligence</h1>
-            <Badge variant="outline" className="text-[10px] py-0">{claimStats.totalProcedures} procedures</Badge>
+	            <Badge variant="outline" className="text-[10px] py-0">Savings claim preparation</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {claimStats.productsCovered} products · {claimStats.totalDocuments} documents · {claimStats.totalForms} forms · Eligibility validation
+	            Savings-account and certificate claim preparation. PLI/RPLI policy cases are in Postal Insurance Intelligence.
           </p>
         </div>
       </header>
 
-      {/* Product selector */}
+			<Card className="border-rose-200 bg-rose-50/60 p-3 dark:border-rose-900 dark:bg-rose-950/20"><div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="text-xs font-bold text-rose-950 dark:text-rose-100">PLI/RPLI policy claim, maturity, surrender or loan?</p><p className="mt-0.5 text-[10px] leading-4 text-rose-950/75 dark:text-rose-100/75">Use Postal Insurance Intelligence for the separate policy-based case journey and official-source document guidance.</p></div>{onOpenInsurance && <Button type="button" size="sm" className="h-8 shrink-0 text-xs" onClick={onOpenInsurance}>Open Postal Insurance</Button>}</div></Card>
+
+      {/* Non-insurance product selector */}
       <Card className="p-3">
-        <div className="text-[10px] uppercase font-bold text-muted-foreground mb-2">Select Product</div>
+	        <div className="text-[10px] uppercase font-bold text-muted-foreground mb-2">Select Savings Product</div>
         <div className="grid grid-cols-4 md:grid-cols-8 gap-1.5">
-          {claimProductList.map((p) => (
+	          {genericClaimProductList.map((p) => (
             <button
               key={p.code}
               onClick={() => handleProductChange(p.code)}
