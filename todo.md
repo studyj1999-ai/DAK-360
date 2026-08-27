@@ -61,6 +61,7 @@
 - [x] Fix mobile horizontal overflow and text clipping in legacy PLI/RPLI detail and death-claim panels shown in Business.
 - [x] Add a visible, reachable close control to opened product/claim detail panels on mobile and prevent the panel from rendering wider than the viewport.
 - [x] Restore clear Back navigation wherever calculator or detail screens currently leave the user without an in-app return path.
+- [x] Build a separate compact Savings Scheme Intelligence journey with current-rate cards, scheme selection, maturity/closure/loan guidance and canonical calculator handoffs; keep it distinct from PLI/RPLI Insurance Intelligence.
 - [ ] Resolve the Vercel production deployment mismatch: GitHub main is at `333f981`, but the public Business Articles screen is still serving the previous product-hub experience.
 - [x] Re-verify live Savings Schemes and Postal Insurance card density, readability, current labels and selected-card behaviour; report observed results.
 - [x] Reorder the Business feature menu so Customer Advisor is the first option while preserving the existing product, Claims and Financial Intelligence routes.
