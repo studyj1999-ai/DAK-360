@@ -26,7 +26,7 @@ const FEATURES = [
   { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search 1.55 lakh post offices by PIN code", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
   { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 citizen-facing postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
   { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions about postal services answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
-  { id: "complaints" as CitizenFeature, label: "Complaints", desc: "Register complaints via CPGRAMS portal", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
+	  { id: "complaints" as CitizenFeature, label: "Service Grievance", desc: "CPGRAMS route for postal service issues", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
 ];
 
 export default function CitizenWorkspace({ onNavigate }: Props) {
@@ -106,7 +106,7 @@ export default function CitizenWorkspace({ onNavigate }: Props) {
           {feature === "find" && <FindPostOffice />}
           {feature === "services" && <ServiceGuide />}
           {feature === "postage" && <PostageCalculator />}
-          {feature === "complaints" && <ComplaintAssistant />}
+	          {feature === "complaints" && <ComplaintAssistant onOpenBusiness={() => onNavigate?.("business")} />}
           {feature === "faq" && <FaqCenter />}
         </motion.div>
       </AnimatePresence>
@@ -540,18 +540,21 @@ function PostageCalculator() {
 // ============================================================================
 // COMPLAINTS
 // ============================================================================
-function ComplaintAssistant() {
+function ComplaintAssistant({ onOpenBusiness }: { onOpenBusiness?: () => void }) {
   const [type, setType] = useState("");
-  const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "SB complaint", "PLI/RPLI claim", "Other"];
+	  const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "Savings-account service issue", "Other service issue"];
   return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Register a Complaint</h3></div>
-      <p className="text-xs text-muted-foreground mb-3">India Post uses CPGRAMS for all citizen complaints.</p>
+	  <div className="space-y-3">
+	    <Card className="border-blue-200 bg-blue-50/60 p-3 dark:border-blue-900 dark:bg-blue-950/20"><div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="text-xs font-bold text-blue-950 dark:text-blue-100">Account or policy service—not a CPGRAMS claim?</p><p className="mt-0.5 text-[10px] leading-4 text-blue-950/75 dark:text-blue-100/75">For savings maturity, death, premature closure, loan or withdrawal preparation, use Savings Scheme Intelligence. For PLI/RPLI maturity, surrender, loan or death claim, use Postal Insurance Intelligence.</p></div>{onOpenBusiness && <Button type="button" size="sm" className="h-8 shrink-0 text-xs" onClick={onOpenBusiness}>Open Business services</Button>}</div></Card>
+	  <Card className="p-4">
+	    <div className="flex items-center gap-2 mb-3"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Service Grievance</h3></div>
+	    <p className="text-xs text-muted-foreground mb-3">Use CPGRAMS for a postal service grievance. This is not the route to calculate, approve or settle a savings or insurance claim.</p>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-1 mb-3">
         {types.map((t) => (<button key={t} onClick={() => setType(t)} className={`px-1.5 py-1 rounded text-[9px] font-medium text-left ${type === t ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70"}`}>{t}</button>))}
       </div>
       <Button className="w-full" disabled={!type} onClick={() => window.open("https://pgportal.gov.in/", "_blank")}><ExternalLink className="h-3.5 w-3.5 mr-1" /> Open CPGRAMS Portal</Button>
-    </Card>
+	  </Card>
+	  </div>
   );
 }
 
