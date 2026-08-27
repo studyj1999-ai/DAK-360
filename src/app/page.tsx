@@ -36,7 +36,7 @@ import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
 import CalculatorsHub from "@/components/dakos/CalculatorsHub";
 import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
 import AdminControlCenter from "@/components/dakos/AdminControlCenter";
-import ProductsServicesHub from "@/components/dakos/ProductsServicesHub";
+import SavingsSchemeIntelligence from "@/components/dakos/SavingsSchemeIntelligence";
 import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
 import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 import SettingsPage from "@/components/dakos/SettingsPage";
@@ -347,7 +347,7 @@ export default function Home() {
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
               {activeSection === "analytics" && <AnalyticsEngine role={role} />}
               {activeSection === "calculators" && <CalculatorsHub />}
-			  {activeSection === "products" && <ProductsServicesHub scope="savings" />}
+			  {activeSection === "products" && <SavingsSchemeIntelligence onOpenCalculators={() => navigateTo("calculators")} />}
               {activeSection === "financial" && <FinancialIntelligence />}
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}

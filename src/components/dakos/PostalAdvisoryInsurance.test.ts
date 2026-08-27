@@ -8,5 +8,13 @@ describe("Customer Advisor insurance boundary", () => {
 		expect(source).not.toContain('Postal Insurance preliminary check');
 		expect(source).not.toContain('const pliRate = 50');
 		expect(source).not.toContain('Bonus ₹75/1000 SA/year');
+		expect(source).toContain('PLI/RPLI remain in Postal Insurance Intelligence.');
+	});
+
+	it("uses the canonical comparison helper and calculator handoff rather than legacy product projections", () => {
+		expect(source).toContain('buildAdvisorSchemeComparisons');
+		expect(source).toContain('Open Postal Calculators');
+		expect(source).not.toContain('computeProjection');
+		expect(source).not.toContain('productsData');
 	});
 });

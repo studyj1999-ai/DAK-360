@@ -6,7 +6,6 @@ import {
 	Users, Package, Sparkles, ShieldCheck,
   ChevronRight, ArrowLeft,
 } from "lucide-react";
-import ProductsServicesHub from "./ProductsServicesHub";
 import FinancialIntelligence from "./FinancialIntelligence";
 import ClaimIntelligence from "./ClaimIntelligence";
 import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
@@ -84,7 +83,7 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props)
 					{feature === "savings" && <SavingsSchemeIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
 					{feature === "insurance" && <PostalInsuranceIntelligence />}
 					{feature === "articles" && <BookingRateFinder />}
-					{feature === "advisory" && <PostalAdvisoryIntelligence />}
+					{feature === "advisory" && <PostalAdvisoryIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
 					{feature === "financial" && <FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
 				{feature === "claims" && <ClaimIntelligence />}
         </motion.div>
