@@ -23,4 +23,10 @@ describe("Booking Rate Finder", () => {
 	it("limits the fixed Speed Post benchmark to its published 50 g condition", () => {
 		expect(source).toContain('service === "speed-document" && weight > 0 && weight <= 50');
 	});
+
+	it("offers the detailed PIN or place lookup without using it to infer a tariff", () => {
+		expect(source).toContain('PostOfficeLookup');
+		expect(source).toContain('Find post office');
+		expect(source).toContain('does not set a tariff zone or rate');
+	});
 });

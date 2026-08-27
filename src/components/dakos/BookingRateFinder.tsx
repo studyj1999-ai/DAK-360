@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PostOfficeLookup } from "./CitizenWorkspace";
 
 const INDIA_POST_CALCULATOR_URL = "https://www.indiapost.gov.in/calculate-postage";
 const INDIA_POST_DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff";
@@ -58,8 +59,9 @@ function getVerifiedBaseQuote(service: BookingService, weight: number): Verified
 export default function BookingRateFinder() {
   const [service, setService] = useState<BookingService>("letter");
   const [origin, setOrigin] = useState("");
-  const [destination, setDestination] = useState("");
-  const [weightInput, setWeightInput] = useState("");
+	  const [destination, setDestination] = useState("");
+	  const [weightInput, setWeightInput] = useState("");
+	  const [showOfficeLookup, setShowOfficeLookup] = useState(false);
 
   const activeService = BOOKING_SERVICES.find((item) => item.id === service)!;
   const weight = Number(weightInput);
@@ -127,8 +129,13 @@ export default function BookingRateFinder() {
         </div>
 
         <div className="mt-2 flex items-start gap-1.5 text-[10px] leading-4 text-muted-foreground"><ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" /><span>Use the same origin, destination and weight in the official calculator. India Post&apos;s current calculator determines available services; DAK 360 does not infer postal distance or use its legacy 2020 tariff tables as a current quote.</span></div>
-        <a href={INDIA_POST_DOMESTIC_TARIFF_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-primary hover:underline">View India Post domestic tariff source <ExternalLink className="h-3 w-3" /></a>
-      </Card>
-    </div>
+	        <a href={INDIA_POST_DOMESTIC_TARIFF_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-primary hover:underline">View India Post domestic tariff source <ExternalLink className="h-3 w-3" /></a>
+	      </Card>
+
+	      <div className="rounded-xl border border-pink-200 bg-pink-50/60 p-3 dark:border-pink-900 dark:bg-pink-950/20">
+	        <div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="text-xs font-bold">Need a post-office detail?</p><p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">Search by PIN or place, then use the official-details link for verification. Lookup information does not set a tariff zone or rate.</p></div><Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => setShowOfficeLookup((open) => !open)}>{showOfficeLookup ? "Hide lookup" : "Find post office"}</Button></div>
+	        {showOfficeLookup && <div className="mt-3"><PostOfficeLookup /></div>}
+	      </div>
+	    </div>
   );
 }
