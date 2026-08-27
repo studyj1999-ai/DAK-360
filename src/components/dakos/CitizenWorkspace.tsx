@@ -98,7 +98,7 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "track" && <TrackArticle />}
-          {feature === "find" && <FindPostOffice />}
+	          {feature === "find" && <OfficialPostOfficeFinder />}
           {feature === "services" && <ServiceGuide />}
 	          {feature === "postage" && <PostageCalculator onOpenBooking={onOpenBooking} />}
 	          {feature === "complaints" && <ComplaintAssistant onOpenBusiness={() => onNavigate?.("business")} />}
@@ -151,7 +151,11 @@ function TrackArticle() {
 // ============================================================================
 // FIND POST OFFICE
 // ============================================================================
-function FindPostOffice() {
+function OfficialPostOfficeFinder() {
+	return <Card className="border-pink-200 bg-pink-50/50 p-4 dark:border-pink-900 dark:bg-pink-950/20"><div className="flex items-start gap-2.5"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-pink-500/15 text-pink-700 dark:text-pink-300"><MapPin className="h-4 w-4" /></div><div className="min-w-0"><div className="flex flex-wrap items-center gap-1.5"><h3 className="text-sm font-bold">Find Post Office</h3><Badge variant="outline" className="text-[8px] py-0">INDIA POST</Badge></div><p className="mt-1 text-xs leading-5 text-muted-foreground">Search by PIN code, State & District or post-office name on India Post&apos;s official finder. The official page uses CAPTCHA, so the search must be completed there.</p></div></div><div className="mt-3 grid gap-2 sm:grid-cols-2"><a href="https://www.indiapost.gov.in/locate-postoffice" target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90">Open India Post finder <ExternalLink className="ml-1.5 h-3.5 w-3.5" /></a><a href="https://dac.indiapost.gov.in/" target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center justify-center rounded-md border border-input bg-background px-3 text-xs font-medium hover:bg-accent">Know Pincode / DIGIPIN <ExternalLink className="ml-1.5 h-3.5 w-3.5" /></a></div><p className="mt-3 rounded-md border border-pink-200 bg-background/70 p-2.5 text-[10px] leading-4 text-muted-foreground dark:border-pink-900">DAK 360 does not use an undocumented PIN lookup endpoint as an official India Post result, and it does not use a PIN/place lookup to infer booking rates or postal-distance zones.</p></Card>;
+}
+
+function LegacyThirdPartyPostOfficeLookup() {
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"pin" | "name">("pin");
   const [loading, setLoading] = useState(false);

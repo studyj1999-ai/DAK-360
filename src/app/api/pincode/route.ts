@@ -7,7 +7,9 @@ export const maxDuration = 15;
 /**
  * GET /api/pincode?q=<pincode-or-name>
  *   Looks up Indian post offices by PIN code (6 digits) or by name.
- *   Uses official India Post API (api.postalpincode.in) — free, no key.
+ *   Uses an external postal-code provider (api.postalpincode.in). Its first-party
+ *   India Post API status is not verified, so active Citizen UI must use the
+ *   official Locate Post Office page instead.
  *
  * Examples:
  *   /api/pincode?q=110001       → all post offices under PIN 110001

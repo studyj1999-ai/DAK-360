@@ -5,7 +5,7 @@
  * Used for real-time pincode lookup, weather, geocoding/maps, holidays.
  *
  * Sources:
- * - India Post Pincode API: https://api.postalpincode.in (official, free)
+ * - Postal-code lookup provider: https://api.postalpincode.in (third-party status; not verified as an India Post API)
  * - Open-Meteo Weather: https://api.open-meteo.com (free, no key)
  * - Nominatim Geocoding: https://nominatim.openstreetmap.org (free, no key)
  * - Nager.Date Holidays: https://date.nager.at (free, no key)
@@ -13,7 +13,7 @@
  */
 
 /* ─────────────────────────────────────────────────────────────────────
- * PINCODE LOOKUP — India Post official API
+ * PINCODE LOOKUP — External postal-code provider (not verified as an official India Post API)
  * https://api.postalpincode.in/pincode/{pincode}      → by PIN
  * https://api.postalpincode.in/postoffice/{name}      → by post office name
  * ───────────────────────────────────────────────────────────────────── */
@@ -55,7 +55,7 @@ export async function lookupPincode(pincode: string): Promise<PincodeResult> {
       next: { revalidate: 86400 }, // cache 24h — post offices rarely change
     });
     if (!res.ok) {
-      return { message: `India Post API returned HTTP ${res.status}`, status: "error", postOffices: [] };
+      return { message: `Postal-code provider returned HTTP ${res.status}`, status: "error", postOffices: [] };
     }
     const data = await res.json();
     const first = Array.isArray(data) ? data[0] : data;
@@ -101,7 +101,7 @@ export async function lookupPostOfficeByName(name: string): Promise<PincodeResul
       { headers: { "User-Agent": "DAK 360/1.0" }, next: { revalidate: 86400 } }
     );
     if (!res.ok) {
-      return { message: `India Post API returned HTTP ${res.status}`, status: "error", postOffices: [] };
+      return { message: `Postal-code provider returned HTTP ${res.status}`, status: "error", postOffices: [] };
     }
     const data = await res.json();
     const first = Array.isArray(data) ? data[0] : data;
