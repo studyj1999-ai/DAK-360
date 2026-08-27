@@ -227,6 +227,8 @@
 - [ ] Restore the prior rich Savings Schemes tabs/detail cards and Claim Intelligence claim-flow cards, preserving their useful UI and source-safe current-fact boundaries.
 - [ ] Restore the full Financial Intelligence entry and all its prior review options/cards/panels; retain it unchanged until the user explicitly identifies a feature to remove.
 - [ ] Do not remove, simplify or replace another existing rich feature, UI card or detail panel without a direct feature-by-feature user instruction.
+- [x] Make the rich Savings Scheme card grid more compact while retaining every scheme and its detail access.
+- [x] Make the Savings detail modal’s close control smaller, consistently visible and reachable on mobile without obscuring the content.
 - [x] Add a source-dated IPPB QR Card module covering OTP and OVD validation, stated uses, three-step access journey and loss/theft support boundary, with a compact fact card and backend-owned access-flow map.
 - [x] Add a source-dated IPPB AePS module covering Aadhaar-linked account access, biometric authentication, stated services, bank-selection and primary-account boundaries, issue route and current NPCI transaction-limit boundary, with a compact card and backend-owned transaction map.
 - [x] Add a source-dated IPPB Domestic Money Transfer module covering the walk-in cash-to-account route, mobile-number registration, beneficiary and refund journey, stated Full KYC pause and current service-charge boundary, with a compact card and backend-owned journey map.

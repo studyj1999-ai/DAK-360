@@ -145,7 +145,7 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
       </Card>
 
       {/* Product Grid */}
-	      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+	      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-4">
         {filtered.map((p, i) => (
           <motion.div
             key={p.id}
@@ -153,13 +153,13 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.04 }}
           >
-            <Card
-	              className="h-full p-2.5 dak-card-hover cursor-pointer sm:p-3"
+	            <Card
+	              className="h-full min-h-[142px] p-2 dak-card-hover cursor-pointer sm:min-h-[150px] sm:p-2.5"
               onClick={() => setSelected(p)}
             >
-	              <div className="mb-1.5 flex items-start justify-between gap-1.5">
+	              <div className="mb-1 flex items-start justify-between gap-1.5">
 	                <div
-	                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xl"
+	                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-lg"
                   style={{ backgroundColor: `${p.color}20` }}
                 >
                   {p.icon}
@@ -172,16 +172,16 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
                   ))}
                 </div>
               </div>
-              <h3 className="font-bold text-sm">{p.name}</h3>
-              <p className="text-[10px] text-muted-foreground line-clamp-1">{p.fullName}</p>
-	              <p className="mt-1 text-[11px] text-muted-foreground line-clamp-1">{p.tagline}</p>
+	              <h3 className="font-bold text-xs leading-tight">{p.name}</h3>
+	              <p className="text-[9px] leading-3 text-muted-foreground line-clamp-1">{p.fullName}</p>
+	              <p className="mt-1 text-[10px] leading-3 text-muted-foreground line-clamp-1">{p.tagline}</p>
 	              {p.interestRateValue !== null && (
-	                <div className="mt-1.5 rounded-md border border-primary/20 bg-primary/5 p-1.5">
-                  <div className="text-[9px] uppercase text-muted-foreground">Interest Rate</div>
-                  <div className="text-sm font-bold text-primary">{currentRateLabel(p)}</div>
+	                <div className="mt-1 rounded-md border border-primary/20 bg-primary/5 p-1">
+	                  <div className="text-[8px] uppercase text-muted-foreground">Interest Rate</div>
+	                  <div className="text-xs font-bold text-primary">{currentRateLabel(p)}</div>
                 </div>
               )}
-	              <div className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px]">
+	              <div className="mt-1 flex flex-wrap items-center gap-1 text-[9px]">
                 {p.taxBenefit && (
                   <Badge variant="outline" className="text-[9px] py-0 border-green-400 text-green-700 dark:text-green-300">
                     <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> 80C
@@ -252,7 +252,7 @@ function ProductDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-	        <div className="relative border-b border-border p-3 pr-12 sm:p-4 sm:pr-14" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
+	        <div className="relative border-b border-border p-3 pr-11 sm:p-4 sm:pr-12" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
 	          <div className="flex items-start justify-between gap-3">
 	            <div className="flex min-w-0 items-start gap-3">
 	              <div
@@ -273,8 +273,8 @@ function ProductDetailModal({
 	                <p className="mt-0.5 break-words text-xs text-muted-foreground [overflow-wrap:anywhere]">{p.tagline}</p>
 	              </div>
 	            </div>
-	            <Button aria-label="Close product details" title="Close" variant="ghost" size="icon" onClick={onClose} className="absolute right-2 top-2 h-9 w-9 shrink-0 rounded-full border border-border bg-card/90 shadow-sm sm:right-3 sm:top-3">
-	              <X className="h-4 w-4" />
+	            <Button aria-label="Close scheme details" title="Close scheme details" variant="ghost" size="icon" onClick={onClose} className="absolute right-2 top-2 z-10 h-8 w-8 shrink-0 rounded-full border-2 border-primary/35 bg-card text-foreground shadow-md hover:bg-primary hover:text-primary-foreground sm:right-3 sm:top-3">
+	              <X className="h-3.5 w-3.5" strokeWidth={2.5} />
 	            </Button>
           </div>
         </div>
