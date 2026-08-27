@@ -12,16 +12,45 @@ describe("Postal Insurance New Policy and Claims journey", () => {
 		expect(source).toContain('feature === "claims"');
 	});
 
-	it("uses DOB, policy term, sum assured, premium and acceptance date to reveal a policy idea table", () => {
+	it("uses one customer facts entry to reveal all policy families and a term discussion dashboard", () => {
 		expect(source).toContain('label="Date of birth"');
-		expect(source).toContain('label="Policy term"');
-		expect(source).toContain('const newPolicyBasicsEntered = Boolean(newPolicyPlanChosen && form.dateOfBirth && form.policyTermYears && form.sumAssured && form.premiumAmount && form.acceptanceDate)');
-		expect(source).toContain('Tap a policy name to view its details below');
+		expect(source).toContain('"Desired sum assured"');
+		expect(source).toContain('"Premium commitment"');
+		expect(source).toContain('label="Premium frequency"');
+		expect(source).toContain('"Highlight a term (optional)"');
+		expect(source).toContain('"Planning start date"');
+		expect(source).toContain('const newPolicyBasicsEntered = Boolean(form.dateOfBirth && form.sumAssured && form.premiumAmount && form.acceptanceDate)');
+		expect(source).toContain('All {form.family} policy families are compared automatically below');
+		expect(source).not.toContain('newPolicyPlanChosen');
+		expect(source).not.toContain('Tap a policy name to view its details below');
 		expect(source).toContain('if (feature === "new-policy") setShowResult(newPolicyBasicsEntered)');
-		expect(source).toContain("Policy idea from the details entered");
 		expect(source).toContain("TERM_PLANNER_YEARS");
-		expect(source).toContain("Customer roadmap");
+		expect(source).toContain("DEFAULT_TERM_PLANNER_YEARS = [5, 10, 12, 15, 20, 25, 30]");
+		expect(source).toContain("Customer policy dashboard");
+		expect(source).toContain("policyOptions.map((policy, index)");
+		expect(source).toContain("discussion");
 		expect(source).toContain("Get official {form.family} quote");
+	});
+
+	it("provides a vertical customer-controlled maturity planning studio and click-to-open policy detail", () => {
+		expect(source).toContain("DEFAULT_TERM_PLANNER_YEARS = [5, 10, 12, 15, 20, 25, 30]");
+		expect(source).toContain("Choose the maturity scenarios to compare");
+		expect(source).toContain("Step 1 · Choose durations to show");
+		expect(source).toContain("Add another whole-year scenario");
+		expect(source).toContain("Step 2 · Open a policy detail");
+		expect(source).toContain("policyDiscussionGuide(selectedPolicy.policyClass)");
+		expect(source).toContain("Confirm the policy-specific term, premium and benefit schedule in the official quote.");
+		expect(source).toContain("Maturity & premium summary");
+		expect(source).toContain("For planning reference only");
+		expect(source).not.toContain('min-w-[670px] w-full border-collapse text-left');
+	});
+
+	it("gates the return view behind official bonus and deduction values", () => {
+		expect(source).toContain("Official values → unlock the return view");
+		expect(source).toContain("officialRecordReturnDifference");
+		expect(source).toContain("Return view stays locked until both official values are copied.");
+		expect(source).toContain("Formula: sum assured + official bonus − official deductions.");
+		expect(source).toContain("it is not an interest rate or promised return.");
 	});
 
 	it("does not present a generic age-and-premium final policy payout estimate", () => {
