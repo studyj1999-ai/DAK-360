@@ -15,7 +15,7 @@ describe("Business product navigation", () => {
 		expect(productHubSource).toContain('articles: ["IPPB", "Postal Services"]');
 		expect(businessSource).toContain('<ProductsServicesHub scope="savings" />');
 		expect(businessSource).toContain('<ProductsServicesHub scope="insurance" />');
-		expect(businessSource).toContain('<ProductsServicesHub scope="articles" />');
+		expect(businessSource).toContain('<BookingRateFinder />');
 	});
 
 	it("removes duplicate Citizen savings and product-hub shortcut redirects", () => {
@@ -26,7 +26,7 @@ describe("Business product navigation", () => {
 	});
 
 	it("retains the existing Claims and Financial Intelligence feature screens", () => {
-		expect(businessSource).toContain('<FinancialIntelligence />');
+		expect(businessSource).toContain('<FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
 		expect(businessSource).toContain('<ClaimIntelligence />');
 	});
 });

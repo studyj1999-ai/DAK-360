@@ -20,6 +20,7 @@ import {
   PiggyBank,
   Heart,
   ChevronRight,
+  ExternalLink,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -31,6 +32,14 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
 import { products, computeProjection } from "@/data/productsData";
+
+const PLI_QUOTE_URL = "https://pli.indiapost.gov.in/CustomerPortal/loadQuotePage.action";
+const PLI_INFO_URL = "https://www.indiapost.gov.in/insurance-services/pli";
+const RPLI_INFO_URL = "https://www.indiapost.gov.in/insurance-services/rpli";
+const PLI_EMPLOYMENT_GROUPS = [
+  "Central / State Government", "Defence or Para-military", "PSU, Bank or Educational Institution",
+  "Local Body", "Specified professional", "Employee of NSE/BSE-listed company", "Other / confirm officially",
+] as const;
 
 // ============================================================================
 // TYPES
@@ -427,47 +436,6 @@ function recommendForCustomer(
     });
   }
 
-  // PLI/RPLI recommendation (if customer wants insurance + investment)
-  if (isAdult && age <= 55) {
-    const pliRate = 50; // approximate
-    const annualPremium = Math.round(investmentAmount * 12 * 0.08); // ~8% of annual income as premium
-    const sumAssured = Math.round((annualPremium / pliRate) * 1000);
-    recs.push({
-      code: "PLI",
-      name: "Postal Life Insurance (PLI)",
-      matchScore: isSenior ? 0 : 72,
-      interestRate: 0, // bonus-based
-      tenure: "Endowment: minimum 20 years",
-      reasons: [
-        "Cheapest life insurance in India",
-        `Bonus ₹75/1000 SA/year gives ₹${Math.round(sumAssured * 75 / 1000 * 20).toLocaleString("en-IN")} at maturity`,
-        `Annual premium only ₹${annualPremium.toLocaleString("en-IN")} for ₹${sumAssured.toLocaleString("en-IN")} cover`,
-        "Life cover + maturity benefit (double benefit)",
-      ],
-      projectedValue: sumAssured + Math.round(sumAssured * 75 / 1000 * 20),
-      projectedInterest: Math.round(sumAssured * 75 / 1000 * 20),
-      taxSaving: Math.round(annualPremium * 0.3),
-      documents: ["Aadhaar card", "PAN card", "Age proof (10th certificate/birth certificate)", "Address proof", "Salary certificate (for PLI)", "Medical declaration", "Photograph"],
-      eligibility: [
-        "PLI: Government/PSU/Bank employees only",
-        "RPLI: Rural residents (any occupation)",
-        `Age 18-55 (your age: ${age})`,
-        `Maximum sum assured ₹10 lakh (PLI) / ₹5 lakh (RPLI)`,
-        "Medical examination may be required for high SA",
-      ],
-      benefits: [
-        "Lowest premium among all life insurers in India",
-        "Bonus declared every year (currently ₹75/1000 SA)",
-        "Tax deduction under 80C",
-        "Tax-free maturity (EEE)",
-        "Loan available against policy after 3 years",
-        "Surrender value after 3 years",
-        "Coverage for death (any cause)",
-      ],
-      customerExplanation: `PLI gives you life insurance PLUS investment. For ₹${annualPremium.toLocaleString("en-IN")}/year premium, you get ₹${sumAssured.toLocaleString("en-IN")} life cover immediately. After 20 years, you receive ₹${(sumAssured + Math.round(sumAssured * 75 / 1000 * 20)).toLocaleString("en-IN")} (sum assured + bonus). Cheapest life insurance in India.`,
-    });
-  }
-
   // Sort by match score
   return recs.sort((a, b) => b.matchScore - a.matchScore).filter(r => r.matchScore > 0);
 }
@@ -516,6 +484,9 @@ export default function PostalAdvisoryIntelligence() {
   const [investmentMode, setInvestmentMode] = useState<"monthly" | "lumpsum">("monthly");
   const [hasGirlChild, setHasGirlChild] = useState(false);
   const [girlChildAge, setGirlChildAge] = useState<string>("");
+  const [insuranceRoute, setInsuranceRoute] = useState<"PLI" | "RPLI" | null>(null);
+  const [pliEmployment, setPliEmployment] = useState<string>("");
+  const [ruralResident, setRuralResident] = useState(false);
 
   const [result, setResult] = useState<AdvisoryResult | null>(null);
   const [loadingAI, setLoadingAI] = useState(false);
@@ -524,6 +495,7 @@ export default function PostalAdvisoryIntelligence() {
 
   const age = useMemo(() => calculateAge(dob), [dob]);
   const investmentAmount = parseInt(investmentAmountStr) || 0;
+  const pliEmploymentMatches = pliEmployment !== "" && pliEmployment !== "Other / confirm officially";
 
   const canGenerate = age >= 18 && investmentAmount >= 100;
 
@@ -700,8 +672,8 @@ export default function PostalAdvisoryIntelligence() {
             />
             <span className="text-xs">Customer has a girl child (under 10) — check for SSA eligibility</span>
           </label>
-          {hasGirlChild && (
-            <div className="flex items-center gap-2">
+	          {hasGirlChild && (
+	            <div className="flex items-center gap-2">
               <Label className="text-xs">Child's age:</Label>
               <Input
                 type="number"
@@ -712,10 +684,56 @@ export default function PostalAdvisoryIntelligence() {
                 className="w-20 h-8"
               />
             </div>
-          )}
-        </div>
+	          )}
+	        </div>
 
-        <div className="flex gap-2 mt-4">
+	        <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50/50 p-3 dark:border-rose-900 dark:bg-rose-950/20">
+	          <div className="flex flex-wrap items-start justify-between gap-2">
+	            <div>
+	              <div className="flex items-center gap-1.5 text-xs font-bold"><Heart className="h-3.5 w-3.5 text-rose-600" />Postal Insurance preliminary check</div>
+	              <p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">Check the possible PLI or RPLI route separately. This is not an official premium, maturity or final underwriting decision.</p>
+	            </div>
+	            <Badge variant="outline" className="text-[9px]">PLI / RPLI</Badge>
+	          </div>
+	          <div className="mt-2 grid grid-cols-2 gap-1.5 sm:max-w-sm">
+	            <Button type="button" variant={insuranceRoute === "PLI" ? "default" : "outline"} size="sm" className="h-8 text-xs" onClick={() => setInsuranceRoute("PLI")}>Check PLI</Button>
+	            <Button type="button" variant={insuranceRoute === "RPLI" ? "default" : "outline"} size="sm" className="h-8 text-xs" onClick={() => setInsuranceRoute("RPLI")}>Check RPLI</Button>
+	          </div>
+	          {insuranceRoute === "PLI" && (
+	            <div className="mt-2">
+	              <Label className="text-[11px]">Employment category</Label>
+	              <select value={pliEmployment} onChange={(event) => setPliEmployment(event.target.value)} className="mt-1 h-9 w-full rounded-md border border-input bg-background px-2 text-xs sm:max-w-md">
+	                <option value="">Select employment category</option>
+	                {PLI_EMPLOYMENT_GROUPS.map((group) => <option key={group} value={group}>{group}</option>)}
+	              </select>
+	            </div>
+	          )}
+	          {insuranceRoute === "RPLI" && (
+	            <label className="mt-2 flex items-start gap-2 text-[11px]">
+	              <input type="checkbox" checked={ruralResident} onChange={(event) => setRuralResident(event.target.checked)} className="mt-0.5 h-3.5 w-3.5" />
+	              <span>I confirm this is a preliminary check for a rural resident.</span>
+	            </label>
+	          )}
+	          {insuranceRoute && (
+	            <div className="mt-2 rounded-md border border-border bg-card p-2 text-[10px] leading-4">
+	              <strong>{insuranceRoute === "PLI" ? "PLI route" : "RPLI route"}:</strong>{" "}
+	              {!dob ? "Enter DOB to keep the customer profile complete. " : `Recorded profile age: ${age}. `}
+	              {insuranceRoute === "PLI"
+	                ? pliEmploymentMatches
+	                  ? "The selected employment group is described on India Post’s PLI page. Confirm policy-specific entry conditions, premium, benefit and underwriting through the official quote."
+	                  : "Select an employment category to compare it with India Post’s described PLI groups; final eligibility must be confirmed officially."
+	                : ruralResident
+	                  ? "RPLI is described by India Post as insurance cover for rural people. Confirm policy-specific entry conditions, premium, benefit and underwriting officially."
+	                  : "RPLI is described for rural people; record the rural-resident declaration before continuing."}
+	              <div className="mt-1.5 flex flex-wrap gap-2">
+	                <a href={insuranceRoute === "PLI" ? PLI_QUOTE_URL : RPLI_INFO_URL} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">{insuranceRoute === "PLI" ? "Open official PLI quote" : "Open official RPLI information"} <ExternalLink className="inline h-3 w-3" /></a>
+	                {insuranceRoute === "PLI" && <a href={PLI_INFO_URL} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">PLI eligibility groups <ExternalLink className="inline h-3 w-3" /></a>}
+	              </div>
+	            </div>
+	          )}
+	        </div>
+
+	        <div className="flex gap-2 mt-4">
           <Button
             className="flex-1"
             size="lg"

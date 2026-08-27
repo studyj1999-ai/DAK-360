@@ -43,6 +43,11 @@
 - [x] Verify the live mobile Paper II reader and the Business Savings Schemes and Postal Insurance card layouts, then report only observed findings.
 - [x] Diagnose and repair the live Academy backend-load failure shown during Paper II verification, then re-check the deployed Paper II reader.
 - [ ] Replace the stale SSY `Q3 FY26` legacy label in the live Savings Schemes card with the verified Q2 FY 2026–27 source period.
+- [ ] Remove or replace unverified legacy PLI/RPLI overview bonus, settlement-timeline, eligibility, surrender and loan claims with source-bound insurance content.
+- [x] Audit and correct Financial Intelligence scheme-output errors, including zero-value artifacts and incorrect monthly-income handling.
+- [x] Add a clear PLI/RPLI eligibility and official-quote entry to the Customer Advisor journey without creating unsupported premium or maturity calculations.
+- [x] Design and implement a source-backed Postal Booking Rate Finder with compact article/service cards, weight input, destination PIN or place input, and verified current tariff boundaries.
+- [x] Re-verify live Savings Schemes and Postal Insurance card density, readability, current labels and selected-card behaviour; report observed results.
 - [x] Reorder the Business feature menu so Customer Advisor is the first option while preserving the existing product, Claims and Financial Intelligence routes.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.

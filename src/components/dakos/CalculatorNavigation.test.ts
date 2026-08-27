@@ -28,7 +28,8 @@ describe("Calculator navigation", () => {
     expect(dashboard).not.toContain('{ label: "Calculators", description: "Maturity & premium calculators"');
     expect(office).not.toContain("Office Tools & Calculators");
     expect(business).not.toContain('label: "Calculators"');
-	    expect(business).not.toContain('onNavigate?.("calculators")');
+    expect(business).toContain('<FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
+    expect(business).not.toContain('<ProductsServicesHub scope="articles" />');
   });
 
   it("keeps Calculator selection cards compact so the active calculator is visible sooner on mobile", () => {

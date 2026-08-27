@@ -10,6 +10,7 @@ import ProductsServicesHub from "./ProductsServicesHub";
 import FinancialIntelligence from "./FinancialIntelligence";
 import ClaimIntelligence from "./ClaimIntelligence";
 import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
+import BookingRateFinder from "./BookingRateFinder";
 
 type Feature = "home" | "advisory" | "savings" | "insurance" | "articles" | "financial" | "claims";
 
@@ -80,9 +81,9 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props)
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
 				{feature === "savings" && <ProductsServicesHub scope="savings" />}
 				{feature === "insurance" && <ProductsServicesHub scope="insurance" />}
-				{feature === "articles" && <ProductsServicesHub scope="articles" />}
-				{feature === "advisory" && <PostalAdvisoryIntelligence />}
-				{feature === "financial" && <FinancialIntelligence />}
+					{feature === "articles" && <BookingRateFinder />}
+					{feature === "advisory" && <PostalAdvisoryIntelligence />}
+					{feature === "financial" && <FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
 				{feature === "claims" && <ClaimIntelligence />}
         </motion.div>
       </AnimatePresence>
