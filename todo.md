@@ -219,19 +219,30 @@
 - [x] Show each current scheme-rate screen’s effective-from date, valid-until date, and next official refresh due date in a consistent source-status footer.
 - [x] Remove Financial Intelligence completely from active navigation, Business routing, components and related tests; retain the shared Calculator and source-status UI where it is used by remaining journeys.
 - [x] Remove Office completely from active navigation, dashboard/home entry points, components and related tests; retain Academy, Business, Citizen, DAK AI and Calculators.
-- [ ] Restore the rich click-to-detail Savings Scheme experience: compact scheme cards followed by mobile-safe horizontal detail panels for verified eligibility, documents, deposits, term, current rate and servicing guidance.
+- [x] Restore the rich click-to-detail Savings Scheme experience: compact scheme cards followed by mobile-safe horizontal detail panels for verified eligibility, documents, deposits, term, current rate and servicing guidance.
 - [ ] Reuse only source-verified rich savings facts in the restored detail panels; keep maturity, closure, loan and death-case amounts or rules within their existing official-source boundaries.
 - [ ] Inventory and restore useful UI, cards, detail panels and feature views removed without explicit user approval; do not remove or simplify another existing useful experience without a direct instruction.
 - [ ] Remove duplicate investment-amount inputs from Savings Scheme Intelligence and generic Claim Intelligence; retain comparison input in Customer Advisor and calculation input in the global Calculators only.
 - [ ] Restore the prior rich Customer Advisor experience, including automatic alternatives, multi-scheme comparison and detailed selected-scheme panels, without returning stale rate or tax claims.
-- [ ] Restore the prior rich Savings Schemes tabs/detail cards and Claim Intelligence claim-flow cards, preserving their useful UI and source-safe current-fact boundaries.
-- [ ] Restore the full Financial Intelligence entry and all its prior review options/cards/panels; retain it unchanged until the user explicitly identifies a feature to remove.
+- [x] Restore the prior rich Savings Schemes tabs/detail cards and Claim Intelligence claim-flow cards, preserving their useful UI and source-safe current-fact boundaries.
+- [x] Restore the full Financial Intelligence entry and all its prior review options/cards/panels; retain it unchanged until the user explicitly identifies a feature to remove.
 - [ ] Do not remove, simplify or replace another existing rich feature, UI card or detail panel without a direct feature-by-feature user instruction.
 - [x] Make the rich Savings Scheme card grid more compact while retaining every scheme and its detail access.
 - [x] Make the Savings detail modal’s close control smaller, consistently visible and reachable on mobile without obscuring the content.
 - [x] Make the rich Savings detail modal a stable mobile card with a fixed header/close control, contained vertical content scroll and in-modal left-right tab swipe instead of page-level feature navigation.
 - [x] Keep Savings scheme cards visually consistent in size; content must scroll or clamp inside the card rather than make cards uneven or force page-level horizontal movement.
 - [x] Render the Savings detail modal at the screen level so transformed content containers cannot scroll it under the application header or hide its close button.
+- [x] Restore current rate and one useful quick-feature line inside each uniformly sized compact Savings scheme card, with scheme names aligned higher in the card.
+- [x] Replace the continuous Savings detail tab strip with swipeable mobile tab groups that show a screen-width set of three/four options at a time, and add a screen-level persistent close control.
+- [x] Restore the prior rich Claim Intelligence product cards, detailed case view, document list, process steps, forms and notes while preserving the separate Postal Insurance Intelligence handoff.
+- [ ] Validate and push the restored Claim Intelligence journey together with the locked Savings card/tab mobile improvements as one approved release.
+- [x] Add source-governed PLI/RPLI age-and-term plan tables with policy term, user-entered premium/sum assured, policy dates and maturity-date preparation; final premium, bonus and claim payout remain official-quote-bound.
+- [x] Simplify Postal Insurance case inputs to the minimum useful policy facts and preserve all existing maturity, surrender, loan and death routes with an easy preliminary idea, official-record caveat and concerned-branch visit guidance.
+- [x] Split Postal Insurance Intelligence into New Policy and Policy Claims feature entries; show the DOB-driven term table only after New Policy facts are entered, and show Maturity, Surrender, Loan and Death Claim as separate claim options.
+- [x] Present each policy claim route in a rich tabbed/detail view with source-supported preliminary information, a non-final amount boundary and concerned-branch guidance.
+- [ ] Add progressive optional official-record inputs that enable transparent assisted savings and insurance calculation tables only when required policy/account, bonus, factor, loan or transaction values are supplied.
+- [x] Add a customer-facing Postal Insurance benefit roadmap that shows policy commitment, Maturity, Death, Surrender and Loan pathways, and unlocks exact transparent tables only from customer-copied official policy/quote values.
+- [ ] Apply premium visual polish to Postal Insurance while preserving—not reducing—the restored rich Savings, Claims and Insurance cards, tables, tabs and detailed content.
 - [x] Add a source-dated IPPB QR Card module covering OTP and OVD validation, stated uses, three-step access journey and loss/theft support boundary, with a compact fact card and backend-owned access-flow map.
 - [x] Add a source-dated IPPB AePS module covering Aadhaar-linked account access, biometric authentication, stated services, bank-selection and primary-account boundaries, issue route and current NPCI transaction-limit boundary, with a compact card and backend-owned transaction map.
 - [x] Add a source-dated IPPB Domestic Money Transfer module covering the walk-in cash-to-account route, mobile-number registration, beneficiary and refund journey, stated Full KYC pause and current service-charge boundary, with a compact card and backend-owned journey map.

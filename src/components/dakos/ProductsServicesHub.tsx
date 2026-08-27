@@ -7,7 +7,9 @@ import {
 	Package,
 	Search,
 	Filter,
-	ChevronDown,
+		ChevronDown,
+		ChevronLeft,
+		ChevronRight,
 	CheckCircle2,
 	X,
 	FileText,
@@ -156,9 +158,10 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
           >
 	            <Card
 	              className="h-[142px] overflow-hidden p-2 dak-card-hover cursor-pointer sm:h-[150px] sm:p-2.5"
-              onClick={() => setSelected(p)}
-            >
-	              <div className="mb-1 flex items-start justify-between gap-1.5">
+	              onClick={() => setSelected(p)}
+	            >
+					<div className="flex h-full min-w-0 flex-col">
+						<div className="flex items-start justify-between gap-1.5">
 	                <div
 	                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-lg"
                   style={{ backgroundColor: `${p.color}20` }}
@@ -172,17 +175,18 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
                     </Badge>
                   ))}
                 </div>
-              </div>
-	              <h3 className="font-bold text-xs leading-tight">{p.name}</h3>
-	              <p className="text-[9px] leading-3 text-muted-foreground line-clamp-1">{p.fullName}</p>
-	              <p className="mt-1 text-[10px] leading-3 text-muted-foreground line-clamp-1">{p.tagline}</p>
+						</div>
+						<div className="mt-1.5 min-w-0">
+							<h3 className="line-clamp-2 font-bold text-xs leading-tight">{p.name}</h3>
+							<p className="mt-0.5 line-clamp-1 text-[9px] leading-3 text-muted-foreground">{p.fullName}</p>
+						</div>
 	              {p.interestRateValue !== null && (
-	                <div className="mt-1 rounded-md border border-primary/20 bg-primary/5 p-1">
+	                <div className="mt-auto rounded-md border border-primary/20 bg-primary/5 p-1">
 	                  <div className="text-[8px] uppercase text-muted-foreground">Interest Rate</div>
 	                  <div className="text-xs font-bold text-primary">{currentRateLabel(p)}</div>
-                </div>
-              )}
-	              <div className="mt-1 flex flex-wrap items-center gap-1 text-[9px]">
+	                </div>
+	              )}
+						<div className="mt-1 flex min-w-0 items-center gap-1 text-[9px]">
                 {p.taxBenefit && (
                   <Badge variant="outline" className="text-[9px] py-0 border-green-400 text-green-700 dark:text-green-300">
                     <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> 80C
@@ -191,8 +195,10 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
                 <Badge variant="outline" className="text-[9px] py-0">
                   <Shield className="h-2.5 w-2.5 mr-0.5" /> {p.riskLevel === "Sovereign Guaranteed" ? "Sovereign" : p.riskLevel}
                 </Badge>
-              </div>
-            </Card>
+								<span className="truncate text-muted-foreground">{p.tenure}</span>
+							</div>
+					</div>
+	            </Card>
           </motion.div>
         ))}
       </div>
@@ -224,9 +230,11 @@ function ProductDetailModal({
 }: {
 	product: Product;
 	onClose: () => void;
-}) {
+	}) {
   const [activeTab, setActiveTab] = useState<"overview" | "eligibility" | "documents" | "rates" | "claim" | "faqs" | "references">("overview");
 	const [touchStart, setTouchStart] = useState<{ x: number; y: number } | null>(null);
+	const [tabTouchStart, setTabTouchStart] = useState<{ x: number; y: number } | null>(null);
+	const [tabPage, setTabPage] = useState(0);
 
   const tabs = [
     { id: "overview" as const, label: "Overview", icon: BookOpen },
@@ -235,9 +243,20 @@ function ProductDetailModal({
     { id: "rates" as const, label: "Interest & Terms", icon: IndianRupee },
 		{ id: "claim" as const, label: "Claim Guidance", icon: Clock },
     { id: "faqs" as const, label: "FAQs", icon: HelpCircle },
-    { id: "references" as const, label: "References", icon: Award },
-  ];
+		{ id: "references" as const, label: "References", icon: Award },
+	];
+	const tabsPerMobilePage = 3;
+	const tabPageCount = Math.ceil(tabs.length / tabsPerMobilePage);
+	const visibleTabs = tabs.slice(tabPage * tabsPerMobilePage, (tabPage + 1) * tabsPerMobilePage);
 	const activeTabIndex = tabs.findIndex((tab) => tab.id === activeTab);
+	const selectTab = (tabId: typeof activeTab) => {
+		setActiveTab(tabId);
+		setTabPage(Math.floor(tabs.findIndex((tab) => tab.id === tabId) / tabsPerMobilePage));
+	};
+	const moveActiveTab = (nextIndex: number) => {
+		if (nextIndex < 0 || nextIndex >= tabs.length) return;
+		selectTab(tabs[nextIndex].id);
+	};
 	const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
 		if (!touchStart) return;
 		const touch = event.changedTouches[0];
@@ -245,8 +264,16 @@ function ProductDetailModal({
 		const deltaY = touch.clientY - touchStart.y;
 		setTouchStart(null);
 		if (Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-		const nextIndex = deltaX < 0 ? activeTabIndex + 1 : activeTabIndex - 1;
-		if (nextIndex >= 0 && nextIndex < tabs.length) setActiveTab(tabs[nextIndex].id);
+		moveActiveTab(deltaX < 0 ? activeTabIndex + 1 : activeTabIndex - 1);
+	};
+	const handleTabTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+		if (!tabTouchStart) return;
+		const touch = event.changedTouches[0];
+		const deltaX = touch.clientX - tabTouchStart.x;
+		const deltaY = touch.clientY - tabTouchStart.y;
+		setTabTouchStart(null);
+		if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+		setTabPage((current) => Math.max(0, Math.min(tabPageCount - 1, current + (deltaX < 0 ? 1 : -1))));
 	};
 
 	useEffect(() => {
@@ -257,6 +284,7 @@ function ProductDetailModal({
 	if (typeof document === "undefined") return null;
 
 	return createPortal((
+		<>
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -297,23 +325,25 @@ function ProductDetailModal({
 	                <p className="mt-0.5 break-words text-xs text-muted-foreground [overflow-wrap:anywhere]">{p.tagline}</p>
 	              </div>
 	            </div>
-	            <Button aria-label="Close scheme details" title="Close scheme details" variant="ghost" size="icon" onClick={onClose} className="absolute right-2 top-2 z-10 h-8 w-8 shrink-0 rounded-full border-2 border-primary/35 bg-card text-foreground shadow-md hover:bg-primary hover:text-primary-foreground sm:right-3 sm:top-3">
-	              <X className="h-3.5 w-3.5" strokeWidth={2.5} />
-	            </Button>
-          </div>
-        </div>
+			  </div>
+		</div>
 
         {/* Tabs */}
-	        <div className="flex shrink-0 gap-0.5 overflow-x-auto border-b border-border bg-muted/20 px-3 dak-scroll overscroll-x-contain">
-          {tabs.map((t) => {
+	        <div className="shrink-0 border-b border-border bg-muted/20 px-2 py-1.5">
+					<div
+						className="grid grid-cols-3 gap-1"
+						onTouchStart={(event) => { const touch = event.touches[0]; setTabTouchStart({ x: touch.clientX, y: touch.clientY }); }}
+						onTouchEnd={handleTabTouchEnd}
+					>
+	          {visibleTabs.map((t) => {
             const Icon = t.icon;
             return (
               <button
                 key={t.id}
-                onClick={() => setActiveTab(t.id)}
-                className={`relative flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                  activeTab === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                }`}
+	                onClick={() => selectTab(t.id)}
+	                className={`relative flex min-w-0 items-center justify-center gap-1 rounded-md px-1.5 py-2 text-[10px] font-medium transition-colors sm:text-xs ${
+	                  activeTab === t.id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+	                }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {t.label}
@@ -323,6 +353,8 @@ function ProductDetailModal({
               </button>
             );
           })}
+					</div>
+					{tabPageCount > 1 && <div className="mt-1 flex items-center justify-center gap-2 text-[9px] text-muted-foreground"><button type="button" aria-label="Previous detail tab group" disabled={tabPage === 0} onClick={() => setTabPage((current) => Math.max(0, current - 1))} className="rounded p-0.5 disabled:opacity-30"><ChevronLeft className="h-3.5 w-3.5" /></button><span>{tabPage + 1} / {tabPageCount} · Swipe for more options</span><button type="button" aria-label="Next detail tab group" disabled={tabPage === tabPageCount - 1} onClick={() => setTabPage((current) => Math.min(tabPageCount - 1, current + 1))} className="rounded p-0.5 disabled:opacity-30"><ChevronRight className="h-3.5 w-3.5" /></button></div>}
         </div>
 
         {/* Body */}
@@ -468,6 +500,10 @@ function ProductDetailModal({
         </div>
       </motion.div>
 		</motion.div>
+		<Button aria-label="Close scheme details" title="Close scheme details" variant="ghost" size="icon" onClick={onClose} className="fixed right-3 top-3 z-[10000] h-10 w-10 rounded-full border-2 border-primary/45 bg-card text-foreground shadow-xl hover:bg-primary hover:text-primary-foreground">
+			<X className="h-5 w-5" strokeWidth={2.75} />
+		</Button>
+		</>
 	), document.body);
 }
 

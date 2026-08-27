@@ -11,8 +11,8 @@ describe("Business mobile containment", () => {
 
 	  it("keeps the legacy detail panel in the viewport with an explicit reachable close control", () => {
 	    expect(products).toContain('aria-label="Close scheme details"');
-	    expect(products).toContain('absolute right-2 top-2 z-10 h-8 w-8');
-	    expect(products).toContain('border-2 border-primary/35 bg-card text-foreground shadow-md');
+	    expect(products).toContain('fixed right-3 top-3 z-[10000] h-10 w-10');
+	    expect(products).toContain('border-2 border-primary/45 bg-card text-foreground shadow-xl');
 	    expect(products).toContain('h-[calc(100dvh-1rem)]');
 	    expect(products).toContain('document.body.style.overflow = "hidden"');
 	    expect(products).toContain('createPortal((');
