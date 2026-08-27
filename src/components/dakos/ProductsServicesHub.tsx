@@ -3,56 +3,63 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Package,
-  Search,
-  Filter,
-  ChevronDown,
-  CheckCircle2,
-  X,
-  FileText,
-  HelpCircle,
-  BookOpen,
-  Award,
-  Shield,
-  IndianRupee,
-  Clock,
-  User,
-  ExternalLink,
-  Sparkles,
+	Package,
+	Search,
+	Filter,
+	ChevronDown,
+	CheckCircle2,
+	X,
+	FileText,
+	HelpCircle,
+	BookOpen,
+	Award,
+	Shield,
+	IndianRupee,
+	Clock,
+	User,
+	ExternalLink,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  products,
-  productHubStats,
-  type Product,
+	products,
+	type Product,
   type ProductCategory,
   type ProductTag,
 } from "@/data/productsData";
 import { CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate } from "@/data/currentSchemeRates";
 
+export type ProductHubScope = "savings" | "insurance" | "articles";
+
 interface Props {
-  onNavigateCalculators?: () => void;
-  onNavigateAdvisory?: () => void;
+	scope?: ProductHubScope;
 }
 
-const categoryFilters: (ProductCategory | "All")[] = [
-  "All",
-  "Savings Account",
-  "RD",
-  "TD",
-  "MIS",
-  "SCSS",
-  "NSC",
-  "KVP",
-  "SSA",
-  "PLI",
-  "RPLI",
-  "IPPB",
-  "Postal Services",
-];
+export const productGroupCategories: Record<ProductHubScope, ProductCategory[]> = {
+	savings: ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF"],
+	insurance: ["PLI", "RPLI"],
+	articles: ["IPPB", "Postal Services"],
+};
+
+const productGroupCopy: Record<ProductHubScope, { title: string; description: string; header: string }> = {
+	savings: {
+		title: "Savings Schemes",
+		description: "Open one scheme to view current terms, eligibility, documents and claim guidance.",
+		header: "Find the right savings scheme",
+	},
+	insurance: {
+		title: "Postal Insurance",
+		description: "PLI and RPLI policies, official quote boundary, documents and policy claim guidance.",
+		header: "Choose a postal insurance policy",
+	},
+	articles: {
+		title: "Postal Articles & Booking",
+		description: "Mail, parcel, business and banking services with article-specific booking details.",
+		header: "Find an article or booking service",
+	},
+};
 
 const tagColors: Record<ProductTag, string> = {
   Savings: "bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300",
@@ -70,61 +77,38 @@ function currentRateLabel(product: Product) {
   return getCurrentSchemeRate(product.code)?.label ?? product.interestRate;
 }
 
-export default function ProductsServicesHub({ onNavigateCalculators, onNavigateAdvisory }: Props) {
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<ProductCategory | "All">("All");
-  const [selected, setSelected] = useState<Product | null>(null);
+export default function ProductsServicesHub({ scope = "savings" }: Props) {
+	const [search, setSearch] = useState("");
+	const [filter, setFilter] = useState<ProductCategory | "All">("All");
+	const [selected, setSelected] = useState<Product | null>(null);
+	const group = productGroupCopy[scope];
+	const categoryFilters: (ProductCategory | "All")[] = ["All", ...productGroupCategories[scope]];
 
   const filtered = useMemo(() => {
-    return products.filter((p) => {
-      const matchesCat = filter === "All" || p.category === filter;
+		return products.filter((p) => {
+			const belongsToGroup = productGroupCategories[scope].includes(p.category);
+			const matchesCat = filter === "All" || p.category === filter;
       const matchesSearch =
         !search ||
         p.name.toLowerCase().includes(search.toLowerCase()) ||
         p.fullName.toLowerCase().includes(search.toLowerCase()) ||
         p.tagline.toLowerCase().includes(search.toLowerCase()) ||
         p.tags.some((t) => t.toLowerCase().includes(search.toLowerCase()));
-      return matchesCat && matchesSearch;
-    });
-  }, [search, filter]);
+			return belongsToGroup && matchesCat && matchesSearch;
+		});
+	}, [search, filter, scope]);
 
   return (
     <div className="space-y-4">
 		<header className="rounded-xl border border-primary/15 bg-primary/[0.035] px-3 py-2.5">
 			<div className="flex items-center gap-2.5">
-				<div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Package className="h-4 w-4" /></div>
-				<div className="min-w-0">
-					<div className="flex flex-wrap items-center gap-1.5"><p className="text-xs font-black">Find a scheme or service</p><Badge variant="outline" className="h-5 px-1.5 text-[8px]">SOURCE-AWARE</Badge></div>
-					<p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{productHubStats.totalProducts} products · current small-savings rates: 1 Jul–30 Sep 2026.</p>
-				</div>
-			</div>
-		</header>
-
-      {/* Quick navigation cards */}
-		<div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-			<Card className="p-2.5 dak-card-hover cursor-pointer" onClick={onNavigateCalculators}>
-				<div className="flex items-center gap-3">
-					<div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-						<Sparkles className="h-3.5 w-3.5 text-white" />
-					</div>
-					  <div>
-						<div className="font-bold text-xs">Postal Calculators</div>
-						<div className="text-[10px] leading-4 text-muted-foreground">One verified calculator workspace</div>
-					  </div>
-				</div>
-			</Card>
-			<Card className="p-2.5 dak-card-hover cursor-pointer" onClick={onNavigateAdvisory}>
-				<div className="flex items-center gap-3">
-					<div className="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-						<User className="h-3.5 w-3.5 text-white" />
-					</div>
-					<div>
-						<div className="font-bold text-xs">Customer Advisor</div>
-						<div className="text-[10px] leading-4 text-muted-foreground">Customer profile and scheme discussion</div>
+					<div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Package className="h-4 w-4" /></div>
+					<div className="min-w-0">
+						<div className="flex flex-wrap items-center gap-1.5"><p className="text-xs font-black">{group.header}</p><Badge variant="outline" className="h-5 px-1.5 text-[8px]">SOURCE-AWARE</Badge></div>
+						<p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{group.description}</p>
 					</div>
 				</div>
-			</Card>
-		</div>
+			</header>
 
       {/* Search + Filters */}
 		<Card className="p-2.5 sm:p-3">
@@ -132,7 +116,7 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
 				<Input
-					placeholder="Search schemes or services…"
+						placeholder={`Search ${group.title.toLowerCase()}…`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-10 h-10 text-sm"
@@ -217,11 +201,7 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
       {/* Product Detail Modal */}
       <AnimatePresence>
         {selected && (
-          <ProductDetailModal
-            product={selected}
-            onClose={() => setSelected(null)}
-            onNavigateCalculators={onNavigateCalculators}
-          />
+						<ProductDetailModal product={selected} onClose={() => setSelected(null)} />
         )}
       </AnimatePresence>
     </div>
@@ -233,13 +213,11 @@ export default function ProductsServicesHub({ onNavigateCalculators, onNavigateA
 // ============================================================================
 
 function ProductDetailModal({
-  product: p,
-  onClose,
-  onNavigateCalculators,
+	product: p,
+	onClose,
 }: {
-  product: Product;
-  onClose: () => void;
-  onNavigateCalculators?: () => void;
+	product: Product;
+	onClose: () => void;
 }) {
   const [activeTab, setActiveTab] = useState<"overview" | "eligibility" | "documents" | "rates" | "claim" | "faqs" | "references">("overview");
 
@@ -248,7 +226,7 @@ function ProductDetailModal({
     { id: "eligibility" as const, label: "Eligibility", icon: User },
     { id: "documents" as const, label: "Documents", icon: FileText },
     { id: "rates" as const, label: "Interest & Terms", icon: IndianRupee },
-    { id: "claim" as const, label: "Claim Process", icon: Clock },
+		{ id: "claim" as const, label: "Claim Guidance", icon: Clock },
     { id: "faqs" as const, label: "FAQs", icon: HelpCircle },
     { id: "references" as const, label: "References", icon: Award },
   ];
@@ -342,19 +320,6 @@ function ProductDetailModal({
                     <Stat label="Compounding" value={p.compounding} icon={Clock} />
                     <Stat label="Last Updated" value={p.lastUpdated} icon={BookOpen} />
                   </div>
-                  {onNavigateCalculators && p.interestRateValue !== null && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="mt-3"
-                      onClick={() => {
-                        onClose();
-                        onNavigateCalculators();
-                      }}
-                    >
-                      <Sparkles className="h-3.5 w-3.5 mr-1" /> Open Calculator for this scheme
-                    </Button>
-                  )}
                 </div>
               )}
 
@@ -416,7 +381,8 @@ function ProductDetailModal({
 
               {activeTab === "claim" && (
                 <div className="space-y-2">
-                  <h4 className="text-xs uppercase font-bold text-muted-foreground mb-2">How to claim (maturity / closure / death)</h4>
+						<h4 className="text-xs uppercase font-bold text-muted-foreground mb-2">Guidance for maturity, closure or death claims</h4>
+						<p className="rounded-md border border-amber-200 bg-amber-50 p-2 text-[11px] leading-4 text-amber-950 dark:border-amber-900 dark:bg-amber-950/20 dark:text-amber-100">This is a preparation checklist, not claim submission or a live eligibility decision. Confirm the current process, documents and policy conditions with the relevant official source or post office.</p>
                   <ol className="space-y-2">
                     {p.claimProcess.map((step, i) => (
                       <li key={i} className="flex items-start gap-2 p-2 rounded-md border border-border bg-card">

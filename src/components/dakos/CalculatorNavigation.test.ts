@@ -15,7 +15,7 @@ import {
 } from "../../data/currentSchemeRates";
 
 describe("Calculator navigation", () => {
-  it("exposes the existing Calculator workspace globally and keeps it out of Office and Business menus", () => {
+	  it("exposes the existing Calculator workspace globally and keeps duplicate calculator redirects out of Business product sections", () => {
     const page = readFileSync(new URL("../../app/page.tsx", import.meta.url), "utf8");
     const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
     const office = readFileSync(new URL("./OfficeWorkspace.tsx", import.meta.url), "utf8");
@@ -28,7 +28,7 @@ describe("Calculator navigation", () => {
     expect(dashboard).not.toContain('{ label: "Calculators", description: "Maturity & premium calculators"');
     expect(office).not.toContain("Office Tools & Calculators");
     expect(business).not.toContain('label: "Calculators"');
-    expect(business).toContain('onNavigate?.("calculators")');
+	    expect(business).not.toContain('onNavigate?.("calculators")');
   });
 
   it("keeps Calculator selection cards compact so the active calculator is visible sooner on mobile", () => {

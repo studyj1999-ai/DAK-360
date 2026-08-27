@@ -347,12 +347,7 @@ export default function Home() {
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
               {activeSection === "analytics" && <AnalyticsEngine role={role} />}
               {activeSection === "calculators" && <CalculatorsHub />}
-              {activeSection === "products" && (
-                <ProductsServicesHub
-                  onNavigateCalculators={() => navigateTo("calculators")}
-                  onNavigateAdvisory={() => setActiveSection("advisory")}
-                />
-              )}
+			  {activeSection === "products" && <ProductsServicesHub scope="savings" />}
               {activeSection === "financial" && <FinancialIntelligence />}
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}

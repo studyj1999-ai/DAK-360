@@ -30,10 +30,15 @@
 - [ ] Inspect and preserve the existing Circulars/Orders image-upload notification-detail extraction flow; decide only after discussion how it should be exposed through the notification bell.
 - [x] Redesign the Academy Definitions chapter so all 57 source-preserving definitions appear as readable numbered cards with varied, light, accessible colours for study-by-scrolling.
 - [x] Prioritize high-impact, source-preserving Academy reading upgrades that create a premium, repeat-use study experience before beginning the next Business improvement batch.
-- [ ] Create a discussion-ready, same-day Business module implementation plan that preserves rich cards and detail panels while consolidating duplicated scheme, calculator and claim paths.
+- [x] Create a discussion-ready, same-day Business module implementation plan that preserves rich cards and detail panels while consolidating duplicated scheme, calculator and claim paths.
 - [x] Repair the reported Academy source-card grouping and Business mobile layout, then validate Vercel frontend and Render backend deployment paths before the next main-branch push.
 - [x] Audit and improve every active Paper II chapter as a premium, compact, mobile-readable, source-backed study experience before the next validated release.
 - [x] Reduce visual dominance of Academy serial-number markers, compact deleted-definition presentation, and tighten oversized Academy and scheme cards for mobile reading.
+- [x] Re-review every active Paper II chapter and the Definitions chapter for source coverage, premium-study usefulness and mobile readability; correct only verified issues.
+- [x] Reorganize Business into distinct Articles & Services, Savings Schemes, Customer Advisor and Postal Insurance paths; remove duplicate Products shortcut cards and centralize PLI/RPLI policy and claim guidance.
+- [x] Route Citizen savings entry to the canonical Savings Schemes journey and split the Business product area into Savings Schemes, Postal Insurance, and Postal Articles & Booking Services with item-specific guidance panels.
+- [x] Remove the Citizen Savings Schemes card and make Savings Schemes the dedicated Business section with per-scheme eligibility, documents, calculator handoff and claim-guidance access.
+- [x] Build only Savings Schemes, Postal Insurance and Postal Articles & Booking in this Business pass; leave Claim Intelligence and Financial Intelligence unchanged, then compact Savings Scheme cards for readability.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
 - [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.

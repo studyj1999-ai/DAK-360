@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Users, Package, Sparkles, ShieldCheck,
+	Users, Package, Sparkles, ShieldCheck,
   ChevronRight, ArrowLeft,
 } from "lucide-react";
 import ProductsServicesHub from "./ProductsServicesHub";
@@ -11,15 +11,17 @@ import FinancialIntelligence from "./FinancialIntelligence";
 import ClaimIntelligence from "./ClaimIntelligence";
 import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
 
-type Feature = "home" | "advisory" | "products" | "financial" | "claims";
+type Feature = "home" | "advisory" | "savings" | "insurance" | "articles" | "financial" | "claims";
 
 interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; onNavigate?: (section: "calculators") => void; }
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-  { id: "advisory", label: "Customer Advisor", desc: "Enter DOB + amount to get best scheme match + customer pitch", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
-  { id: "products", label: "Products & Services", desc: "21 products - savings, insurance, postal services with full details", icon: Package, gradient: "from-teal-500 to-cyan-500" },
-  { id: "financial", label: "Financial Intelligence", desc: "40 quarters of interest rates + projection + scheme comparison", icon: Sparkles, gradient: "from-green-500 to-emerald-500" },
-  { id: "claims", label: "Claims Intelligence", desc: "8 products x 15 claim procedures with eligibility checks", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
+	{ id: "savings", label: "Savings Schemes", desc: "SB, RD, TD, MIS, SCSS, NSC, KVP, PPF and SSA details in one place", icon: Package, gradient: "from-teal-500 to-cyan-500" },
+	{ id: "insurance", label: "Postal Insurance", desc: "PLI and RPLI policies, official quote boundary and claim guidance", icon: ShieldCheck, gradient: "from-rose-500 to-orange-500" },
+	{ id: "articles", label: "Postal Articles & Booking", desc: "Mail, parcel, business and banking services with booking details", icon: Package, gradient: "from-sky-500 to-indigo-500" },
+	{ id: "advisory", label: "Customer Advisor", desc: "Enter DOB + amount for a preliminary scheme discussion", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
+	{ id: "financial", label: "Financial Intelligence", desc: "40 quarters of interest rates + projection + scheme comparison", icon: Sparkles, gradient: "from-green-500 to-emerald-500" },
+	{ id: "claims", label: "Claims Intelligence", desc: "8 products x 15 claim procedures with eligibility checks", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
 ];
 
 export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props) {
@@ -76,10 +78,12 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props)
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-          {feature === "advisory" && <PostalAdvisoryIntelligence />}
-          {feature === "products" && <ProductsServicesHub onNavigateCalculators={() => onNavigate?.("calculators")} onNavigateAdvisory={() => setFeature("advisory")} />}
-          {feature === "financial" && <FinancialIntelligence />}
-          {feature === "claims" && <ClaimIntelligence />}
+				{feature === "savings" && <ProductsServicesHub scope="savings" />}
+				{feature === "insurance" && <ProductsServicesHub scope="insurance" />}
+				{feature === "articles" && <ProductsServicesHub scope="articles" />}
+				{feature === "advisory" && <PostalAdvisoryIntelligence />}
+				{feature === "financial" && <FinancialIntelligence />}
+				{feature === "claims" && <ClaimIntelligence />}
         </motion.div>
       </AnimatePresence>
     </div>

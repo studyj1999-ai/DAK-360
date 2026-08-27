@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Globe, Search, MapPin, Package, Calculator, PiggyBank,
+	Globe, Search, MapPin, Package, Calculator,
   HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -62,21 +62,6 @@ export default function CitizenWorkspace({ onNavigate }: Props) {
               </button>
             );
           })}
-
-          {/* Savings Schemes → navigates to Business mode */}
-          {onNavigate && (
-            <button onClick={() => onNavigate("business")}
-              className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left">
-              <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center flex-shrink-0 shadow-sm">
-                <PiggyBank className="h-4 w-4 text-white" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm">Savings Schemes</div>
-                <div className="text-[11px] text-muted-foreground line-clamp-1">SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF</div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-            </button>
-          )}
 
           {/* Citizen Help → navigates to DAK AI */}
           {onNavigate && (

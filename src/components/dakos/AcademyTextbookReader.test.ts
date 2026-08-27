@@ -19,6 +19,7 @@ function visualData(visualData: string) {
 const guideSource = readFileSync(new URL("../../../backend-go/internal/academy/paper_i_opening_guide_excerpts.go", import.meta.url), "utf8");
 const currentProductsSource = readFileSync(new URL("../../../backend-go/internal/academy/current_products_services_sources.go", import.meta.url), "utf8");
 const manualDefinitionsSource = readFileSync(new URL("../../../backend-go/internal/academy/manual_syllabus_excerpts.go", import.meta.url), "utf8");
+const academySeedSource = readFileSync(new URL("../../../backend-go/internal/academy/seed.go", import.meta.url), "utf8");
 
 function goRawConstant(source: string, name: string) {
 	const prefix = `const ${name} = \``;
@@ -338,5 +339,19 @@ describe("decodeBlueprint", () => {
 			expect(cards.find((card) => card.rule === "52-A")).toMatchObject({ title: "Due Mail and Sorting List", isDeleted: false });
 			expect(cards.find((card) => card.rule === "3")).toMatchObject({ title: "Deleted", isDeleted: true });
 			for (const word of lexicalWords(definitions)) expect(renderedWords).toContain(word);
+		});
+
+		it("keeps every active Paper II chapter anchored to an official extract and a source-bounded visual study map", () => {
+			const activePaperIITopics = [...academySeedSource.matchAll(/\{"(p2-[^"]+)", p2,/g)].map((match) => match[1]);
+			const materialTopics = [...academySeedSource.matchAll(/TopicID: "(p2-[^"]+)",\n\s*OfficialExtract:/g)].map((match) => match[1]);
+			const visualTopics = [...academySeedSource.matchAll(/TopicID: "(p2-[^"]+)", SourceDocumentID:/g)].map((match) => match[1]);
+
+			expect(activePaperIITopics).toEqual(["p2-delivery-mails", "p2-head-postman", "p2-rms-mail-guard"]);
+			for (const topicId of activePaperIITopics) {
+				expect(materialTopics).toContain(topicId);
+				expect(visualTopics).toContain(topicId);
+			}
+			expect(academySeedSource).toContain("historical_source_verified");
+			expect(academySeedSource).toContain("source_declared");
 		});
 	});
