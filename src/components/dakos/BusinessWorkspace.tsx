@@ -15,7 +15,7 @@ import SavingsSchemeIntelligence from "./SavingsSchemeIntelligence";
 
 type Feature = "home" | "advisory" | "savings" | "insurance" | "articles" | "financial" | "claims";
 
-interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; onNavigate?: (section: "calculators") => void; }
+interface Props { role: string; onXpEarn: (amount: number, reason?: string) => void; onNavigate?: (section: "calculators") => void; initialFeature?: "articles"; }
 
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
 	{ id: "advisory", label: "Customer Advisor", desc: "Enter DOB + amount for a preliminary scheme discussion", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
@@ -26,8 +26,8 @@ const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gra
 	{ id: "claims", label: "Claims Intelligence", desc: "8 products x 15 claim procedures with eligibility checks", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
 ];
 
-export default function BusinessWorkspace({ role, onXpEarn, onNavigate }: Props) {
-  const [feature, setFeature] = useState<Feature>("home");
+export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialFeature }: Props) {
+	  const [feature, setFeature] = useState<Feature>(initialFeature ?? "home");
 
   if (feature === "home") {
     return (

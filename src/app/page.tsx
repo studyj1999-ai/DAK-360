@@ -102,7 +102,8 @@ export default function Home() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+	  const [searchOpen, setSearchOpen] = useState(false);
+	  const [businessInitialFeature, setBusinessInitialFeature] = useState<"articles" | undefined>();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -339,8 +340,8 @@ export default function Home() {
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
 				{activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} />}
-              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} />}
-              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
+	              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
+	              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => { setBusinessInitialFeature("articles"); navigateTo("business"); }} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
               {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}

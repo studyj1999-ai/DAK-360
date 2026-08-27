@@ -10,26 +10,21 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  calculateLetterPostage, calculateParcelPostage,
-  calculateSpeedPostDocument, calculateSpeedPostParcel,
-  distanceLabels, type DistanceZone,
-} from "@/data/tariffData";
 
 type CitizenFeature = "home" | "track" | "find" | "services" | "postage" | "savings" | "complaints" | "faq" | "help";
 
-interface Props { onNavigate?: (s: any) => void; }
+interface Props { onNavigate?: (s: any) => void; onOpenBooking?: () => void; }
 
 const FEATURES = [
   { id: "track" as CitizenFeature, label: "Track Article", desc: "Track Speed Post, registered post, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
-  { id: "postage" as CitizenFeature, label: "Postage Calculator", desc: "Accurate rates — letter, parcel, Speed Post with GST", icon: Calculator, gradient: "from-violet-500 to-fuchsia-500" },
+	  { id: "postage" as CitizenFeature, label: "Booking Rate Finder", desc: "Current-rate check with India Post calculator", icon: Calculator, gradient: "from-violet-500 to-fuchsia-500" },
   { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search 1.55 lakh post offices by PIN code", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
   { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 citizen-facing postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
   { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions about postal services answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
 	  { id: "complaints" as CitizenFeature, label: "Service Grievance", desc: "CPGRAMS route for postal service issues", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
 ];
 
-export default function CitizenWorkspace({ onNavigate }: Props) {
+export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
   const [feature, setFeature] = useState<CitizenFeature>("home");
 
   if (feature === "home") {
@@ -105,7 +100,7 @@ export default function CitizenWorkspace({ onNavigate }: Props) {
           {feature === "track" && <TrackArticle />}
           {feature === "find" && <FindPostOffice />}
           {feature === "services" && <ServiceGuide />}
-          {feature === "postage" && <PostageCalculator />}
+	          {feature === "postage" && <PostageCalculator onOpenBooking={onOpenBooking} />}
 	          {feature === "complaints" && <ComplaintAssistant onOpenBusiness={() => onNavigate?.("business")} />}
           {feature === "faq" && <FaqCenter />}
         </motion.div>
@@ -462,79 +457,12 @@ function ServiceGuide() {
 // ============================================================================
 // POSTAGE CALCULATOR (accurate tariff)
 // ============================================================================
-function PostageCalculator() {
-  const [weight, setWeight] = useState("");
-  const [type, setType] = useState<"letter" | "parcel" | "speedpost_doc" | "speedpost_parcel">("letter");
-  const [zone, setZone] = useState<DistanceZone>("local");
-  const [otpDelivery, setOtpDelivery] = useState(false);
-  const [proofOfDelivery, setProofOfDelivery] = useState(false);
-
-  const calc = () => {
-    const w = parseInt(weight) || 0;
-    if (w <= 0) return null;
-    if (type === "letter") return calculateLetterPostage(w);
-    if (type === "parcel") return calculateParcelPostage(w);
-    if (type === "speedpost_doc") return calculateSpeedPostDocument(w, zone, { otpDelivery, proofOfDelivery });
-    if (type === "speedpost_parcel") return calculateSpeedPostParcel(w, zone);
-    return null;
-  };
-
-  const result = calc();
-  const showZone = type === "speedpost_doc" || type === "speedpost_parcel";
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <Calculator className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">Postage Calculator</h3>
-        <Badge variant="outline" className="text-[8px] py-0 ml-auto">India Post Tariff</Badge>
-      </div>
-      <p className="text-xs text-muted-foreground mb-3">Accurate rates based on official India Post tariff (w.e.f. 01.10.2020). GST included.</p>
-      <div className="space-y-3">
-        <div>
-          <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Article Type</div>
-          <div className="grid grid-cols-2 gap-1.5">
-            {([{"v":"letter","l":"Letter"},{"v":"parcel","l":"Parcel"},{"v":"speedpost_doc","l":"Speed Post Doc"},{"v":"speedpost_parcel","l":"Speed Post Parcel"}] as const).map((t) => (
-              <Button key={t.v} variant={type === t.v ? "default" : "outline"} size="sm" onClick={() => setType(t.v)} className="text-[11px] h-8">{t.l}</Button>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Weight (grams)</div>
-          <Input type="number" inputMode="numeric" placeholder="Enter weight in grams" value={weight} onChange={(e) => setWeight(e.target.value.replace(/[^0-9]/g, ""))} />
-        </div>
-        {showZone && (
-          <div>
-            <div className="text-[10px] uppercase font-semibold text-muted-foreground mb-1.5">Distance Zone</div>
-            <select value={zone} onChange={(e) => setZone(e.target.value as DistanceZone)} className="w-full px-2 py-1.5 rounded-md border border-border bg-background text-xs">
-              {Object.entries(distanceLabels).map(([k, v]) => (<option key={k} value={k}>{v}</option>))}
-            </select>
-          </div>
-        )}
-        {type === "speedpost_doc" && (
-          <div className="flex gap-3">
-            <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={otpDelivery} onChange={(e) => setOtpDelivery(e.target.checked)} className="h-3.5 w-3.5" /><span className="text-[11px]">OTP Delivery (+Rs 5)</span></label>
-            <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={proofOfDelivery} onChange={(e) => setProofOfDelivery(e.target.checked)} className="h-3.5 w-3.5" /><span className="text-[11px]">Proof of Delivery (+Rs 5)</span></label>
-          </div>
-        )}
-        {result && (
-          <div className="p-3 rounded-lg dak-gradient text-white">
-            <div className="text-[10px] uppercase font-bold text-white/70 mb-1">Total Postage (incl. GST)</div>
-            <div className="text-2xl font-extrabold">Rs. {"total" in result ? result.total : 0}</div>
-            <div className="text-[10px] text-white/80 mt-1">For {weight}g {type === "letter" ? "letter" : type === "parcel" ? "parcel" : type === "speedpost_doc" ? "Speed Post document" : "Speed Post parcel"}{showZone && ` · ${distanceLabels[zone]}`}</div>
-            {"breakdown" in result && result.breakdown.length > 0 && (
-              <div className="mt-2 pt-2 border-t border-white/20 space-y-0.5">
-                {result.breakdown.map((line, i) => (<div key={i} className="text-[9px] text-white/70">{line}</div>))}
-              </div>
-            )}
-          </div>
-        )}
-        <div className="text-[10px] text-muted-foreground p-2 rounded-md bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900">
-          Rates from India Post tariff (w.e.f. 01.10.2020). GST 18% included. For insurance, visit nearest post office.
-        </div>
-      </div>
-    </Card>
-  );
+function PostageCalculator({ onOpenBooking }: { onOpenBooking?: () => void }) {
+	return <Card className="border-violet-200 bg-violet-50/50 p-4 dark:border-violet-900 dark:bg-violet-950/20">
+		<div className="flex items-start gap-2.5"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-700 dark:text-violet-300"><Calculator className="h-4 w-4" /></div><div className="min-w-0"><div className="flex flex-wrap items-center gap-1.5"><h3 className="text-sm font-bold">Booking Rate Finder</h3><Badge variant="outline" className="text-[8px] py-0">OFFICIAL CHECK</Badge></div><p className="mt-1 text-xs leading-5 text-muted-foreground">Current postage depends on the article, weight, origin and destination. Use the single Business Booking Rate Finder for the compact service selection and current India Post rate check.</p></div></div>
+		<div className="mt-3 rounded-md border border-violet-200 bg-background/70 p-2.5 text-[10px] leading-4 text-muted-foreground dark:border-violet-900">The former local 2020 tariff calculator is intentionally unavailable here. DAK 360 does not guess a distance zone, GST or final Parcel/Speed Post charge from outdated tables.</div>
+		<div className="mt-3 flex flex-wrap gap-2">{onOpenBooking && <Button type="button" size="sm" className="h-8 text-xs" onClick={onOpenBooking}>Open Booking Rate Finder</Button>}<a href="https://www.indiapost.gov.in/calculate-postage" target="_blank" rel="noreferrer" className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs font-medium hover:bg-accent">Open India Post calculator <ExternalLink className="ml-1 h-3 w-3" /></a></div>
+	</Card>;
 }
 
 // ============================================================================

@@ -13,10 +13,14 @@ describe("Booking Rate Finder", () => {
     expect(source).toContain('https://www.indiapost.gov.in/calculate-postage');
   });
 
-  it("only calculates the verified domestic Letter and Book Post base tariff locally", () => {
-    expect(source).toContain('service === "letter"');
-    expect(source).toContain('service === "book-post"');
-    expect(source).toContain('does not guess a tariff zone');
-    expect(source).not.toContain('tariffData');
-  });
+	it("only calculates the verified domestic Letter and Book Post base tariff locally", () => {
+		expect(source).toContain('service === "letter"');
+		expect(source).toContain('service === "book-post"');
+		expect(source).toContain('does not guess a tariff zone');
+		expect(source).not.toContain('tariffData');
+	});
+
+	it("limits the fixed Speed Post benchmark to its published 50 g condition", () => {
+		expect(source).toContain('service === "speed-document" && weight > 0 && weight <= 50');
+	});
 });

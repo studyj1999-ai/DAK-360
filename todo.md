@@ -67,6 +67,8 @@
 - [x] Remove duplicate PLI/RPLI claim records from generic Claim Intelligence and hand insurance-specific claim cases to Postal Insurance Intelligence instead.
 - [x] Replace generic Claim Intelligence’s unsupported live-eligibility verdicts, payment timelines and stale procedure claims with source-bounded preparation guidance and official-service handoffs.
 - [x] Clarify Citizen CPGRAMS as a service-grievance route only, and direct savings or PLI/RPLI maturity, death, surrender and loan matters to their dedicated Business intelligence journeys.
+- [x] Replace the active Citizen Postage Calculator’s stale local 2020 tariff logic with a source-safe handoff to the canonical Business Booking Rate Finder and official India Post calculator.
+- [x] Restrict the displayed Speed Post ₹19 local / ₹47 nationwide benchmark to weights up to 50 g, with official calculator handoff required above that boundary.
 - [ ] Resolve the Vercel production deployment mismatch: GitHub main is at `333f981`, but the public Business Articles screen is still serving the previous product-hub experience.
 - [x] Re-verify live Savings Schemes and Postal Insurance card density, readability, current labels and selected-card behaviour; report observed results.
 - [x] Reorder the Business feature menu so Customer Advisor is the first option while preserving the existing product, Claims and Financial Intelligence routes.

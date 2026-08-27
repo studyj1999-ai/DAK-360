@@ -115,7 +115,7 @@ export default function BookingRateFinder() {
           <div className="rounded-lg border border-border bg-muted/30 p-2.5">
             {baseQuote ? (
               <><p className="text-sm font-black text-primary">{baseQuote.label}</p><p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{baseQuote.detail}. This is the verified domestic base tariff; applicable value-added services, registration or other conditions can change the final charge.</p></>
-            ) : service === "speed-document" && weight > 0 ? (
+	            ) : service === "speed-document" && weight > 0 && weight <= 50 ? (
               <><p className="text-sm font-black text-primary">Speed Post up to 50 g: ₹19 local / ₹47 nationwide</p><p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">GST is extra as applicable. The final service result depends on origin, destination, weight and selected options, so verify it on India Post&apos;s official calculator.</p></>
             ) : (
               <p className="text-[10px] leading-4 text-muted-foreground">Enter the article weight. For parcel and speed services, DAK 360 does not guess a tariff zone or a final amount from PIN/place data.</p>
