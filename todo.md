@@ -231,6 +231,7 @@
 - [x] Make the Savings detail modal’s close control smaller, consistently visible and reachable on mobile without obscuring the content.
 - [x] Make the rich Savings detail modal a stable mobile card with a fixed header/close control, contained vertical content scroll and in-modal left-right tab swipe instead of page-level feature navigation.
 - [x] Keep Savings scheme cards visually consistent in size; content must scroll or clamp inside the card rather than make cards uneven or force page-level horizontal movement.
+- [x] Render the Savings detail modal at the screen level so transformed content containers cannot scroll it under the application header or hide its close button.
 - [x] Add a source-dated IPPB QR Card module covering OTP and OVD validation, stated uses, three-step access journey and loss/theft support boundary, with a compact fact card and backend-owned access-flow map.
 - [x] Add a source-dated IPPB AePS module covering Aadhaar-linked account access, biometric authentication, stated services, bank-selection and primary-account boundaries, issue route and current NPCI transaction-limit boundary, with a compact card and backend-owned transaction map.
 - [x] Add a source-dated IPPB Domestic Money Transfer module covering the walk-in cash-to-account route, mobile-number registration, beneficiary and refund journey, stated Full KYC pause and current service-charge boundary, with a compact card and backend-owned journey map.

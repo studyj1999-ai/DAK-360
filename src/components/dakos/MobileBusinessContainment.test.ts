@@ -15,6 +15,9 @@ describe("Business mobile containment", () => {
 	    expect(products).toContain('border-2 border-primary/35 bg-card text-foreground shadow-md');
 	    expect(products).toContain('h-[calc(100dvh-1rem)]');
 	    expect(products).toContain('document.body.style.overflow = "hidden"');
+	    expect(products).toContain('createPortal((');
+	    expect(products).toContain('), document.body);');
+	    expect(products).toContain('fixed inset-0 z-[9999]');
 	    expect(products).toContain('min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain');
 	    expect(products).toContain('onTouchEnd={handleTouchEnd}');
 	    expect(products).toContain('Math.abs(deltaX) < 56 || Math.abs(deltaX) <= Math.abs(deltaY)');

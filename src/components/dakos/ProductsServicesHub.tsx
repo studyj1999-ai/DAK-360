@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
 	Package,
@@ -253,21 +254,26 @@ function ProductDetailModal({
 		document.body.style.overflow = "hidden";
 		return () => { document.body.style.overflow = previousOverflow; };
 	}, []);
+	if (typeof document === "undefined") return null;
 
-  return (
+	return createPortal((
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-	      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2 backdrop-blur-sm overscroll-contain sm:p-3"
-      onClick={onClose}
+	      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-2 backdrop-blur-sm overscroll-contain sm:p-3"
+	      onClick={onClose}
+			role="presentation"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
 	        className="flex h-[calc(100dvh-1rem)] w-full max-w-4xl min-w-0 max-h-[46rem] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl sm:h-[calc(100dvh-1.5rem)]"
-        onClick={(e) => e.stopPropagation()}
+	        onClick={(e) => e.stopPropagation()}
+			role="dialog"
+			aria-modal="true"
+			aria-label={`${p.fullName} details`}
       >
         {/* Header */}
 	        <div className="relative shrink-0 border-b border-border p-3 pr-11 sm:p-4 sm:pr-12" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
@@ -461,8 +467,8 @@ function ProductDetailModal({
           </AnimatePresence>
         </div>
       </motion.div>
-    </motion.div>
-  );
+		</motion.div>
+	), document.body);
 }
 
 function Stat({ label, value, icon: Icon, highlight }: { label: string; value: string; icon: any; highlight?: boolean }) {
