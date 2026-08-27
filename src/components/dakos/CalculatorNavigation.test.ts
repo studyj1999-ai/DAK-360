@@ -32,14 +32,16 @@ describe("Calculator navigation", () => {
     expect(business).not.toContain('<ProductsServicesHub scope="articles" />');
   });
 
-  it("keeps Calculator selection cards compact so the active calculator is visible sooner on mobile", () => {
-    const calculators = readFileSync(new URL("./CalculatorsHub.tsx", import.meta.url), "utf8");
+	  it("keeps Calculator selection cards compact so the active calculator is visible sooner on mobile", () => {
+	    const calculators = readFileSync(new URL("./CalculatorsHub.tsx", import.meta.url), "utf8");
 
     expect(calculators).toContain('gap-1.5 sm:gap-2');
     expect(calculators).toContain('p-2 min-h-[68px] h-full dak-card-hover');
     expect(calculators).toContain('h-7 w-7 rounded-md');
-    expect(calculators).toContain('hidden sm:block text-[10px] text-muted-foreground');
-  });
+	    expect(calculators).toContain('hidden sm:block text-[10px] text-muted-foreground');
+	    expect(calculators).toContain('Back to all calculators');
+	    expect(calculators).toContain('setActive(null)');
+	  });
 
   it("derives an existing PLI/RPLI premium age band from a valid date of birth", () => {
     const beforeBirthday = new Date(2026, 7, 26);

@@ -9,8 +9,9 @@ import {
   IndianRupee,
   Info,
   PiggyBank,
-  Heart,
-  Sparkles,
+	  Heart,
+	  ArrowLeft,
+	  Sparkles,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -53,11 +54,11 @@ const CALCULATORS: CalcMeta[] = [
 ];
 
 export default function CalculatorsHub() {
-  const [active, setActive] = useState<CalcType>("RD");
+	  const [active, setActive] = useState<CalcType | null>(null);
 
   return (
     <div className="space-y-4">
-      <header className="flex items-center gap-3">
+	      <header className="flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <Calculator className="h-6 w-6 text-white" />
         </div>
@@ -70,7 +71,9 @@ export default function CalculatorsHub() {
             9 savings scheme calculators + PLI/RPLI eligibility and official quote access · rates verified for Jul–Sep 2026
           </p>
         </div>
-      </header>
+	      </header>
+
+			{active && <button type="button" onClick={() => setActive(null)} className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Back to all calculators</button>}
 
       {/* Calculator grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2">
@@ -87,20 +90,20 @@ export default function CalculatorsHub() {
         ))}
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
+	      <AnimatePresence mode="wait">
+	        {active && <motion.div
           key={active}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
         >
-          {active === "PLI" || active === "RPLI" ? (
-            <PLICalculator type={active} />
-          ) : (
-            <SchemeCalculator schemeCode={active as Exclude<CalcType, "PLI" | "RPLI">} />
-          )}
-        </motion.div>
-      </AnimatePresence>
+	          {active === "PLI" || active === "RPLI" ? (
+	            <PLICalculator type={active} />
+	          ) : (
+	            <SchemeCalculator schemeCode={active as Exclude<CalcType, "PLI" | "RPLI">} />
+	          )}
+	        </motion.div>}
+	      </AnimatePresence>
     </div>
   );
 }

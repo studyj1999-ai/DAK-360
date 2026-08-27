@@ -66,8 +66,8 @@ export default function ClaimIntelligence() {
     setEligibilityChecked(false);
   };
 
-  return (
-    <div className="space-y-4">
+	  return (
+	    <div className="min-w-0 max-w-full space-y-4 overflow-x-hidden">
       <header className="flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
           <ShieldCheck className="h-6 w-6 text-white" />
@@ -131,15 +131,15 @@ export default function ClaimIntelligence() {
         >
           {/* Description + Timeline */}
           <Card className="p-4 bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20 border-orange-200 dark:border-orange-900">
-            <div className="flex items-start gap-3">
+	          <div className="flex min-w-0 items-start gap-3">
               <div className="h-10 w-10 rounded-lg dak-gradient flex items-center justify-center text-xl flex-shrink-0">
                 {currentClaim.productIcon}
               </div>
-              <div className="flex-1">
-                <h3 className="font-bold text-sm">{currentClaim.productName} — {currentClaim.claimTypeLabel}</h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{currentClaim.description}</p>
-                <div className="flex items-center gap-2 mt-2">
-                  <Badge variant="outline" className="text-[10px] py-0">
+	            <div className="min-w-0 flex-1">
+	              <h3 className="font-bold text-sm">{currentClaim.productName} — {currentClaim.claimTypeLabel}</h3>
+	              <p className="mt-1 break-words text-xs leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{currentClaim.description}</p>
+	              <div className="mt-2 flex min-w-0 items-start gap-2">
+	                <Badge variant="outline" className="h-auto max-w-full whitespace-normal break-words py-0 text-[10px] leading-4 [overflow-wrap:anywhere]">
                     <Clock className="h-2.5 w-2.5 mr-1" /> {currentClaim.timeline}
                   </Badge>
                 </div>
@@ -224,14 +224,14 @@ export default function ClaimIntelligence() {
                       </div>
                     </div>
                   ))}
-                  <div className={`p-3 rounded-md border-2 mt-2 ${
-                    allValid ? "border-green-400 bg-green-50 dark:bg-green-950/30" : "border-red-400 bg-red-50 dark:bg-red-950/30"
-                  }`}>
-                    <div className="flex items-center gap-2">
-                      {allValid ? (
-                        <><CheckCircle2 className="h-5 w-5 text-green-600" /><span className="text-sm font-bold text-green-700 dark:text-green-300">ELIGIBLE — Proceed with claim</span></>
-                      ) : (
-                        <><XCircle className="h-5 w-5 text-red-600" /><span className="text-sm font-bold text-red-700 dark:text-red-300">NOT ELIGIBLE — Address issues above</span></>
+	                  <div className={`p-3 rounded-md border-2 mt-2 ${
+	                    allValid ? "border-green-400 bg-green-50 dark:bg-green-950/30" : "border-red-400 bg-red-50 dark:bg-red-950/30"
+	                  }`}>
+	                    <div className="flex items-center gap-2">
+	                      {allValid ? (
+	                        <><CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" /><span className="text-sm font-bold text-green-700 dark:text-green-300">Details complete for official review</span></>
+	                      ) : (
+	                        <><XCircle className="h-5 w-5 shrink-0 text-red-600" /><span className="text-sm font-bold text-red-700 dark:text-red-300">More details required for official review</span></>
                       )}
                     </div>
                   </div>

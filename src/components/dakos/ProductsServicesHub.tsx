@@ -30,6 +30,7 @@ import {
   type ProductTag,
 } from "@/data/productsData";
 import { CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate } from "@/data/currentSchemeRates";
+import PostalInsuranceIntelligence from "./PostalInsuranceIntelligence";
 
 export type ProductHubScope = "savings" | "insurance" | "articles";
 
@@ -78,6 +79,10 @@ function currentRateLabel(product: Product) {
 }
 
 export default function ProductsServicesHub({ scope = "savings" }: Props) {
+	// PLI/RPLI now have their own case-based Intelligence journey. Keeping this
+	// redirect protects old entry points from exposing legacy static policy claims.
+	if (scope === "insurance") return <PostalInsuranceIntelligence />;
+
 	const [search, setSearch] = useState("");
 	const [filter, setFilter] = useState<ProductCategory | "All">("All");
 	const [selected, setSelected] = useState<Product | null>(null);
@@ -99,7 +104,7 @@ export default function ProductsServicesHub({ scope = "savings" }: Props) {
 	}, [search, filter, scope]);
 
   return (
-    <div className="space-y-4">
+	    <div className="min-w-0 max-w-full space-y-4 overflow-x-hidden">
 		<header className="rounded-xl border border-primary/15 bg-primary/[0.035] px-3 py-2.5">
 			<div className="flex items-center gap-2.5">
 					<div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Package className="h-4 w-4" /></div>
@@ -243,20 +248,20 @@ function ProductDetailModal({
         initial={{ opacity: 0, scale: 0.96, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
-        className="bg-card rounded-xl border border-border max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+	        className="flex max-h-[90vh] w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-	        <div className="border-b border-border p-3 sm:p-4" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-start gap-3">
+	        <div className="relative border-b border-border p-3 pr-12 sm:p-4 sm:pr-14" style={{ background: `linear-gradient(135deg, ${p.color}15, ${p.color}05)` }}>
+	          <div className="flex items-start justify-between gap-3">
+	            <div className="flex min-w-0 items-start gap-3">
 	              <div
 	                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-2xl sm:h-12 sm:w-12"
                 style={{ backgroundColor: `${p.color}25` }}
               >
                 {p.icon}
               </div>
-              <div>
+	              <div className="min-w-0">
                 <div className="flex items-center gap-1.5 mb-1 flex-wrap">
                   {p.tags.map((t) => (
                     <Badge key={t} variant="outline" className={`text-[9px] py-0 ${tagColors[t]}`}>
@@ -264,13 +269,13 @@ function ProductDetailModal({
                     </Badge>
                   ))}
                 </div>
-	                <h2 className="text-base font-bold leading-tight sm:text-xl">{p.fullName}</h2>
-                <p className="text-xs text-muted-foreground mt-0.5">{p.tagline}</p>
-              </div>
-            </div>
-            <Button variant="ghost" size="icon" onClick={onClose} className="flex-shrink-0 h-8 w-8">
-              <X className="h-4 w-4" />
-            </Button>
+	                <h2 className="break-words text-base font-bold leading-tight [overflow-wrap:anywhere] sm:text-xl">{p.fullName}</h2>
+	                <p className="mt-0.5 break-words text-xs text-muted-foreground [overflow-wrap:anywhere]">{p.tagline}</p>
+	              </div>
+	            </div>
+	            <Button aria-label="Close product details" title="Close" variant="ghost" size="icon" onClick={onClose} className="absolute right-2 top-2 h-9 w-9 shrink-0 rounded-full border border-border bg-card/90 shadow-sm sm:right-3 sm:top-3">
+	              <X className="h-4 w-4" />
+	            </Button>
           </div>
         </div>
 
@@ -297,7 +302,7 @@ function ProductDetailModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto dak-scroll p-5">
+	        <div className="dak-scroll min-w-0 flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-5">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -313,7 +318,7 @@ function ProductDetailModal({
                       <strong>Official quote required.</strong> Premium, maturity and bonus benefits depend on the selected policy, entry age, sum assured, term and underwriting. Use the official PLI/RPLI quote path before relying on any benefit amount.
                     </div>
                   )}
-                  <p className="text-sm leading-relaxed">{p.overview}</p>
+	                  <p className="break-words text-sm leading-relaxed [overflow-wrap:anywhere]">{p.overview}</p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">
                     <Stat label="Risk Level" value={p.riskLevel} icon={Shield} />
                     <Stat label="Tax Benefit" value={p.taxBenefit ? "80C eligible" : "No"} icon={Award} />

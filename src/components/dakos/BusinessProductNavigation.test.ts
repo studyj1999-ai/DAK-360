@@ -6,7 +6,7 @@ const citizenSource = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta
 const productHubSource = readFileSync(new URL("./ProductsServicesHub.tsx", import.meta.url), "utf8");
 
 describe("Business product navigation", () => {
-	it("keeps savings, insurance and articles as distinct canonical product groups", () => {
+	it("keeps savings, postal insurance and articles as distinct Business journeys", () => {
 		expect(businessSource.indexOf('{ id: "advisory", label: "Customer Advisor"')).toBeLessThan(
 			businessSource.indexOf('{ id: "savings", label: "Savings Schemes"'),
 		);
@@ -14,7 +14,8 @@ describe("Business product navigation", () => {
 		expect(productHubSource).toContain('insurance: ["PLI", "RPLI"]');
 		expect(productHubSource).toContain('articles: ["IPPB", "Postal Services"]');
 		expect(businessSource).toContain('<ProductsServicesHub scope="savings" />');
-		expect(businessSource).toContain('<ProductsServicesHub scope="insurance" />');
+		expect(businessSource).toContain('<PostalInsuranceIntelligence />');
+		expect(businessSource).not.toContain('<ProductsServicesHub scope="insurance" />');
 		expect(businessSource).toContain('<BookingRateFinder />');
 	});
 

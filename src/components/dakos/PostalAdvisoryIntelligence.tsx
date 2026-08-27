@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   User,
@@ -18,9 +18,8 @@ import {
   ShieldCheck,
   Target,
   PiggyBank,
-  Heart,
-  ChevronRight,
-  ExternalLink,
+	  ChevronDown,
+	  ChevronRight,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -32,14 +31,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
 import { products, computeProjection } from "@/data/productsData";
-
-const PLI_QUOTE_URL = "https://pli.indiapost.gov.in/CustomerPortal/loadQuotePage.action";
-const PLI_INFO_URL = "https://www.indiapost.gov.in/insurance-services/pli";
-const RPLI_INFO_URL = "https://www.indiapost.gov.in/insurance-services/rpli";
-const PLI_EMPLOYMENT_GROUPS = [
-  "Central / State Government", "Defence or Para-military", "PSU, Bank or Educational Institution",
-  "Local Body", "Specified professional", "Employee of NSE/BSE-listed company", "Other / confirm officially",
-] as const;
+import { buildAdvisorSchemeComparisons } from "@/lib/advisorSchemeComparison";
 
 // ============================================================================
 // TYPES
@@ -484,20 +476,31 @@ export default function PostalAdvisoryIntelligence() {
   const [investmentMode, setInvestmentMode] = useState<"monthly" | "lumpsum">("monthly");
   const [hasGirlChild, setHasGirlChild] = useState(false);
   const [girlChildAge, setGirlChildAge] = useState<string>("");
-  const [insuranceRoute, setInsuranceRoute] = useState<"PLI" | "RPLI" | null>(null);
-  const [pliEmployment, setPliEmployment] = useState<string>("");
-  const [ruralResident, setRuralResident] = useState(false);
-
   const [result, setResult] = useState<AdvisoryResult | null>(null);
   const [loadingAI, setLoadingAI] = useState(false);
-  const [aiPitch, setAiPitch] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+	  const [aiPitch, setAiPitch] = useState<string | null>(null);
+	  const [copied, setCopied] = useState(false);
+	  const [comparisonOpen, setComparisonOpen] = useState(false);
+	  const [selectedComparisonCodes, setSelectedComparisonCodes] = useState<string[]>([]);
 
   const age = useMemo(() => calculateAge(dob), [dob]);
   const investmentAmount = parseInt(investmentAmountStr) || 0;
-  const pliEmploymentMatches = pliEmployment !== "" && pliEmployment !== "Other / confirm officially";
+	  const canGenerate = age >= 18 && investmentAmount >= 100;
+	  const comparisonRows = useMemo(() => buildAdvisorSchemeComparisons({
+		age,
+		amount: investmentAmount,
+		mode: investmentMode,
+		hasGirlChild,
+		girlChildAge: parseInt(girlChildAge) || 0,
+	  }), [age, investmentAmount, investmentMode, hasGirlChild, girlChildAge]);
+	  const selectedComparisonRows = comparisonRows.filter((row) => selectedComparisonCodes.includes(row.code));
 
-  const canGenerate = age >= 18 && investmentAmount >= 100;
+	  useEffect(() => {
+		setSelectedComparisonCodes((current) => {
+			const available = current.filter((code) => comparisonRows.some((row) => row.code === code));
+			return available.length > 0 ? available : comparisonRows.slice(0, Math.min(3, comparisonRows.length)).map((row) => row.code);
+		});
+	  }, [comparisonRows]);
 
   const generateAdvice = async () => {
     if (!canGenerate) return;
@@ -563,8 +566,10 @@ export default function PostalAdvisoryIntelligence() {
     setInvestmentAmountStr("");
     setHasGirlChild(false);
     setGirlChildAge("");
-    setResult(null);
-    setAiPitch(null);
+	    setResult(null);
+	    setAiPitch(null);
+		setComparisonOpen(false);
+		setSelectedComparisonCodes([]);
   };
 
   const copyPitch = () => {
@@ -687,53 +692,30 @@ export default function PostalAdvisoryIntelligence() {
 	          )}
 	        </div>
 
-	        <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50/50 p-3 dark:border-rose-900 dark:bg-rose-950/20">
-	          <div className="flex flex-wrap items-start justify-between gap-2">
-	            <div>
-	              <div className="flex items-center gap-1.5 text-xs font-bold"><Heart className="h-3.5 w-3.5 text-rose-600" />Postal Insurance preliminary check</div>
-	              <p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">Check the possible PLI or RPLI route separately. This is not an official premium, maturity or final underwriting decision.</p>
-	            </div>
-	            <Badge variant="outline" className="text-[9px]">PLI / RPLI</Badge>
-	          </div>
-	          <div className="mt-2 grid grid-cols-2 gap-1.5 sm:max-w-sm">
-	            <Button type="button" variant={insuranceRoute === "PLI" ? "default" : "outline"} size="sm" className="h-8 text-xs" onClick={() => setInsuranceRoute("PLI")}>Check PLI</Button>
-	            <Button type="button" variant={insuranceRoute === "RPLI" ? "default" : "outline"} size="sm" className="h-8 text-xs" onClick={() => setInsuranceRoute("RPLI")}>Check RPLI</Button>
-	          </div>
-	          {insuranceRoute === "PLI" && (
-	            <div className="mt-2">
-	              <Label className="text-[11px]">Employment category</Label>
-	              <select value={pliEmployment} onChange={(event) => setPliEmployment(event.target.value)} className="mt-1 h-9 w-full rounded-md border border-input bg-background px-2 text-xs sm:max-w-md">
-	                <option value="">Select employment category</option>
-	                {PLI_EMPLOYMENT_GROUPS.map((group) => <option key={group} value={group}>{group}</option>)}
-	              </select>
-	            </div>
-	          )}
-	          {insuranceRoute === "RPLI" && (
-	            <label className="mt-2 flex items-start gap-2 text-[11px]">
-	              <input type="checkbox" checked={ruralResident} onChange={(event) => setRuralResident(event.target.checked)} className="mt-0.5 h-3.5 w-3.5" />
-	              <span>I confirm this is a preliminary check for a rural resident.</span>
-	            </label>
-	          )}
-	          {insuranceRoute && (
-	            <div className="mt-2 rounded-md border border-border bg-card p-2 text-[10px] leading-4">
-	              <strong>{insuranceRoute === "PLI" ? "PLI route" : "RPLI route"}:</strong>{" "}
-	              {!dob ? "Enter DOB to keep the customer profile complete. " : `Recorded profile age: ${age}. `}
-	              {insuranceRoute === "PLI"
-	                ? pliEmploymentMatches
-	                  ? "The selected employment group is described on India Post’s PLI page. Confirm policy-specific entry conditions, premium, benefit and underwriting through the official quote."
-	                  : "Select an employment category to compare it with India Post’s described PLI groups; final eligibility must be confirmed officially."
-	                : ruralResident
-	                  ? "RPLI is described by India Post as insurance cover for rural people. Confirm policy-specific entry conditions, premium, benefit and underwriting officially."
-	                  : "RPLI is described for rural people; record the rural-resident declaration before continuing."}
-	              <div className="mt-1.5 flex flex-wrap gap-2">
-	                <a href={insuranceRoute === "PLI" ? PLI_QUOTE_URL : RPLI_INFO_URL} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">{insuranceRoute === "PLI" ? "Open official PLI quote" : "Open official RPLI information"} <ExternalLink className="inline h-3 w-3" /></a>
-	                {insuranceRoute === "PLI" && <a href={PLI_INFO_URL} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">PLI eligibility groups <ExternalLink className="inline h-3 w-3" /></a>}
-	              </div>
-	            </div>
-	          )}
-	        </div>
+				<div className="mt-3 border-t border-border pt-2">
+					<button type="button" onClick={() => setComparisonOpen((open) => !open)} className="flex w-full items-center justify-between rounded-md px-1 py-1.5 text-left hover:bg-muted/40">
+						<span><span className="text-[11px] font-bold text-primary">Best schemes comparison</span><span className="ml-1.5 text-[9px] text-muted-foreground">Select schemes; view the entered amount side by side.</span></span><ChevronDown className={`h-3.5 w-3.5 text-muted-foreground transition-transform ${comparisonOpen ? "rotate-180" : ""}`} />
+					</button>
+					{comparisonOpen && (
+						<div className="mt-2 rounded-lg border border-primary/20 bg-primary/[0.025] p-2.5">
+							{comparisonRows.length === 0 ? <p className="text-[10px] leading-4 text-muted-foreground">Enter a valid adult DOB and amount first. The available small boxes will then reflect the selected monthly or one-time contribution mode.</p> : <>
+								<div className="flex flex-wrap items-center justify-between gap-1.5"><p className="text-[10px] font-bold">Choose schemes to compare</p><Badge variant="outline" className="text-[9px] py-0">Q2 FY 2026–27 current rate layer</Badge></div>
+								<div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">{comparisonRows.map((row) => { const checked = selectedComparisonCodes.includes(row.code); return <button type="button" key={row.code} onClick={() => setSelectedComparisonCodes((current) => checked ? current.filter((code) => code !== row.code) : [...current, row.code])} className={`flex items-center gap-1.5 rounded-md border p-1.5 text-left transition-colors ${checked ? "border-primary bg-primary/10 text-primary" : "border-border bg-card hover:border-primary/40"}`}><span className={`grid h-3.5 w-3.5 place-items-center rounded border ${checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/50"}`}>{checked && <CheckCheck className="h-2.5 w-2.5" />}</span><span className="min-w-0"><span className="block truncate text-[10px] font-bold">{row.code}</span><span className="block truncate text-[8px] text-muted-foreground">{row.name}</span></span></button>; })}</div>
+								{selectedComparisonRows.length > 0 && <div className="mt-2.5 overflow-x-auto rounded-md border border-border dak-scroll"><div className="min-w-[760px]"><div className="border-b border-border bg-muted/40 px-2.5 py-2"><span className="text-[10px] font-bold">Comparison for {investmentMode === "monthly" ? "monthly contribution" : "one-time amount"}: ₹{investmentAmount.toLocaleString("en-IN")}</span><span className="ml-2 text-[9px] text-muted-foreground">Scroll left to right to view selected schemes.</span></div><table className="w-full border-collapse text-left"><thead><tr><th className="sticky left-0 z-10 w-36 border-b border-r border-border bg-card px-2.5 py-2 text-[9px] uppercase text-muted-foreground">Comparison</th>{selectedComparisonRows.map((row) => <th key={row.code} className="min-w-36 border-b border-border px-2.5 py-2 text-[10px] font-bold">{row.code}<span className="mt-0.5 block text-[8px] font-normal text-muted-foreground">{row.name}</span></th>)}</tr></thead><tbody>{[
+									["Entered amount", (row: typeof selectedComparisonRows[number]) => row.amountBasis],
+									["Current rate", (row: typeof selectedComparisonRows[number]) => row.currentRate],
+									["Term", (row: typeof selectedComparisonRows[number]) => row.term],
+									["Result", (row: typeof selectedComparisonRows[number]) => `${row.resultLabel}: ₹${row.resultValue.toLocaleString("en-IN")}`],
+									["Periodic payout", (row: typeof selectedComparisonRows[number]) => row.periodicPayout > 0 ? `₹${row.periodicPayout.toLocaleString("en-IN")}` : "Not a periodic-payout projection"],
+									["Eligibility note", (row: typeof selectedComparisonRows[number]) => row.eligibilityNote],
+								].map(([label, value]) => <tr key={label as string}><th className="sticky left-0 z-10 border-b border-r border-border bg-card px-2.5 py-2 align-top text-[9px] font-semibold text-muted-foreground">{label as string}</th>{selectedComparisonRows.map((row) => <td key={row.code} className="border-b border-border px-2.5 py-2 align-top text-[10px] leading-4">{(value as (item: typeof row) => string)(row)}</td>)}</tr>)}</tbody></table></div></div>}
+								<p className="mt-2 text-[8px] leading-3 text-muted-foreground">Comparison uses the shared current small-savings rate layer and the existing canonical calculator. It is an illustrative comparison, not an account-opening, tax, maturity or closure guarantee. PLI/RPLI are intentionally excluded and remain in Postal Insurance Intelligence.</p>
+							</>}
+						</div>
+					)}
+				</div>
 
-	        <div className="flex gap-2 mt-4">
+		        <div className="flex gap-2 mt-4">
           <Button
             className="flex-1"
             size="lg"

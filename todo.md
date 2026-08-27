@@ -47,6 +47,21 @@
 - [x] Audit and correct Financial Intelligence scheme-output errors, including zero-value artifacts and incorrect monthly-income handling.
 - [x] Add a clear PLI/RPLI eligibility and official-quote entry to the Customer Advisor journey without creating unsupported premium or maturity calculations.
 - [x] Design and implement a source-backed Postal Booking Rate Finder with compact article/service cards, weight input, destination PIN or place input, and verified current tariff boundaries.
+- [x] Keep PLI/RPLI as a separate Postal Insurance Intelligence journey in Business; do not merge either policy into Savings Schemes.
+- [x] Build separate PLI and RPLI information sections with official policy, eligibility, servicing, death-claim and surrender / premature-closure paths.
+- [x] Add case-input claim and surrender guides that collect relevant dates and policy details but do not calculate or promise payable amounts without the policy schedule and official case assessment.
+- [x] Add a policy-detail journey for PLI/RPLI that captures policy type, sum assured, premium amount, policy start date, paid-up duration and claim / surrender event date before showing a case summary.
+- [x] Show a maturity, death-claim or surrender payable amount only when the policy schedule and a current official rule establish every required input; otherwise provide a source-bound document checklist and official assessment handoff.
+- [x] Keep Savings Scheme Intelligence separate from PLI/RPLI Insurance Intelligence, with each scheme/policy family owning its own maturity, closure, loan and claim routes.
+- [x] For PLI/RPLI, support the requested policy-type, sum-assured, premium, start-date, paid-up-duration and event-date inputs across maturity, premature-surrender, loan and death-claim journeys.
+- [ ] For savings schemes, expose only verified scheme-specific maturity, premature-closure and loan guidance/calculation paths; do not combine them with policy-insurance calculations.
+- [x] Add a Customer Advisor Scheme Comparison option with compact multi-select scheme boxes, using the entered customer amount and only current canonical savings data.
+- [x] Render selected savings schemes in a horizontal scrollable comparison view showing the calculation basis, current rate, term, eligibility note and entered-amount result; exclude PLI/RPLI from this comparison.
+- [x] Place the compact “Best schemes comparison” expander directly after the Customer Advisor amount form and before the existing Best suitable scheme detail; show the entered amount in the expanded comparison heading.
+- [x] Fix mobile horizontal overflow and text clipping in legacy PLI/RPLI detail and death-claim panels shown in Business.
+- [x] Add a visible, reachable close control to opened product/claim detail panels on mobile and prevent the panel from rendering wider than the viewport.
+- [x] Restore clear Back navigation wherever calculator or detail screens currently leave the user without an in-app return path.
+- [ ] Resolve the Vercel production deployment mismatch: GitHub main is at `333f981`, but the public Business Articles screen is still serving the previous product-hub experience.
 - [x] Re-verify live Savings Schemes and Postal Insurance card density, readability, current labels and selected-card behaviour; report observed results.
 - [x] Reorder the Business feature menu so Customer Advisor is the first option while preserving the existing product, Claims and Financial Intelligence routes.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
