@@ -8,7 +8,7 @@ describe("Claim Insurance handoff", () => {
 
     expect(claims).toContain('product.code !== "PLI" && product.code !== "RPLI"');
     expect(claims).toContain('Open Postal Insurance');
-    expect(claims).toContain('Savings-account and certificate claim preparation');
+		expect(claims).toContain('Savings-account and certificate document preparation');
     expect(business).toContain('<ClaimIntelligence onOpenInsurance={() => setFeature("insurance")} />');
   });
 });

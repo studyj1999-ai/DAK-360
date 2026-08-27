@@ -15,10 +15,10 @@ describe("Business mobile containment", () => {
     expect(products).toContain('min-w-0 flex-1 overflow-x-hidden overflow-y-auto');
   });
 
-  it("prevents the claim description and timeline label from creating page-level overflow", () => {
-    expect(claims).toContain('min-w-0 max-w-full space-y-4 overflow-x-hidden');
-    expect(claims).toContain('max-w-full whitespace-normal break-words');
-    expect(claims).toContain('Details complete for official review');
-    expect(claims).not.toContain('ELIGIBLE — Proceed with claim');
-  });
+	it("prevents the preparation-review screen from creating page-level overflow", () => {
+		expect(claims).toContain('min-w-0 max-w-full space-y-4 overflow-x-hidden');
+		expect(claims).toContain('min-w-0 rounded-lg border-2 p-2 text-center');
+		expect(claims).toContain('Details recorded for official review');
+		expect(claims).not.toContain('ELIGIBLE — Proceed with claim');
+	});
 });

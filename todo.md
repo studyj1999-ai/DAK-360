@@ -65,6 +65,7 @@
 - [x] Audit remaining Business entry points for exposed legacy small-savings or PLI/RPLI detail content, then redirect or replace them with canonical source-aware journeys.
 - [x] Replace Customer Advisor’s legacy hard-coded scheme rates, benefit claims, tax estimates and duplicated projection math with the canonical current-rate comparison and calculator handoff.
 - [x] Remove duplicate PLI/RPLI claim records from generic Claim Intelligence and hand insurance-specific claim cases to Postal Insurance Intelligence instead.
+- [x] Replace generic Claim Intelligence’s unsupported live-eligibility verdicts, payment timelines and stale procedure claims with source-bounded preparation guidance and official-service handoffs.
 - [ ] Resolve the Vercel production deployment mismatch: GitHub main is at `333f981`, but the public Business Articles screen is still serving the previous product-hub experience.
 - [x] Re-verify live Savings Schemes and Postal Insurance card density, readability, current labels and selected-card behaviour; report observed results.
 - [x] Reorder the Business feature menu so Customer Advisor is the first option while preserving the existing product, Claims and Financial Intelligence routes.
