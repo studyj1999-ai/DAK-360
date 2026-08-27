@@ -4,10 +4,16 @@
 
 - Live URL checked: `https://dak-360.vercel.app`.
 - The DAK 360 dashboard loaded successfully.
-- Opening Academy showed the fallback state: **“Academy data is unavailable. signal is aborted without reason.”**
-- The requested Paper II reader layout cannot be visually verified until the live Academy request is repaired.
+- The first Academy attempt showed the fallback state: **“Academy data is unavailable. signal is aborted without reason.”**
+- After the 20-second cold-start-safe timeout release, the Academy exam list loaded successfully from the live Go backend.
 
-## Next diagnostic focus
+## Observed live result
 
-- Inspect the Vercel rewrite response and the Academy frontend request path.
-- Compare direct Render Academy API access with the Vercel-proxied Academy request.
+- The Academy entry now reaches the live active MTS / Postman / Mail Guard exam card without an unavailable-data state.
+- The live Paper II route reaches all three source-backed topics: Delivery and Customer-Facing Postal Operations, Head Postman and Postman Operations, and RMS and Mail Guard Operations.
+- The Delivery Paper II reader shows its source-bounded delivery visual map before a continuous official-source reader. Short source fields remain in context rather than becoming large isolated cards.
+- The live Business home exposes the requested Savings Schemes, Postal Insurance and Postal Articles & Booking groups. Claim Intelligence and Financial Intelligence remain available as separate unchanged entries.
+- The live Savings Schemes view renders a compact grid with all nine intended scheme cards and a concise horizontally scrollable filter row.
+- A stale legacy label remains on the SSY card: it says `Q3 FY26` although the current shared rate layer is for Q2 FY 2026–27. This must be corrected before treating the view as fully verified.
+- The Postal Insurance view renders exactly the two separated PLI and RPLI cards with a compact filter row and no Savings Scheme cards mixed into the insurance group.
+- The live insurance view explicitly identifies the official-quote and policy-claim-guidance boundary in its heading.

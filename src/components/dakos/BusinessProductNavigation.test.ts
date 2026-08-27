@@ -7,6 +7,9 @@ const productHubSource = readFileSync(new URL("./ProductsServicesHub.tsx", impor
 
 describe("Business product navigation", () => {
 	it("keeps savings, insurance and articles as distinct canonical product groups", () => {
+		expect(businessSource.indexOf('{ id: "advisory", label: "Customer Advisor"')).toBeLessThan(
+			businessSource.indexOf('{ id: "savings", label: "Savings Schemes"'),
+		);
 		expect(productHubSource).toContain('savings: ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF"]');
 		expect(productHubSource).toContain('insurance: ["PLI", "RPLI"]');
 		expect(productHubSource).toContain('articles: ["IPPB", "Postal Services"]');

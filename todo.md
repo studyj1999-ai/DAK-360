@@ -40,8 +40,10 @@
 - [x] Remove the Citizen Savings Schemes card and make Savings Schemes the dedicated Business section with per-scheme eligibility, documents, calculator handoff and claim-guidance access.
 - [x] Build only Savings Schemes, Postal Insurance and Postal Articles & Booking in this Business pass; leave Claim Intelligence and Financial Intelligence unchanged, then compact Savings Scheme cards for readability.
 - [x] Diagnose the reported Vercel and Render deployment failures from actual build or runtime evidence, apply only the verified fix, and confirm both production paths before pushing.
-- [ ] Verify the live mobile Paper II reader and the Business Savings Schemes and Postal Insurance card layouts, then report only observed findings.
-- [ ] Diagnose and repair the live Academy backend-load failure shown during Paper II verification, then re-check the deployed Paper II reader.
+- [x] Verify the live mobile Paper II reader and the Business Savings Schemes and Postal Insurance card layouts, then report only observed findings.
+- [x] Diagnose and repair the live Academy backend-load failure shown during Paper II verification, then re-check the deployed Paper II reader.
+- [ ] Replace the stale SSY `Q3 FY26` legacy label in the live Savings Schemes card with the verified Q2 FY 2026–27 source period.
+- [x] Reorder the Business feature menu so Customer Advisor is the first option while preserving the existing product, Claims and Financial Intelligence routes.
 - [x] Inventory every tracked PDF, document, and frontend data module, including all consuming routes and components.
 - [x] Add an additive PostgreSQL schema for source documents, source-traceable text sections, structured records, and migration provenance in `backend-go`.
 - [x] Create an idempotent Go importer that converts all active frontend knowledge data into backend text records without deleting source files.
