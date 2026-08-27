@@ -20,6 +20,6 @@ describe("Dashboard/Home hierarchy", () => {
     const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
 
     expect(dashboard).toContain("full workspace list remains in the sidebar");
-    expect(dashboard).toContain("Academy, Office, Business, Citizen, Calculators, DAK AI and Settings");
+    expect(dashboard).toContain("Academy, Business, Citizen, Calculators, DAK AI and Settings");
   });
 });

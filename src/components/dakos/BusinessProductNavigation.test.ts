@@ -13,7 +13,7 @@ describe("Business product navigation", () => {
 		expect(productHubSource).toContain('savings: ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF"]');
 		expect(productHubSource).toContain('insurance: ["PLI", "RPLI"]');
 		expect(productHubSource).toContain('articles: ["IPPB", "Postal Services"]');
-			expect(businessSource).toContain('<SavingsSchemeIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
+			expect(businessSource).toContain('<ProductsServicesHub scope="savings" />');
 		expect(businessSource).toContain('<PostalInsuranceIntelligence />');
 		expect(businessSource).not.toContain('<ProductsServicesHub scope="insurance" />');
 		expect(businessSource).toContain('<BookingRateFinder />');
@@ -26,8 +26,9 @@ describe("Business product navigation", () => {
 		expect(productHubSource).toContain('label: "Claim Guidance"');
 	});
 
-	it("retains the existing Claims and Financial Intelligence feature screens", () => {
+	it("retains the restored Claims and Financial Intelligence feature screens", () => {
 		expect(businessSource).toContain('<FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
+		expect(businessSource).toContain('id: "financial"');
 		expect(businessSource).toContain('<ClaimIntelligence onOpenInsurance={() => setFeature("insurance")} />');
 	});
 });

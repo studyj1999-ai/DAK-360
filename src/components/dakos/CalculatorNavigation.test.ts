@@ -18,7 +18,6 @@ describe("Calculator navigation", () => {
 	  it("exposes the existing Calculator workspace globally and keeps duplicate calculator redirects out of Business product sections", () => {
     const page = readFileSync(new URL("../../app/page.tsx", import.meta.url), "utf8");
     const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
-    const office = readFileSync(new URL("./OfficeWorkspace.tsx", import.meta.url), "utf8");
     const business = readFileSync(new URL("./BusinessWorkspace.tsx", import.meta.url), "utf8");
 
     expect(page).toContain('{ id: "calculators", label: "Calculators", icon: Calculator');
@@ -26,7 +25,6 @@ describe("Calculator navigation", () => {
     expect(dashboard).toContain('title: "Postal Calculators"');
     expect(dashboard).toContain('onNavigate(action.section)');
     expect(dashboard).not.toContain('{ label: "Calculators", description: "Maturity & premium calculators"');
-    expect(office).not.toContain("Office Tools & Calculators");
     expect(business).not.toContain('label: "Calculators"');
     expect(business).toContain('<FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
     expect(business).not.toContain('<ProductsServicesHub scope="articles" />');

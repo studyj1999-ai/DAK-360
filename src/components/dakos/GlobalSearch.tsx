@@ -107,7 +107,7 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
             title: r.text.slice(0, 80) + "...",
             description: r.text.slice(80, 200) + "...",
             source: `Knowledge · ${r.category}/${r.filename}`,
-            action: () => { onNavigate("office"); onClose(); },
+            action: () => { onNavigate("business"); onClose(); },
           });
         });
       }

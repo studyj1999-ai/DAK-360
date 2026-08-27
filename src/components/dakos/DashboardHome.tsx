@@ -15,9 +15,9 @@ import { roleProfiles, type UserRole } from "@/data/dakOSData";
 type SectionId =
   | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
   | "circulars" | "analytics" | "calculators" | "graph"
-  | "products" | "financial" | "advisory" | "claims"
+  | "products" | "advisory" | "claims"
   | "calendar" | "settings" | "github" | "admin"
-  | "academy" | "office" | "business" | "citizen" | "developer"
+  | "academy" | "business" | "citizen" | "developer"
   | "calculus" | "boutique";
 
 interface Props {
@@ -146,7 +146,7 @@ export default function DashboardHome({ role, onNavigate }: Props) {
         </section>
 
         <p className="text-center text-[11px] text-muted-foreground">
-          Academy, Office, Business, Citizen, Calculators, DAK AI and Settings are always available from the sidebar.
+          Academy, Business, Citizen, Calculators, DAK AI and Settings are always available from the sidebar.
         </p>
       </div>
     </main>

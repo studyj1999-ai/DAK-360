@@ -7,7 +7,6 @@ import {
   Bot,
   Search,
   GraduationCap,
-  Briefcase,
   Users,
   Globe,
   Settings,
@@ -44,7 +43,6 @@ import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
 import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
-import OfficeWorkspace from "@/components/dakos/OfficeWorkspace";
 import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
@@ -59,7 +57,7 @@ export type SectionId =
   | "products" | "financial" | "advisory" | "claims"
   | "calendar"
   | "settings" | "github" | "admin"
-  | "academy" | "office" | "business" | "citizen" | "developer"
+  | "academy" | "business" | "citizen" | "developer"
   | "calculus" | "boutique" | "landing";
 
 interface NavItem {
@@ -70,14 +68,13 @@ interface NavItem {
 }
 
 // V2 Sidebar — Mode-driven architecture
-// Dashboard → Academy → Office → Business → Citizen → DAK AI → Settings
-// ALL 5 modes visible to ALL roles (per V2 spec — modes are universal)
+// Dashboard → Academy → Business → Citizen → Calculators → DAK AI → Settings
+// All retained modes are visible to every role.
 // Push to GitHub + Developer Console moved under Settings (Admin Login)
 const ALL_ROLES: UserRole[] = ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"];
 const NAV_ITEMS: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ALL_ROLES },
   { id: "academy", label: "Academy", icon: GraduationCap, roles: ALL_ROLES },
-  { id: "office", label: "Office", icon: Briefcase, roles: ALL_ROLES },
   { id: "business", label: "Business", icon: Users, roles: ALL_ROLES },
   { id: "citizen", label: "Citizen", icon: Globe, roles: ALL_ROLES },
   { id: "calculators", label: "Calculators", icon: Calculator, roles: ALL_ROLES },
@@ -339,8 +336,7 @@ export default function Home() {
                 />
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
-				{activeSection === "office" && <OfficeWorkspace role={role} onXpEarn={addXp} />}
-	              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
+		              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
 	              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => { setBusinessInitialFeature("articles"); navigateTo("business"); }} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
@@ -348,7 +344,7 @@ export default function Home() {
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
               {activeSection === "analytics" && <AnalyticsEngine role={role} />}
               {activeSection === "calculators" && <CalculatorsHub />}
-			  {activeSection === "products" && <SavingsSchemeIntelligence onOpenCalculators={() => navigateTo("calculators")} />}
+				  {activeSection === "products" && <SavingsSchemeIntelligence onOpenCalculators={() => navigateTo("calculators")} />}
               {activeSection === "financial" && <FinancialIntelligence />}
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}

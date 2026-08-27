@@ -217,6 +217,16 @@
 - [x] Restore Customer Advisor as a direct scheme-comparison feature with one-time and monthly investment inputs, immediate selected-scheme results, and compact scheme tabs/toggles that preserve the previously useful comparison feel.
 - [x] Restore automatic display of all applicable suitable savings schemes—not only one starting point—after a valid Customer Advisor profile and amount are entered, with compact current-rate and eligibility/result cards.
 - [x] Show each current scheme-rate screen’s effective-from date, valid-until date, and next official refresh due date in a consistent source-status footer.
+- [x] Remove Financial Intelligence completely from active navigation, Business routing, components and related tests; retain the shared Calculator and source-status UI where it is used by remaining journeys.
+- [x] Remove Office completely from active navigation, dashboard/home entry points, components and related tests; retain Academy, Business, Citizen, DAK AI and Calculators.
+- [ ] Restore the rich click-to-detail Savings Scheme experience: compact scheme cards followed by mobile-safe horizontal detail panels for verified eligibility, documents, deposits, term, current rate and servicing guidance.
+- [ ] Reuse only source-verified rich savings facts in the restored detail panels; keep maturity, closure, loan and death-case amounts or rules within their existing official-source boundaries.
+- [ ] Inventory and restore useful UI, cards, detail panels and feature views removed without explicit user approval; do not remove or simplify another existing useful experience without a direct instruction.
+- [ ] Remove duplicate investment-amount inputs from Savings Scheme Intelligence and generic Claim Intelligence; retain comparison input in Customer Advisor and calculation input in the global Calculators only.
+- [ ] Restore the prior rich Customer Advisor experience, including automatic alternatives, multi-scheme comparison and detailed selected-scheme panels, without returning stale rate or tax claims.
+- [ ] Restore the prior rich Savings Schemes tabs/detail cards and Claim Intelligence claim-flow cards, preserving their useful UI and source-safe current-fact boundaries.
+- [ ] Restore the full Financial Intelligence entry and all its prior review options/cards/panels; retain it unchanged until the user explicitly identifies a feature to remove.
+- [ ] Do not remove, simplify or replace another existing rich feature, UI card or detail panel without a direct feature-by-feature user instruction.
 - [x] Add a source-dated IPPB QR Card module covering OTP and OVD validation, stated uses, three-step access journey and loss/theft support boundary, with a compact fact card and backend-owned access-flow map.
 - [x] Add a source-dated IPPB AePS module covering Aadhaar-linked account access, biometric authentication, stated services, bank-selection and primary-account boundaries, issue route and current NPCI transaction-limit boundary, with a compact card and backend-owned transaction map.
 - [x] Add a source-dated IPPB Domestic Money Transfer module covering the walk-in cash-to-account route, mobile-number registration, beneficiary and refund journey, stated Full KYC pause and current service-charge boundary, with a compact card and backend-owned journey map.

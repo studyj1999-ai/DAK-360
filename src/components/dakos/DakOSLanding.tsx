@@ -10,7 +10,6 @@ import {
   Check,
   Wind,
   GraduationCap,
-  Briefcase,
   Users,
   Globe,
   Bot,
@@ -28,7 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 /* ─────────────────────────────────────────────────────────────────────
- * Five modes — the heart of DAK 360
+ * Retained public modes — the heart of DAK 360
  * ───────────────────────────────────────────────────────────────────── */
 
 type Mode = {
@@ -53,17 +52,6 @@ const MODES: Mode[] = [
     quote: "Learn like the exam is tomorrow.",
     icon: GraduationCap,
     accent: "from-red-500 to-orange-500",
-  },
-  {
-    id: "office",
-    name: "Office",
-    hindi: "कार्यालय",
-	  tagline: "Work & Operations",
-	  description:
-	    "A focused postal-work workspace being rebuilt around clear operational journeys, source status, and backend-owned records rather than unsupported rule or document claims.",
-    quote: "Run the counter with calm.",
-    icon: Briefcase,
-    accent: "from-orange-500 to-amber-500",
   },
   {
     id: "business",
@@ -145,7 +133,7 @@ const ROLES: Role[] = [
     initial: "EM",
     accent: "from-orange-500 to-amber-500",
 	    quote: "Use the workspace only where the source, status, and date are visible; historic manuals must not be mistaken for current operational instructions.",
-	    bio: "Office workflows are being rebuilt around accurate, source-governed records.",
+	    bio: "Use Academy, Business and Calculators for the retained source-governed journeys.",
   },
   {
     id: "trainer",
@@ -437,7 +425,7 @@ function BreathHero({ onEnter }: { onEnter: () => void }) {
             className="text-lg md:text-xl leading-relaxed mb-8 max-w-md text-muted-foreground"
             style={{ lineHeight: 1.6 }}
           >
-            One intelligent postal knowledge platform for India Post — Academy, Office, Business, Citizen, and DAK AI
+            One intelligent postal knowledge platform for India Post — Academy, Business, Citizen, and DAK AI
             in one calm, considered interface. Built for the rigorous, the curious, and the exam-ready.
           </motion.p>
 
@@ -1045,7 +1033,7 @@ function EnterCTA({ onEnter }: { onEnter: () => void }) {
             Begin where you are.
           </h2>
           <p className="max-w-md mx-auto mb-8 text-base text-muted-foreground" style={{ lineHeight: 1.7 }}>
-            One click takes you to the dashboard. Pick a mode — Academy, Office, Business, Citizen — or
+            One click takes you to the dashboard. Pick a mode — Academy, Business, Citizen — or
             just ask DAK AI. No setup, no pressure. Just an exhale and a beginning.
           </p>
 

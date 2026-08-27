@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-	Users, Package, Sparkles, ShieldCheck,
-  ChevronRight, ArrowLeft,
+		Users, Package, Sparkles, ShieldCheck,
+	  ChevronRight, ArrowLeft,
 } from "lucide-react";
 import FinancialIntelligence from "./FinancialIntelligence";
 import ClaimIntelligence from "./ClaimIntelligence";
@@ -12,6 +12,7 @@ import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
 import BookingRateFinder from "./BookingRateFinder";
 import PostalInsuranceIntelligence from "./PostalInsuranceIntelligence";
 import SavingsSchemeIntelligence from "./SavingsSchemeIntelligence";
+import ProductsServicesHub from "./ProductsServicesHub";
 
 type Feature = "home" | "advisory" | "savings" | "insurance" | "articles" | "financial" | "claims";
 
@@ -21,9 +22,9 @@ const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gra
 	{ id: "advisory", label: "Customer Advisor", desc: "Enter DOB + amount for a preliminary scheme discussion", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
 	{ id: "savings", label: "Savings Schemes", desc: "SB, RD, TD, MIS, SCSS, NSC, KVP, PPF and SSA details in one place", icon: Package, gradient: "from-teal-500 to-cyan-500" },
 		{ id: "insurance", label: "Postal Insurance Intelligence", desc: "Separate PLI/RPLI policy, maturity, surrender, loan and death-claim case paths", icon: ShieldCheck, gradient: "from-rose-500 to-orange-500" },
-	{ id: "articles", label: "Postal Articles & Booking", desc: "Mail, parcel, business and banking services with booking details", icon: Package, gradient: "from-sky-500 to-indigo-500" },
+		{ id: "articles", label: "Postal Articles & Booking", desc: "Mail, parcel, business and banking services with booking details", icon: Package, gradient: "from-sky-500 to-indigo-500" },
 		{ id: "financial", label: "Financial Intelligence", desc: "Current small-savings rates, comparison and canonical calculator handoff", icon: Sparkles, gradient: "from-green-500 to-emerald-500" },
-	{ id: "claims", label: "Claims Intelligence", desc: "8 products x 15 claim procedures with eligibility checks", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
+		{ id: "claims", label: "Claims Intelligence", desc: "8 products x 15 claim procedures with eligibility checks", icon: ShieldCheck, gradient: "from-emerald-600 to-green-600" },
 ];
 
 export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialFeature }: Props) {
@@ -80,7 +81,7 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
       </div>
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-					{feature === "savings" && <SavingsSchemeIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
+					{feature === "savings" && <ProductsServicesHub scope="savings" />}
 					{feature === "insurance" && <PostalInsuranceIntelligence />}
 					{feature === "articles" && <BookingRateFinder />}
 					{feature === "advisory" && <PostalAdvisoryIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
