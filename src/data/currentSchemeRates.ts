@@ -15,6 +15,7 @@ export const CURRENT_SMALL_SAVINGS_SOURCE = {
   verifiedOn: "2026-08-26",
   effectiveFrom: "2026-07-01",
   effectiveTo: "2026-09-30",
+  nextPeriodStarts: "2026-10-01",
 } as const;
 
 const INDIA_POST_SAVINGS_URL = "https://www.indiapost.gov.in/banking-services/savings";

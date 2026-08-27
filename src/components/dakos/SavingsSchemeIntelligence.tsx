@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CURRENT_SCHEME_RATES, CURRENT_SMALL_SAVINGS_SOURCE, type CurrentSchemeRate } from "@/data/currentSchemeRates";
+import { CurrentRateStatus } from "./CurrentRateStatus";
 
 type SchemeCode = CurrentSchemeRate["code"];
 type ServiceJourney = "overview" | "maturity" | "closure" | "loan" | "death";
@@ -75,7 +76,7 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators }: Props) 
 
     {showSummary && <Summary journey={journey} selected={selected} rate={rate} openingDate={openingDate} actionDate={actionDate} amount={amount} onOpenCalculators={onOpenCalculators} />}
 
-    <Card className="border-dashed p-3"><p className="text-[10px] font-bold">Official source boundary</p><p className="mt-1 text-[10px] leading-4 text-muted-foreground">Rates use the Government of India Q2 FY 2026–27 rate layer. Closure, loan and withdrawal eligibility depend on the specific scheme rules and the official account record; the Government Savings Promotion General Rules do not set a universal formula. No entry is stored.</p><div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px]"><a href={CURRENT_SMALL_SAVINGS_SOURCE.notificationUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">Government rate notice</a><a href={INDIA_POST_SAVINGS_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">India Post savings service path</a><a href="https://dea.gov.in/files/budget_division_documents/GSPR.pdf" target="_blank" rel="noreferrer" className="text-primary hover:underline">General Rules</a></div></Card>
+    <Card className="border-dashed p-3"><p className="text-[10px] font-bold">Official source boundary</p><div className="mt-2"><CurrentRateStatus compact /></div><p className="mt-2 text-[10px] leading-4 text-muted-foreground">Closure, loan and withdrawal eligibility depend on the specific scheme rules and the official account record; the Government Savings Promotion General Rules do not set a universal formula. No entry is stored.</p><div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px]"><a href={CURRENT_SMALL_SAVINGS_SOURCE.notificationUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">Government rate notice</a><a href={INDIA_POST_SAVINGS_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">India Post savings service path</a><a href="https://dea.gov.in/files/budget_division_documents/GSPR.pdf" target="_blank" rel="noreferrer" className="text-primary hover:underline">General Rules</a></div></Card>
   </div>;
 }
 

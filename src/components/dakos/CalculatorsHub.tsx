@@ -19,7 +19,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { schemes, type SchemeConfig } from "@/data/dakOSData";
-import { CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate } from "@/data/currentSchemeRates";
+import { getCurrentSchemeRate } from "@/data/currentSchemeRates";
+import { CurrentRateStatus } from "./CurrentRateStatus";
 import {
   calculateAgeFromDob,
   calculatePostalProjection,
@@ -204,16 +205,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
               {taxBenefitEligible && <li><strong>✓ 80C tax benefit</strong> eligible</li>}
               <li>Tenure: <strong>{formatTenure(months)}</strong></li>
             </ul>
-            {currentRate && (
-              <a
-                href={currentRate.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 inline-block text-[10px] text-primary hover:underline"
-              >
-                Official rate source · valid through {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
-              </a>
-            )}
+            {currentRate && <div className="mt-2"><CurrentRateStatus compact /></div>}
           </div>
         </div>
 

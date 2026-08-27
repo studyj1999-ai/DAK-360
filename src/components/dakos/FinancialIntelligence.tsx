@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CURRENT_SCHEME_RATES, CURRENT_SMALL_SAVINGS_SOURCE, type CurrentSchemeRate } from "@/data/currentSchemeRates";
+import { CurrentRateStatus } from "./CurrentRateStatus";
 
 interface Props { onOpenCalculators?: () => void; }
 
@@ -58,5 +59,5 @@ function Tab({ active, icon: Icon, label, onClick }: { active: boolean; icon: ty
 }
 
 function SourceBoundary() {
-  return <Card className="border-blue-200 bg-blue-50/50 p-3 dark:border-blue-900 dark:bg-blue-950/20"><p className="text-[11px] leading-4 text-muted-foreground">Rates are verified for <strong>1 July–30 September 2026</strong>. Check the official notification before acting; rates and product terms can change.</p><a href={CURRENT_SMALL_SAVINGS_SOURCE.notificationUrl} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-medium text-primary hover:underline">Open Government rate notification <ExternalLink className="h-3 w-3" /></a></Card>;
+  return <Card className="border-blue-200 bg-blue-50/50 p-3 dark:border-blue-900 dark:bg-blue-950/20"><CurrentRateStatus compact /><p className="mt-2 text-[10px] leading-4 text-muted-foreground">Check the official notification before acting; rates and product terms can change.</p></Card>;
 }
