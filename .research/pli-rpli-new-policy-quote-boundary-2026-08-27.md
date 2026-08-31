@@ -24,3 +24,19 @@ The official India Post quote page (website last updated 29 January 2026) has a 
 The PLI response lists **Santosh, Suraksha, Sumangal, Suvidha, Children Policy and Yugal Suraksha**, confirming the existing DAK 360 PLI family inventory. The on-page JavaScript requires a DOB before it loads product rules / age lists, and those dependent values must not be treated as an unrestricted public static term table.
 
 Search discovered India Post `api/documents/file/...` endpoints described as premium tables, but the endpoint responses available in this session contained `data.content: null`. No dated premium, bonus or policy-term figure from those search snippets was adopted.
+
+## Official plan-specific term discovery — 28 August 2026
+
+The first-party RPLI product guide at https://pli.indiapost.gov.in/CustomerPortal/Documents/Rural%20Postal%20Life%20Insurance_Intro_Eligibility_Features.pdf publishes plan-specific maturity/term structures. It describes Gram Suraksha as payable at age 80 or death, Gram Santosh with maturity ages 35, 40, 45, 50, 55, 58 and 60, Gram Suvidha as having a five-year conversion option but without a complete maturity-age matrix in the extracted guide, Gram Sumangal with 15-year and 20-year terms and survival milestones, Gram Priya as a 10-year rural money-back policy, and Bal Jeevan Bima without a complete maturity-term matrix in the extracted guide.
+
+The same guide includes historical “last declared bonus” figures. Because the document is undated in the retrieved text and the current India Post page exposes live Premium Table and Quote navigation, those historical bonus values are not treated as current rates in the application. The UI may use the verified plan identity and term/maturity structure with source attribution, but current premium, bonus and final benefit amounts remain official-quote or official-record inputs.
+
+The official quote form at https://pli.indiapost.gov.in/CustomerPortal/loadQuotePage.action asks for DOB, product type, product name, sum assured and maturity date/premium-ceasing date, confirming that plan-specific availability is dependent on the applicant profile and quote flow rather than a universal fixed term list.
+
+## Official FAQ and quote-form term boundaries — 28 August 2026
+
+The official FAQ at https://pli.indiapost.gov.in/CustomerPortal/FAQ.action confirms that Endowment Assurance and YugalSuraksha loan routes begin after 3 years, while Whole Life Assurance and Convertible Whole Life routes begin after 4 years; it also states that AEA does not have a loan facility. The FAQ states that PLI/RPLI maturity or death benefits involve sum assured with accrued bonus, but these statements do not provide a current policy-specific premium table.
+
+The official customer-guidelines page at https://pli.indiapost.gov.in/CustomerPortal/mCustomerGuidelines.action describes maturity/survival claims as arising on completion of the term of the particular plan, and requires policy-specific fields such as sum assured, acceptance date, premium frequency, survival-benefit date, maturity date and loan particulars. Its PLI/RPLI claim sections also distinguish death cases by the three-year boundary and natural/unnatural cause, while surrender depends on policy type and term.
+
+The official quote form at https://pli.indiapost.gov.in/CustomerPortal/loadQuotePage.action asks for DOB, gender, product type, product name, sum assured and maturity date/premium-ceasing date. This confirms that the customer-facing planner must not expose a universal term list for every policy and age; it should show only verified policy-specific options and otherwise direct the customer to the official quote flow.

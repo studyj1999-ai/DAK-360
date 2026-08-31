@@ -5,8 +5,10 @@ import {
   ArrowRight,
   Bot,
   Calculator,
-  GraduationCap,
+  Compass,
+  FileSearch,
   Mail,
+  MessageSquareText,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -29,26 +31,29 @@ interface Props {
   streak?: number;
 }
 
-const QUICK_ACTIONS: Array<{
-  section: SectionId;
+const AI_PATHS: Array<{
   title: string;
   description: string;
-  icon: typeof GraduationCap;
+  icon: typeof Bot;
   gradient: string;
 }> = [
   {
-    section: "academy",
-    title: "Academy",
-    description: "Study material for MTS, Postman and Mail Guard",
-    icon: GraduationCap,
-    gradient: "from-orange-500 to-rose-500",
+    title: "Ask & explain",
+    description: "Get a direct answer, reasoning and a clear next step.",
+    icon: MessageSquareText,
+    gradient: "from-cyan-400 to-blue-600",
   },
   {
-    section: "calculators",
-    title: "Postal Calculators",
-    description: "Savings, insurance eligibility and postal calculations",
+    title: "Find a source",
+    description: "Ask DAK AI to locate the relevant official route or record.",
+    icon: FileSearch,
+    gradient: "from-violet-400 to-fuchsia-600",
+  },
+  {
+    title: "Calculate with context",
+    description: "Turn customer details into a transparent planning summary.",
     icon: Calculator,
-    gradient: "from-indigo-600 to-violet-600",
+    gradient: "from-amber-300 to-orange-600",
   },
 ];
 
@@ -58,96 +63,55 @@ export default function DashboardHome({ role, onNavigate }: Props) {
   const profile = roleProfiles.find((item) => item.id === role);
 
   return (
-    <main className="min-h-full dak-dot-bg">
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-4 py-5 md:px-6 md:py-8">
+    <main className="min-h-full overflow-hidden rounded-2xl bg-[#060d18] text-slate-100 shadow-2xl shadow-slate-950/15">
+      <div className="relative isolate mx-auto flex min-h-full w-full max-w-6xl flex-col gap-5 overflow-hidden px-4 py-5 sm:px-6 sm:py-7">
+        <div className="pointer-events-none absolute -left-28 top-16 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" />
+
         <motion.header
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="flex items-center gap-3"
+          transition={{ duration: 0.28 }}
+          className="relative flex items-center justify-between gap-3"
         >
-          <div className="relative flex h-14 w-14 flex-none items-center justify-center rounded-2xl bg-gradient-to-br from-primary via-primary to-violet-700 shadow-lg shadow-primary/20">
-            <Mail className="h-7 w-7 text-white" strokeWidth={2.2} />
-            <span className="absolute -bottom-1 -right-1 rounded-full border-2 border-background bg-amber-400 px-1.5 py-0.5 text-[9px] font-black leading-none text-slate-950">360</span>
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-black tracking-tight">DAK 360</h1>
-              <span className="rounded-full border border-primary/25 bg-primary/5 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-primary">Dashboard</span>
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="relative flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-cyan-300/30 bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 shadow-lg shadow-cyan-950/50">
+              <Mail className="h-6 w-6 text-white" strokeWidth={2.2} />
+              <span className="absolute -bottom-1 -right-1 rounded-full border-2 border-[#060d18] bg-amber-300 px-1.5 py-0.5 text-[8px] font-black leading-none text-slate-950">360</span>
             </div>
-            <p className="mt-0.5 text-sm text-muted-foreground">
-              {greeting}{profile ? `, ${profile.label}` : ""}. Your postal workspace starts here.
-            </p>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2"><h1 className="text-lg font-black tracking-tight text-white">DAK 360</h1><span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.16em] text-cyan-200">AI command centre</span></div>
+              <p className="mt-0.5 truncate text-xs text-slate-400">{greeting}{profile ? `, ${profile.label}` : ""}. Start with a question.</p>
+            </div>
           </div>
+          <div className="hidden items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-bold text-emerald-200 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />Assistant ready</div>
         </motion.header>
 
         <motion.button
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08, duration: 0.35 }}
+          transition={{ delay: 0.06, duration: 0.32 }}
           onClick={() => onNavigate("assistant")}
-          className="group relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-br from-primary via-indigo-700 to-violet-800 p-5 text-left text-white shadow-xl shadow-primary/15 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:p-7"
+          className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0d2140] via-[#102f55] to-[#331664] p-5 text-left shadow-2xl shadow-black/30 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 md:p-7"
         >
-          <div className="absolute -right-14 -top-16 h-48 w-48 rounded-full border border-white/15 bg-white/5" />
-          <div className="absolute bottom-0 right-8 h-28 w-28 rounded-full bg-fuchsia-400/15 blur-2xl" />
-          <div className="relative flex min-h-36 flex-col justify-between gap-5 md:min-h-44">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
-                <Bot className="h-6 w-6" />
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90">
-                <Sparkles className="h-3 w-3" /> DAK AI
-              </span>
+          <div className="absolute -right-14 -top-16 h-60 w-60 rounded-full border border-white/10 bg-cyan-300/10" />
+          <div className="absolute bottom-0 right-8 h-40 w-40 rounded-full bg-fuchsia-400/15 blur-3xl" />
+          <div className="relative grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.17em] text-cyan-200"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/15"><Bot className="h-4 w-4" /></span>DAK AI</div>
+              <h2 className="mt-4 max-w-2xl text-2xl font-black tracking-tight text-white sm:text-3xl">One question. A clear answer.</h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-200/80">Use DAK AI to understand a postal task, prepare a customer discussion, find an official route or work through a calculation with its assumptions visible.</p>
             </div>
-            <div className="max-w-2xl">
-              <h2 className="text-xl font-bold tracking-tight md:text-2xl">Ask DAK AI first</h2>
-              <p className="mt-1 max-w-xl text-sm leading-relaxed text-white/80">
-                Get help finding the right workspace, understanding available source-backed material, or starting a postal task.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 text-sm font-semibold">
-              Open DAK AI <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </div>
+            <span className="inline-flex items-center gap-2 self-start rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-sm font-bold text-white backdrop-blur-sm lg:self-end">Open DAK AI <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" /></span>
           </div>
         </motion.button>
 
-        <section aria-labelledby="quick-access-heading">
-          <div className="mb-2 flex items-center justify-between gap-3">
-            <div>
-              <h2 id="quick-access-heading" className="text-sm font-bold">Quick access</h2>
-              <p className="text-xs text-muted-foreground">Two active journeys; the full workspace list remains in the sidebar.</p>
-            </div>
-            <ShieldCheck className="h-4 w-4 flex-none text-emerald-600" aria-label="Source-aware workspace" />
-          </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {QUICK_ACTIONS.map((action, index) => {
-              const Icon = action.icon;
-              return (
-                <motion.button
-                  key={action.section}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.16 + index * 0.06, duration: 0.25 }}
-                  onClick={() => onNavigate(action.section)}
-                  className="group flex items-center gap-3 rounded-xl border border-border bg-card p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className={`flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-gradient-to-br ${action.gradient} shadow-sm`}>
-                    <Icon className="h-5 w-5 text-white" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-bold">{action.title}</div>
-                    <div className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{action.description}</div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
-                </motion.button>
-              );
-            })}
-          </div>
+        <section aria-labelledby="ai-paths-heading" className="relative">
+          <div className="mb-2.5 flex items-end justify-between gap-3"><div><h2 id="ai-paths-heading" className="text-sm font-bold text-white">Start with DAK AI</h2><p className="mt-0.5 text-xs text-slate-400">Choose a conversation path; you can switch to any workspace from the sidebar.</p></div><ShieldCheck className="h-4 w-4 flex-none text-emerald-300" aria-label="Source-aware answers" /></div>
+          <div className="grid gap-2.5 md:grid-cols-3">{AI_PATHS.map((path, index) => { const Icon = path.icon; return <motion.button key={path.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + index * 0.05, duration: 0.24 }} onClick={() => onNavigate("assistant")} className="group rounded-2xl border border-white/10 bg-white/[0.045] p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-white/[0.075] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"><span className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${path.gradient} shadow-lg shadow-slate-950/30`}><Icon className="h-4 w-4 text-white" /></span><h3 className="mt-3 text-sm font-bold text-white">{path.title}</h3><p className="mt-1 text-xs leading-relaxed text-slate-400">{path.description}</p><span className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-cyan-200">Ask DAK AI <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" /></span></motion.button>; })}</div>
         </section>
 
-        <p className="text-center text-[11px] text-muted-foreground">
-          Academy, Business, Citizen, Calculators, DAK AI and Settings are always available from the sidebar.
-        </p>
+        <div className="relative flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-950/35 px-3 py-2.5 text-[10px] text-slate-400"><span className="inline-flex items-center gap-1.5"><Compass className="h-3.5 w-3.5 text-cyan-200" />Ask in your own words—DAK AI will ask a clarifying question when details are missing.</span><button type="button" onClick={() => onNavigate("calculators")} className="font-bold text-cyan-200 transition-colors hover:text-white">Open postal calculators <ArrowRight className="ml-0.5 inline h-3 w-3" /></button></div>
       </div>
     </main>
   );

@@ -4,7 +4,7 @@ export type PremiumFrequency = "Monthly" | "Quarterly" | "Half-yearly" | "Annual
 export type PolicyStatus = "in-force" | "lapsed" | "unknown";
 export type DeathType = "natural" | "unnatural";
 
-export type PolicyClass = "WLA" | "EA" | "CWLA" | "AEA" | "YS" | "CHILD";
+export type PolicyClass = "WLA" | "EA" | "CWLA" | "AEA" | "YS" | "CHILD" | "PRIYA";
 
 export interface PostalInsurancePolicy {
   code: string;
@@ -26,6 +26,7 @@ export const POSTAL_INSURANCE_POLICIES: PostalInsurancePolicy[] = [
   { code: "rpli-ea", family: "RPLI", label: "Gram Santosh", shortLabel: "EA", policyClass: "EA", sourceLabel: "RPLI Endowment Life Assurance" },
   { code: "rpli-cwla", family: "RPLI", label: "Gram Suvidha", shortLabel: "CWLA", policyClass: "CWLA", sourceLabel: "RPLI Convertible Whole Life Assurance" },
   { code: "rpli-aea", family: "RPLI", label: "Gram Sumangal", shortLabel: "AEA", policyClass: "AEA", sourceLabel: "RPLI Anticipated Endowment Assurance" },
+  { code: "rpli-priya", family: "RPLI", label: "Gram Priya", shortLabel: "10Y", policyClass: "PRIYA", sourceLabel: "RPLI 10 Year / Gram Priya" },
   { code: "rpli-child", family: "RPLI", label: "Gram Bal Jeevan Bima", shortLabel: "Child", policyClass: "CHILD", sourceLabel: "RPLI Children policy" },
 ];
 

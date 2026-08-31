@@ -140,23 +140,20 @@ function AboutTab() {
           <Info className="h-4 w-4 text-primary" /> What is DAK 360?
         </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          <strong className="text-foreground">DAK 360</strong> is an enterprise-grade Postal Intelligence &
-          Learning Postal Knowledge Platform that transforms India Post's scattered knowledge into searchable,
-          explainable, intelligent digital infrastructure. The platform integrates AI-powered knowledge
-          search, exam intelligence with question scoring, circular impact analysis, financial projection
-          engines, customer advisory systems, and an institutional knowledge graph — serving aspirants,
-          employees, trainers, and administrators across 18 postal circles nationwide.
+          <strong className="text-foreground">DAK 360</strong> is an AI-first Postal Intelligence workspace that
+          turns India Post information, customer discussions and operational questions into clear, source-aware
+          conversations. The platform combines an assistant-led command centre with business, citizen,
+          calculator and knowledge workflows for aspirants, employees, trainers and administrators.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mt-3">
-          Built with Next.js 16, Go 1.22 (Gin), TypeScript, PostgreSQL, and GLM-4 AI, DAK 360 demonstrates product
-          thinking, system design, domain expertise, and full-stack engineering capability across a decoupled
-          frontend-backend architecture with 45+ React components, 24 Go backend endpoints, 6 PostgreSQL tables,
-          in-memory Neural Knowledge Brain, 3-layer AI fallback chain, and PWA installable as a native app.
+          DAK 360 combines an assistant-led interface, server-side model routing, source-aware retrieval and
+          domain tools. Provider credentials remain server-side, and the assistant identifies when an official
+          route or customer record must confirm a consequential result.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
           {[
             { label: "Neural Knowledge Brain", desc: "In-memory compiled Go knowledge store with 7 API endpoints" },
-            { label: "AI Search (3-Layer)", desc: "ZAI GLM-4.5 → OpenRouter Llama 3.1 → Knowledge-only fallback" },
+            { label: "DAK AI response path", desc: "Primary assistant → model router → source-backed continuity" },
             { label: "RAG Pipeline", desc: "PostgreSQL ILIKE → External APIs → Live Web Search → AI synthesis" },
             { label: "Exam Intelligence", desc: "AI-scored PYQs with 4-dimensional scoring + source traceability" },
             { label: "Learning Platform", desc: "Study materials, AI tutor, mock tests, flashcards" },
@@ -386,9 +383,9 @@ function TechTab() {
       category: "AI & Intelligence",
       icon: Sparkles,
       items: [
-        { name: "ZAI GLM-4.5", note: "Primary AI (z-ai-web-dev-sdk)" },
-        { name: "OpenRouter Llama 3.1", note: "Free fallback AI provider" },
-        { name: "3-Layer Fallback Chain", note: "ZAI → OpenRouter → Knowledge-only (no AI)" },
+        { name: "Primary assistant provider", note: "Secure server-side response provider" },
+        { name: "OpenRouter model router", note: "Optional server-side fallback when configured" },
+        { name: "Resilient response path", note: "Primary provider → model router → source-backed continuity" },
         { name: "RAG Pipeline (Go)", note: "Knowledge → External APIs → Web Search → AI" },
         { name: "Neural Knowledge Brain", note: "Postal exam data compiled in Go source code" },
         { name: "Question Intelligence", note: "4-dimensional AI scoring (difficulty/frequency/importance/probability)" },

@@ -5,12 +5,12 @@
  *
  *   Layer 1a: ZAI direct REST (ZAI_API_KEY env)  — works on Vercel
  *   Layer 1b: ZAI SDK via .z-ai-config file      — works on Z.ai platform
- *   Layer 2:  OpenRouter free tier                — secondary, when OPENROUTER_API_KEY set
+ *   Layer 2:  OpenRouter model router             — secondary, when OPENROUTER_API_KEY set
  *   Layer 3:  (caller-supplied) knowledge text    — no external AI needed
  *
  * On Vercel:
  *   - ZAI_API_KEY (env)  → Layer 1a fires, returns GLM-4 replies
- *   - OPENROUTER_API_KEY (env) → Layer 2 is the safety net
+ *   - OPENROUTER_API_KEY (env) → Layer 2 is the configurable safety net
  *   - Both fail → Layer 3 (knowledge bank) answers
  *
  * On Z.ai platform:
@@ -33,10 +33,10 @@ export type ChatResult = {
 };
 
 /**
- * Free model on OpenRouter. Update if OpenRouter's free tier changes.
- * Llama 3.1 8B Instruct is consistently free and supports tool/system prompts.
+ * OpenRouter's dynamic free router selects from its currently available free
+ * model pool. A deployment can override it with a specifically approved model.
  */
-const OPENROUTER_MODEL = "meta-llama/llama-3.1-8b-instruct:free";
+const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL?.trim() || "openrouter/free";
 
 /**
  * Default Z.ai public API endpoint. Override with ZAI_BASE_URL env if you
@@ -268,7 +268,7 @@ export async function callZaiSdk(
  * ───────────────────────────────────────────────────────────────────── */
 
 /**
- * OpenRouter free tier. Returns reply text, or null if OpenRouter is
+ * OpenRouter model router. Returns reply text, or null if OpenRouter is
  * unavailable / not configured / request failed.
  */
 export async function callOpenRouter(
