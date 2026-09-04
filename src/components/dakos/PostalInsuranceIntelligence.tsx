@@ -1,784 +1,1007 @@
 "use client";
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useState, useMemo, useCallback } from "react";
 import {
-  BadgeCheck,
-  CalendarDays,
-  CheckCircle2,
-  ChevronDown,
-  ChevronRight,
-  ChevronUp,
-  CircleAlert,
-  ClipboardCheck,
-  ExternalLink,
-  FileText,
-  HeartPulse,
-  Landmark,
-  ShieldCheck,
-  TrendingUp,
-  WalletCards,
-  Printer,
-  Share2,
-  BarChart3,
+  CalendarDays, ChevronDown, ChevronUp, ChevronRight,
+  ShieldCheck, TrendingUp, CheckCircle2, FileText,
+  ExternalLink, ArrowRight, Info, BadgeCheck,
+  Landmark, WalletCards, HeartPulse, BarChart3,
+  RefreshCcw, Star, Baby, Users, ClipboardCheck,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
-  activeRiskDate,
   ageOnDate,
-  BONUS_RATE_SOURCE,
-  BONUS_RATES_FY2026_27,
-  calculateSurrenderPreview,
-  CUSTOMER_GUIDELINES_URL,
-  DeathType,
-  DEATH_SOP_URL,
-  EaPlanOption,
   eaPlanOptionsForEntryAge,
+  estimateReversionaryBonus,
+  estimateTerminalBonus,
   formatInr,
-  InsuranceFamily,
-  InsuranceJourney,
-  LOAN_SOP_URL,
-  MATURITY_SOP_URL,
-  monthsBetween,
-  PLI_INFO_URL,
+  BONUS_RATES_FY2026_27,
+  BONUS_RATE_SOURCE,
+  EA_MATURITY_AGES,
   PLI_PORTAL_URL,
   PLI_QUOTE_URL,
-  PolicyClass,
-  PolicyStatus,
-  policyServiceEligibility,
-  POSTAL_INSURANCE_POLICIES,
-  PREMIUM_TABLE_AVAILABLE_CODES,
-  PremiumFrequency,
   RPLI_INFO_URL,
+  PLI_INFO_URL,
+  MATURITY_SOP_URL,
+  DEATH_SOP_URL,
   SURRENDER_SOP_URL,
+  LOAN_SOP_URL,
+  CUSTOMER_GUIDELINES_URL,
   TERMINAL_BONUS_MIN_TERM_YEARS,
   TERMINAL_BONUS_SOURCE,
+  type PolicyClass,
 } from "@/lib/insuranceIntelligence";
 
-interface FormState {
-  family: InsuranceFamily;
-  policyCode: string;
-  policyNumber: string;
-  dateOfBirth: string;
-  policyTermYears: string;
-  sumAssured: string;
-  premiumAmount: string;
-  premiumFrequency: PremiumFrequency;
-  acceptanceDate: string;
-  revivalDate: string;
-  maturityDate: string;
-  eventDate: string;
-  premiumsPaid: string;
-  totalPremiumsPayable: string;
-  policyStatus: PolicyStatus;
-  outstandingLoan: string;
-  deathType: DeathType;
-  hasNominee: boolean;
-  officialSurrenderFactor: string;
-  officialProportionateBonus: string;
-  officialMaturityBonus: string;
-  officialMaturityDeductions: string;
+// ─── Scheme definitions ────────────────────────────────────────────────────────
+
+type Family = "PLI" | "RPLI";
+type ClaimType = "maturity" | "death" | "surrender" | "loan";
+
+interface Scheme {
+  id: string; family: Family; policyClass: PolicyClass;
+  name: string; fullName: string; hindi: string; tagline: string;
+  pitch: string;         // Business-oriented selling sentence
+  accent: string;        // Hex colour for borders/badges
+  textClass: string;     // Tailwind text colour class for light bg
+  bgClass: string;       // Tailwind bg colour class (light tint)
+  entryMin: number; entryMax: number;
+  saMin: number; saMax: number;
+  bonusRate: number;
+  maturityAges?: number[];
+  terms?: number[];
+  moneyBack?: { year: number; pct: number }[];
+  features: string[];
+  maturityNote: string;
+  loanAfterYrs: number | null; surrenderAfterYrs: number | null;
+  loanPct: number;
+  hasPremiumTable: boolean;
 }
 
-type InsuranceFeature = "new-policy" | "claims";
-type ClaimDetailTab = "overview" | "documents" | "branch";
-
-const initialForm: FormState = {
-  family: "PLI",
-  policyCode: "pli-ea",
-  policyNumber: "",
-  dateOfBirth: "",
-  policyTermYears: "",
-  sumAssured: "",
-  premiumAmount: "",
-  premiumFrequency: "Monthly",
-  acceptanceDate: "",
-  revivalDate: "",
-  maturityDate: "",
-  eventDate: "",
-  premiumsPaid: "",
-  totalPremiumsPayable: "",
-  policyStatus: "unknown",
-  outstandingLoan: "",
-  deathType: "natural",
-  hasNominee: true,
-  officialSurrenderFactor: "",
-  officialProportionateBonus: "",
-  officialMaturityBonus: "",
-  officialMaturityDeductions: "",
-};
-
-const journeys: Array<{ id: InsuranceJourney; label: string; icon: typeof ClipboardCheck; description: string }> = [
-  { id: "profile", label: "Policy profile", icon: ClipboardCheck, description: "Record the policy facts" },
-  { id: "maturity", label: "Maturity", icon: CalendarDays, description: "Maturity / survival benefit" },
-  { id: "surrender", label: "Surrender", icon: WalletCards, description: "Premature closure route" },
-  { id: "loan", label: "Loan", icon: Landmark, description: "Official loan quote route" },
-  { id: "death", label: "Death claim", icon: HeartPulse, description: "Claim classification and documents" },
+const SCHEMES: Scheme[] = [
+  // ── PLI ────────────────────────────────────────────────────────────────────
+  {
+    id: "pli-wla", family: "PLI", policyClass: "WLA",
+    name: "Suraksha", fullName: "Whole Life Assurance", hindi: "सुरक्षा",
+    tagline: "Lifelong protection with the highest PLI bonus",
+    pitch: "Your family is protected for life — and every year your policy earns ₹76 for every ₹1,000 insured, guaranteed by the Government of India.",
+    accent: "#B91C1C", textClass: "text-red-700", bgClass: "bg-red-50",
+    entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
+    bonusRate: 76,
+    maturityNote: "Sum assured + full accrued bonus paid at age 80 or on earlier death.",
+    loanAfterYrs: 4, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Cover continues for your entire life — matures at age 80",
+      "Highest PLI bonus: ₹76 per ₹1,000 sum assured per year",
+      "No medical examination for sum assured up to ₹25 lakh",
+      "Loan up to 90% of surrender value after 4 completed years",
+      "Surrender allowed after 3 completed years",
+      "Tax deduction on premium under Section 80C",
+      "Maturity and death proceeds tax-free under Section 10(10D)",
+    ],
+  },
+  {
+    id: "pli-ea", family: "PLI", policyClass: "EA",
+    name: "Santosh", fullName: "Endowment Assurance", hindi: "संतोष",
+    tagline: "Choose your maturity age, receive a guaranteed lump sum",
+    pitch: "Pick the age you want your money back — at 35, 40, 45, 50, 55, 58 or 60 — and every year your cover earns ₹52 per ₹1,000 assured. Most popular PLI plan.",
+    accent: "#C2410C", textClass: "text-orange-700", bgClass: "bg-orange-50",
+    entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
+    bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
+    maturityNote: "Sum assured + full accrued bonus paid at your chosen maturity age.",
+    loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: true,
+    features: [
+      "Choose maturity age: 35, 40, 45, 50, 55, 58 or 60 years",
+      "Bonus ₹52 per ₹1,000 SA per year · terminal bonus for 20-year+ policies",
+      "No medical examination for sum assured up to ₹25 lakh",
+      "Loan up to 90% of surrender value after 3 completed years",
+      "Premium commitments clearly predictable from day one",
+      "Tax benefit on premium (Sec 80C) · tax-free maturity (Sec 10(10D))",
+      "Widely accepted as collateral at most nationalised banks",
+    ],
+  },
+  {
+    id: "pli-cwla", family: "PLI", policyClass: "CWLA",
+    name: "Suvidha", fullName: "Convertible Whole Life Assurance", hindi: "सुविधा",
+    tagline: "Whole life cover now — convert to endowment when ready",
+    pitch: "Start with the higher whole-life bonus (₹76/₹1,000/yr), then convert to an endowment plan after 5-6 years once you've decided your target maturity age.",
+    accent: "#B45309", textClass: "text-amber-700", bgClass: "bg-amber-50",
+    entryMin: 19, entryMax: 50, saMin: 20000, saMax: 5000000,
+    bonusRate: 76,
+    maturityNote: "Whole life before conversion; endowment maturity at chosen age after conversion.",
+    loanAfterYrs: 4, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Earns the higher WLA bonus (₹76/₹1,000/yr) before conversion",
+      "Convert to Endowment Assurance after 5 to 6 completed years",
+      "Bonus rate shifts to EA rate (₹52/₹1,000) after conversion",
+      "Ideal if you want flexibility before committing to a maturity age",
+      "Loan after 4 years · surrender after 3 years",
+      "No medical exam for SA up to ₹25 lakh",
+    ],
+  },
+  {
+    id: "pli-aea", family: "PLI", policyClass: "AEA",
+    name: "Sumangal", fullName: "Anticipated Endowment Assurance", hindi: "सुमंगल",
+    tagline: "Money back at life milestones — children, education, marriage",
+    pitch: "Receive 20% of your sum assured every 5 years. The final 40% with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
+    accent: "#7C3AED", textClass: "text-violet-700", bgClass: "bg-violet-50",
+    entryMin: 19, entryMax: 40, saMin: 20000, saMax: 5000000,
+    bonusRate: 48, terms: [15, 20],
+    moneyBack: [
+      { year: 6, pct: 20 }, { year: 9, pct: 20 }, { year: 12, pct: 20 }, { year: 15, pct: 40 },
+    ],
+    maturityNote: "Money back every 5 years (20% each) + final 40% with full bonus at end of term.",
+    loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "20% of sum assured paid every 5 years during the policy term",
+      "Final payout: 40% of sum assured + full accrued bonus",
+      "Terms: 15 years or 20 years (choose at inception)",
+      "Maximum entry age 40 years",
+      "Bonus: ₹48 per ₹1,000 SA per year",
+      "No medical exam for SA up to ₹25 lakh",
+      "Best suited for planning children's education and wedding milestones",
+    ],
+  },
+  {
+    id: "pli-ys", family: "PLI", policyClass: "YS",
+    name: "Yugal Suraksha", fullName: "Joint Life Endowment Assurance", hindi: "युगल सुरक्षा",
+    tagline: "One policy protecting both lives in a government-employee family",
+    pitch: "Both spouses covered under one policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
+    accent: "#BE185D", textClass: "text-pink-700", bgClass: "bg-pink-50",
+    entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000,
+    bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
+    maturityNote: "Full SA + bonus on first maturity age or on death of either life.",
+    loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Both spouses must be central government employees or eligible categories",
+      "Bonus: ₹52 per ₹1,000 SA per year (same as Santosh/EA)",
+      "Death benefit: full SA + bonus paid immediately to survivor",
+      "Survivor's cover continues until maturity",
+      "Choose maturity age: 35 to 60 years",
+      "Loan and surrender available on the joint policy",
+    ],
+  },
+  {
+    id: "pli-child", family: "PLI", policyClass: "CHILD",
+    name: "Children Policy", fullName: "PLI Children Endowment", hindi: "बाल जीवन बीमा",
+    tagline: "Secure your child's future — premiums waived if parent dies",
+    pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
+    accent: "#0369A1", textClass: "text-sky-700", bgClass: "bg-sky-50",
+    entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000,
+    bonusRate: 52,
+    maturityNote: "SA + bonus paid at child's maturity age. Parent is policyholder.",
+    loanAfterYrs: null, surrenderAfterYrs: null, loanPct: 0,
+    hasPremiumTable: false,
+    features: [
+      "Cover for up to 2 children of a PLI policyholder",
+      "Child entry age: 5 to 20 years",
+      "Maximum sum assured per child: ₹3 lakh",
+      "No medical examination required for the child",
+      "On parent's death: future premiums waived, child's cover continues",
+      "Bonus: ₹52 per ₹1,000 SA per year",
+    ],
+  },
+  // ── RPLI ───────────────────────────────────────────────────────────────────
+  {
+    id: "rpli-wla", family: "RPLI", policyClass: "WLA",
+    name: "Gram Suraksha", fullName: "RPLI Whole Life Assurance", hindi: "ग्राम सुरक्षा",
+    tagline: "Lifelong rural protection — ₹60 earned per ₹1,000 insured",
+    pitch: "Designed for rural residents and Gramin Dak Sevaks — lower premiums than PLI, with ₹60 bonus per ₹1,000 per year guaranteed by the Government of India.",
+    accent: "#15803D", textClass: "text-green-700", bgClass: "bg-green-50",
+    entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000,
+    bonusRate: 60,
+    maturityNote: "SA + accrued bonus payable at age 80 or on earlier death.",
+    loanAfterYrs: 4, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Open to rural residents, GDS, contract postal staff and rural artisans",
+      "Sum assured: ₹10,000 to ₹10 lakh",
+      "Bonus: ₹60 per ₹1,000 SA per year (FY 2026-27)",
+      "No medical exam for SA up to ₹5 lakh",
+      "Loan up to 90% of surrender value after 4 years",
+      "Premiums can be paid at any post office",
+      "GDS can enrol during service — cover continues post-retirement",
+    ],
+  },
+  {
+    id: "rpli-ea", family: "RPLI", policyClass: "EA",
+    name: "Gram Santosh", fullName: "RPLI Endowment Assurance", hindi: "ग्राम संतोष",
+    tagline: "Rural savings plan — choose maturity and grow your money",
+    pitch: "India's most accessible endowment plan for rural families. Pick your maturity age, pay affordable premiums, and receive a lump sum with 48 years of guaranteed bonus.",
+    accent: "#047857", textClass: "text-emerald-700", bgClass: "bg-emerald-50",
+    entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000,
+    bonusRate: 48, maturityAges: [35, 40, 45, 50, 55, 58, 60],
+    maturityNote: "SA + full accrued bonus paid at chosen maturity age.",
+    loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Choose maturity age: 35, 40, 45, 50, 55, 58 or 60 years",
+      "Bonus: ₹48 per ₹1,000 SA per year",
+      "Sum assured: ₹10,000 to ₹10 lakh",
+      "Available at every branch post office in India",
+      "No medical exam for SA up to ₹5 lakh",
+      "Loan and surrender facility available",
+    ],
+  },
+  {
+    id: "rpli-cwla", family: "RPLI", policyClass: "CWLA",
+    name: "Gram Suvidha", fullName: "RPLI Convertible WLA", hindi: "ग्राम सुविधा",
+    tagline: "Rural whole life — convert to endowment at your convenience",
+    pitch: "Start with the whole-life bonus rate, then convert to an endowment plan after 5-6 years. Perfect for GDS and rural residents who want flexibility first.",
+    accent: "#0F766E", textClass: "text-teal-700", bgClass: "bg-teal-50",
+    entryMin: 19, entryMax: 50, saMin: 10000, saMax: 1000000,
+    bonusRate: 60,
+    maturityNote: "Whole life until conversion; endowment maturity after conversion.",
+    loanAfterYrs: 4, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Earns WLA bonus (₹60/₹1,000/yr) before conversion",
+      "Convert to endowment after 5-6 completed years",
+      "SA range: ₹10,000 to ₹10 lakh",
+      "Ideal for GDS with uncertain future plans",
+      "Loan after 4 years · surrender after 3 years",
+    ],
+  },
+  {
+    id: "rpli-aea", family: "RPLI", policyClass: "AEA",
+    name: "Gram Sumangal", fullName: "RPLI Anticipated Endowment", hindi: "ग्राम सुमंगल",
+    tagline: "Regular payouts every 5 years — tailored for rural milestones",
+    pitch: "Rural families can now plan education, weddings and home improvements with 20% cash back every 5 years, plus a final payout with full bonus at end of term.",
+    accent: "#4D7C0F", textClass: "text-lime-700", bgClass: "bg-lime-50",
+    entryMin: 19, entryMax: 45, saMin: 10000, saMax: 1000000,
+    bonusRate: 45, terms: [15, 20],
+    moneyBack: [
+      { year: 6, pct: 20 }, { year: 9, pct: 20 }, { year: 12, pct: 20 }, { year: 15, pct: 40 },
+    ],
+    maturityNote: "20% SA every 5 years + final 40% with full bonus.",
+    loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Money back every 5 years (20% of SA each time)",
+      "Final payout: 40% of SA + full accrued bonus",
+      "Terms: 15 years or 20 years",
+      "Entry up to age 45 years",
+      "Bonus: ₹45 per ₹1,000 SA per year",
+      "SA range: ₹10,000 to ₹10 lakh",
+    ],
+  },
+  {
+    id: "rpli-priya", family: "RPLI", policyClass: "PRIYA",
+    name: "Gram Priya", fullName: "10-Year Rural Insurance", hindi: "ग्राम प्रिया",
+    tagline: "Fastest return in RPLI — money back in just 10 years",
+    pitch: "Need returns quickly? Receive 20% at year 4, 20% at year 7, and the final 60% with bonus at year 10. Designed for rural households with a 10-year planning horizon.",
+    accent: "#0E7490", textClass: "text-cyan-700", bgClass: "bg-cyan-50",
+    entryMin: 18, entryMax: 45, saMin: 10000, saMax: 1000000,
+    bonusRate: 45, terms: [10],
+    moneyBack: [{ year: 4, pct: 20 }, { year: 7, pct: 20 }, { year: 10, pct: 60 }],
+    maturityNote: "20% at year 4 · 20% at year 7 · 60% + bonus at year 10.",
+    loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
+    hasPremiumTable: false,
+    features: [
+      "Shortest RPLI term — matures in 10 years",
+      "20% SA at year 4, 20% at year 7, 60% + full bonus at year 10",
+      "Entry age 18 to 45 years",
+      "Bonus: ₹45 per ₹1,000 SA per year",
+      "SA range: ₹10,000 to ₹10 lakh",
+      "No medical exam for SA up to ₹5 lakh",
+    ],
+  },
+  {
+    id: "rpli-child", family: "RPLI", policyClass: "CHILD",
+    name: "Bal Jeevan Bima", fullName: "RPLI Children Policy", hindi: "बाल जीवन बीमा",
+    tagline: "Secure your child's future — affordable rural child cover",
+    pitch: "RPLI policyholders can protect their children from age 5. If the parent passes away, all future premiums are waived — the child's cover stays active.",
+    accent: "#1D4ED8", textClass: "text-blue-700", bgClass: "bg-blue-50",
+    entryMin: 5, entryMax: 20, saMin: 10000, saMax: 300000,
+    bonusRate: 48,
+    maturityNote: "SA + bonus paid at child's maturity age.",
+    loanAfterYrs: null, surrenderAfterYrs: null, loanPct: 0,
+    hasPremiumTable: false,
+    features: [
+      "Up to 2 children of an RPLI policyholder can be covered",
+      "Child entry age: 5 to 20 years",
+      "Maximum sum assured: ₹3 lakh per child",
+      "No medical exam required for the child",
+      "On parent's death: premiums waived; cover continues to maturity",
+      "Bonus: ₹48 per ₹1,000 SA per year",
+    ],
+  },
 ];
 
-type OfficialMaturityOption = { value: string; label: string; detail: string; source: string };
-const OFFICIAL_MATURITY_OPTIONS: Record<string, OfficialMaturityOption[]> = {
-  "pli-wla": [{ value: "age-80", label: "Maturity at age 80", detail: "Assured amount with accrued bonus is payable at age 80 or on earlier death, subject to the policy being in force.", source: "Official plan / quote confirmation required" }],
-  "pli-ea": [35, 40, 45, 50, 55, 58, 60].map((age) => ({ value: `age-${age}`, label: `Maturity age ${age}`, detail: "Select only when this maturity age is available for the customer in the official quote.", source: "Official plan / quote confirmation required" })),
-  "pli-cwla": [],
-  "pli-aea": [],
-  "pli-ys": [],
-  "pli-child": [],
-  "rpli-wla": [{ value: "age-80", label: "Maturity at age 80", detail: "Assured amount with accrued bonus is payable at age 80 or on earlier death, subject to the policy being in force.", source: "RPLI official plan guide" }],
-  "rpli-ea": [35, 40, 45, 50, 55, 58, 60].map((age) => ({ value: `age-${age}`, label: `Maturity age ${age}`, detail: "Select only when this maturity age is available for the customer in the official quote.", source: "RPLI official plan guide" })),
-  "rpli-cwla": [],
-  "rpli-aea": [
-    { value: "term-15", label: "15-year term", detail: "Survival milestones at years 6, 9 and 12; 40% with accrued bonus at maturity.", source: "RPLI official plan guide" },
-    { value: "term-20", label: "20-year term", detail: "Survival milestones at years 8, 12 and 16; 40% with accrued bonus at maturity.", source: "RPLI official plan guide" },
+const CLAIM_DOCS: Record<ClaimType, string[]> = {
+  maturity: [
+    "Maturity claim form (prescribed format)",
+    "Original policy bond",
+    "Identity and address proof of policyholder",
+    "Last premium receipt book or Document of Credit",
+    "Cancelled cheque or POSB passbook (for NEFT credit)",
+    "Loan repayment record (if loan was ever availed)",
   ],
-  "rpli-priya": [{ value: "term-10", label: "10-year term", detail: "10-year rural money-back policy; confirm current quote before relying on benefits.", source: "RPLI official plan guide" }],
-  "rpli-child": [],
+  death: [
+    "Death claim form (prescribed format)",
+    "Original policy bond or Letter of Indemnity",
+    "Certified copy of death certificate",
+    "Nominee's identity and address proof",
+    "Cancelled cheque or POSB passbook",
+    "Succession certificate if no nomination (probate or court-issued)",
+    "FIR + post-mortem report (unnatural death only)",
+  ],
+  surrender: [
+    "Surrender claim form (prescribed format)",
+    "Consent form acknowledging the system-generated Surrender Quote",
+    "Original policy bond or Letter of Indemnity",
+    "Identity and address proof",
+    "Last premium receipt book",
+    "Cancelled cheque or POSB passbook",
+  ],
+  loan: [
+    "Loan application (prescribed format)",
+    "Original policy bond",
+    "Identity and address proof",
+    "Last premium receipt book",
+    "Previous loan receipt book (if any prior loan)",
+    "Cancelled cheque or POSB passbook",
+  ],
 };
 
-function officialMaturityOptions(policyCode: string): OfficialMaturityOption[] {
-  return OFFICIAL_MATURITY_OPTIONS[policyCode] ?? [];
+const SA_OPTIONS = [100000, 200000, 500000, 1000000, 2000000] as const;
+
+// ─── Utility helpers ───────────────────────────────────────────────────────────
+
+function isEligible(s: Scheme, age: number | null): boolean {
+  if (age === null) return true;
+  return age >= s.entryMin && age <= s.entryMax;
 }
-function asNumber(value: string): number {
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-function maturityDateFromTerm(startDate: string, policyTermYears: number): string | null {
-  if (!startDate || !Number.isInteger(policyTermYears) || policyTermYears <= 0) return null;
-  const date = new Date(`${startDate}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return null;
-  date.setFullYear(date.getFullYear() + policyTermYears);
-  return date.toISOString().slice(0, 10);
-}
-function paymentsPerYear(frequency: PremiumFrequency): number {
-  return frequency === "Monthly" ? 12 : frequency === "Quarterly" ? 4 : frequency === "Half-yearly" ? 2 : 1;
-}
-function openExternal(url: string) {
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-function sharePostalSummary(policy: string, family: string) {
-  const text = `${family} ${policy} planning summary — For planning reference only. Verify premium, maturity, bonus and claim values through the official policy record or quote.`;
-  if (typeof navigator !== "undefined" && navigator.share) {
-    void navigator.share({ title: `${family} ${policy} planning summary`, text });
-  } else if (typeof navigator !== "undefined" && navigator.clipboard) {
-    void navigator.clipboard.writeText(text);
+
+function bestMaturityEstimate(s: Scheme, age: number, sa: number): { value: number; termYears: number; age: number } | null {
+  const family = s.family;
+  const pc = s.policyClass;
+  if (s.maturityAges && s.maturityAges.length > 0) {
+    const availableAges = s.maturityAges.filter((ma) => ma > age + 5);
+    if (availableAges.length === 0) return null;
+    const maturityAge = availableAges[Math.floor(availableAges.length / 2)];
+    const termYears = maturityAge - age;
+    const est = estimateReversionaryBonus(family, pc, sa, termYears);
+    if (!est) return null;
+    return { value: est.maturityEstimate, termYears, age: maturityAge };
   }
-}
-function policyDiscussionGuide(policyClass: PolicyClass) {
-  const guides: Record<PolicyClass, { title: string; focus: string; confirm: string }> = {
-    WLA: { title: "Whole-life policy structure", focus: "Review the longer-duration protection structure and the customer's premium commitment.", confirm: "Ask the official quote for the applicable premium-ceasing / maturity details." },
-    EA: { title: "Endowment policy structure", focus: "Compare the customer's selected maturity scenario with the intended sum assured and payment commitment.", confirm: "Ask the official quote for the plan-specific maturity schedule and premium." },
-    CWLA: { title: "Convertible policy structure", focus: "Discuss the convertible policy structure before the customer commits to an option.", confirm: "Ask the official quote for the applicable conversion and premium terms." },
-    AEA: { title: "Anticipated-endowment structure", focus: "Discuss the anticipated-endowment policy structure and the customer's chosen planning horizon.", confirm: "Ask the official quote for the applicable policy schedule and benefit terms." },
-    YS: { title: "Joint-life policy structure", focus: "Review the joint-life policy route and the facts required for an official couple-policy quote.", confirm: "Ask the official quote for joint-life eligibility, term and premium conditions." },
-    CHILD: { title: "Children-policy structure", focus: "Review the children-policy route and the policyholder/child facts required for an official quote.", confirm: "Ask the official quote for child-policy eligibility, term and premium conditions." },
-    PRIYA: { title: "10-year rural money-back structure", focus: "Review the official 10-year rural policy route and its customer-specific quote details.", confirm: "Ask the official quote to confirm the current Gram Priya term, premium and benefit schedule." },
-  };
-  return guides[policyClass];
+  if (s.terms && s.terms.length > 0) {
+    const term = s.terms[s.terms.length - 1];
+    const est = estimateReversionaryBonus(family, pc, sa, term);
+    if (!est) return null;
+    return { value: est.maturityEstimate, termYears: term, age: age + term };
+  }
+  // WLA: project to age 80
+  if (pc === "WLA") {
+    const termYears = Math.max(1, 80 - age);
+    const est = estimateReversionaryBonus(family, pc, sa, termYears);
+    if (!est) return null;
+    return { value: est.maturityEstimate, termYears, age: 80 };
+  }
+  return null;
 }
 
-// ── Plan-grid card colours by maturity age ──────────────────────────────────
-const PLAN_CARD_PALETTE = [
-  { border: "border-emerald-200 dark:border-emerald-900/70", bg: "bg-emerald-50/60 dark:bg-emerald-950/20", badge: "bg-emerald-600", highlight: "text-emerald-800 dark:text-emerald-200" },
-  { border: "border-sky-200 dark:border-sky-900/70", bg: "bg-sky-50/60 dark:bg-sky-950/20", badge: "bg-sky-600", highlight: "text-sky-800 dark:text-sky-200" },
-  { border: "border-violet-200 dark:border-violet-900/70", bg: "bg-violet-50/60 dark:bg-violet-950/20", badge: "bg-violet-600", highlight: "text-violet-800 dark:text-violet-200" },
-  { border: "border-amber-200 dark:border-amber-900/70", bg: "bg-amber-50/60 dark:bg-amber-950/20", badge: "bg-amber-600", highlight: "text-amber-800 dark:text-amber-200" },
-  { border: "border-rose-200 dark:border-rose-900/70", bg: "bg-rose-50/60 dark:bg-rose-950/20", badge: "bg-rose-600", highlight: "text-rose-800 dark:text-rose-200" },
-  { border: "border-teal-200 dark:border-teal-900/70", bg: "bg-teal-50/60 dark:bg-teal-950/20", badge: "bg-teal-600", highlight: "text-teal-800 dark:text-teal-200" },
-  { border: "border-orange-200 dark:border-orange-900/70", bg: "bg-orange-50/60 dark:bg-orange-950/20", badge: "bg-orange-600", highlight: "text-orange-800 dark:text-orange-200" },
-];
+// ─── Sub-components ────────────────────────────────────────────────────────────
 
-function PlanOptionCard({ plan, index, sumAssured }: { plan: EaPlanOption; index: number; sumAssured: number; key?: number }) {
-  const [expanded, setExpanded] = useState(false);
-  const pal = PLAN_CARD_PALETTE[index % PLAN_CARD_PALETTE.length];
-  const gain = plan.bonus.maturityEstimate - plan.totalPremium;
-  const hasTerminal = plan.bonus.terminalBonus > 0;
+function SectionLabel({ children }: { children: ReactNode }) {
+  return (
+    <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+      {children}
+    </p>
+  );
+}
+
+function DataCell({ label, value, green }: { label: string; value: string; green?: boolean }) {
+  return (
+    <div className="rounded-lg border border-border bg-card px-3 py-2">
+      <p className="text-[8px] leading-3 text-muted-foreground">{label}</p>
+      <p className={`mt-1 text-[11px] font-black leading-4 ${green ? "text-emerald-700" : ""}`}>{value}</p>
+    </div>
+  );
+}
+
+function DocList({ docs }: { docs: string[] }) {
+  return (
+    <ul className="space-y-1.5">
+      {docs.map((d) => (
+        <li key={d} className="flex items-start gap-2 text-[10px] leading-4">
+          <FileText className="mt-0.5 h-3 w-3 shrink-0 text-blue-600" />
+          {d}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function MoneyBackTimeline({ items, saExample }: { items: { year: number; pct: number }[]; saExample: number }) {
+  return (
+    <div className="relative mt-3 pl-4">
+      <div className="absolute left-1.5 top-0 h-full w-0.5 rounded-full bg-violet-200" />
+      {items.map((item, idx) => (
+        <div key={idx} className="relative mb-3 flex items-start gap-3">
+          <div className="absolute -left-2.5 top-1 h-3 w-3 rounded-full border-2 border-violet-400 bg-white" />
+          <div>
+            <p className="text-[10px] font-bold text-violet-900">Year {item.year}</p>
+            <p className="text-[10px] text-muted-foreground">
+              {item.pct}% of SA = <span className="font-semibold text-emerald-700">{formatInr(saExample * item.pct / 100)}</span>
+              {idx === items.length - 1 && " + full bonus"}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ─── Scheme Detail Panel ────────────────────────────────────────────────────────
+
+type DetailTab = "plans" | "features" | "claims";
+
+function SchemeDetailPanel({ scheme, entryAge }: { scheme: Scheme; entryAge: number | null }) {
+  const [tab, setTab] = useState<DetailTab>("plans");
+  const [claimType, setClaimType] = useState<ClaimType>("maturity");
+  const [chosenSa, setChosenSa] = useState(500000);
+  const [customSa, setCustomSa] = useState("");
+
+  const effectiveSa = customSa !== "" ? Math.max(scheme.saMin, Math.min(scheme.saMax, Number(customSa) || 0)) : chosenSa;
+
+  const eaPlans = useMemo(() => {
+    if (!scheme.hasPremiumTable || entryAge === null) return [];
+    return eaPlanOptionsForEntryAge(entryAge, effectiveSa);
+  }, [scheme.hasPremiumTable, entryAge, effectiveSa]);
+
+  const maturityRows = useMemo(() => {
+    if (scheme.hasPremiumTable) return []; // shown via eaPlans
+    const rows: { label: string; sa: number; value: number; termYears: number; matAge: number }[] = [];
+    const testSas = [100000, 200000, 500000, 1000000].filter((s) => s >= scheme.saMin && s <= scheme.saMax);
+    for (const sa of testSas) {
+      const est = bestMaturityEstimate(scheme, entryAge ?? 30, sa);
+      if (est) rows.push({ label: formatInr(sa), sa, value: est.value, termYears: est.termYears, matAge: est.age });
+    }
+    return rows;
+  }, [scheme, entryAge]);
+
+  const claimSop = claimType === "maturity" ? "https://utilities.cept.gov.in/pli/ExcelReports/SOP/SOP%20for%20handling%20matuirty%20cases%20with%20covering%20letter.pdf"
+    : claimType === "death" ? DEATH_SOP_URL
+    : claimType === "surrender" ? SURRENDER_SOP_URL
+    : LOAN_SOP_URL;
+
+  const tabBtn = (id: DetailTab, label: string, Icon: typeof ShieldCheck) => (
+    <button
+      type="button"
+      onClick={() => setTab(id)}
+      className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold transition-colors ${
+        tab === id ? "text-white shadow-sm" : "text-muted-foreground hover:bg-muted"
+      }`}
+      style={tab === id ? { backgroundColor: scheme.accent } : {}}
+    >
+      <Icon className="h-3.5 w-3.5" />
+      {label}
+    </button>
+  );
 
   return (
-    <div className={`rounded-xl border ${pal.border} ${pal.bg} overflow-hidden shadow-sm`}>
-      {/* Header */}
-      <div className="flex items-center justify-between gap-2 px-3 py-2">
-        <div className="flex items-center gap-2">
-          <span className={`rounded-md px-2 py-0.5 text-[10px] font-black text-white shadow-sm ${pal.badge}`}>Age {plan.maturityAge}</span>
-          {hasTerminal && <span className="rounded-md border border-amber-400/40 bg-amber-100 px-1.5 py-0.5 text-[8px] font-bold text-amber-800 dark:bg-amber-950/30 dark:text-amber-200">+Terminal</span>}
-        </div>
-        <span className="text-[9px] text-muted-foreground">{plan.termYears} yr term</span>
-      </div>
-
-      {/* Monthly premium — the hero number */}
-      <div className="px-3 pb-2">
-        <p className="text-[8px] uppercase tracking-wide text-muted-foreground">Monthly premium</p>
-        <p className={`text-2xl font-black leading-none ${pal.highlight}`}>{formatInr(plan.monthlyPremium)}<span className="ml-1 text-[10px] font-semibold text-muted-foreground">/mo</span></p>
-      </div>
-
-      {/* Key stats row */}
-      <div className="grid grid-cols-2 gap-1 px-3 pb-2">
-        <PlanMini label="Total paid" value={formatInr(plan.totalPremium)} />
-        <PlanMini label="Est. maturity" value={formatInr(plan.bonus.maturityEstimate)} bold />
-      </div>
-
-      {/* Gain bar */}
-      <div className="mx-3 mb-2 flex items-center gap-1.5 rounded-md border border-white/80 bg-white/60 px-2 py-1.5 dark:border-border dark:bg-background/40">
-        <TrendingUp className="h-3 w-3 shrink-0 text-emerald-600" />
-        <span className="text-[9px] text-muted-foreground">Est. gain</span>
-        <span className="ml-auto text-[10px] font-black text-emerald-700 dark:text-emerald-300">{gain > 0 ? "+" : ""}{formatInr(gain)}</span>
-      </div>
-
-      {/* Expandable detail */}
-      <button
-        type="button"
-        onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between gap-1 border-t border-white/60 px-3 py-1.5 text-[9px] text-muted-foreground hover:bg-white/40 dark:border-border dark:hover:bg-white/5"
+    <div className="mt-0 space-y-4">
+      {/* Pitch */}
+      <div
+        className="rounded-xl border px-4 py-3"
+        style={{ borderColor: `${scheme.accent}40`, backgroundColor: `${scheme.accent}0D` }}
       >
-        <span>Breakdown</span>
-        {expanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-      </button>
+        <p className="text-[11px] leading-5" style={{ color: scheme.accent }}>
+          {scheme.pitch}
+        </p>
+      </div>
 
-      {expanded && (
-        <div className="grid grid-cols-2 gap-1 border-t border-white/60 px-3 py-2 dark:border-border">
-          <PlanMini label="Sum assured" value={formatInr(sumAssured)} />
-          <PlanMini label={`Bonus (₹52/₹1k × ${plan.termYears}yr)`} value={formatInr(plan.bonus.totalBonusAtMaturity)} />
-          {hasTerminal && <PlanMini label={`Terminal (${plan.termYears}yr ≥ ${TERMINAL_BONUS_MIN_TERM_YEARS}yr)`} value={formatInr(plan.bonus.terminalBonus)} />}
-          <PlanMini label="Annual bonus" value={`${formatInr(plan.bonus.annualBonusAmount)}/yr`} />
+      {/* Key stats */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <DataCell label="Entry age" value={`${scheme.entryMin} – ${scheme.entryMax} yrs`} />
+        <DataCell label="Sum assured range" value={`${formatInr(scheme.saMin)} – ${formatInr(scheme.saMax)}`} />
+        <DataCell label={`FY 2026-27 bonus`} value={`₹${scheme.bonusRate} / ₹1,000 / yr`} green />
+        <DataCell
+          label={scheme.loanAfterYrs ? `Loan after` : "Loan"}
+          value={scheme.loanAfterYrs ? `${scheme.loanAfterYrs} years (up to ${scheme.loanPct}%)` : "Not available"}
+        />
+      </div>
+
+      {/* Tabs */}
+      <div className="flex gap-1.5 overflow-x-auto border-b border-border pb-2">
+        {tabBtn("plans", scheme.hasPremiumTable ? "Premium & Maturity Plans" : "Maturity Projections", BarChart3)}
+        {tabBtn("features", "Features & Benefits", Star)}
+        {tabBtn("claims", "Claim Procedure", ClipboardCheck)}
+      </div>
+
+      {/* ── TAB: Plans ────────────────────────────────────────────────────── */}
+      {tab === "plans" && (
+        <div className="space-y-4">
+          {/* SA selector */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-semibold text-muted-foreground">Sum assured:</span>
+            {SA_OPTIONS.filter((s) => s >= scheme.saMin && s <= scheme.saMax).map((sa) => (
+              <button
+                key={sa}
+                type="button"
+                onClick={() => { setChosenSa(sa); setCustomSa(""); }}
+                className={`rounded-md border px-2.5 py-1 text-[10px] font-bold transition-colors ${
+                  effectiveSa === sa && customSa === ""
+                    ? "text-white"
+                    : "border-border bg-card text-muted-foreground hover:border-muted-foreground/40"
+                }`}
+                style={effectiveSa === sa && customSa === "" ? { backgroundColor: scheme.accent, borderColor: scheme.accent } : {}}
+              >
+                {formatInr(sa)}
+              </button>
+            ))}
+            <Input
+              type="number"
+              inputMode="numeric"
+              placeholder="Custom ₹"
+              value={customSa}
+              onChange={(e) => setCustomSa(e.target.value)}
+              className="h-7 w-28 text-[10px]"
+            />
+          </div>
+
+          {/* Money-back timeline (AEA / PRIYA) */}
+          {scheme.moneyBack && (
+            <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-3">
+              <p className="text-xs font-black text-violet-900">Payout schedule for {formatInr(effectiveSa)} SA</p>
+              <MoneyBackTimeline items={scheme.moneyBack} saExample={effectiveSa} />
+              <p className="mt-2 text-[9px] text-violet-700">+ Full accrued bonus on final payout. Bonus computed at ₹{scheme.bonusRate}/₹1,000/yr × full term.</p>
+            </div>
+          )}
+
+          {/* EA premium + maturity cards */}
+          {scheme.hasPremiumTable && eaPlans.length > 0 && (
+            <>
+              <SectionLabel>All maturity-age options for entry age {entryAge} — SA {formatInr(effectiveSa)}</SectionLabel>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {eaPlans.map((plan, idx) => {
+                  const gain = plan.bonus.maturityEstimate - plan.totalPremium;
+                  const hasTerminal = plan.bonus.terminalBonus > 0;
+                  return (
+                    <div
+                      key={plan.maturityAge}
+                      className="rounded-xl border bg-card shadow-sm overflow-hidden"
+                      style={{ borderColor: idx === 3 ? `${scheme.accent}60` : undefined }}
+                    >
+                      <div className="flex items-center justify-between px-3 py-2" style={{ backgroundColor: `${scheme.accent}12` }}>
+                        <span className="text-xs font-black" style={{ color: scheme.accent }}>Mature at {plan.maturityAge}</span>
+                        <span className="text-[9px] text-muted-foreground">{plan.termYears} yr term</span>
+                        {hasTerminal && <span className="text-[8px] font-bold text-amber-700 bg-amber-100 rounded px-1">+Terminal</span>}
+                      </div>
+                      <div className="p-3 space-y-2">
+                        <div>
+                          <p className="text-[8px] text-muted-foreground">Monthly premium (yr 1)</p>
+                          <p className="text-xl font-black text-foreground">{formatInr(plan.monthlyPremium)}<span className="text-[9px] font-normal text-muted-foreground">/mo</span></p>
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <DataCell label="Total paid" value={formatInr(plan.totalPremium)} />
+                          <DataCell label="Est. maturity" value={formatInr(plan.bonus.maturityEstimate)} green />
+                        </div>
+                        <div className="flex items-center gap-1.5 rounded-lg bg-emerald-50 border border-emerald-100 px-2 py-1.5">
+                          <TrendingUp className="h-3 w-3 text-emerald-600 shrink-0" />
+                          <span className="text-[9px] text-muted-foreground">Est. gain</span>
+                          <span className="ml-auto text-[10px] font-black text-emerald-700">{gain > 0 ? "+" : ""}{formatInr(gain)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              {eaPlans.length === 0 && entryAge !== null && (
+                <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50/60 p-3 text-center">
+                  <p className="text-[10px] text-amber-900">Entry age {entryAge} is outside the reference premium table (ages 19–36). Use the official PLI portal for an exact quote.</p>
+                </div>
+              )}
+              <p className="text-[8px] leading-4 text-muted-foreground">
+                Premium source: PLI EA reference table, 26.06.2022 (Ver 4). Bonus: {BONUS_RATE_SOURCE.detail}. Planning estimate — verify at official portal before commitment.
+              </p>
+            </>
+          )}
+
+          {/* Non-EA maturity table */}
+          {!scheme.hasPremiumTable && !scheme.moneyBack && maturityRows.length > 0 && (
+            <>
+              <SectionLabel>Estimated maturity at different sum assured amounts</SectionLabel>
+              <div className="overflow-x-auto">
+                <table className="w-full text-[10px]">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="pb-1.5 text-left font-bold text-muted-foreground">Sum assured</th>
+                      <th className="pb-1.5 text-right font-bold text-muted-foreground">Term / Maturity age</th>
+                      <th className="pb-1.5 text-right font-bold text-emerald-700">Est. maturity value</th>
+                      <th className="pb-1.5 text-right font-bold text-muted-foreground">Total bonus</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {maturityRows.map((row) => (
+                      <tr key={row.sa} className="border-b border-border/40 last:border-0">
+                        <td className="py-1.5 font-semibold">{row.label}</td>
+                        <td className="py-1.5 text-right text-muted-foreground">
+                          {row.termYears} yr {row.matAge < 80 ? `(age ${row.age})` : "(age 80)"}
+                        </td>
+                        <td className="py-1.5 text-right font-black text-emerald-700">{formatInr(row.value)}</td>
+                        <td className="py-1.5 text-right text-muted-foreground">{formatInr(row.value - row.sa)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[8px] text-muted-foreground">Based on entry age {entryAge ?? 30}. Bonus rate: ₹{scheme.bonusRate}/₹1,000/yr ({BONUS_RATE_SOURCE.detail}). Premium requires official quote — only maturity projected here.</p>
+            </>
+          )}
+
+          {/* Non-EA, non-moneyback fallback */}
+          {!scheme.hasPremiumTable && !scheme.moneyBack && maturityRows.length === 0 && (
+            <div className="rounded-xl border border-dashed border-border p-4 text-center">
+              <p className="text-[10px] text-muted-foreground">Enter your date of birth to see maturity projections.</p>
+            </div>
+          )}
+
+          {/* Maturity note */}
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
+            <div className="flex items-start gap-2">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <p className="text-[10px] leading-5 text-emerald-900">{scheme.maturityNote}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB: Features ────────────────────────────────────────────────── */}
+      {tab === "features" && (
+        <div className="space-y-3">
+          <ul className="space-y-2">
+            {scheme.features.map((f) => (
+              <li key={f} className="flex items-start gap-2.5">
+                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0" style={{ color: scheme.accent }} />
+                <span className="text-[11px] leading-5">{f}</span>
+              </li>
+            ))}
+          </ul>
+          {/* Surrender & loan rules */}
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+              <div className="flex items-center gap-1.5 mb-1">
+                <WalletCards className="h-3.5 w-3.5 text-amber-700" />
+                <p className="text-[10px] font-bold text-amber-900">Surrender</p>
+              </div>
+              <p className="text-[10px] text-amber-900">
+                {scheme.surrenderAfterYrs
+                  ? `Allowed after ${scheme.surrenderAfterYrs} completed years with at least 36 premiums paid.`
+                  : "Not applicable for this policy."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-blue-200 bg-blue-50/60 p-3">
+              <div className="flex items-center gap-1.5 mb-1">
+                <Landmark className="h-3.5 w-3.5 text-blue-700" />
+                <p className="text-[10px] font-bold text-blue-900">Loan</p>
+              </div>
+              <p className="text-[10px] text-blue-900">
+                {scheme.loanAfterYrs
+                  ? `Up to ${scheme.loanPct}% of surrender value after ${scheme.loanAfterYrs} completed years. Interest: 10% p.a.`
+                  : "Not applicable for this policy."}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── TAB: Claims ──────────────────────────────────────────────────── */}
+      {tab === "claims" && (
+        <div className="space-y-4">
+          {/* Claim type selector */}
+          <div className="flex flex-wrap gap-1.5">
+            {(["maturity", "death", "surrender", "loan"] as ClaimType[]).map((ct) => {
+              const icons = { maturity: TrendingUp, death: HeartPulse, surrender: WalletCards, loan: Landmark };
+              const Icon = icons[ct];
+              const labels = { maturity: "Maturity", death: "Death", surrender: "Surrender", loan: "Loan" };
+              return (
+                <button
+                  key={ct}
+                  type="button"
+                  onClick={() => setClaimType(ct)}
+                  className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[10px] font-bold transition-colors ${
+                    claimType === ct ? "text-white" : "border-border bg-card text-muted-foreground"
+                  }`}
+                  style={claimType === ct ? { backgroundColor: scheme.accent, borderColor: scheme.accent } : {}}
+                >
+                  <Icon className="h-3 w-3" /> {labels[ct]}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Process steps */}
+          <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-3">
+            <p className="mb-2 text-[10px] font-bold text-blue-900">How to file a {claimType} claim</p>
+            <ol className="space-y-2">
+              {[
+                "Visit the nearest designated Head Post Office with the PLI/RPLI counter.",
+                "Collect and fill the prescribed claim form for this claim type.",
+                "Attach original policy bond and required identity/bank documents (see list below).",
+                "The post office verifies the policy record, premium history and claim eligibility.",
+                "Claim sanctioned by the designated authority — payment credited to your bank via NEFT within 30 working days of submission.",
+              ].map((step, i) => (
+                <li key={i} className="flex items-start gap-2 text-[10px] leading-4">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[8px] font-black text-white" style={{ backgroundColor: scheme.accent }}>{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Documents */}
+          <div>
+            <SectionLabel>Documents required for {claimType} claim</SectionLabel>
+            <DocList docs={CLAIM_DOCS[claimType]} />
+          </div>
+
+          {/* SOP link */}
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="h-8 text-[10px]"
+            onClick={() => window.open(claimSop, "_blank", "noopener,noreferrer")}
+          >
+            <FileText className="mr-1.5 h-3.5 w-3.5" />
+            Official {claimType} SOP (PDF)
+            <ExternalLink className="ml-1 h-3 w-3" />
+          </Button>
         </div>
       )}
     </div>
   );
 }
 
-function PlanMini({ label, value, bold }: { label: string; value: string; bold?: boolean }) {
+// ─── Scheme Card ───────────────────────────────────────────────────────────────
+
+function SchemeCard({
+  scheme, entryAge, selected, onSelect,
+}: {
+  scheme: Scheme; entryAge: number | null; selected: boolean; onSelect: () => void;
+}) {
+  const eligible = isEligible(scheme, entryAge);
+  const est = entryAge !== null && eligible ? bestMaturityEstimate(scheme, entryAge, 500000) : null;
+
   return (
-    <div className="rounded-md border border-white/80 bg-white/60 px-2 py-1 dark:border-border dark:bg-background/40">
-      <p className="text-[8px] leading-3 text-muted-foreground">{label}</p>
-      <p className={`mt-0.5 text-[10px] leading-4 ${bold ? "font-black" : "font-semibold"}`}>{value}</p>
+    <div
+      className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+        selected ? "shadow-xl" : "shadow-sm hover:shadow-md"
+      } ${!eligible ? "opacity-50" : ""}`}
+      style={{ borderColor: selected ? scheme.accent : undefined }}
+    >
+      {/* Card header — scheme identity */}
+      <div
+        className="relative flex items-start gap-3 p-4"
+        style={{ backgroundColor: `${scheme.accent}0F` }}
+      >
+        {/* Thick left accent bar */}
+        <div className="absolute left-0 top-0 h-full w-1 rounded-r-sm" style={{ backgroundColor: scheme.accent }} />
+
+        <div className="flex-1 pl-1">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-base font-black leading-none" style={{ color: scheme.accent }}>{scheme.hindi}</span>
+                {!eligible && entryAge !== null && (
+                  <Badge variant="outline" className="h-4 border-amber-400 bg-amber-50 px-1.5 text-[8px] text-amber-800">
+                    Age {scheme.entryMin}–{scheme.entryMax} only
+                  </Badge>
+                )}
+                {eligible && entryAge !== null && (
+                  <Badge variant="outline" className="h-4 border-emerald-400 bg-emerald-50 px-1.5 text-[8px] text-emerald-800">
+                    ✓ Eligible
+                  </Badge>
+                )}
+              </div>
+              <p className="mt-0.5 text-[11px] font-semibold text-foreground/80">{scheme.name}</p>
+              <p className="text-[9px] text-muted-foreground">{scheme.fullName}</p>
+            </div>
+            <div className="text-right shrink-0">
+              <p className="text-[8px] text-muted-foreground">FY 26-27 bonus</p>
+              <p className="text-base font-black" style={{ color: scheme.accent }}>₹{scheme.bonusRate}</p>
+              <p className="text-[7px] text-muted-foreground">/₹1k/yr</p>
+            </div>
+          </div>
+
+          <p className="mt-2 text-[9px] leading-4 text-muted-foreground">{scheme.tagline}</p>
+
+          {/* Est. maturity quick-stat */}
+          {est && (
+            <div className="mt-2 flex items-center gap-1.5 rounded-lg bg-emerald-50 border border-emerald-100 px-2 py-1.5">
+              <TrendingUp className="h-3 w-3 text-emerald-600 shrink-0" />
+              <span className="text-[8px] text-muted-foreground">₹5L SA → est. maturity</span>
+              <span className="ml-auto text-[10px] font-black text-emerald-700">{formatInr(est.value)}</span>
+              <span className="text-[8px] text-muted-foreground">at {est.age}</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Expand button */}
+      <button
+        type="button"
+        onClick={eligible ? onSelect : undefined}
+        disabled={!eligible}
+        className={`flex w-full items-center justify-between px-4 py-2.5 text-[10px] font-bold transition-colors ${
+          selected ? "text-white" : "text-muted-foreground hover:bg-muted/60"
+        }`}
+        style={selected ? { backgroundColor: scheme.accent } : {}}
+      >
+        <span>{selected ? `Viewing ${scheme.name}` : `Explore ${scheme.name}`}</span>
+        {selected ? <ChevronUp className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+      </button>
+
+      {/* Expanded detail panel */}
+      {selected && (
+        <div className="border-t border-border p-4">
+          <SchemeDetailPanel scheme={scheme} entryAge={entryAge} />
+        </div>
+      )}
     </div>
   );
 }
 
-// ── RPLI bonus reference table row ─────────────────────────────────────────
-function BonusRateRow({ label, rate }: { label: string; rate: number }) {
-  return (
-    <div className="flex items-center justify-between rounded-md border border-border bg-muted/25 px-2.5 py-1.5">
-      <span className="text-[10px]">{label}</span>
-      <span className="text-[10px] font-black text-emerald-700 dark:text-emerald-300">₹{rate}/₹1,000/yr</span>
-    </div>
-  );
-}
+// ─── Main component ────────────────────────────────────────────────────────────
 
 export default function PostalInsuranceIntelligence() {
-  const [form, setForm] = useState<FormState>(initialForm);
-  const [feature, setFeature] = useState<InsuranceFeature | null>(null);
-  const [journey, setJourney] = useState<InsuranceJourney>("profile");
-  const [claimDetailTab, setClaimDetailTab] = useState<ClaimDetailTab>("overview");
-  const [selectedClaim, setSelectedClaim] = useState<InsuranceJourney | null>(null);
-  const [showResult, setShowResult] = useState(false);
-  const [showCalculationDetails, setShowCalculationDetails] = useState(false);
-  const [showBonusRates, setShowBonusRates] = useState(false);
+  const [dob, setDob] = useState("");
+  const [family, setFamily] = useState<Family>("PLI");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const policyOptions = useMemo(() => POSTAL_INSURANCE_POLICIES.filter((policy) => policy.family === form.family), [form.family]);
-  const selectedPolicy = useMemo(
-    () => policyOptions.find((policy) => policy.code === form.policyCode) ?? policyOptions[0],
-    [form.policyCode, policyOptions],
+  const entryAge = useMemo(() => ageOnDate(dob) , [dob]);
+  const schemes = useMemo(() => SCHEMES.filter((s) => s.family === family), [family]);
+  const eligibleCount = useMemo(
+    () => schemes.filter((s) => isEligible(s, entryAge)).length,
+    [schemes, entryAge],
   );
-  const selectedOfficialMaturityOption = officialMaturityOptions(selectedPolicy.code).find((option) => option.value === form.policyTermYears);
-  const sumAssured = asNumber(form.sumAssured);
-  const profileAge = ageOnDate(form.dateOfBirth);
-  const policyTermYears = selectedOfficialMaturityOption?.value.startsWith("term-")
-    ? asNumber(selectedOfficialMaturityOption.value.replace("term-", ""))
-    : selectedOfficialMaturityOption?.value.startsWith("age-") && profileAge !== null
-      ? Math.max(0, asNumber(selectedOfficialMaturityOption.value.replace("age-", "")) - profileAge)
-      : 0;
-  const termBasedMaturityDate = maturityDateFromTerm(form.acceptanceDate, policyTermYears);
-  const scheduledPremiumCount = policyTermYears > 0 ? policyTermYears * paymentsPerYear(form.premiumFrequency) : null;
-  const scheduledPremiumCommitment = scheduledPremiumCount !== null && asNumber(form.premiumAmount) > 0 ? scheduledPremiumCount * asNumber(form.premiumAmount) : null;
-  const premiumsPaid = asNumber(form.premiumsPaid);
-  const totalPremiumsPayable = asNumber(form.totalPremiumsPayable);
-  const journeyDate = journey === "death" ? form.eventDate : journey === "surrender" ? form.eventDate : todayIso();
-  const riskDate = activeRiskDate(form.acceptanceDate, form.revivalDate);
-  const monthsSinceRiskDate = monthsBetween(riskDate, journeyDate);
-  const assessment = policyServiceEligibility(journey, selectedPolicy.policyClass, monthsSinceRiskDate, premiumsPaid, form.policyStatus);
-  const surrenderPreview = calculateSurrenderPreview({
-    sumAssured,
-    premiumsPaid,
-    totalPremiumsPayable,
-    officialSurrenderFactorPercent: form.officialSurrenderFactor === "" ? undefined : asNumber(form.officialSurrenderFactor),
-    officialProportionateBonus: form.officialProportionateBonus === "" ? undefined : asNumber(form.officialProportionateBonus),
-  });
-  const maturityReached = Boolean(form.maturityDate && form.maturityDate <= todayIso());
-  const hasOfficialMaturityInputs = (feature === "new-policy" || journey === "maturity") && sumAssured > 0 && form.officialMaturityBonus !== "" && form.officialMaturityDeductions !== "";
-  const officialRecordMaturityArithmetic = hasOfficialMaturityInputs ? sumAssured + asNumber(form.officialMaturityBonus) - asNumber(form.officialMaturityDeductions) : null;
-  const officialRecordReturnDifference = officialRecordMaturityArithmetic !== null && scheduledPremiumCommitment !== null
-    ? officialRecordMaturityArithmetic - scheduledPremiumCommitment
-    : null;
 
-  // ── Plan grid (DOB-driven, PLI EA, ages 19–36) ─────────────────────────
-  const planGridOptions = useMemo(() => {
-    if (!PREMIUM_TABLE_AVAILABLE_CODES.includes(selectedPolicy.code) || profileAge === null || sumAssured <= 0) return [];
-    return eaPlanOptionsForEntryAge(profileAge, sumAssured);
-  }, [selectedPolicy.code, profileAge, sumAssured]);
-  const planGridAvailable = planGridOptions.length > 0 && feature === "new-policy";
-  // ─────────────────────────────────────────────────────────────────────────
+  const toggle = useCallback((id: string) => {
+    setSelectedId((prev) => (prev === id ? null : id));
+  }, []);
 
-  const newPolicyBasicsEntered = Boolean(form.dateOfBirth && form.sumAssured && form.premiumAmount && form.acceptanceDate);
-  const newPolicyRoadmapVisible = feature === "new-policy" && newPolicyBasicsEntered && profileAge !== null;
-  const featureJourneys = feature === "claims" ? journeys.filter((item) => item.id !== "profile") : [];
-
-  const setValue = <Key extends keyof FormState>(key: Key, value: FormState[Key]) => {
-    setForm((current) => ({ ...current, [key]: value }));
-  };
-  const switchFamily = (family: InsuranceFamily) => {
-    const firstPolicy = POSTAL_INSURANCE_POLICIES.find((policy) => policy.family === family)!;
-    setForm((current) => ({ ...current, family, policyCode: firstPolicy.code }));
-    setShowResult(false);
-  };
-  const switchFeature = (nextFeature: InsuranceFeature) => {
-    setFeature(nextFeature);
-    setJourney(nextFeature === "new-policy" ? "profile" : "maturity");
-    setClaimDetailTab("overview");
-    setSelectedClaim(null);
-    setShowResult(false);
-  };
-
-  const docs = journey === "death"
-    ? ["Death claim application", "Original policy bond or Letter of Indemnity", "Death certificate", "Claimant identity and address proof", "Cancelled cheque / account details", ...(form.hasNominee ? [] : ["Succession certificate, letter of administration or probate of will"]), ...(form.deathType === "unnatural" ? ["FIR", "Post-mortem report", "Indemnity bond"] : [])]
-    : journey === "surrender"
-      ? ["Surrender claim form", "Consent to the system-generated Surrender Quote", "Original policy bond or Letter of Indemnity", "Identity/address proof", "Premium receipt book or Document of Credit", "Loan receipt book if relevant", "Cancelled cheque / POSB passbook"]
-      : journey === "loan"
-        ? ["Loan application", "Policy bond", "Premium receipt book or Document of Credit", "Identity/address proof", "Loan repayment receipt book if relevant", "Cancelled cheque / POSB passbook"]
-        : ["Maturity/survival benefit claim form", "Original policy bond or Letter of Indemnity", "Identity/address proof", "Premium receipt book or Document of Credit", "Loan receipt book if relevant", "Cancelled cheque / POSB passbook"];
-  const sourceForJourney = journey === "death" ? DEATH_SOP_URL : journey === "surrender" ? SURRENDER_SOP_URL : journey === "loan" ? LOAN_SOP_URL : MATURITY_SOP_URL;
+  const dobMaxDate = useMemo(() => {
+    const d = new Date();
+    d.setFullYear(d.getFullYear() - 18);
+    return d.toISOString().slice(0, 10);
+  }, []);
 
   return (
-    <div className="space-y-4">
-      {/* ── Header ─────────────────────────────────────────────────── */}
-      <header className="rounded-xl border border-rose-200 bg-gradient-to-br from-rose-50 via-orange-50 to-amber-50 p-3.5 dark:border-rose-900/70 dark:from-rose-950/30 dark:via-orange-950/20 dark:to-amber-950/15">
-        <div className="flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-md shadow-rose-500/20">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <h2 className="text-sm font-black">Postal Insurance Intelligence</h2>
-              <Badge variant="outline" className="h-5 border-rose-300 bg-white/70 px-1.5 text-[8px] text-rose-800 dark:bg-background/40 dark:text-rose-200">PLI &amp; RPLI</Badge>
+    <div className="space-y-0">
+      {/* ── HERO BAND ──────────────────────────────────────────────────────── */}
+      <div
+        className="relative overflow-hidden rounded-2xl"
+        style={{ background: "linear-gradient(135deg, #991B1B 0%, #7C2D12 60%, #1C0A06 100%)" }}
+      >
+        {/* Dot texture */}
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "20px 20px" }}
+        />
+        {/* Large background number */}
+        <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[120px] font-black text-white/5 select-none leading-none hidden sm:block">
+          1884
+        </div>
+
+        <div className="relative px-5 py-6 sm:px-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
+              <ShieldCheck className="h-6 w-6 text-white" />
             </div>
-            <p className="mt-1 text-[11px] leading-4 text-muted-foreground">Enter DOB + sum assured → see every PLI EA plan option with live premium and maturity estimates. For claims and other policy types, use the case builder below.</p>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-black text-white">डाक जीवन बीमा</h2>
+                <Badge className="border-white/20 bg-white/10 text-[9px] text-white">Since 1884</Badge>
+              </div>
+              <p className="text-sm font-bold text-white/75">Postal Life Insurance & Rural Postal Life Insurance</p>
+              <p className="mt-1 max-w-lg text-[10px] leading-4 text-white/50">
+                Government-backed insurance for postal employees and rural residents. Enter your date of birth to see every scheme you qualify for, with premiums, maturity projections and claim procedures.
+              </p>
+            </div>
+          </div>
+
+          {/* DOB entry */}
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="flex-1 max-w-xs">
+              <label className="mb-1.5 block text-[10px] font-bold text-white/70">
+                <CalendarDays className="mr-1 inline h-3 w-3" />
+                Date of Birth
+              </label>
+              <input
+                type="date"
+                value={dob}
+                max={dobMaxDate}
+                onChange={(e) => { setDob(e.target.value); setSelectedId(null); }}
+                className="h-11 w-full rounded-xl border border-white/20 bg-white/10 px-3 text-sm font-bold text-white placeholder:text-white/40 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
+              />
+            </div>
+            {entryAge !== null && (
+              <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/8 px-4 py-2.5 backdrop-blur">
+                <div>
+                  <p className="text-[8px] text-white/60">Your age</p>
+                  <p className="text-2xl font-black text-white leading-none">{entryAge}<span className="text-sm font-bold text-white/70"> yrs</span></p>
+                </div>
+                <div className="h-8 w-px bg-white/20" />
+                <div>
+                  <p className="text-[8px] text-white/60">Eligible schemes</p>
+                  <p className="text-2xl font-black text-emerald-300 leading-none">{eligibleCount}<span className="text-sm font-bold text-emerald-300/70"> of {schemes.length}</span></p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
-      </header>
+      </div>
 
-      {/* ── FY 2026-27 Bonus Rates reference panel ──────────────────── */}
-      <Card className="overflow-hidden border-emerald-200 dark:border-emerald-900/70">
-        <button
-          type="button"
-          onClick={() => setShowBonusRates((v) => !v)}
-          className="flex w-full items-center justify-between gap-2 bg-emerald-600 px-3 py-2.5 text-white"
-        >
-          <div className="flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 shrink-0" />
-            <span className="text-xs font-black">FY 2026-27 Bonus Rates — official declared rates</span>
-          </div>
-          {showBonusRates ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
-        </button>
-        {showBonusRates && (
-          <div className="p-3 space-y-3">
-            <div className="grid gap-2 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <p className="text-[9px] font-black uppercase tracking-wider text-muted-foreground">PLI (Postal Life Insurance)</p>
-                <BonusRateRow label="Suraksha — Whole Life" rate={BONUS_RATES_FY2026_27.PLI.WLA!} />
-                <BonusRateRow label="Santosh — Endowment / Yugal Suraksha / Child" rate={BONUS_RATES_FY2026_27.PLI.EA!} />
-                <BonusRateRow label="Sumangal — Anticipated Endowment" rate={BONUS_RATES_FY2026_27.PLI.AEA!} />
-                <BonusRateRow label="Suvidha — Convertible WLA (pre-conversion)" rate={BONUS_RATES_FY2026_27.PLI.CWLA!} />
-              </div>
-              <div className="space-y-1.5">
-                <p className="text-[9px] font-black uppercase tracking-wider text-muted-foreground">RPLI (Rural Postal Life Insurance)</p>
-                <BonusRateRow label="Gram Suraksha — Whole Life" rate={BONUS_RATES_FY2026_27.RPLI.WLA!} />
-                <BonusRateRow label="Gram Santosh — Endowment / Bal Jeevan Bima" rate={BONUS_RATES_FY2026_27.RPLI.EA!} />
-                <BonusRateRow label="Gram Sumangal / Gram Priya — AEA" rate={BONUS_RATES_FY2026_27.RPLI.AEA!} />
-                <BonusRateRow label="Gram Suvidha — CWLA (pre-conversion)" rate={BONUS_RATES_FY2026_27.RPLI.CWLA!} />
-              </div>
-            </div>
-            <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 dark:border-amber-900 dark:bg-amber-950/20">
-              <p className="text-[9px] font-bold text-amber-950 dark:text-amber-100">Terminal bonus (20-year+ WLA/EA policies)</p>
-              <p className="mt-0.5 text-[9px] leading-4 text-amber-950/80 dark:text-amber-100/80">₹20 per ₹10,000 sum assured · max ₹1,000 · payable at maturity or death for eligible Whole Life and Endowment Assurance policies with a term of 20 years or more.</p>
-              <p className="mt-1 text-[8px] text-amber-950/60 dark:text-amber-100/60">{TERMINAL_BONUS_SOURCE}</p>
-            </div>
-            <p className="text-[8px] leading-3 text-muted-foreground">{BONUS_RATE_SOURCE.label} · {BONUS_RATE_SOURCE.detail}</p>
-          </div>
-        )}
-      </Card>
-
-      {/* ── Feature selector ─────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 gap-2 sm:max-w-md">
-        {(["PLI", "RPLI"] as InsuranceFamily[]).map((family) => (
-          <Button key={family} type="button" variant={form.family === family ? "default" : "outline"} className="h-auto min-h-11 justify-start px-3 py-2 text-left" onClick={() => switchFamily(family)}>
-            <div>
-              <p className="text-xs font-bold">{family}</p>
-              <p className="text-[9px] font-normal text-muted-foreground">{family === "PLI" ? "Govt employee · up to ₹50 lakh" : "Rural residents · up to ₹10 lakh"}</p>
-            </div>
-          </Button>
+      {/* ── FAMILY TOGGLE ──────────────────────────────────────────────────── */}
+      <div className="mt-4 flex gap-2">
+        {(["PLI", "RPLI"] as Family[]).map((f) => (
+          <button
+            key={f}
+            type="button"
+            onClick={() => { setFamily(f); setSelectedId(null); }}
+            className={`flex-1 rounded-xl border py-3 text-sm font-black transition-all ${
+              family === f
+                ? "border-red-700 bg-red-700 text-white shadow-md shadow-red-700/25"
+                : "border-border bg-card text-muted-foreground hover:border-red-200"
+            }`}
+          >
+            {f === "PLI" ? "PLI — Postal Life Insurance" : "RPLI — Rural Postal Life Insurance"}
+          </button>
         ))}
       </div>
 
-      {feature === null && (
-        <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => switchFeature("new-policy")} className="rounded-xl border border-violet-200 bg-gradient-to-br from-violet-50 to-sky-50 p-3 text-left shadow-sm hover:shadow-md dark:border-violet-900/70 dark:from-violet-950/20 dark:to-sky-950/10">
-            <ClipboardCheck className="h-5 w-5 text-violet-600 dark:text-violet-400" />
-            <p className="mt-1.5 text-xs font-black">New / explore policy</p>
-            <p className="mt-0.5 text-[9px] leading-4 text-muted-foreground">DOB-based plan grid with real premium and maturity estimates</p>
-          </button>
-          <button type="button" onClick={() => switchFeature("claims")} className="rounded-xl border border-rose-200 bg-gradient-to-br from-rose-50 to-orange-50 p-3 text-left shadow-sm hover:shadow-md dark:border-rose-900/70 dark:from-rose-950/20 dark:to-orange-950/10">
-            <BadgeCheck className="h-5 w-5 text-rose-600 dark:text-rose-400" />
-            <p className="mt-1.5 text-xs font-black">Existing policy / claim</p>
-            <p className="mt-0.5 text-[9px] leading-4 text-muted-foreground">Build a claim or service case with document checklist</p>
-          </button>
+      {/* Sub-header for family */}
+      <div className="mt-2 rounded-xl border border-border bg-muted/30 px-4 py-2.5">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          {family === "PLI"
+            ? "PLI is open to central and state government employees, defence and paramilitary personnel, employees of nationalised banks, financial institutions, local bodies and aided educational institutions. Sum assured up to ₹50 lakh. Premiums are lower than private insurers for equivalent cover."
+            : "RPLI is open to rural residents, Gramin Dak Sevaks, employees of gram panchayats, rural banks, and contract postal staff. Sum assured up to ₹10 lakh. Premiums are among the lowest for any life insurance product in India — fully backed by the Government."}
+        </p>
+      </div>
+
+      {/* ── SCHEME GRID ────────────────────────────────────────────────────── */}
+      <div className="mt-4 space-y-3">
+        {schemes.map((scheme) => (
+          <SchemeCard
+            key={scheme.id}
+            scheme={scheme}
+            entryAge={entryAge}
+            selected={selectedId === scheme.id}
+            onSelect={() => toggle(scheme.id)}
+          />
+        ))}
+      </div>
+
+      {/* ── FOOTER LINKS ───────────────────────────────────────────────────── */}
+      <div className="mt-4 rounded-xl border border-border bg-card p-4">
+        <p className="mb-2 text-[10px] font-bold text-foreground">Official India Post resources</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          {[
+            { label: "PLI Customer Portal", url: PLI_PORTAL_URL },
+            { label: "Get an official quote", url: PLI_QUOTE_URL },
+            { label: "PLI information", url: PLI_INFO_URL },
+            { label: "RPLI information", url: RPLI_INFO_URL },
+            { label: "Customer guidelines", url: CUSTOMER_GUIDELINES_URL },
+            { label: "Maturity SOP", url: MATURITY_SOP_URL },
+            { label: "Death claim SOP", url: DEATH_SOP_URL },
+          ].map(({ label, url }) => (
+            <a key={url} href={url} target="_blank" rel="noreferrer"
+              className="flex items-center gap-1 text-[10px] text-primary hover:underline">
+              {label}<ExternalLink className="h-2.5 w-2.5" />
+            </a>
+          ))}
         </div>
-      )}
-
-      {/* ── Input form card ──────────────────────────────────────────── */}
-      {feature !== null && (
-        <Card className="overflow-hidden border-violet-200 dark:border-violet-900/70">
-          <div className="flex items-center justify-between gap-2 border-b border-violet-200 bg-violet-600 px-3 py-2.5 text-white dark:border-violet-900">
-            <div>
-              <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-violet-100">{form.family} · {feature === "new-policy" ? "Plan explorer" : "Claim builder"}</p>
-              <h3 className="mt-0.5 text-sm font-black">{feature === "new-policy" ? "Enter customer details" : "Build case record"}</h3>
-            </div>
-            <button type="button" onClick={() => { setFeature(null); setShowResult(false); }} className="rounded-md border border-white/30 px-2 py-1 text-[9px] text-white hover:bg-white/10">Back</button>
-          </div>
-
-          <div className="space-y-3 p-3 sm:p-4">
-            {/* Policy family tabs */}
-            <div className="flex gap-1.5 overflow-x-auto">
-              {policyOptions.map((policy) => (
-                <button key={policy.code} type="button" onClick={() => setValue("policyCode", policy.code)}
-                  className={`shrink-0 rounded-md border px-2.5 py-1.5 text-[10px] font-semibold transition-colors ${selectedPolicy.code === policy.code ? "border-violet-600 bg-violet-600 text-white" : "border-border bg-card text-muted-foreground hover:border-violet-300"}`}>
-                  {policy.shortLabel}
-                </button>
-              ))}
-            </div>
-
-            {feature === "claims" && (
-              <div className="flex gap-1 overflow-x-auto">
-                {featureJourneys.map((j) => (
-                  <button key={j.id} type="button" onClick={() => { setJourney(j.id); setSelectedClaim(j.id); setShowResult(false); }}
-                    className={`flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1.5 text-[10px] font-semibold transition-colors ${journey === j.id ? "border-rose-500 bg-rose-500 text-white" : "border-border bg-card text-muted-foreground hover:border-rose-300"}`}>
-                    <j.icon className="h-3 w-3" />{j.label}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Core fields */}
-            <div className="grid gap-2 sm:grid-cols-2">
-              <Field label="Date of birth" hint="Determines entry age and available plan terms">
-                <Input type="date" value={form.dateOfBirth} onChange={(e) => setValue("dateOfBirth", e.target.value)} className="h-9 text-xs" />
-              </Field>
-              <Field label="Sum assured (₹)" hint="Amount of cover — not the premium">
-                <Input type="number" inputMode="numeric" min="0" value={form.sumAssured} onChange={(e) => setValue("sumAssured", e.target.value)} placeholder="e.g. 500000" className="h-9 text-xs" />
-              </Field>
-              {feature === "claims" && (
-                <>
-                  <Field label="Acceptance date" hint="Date from policy bond — start of risk">
-                    <Input type="date" value={form.acceptanceDate} onChange={(e) => setValue("acceptanceDate", e.target.value)} className="h-9 text-xs" />
-                  </Field>
-                  <Field label="Revival date" hint="Latest revival — leave blank if never lapsed">
-                    <Input type="date" value={form.revivalDate} onChange={(e) => setValue("revivalDate", e.target.value)} className="h-9 text-xs" />
-                  </Field>
-                  <Field label="Premiums paid" hint="Number of instalments, not rupee amount">
-                    <Input type="number" inputMode="numeric" min="0" value={form.premiumsPaid} onChange={(e) => setValue("premiumsPaid", e.target.value)} placeholder="Count" className="h-9 text-xs" />
-                  </Field>
-                  <Field label="Policy status" hint="From the official policy record">
-                    <select value={form.policyStatus} onChange={(e) => setValue("policyStatus", e.target.value as PolicyStatus)} className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs">
-                      <option value="in-force">In force</option>
-                      <option value="lapsed">Lapsed</option>
-                      <option value="unknown">Unknown</option>
-                    </select>
-                  </Field>
-                  {journey === "surrender" && (
-                    <>
-                      <Field label="Official surrender factor (%)" hint="From the system-generated Surrender Quote only">
-                        <Input type="number" inputMode="numeric" min="0" max="100" value={form.officialSurrenderFactor} onChange={(e) => setValue("officialSurrenderFactor", e.target.value)} placeholder="Official value" className="h-9 text-xs" />
-                      </Field>
-                      <Field label="Official proportionate bonus (₹)" hint="From the Surrender Quote — do not estimate">
-                        <Input type="number" inputMode="numeric" min="0" value={form.officialProportionateBonus} onChange={(e) => setValue("officialProportionateBonus", e.target.value)} placeholder="Official value" className="h-9 text-xs" />
-                      </Field>
-                    </>
-                  )}
-                  {journey === "death" && (
-                    <>
-                      <Field label="Date of death" hint="Enter to classify the case">
-                        <Input type="date" value={form.eventDate} onChange={(e) => setValue("eventDate", e.target.value)} className="h-9 text-xs" />
-                      </Field>
-                      <Field label="Type of death" hint="Affects required documents">
-                        <select value={form.deathType} onChange={(e) => setValue("deathType", e.target.value as DeathType)} className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs">
-                          <option value="natural">Natural</option>
-                          <option value="unnatural">Unnatural / accidental</option>
-                        </select>
-                      </Field>
-                      <Field label="Nominee present?" hint="Affects document list">
-                        <select value={form.hasNominee ? "yes" : "no"} onChange={(e) => setValue("hasNominee", e.target.value === "yes")} className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs">
-                          <option value="yes">Yes</option>
-                          <option value="no">No</option>
-                        </select>
-                      </Field>
-                    </>
-                  )}
-                  {(journey === "loan" || journey === "maturity" || journey === "surrender") && (
-                    <Field label="Outstanding loan (₹)" hint="Do not estimate deductions">
-                      <Input type="number" inputMode="numeric" min="0" value={form.outstandingLoan} onChange={(e) => setValue("outstandingLoan", e.target.value)} placeholder="Optional" className="h-9 text-xs" />
-                    </Field>
-                  )}
-                </>
-              )}
-              {feature === "new-policy" && (
-                <>
-                  <Field label="Planning start date" hint="Proposed acceptance date">
-                    <Input type="date" value={form.acceptanceDate} onChange={(e) => setValue("acceptanceDate", e.target.value)} className="h-9 text-xs" />
-                  </Field>
-                  <Field label="Premium per instalment (₹)" hint="Enter after you see the plan cards below">
-                    <Input type="number" inputMode="numeric" min="0" value={form.premiumAmount} onChange={(e) => setValue("premiumAmount", e.target.value)} placeholder="From plan card" className="h-9 text-xs" />
-                  </Field>
-                  <Field label="Premium frequency" hint="">
-                    <select value={form.premiumFrequency} onChange={(e) => setValue("premiumFrequency", e.target.value as PremiumFrequency)} className="h-9 w-full rounded-md border border-input bg-background px-3 text-xs">
-                      <option>Monthly</option>
-                      <option>Quarterly</option>
-                      <option>Half-yearly</option>
-                      <option>Annual</option>
-                    </select>
-                  </Field>
-                </>
-              )}
-            </div>
-
-            {feature === "claims" && (
-              <Button type="button" onClick={() => setShowResult(true)} className="mt-1 h-9 w-full bg-gradient-to-r from-rose-600 to-orange-500 text-xs hover:from-rose-700 hover:to-orange-600">
-                <BadgeCheck className="mr-1.5 h-4 w-4" />Build {journey} case summary
-              </Button>
-            )}
-          </div>
-        </Card>
-      )}
-
-      {/* ── DOB-DRIVEN PLAN GRID — PLI EA, ages 19–36 ──────────────── */}
-      {planGridAvailable && (
-        <Card className="overflow-hidden border-emerald-200 dark:border-emerald-900/70">
-          <div className="border-b border-emerald-200 bg-emerald-700 px-3 py-2.5 text-white dark:border-emerald-900">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-emerald-100">PLI Endowment Assurance — All plans</p>
-                <h3 className="mt-0.5 text-sm font-black">Entry age {profileAge} · {formatInr(sumAssured)} sum assured</h3>
-              </div>
-              <Badge className="h-5 shrink-0 border-white/30 bg-white/15 px-1.5 text-[8px] text-white">{planGridOptions.length} options</Badge>
-            </div>
-            <p className="mt-1 text-[10px] leading-4 text-emerald-100">Each card shows the monthly premium and estimated maturity for one maturity-age option. All figures scale from the official reference table (₹1 lakh SA basis) and current FY 2026-27 bonus rates.</p>
-          </div>
-
-          {/* Source citation strip */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 border-b border-emerald-100 bg-emerald-50/80 px-3 py-1.5 text-[8px] text-emerald-900 dark:border-emerald-900/40 dark:bg-emerald-950/20 dark:text-emerald-200">
-            <span><strong>Premium source:</strong> PLI EA table, compiled by Manu VR DPM, revised 26.06.2022 (Ver 4)</span>
-            <span>·</span>
-            <span><strong>Bonus source:</strong> {BONUS_RATE_SOURCE.detail} — ₹52/₹1,000 SA/yr</span>
-            <span>·</span>
-            <span>Planning estimate only — actual bonus re-declared annually</span>
-          </div>
-
-          <div className="p-3">
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {planGridOptions.map((plan, idx) => (
-                <PlanOptionCard key={plan.maturityAge} plan={plan} index={idx} sumAssured={sumAssured} />
-              ))}
-            </div>
-
-            {/* Terminal bonus note */}
-            {planGridOptions.some((p) => p.bonus.terminalBonus > 0) && (
-              <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 p-2 dark:border-amber-900 dark:bg-amber-950/20">
-                <p className="text-[9px] leading-4 text-amber-950 dark:text-amber-100"><strong>+Terminal bonus</strong> (cards marked with badge): ₹20/₹10,000 SA · max ₹1,000 · included above in "Est. maturity" for policies with 20-year+ terms · {TERMINAL_BONUS_SOURCE.split("·")[0]}</p>
-              </div>
-            )}
-
-            {/* Age outside table note */}
-            {profileAge !== null && (profileAge < 19 || profileAge > 36) && (
-              <div className="mt-2 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 p-2 dark:border-amber-800 dark:bg-amber-950/20">
-                <p className="text-[10px] text-amber-950 dark:text-amber-100">Entry age {profileAge} is outside the reference table range (19–36). Use the official PLI quote route for an exact premium.</p>
-                <Button size="sm" className="mt-2 h-8 text-[10px]" onClick={() => openExternal(PLI_QUOTE_URL)}>Open official PLI quote <ExternalLink className="ml-1 h-3 w-3" /></Button>
-              </div>
-            )}
-
-            <p className="mt-2 text-[8px] leading-4 text-muted-foreground">Premium figures are for a ₹1,00,000 SA reference policy scaled to {formatInr(sumAssured)}. First-year monthly premium includes 4.5% service tax; renewal years are lower (2.25%). Maturity estimate = sum assured + reversionary bonus (current declared rate assumed for every future year) + terminal bonus where applicable. Verify with the official PLI Portal before any financial commitment.</p>
-          </div>
-        </Card>
-      )}
-
-      {/* ── Planning studio (maturity-age selector) ──────────────────── */}
-      {newPolicyRoadmapVisible && !planGridAvailable && (
-        <Card className="border-violet-200 bg-gradient-to-br from-violet-50 via-white to-sky-50 p-3 shadow-sm dark:border-violet-900/70 dark:from-violet-950/20 dark:via-background dark:to-sky-950/10 sm:p-4">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-violet-700 dark:text-violet-300">Planning studio</p>
-              <h3 className="mt-0.5 text-sm font-black">Official maturity options for this policy</h3>
-              <p className="mt-1 max-w-2xl text-[10px] leading-4 text-muted-foreground">Premium and final maturity figures require the official quote for this policy class.</p>
-            </div>
-            <Badge variant="outline" className="border-violet-300 bg-white/70 text-[9px] text-violet-800 dark:bg-background/50 dark:text-violet-200">{officialMaturityOptions(selectedPolicy.code).length || "quote-required"} official options</Badge>
-          </div>
-          <div className="mt-3 rounded-lg border border-violet-200 bg-violet-50/60 p-2.5 dark:border-violet-900 dark:bg-violet-950/20">
-            <p className="text-[10px] font-bold text-violet-950 dark:text-violet-100">Official maturity options for {selectedPolicy.label}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {officialMaturityOptions(selectedPolicy.code).length > 0
-                ? officialMaturityOptions(selectedPolicy.code).map((option) => (
-                    <button key={option.value} type="button" onClick={() => setValue("policyTermYears", option.value)}
-                      className={"rounded-md border px-2 py-1 text-[9px] font-bold transition-colors " + (form.policyTermYears === option.value ? "border-violet-600 bg-violet-600 text-white" : "border-violet-200 bg-white/80 text-violet-950 hover:border-violet-400 dark:border-violet-800 dark:bg-background/40 dark:text-violet-100")}>
-                      {option.label}
-                    </button>
-                  ))
-                : <span className="rounded-md border border-dashed border-violet-300 bg-white/70 px-2 py-1 text-[9px] text-violet-900 dark:border-violet-800 dark:bg-background/40 dark:text-violet-100">No public plan-specific term table — official quote required</span>}
-            </div>
-          </div>
-        </Card>
-      )}
-
-      {/* ── Claim result card ────────────────────────────────────────── */}
-      {showResult && feature === "claims" && (
-        <Card className="overflow-hidden border-rose-200 dark:border-rose-900/70">
-          <div className="border-b border-rose-200 bg-rose-50/60 p-3 dark:border-rose-900/70 dark:bg-rose-950/20">
-            <div className="flex items-start gap-2">
-              <div className={`mt-0.5 rounded-full p-1 ${assessment.status === "ready" ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : assessment.status === "not-ready" ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200" : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"}`}>
-                {assessment.status === "ready" ? <CheckCircle2 className="h-3.5 w-3.5" /> : <CircleAlert className="h-3.5 w-3.5" />}
-              </div>
-              <div>
-                <p className="text-xs font-bold">{assessment.title}</p>
-                <p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{assessment.detail}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex gap-1 overflow-x-auto border-b border-rose-200 px-3 py-2 dak-scroll dark:border-rose-900">
-            <ClaimTab active={claimDetailTab === "overview"} label="Overview" onClick={() => setClaimDetailTab("overview")} />
-            <ClaimTab active={claimDetailTab === "documents"} label="Documents" onClick={() => setClaimDetailTab("documents")} />
-            <ClaimTab active={claimDetailTab === "branch"} label="Branch visit" onClick={() => setClaimDetailTab("branch")} />
-          </div>
-
-          <div className="space-y-3 p-3 sm:p-4">
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              <MiniStat label="Policy" value={`${form.family} · ${selectedPolicy.shortLabel}`} />
-              <MiniStat label="Policy duration" value={monthsSinceRiskDate === null ? "Enter dates" : `${monthsSinceRiskDate} months`} />
-              <MiniStat label="Sum assured" value={sumAssured > 0 ? formatInr(sumAssured) : "Not entered"} />
-              <MiniStat label="Premium record" value={premiumsPaid > 0 ? `${premiumsPaid} paid` : "Not entered"} />
-            </div>
-
-            {claimDetailTab === "overview" && journey === "maturity" && (
-              <>
-                <div className="rounded-lg border border-blue-200 bg-blue-50/60 p-3 text-xs dark:border-blue-900 dark:bg-blue-950/20">
-                  <p className="font-bold text-blue-900 dark:text-blue-100">Maturity / survival structure</p>
-                  <p className="mt-1 leading-5 text-blue-950/80 dark:text-blue-100/80">The official maturity SOP describes the benefit as <strong>sum assured plus applicable bonus</strong>. {form.maturityDate ? maturityReached ? "Maturity date has arrived — prepare the official claim request." : "Maturity date has not yet arrived." : "Enter the policy-bond maturity date to check timing."}</p>
-                </div>
-                <div className="rounded-lg border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50 p-3 dark:border-emerald-900 dark:from-emerald-950/25 dark:to-teal-950/20">
-                  <p className="text-xs font-bold text-emerald-950 dark:text-emerald-100">Official-record maturity amount check</p>
-                  <p className="mt-1 text-[10px] leading-4 text-emerald-950/80 dark:text-emerald-100/80">Copy the applicable bonus and deduction figures from the official policy record or authenticated quote.</p>
-                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    <MiniStat label="Sum assured" value={sumAssured > 0 ? formatInr(sumAssured) : "Enter policy value"} />
-                    <MiniStat label="Official bonus" value={form.officialMaturityBonus === "" ? "Required" : formatInr(asNumber(form.officialMaturityBonus))} />
-                    <MiniStat label="Official deductions" value={form.officialMaturityDeductions === "" ? "Required" : formatInr(asNumber(form.officialMaturityDeductions))} />
-                    <MiniStat label="Recorded arithmetic" value={officialRecordMaturityArithmetic === null ? "Copy both values" : formatInr(officialRecordMaturityArithmetic)} />
-                  </div>
-                </div>
-              </>
-            )}
-            {claimDetailTab === "overview" && journey === "death" && (
-              <div className="rounded-lg border border-violet-200 bg-violet-50/60 p-3 text-xs dark:border-violet-900 dark:bg-violet-950/20">
-                <p className="font-bold text-violet-900 dark:text-violet-100">Death-claim case classification — not an approval</p>
-                <p className="mt-1 leading-5 text-violet-950/80 dark:text-violet-100/80">{form.eventDate ? `The entered ${form.deathType} death date is assessed against the later of acceptance and revival date. ` : "Enter the death date to classify the case. "}The official approver verifies documents, policy status, premiums, bonus and any loan before a sanction or rejection.</p>
-              </div>
-            )}
-            {claimDetailTab === "overview" && journey === "surrender" && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-xs dark:border-amber-900 dark:bg-amber-950/20">
-                <p className="font-bold text-amber-950 dark:text-amber-100">Surrender / premature closure preview</p>
-                <p className="mt-1 leading-5 text-amber-950/80 dark:text-amber-100/80">{surrenderPreview.officialQuotePreview === null ? "Copy the official surrender factor and proportionate bonus to unlock the preview." : `Official-factor preview: ${formatInr(surrenderPreview.officialQuotePreview)} before any outstanding-loan treatment.`} The official Surrender Quote remains authoritative.</p>
-              </div>
-            )}
-            {claimDetailTab === "overview" && journey === "loan" && (
-              <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-3 text-xs dark:border-sky-900 dark:bg-sky-950/20">
-                <p className="font-bold text-sky-950 dark:text-sky-100">Official Loan Quote required</p>
-                <p className="mt-1 leading-5 text-sky-950/80 dark:text-sky-100/80">The official loan SOP has the policy system create a Loan Quote with surrender value, admissible percentage, maximum/minimum loan, prior-loan amount and total bonus. Those values are not inferred here.</p>
-              </div>
-            )}
-            {claimDetailTab === "documents" && (
-              <div>
-                <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Prepare these documents</p>
-                <div className="grid gap-1.5 sm:grid-cols-2">
-                  {docs.map((document) => (
-                    <div key={document} className="flex items-start gap-1.5 rounded-md border border-border bg-card p-2 text-[10px]">
-                      <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />{document}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-            {claimDetailTab === "branch" && (
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-900/40">
-                <p className="text-xs font-bold">Before visiting the concerned branch</p>
-                <p className="mt-1 text-[10px] leading-4 text-muted-foreground">Take the policy bond, premium receipt book/Document of Credit, photo ID/address proof, bank details and this local summary. Ask the concerned post office or authorised PLI/RPLI servicing branch to verify the official policy record and issue the applicable maturity, surrender or loan quote.</p>
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2 border-t border-border pt-3">
-              <Button type="button" size="sm" className="h-8 bg-gradient-to-r from-rose-600 to-orange-500 text-xs hover:from-rose-700 hover:to-orange-600" onClick={() => window.print()}>
-                <Printer className="mr-1.5 h-3.5 w-3.5" />Print
-              </Button>
-              <Button type="button" size="sm" variant="outline" className="h-8 text-xs" onClick={() => sharePostalSummary(selectedPolicy.label, form.family)}>
-                <Share2 className="mr-1.5 h-3.5 w-3.5" />Share
-              </Button>
-              <Button type="button" size="sm" className="h-8 text-xs" onClick={() => openExternal(form.family === "PLI" ? PLI_QUOTE_URL : RPLI_INFO_URL)}>
-                Official {form.family} route <ExternalLink className="ml-1 h-3 w-3" />
-              </Button>
-              <Button type="button" size="sm" variant="outline" className="h-8 text-xs" onClick={() => openExternal(sourceForJourney)}>
-                Read official procedure <ExternalLink className="ml-1 h-3 w-3" />
-              </Button>
-            </div>
-            <p className="text-[9px] leading-4 text-muted-foreground">For planning reference only. Final premium, maturity, bonus, surrender, loan and claim amounts are determined by the official India Post policy record and service process.</p>
-          </div>
-        </Card>
-      )}
-
-      {/* ── Official sources footer ──────────────────────────────────── */}
-      <Card className="border-dashed p-3">
-        <p className="text-[10px] font-bold">Official sources</p>
-        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px]">
-          <a href={PLI_INFO_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">PLI information</a>
-          <a href={RPLI_INFO_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">RPLI information</a>
-          <a href={PLI_PORTAL_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">PLI customer portal</a>
-          <a href={CUSTOMER_GUIDELINES_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">Customer guidelines</a>
-          <a href={SURRENDER_SOP_URL} target="_blank" rel="noreferrer" className="text-primary hover:underline">Surrender SOP</a>
-        </div>
-      </Card>
+        <p className="mt-3 text-[8px] leading-4 text-muted-foreground">
+          Planning reference only. Bonus rate: {BONUS_RATE_SOURCE.detail}. Terminal bonus: {TERMINAL_BONUS_SOURCE.split("·")[0]}. Premium and maturity figures shown for PLI Endowment Assurance (ages 19–36) are scaled from an official reference table (Ver 4, 26.06.2022). All other schemes show maturity projections only — premiums require an official quote from your nearest Head Post Office PLI counter.
+        </p>
+      </div>
     </div>
-  );
-}
-
-function Field({ label, hint, children }: { label: string; hint: string; children: ReactNode }) {
-  return (
-    <div className="min-w-0">
-      <Label className="text-[10px] font-semibold">{label}</Label>
-      {children}
-      {hint && <p className="mt-0.5 text-[8px] leading-3 text-muted-foreground">{hint}</p>}
-    </div>
-  );
-}
-function MiniStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-md border border-border bg-muted/25 p-2">
-      <p className="text-[8px] uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-0.5 break-words text-[10px] font-bold leading-4">{value}</p>
-    </div>
-  );
-}
-function ClaimTab({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick}
-      className={`shrink-0 rounded-md border px-2.5 py-1.5 text-[10px] font-semibold transition-colors ${active ? "border-rose-400 bg-rose-50 text-rose-900 dark:border-rose-600 dark:bg-rose-950/30 dark:text-rose-100" : "border-border bg-card text-muted-foreground hover:border-rose-300"}`}>
-      {label}
-    </button>
   );
 }
