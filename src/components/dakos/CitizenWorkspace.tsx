@@ -173,7 +173,7 @@ export function PostOfficeLookup() {
     setGeo(null);
 
     try {
-      const res = await fetch(`/api/pincode?q=${encodeURIComponent(q)}`);
+      const res = await fetch(`/api/v1/external/pincode?q=${encodeURIComponent(q)}`);
       const data = await res.json();
       if (data.status === "success" && data.postOffices?.length > 0) {
         setPostOffices(data.postOffices);
@@ -198,12 +198,12 @@ export function PostOfficeLookup() {
 
     try {
       // Geocode the post office to get coordinates
-      const geoRes = await fetch(`/api/geocode?q=${encodeURIComponent(placeQuery)}`);
+      const geoRes = await fetch(`/api/v1/external/geocode?q=${encodeURIComponent(placeQuery)}`);
       const geoData = await geoRes.json();
       if (geoData.status === "success" && geoData.location) {
         setGeo(geoData.location);
         // Fetch weather using the geocoded coordinates
-        const wRes = await fetch(`/api/weather?lat=${geoData.location.lat}&lon=${geoData.location.lon}`);
+        const wRes = await fetch(`/api/v1/external/weather?lat=${geoData.location.lat}&lon=${geoData.location.lon}`);
         const wData = await wRes.json();
         if (wData.status === "success") {
           setWeather(wData.weather);
@@ -406,11 +406,11 @@ export function PostOfficeLookup() {
                   <div className="font-semibold">{weather.cloudCover}%</div>
                 </div>
               </div>
-              {weather.daily && (
+              {(weather.maxTemp || weather.sunrise) && (
                 <div className="mt-2 pt-2 border-t border-blue-200/50 dark:border-blue-800/40 text-[10px] text-muted-foreground">
-                  🌡️ H: {weather.daily.maxTemp?.toFixed(1)}°C · L: {weather.daily.minTemp?.toFixed(1)}°C
-                  &nbsp;·&nbsp;🌅 {weather.daily.sunrise ? new Date(weather.daily.sunrise).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
-                  &nbsp;·&nbsp;🌇 {weather.daily.sunset ? new Date(weather.daily.sunset).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
+                  🌡️ H: {weather.maxTemp?.toFixed(1)}°C · L: {weather.minTemp?.toFixed(1)}°C
+                  &nbsp;·&nbsp;🌅 {weather.sunrise ? new Date(weather.sunrise).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
+                  &nbsp;·&nbsp;🌇 {weather.sunset ? new Date(weather.sunset).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
                 </div>
               )}
             </div>
