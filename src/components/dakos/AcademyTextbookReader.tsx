@@ -1,7 +1,7 @@
 "use client";
 
-import { FileText, Sparkles } from "lucide-react";
-import type { TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
+import { AlertTriangle, BookOpenCheck, FileText, Lightbulb, ListChecks, Sparkles, Target } from "lucide-react";
+import type { StudyMaterial, TopicDetail, TopicVisualBlueprint } from "@/lib/academy";
 
 type BlueprintNode = { title: string; note?: string };
 type BlueprintLayer = { label: string; description?: string; nodes: BlueprintNode[] };
@@ -292,6 +292,121 @@ function GuideSourceTableView({ table }: { table: GuideSourceTable }) {
 	return <section className="mt-3 overflow-hidden rounded-xl border border-slate-700 bg-white dark:border-slate-500 dark:bg-slate-950"><div className="border-b border-slate-700 bg-slate-950 px-3 py-2 text-white dark:border-slate-500 dark:bg-slate-100 dark:text-slate-950"><h3 className="text-xs font-black leading-4">{table.title}</h3></div><div className="overflow-x-auto"><table className="w-full min-w-[600px] border-collapse text-left text-[11px] leading-4 sm:text-xs"><thead className="bg-slate-100 text-slate-950 dark:bg-slate-900 dark:text-slate-100"><tr>{table.columns.map((column) => <th key={column} className="border-b border-slate-400 px-2.5 py-2 font-black">{column}</th>)}</tr></thead><tbody>{table.rows.map((row, rowIndex) => <tr key={`${table.title}-${rowIndex}`} className={rowIndex % 2 ? "bg-slate-50 dark:bg-slate-900/40" : "bg-white dark:bg-slate-950"}>{row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`} className={`border-b border-slate-200 px-2.5 py-2 align-top dark:border-slate-700 ${cellIndex === 0 ? "font-bold text-slate-950 dark:text-slate-100" : "font-medium text-slate-700 dark:text-slate-300"}`}>{cell}</td>)}</tr>)}</tbody></table></div></section>;
 }
 
+// ── Explained study layer: hook, key definitions, worked example, exam ──────
+// traps and quick recap — rendered from the studyMaterial teaching fields
+// written by the Academy content team, distinct from the verbatim official
+// text shown further down by OfficialStudyText / DefinitionsStudyCards.
+
+export type KeyDefinitionPair = { term: string; body: string };
+
+export function parseKeyDefinitions(text: string): KeyDefinitionPair[] {
+	return text.split("\n").map((line) => line.trim()).filter(Boolean).flatMap((line) => {
+		const match = line.match(/^(.+?)\s+—\s+(.+)$/);
+		if (!match) return [{ term: line, body: "" }];
+		return [{ term: match[1].trim(), body: match[2].trim() }];
+	});
+}
+
+export function parseRevisionPoints(text: string): string[] {
+	return text.split("\n").map((line) => line.replace(/^-\s*/, "").trim()).filter(Boolean);
+}
+
+const EXPLAINED_PALETTES = [
+	{ border: "border-sky-200 dark:border-sky-900/70", bg: "from-sky-50 via-white to-cyan-50 dark:from-sky-950/25 dark:via-background dark:to-cyan-950/15", text: "text-sky-800 dark:text-sky-200" },
+	{ border: "border-emerald-200 dark:border-emerald-900/70", bg: "from-emerald-50 via-white to-teal-50 dark:from-emerald-950/25 dark:via-background dark:to-teal-950/15", text: "text-emerald-800 dark:text-emerald-200" },
+	{ border: "border-violet-200 dark:border-violet-900/70", bg: "from-violet-50 via-white to-fuchsia-50 dark:from-violet-950/25 dark:via-background dark:to-fuchsia-950/15", text: "text-violet-800 dark:text-violet-200" },
+];
+
+function StudyMaterialExplained({ studyMaterial, topicIndex }: { studyMaterial: StudyMaterial; topicIndex: number }) {
+	const definitions = studyMaterial.keyDefinitions ? parseKeyDefinitions(studyMaterial.keyDefinitions) : [];
+	const revisionPoints = studyMaterial.quickRevision ? parseRevisionPoints(studyMaterial.quickRevision) : [];
+	const pal = EXPLAINED_PALETTES[topicIndex % EXPLAINED_PALETTES.length];
+
+	return (
+		<section className="mb-5 space-y-4">
+			{/* Hook / plain-language explanation */}
+			{studyMaterial.explanationEn && (
+				<div className={`overflow-hidden rounded-2xl border bg-gradient-to-br shadow-sm ${pal.border} ${pal.bg}`}>
+					<div className="flex items-start gap-2.5 border-b border-black/5 px-4 py-3 dark:border-white/5">
+						<BookOpenCheck className={`mt-0.5 h-4 w-4 shrink-0 ${pal.text}`} />
+						<div>
+							<p className={`text-[9px] font-black uppercase tracking-[0.15em] ${pal.text}`}>Understand it</p>
+							{studyMaterial.learningObjective && <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{studyMaterial.learningObjective}</p>}
+						</div>
+					</div>
+					<p className="px-4 py-3.5 text-[13px] leading-6 text-foreground/90 sm:text-sm sm:leading-7">{studyMaterial.explanationEn}</p>
+				</div>
+			)}
+
+			{/* Key definitions grid */}
+			{definitions.length > 0 && (
+				<div>
+					<p className="mb-2 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] text-muted-foreground">
+						<Target className="h-3.5 w-3.5" /> Key definitions
+					</p>
+					<div className="grid gap-2 sm:grid-cols-2">
+						{definitions.map((def) => (
+							<div key={def.term} className="rounded-xl border border-border bg-card p-3 shadow-sm">
+								<p className="text-[12px] font-black leading-4">{def.term}</p>
+								{def.body && <p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">{def.body}</p>}
+							</div>
+						))}
+					</div>
+				</div>
+			)}
+
+			{/* Worked example */}
+			{studyMaterial.exampleText && (
+				<div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+					<div className="flex items-center gap-2 border-b border-border bg-muted/40 px-3.5 py-2">
+						<Sparkles className="h-3.5 w-3.5 text-primary" />
+						<p className="text-[11px] font-black">Worked example</p>
+					</div>
+					<p className="px-3.5 py-3 text-[12px] leading-6 text-foreground/90">{studyMaterial.exampleText}</p>
+				</div>
+			)}
+
+			{/* Exam focus / traps */}
+			{studyMaterial.examFocus && (
+				<div className="rounded-xl border-l-4 border-amber-500 bg-amber-50/70 px-4 py-3 dark:bg-amber-950/20">
+					<p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-amber-800 dark:text-amber-200">
+						<AlertTriangle className="h-3.5 w-3.5" /> Exam focus — common traps
+					</p>
+					<p className="mt-1.5 text-[12px] leading-5 text-amber-950 dark:text-amber-100">{studyMaterial.examFocus}</p>
+				</div>
+			)}
+
+			{/* Quick revision */}
+			{revisionPoints.length > 0 && (
+				<div className="rounded-xl border border-border bg-muted/25 p-3.5">
+					<p className="mb-2 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-muted-foreground">
+						<ListChecks className="h-3.5 w-3.5" /> Quick revision
+					</p>
+					<ol className="space-y-2">
+						{revisionPoints.map((point, i) => (
+							<li key={i} className="flex items-start gap-2.5 text-[12px] leading-5">
+								<span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-primary text-[9px] font-black text-primary-foreground">{i + 1}</span>
+								{point}
+							</li>
+						))}
+					</ol>
+				</div>
+			)}
+
+			{/* Teaching aid / memory hook */}
+			{studyMaterial.teachingAidText && (
+				<div className="flex items-start gap-2.5 rounded-xl border border-yellow-300 bg-yellow-50/70 px-4 py-3 dark:border-yellow-900/50 dark:bg-yellow-950/15">
+					<Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-yellow-600" />
+					<div>
+						{studyMaterial.teachingAidLabel && <p className="text-[10px] font-black uppercase tracking-[0.12em] text-yellow-800 dark:text-yellow-200">{studyMaterial.teachingAidLabel}</p>}
+						<p className="mt-0.5 text-[12px] leading-5 text-yellow-950 dark:text-yellow-100">{studyMaterial.teachingAidText}</p>
+					</div>
+				</div>
+			)}
+		</section>
+	);
+}
+
 export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
 		const { topic, studyMaterial } = detail;
 		const topicVisuals = detail.visuals ?? [];
@@ -299,5 +414,5 @@ export function AcademyTextbookReader({ detail }: { detail: TopicDetail }) {
 		const guideSourceTable = guideSourceTableForTopic(topic.id);
 		const displayText = officialSourceTextForDisplay(topic.id, studyMaterial.officialExtract ?? "");
 		const definitionCards = topic.id === "p1-definitions" ? extractDefinitionStudyCards(studyMaterial.officialExtract ?? "") : [];
-			return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p>{isPaperII && <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 py-2 text-[10px] font-bold leading-4 text-indigo-50"><Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />Field operations study sequence: visual map first, then complete official rule text.</div>}</div><div className="p-3 sm:p-5"><section>{topicVisuals.length > 0 && <div className="mb-4 space-y-3">{topicVisuals.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</div>}<div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && topic.id !== "p1-products-services" && <GuideSourceTableView table={guideSourceTable} />}{definitionCards.length ? <DefinitionsStudyCards cards={definitionCards} /> : studyMaterial.officialExtract ? <OfficialStudyText text={displayText} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section></div></article>;
+			return <article className="academy-study-reader overflow-hidden rounded-2xl border bg-card shadow-sm"><div className="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-4 text-white sm:p-6"><p className="text-[9px] font-bold uppercase tracking-[0.13em] text-indigo-200">{topic.sectionLabel} · Textbook chapter</p><h1 className="mt-1 max-w-3xl text-2xl font-black tracking-tight sm:text-3xl">{topic.title}</h1><p className="mt-2 max-w-3xl text-xs leading-5 text-indigo-100/80 sm:text-sm sm:leading-6">{topic.syllabusText}</p>{isPaperII && <div className="mt-3 inline-flex max-w-full items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-2.5 py-2 text-[10px] font-bold leading-4 text-indigo-50"><Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />Field operations study sequence: visual map first, then complete official rule text.</div>}</div><div className="p-3 sm:p-5"><section>{topicVisuals.length > 0 && <div className="mb-4 space-y-3">{topicVisuals.map((visual) => <BlueprintDiagram key={visual.id} visual={visual} />)}</div>}{studyMaterial.explanationEn && <StudyMaterialExplained studyMaterial={studyMaterial} topicIndex={topic.sortOrder ?? 0} />}<div className="flex items-center gap-2"><FileText className="h-4 w-4 text-primary" /><h2 className="text-lg font-extrabold">Official study text</h2></div>{guideSourceTable && topic.id !== "p1-products-services" && <GuideSourceTableView table={guideSourceTable} />}{definitionCards.length ? <DefinitionsStudyCards cards={definitionCards} /> : studyMaterial.officialExtract ? <OfficialStudyText text={displayText} /> : <div className="mt-3 rounded-xl border bg-muted/30 p-3 text-[13px] leading-6 sm:text-sm sm:leading-7">Official text will appear only after its source section is reviewed. No unsupported coaching text is substituted.</div>}</section></div></article>;
 }
