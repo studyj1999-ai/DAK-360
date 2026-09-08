@@ -1197,71 +1197,106 @@ Revenue Stamp — a Central Government stamp sold at post offices but never vali
 			ID: "material-p1-posting-rules-v1", TopicID: "p1-posting-rules",
 			OfficialExtract:        paperIGuidePackingPosting,
 			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 15–25", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
-			ExplanationEN:       "",
+			ExplanationEN: `This block of clauses covers everything between writing an address and the article actually leaving the post office. Packing (15) requires strong covers for anything liable to crushing, since every article gets stamped by at least two post offices and takes real pressure in transit; if wax-cloth is used, an outer layer of strong paper must still be able to carry the date-stamp and postage stamps. Sealing (16) recommends a layer of tissue paper under sealing wax on unregistered articles, so the wax does not injure the article or others it touches in transit — especially important for foreign mail passing through hot climates. Clause 17 draws a hard line for valuables: coin, bullion, precious stones, jewellery, gold or silver articles, and currency or bank notes may only be sent by insured post, never in an unregistered letter or parcel. Letter boxes (18-20) come with their own restrictions — machine-franked articles are banned from every letter box, boxes marked "for letters only" or for Air Mail/QMS articles must only take that class of article, and oversized official mail can instead be handed in at a counter or van window. Clause 21 sets the timing rule that matters most for registered, insured, and value-payable articles: they must be presented at least half an hour before the closing time of whichever mail they are meant to travel by, and clearly marked as such on the cover. Clause 22 simply advises posting early to avoid the congestion and delay that builds up right before a mail's despatch. Clauses 23-25 round off the presentation rules: stamps must be completely adherent to the article itself, at the top right corner of the address side, never on the contents or a separate label; non-postal labels or seals that could be mistaken for stamps or franking impressions are barred from the address side; and the public is advised to use higher-denomination stamps rather than crowding the article with many low-value ones.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			LearningObjective:   "Recall the operational rules for packing, sealing, and posting valuables, letter-box restrictions, the half-hour advance-presentation rule for registered/insured/value-payable articles, and the correct way to affix postage stamps.",
+			KeyDefinitions: `Packing (Clause 15) — articles liable to crushing need strong covers; wax-cloth must still have an outer paper layer strong enough to carry date-stamps and postage stamps.
+Sealing (Clause 16) — lay tissue paper under sealing wax on unregistered articles to prevent injury to the article and others it contacts in transit.
+Insured-only valuables (Clause 17) — coin, bullion, precious stones, jewellery, gold/silver articles, and currency or bank notes may only be sent by insured post, never unregistered.
+Special Letter Boxes (Clause 19) — boxes marked "For letters only" or for Air Mail/QMS articles must only receive that class; other articles risk detention.
+Special-treatment articles (Clause 21) — registered, insured, value-payable articles, or those needing a certificate of posting, must be presented at least half an hour before the relevant mail's closing time, clearly marked on the cover.`,
+			ExampleText: `A customer tries to hand in a registered letter ten minutes before the mail is due to close. Under Clause 21, registered, insured, and value-payable articles must be presented at least half an hour before closing time to travel by that particular mail — this letter has missed the window and will go out with the next mail instead, not the one the customer intended.`,
+			ExamFocus: `Three traps recur in this topic. First, the "at least half an hour" rule in Clause 21 applies specifically to registered, insured, and value-payable articles — ordinary unregistered letters carry no such advance-presentation requirement. Second, Clause 17's insured-only rule for valuables is often confused with registered post; the Guide is explicit that registered is not sufficient for coin, jewellery, gold/silver, or currency notes. Third, special letter boxes (Clause 19) are restricted strictly to their marked purpose — posting the wrong class of article there risks detention, not just a delay.`,
+			QuickRevision: `- Packing (15): strong covers for fragile items; wax-cloth needs an outer paper layer that can still take stamps.
+- Sealing (16): tissue paper under sealing wax, especially for hot-climate foreign mail.
+- Valuables (17): coin, bullion, jewellery, gold/silver, currency notes — insured post only, never unregistered.
+- Letter Boxes (18): machine-franked articles are banned from every letter box.
+- Special Letter Boxes (19): "For letters only" and Air Mail/QMS boxes are restricted to their marked class.
+- Special-treatment articles (21): present at least half an hour before mail closing; mark the cover Registered/Insured/Value-payable.
+- Stamp placement (23): completely adherent, top-right corner of the address side.
+- Minimum stamps (25): use higher-denomination stamps rather than many low-value ones.`,
+			TeachingAidLabel: "Half-hour rule", TeachingAidText: "Registered, insured, and value-payable articles all share one number to remember: present them at least 30 minutes before the mail closes, or they miss that mail entirely and go out with the next one.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-address-v1", TopicID: "p1-address",
 			OfficialExtract:        paperIGuideMethodsAddress,
 			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 26–31", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
-			ExplanationEN:       "",
+			ExplanationEN: `Clause 26 states the underlying principle plainly: a postal article's address must be complete and definite enough for easy transmission and delivery, without the post office having to make an elaborate enquiry to work out who it belongs to. Everything else in this topic exists to make that principle concrete. The Guide sets out a preferred layout for urban addresses: the addressee's name and profession (if relevant), then house number/name and street, then locality or mohalla, then the Post Town written in block letters exactly as spelled in the official List of Post Offices and underlined, with the PIN Code noted below it, and finally the district and state. Getting the Post Town and PIN right matters more than any other single element, since sorting and delivery downstream depend on both.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			LearningObjective:   "Recall the completeness principle behind Clause 26 and the recommended address layout, especially the correct treatment of the Post Town name and PIN Code.",
+			KeyDefinitions: `Address completeness principle (Clause 26) — an address must be complete and definite enough for delivery without elaborate enquiry.
+Post Town — written in block letters per the official List of Post Offices spelling, underlined, with the PIN Code noted directly below it.
+Address order (urban) — name and profession, then house/street, then locality, then Post Town and PIN, then district and state.`,
+			ExampleText: `An address is written with the correct house number and street, but the sender writes the town name in lowercase cursive without underlining and omits the PIN Code. Under Clause 26, this address is incomplete in the sense the Guide cares about — the Post Town identification, which sorting depends on most, has not been given in the recommended clear, underlined, PIN-coded form.`,
+			ExamFocus: `The exam angle here is usually the completeness principle itself — an address can look detailed and still fail Clause 26's test if the Post Town and PIN are not clearly distinguished from the rest of the address. Don't mistake "long address" for "complete address."`,
+			QuickRevision: `- Core rule: address must be complete and definite enough for delivery without elaborate enquiry (Clause 26).
+- Recommended order: name/profession, house/street, locality, Post Town (block letters, underlined) + PIN below it, district, state.
+- Post Town spelling should match the official List of Post Offices.`,
+			TeachingAidLabel: "PIN below town", TeachingAidText: "Picture the Post Town name underlined with the PIN Code sitting directly beneath it, like a two-line stamp. That's the one detail the Guide is most specific about.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-boxes-bags-v1", TopicID: "p1-boxes-bags",
 			OfficialExtract:        paperIGuidePostBoxesBags,
 			ExtractSourceReference: "Post Office Guide Part I, Section I — General, Clauses 55–56", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
-			ExplanationEN:       "",
+			ExplanationEN: `Post Boxes (Clause 55) and Post Bags (Clause 56) are both rental delivery facilities offered at certain post offices, and Clause 56 explicitly applies the Post Box rules to Post Bags with only a few differences. A Post Box only delivers fully prepaid, unregistered letter-mail articles addressed to the Box Number itself — letters, inland letter cards, postcards, aerogrammes, registered newspapers, and books. Articles addressed to other people "care of" the Box Number are normally not delivered through it, except in four specific situations: legitimate personnel of a firm renting the box, family members and guests of the renter, trainees or inmates of a recognised institution, and casual visitors or commercial representatives staying with the renter. Registered, insured, and value-payable articles, along with money orders, are handled differently — they go through the postman as usual, addressed to the specific person or firm the Box is registered to, and are returned to the sender if that registration has lapsed. A Post Bag works the same way in principle, but the renter supplies the bag along with a lock and duplicate key; the bag (unless it shares a number with a Post Box) can also be used by the renter to hand in their own outgoing prepaid mail for posting.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			LearningObjective:   "Recall what a Post Box delivers directly versus what must go through the postman instead, and the four exceptions that allow care-of delivery through a rented Box.",
+			KeyDefinitions: `Post Box (Clause 55) — a rented facility delivering only fully prepaid, unregistered letter-mail articles addressed to the Box Number itself.
+"Care of" exceptions — the four situations where mail addressed to someone else via a Box Number is still delivered: firm personnel, family/guests, institutional trainees/inmates, and staying visitors/representatives.
+Post Bag (Clause 56) — the same rental delivery system as a Post Box, but using a bag with lock and key supplied by the renter; may double as a posting facility for the renter's own outgoing mail.`,
+			ExampleText: `A firm renting a Post Box receives a letter addressed to a business guest who is staying with the firm's owner. Under the "care of" exceptions in Clause 55(1)(a), this qualifies as a guest of the renter, so it is delivered through the Post Box — unlike an ordinary registered letter for the same guest, which would still have to go through the postman.`,
+			ExamFocus: `The most tested distinction is unregistered-via-box versus registered/insured/VP/money-order-via-postman. Students often assume a Post Box handles everything addressed to the renter; it explicitly does not cover accountable articles, which always route through the postman to the named person or firm.`,
+			QuickRevision: `- Post Box delivers only fully prepaid, unregistered letter-mail articles addressed to the Box Number.
+- Four "care of" exceptions: firm personnel, family/guests, institutional trainees, staying visitors/representatives.
+- Registered, insured, VP articles, and money orders always go through the postman to the named renter, not through the Box.
+- Post Bag = same rules as Post Box, renter supplies bag + lock + key; may also be used to post the renter's own outgoing mail.`,
+			TeachingAidLabel: "Box for simple, postman for valuable", TeachingAidText: "If it's a plain prepaid letter or postcard, it can go through the Box. If money, registration, or insurance is involved, it always goes through the postman instead.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-official-articles-v1", TopicID: "p1-official-articles",
 			OfficialExtract:        paperIGuideOfficialArticles,
 			ExtractSourceReference: "Post Office Guide Part I, Section III — Official Postal Articles, Clauses 198–208", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
-			ExplanationEN:       "",
+			ExplanationEN: `Official postal articles follow the same postage rates and registration/insurance/value-payable rules as ordinary articles of the same class (Clause 198(a)), with one notable exception for official parcels containing office files, which may bundle more than one internal communication as long as no single file exceeds what it already held when dispatched. What makes an article "official" in the Guide's eyes is the superscription it must carry: "On India Government Service" for Government officials authorised to use service postage stamps, or "On Service" for other authorised users, always supported by the sender's signature and official designation in the lower-left corner. Without a valid superscription and signature, service stamps or franking impressions on the article are simply not recognised by the post office as payment (Clause 198(c)) — the article is treated as if postage had not been validly paid at all. Clause 199 then sets the recovery rule: unpaid or insufficiently paid official articles are charged the same as ordinary unpaid mail — the full prepaid rate if wholly unpaid, or just the deficiency if underpaid — though a subordinate may be permitted to send official articles unprepaid to a superior where handling stamps is judged inconvenient. Clause 200 lists exactly who is entitled to use service stamps in the first place: essentially all serving Government officials (not those on leave or retired), plus a named list of university Vice-Chancellors and Registrars and a few other specified office-holders.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			LearningObjective:   "Recall what makes a postal article officially exempt from personal postage rules — the required superscription and signature — and what happens when that requirement is not met.",
+			KeyDefinitions: `Superscription requirement (Clause 198(b)) — official articles must bear "On India Government Service" (Government officials) or "On Service" (other authorised users), with the sender's signature and official designation in the lower-left corner.
+Unrecognised service stamps (Clause 198(c)) — service stamps or franking on an article lacking the proper superscription and signature are not recognised as valid postage payment.
+Unpaid/insufficiently paid official article (Clause 199) — charged the same as ordinary mail: full rate if unpaid, only the deficiency if underpaid.
+Entitled users of service stamps (Clause 200) — serving Government officials (excluding those on leave or retired) plus a specified list of university and institutional office-holders.`,
+			ExampleText: `A Government official posts an official file as a parcel without prepaying postage, believing the "On India Government Service" superscription alone covers it. Under Clause 198(b), the superscription must be supported by the sender's signature and official designation — without that signature, the service stamp impression is not recognised, and the parcel is treated as unpaid under Clause 199, chargeable at the full prepaid rate on delivery.`,
+			ExamFocus: `The recurring trap is treating the superscription alone as sufficient — Clause 198(b) requires the signature and designation too. A second trap is assuming any government employee can use service stamps for anything; Clause 200 limits this to officials not on leave or retired, plus a specific named list of other office-holders.`,
+			QuickRevision: `- Same postage/registration/insurance rules as ordinary articles, except official parcels of files may bundle multiple communications (Clause 198(a)).
+- Superscription required: "On India Government Service" or "On Service" + signature + designation, lower-left corner.
+- Missing signature = service stamp not recognised = treated as unpaid (Clauses 198(c), 199).
+- Unpaid: full rate charged; underpaid: only the deficiency charged.
+- Service stamps limited to serving officials (not leave/retired) plus a specified list of other office-holders (Clause 200).`,
+			TeachingAidLabel: "Stamp plus signature", TeachingAidText: "A service superscription without a signature is worth nothing under the Guide — the signature and designation are what actually validate the free/official postage, not the stamp or the wording alone.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-prohibited-articles-v1", TopicID: "p1-prohibited-articles",
 			OfficialExtract:        paperIGuideProhibitedArticles,
 			ExtractSourceReference: "Post Office Guide Part I, Section IV — Prohibited Postal Articles, Clauses 209–214", ExtractPageReference: "User-supplied PO Guide Part I; bounded syllabus clause range",
-			ExplanationEN:       "",
+			ExplanationEN: `Clause 209 lists what the Inland post refuses to carry at all, as ten numbered categories. Anything illegal under any enactment in force heads the list, followed by indecent or obscene material in any form, and any article whose cover carries indecent, obscene, seditious, scurrilous, threatening, or grossly offensive words or marks. Physically dangerous items come next: explosives, inflammable, dangerous, filthy, noxious or deleterious substances, and any sharp instrument that is not properly protected (the Guide specifically warns against using pins to fasten reply postcards together, since they can injure other mail). Living creatures or anything else noxious or likely to injure the article, an officer, or other mail are banned too. Lottery material is prohibited unless it relates to a lottery organised or authorised by Government, and even then only if the cover carries a declaration naming the authorising notification plus the sender's name and address. Newspapers that have not complied with the Press and Registration of Books Act, 1867 are barred, as is gold coin or bullion worth more than Rs. 10,000 (valued at the market rate on the date and place of posting). The list continues beyond what the supplied source shows in full, so a specific "what number is this prohibition" question should always be checked against the complete Clause 209 text rather than assumed from this partial list.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			LearningObjective:   "Recall the ten-category structure of Clause 209's general prohibitions, particularly the exception mechanism for authorised Government lotteries and the Rs. 10,000 gold/bullion threshold.",
+			KeyDefinitions: `General Prohibitions (Clause 209) — a numbered list of article types the Inland post refuses to transmit at all, regardless of postage paid.
+Lottery exception — Government-authorised lottery material is allowed only with a cover declaration naming the authorising notification, plus sender name and address.
+Sharp-instrument rule — any sharp instrument not properly protected is prohibited; pins used to fasten reply postcards are specifically flagged as a risk to other mail.
+Gold/bullion threshold — gold coin or bullion exceeding Rs. 10,000 in market value on the date and place of posting is prohibited.`,
+			ExampleText: `A sender wants to post lottery tickets for a state government lottery. Under Clause 209(7), this is allowed only if the cover carries a declaration that the lottery is authorised or organised by Government, citing the notification details, along with the sender's name and address — an ordinary, undeclared lottery mailing remains prohibited.`,
+			ExamFocus: `The Rs. 10,000 gold/bullion threshold and the lottery exception's declaration requirement are the two most specific, testable numbers in this topic. Also watch for questions that quote only part of the list and ask which category a described item falls under — the ten categories are not interchangeable, and "obscene" (category 2), "seditious markings" (category 3), and "dangerous substance" (category 4) are commonly confused with each other.`,
+			QuickRevision: `- 10 numbered prohibition categories under Clause 209 (list continues beyond what is captured here).
+- Category 1: anything illegal under any current enactment.
+- Category 2-3: obscene material, and indecent/seditious/threatening cover markings.
+- Category 4-6: explosives/dangerous substances; unprotected sharp instruments; noxious living creatures.
+- Category 7: lottery material, except Government-authorised lotteries with a proper cover declaration.
+- Category 8-9: non-compliant newspapers; gold/bullion over Rs. 10,000 market value.`,
+			TeachingAidLabel: "Ten-item danger list", TeachingAidText: "Group them mentally as: illegal/offensive content (1-3), physically dangerous (4-6), and financially/legally restricted (7-9). That grouping makes the ten categories much easier to recall in order.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p2-delivery-mails-v1", TopicID: "p2-delivery-mails",
@@ -1298,59 +1333,90 @@ Revenue Stamp — a Central Government stamp sold at post offices but never vali
 			OfficialExtract:        currentProductsAndServicesSources,
 			ExtractSourceReference: "India Post first-party pages: https://www.indiapost.gov.in/mailproducts ; https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff ; https://www.indiapost.gov.in/mailproducts/internationalservices ; https://www.indiapost.gov.in/banking-services/savings ; https://www.indiapost.gov.in/moneyremittance ; https://www.indiapost.gov.in/insurance-services/pli ; https://www.indiapost.gov.in/insurance-services/rpli ; https://www.indiapost.gov.in/sparsh-philately ; https://www.indiapost.gov.in/business-services ; Ministry of Finance Q2 FY 2026–27 rate notification: https://dea.gov.in/files/budget_division_documents/Q2ROI.pdf",
 			ExtractPageReference:   "First-party pages rechecked 26 August 2026. India Post Mails, Saving Schemes, PLI and RPLI pages state ‘Last reviewed and updated on 12 August, 2026’; the rate paragraph is expressly limited to 1 July 2026 to 30 September 2026. The SPARSH/Philately block itself states ‘Last Updated: 14 Feb 2022’ and is retained with that source date.",
-			ExplanationEN:          "",
-			ExplanationHinglish:    "",
-			LearningObjective:      "",
-			KeyDefinitions:         "",
-			ExampleText:            "",
-			ExamFocus:              "",
-			QuickRevision:          "",
-			TeachingAidLabel:       "", TeachingAidText: "",
-			VerificationStatus: "current_source_verified", ContentVersion: 3,
+			ExplanationEN: `This topic is deliberately sourced differently from the rest of Paper I Part A — the syllabus itself directs it to the current India Post website rather than to the 1985 Guide, since products, tariffs and channels change over time in a way the historical clauses don't track. The current India Post site organises its offerings into five groups matching the syllabus wording: Mails (letters, letter cards, postcards, book post, literature for the blind, periodical post, registered newspapers, and parcel products), Banking and Remittances (Post Office savings schemes and money-remittance services), Insurance (PLI and RPLI), Stamps (the SPARSH/Philately programme), and Business services. Because these are live, first-party pages rather than a fixed historical text, every fact used from this topic should be checked against its stated review date before being treated as current — the Mails, Savings, PLI and RPLI pages were last reviewed in August 2026, the rate notification is explicitly time-boxed to a single quarter, and the Philately page carries a much older 2022 update date that should not be assumed still accurate.`,
+			ExplanationHinglish: "",
+			LearningObjective:   "Recall the five current product/service categories India Post organises its offerings into, and treat every specific rate or date from this topic as needing a fresh check against the live source rather than memorising it as fixed.",
+			KeyDefinitions: `Mails — letters, letter cards, postcards, book post, literature for the blind, periodical post, registered newspapers, and parcel products.
+Banking and Remittances — Post Office savings schemes and money-remittance services.
+Insurance — Postal Life Insurance (PLI) and Rural Postal Life Insurance (RPLI).
+Stamps — the SPARSH/Philately programme.
+Business services — India Post's business-facing service offerings.`,
+			ExampleText: `A question asks which category "Book Post" falls under. Since it is listed among the domestic mail services on the current India Post Mails page, it belongs to the Mails category — not Business services, even though it involves a commercial-sounding rate structure.`,
+			ExamFocus: `The main exam risk here is treating an old or remembered figure as current. This topic explicitly draws from live web pages with stated review dates, some recent (August 2026) and one much older (Philately, 2022) — always note which review date backs a specific fact before relying on it.`,
+			QuickRevision: `- Five categories: Mails, Banking and Remittances, Insurance, Stamps, Business services.
+- Mails covers letters, letter cards, postcards, book post, literature for the blind, periodical post, registered newspapers, parcels.
+- Insurance = PLI (urban) + RPLI (rural).
+- Every fact here is current-sourced, not historical Guide-sourced — check the review date before quoting a figure.`,
+			TeachingAidLabel: "Five-category map", TeachingAidText: "Mails, Money (Banking/Remittances), Cover (Insurance), Collectibles (Stamps), Business — five buckets, and every India Post product fits into exactly one.",
+			VerificationStatus: "current_source_verified", ContentVersion: 4,
 		},
 		{
 			ID: "material-p1-letterbox-peon-v1", TopicID: "p1-letterbox-peon",
 			OfficialExtract: `18. Letter Boxes – Letters, postcards, inland letter cards and packets may be posted in the letter-boxes in the post offices / mail offices, installed in public places, in mobile post offices and steamers provided the postage due and late-fee prescribed for the purposes are fully prepaid. Machine franked articles should not be posted in these letter boxes.
 
-19. Posting in Special Letter Boxes – Letter Boxes marked ‘For letters only’ should be used for the posting only of letters and postcards. Similarly, the special letter boxes provided in the cities for posting of Air Mail Articles and QMS articles be used only for posting such classes of articles. Other articles if posted in such special letter-boxes are liable to detention. QMS articles should bear full PIN below the name of the town of destination.`,
+19. Posting in Special Letter Boxes – Letter Boxes marked 'For letters only' should be used for the posting only of letters and postcards. Similarly, the special letter boxes provided in the cities for posting of Air Mail Articles and QMS articles be used only for posting such classes of articles. Other articles if posted in such special letter-boxes are liable to detention. QMS articles should bear full PIN below the name of the town of destination.`,
 			ExtractSourceReference: "Post Office Guide Part I, Section I, Clauses 18–19; the supplied Paper I syllabus places Duties of Letter Box Peon under Post Office Guide Part I", ExtractPageReference: "User-supplied PO Guide Part I, Clauses 18–19; supplied syllabus image page 13",
-			ExplanationEN:       "",
+			ExplanationEN: `The topic's title, "Duties of Letter Box Peon", is drawn from the clauses governing what can legally be dropped into a letter box in the first place — since the peon's clearance duty only makes sense against those rules. An ordinary letter box (at a post office, mail office, in a public place, mobile post office, or steamer) accepts fully prepaid letters, postcards, inland letter cards, and packets, along with any prescribed late fee where relevant. Machine-franked articles are explicitly barred from every letter box, full stop, regardless of type. Beyond ordinary boxes, some cities have special-purpose boxes: those marked "For letters only" accept just letters and postcards, and separate boxes exist purely for Air Mail and QMS (Quick Mail Service) articles, which must additionally carry the full PIN Code beneath the destination town's name. Posting the wrong class of article in one of these special boxes does not just cause delay — the Guide says such articles are liable to detention.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "historical_source_verified", ContentVersion: 2,
+			LearningObjective:   "Recall which article types an ordinary letter box accepts, why machine-franked articles are always excluded, and the consequence of posting the wrong article class into a special-purpose letter box.",
+			KeyDefinitions: `Ordinary letter box (Clause 18) — accepts fully prepaid letters, postcards, inland letter cards, and packets; found at post/mail offices, public places, mobile post offices, and steamers.
+Machine-franked exclusion — machine-franked articles are barred from every letter box without exception.
+"For letters only" box (Clause 19) — accepts only letters and postcards, nothing else.
+Air Mail / QMS box (Clause 19) — reserved for Air Mail and Quick Mail Service articles only; these must carry the full PIN Code below the destination town name.`,
+			ExampleText: `Someone posts a QMS parcel into a box marked "For letters only" because it happened to be the nearest box. Under Clause 19, this article is now in the wrong class of box entirely and is liable to detention — not simply delayed to the next collection, but held up pending correction.`,
+			ExamFocus: `The most common trap is forgetting that the machine-franked exclusion applies to every letter box without exception, not just special ones. A second trap is treating "liable to detention" as a minor inconvenience — the Guide uses this phrase deliberately for wrong-class postings in special boxes, which is a stronger consequence than ordinary late collection.`,
+			QuickRevision: `- Ordinary box: fully prepaid letters, postcards, inland letter cards, packets (plus late fee where applicable).
+- Machine-franked articles: never accepted in any letter box.
+- "For letters only" box: letters and postcards only.
+- Air Mail/QMS box: only those article classes, and QMS articles need the full PIN below the town name.
+- Wrong-class posting in a special box = liable to detention.`,
+			TeachingAidLabel: "Right box, right class", TeachingAidText: "Every special-purpose box is a promise to the sorting system about what's inside. Break that promise and the Guide's answer is detention, not just a delay.",
+			VerificationStatus: "historical_source_verified", ContentVersion: 3,
 		},
 		{
 			ID: "material-p1-general-awareness-v1", TopicID: "p1-general-awareness",
 			OfficialExtract:        `Paper I, Part B — General Awareness / Knowledge: Indian Geography; Civics; General Knowledge; Indian culture and freedom struggle; Ethics and morale study.`,
 			ExtractSourceReference: "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B", ExtractPageReference: "Syllabus page 13",
-			ExplanationEN:       "",
+			ExplanationEN: `This block covers 10 of the 50 Paper I questions, drawn from five named areas rather than a single fixed text — which changes how it should be studied compared to the clause-based topics. Indian Geography and Civics reward learning the stable structural facts (states and capitals, major rivers and mountain ranges, the three tiers of government, fundamental rights and duties) that don't shift year to year. General Knowledge and current affairs are the one area genuinely time-sensitive to the exam date itself — since this study material cannot know which year a given attempt falls in, the right preparation habit is a recent-months news round-up close to the actual exam date, not a fixed list memorised months in advance. Indian culture and the freedom struggle reward the same stable-fact approach as geography and civics: major freedom movements, key dates and figures, and cultural landmarks are not going to change between now and exam day. Ethics and morale study, unlike the other four, is not a fact-recall area at all — it typically tests judgement on workplace conduct, integrity, and public-service values through short scenario-style questions, so the preparation is less about memorising and more about internalising why a postal employee's honesty and courtesy matter operationally, not just morally.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "syllabus_source_declared", ContentVersion: 3,
+			LearningObjective:   "Recognise which of the five General Awareness sub-areas reward stable fact memorisation, which one is genuinely time-sensitive and needs close-to-exam preparation, and which one tests judgement rather than recall.",
+			KeyDefinitions: `Indian Geography — physical and political geography of India: states, capitals, rivers, mountain ranges, and similar stable facts.
+Civics — structure of government, fundamental rights and duties, and how Indian governance is organised.
+General Knowledge — the one genuinely time-sensitive sub-area; needs a close-to-exam-date news round-up rather than early memorisation.
+Indian culture and freedom struggle — major movements, dates, figures, and cultural landmarks, stable over time like geography and civics.
+Ethics and morale study — scenario-style judgement questions on workplace conduct and public-service values, not a fact-recall area.`,
+			ExampleText: `A candidate preparing six months before the exam builds detailed notes on Indian rivers and freedom-movement dates (stable facts, safe to learn early) but deliberately leaves current-affairs revision for the final few weeks before the exam, since that sub-area is the one most likely to have moved on by exam day.`,
+			ExamFocus: `The recurring mistake is treating all five sub-areas the same way. Geography, civics, and culture/freedom-struggle facts memorised early stay valid; general-knowledge/current-affairs facts memorised early often don't. Ethics questions cannot be crammed the same way at all — they reward consistent reasoning about conduct, not a memorised answer key.`,
+			QuickRevision: `- 10 of 50 Paper I questions, 1-3 per named topic.
+- Geography, Civics, Culture/freedom struggle: stable facts, safe to learn early.
+- General Knowledge/current affairs: the one time-sensitive area — revise close to the actual exam date.
+- Ethics and morale study: scenario judgement, not fact recall — focus on reasoning about honesty, courtesy, and public-service conduct.`,
+			TeachingAidLabel: "Early vs. late revision", TeachingAidText: "Sort your five sub-areas into two piles: facts that don't expire (geography, civics, culture) go in your early study plan; things that do expire (current affairs) go in your final-weeks plan.",
+			VerificationStatus: "syllabus_source_declared", ContentVersion: 4,
 		},
 		{
 			ID: "material-p1-basic-arithmetic-v1", TopicID: "p1-basic-arithmetic",
 			OfficialExtract:        `Paper I, Part B — Basic Arithmetic: BODMAS: brackets, orders, division, multiplication, addition and subtraction; Percentage; Profit and loss; Simple interest; Average; Time and work; Time and distance; Unitary method.`,
 			ExtractSourceReference: "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B", ExtractPageReference: "Syllabus page 13",
-			ExplanationEN:       "",
+			ExplanationEN: `This block is 10 of the 50 Paper I questions and, unlike every other Paper I topic, needs no manual citation at all — it is pure arithmetic technique, testable and correctable by calculation alone. BODMAS (Brackets, Orders/exponents, Division, Multiplication, Addition, Subtraction) fixes the order operations must be carried out in in any mixed expression. Percentage problems convert a part-to-whole relationship into a "per hundred" figure, and most profit-and-loss questions are really percentage problems wearing a business costume: profit percent equals profit divided by cost price, times 100. Simple interest follows Interest = Principal times Rate times Time, divided by 100, when rate is a yearly percentage. Average is the sum of a set of values divided by how many values there are. Time-and-work problems usually convert "a person finishes a job in N days" into a work rate of 1/N of the job per day, then add rates together for combined work. Time-and-distance problems rest on Speed = Distance divided by Time, rearranged as needed. The unitary method underlies several of the above: find the value for a single unit first, then scale up or down to the quantity actually asked for.`,
 			ExplanationHinglish: "",
-			LearningObjective:   "",
-			KeyDefinitions:      "",
-			ExampleText:         "",
-			ExamFocus:           "",
-			QuickRevision:       "",
-			TeachingAidLabel:    "", TeachingAidText: "",
-			VerificationStatus: "syllabus_source_declared", ContentVersion: 3,
+			LearningObjective:   "Apply the correct operation order (BODMAS) and the core formulas for percentage, profit/loss, simple interest, average, time-and-work, and time-and-distance problems, using the unitary method as the common technique underneath most of them.",
+			KeyDefinitions: `BODMAS — Brackets, Orders (powers/roots), Division, Multiplication, Addition, Subtraction: the required order of operations in a mixed expression.
+Percentage — a part-to-whole ratio expressed per hundred; Profit % = (Profit / Cost Price) x 100.
+Simple Interest — Interest = (Principal x Rate x Time) / 100, for an annual percentage rate.
+Average — the sum of a set of values divided by the count of values.
+Unitary method — find the value of a single unit first, then multiply or divide to reach the quantity the question actually asks for.`,
+			ExampleText: `A worker completes a job in 10 days. Using the unitary method, their work rate is 1/10 of the job per day. If a second worker completes the same job in 15 days, their rate is 1/15 per day. Working together, their combined rate is 1/10 + 1/15 = 5/30 = 1/6 of the job per day, so together they finish the job in 6 days.`,
+			ExamFocus: `The most common error is skipping BODMAS order under time pressure — always resolve brackets and powers before multiplication/division, and multiplication/division before addition/subtraction. In profit-and-loss questions, watch whether the percentage asked for is on cost price or selling price; the two give different answers for the same numbers.`,
+			QuickRevision: `- BODMAS: Brackets, Orders, Division, Multiplication, Addition, Subtraction — always in that order.
+- Profit % = (Profit / Cost Price) x 100. Check whether a question wants profit on cost price or selling price.
+- Simple Interest = (Principal x Rate x Time) / 100.
+- Average = Sum of values / Number of values.
+- Time and work: convert "finishes in N days" to a rate of 1/N per day; add rates for combined work.
+- Time and distance: Speed = Distance / Time.
+- Unitary method: find the value of one unit first, then scale to the quantity asked.`,
+			TeachingAidLabel: "One-unit-first habit", TeachingAidText: "Whenever a problem feels complicated, ask: what does ONE of something cost, weigh, or take? Answer that first, and the rest of the problem is usually just multiplication or division from there.",
+			VerificationStatus: "syllabus_source_declared", ContentVersion: 4,
 		},
 	}
 	for i := range materials {
