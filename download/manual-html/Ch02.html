@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aviation Academy Study Manual — Chapter 2</title>
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; src: url('fonts/Inter-300.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('fonts/Inter-400.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url('fonts/Inter-500.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('fonts/Inter-600.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('fonts/Inter-700.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('fonts/Inter-800.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 900; src: url('fonts/Inter-900.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 400; src: url('fonts/SourceSerif4-400i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 600; src: url('fonts/SourceSerif4-600i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; src: url('fonts/SourceSerif4-400.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; src: url('fonts/SourceSerif4-600.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 700; src: url('fonts/SourceSerif4-700.ttf') format('truetype'); }
+
+/* ============================================================
+   AVIATION ACADEMY STUDY MANUAL — Book Design System
+   Style modeled on full-color official aeronautical handbooks
+   (FAA-H-8083-25A tradition): numbered figure captions in
+   italic blue, chapter openers with objectives, key-term
+   panels, chapter-prefixed page numbers.
+   Palette: Crystal Blue (one hue family ~215°).
+   Type: Inter (heads/labels) + Source Serif 4 (body).
+   Page: 794 x 1123 px (A4 @ 96dpi), full bleed, margin 0.
+   ============================================================ */
+
+@page { size: 794px 1123px; margin: 0; }
+
+:root {
+  /* body palette (light, Crystal Blue) */
+  --c-bg: #f5f8fc;         /* XL page background            */
+  --c-section: #edf2f9;    /* XL section / panel background */
+  --c-card: #e4ecf5;       /* L  card background            */
+  --c-stripe: #eef3fa;     /* L  table stripe               */
+  --c-header: #1a4a7a;     /* M  deep blue (table headers)  */
+  --c-border: #c0d0e2;     /* S  borders                    */
+  --c-border-soft: #d8e2ee;
+  --c-accent: #2d7ab3;     /* XS accent                     */
+  --c-text: #142840;       /* text primary                  */
+  --c-muted: #5a7a96;      /* text secondary                */
+  --c-ghost: #dfe9f4;      /* ghost numerals                */
+
+  /* cover palette (dark night-sky blue) */
+  --cov-bg: #0a1628;
+  --cov-accent: #4da8da;
+  --cov-title: #e8f0f8;
+  --cov-muted: #7a9bb8;
+  --cov-glow: #2d7ab3;
+
+  /* semantic warning (low-saturation amber, safety notes only) */
+  --warn-bg: #f8f2e7;
+  --warn-border: #b08a4a;
+  --warn-text: #6b5326;
+}
+
+html, body {
+  margin: 0; padding: 0;
+  width: 794px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.62;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+@media screen {
+  html { height: auto; display: flex; justify-content: center; background: #1c2735; }
+  body { margin: 20px auto; box-shadow: 0 0 42px rgba(0,0,0,0.35); }
+}
+
+p { margin: 0 0 12px 0; text-align: justify; hyphens: auto; }
+img, svg { max-width: 100%; height: auto; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ============================================================
+   BOOK COVER  (fixed page, dark crystal blue)
+   ============================================================ */
+.book-cover {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--cov-bg);
+  break-after: page;
+  overflow: hidden;
+}
+.cov-glow-a, .cov-glow-b { position: absolute; border-radius: 50%; }
+.cov-glow-a { width: 560px; height: 560px; left: -180px; top: -160px;
+  background: radial-gradient(circle, rgba(45,122,179,0.16) 0%, rgba(45,122,179,0) 70%); }
+.cov-glow-b { width: 640px; height: 640px; right: -220px; bottom: -200px;
+  background: radial-gradient(circle, rgba(77,168,218,0.12) 0%, rgba(77,168,218,0) 70%); }
+.cov-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.cov-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; }
+.cov-kicker { margin-top: 96px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 12px; font-weight: 300; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--cov-accent); }
+.cov-title { margin-top: 34px; max-width: 560px;
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 58px; font-weight: 700; line-height: 1.12; color: var(--cov-title); }
+.cov-sub { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 15px; font-weight: 400; color: var(--cov-accent); letter-spacing: 1.5px; }
+.cov-summary { margin-top: 44px; max-width: 500px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1.75; color: var(--cov-muted); }
+.cov-rule { width: 74px; height: 3px; background: var(--cov-accent); margin-top: 40px; }
+.cov-org { margin-top: auto; margin-bottom: 88px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 18px; font-weight: 500; color: var(--cov-title); letter-spacing: 1px; }
+.cov-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 10px; font-weight: 400; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+/* ============================================================
+   INSIDE TITLE PAGE  (fixed page, light)
+   ============================================================ */
+.inside-title {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 90px 96px;
+  display: flex; flex-direction: column;
+}
+.it-series { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.it-title { margin-top: 30px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 40px; font-weight: 700; line-height: 1.15; color: var(--c-text); }
+.it-sub { margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 14.5px;
+  color: var(--c-muted); line-height: 1.6; max-width: 520px; }
+.it-rule { width: 64px; height: 3px; background: var(--c-accent); margin: 36px 0; }
+.it-about { max-width: 560px; }
+.it-about p { font-size: 14.5px; }
+.it-meta { margin-top: auto;
+  font-family: 'Inter', sans-serif; font-size: 11px; color: var(--c-muted);
+  letter-spacing: 2px; text-transform: uppercase; }
+
+/* ============================================================
+   CONTENTS
+   ============================================================ */
+.toc-head { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800;
+  color: var(--c-header); margin: 6px 0 4px; }
+.toc-sub { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-muted);
+  margin-bottom: 22px; }
+.toc-item { display: flex; gap: 18px; align-items: flex-start;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;
+  break-inside: avoid; }
+.toc-num { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 900;
+  color: var(--c-accent); line-height: 1; min-width: 52px; }
+.toc-body h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 700;
+  color: var(--c-text); margin: 0 0 5px; }
+.toc-body p { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--c-muted);
+  margin: 0; text-align: left; line-height: 1.55; }
+
+/* ============================================================
+   CHAPTER OPENER  (fixed page)
+   ============================================================ */
+.chapter-opener {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 70px 72px;
+}
+.co-ghost { position: absolute; right: 34px; top: 8px;
+  font-family: 'Inter', sans-serif; font-size: 300px; font-weight: 900;
+  color: var(--c-ghost); line-height: 1; letter-spacing: -10px; }
+.co-side { position: absolute; left: 0; top: 70px; bottom: 70px; width: 7px;
+  background: linear-gradient(180deg, var(--c-accent), rgba(45,122,179,0.25)); }
+.co-series { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 3.5px; text-transform: uppercase; color: var(--c-muted); }
+.co-kicker { margin-top: 130px; font-family: 'Inter', sans-serif; font-size: 13px;
+  font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.co-title { margin-top: 14px; max-width: 580px;
+  font-family: 'Inter', sans-serif; font-size: 37px; font-weight: 800;
+  line-height: 1.14; color: var(--c-text); }
+.co-rule { width: 88px; height: 4px; background: var(--c-accent); margin: 26px 0 24px; }
+.co-intro { max-width: 590px; font-size: 16px; line-height: 1.7; color: var(--c-text); }
+.co-objectives { position: absolute; left: 72px; right: 72px; bottom: 96px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 12px;
+  padding: 20px 26px 16px; }
+.co-obj-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-accent); margin-bottom: 10px; }
+.co-obj-list { list-style: none; padding: 0; margin: 0;
+  columns: 2; column-gap: 30px; }
+.co-obj-list li { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; margin-bottom: 8px; padding-left: 20px; position: relative;
+  break-inside: avoid; text-align: left; }
+.co-obj-list li::before { content: ''; position: absolute; left: 0; top: 5px;
+  width: 9px; height: 9px; border-radius: 2px; background: var(--c-accent); }
+.co-topics { position: absolute; left: 72px; right: 72px; bottom: 40px;
+  font-family: 'Inter', sans-serif; font-size: 10px; color: var(--c-muted);
+  letter-spacing: 1.6px; text-transform: uppercase; text-align: center; }
+
+/* ============================================================
+   MAIN CONTENT  (flows naturally — no fixed height)
+   ============================================================ */
+.main-content { padding: 56px 64px 64px 64px; }
+
+h2.sec { font-family: 'Inter', sans-serif; font-size: 21px; font-weight: 800;
+  color: var(--c-header); line-height: 1.25;
+  margin: 26px 0 12px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--c-accent);
+  break-after: avoid; break-inside: avoid; text-align: left; }
+h2.sec .secnum { color: var(--c-accent); margin-right: 10px; }
+
+h3.sub { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 700;
+  color: var(--c-accent); margin: 20px 0 8px;
+  break-after: avoid; text-align: left; }
+
+h4.minor { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--c-text); margin: 16px 0 6px; break-after: avoid; text-align: left; }
+
+ul.flow, ol.flow { margin: 0 0 12px; padding-left: 24px; }
+ul.flow li, ol.flow li { margin-bottom: 7px; text-align: left; }
+ul.flow li::marker { color: var(--c-accent); }
+
+/* ============================================================
+   FIGURES  (block-level, never floated)
+   ============================================================ */
+.fig { display: block; width: 100%; box-sizing: border-box;
+  break-inside: avoid; margin: 16px 0;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 18px 18px 13px; }
+.fig-cap { margin-top: 10px; padding-top: 9px;
+  border-top: 1px solid var(--c-border-soft);
+  font-family: 'Inter', sans-serif; font-size: 12.5px; font-style: italic;
+  color: var(--c-header); line-height: 1.5; text-align: left; }
+.fig-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+.fig-photo { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-photo img { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-row { display: flex; flex-wrap: wrap; gap: 14px;
+  max-width: 100%; margin: 16px 0; }
+.fig-row .fig { flex: 1 1 300px; min-width: 260px; max-width: 100%; margin: 0; }
+
+/* credit line for collected photographs */
+.fig-credit { font-family: 'Inter', sans-serif; font-size: 9.5px;
+  color: var(--c-muted); margin-top: 5px; text-align: right; letter-spacing: 0.4px; }
+
+/* ============================================================
+   SVG diagram text classes (shared by all figures)
+   ============================================================ */
+.sl   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12.5px; font-weight: 500; fill: #142840; }
+.slb  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 13px; font-weight: 700; fill: #1a4a7a; }
+.sxl  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 15px; font-weight: 800; fill: #1a4a7a; }
+.sm   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 11px; font-weight: 500; fill: #5a7a96; }
+.sacc { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 700; fill: #2d7ab3; }
+.swh  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 600; fill: #ffffff; }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.tbl-wrap { break-inside: avoid; margin: 16px 0; }
+table.data { width: 100%; border-collapse: collapse; box-sizing: border-box;
+  font-family: 'Inter', sans-serif; font-size: 12.5px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 8px;
+  overflow: hidden; }
+table.data thead th { background: var(--c-header); color: #ffffff;
+  font-weight: 600; padding: 9px 12px; text-align: left; }
+table.data tbody td { padding: 8px 12px; border-bottom: 1px solid var(--c-border-soft);
+  text-align: left; vertical-align: top; }
+table.data tbody tr:nth-child(even) { background: var(--c-stripe); }
+table.data tbody tr:last-child td { border-bottom: none; }
+.tbl-cap { margin-top: 8px; font-family: 'Inter', sans-serif; font-size: 12.5px;
+  font-style: italic; color: var(--c-header); text-align: left; }
+.tbl-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+
+/* ============================================================
+   CALLOUTS
+   ============================================================ */
+.note, .safety { break-inside: avoid; border-radius: 0 10px 10px 0;
+  padding: 14px 18px 12px; margin: 14px 0; }
+.note { background: var(--c-section); border-left: 4px solid var(--c-accent); }
+.safety { background: var(--warn-bg); border-left: 4px solid var(--warn-border); }
+.note-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--c-accent);
+  margin-bottom: 6px; }
+.safety-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--warn-text);
+  margin-bottom: 6px; }
+.note p, .safety p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; }
+.note p:last-child, .safety p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   KEY TERMS / SUMMARY / REVIEW
+   ============================================================ */
+.key-terms { break-inside: avoid; background: var(--c-card);
+  border-left: 4px solid var(--c-accent); border-radius: 0 10px 10px 0;
+  padding: 16px 22px 12px; margin: 22px 0 14px; }
+.kt-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.kt-list { margin: 0; columns: 2; column-gap: 28px; }
+.kt-list dl { margin: 0; }
+.kt-list dt { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 700;
+  color: var(--c-accent); margin-top: 8px; break-inside: avoid; text-align: left; }
+.kt-list dd { margin: 1px 0 4px 0; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; text-align: left; }
+
+.summary-panel { break-inside: avoid; background: #ffffff;
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 14px; margin: 14px 0; }
+.sp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 9px; }
+.summary-panel p { font-size: 13.5px; line-height: 1.62; margin-bottom: 9px; }
+
+.review-panel { break-inside: avoid; background: var(--c-section);
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 12px; margin: 14px 0 8px; }
+.rp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.review-panel ol { margin: 0; padding-left: 22px; }
+.review-panel ol li { font-size: 13.5px; line-height: 1.55; margin-bottom: 9px;
+  text-align: left; }
+.review-panel ol li::marker { color: var(--c-accent); font-weight: 700; }
+
+/* ============================================================
+   CLOSING PAGE  (fixed page, dark)
+   ============================================================ */
+.ending { width: 794px; height: 1123px; position: relative; box-sizing: border-box;
+  background: var(--cov-bg); break-before: page; overflow: hidden; }
+.end-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.end-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; justify-content: center; }
+.end-kicker { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 300;
+  letter-spacing: 5px; text-transform: uppercase; color: var(--cov-accent); }
+.end-title { margin-top: 22px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 34px; font-weight: 700; color: var(--cov-title); line-height: 1.2; }
+.end-text { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400;
+  line-height: 1.8; color: var(--cov-muted); }
+.end-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+</style>
+</head>
+<body>
+<!-- ============ CHAPTER 2: THE ATMOSPHERE AND PRINCIPLES OF FLIGHT ============ -->
+
+<div class="chapter-opener">
+  <div class="co-ghost">02</div>
+  <div class="co-side"></div>
+  <div class="co-series">Aviation Academy Study Manual</div>
+  <div class="co-kicker">Chapter Two</div>
+  <div class="co-title">The Atmosphere and<br>Principles of Flight</div>
+  <div class="co-rule"></div>
+  <div class="co-intro">
+    <p style="text-align:left">An airplane lives in a fluid. The atmosphere is a ocean of air
+    &mdash; thin, invisible, and always changing &mdash; and every force that carries the
+    aircraft is borrowed from it. This chapter begins where flight begins: the structure
+    of the atmosphere, the meaning of air density, and the four forces that act on every
+    airplane in flight. It then builds the airfoil, the production of lift, and the two
+    families of drag, ending with the curve that explains why every airplane has one
+    best speed.</p>
+  </div>
+  <div class="co-objectives">
+    <div class="co-obj-label">In This Chapter You Will Learn</div>
+    <ul class="co-obj-list">
+      <li>The layers of the atmosphere and the standard-atmosphere baseline</li>
+      <li>How altitude, temperature, and humidity change air density</li>
+      <li>The four forces in level flight, climbs, and descents</li>
+      <li>How an airfoil makes lift, and what angle of attack really means</li>
+      <li>The two drag families and the total drag curve</li>
+      <li>Why L/Dmax is the airplane's most efficient speed</li>
+    </ul>
+  </div>
+  <div class="co-topics">Atmosphere &middot; Density &middot; Four Forces &middot; Lift &middot; Drag</div>
+</div>
+
+<div class="main-content">
+
+  <h2 class="sec"><span class="secnum">2&ndash;1</span>The Atmosphere: Your Operating Medium</h2>
+
+  <p>The atmosphere is a shell of gases held to the earth by gravity, and it is
+  astonishingly thin: roughly half of its entire mass lies below 18,000 feet. By volume
+  it is about 78 percent nitrogen and 21 percent oxygen, with the last percent made up
+  of argon, carbon dioxide, water vapor, and trace gases. For the pilot, two properties
+  of this mixture matter above all &mdash; its pressure, which falls rapidly with
+  height, and its density, which falls with pressure and determines how much lift a
+  wing can make at a given speed.</p>
+
+  <p>Two layers bracket nearly all of general aviation. The troposphere, from the
+  surface to the tropopause, contains almost all weather: it is the layer where
+  temperature falls steadily with altitude, where convection lives, and where clouds,
+  storms, and the daily weather are made. Above it, in the stratosphere, temperature
+  stops falling and the air becomes stable, dry, and nearly weather-free. The
+  tropopause is not flat &mdash; it averages about 36,000 feet over the middle
+  latitudes and more than 55,000 feet over the tropics, as Figure&nbsp;2&ndash;1
+  shows, and jet streams wander along its boundary. Light aircraft spend their lives
+  in the lower troposphere; airliners cruise in its upper reaches and above.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Layers of the atmosphere">
+      <rect x="90" y="236" width="460" height="52" fill="#e4ecf5"/>
+      <rect x="90" y="188" width="460" height="48" fill="#d4e2f0"/>
+      <rect x="90" y="86"  width="460" height="102" fill="#eef3fa"/>
+      <rect x="90" y="30"  width="460" height="56" fill="#f7fafd"/>
+      <line x1="90" y1="236" x2="550" y2="236" stroke="#2d7ab3" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <line x1="90" y1="188" x2="550" y2="188" stroke="#1a4a7a" stroke-width="2"/>
+      <line x1="90" y1="86"  x2="550" y2="86"  stroke="#2d7ab3" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="104" y="212" class="slb">TROPOSPHERE</text>
+      <text x="104" y="268" class="sm">nearly all weather lives here</text>
+      <text x="104" y="176" class="slb" style="fill:#2d7ab3">TROPOPAUSE</text>
+      <text x="104" y="110" class="slb">STRATOSPHERE</text>
+      <text x="104" y="128" class="sm">stable, dry, weather-free</text>
+      <text x="104" y="52" class="sm"> MESOSPHERE AND ABOVE</text>
+      <line x1="60" y1="288" x2="60" y2="24" stroke="#5a7a96" stroke-width="1.2"/>
+      <text x="52" y="292" class="sm" text-anchor="middle">0</text>
+      <text x="52" y="240" class="sm" text-anchor="middle">18k</text>
+      <text x="52" y="192" class="sm" text-anchor="middle">36k</text>
+      <text x="52" y="90"  class="sm" text-anchor="middle">65k</text>
+      <text x="30" y="160" class="sm" transform="rotate(-90 30 160)">altitude (feet)</text>
+      <text x="26" y="282" class="sm">temperature falls with height: about 2 &deg;C per 1,000 ft in the troposphere</text>
+      <g transform="translate(470,250)">
+        <rect x="0" y="0" width="34" height="10" rx="3" fill="#1a4a7a"/>
+        <text x="42" y="9" class="sm">light aircraft</text>
+      </g>
+      <g transform="translate(470,110)">
+        <rect x="0" y="0" width="34" height="10" rx="3" fill="#1a4a7a"/>
+        <text x="42" y="9" class="sm">jet cruise</text>
+      </g>
+    </svg>
+    <div class="fig-cap"><b>Figure 2&ndash;1.</b> Layers of the atmosphere. The tropopause
+    is higher over the tropics than over the poles; jets cruise near its lower boundary,
+    while training aircraft operate in the lowest reaches of the troposphere.</div>
+  </div>
+
+  <p>To make sense of a constantly changing atmosphere, engineers define a reference
+  atmosphere &mdash; the standard atmosphere. At sea level it sets the temperature at
+  15&nbsp;&deg;C, the pressure at 29.92&nbsp;inches of mercury (1013.25&nbsp;hectopascals),
+  and the density at a fixed standard value, with temperature assumed to fall 2&nbsp;&deg;C
+  per 1,000 feet up to the tropopause. No real day matches it exactly, but every
+  instrument, performance chart, and altitude calculation in this manual is calibrated
+  against it. When you set the altimeter to 29.92, you are flying the standard
+  atmosphere's pressure scale.</p>
+
+  <h2 class="sec"><span class="secnum">2&ndash;2</span>Air Density and Aircraft Performance</h2>
+
+  <p>Density is the atmosphere's working currency: lift and engine power are both bought
+  with air mass. Three factors spend it away. Altitude removes density because less air
+  sits above you pressing down. Temperature thins the air because warm molecules spread
+  apart. Humidity lightens the air because water vapor molecules weigh less than the
+  nitrogen and oxygen they displace. High, hot, and humid &mdash; the three H's &mdash;
+  describe a low-density day, and a low-density day steals performance from every
+  airplane on the field.</p>
+
+  <p>Pilots roll all three effects into one number: density altitude, the altitude in
+  the standard atmosphere at which the current air density would be found. A airport
+  at 5,000 feet on a 35&nbsp;&deg;C afternoon can easily present a density altitude of
+  9,000 feet, meaning the airplane performs as though it were already at 9,000 feet
+  while still sitting on the ramp. The takeoff roll stretches, the climb rate shrinks,
+  and the true airspeed needed for the same indicated airspeed rises. Chapter&nbsp;6
+  shows how performance charts convert density altitude into takeoff distances; the
+  job of this chapter is to make the physics behind those numbers intuitive.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 190" role="img" aria-label="Factors that reduce air density">
+      <defs>
+        <marker id="f22-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <rect x="10"  y="16" width="196" height="128" rx="10" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <rect x="222" y="16" width="196" height="128" rx="10" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <rect x="434" y="16" width="196" height="128" rx="10" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <text x="108" y="44" text-anchor="middle" class="sxl">ALTITUDE</text>
+      <text x="330" y="44" text-anchor="middle" class="sxl">TEMPERATURE</text>
+      <text x="532" y="44" text-anchor="middle" class="sxl">HUMIDITY</text>
+      <g transform="translate(66,74)">
+        <path d="M0,26 L0,4" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f22-arw)" fill="none"/>
+        <path d="M38,4 L38,26" stroke="#5a7a96" stroke-width="1.6" marker-end="url(#f22-arw)" fill="none" stroke-dasharray="5 4"/>
+        <text x="19" y="0" class="sm" text-anchor="middle">density</text>
+      </g>
+      <text x="108" y="130" text-anchor="middle" class="sl">less weight of air above</text>
+      <g transform="translate(288,74)">
+        <path d="M0,26 L0,4" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f22-arw)" fill="none"/>
+        <path d="M38,4 L38,26" stroke="#5a7a96" stroke-width="1.6" marker-end="url(#f22-arw)" fill="none" stroke-dasharray="5 4"/>
+        <text x="19" y="0" class="sm" text-anchor="middle">density</text>
+      </g>
+      <text x="330" y="130" text-anchor="middle" class="sl">molecules spread apart</text>
+      <g transform="translate(490,74)">
+        <path d="M0,26 L0,4" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f22-arw)" fill="none"/>
+        <path d="M38,4 L38,26" stroke="#5a7a96" stroke-width="1.6" marker-end="url(#f22-arw)" fill="none" stroke-dasharray="5 4"/>
+        <text x="19" y="0" class="sm" text-anchor="middle">density</text>
+      </g>
+      <text x="532" y="130" text-anchor="middle" class="sl">light vapor displaces air</text>
+      <text x="320" y="172" text-anchor="middle" class="sm">high, hot, and humid conditions all thin the air &mdash; and thin air buys less lift and power</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 2&ndash;2.</b> The three density robbers. Solid arrows
+    show the factor rising, dashed arrows show density falling. Together they set the
+    density altitude the airplane actually experiences.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">2&ndash;3</span>The Four Forces</h2>
+
+  <p>In flight, four forces act on the airplane: lift, acting up through the center of
+  pressure; weight, pulling down through the center of gravity; thrust, pulling or
+  pushing forward; and drag, pulling back. In steady, straight-and-level flight at a
+  constant airspeed, the forces pair off and cancel &mdash; lift equals weight, and
+  thrust equals drag. The story of every maneuver is the story of deliberately
+  unbalancing one pair, as Figure&nbsp;2&ndash;3 shows for a climb and a descent.</p>
+
+  <p>In a steady climb, thrust exceeds drag, and the surplus hauls the airplane uphill.
+  Surprisingly, lift in a steady climb is <em>less</em> than weight: part of the
+  weight &mdash; its component along the flight path &mdash; now acts backward and is
+  paid by thrust, while lift only needs to balance the remaining component. In a
+  descent the relationships flip: thrust falls behind drag, the weight component along
+  the flight path pushes the airplane forward, and the engine that cannot supply the
+  difference lets gravity supply it instead. An idle-power glide is simply a descent
+  where gravity pays the entire thrust bill.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 290" role="img" aria-label="Four forces in three phases of flight">
+      <defs>
+        <marker id="f23-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1a4a7a"/>
+        </marker>
+        <marker id="f23-arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b3532d"/>
+        </marker>
+      </defs>
+      <!-- panel 1: level -->
+      <rect x="8" y="10" width="200" height="250" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="108" y="36" text-anchor="middle" class="slb">LEVEL FLIGHT</text>
+      <g transform="translate(108,150)">
+        <path d="M-52,0 L52,0 L38,-4 M52,0 L38,4" stroke="#1a4a7a" stroke-width="2.5" fill="none"/>
+        <path d="M-14,-2 L-6,-13 M6,-2 L14,-13 M-4,0 L4,8" stroke="#1a4a7a" stroke-width="2" fill="none"/>
+      </g>
+      <line x1="108" y1="140" x2="108" y2="88" stroke="#b3532d" stroke-width="2.4" marker-end="url(#f23-arw2)"/>
+      <line x1="108" y1="164" x2="108" y2="216" stroke="#b3532d" stroke-width="2.4" marker-end="url(#f23-arw2)"/>
+      <line x1="40" y1="150" x2="98" y2="150" stroke="#1a4a7a" stroke-width="2.4" marker-end="url(#f23-arw)"/>
+      <line x1="176" y1="150" x2="118" y2="150" stroke="#1a4a7a" stroke-width="2.4" marker-end="url(#f23-arw)"/>
+      <text x="118" y="82" class="sacc" text-anchor="middle">LIFT</text>
+      <text x="118" y="232" class="sacc" text-anchor="middle">WEIGHT</text>
+      <text x="30" y="140" class="slb" style="fill:#1a4a7a">THRUST</text>
+      <text x="186" y="140" class="slb" text-anchor="end" style="fill:#1a4a7a">DRAG</text>
+      <text x="108" y="252" text-anchor="middle" class="sm">L = W &middot; T = D</text>
+      <!-- panel 2: climb -->
+      <rect x="220" y="10" width="200" height="250" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="320" y="36" text-anchor="middle" class="slb">CLIMB</text>
+      <g transform="translate(320,190) rotate(-18)">
+        <path d="M-52,0 L52,0 L38,-4 M52,0 L38,4" stroke="#1a4a7a" stroke-width="2.5" fill="none"/>
+        <path d="M-14,-2 L-6,-13 M6,-2 L14,-13 M-4,0 L4,8" stroke="#1a4a7a" stroke-width="2" fill="none"/>
+      </g>
+      <line x1="320" y1="168" x2="296" y2="118" stroke="#b3532d" stroke-width="2" marker-end="url(#f23-arw2)"/>
+      <line x1="332" y1="196" x2="356" y2="248" stroke="#b3532d" stroke-width="2.4" marker-end="url(#f23-arw2)"/>
+      <line x1="238" y1="182" x2="294" y2="180" stroke="#1a4a7a" stroke-width="3.4" marker-end="url(#f23-arw)"/>
+      <line x1="402" y1="200" x2="348" y2="202" stroke="#1a4a7a" stroke-width="1.8" marker-end="url(#f23-arw)"/>
+      <text x="282" y="112" class="sacc">LIFT</text>
+      <text x="360" y="256" class="sacc" text-anchor="middle">WEIGHT</text>
+      <text x="230" y="170" class="slb" style="fill:#1a4a7a">T (long)</text>
+      <text x="404" y="192" class="slb" text-anchor="end" style="fill:#1a4a7a">D</text>
+      <text x="320" y="252" text-anchor="middle" class="sm">T &gt; D &middot; L &lt; W</text>
+      <!-- panel 3: descent -->
+      <rect x="432" y="10" width="200" height="250" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="532" y="36" text-anchor="middle" class="slb">DESCENT</text>
+      <g transform="translate(532,110) rotate(18)">
+        <path d="M-52,0 L52,0 L38,-4 M52,0 L38,4" stroke="#1a4a7a" stroke-width="2.5" fill="none"/>
+        <path d="M-14,-2 L-6,-13 M6,-2 L14,-13 M-4,0 L4,8" stroke="#1a4a7a" stroke-width="2" fill="none"/>
+      </g>
+      <line x1="532" y1="120" x2="556" y2="70" stroke="#b3532d" stroke-width="2" marker-end="url(#f23-arw2)"/>
+      <line x1="518" y1="128" x2="494" y2="178" stroke="#b3532d" stroke-width="2.4" marker-end="url(#f23-arw2)"/>
+      <line x1="450" y1="122" x2="506" y2="120" stroke="#1a4a7a" stroke-width="1.8" marker-end="url(#f23-arw)"/>
+      <line x1="614" y1="130" x2="560" y2="132" stroke="#1a4a7a" stroke-width="3.4" marker-end="url(#f23-arw)"/>
+      <text x="560" y="64" class="sacc">LIFT</text>
+      <text x="486" y="186" class="sacc" text-anchor="middle">WEIGHT</text>
+      <text x="444" y="112" class="slb" style="fill:#1a4a7a">T</text>
+      <text x="616" y="122" class="slb" text-anchor="end" style="fill:#1a4a7a">D (long)</text>
+      <text x="532" y="252" text-anchor="middle" class="sm">T &lt; D &middot; gravity pays the difference</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 2&ndash;3.</b> The four forces in straight-and-level
+    flight, a steady climb, and a steady descent. Arrow lengths show the imbalances:
+    excess thrust climbs, thrust deficit descends.</div>
+  </div>
+
+  <div class="note">
+    <div class="note-label">Note</div>
+    <p>Climb angle is bought with surplus thrust, not with surplus lift. A trainer
+    climbing at its best angle (V<sub>x</sub>) is flying slowly and nose-high &mdash; a
+    high angle of attack &mdash; while a climb at best rate (V<sub>y</sub>) moves the
+    nose down and trades angle for speed. Both are simply different answers to the
+    same question: where does the engine's surplus work best?</p>
+  </div>
+
+  <h2 class="sec"><span class="secnum">2&ndash;4</span>The Airfoil and the Production of Lift</h2>
+
+  <p>A wing is a surface built to turn airflow into a force, and its cross-section
+  &mdash; the airfoil &mdash; is shaped for that job alone. Its vocabulary matters more
+  than its name: the leading edge meets the air first; the trailing edge is where the
+  flows rejoin; the chord is the straight line connecting them; and the camber is the
+  curvature between the chord and the upper surface, as sketched in
+  Figure&nbsp;2&ndash;4. Nearly every lift discussion in the next chapters is phrased
+  with these five words.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 280" role="img" aria-label="Airfoil anatomy and pressure distribution">
+      <defs>
+        <marker id="f24-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <!-- relative wind arrows -->
+      <line x1="30" y1="96" x2="120" y2="96" stroke="#5a7a96" stroke-width="1.8" marker-end="url(#f24-arw)"/>
+      <line x1="30" y1="136" x2="120" y2="136" stroke="#5a7a96" stroke-width="1.8" marker-end="url(#f24-arw)"/>
+      <line x1="30" y1="176" x2="120" y2="176" stroke="#5a7a96" stroke-width="1.8" marker-end="url(#f24-arw)"/>
+      <text x="40" y="60" class="sm">relative wind</text>
+      <!-- airfoil -->
+      <path d="M140,140 C190,92 330,84 420,116 C470,134 500,138 520,140 L140,140 Z"
+            fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2.4"/>
+      <line x1="140" y1="140" x2="520" y2="140" stroke="#1a4a7a" stroke-width="1.6" stroke-dasharray="8 6"/>
+      <text x="326" y="156" text-anchor="middle" class="slb" style="fill:#1a4a7a">CHORD LINE</text>
+      <text x="136" y="86" class="sacc" text-anchor="start">LEADING EDGE</text>
+      <text x="528" y="126" class="sacc" text-anchor="start">TRAILING EDGE</text>
+      <text x="300" y="74" text-anchor="middle" class="sm">CAMBER (curvature)</text>
+      <!-- pressure arrows above (low) -->
+      <line x1="220" y1="130" x2="220" y2="102" stroke="#2d7ab3" stroke-width="2" marker-end="url(#f24-arw)"/>
+      <line x1="270" y1="124" x2="270" y2="92"  stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f24-arw)"/>
+      <line x1="320" y1="122" x2="320" y2="94"  stroke="#2d7ab3" stroke-width="2" marker-end="url(#f24-arw)"/>
+      <line x1="370" y1="126" x2="370" y2="102" stroke="#2d7ab3" stroke-width="1.7" marker-end="url(#f24-arw)"/>
+      <text x="295" y="44" text-anchor="middle" class="slb" style="fill:#2d7ab3">LOW PRESSURE &middot; FASTER FLOW</text>
+      <!-- pressure arrows below (high) -->
+      <line x1="240" y1="150" x2="240" y2="176" stroke="#1a4a7a" stroke-width="1.8" marker-end="url(#f24-arw)"/>
+      <line x1="290" y1="150" x2="290" y2="180" stroke="#1a4a7a" stroke-width="1.8" marker-end="url(#f24-arw)"/>
+      <text x="265" y="204" text-anchor="middle" class="slb">HIGH PRESSURE &middot; SLOWER FLOW</text>
+      <text x="320" y="248" text-anchor="middle" class="sm">the pressure difference, acting over the wing area, is lift</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 2&ndash;4.</b> Airfoil anatomy with the pressure
+    distribution in flight. Air accelerates over the cambered upper surface, pressure
+    falls there, and the wing is pushed upward by the imbalance.</div>
+  </div>
+
+  <p>How exactly does that pressure difference arise? Two principles work together, and
+  neither alone tells the whole story. Bernoulli's principle observes that as a flow
+  speeds up, its pressure drops; the constricted path over the upper camber accelerates
+  the air, lowering pressure above the wing. Newton's third law accounts for the rest:
+  the wing deflects a mass of air downward, and the air pushes the wing upward in
+  reaction. Both descriptions are physically true &mdash; the airflow leaves the
+  trailing edge angled downward, and the pressure field around the wing carries the
+  momentum exchange. Lift is the sum of the pressure differences on the surfaces, and
+  a pilot needs both pictures to answer the checkride question honestly.</p>
+
+  <p>What the pilot controls is the angle of attack: the angle between the chord line
+  and the relative wind &mdash; the direction of the oncoming air, always opposite the
+  flight path. Angle of attack is not the same as pitch attitude. In a climb the nose
+  is high but the flight path climbs too, so the angle of attack may be modest; in
+  slow level flight the nose is high and the path is level, so the angle of attack is
+  large. Because lift grows with angle of attack up to the critical angle, the
+  airplane's ability to slow down is really its ability to raise its nose &mdash; a
+  fact Chapter&nbsp;3 turns into the whole subject of stalls.</p>
+
+  <h2 class="sec"><span class="secnum">2&ndash;5</span>Drag: The Two Families</h2>
+
+  <p>Drag divides neatly into two families that behave oppositely, and every fuel
+  gauge is a record of their sum. Parasite drag is the cost of pushing the airplane's
+  solid shape through the air: skin friction along every surface, form drag from the
+  pressure wake behind blunt parts, and interference drag where flows around
+  intersecting parts collide. Parasite drag grows with the square of airspeed &mdash;
+  double the speed and it quadruples. It does not care whether the wings are making
+  lift.</p>
+
+  <p>Induced drag is the cost of making lift with a finite wing. Because pressure
+  below the wing is higher than pressure above, air escapes around the wingtips,
+  rolling up into the tip vortices that trail every wing in flight. The downwash from
+  these vortices tilts the local lift vector backward, and the backward component is
+  induced drag. It is highest at high angles of attack &mdash; which is to say at low
+  airspeed &mdash; and falls as speed rises. Its signature is visible in the wingtip
+  vortices that drift off the ends of wings landing ahead of you, and it is the reason
+  heavy, slow airplanes float long distances in ground effect.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 310" role="img" aria-label="Total drag curve">
+      <defs>
+        <marker id="f26-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <!-- axes -->
+      <line x1="70" y1="252" x2="600" y2="252" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="70" y1="252" x2="70" y2="28" stroke="#5a7a96" stroke-width="1.4"/>
+      <!-- grid -->
+      <line x1="70" y1="196" x2="600" y2="196" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="70" y1="140" x2="600" y2="140" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="70" y1="84"  x2="600" y2="84"  stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <!-- induced drag (falls) -->
+      <path d="M100,44 C160,90 240,150 340,180 C420,200 500,208 580,212" stroke="#2d7ab3" stroke-width="2.6" fill="none"/>
+      <!-- parasite drag (rises) -->
+      <path d="M100,214 C180,206 260,196 340,172 C420,146 500,102 580,52" stroke="#1a4a7a" stroke-width="2.6" fill="none"/>
+      <!-- total drag -->
+      <path d="M100,196 C150,170 200,146 260,142 C310,141 340,144 380,150 C430,158 480,148 520,112 C550,86 570,70 580,62"
+            stroke="#6b5326" stroke-width="3" fill="none" stroke-dasharray="10 6"/>
+      <!-- L/Dmax marker -->
+      <line x1="262" y1="252" x2="262" y2="142" stroke="#5a7a96" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <circle cx="262" cy="141" r="5" fill="#6b5326"/>
+      <text x="262" y="128" text-anchor="middle" class="slb" style="fill:#6b5326">L/Dmax</text>
+      <text x="262" y="270" text-anchor="middle" class="sm">best glide / max range</text>
+      <text x="335" y="288" text-anchor="middle" class="sm">airspeed increases</text>
+      <line x1="560" y1="288" x2="596" y2="288" stroke="#2d7ab3" stroke-width="1.6" marker-end="url(#f26-arw)"/>
+      <text x="30" y="180" class="sm" transform="rotate(-90 30 180)">drag</text>
+      <text x="180" y="60" class="slb" style="fill:#2d7ab3">INDUCED DRAG</text>
+      <text x="180" y="78" class="sm">high at low speed, falls with speed</text>
+      <text x="440" y="120" class="slb">PARASITE DRAG</text>
+      <text x="440" y="138" class="sm">grows with the square of speed</text>
+      <text x="430" y="196" class="slb" style="fill:#6b5326">TOTAL DRAG</text>
+      <text x="430" y="214" class="sm">minimum total drag at L/Dmax</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 2&ndash;5.</b> The total drag curve. Induced drag
+    dominates at low speed and parasite drag at high speed; their sum is least at
+    L/Dmax &mdash; the maximum lift-to-drag ratio, and the airplane's most efficient
+    operating point.</div>
+  </div>
+
+  <p>Figure&nbsp;2&ndash;5 contains a chapter's worth of conclusions in one curve. At
+  the bottom of the total-drag U, the airplane spends the least power for the lift it
+  makes: that is L/Dmax, the best-glide speed, and no coincidence &mdash; when the
+  engine quits, the speed that minimizes drag per unit of lift also maximizes the
+  distance the airplane can glide. Fly slower and induced drag balloons; fly faster
+  and parasite drag takes over. Every endurance and range discussion in
+  Chapter&nbsp;6 stands on this one picture.</p>
+
+  <div class="key-terms">
+    <div class="kt-label">Key Terms</div>
+    <div class="kt-list">
+      <dl>
+        <dt>Troposphere</dt><dd>The lowest atmospheric layer, containing nearly all
+        weather, with temperature falling steadily with height.</dd>
+        <dt>Standard atmosphere</dt><dd>A reference atmosphere: 15&nbsp;&deg;C and
+        29.92&nbsp;in Hg at sea level, temperature falling 2&nbsp;&deg;C per 1,000
+        ft.</dd>
+        <dt>Density altitude</dt><dd>The standard-atmosphere altitude matching the
+        current air density; the altitude the airplane performs at.</dd>
+        <dt>Airfoil</dt><dd>The cross-sectional shape of a wing, defined by leading
+        edge, trailing edge, chord, and camber.</dd>
+        <dt>Relative wind</dt><dd>The direction of airflow opposite the flight path,
+        the reference for angle of attack.</dd>
+        <dt>Angle of attack</dt><dd>Angle between the chord line and the relative
+        wind &mdash; the pilot's handle on lift.</dd>
+        <dt>Parasite drag</dt><dd>Drag from the airframe's shape and surface: friction,
+        form, and interference; rises with speed squared.</dd>
+        <dt>Induced drag</dt><dd>Drag created by lift on a finite wing via tip
+        vortices and downwash; highest at low speed.</dd>
+        <dt>L/Dmax</dt><dd>The airspeed of minimum total drag and maximum
+        lift-to-drag ratio; the best glide speed.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="summary-panel">
+    <div class="sp-label">Chapter Summary</div>
+    <p>The atmosphere is a thin, working fluid whose pressure and density set the
+    limits of performance. Altitude, temperature, and humidity each thin the air, and
+    their combined effect &mdash; density altitude &mdash; is what the airplane
+    actually feels. Four forces govern flight: in level flight lift equals weight and
+    thrust equals drag; climbs are bought with surplus thrust, descents with thrust
+    deficit. The airfoil turns airflow into lift through lower pressure above and
+    downward deflection below, and the pilot's control over the amount of lift is the
+    angle of attack &mdash; distinct from pitch attitude. Drag splits into parasite
+    and induced families whose sum bottoms out at L/Dmax, the speed of best glide and
+    best efficiency.</p>
+  </div>
+
+  <div class="review-panel">
+    <div class="rp-label">Review Questions</div>
+    <ol>
+      <li>Name the atmospheric layer that contains nearly all weather, and describe
+      how its temperature changes with altitude.</li>
+      <li>State the sea-level values of the standard atmosphere for temperature and
+      pressure, and its lapse rate.</li>
+      <li>What three conditions reduce air density, and what single number expresses
+      their combined effect on the airplane?</li>
+      <li>In a steady climb, which force exceeds its opposing force, and how does
+      lift compare to weight? Why?</li>
+      <li>Define chord line, camber, and relative wind, and use them to define angle
+      of attack.</li>
+      <li>Explain how both Bernoulli's principle and Newton's third law contribute to
+      lift.</li>
+      <li>Why is angle of attack not the same as pitch attitude? Give an example
+      where the two differ greatly.</li>
+      <li>Which drag family dominates at low airspeed, and what creates it?</li>
+      <li>What is significant about the airspeed at L/Dmax for a pilot whose engine
+      has just failed?</li>
+    </ol>
+  </div>
+
+</div>
+
+</body>
+</html>

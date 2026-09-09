@@ -1,0 +1,399 @@
+<!-- ============ CHAPTER 5: AIRCRAFT SYSTEMS AND FLIGHT INSTRUMENTS ============ -->
+
+<div class="chapter-opener">
+  <div class="co-ghost">05</div>
+  <div class="co-side"></div>
+  <div class="co-series">Aviation Academy Study Manual</div>
+  <div class="co-kicker">Chapter Five</div>
+  <div class="co-title">Aircraft Systems and<br>Flight Instruments</div>
+  <div class="co-rule"></div>
+  <div class="co-intro">
+    <p style="text-align:left">Two systems carry you: the one that makes the airplane go, and the one that tells
+    you where you are. This chapter opens the cowl on the reciprocating engine and its fuel, oil, and
+    electrical support systems, then follows the air through the pitot-static lines, the gyroscopes, and
+    into the glass cockpit. It ends with the one instrument that needs no electricity at all &mdash; the
+    magnetic compass &mdash; and its catalog of errors. Systems knowledge is not optional trivia: every
+    emergency procedure in the POH is written in this vocabulary.</p>
+  </div>
+  <div class="co-objectives">
+    <div class="co-obj-label">In This Chapter You Will Learn</div>
+    <ul class="co-obj-list">
+      <li>The four-stroke cycle and how the engine turns fuel into thrust</li>
+      <li>How fuel, oil, electrical, and vacuum systems support it</li>
+      <li>What each pitot-static instrument measures, and its failure modes</li>
+      <li>Gyroscopic instruments and the two properties they exploit</li>
+      <li>The glass cockpit's PFD, MFD, AHRS, and ADC</li>
+      <li>Magnetic compass errors: variation, deviation, ANDS, and UNOS</li>
+    </ul>
+  </div>
+  <div class="co-topics">Powerplant &middot; Fuel &amp; Electrical &middot; Pitot-Static &middot; Gyros &middot; Glass Cockpit</div>
+</div>
+
+<div class="main-content">
+
+  <h2 class="sec"><span class="secnum">5&ndash;1</span>The Reciprocating Engine</h2>
+
+  <p>Light aircraft engines are almost universally four-stroke, horizontally
+  opposed, air-cooled piston engines. The cylinder arrangement &mdash; pairs of
+  cylinders flat against each other on both sides of the crankshaft &mdash; gives a
+  short, rigid crankcase and excellent cooling airflow. Each cylinder fires once
+  every two crankshaft revolutions, in the classic cycle of Figure&nbsp;5&ndash;1:
+  intake, as the piston falls and draws in the fuel-air mixture; compression, as it
+  rises with the valves closed; power, as the ignited charge drives the piston down;
+  and exhaust, as the rising piston sweeps the burnt gases out. Four strokes, two
+  revolutions, one power pulse &mdash; multiplied across four or six cylinders, timed
+  so their power strokes interleave.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Four-stroke cycle">
+      <g transform="translate(0,10)">
+        <rect x="30" y="20" width="120" height="180" rx="8" fill="#eef3fa" stroke="#c0d0e2"/>
+        <text x="90" y="44" text-anchor="middle" class="slb">1 &middot; INTAKE</text>
+        <rect x="66" y="70" width="48" height="86" fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2"/>
+        <rect x="60" y="150" width="60" height="12" fill="#1a4a7a"/>
+        <circle cx="90" cy="140" r="9" fill="#1a4a7a"/>
+        <path d="M70,60 L110,60" stroke="#2d7ab3" stroke-width="3"/>
+        <path d="M90,60 L90,54" stroke="#2d7ab3" stroke-width="2"/>
+        <text x="90" y="56" text-anchor="middle" class="sm" style="fill:#2d7ab3">valve open</text>
+        <path d="M74,108 L104,108" stroke="#2d7ab3" stroke-width="2.4" marker-end="url(#f51-arw)"/>
+        <text x="90" y="196" text-anchor="middle" class="sm">piston falls, mixture in</text>
+      </g>
+      <g transform="translate(160,10)">
+        <rect x="30" y="20" width="120" height="180" rx="8" fill="#eef3fa" stroke="#c0d0e2"/>
+        <text x="90" y="44" text-anchor="middle" class="slb">2 &middot; COMPRESSION</text>
+        <rect x="66" y="76" width="48" height="86" fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2"/>
+        <rect x="60" y="150" width="60" height="12" fill="#1a4a7a"/>
+        <circle cx="90" cy="152" r="9" fill="#1a4a7a"/>
+        <path d="M70,62 L110,62" stroke="#1a4a7a" stroke-width="2.4"/>
+        <text x="90" y="58" text-anchor="middle" class="sm">valves closed</text>
+        <path d="M90,120 L90,96" stroke="#2d7ab3" stroke-width="2.4" marker-end="url(#f51-arw)"/>
+        <text x="90" y="196" text-anchor="middle" class="sm">charge squeezed tight</text>
+      </g>
+      <g transform="translate(320,10)">
+        <rect x="30" y="20" width="120" height="180" rx="8" fill="#fdf6ec" stroke="#b08a4a"/>
+        <text x="90" y="44" text-anchor="middle" class="slb" style="fill:#6b5326">3 &middot; POWER</text>
+        <rect x="66" y="96" width="48" height="66" fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2"/>
+        <rect x="60" y="150" width="60" height="12" fill="#1a4a7a"/>
+        <circle cx="90" cy="152" r="9" fill="#1a4a7a"/>
+        <path d="M70,62 L110,62" stroke="#1a4a7a" stroke-width="2.4"/>
+        <circle cx="90" cy="86" r="10" fill="#b3532d"/>
+        <text x="90" y="90" text-anchor="middle" class="swh">!</text>
+        <path d="M90,126 L90,150" stroke="#b3532d" stroke-width="2.6" marker-end="url(#f51-arw)"/>
+        <text x="90" y="196" text-anchor="middle" class="sm">ignition drives it down</text>
+      </g>
+      <g transform="translate(480,10)">
+        <rect x="30" y="20" width="120" height="180" rx="8" fill="#eef3fa" stroke="#c0d0e2"/>
+        <text x="90" y="44" text-anchor="middle" class="slb">4 &middot; EXHAUST</text>
+        <rect x="66" y="84" width="48" height="78" fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2"/>
+        <rect x="60" y="150" width="60" height="12" fill="#1a4a7a"/>
+        <circle cx="90" cy="150" r="9" fill="#1a4a7a"/>
+        <path d="M70,60 L110,60" stroke="#5a7a96" stroke-width="3"/>
+        <path d="M90,60 L90,54" stroke="#5a7a96" stroke-width="2"/>
+        <text x="90" y="56" text-anchor="middle" class="sm" style="fill:#5a7a96">valve open</text>
+        <path d="M74,96 L104,96" stroke="#5a7a96" stroke-width="2.4" marker-end="url(#f51-arw)"/>
+        <text x="90" y="196" text-anchor="middle" class="sm">burnt gases pushed out</text>
+      </g>
+      <text x="320" y="248" text-anchor="middle" class="sm">two magnetos fire each cylinder independently &mdash; dual ignition is a certification requirement</text>
+      <defs>
+        <marker id="f51-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="fig-cap"><b>Figure 5&ndash;1.</b> The four-stroke cycle. Intake draws in
+    the mixture, compression squeezes it, the power stroke does the work, and exhaust
+    clears the cylinder &mdash; one firing per two crankshaft revolutions.</div>
+  </div>
+
+  <p>Thrust comes through the propeller, which is a rotating wing &mdash; Chapter&nbsp;2
+  applies to each blade. Fixed-pitch propellers, standard on trainers, tie rpm to
+  power and airspeed together: more throttle or more airspeed, more rpm.
+  Constant-speed propellers add a governor and a pitch-changing mechanism, letting
+  the engine hold its ideal rpm while blades take a finer or coarser bite. The
+  engine's health readouts are simple and honest: oil pressure and oil temperature
+  gauges, cylinder head temperature on some models, and a tachometer. Learn their
+  normal green arcs for your aircraft; an oil pressure that fades in flight is an
+  emergency developing in slow motion.</p>
+
+  <div class="fig">
+    <img class="fig-photo" src="images/photo_engine.jpg" alt="Horizontally opposed piston aircraft engine">
+    <div class="fig-credit">Photo: FLYING Magazine</div>
+    <div class="fig-cap"><b>Figure 5&ndash;2.</b> A horizontally opposed four-cylinder
+    aircraft engine &mdash; air-cooled, direct-drive, dual-ignition, built for
+  reliability over refinement.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">5&ndash;2</span>Fuel, Oil, Electrical, and Vacuum Systems</h2>
+
+  <p>The engine is only as reliable as its support systems. Fuel reaches the engine
+  either by gravity (high-wing aircraft) or by engine-driven pump (low-wing),
+  usually with an electric auxiliary pump as backup. Between the tank and the engine
+  the fuel passes a strainer and a selector valve, and on carbureted engines it
+  passes the mixture control before the venturi atomizes it. Fuel injection
+  eliminates the carburetor's ice problem and distributes mixture evenly, at the
+  price of vapor-lock sensitivity in heat. Know your airplane's fuel system
+  diagram &mdash; which tank feeds which engine, where the selector lives, and how
+  much of the total capacity is unusable.</p>
+
+  <p>Oil does four jobs at once: it lubricates, cools, seals, and cleans. The
+  pressure and temperature gauges together tell whether it is doing them; rising
+  temperature with falling pressure is the classic signature of a failing engine
+  and the POH's engine failure checklist exists for that moment. The electrical
+  system is a battery for starting and a belt-driven alternator for continuous
+  power, feeding a bus bar that distributes to the radios, lights, flaps, and
+  starter, guarded by circuit breakers. Total electrical failure in visual
+  conditions is an inconvenience, not an emergency &mdash; the engine's magnetos
+  need no electricity &mdash; but the battery-limited radio-less arrival belongs in
+  your mental simulator. Pneumatic (vacuum or pressure-driven) systems spin the
+  attitude and heading gyros on conventional panels; their failure is marked by a
+  low-vacuum annunciation and the slow degradation of those instruments, which is
+  precisely why the turn coordinator is usually electrically driven.</p>
+
+  <div class="safety">
+    <div class="safety-label">Safety Note</div>
+    <p>Carburetor ice forms in humid air between roughly 20 and 70 degrees
+    Fahrenheit, even in clear air, choking the venturi as moisture freezes. The
+    first symptom is a subtle rpm loss or smooth roughness. Carburetor heat costs
+    some power to apply &mdash; and it is the only cure. Fuel-injected engines skip
+    this failure mode but can suffer impact ice at the induction filter.</p>
+  </div>
+
+  <h2 class="sec"><span class="secnum">5&ndash;3</span>Pitot-Static Instruments</h2>
+
+  <p>Three instruments drink from two pressure lines, and their plumbing explains
+  all of their behavior. The pitot tube, mounted on the wing or nose, faces the
+  airstream and captures total pressure &mdash; static plus the dynamic pressure of
+  motion. The static port, flush on the side of the fuselage, samples still air.
+  The airspeed indicator is the only instrument connected to both: it subtracts
+  static from total and displays the difference as speed. The altimeter reads
+  static pressure alone, calibrated against the standard atmosphere and adjusted by
+  the barometric (Kollsman) setting in its window. The vertical speed indicator
+  also reads static pressure, but through a calibrated leak that turns the rate of
+  pressure change into climb and sink. Figure&nbsp;5&ndash;3 shows the whole
+  arrangement.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Pitot-static system plumbing">
+      <defs>
+        <marker id="f53-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <!-- aircraft outline -->
+      <ellipse cx="330" cy="160" rx="210" ry="24" fill="#eef3fa" stroke="#c0d0e2" stroke-width="1.6"/>
+      <!-- pitot tube -->
+      <rect x="536" y="144" width="30" height="8" rx="2" fill="#1a4a7a" transform="rotate(6 551 148)"/>
+      <text x="540" y="128" class="slb" text-anchor="middle">PITOT</text>
+      <!-- static port -->
+      <circle cx="430" cy="140" r="4.5" fill="#2d7ab3"/>
+      <text x="438" y="122" class="slb" style="fill:#2d7ab3">STATIC PORT</text>
+      <!-- instruments -->
+      <circle cx="180" cy="86"  r="30" fill="#ffffff" stroke="#1a4a7a" stroke-width="2.4"/>
+      <circle cx="300" cy="86"  r="30" fill="#ffffff" stroke="#1a4a7a" stroke-width="2.4"/>
+      <circle cx="420" cy="86"  r="30" fill="#ffffff" stroke="#1a4a7a" stroke-width="2.4"/>
+      <text x="180" y="90" text-anchor="middle" class="slb">ASI</text>
+      <text x="300" y="90" text-anchor="middle" class="slb">ALT</text>
+      <text x="420" y="90" text-anchor="middle" class="slb">VSI</text>
+      <text x="180" y="132" text-anchor="middle" class="sm">total + static</text>
+      <text x="300" y="132" text-anchor="middle" class="sm">static only</text>
+      <text x="420" y="132" text-anchor="middle" class="sm">static, via a leak</text>
+      <!-- pitot line -->
+      <path d="M536,152 C480,160 400,150 340,128 L212,98" stroke="#1a4a7a" stroke-width="3" fill="none"/>
+      <path d="M300,150 C300,130 300,120 300,116" stroke="#2d7ab3" stroke-width="2.6" fill="none"/>
+      <path d="M426,144 C420,130 424,124 422,118" stroke="#2d7ab3" stroke-width="2.6" fill="none"/>
+      <path d="M212,92 C260,80 360,74 420,86" stroke="#2d7ab3" stroke-width="1.6" fill="none" stroke-dasharray="6 5"/>
+      <!-- legend -->
+      <rect x="30" y="196" width="580" height="88" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <line x1="52" y1="222" x2="90" y2="222" stroke="#1a4a7a" stroke-width="3"/>
+      <text x="100" y="226" class="sl">pitot (total) pressure line</text>
+      <line x1="52" y1="250" x2="90" y2="250" stroke="#2d7ab3" stroke-width="2.6"/>
+      <text x="100" y="254" class="sl">static pressure line</text>
+      <text x="300" y="226" class="sl">alternate static: in the cabin</text>
+      <text x="300" y="254" class="sl">pitot heat: electric, winter's friend</text>
+      <text x="320" y="278" text-anchor="middle" class="sm">blocked pitot &rarr; ASI acts like an altimeter &middot; blocked static &rarr; altimeter freezes, VSI zero</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 5&ndash;3.</b> The pitot-static system. The airspeed
+    indicator compares total and static pressure; the altimeter and VSI read static
+    alone. Every failure mode follows from the plumbing.</div>
+  </div>
+
+  <p>Failure modes follow directly. A blocked pitot tube traps pressure in the line,
+  and the airspeed indicator begins acting like a sensitive altimeter &mdash;
+  indicating higher in climbs, lower in descents. A blocked static port freezes the
+  altimeter at a fixed altitude and parks the VSI at zero, while the airspeed
+  remains usable but slightly wrong. The alternate static source, opening into the
+  cabin, restores the instruments at the cost of small errors from cabin pressure.
+  Understanding these signatures turns an instrument anomaly into a named problem
+  with a checklist answer.</p>
+
+  <h2 class="sec"><span class="secnum">5&ndash;4</span>Gyroscopic Instruments</h2>
+
+  <p>A spinning gyroscope owns two properties that instruments exploit. Rigidity in
+  space &mdash; a spinning wheel resists changes to its axis &mdash; lets the
+  attitude indicator hold an artificial horizon no matter how the airplane tumbles
+  around it. Precession &mdash; a force applied to the axis deflects it 90 degrees
+  later in the direction of rotation &mdash; is how the heading indicator and the
+  turn coordinator turn applied forces into useful readings, and it is also why the
+  heading indicator must be reset against the compass every fifteen minutes, because
+  the Earth rotates beneath the gyro's fixed axis. On conventional panels the
+  attitude and heading gyros run on vacuum, the turn coordinator on electricity
+  &mdash; deliberate redundancy so no single failure silences the whole trio.</p>
+
+  <p>The turn coordinator deserves a closer read than most pilots give it. Its
+  gyro is canted, so it senses both rate of turn and rate of roll, displaying
+  "standard rate" marks that in most trainers mean two minutes for a 360-degree
+  turn &mdash; three degrees per second. The inclinometer beneath it &mdash; the
+  ball in the curved glass tube &mdash; is not a gyro at all but a simple
+  gravity-and-centrifugal pendulum reporting coordination. The instrument's full
+  name is honest: it coordinates, and "step on the ball" is its entire user
+  manual.</p>
+
+  <h2 class="sec"><span class="secnum">5&ndash;5</span>The Glass Cockpit</h2>
+
+  <p>Modern trainers replace the three rows of dials with two screens: a primary
+  flight display (PFD) and a multifunction display (MFD). The PFD fuses all six
+  conventional instruments onto one screen &mdash; airspeed tape, attitude
+  indicator, altimeter tape, vertical speed, heading, and turn coordination &mdash;
+  drawn from solid-state sensors rather than spinning gyros and brass manifolds.
+  Behind it sit the air data computer (ADC), which digitizes the pitot-static
+  system, and the attitude and heading reference system (AHRS), which replaces the
+  gyros with accelerometers, magnetometers, and rate sensors. The MFD carries the
+  moving map, engine data, terrain, traffic, and weather, all layered on the GPS
+  position solution. Figure&nbsp;5&ndash;4 shows the arrangement.</p>
+
+  <div class="fig">
+    <img class="fig-photo" src="images/photo_cockpit.jpg" alt="Glass cockpit avionics panel">
+    <div class="fig-credit">Photo: AVweb</div>
+    <div class="fig-cap"><b>Figure 5&ndash;4.</b> A modern glass cockpit: the PFD ahead
+    of each pilot, the MFD to the side, and a standby battery-powered attitude and
+    airspeed pair as the last line of display redundancy.</div>
+  </div>
+
+  <p>With the capability comes the responsibility to understand the failure paths.
+  Electrical failure takes the displays with it, which is why a standby attitude
+  indicator, airspeed, and altimeter &mdash; usually a compact self-powered
+  instrument &mdash; remains in the panel. AHRS units can lose alignment in
+  sustained attitude excursions and recover slowly. And the moving map is a
+  navigational presentation, not a ground-truth authority: the pilot who programs
+  rather than navigates is handing judgment to a database. The glass cockpit
+  compresses the scan but does not abolish it.</p>
+
+  <h2 class="sec"><span class="secnum">5&ndash;6</span>The Magnetic Compass</h2>
+
+  <p>Older than everything else on the panel and immune to every electrical
+  failure, the magnetic compass is also the most lied-about instrument aboard. It
+  seeks magnetic north, not true north &mdash; the difference is variation,
+  printed on sectional charts as isogonal lines. It seeks the compass's own north,
+  altered by the airplane's metal and wiring &mdash; that difference is deviation,
+  recorded on the compass correction card. And in accelerating and turning flight
+  its magnet assembly tilts and lags in ways every pilot should recognize rather
+  than be surprised by, summarized in Figure&nbsp;5&ndash;5.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Magnetic compass errors">
+      <rect x="20" y="20" width="280" height="100" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="160" y="46" text-anchor="middle" class="sxl">ANDS</text>
+      <text x="44" y="70" class="slb">A</text><text x="60" y="70" class="sl">ccelerate</text>
+      <text x="44" y="90" class="slb">N</text><text x="60" y="90" class="sl">orth</text>
+      <text x="44" y="110" class="slb">D</text><text x="60" y="110" class="sl">ecelerate</text>
+      <text x="44" y="130" class="slb">S</text><text x="60" y="130" class="sl">outh</text>
+      <text x="286" y="70" class="sm" text-anchor="end">speeding up on east/west</text>
+      <text x="286" y="88" class="sm" text-anchor="end">&rarr; compass swings north</text>
+      <text x="286" y="106" class="sm" text-anchor="end">slowing down on east/west</text>
+      <text x="286" y="124" class="sm" text-anchor="end">&rarr; compass swings south</text>
+      <rect x="340" y="20" width="280" height="100" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="480" y="46" text-anchor="middle" class="sxl">UNOS</text>
+      <text x="364" y="70" class="slb">U</text><text x="380" y="70" class="sl">ndershoot</text>
+      <text x="364" y="90" class="slb">N</text><text x="380" y="90" class="sl">orth</text>
+      <text x="364" y="110" class="slb">O</text><text x="380" y="110" class="sl">vershoot</text>
+      <text x="364" y="130" class="slb">S</text><text x="380" y="130" class="sl">outh</text>
+      <text x="606" y="70" class="sm" text-anchor="end">turning from south:</text>
+      <text x="606" y="88" class="sm" text-anchor="end">compass lags behind</text>
+      <text x="606" y="106" class="sm" text-anchor="end">turning from north:</text>
+      <text x="606" y="124" class="sm" text-anchor="end">compass runs ahead</text>
+      <rect x="20" y="140" width="600" height="90" rx="10" fill="#e4ecf5"/>
+      <text x="44" y="168" class="slb">THE TWO FIXED ERRORS</text>
+      <text x="44" y="192" class="sl">Variation: magnetic vs. true north &mdash; read from the chart's isogonal lines</text>
+      <text x="44" y="216" class="sl">Deviation: this airplane's own magnetic signature &mdash; read the correction card</text>
+      <text x="480" y="192" class="sm">east is least, west is best</text>
+      <text x="480" y="216" class="sm">(subtract east variation, add west)</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 5&ndash;5.</b> The compass error catalog. ANDS covers
+    acceleration errors on east and west headings; UNOS covers turning errors; and
+    the two fixed errors, variation and deviation, sit between the chart and the
+    instrument.</div>
+  </div>
+
+  <p>In straight, unaccelerated, level flight the compass is the most accurate
+  heading reference aboard &mdash; it is in maneuvering that it misbehaves. The
+  discipline it teaches is the reason it survives in glass cockpits: cross-check the
+  heading indicator against the compass in smooth flight, and let the compass be
+  the authority when everything electrical has gone dark. The heading gyro is the
+  convenient reader; the magnet is the truth.</p>
+
+  <div class="key-terms">
+    <div class="kt-label">Key Terms</div>
+    <div class="kt-list">
+      <dl>
+        <dt>Four-stroke cycle</dt><dd>Intake, compression, power, exhaust &mdash; one
+        power pulse per two crankshaft revolutions.</dd>
+        <dt>Magneto</dt><dd>Self-powered ignition source; two independent sets are
+        required, checked at runup.</dd>
+        <dt>Pitot-static system</dt><dd>Total and static pressure lines feeding the
+        airspeed, altimeter, and VSI.</dd>
+        <dt>Kollsman window</dt><dd>The altimeter's barometric setting window.</dd>
+        <dt>Rigidity in space</dt><dd>A gyro's resistance to axis displacement &mdash;
+        the attitude indicator's principle.</dd>
+        <dt>Precession</dt><dd>A gyro axis deflecting 90&deg; from an applied force;
+        the source of heading gyro drift.</dd>
+        <dt>AHRS</dt><dd>Attitude and Heading Reference System &mdash; solid-state
+        replacement for the gyro trio.</dd>
+        <dt>ANDS</dt><dd>Compass acceleration error: Accelerate North, Decelerate
+        South.</dd>
+        <dt>UNOS</dt><dd>Compass turning error: Undershoot North, Overshoot
+        South.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="summary-panel">
+    <div class="sp-label">Chapter Summary</div>
+    <p>The four-stroke opposed piston engine converts fuel to power with dual
+    magneto ignition, its health reported by oil pressure, temperature, and rpm.
+    Fuel, oil, electrical, and vacuum systems support it &mdash; with carburetor ice
+  the classic fuel-system trap. The pitot-static instruments are plumbing made
+  visible: the airspeed indicator compares total and static pressure, while the
+  altimeter and VSI read static alone, so every blockage has a predictable
+  signature. Gyroscopic instruments exploit rigidity and precession: attitude holds
+  the horizon, the heading indicator needs periodic compass resets, and the turn
+  coordinator plus ball reports rate and coordination. Glass cockpits fuse these
+  sources through the ADC and AHRS onto the PFD and MFD, with standby instruments
+  against total electrical loss. The magnetic compass &mdash; immune to power
+  failure &mdash; carries variation, deviation, and the ANDS/UNOS maneuvering
+  errors, and remains the final heading authority.</p>
+  </div>
+
+  <div class="review-panel">
+    <div class="rp-label">Review Questions</div>
+    <ol>
+      <li>Walk through the four strokes in order, and state how many crankshaft
+      revolutions one full cycle takes.</li>
+      <li>Why does the engine keep running after a total electrical failure, and
+      what is lost?</li>
+      <li>What conditions favor carburetor ice, what is the first symptom, and
+      what is the remedy?</li>
+      <li>Which pitot-static instrument uses both pressure lines, and which use
+      only static?</li>
+      <li>Describe the airspeed and altimeter behavior when the pitot tube alone is
+      blocked.</li>
+      <li>State the two gyroscopic properties and match each to the instruments
+      that exploit it.</li>
+      <li>Why must the heading indicator be reset against the compass every fifteen
+      minutes?</li>
+      <li>What sources feed a PFD, and what standby instruments guard against
+      display loss?</li>
+      <li>Explain variation and deviation, and decode ANDS and UNOS.</li>
+    </ol>
+  </div>
+
+</div>

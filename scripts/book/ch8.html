@@ -1,0 +1,566 @@
+<!-- ============ CHAPTER 8: AIRSPACE, AIRPORTS, NAVIGATION, AND ADM ============ -->
+
+<div class="chapter-opener">
+  <div class="co-ghost">08</div>
+  <div class="co-side"></div>
+  <div class="co-series">Aviation Academy Study Manual</div>
+  <div class="co-kicker">Chapter Eight</div>
+  <div class="co-title">Airspace, Airports, Navigation,<br>and Aeronautical Decision-Making</div>
+  <div class="co-rule"></div>
+  <div class="co-intro">
+    <p style="text-align:left">The last chapter of the syllabus is the one that binds the rest into a flight:
+    the airspace you will fly through, the airports you will operate from, the navigation that connects them,
+    and the judgment that decides whether the whole thing happens today. The national airspace system is a
+    tidy architecture of classes and minimums; the airport is a choreography of pattern, markings, and light;
+    navigation runs from pencil and plotter to GPS; and aeronautical decision-making is the discipline that
+    turns all of it into safe outcomes. The chapter &mdash; and the manual &mdash; ends with the pilot
+    themselves: the aeromedical factors that degrade the machine flying the machine.</p>
+  </div>
+  <div class="co-objectives">
+    <div class="co-obj-label">In This Chapter You Will Learn</div>
+    <ul class="co-obj-list">
+      <li>The six airspace classes and the shape of each</li>
+      <li>VFR weather minimums and what they buy you</li>
+      <li>The traffic pattern, runway numbering, and airport signs</li>
+      <li>Pilotage, dead reckoning, VOR, and GPS navigation</li>
+      <li>The DECIDE model, PAVE, and the five hazardous attitudes</li>
+      <li>Aeromedical factors: hypoxia, hyperventilation, carbon monoxide</li>
+    </ul>
+  </div>
+  <div class="co-topics">Airspace &middot; Airports &middot; Navigation &middot; ADM &middot; Aeromedical</div>
+</div>
+
+<div class="main-content">
+
+  <h2 class="sec"><span class="secnum">8&ndash;1</span>The Airspace System: Classes A Through G</h2>
+
+  <p>Airspace is organized by a simple logic: the busier and more controlled the
+  environment, the more requirements the pilot must meet to enter. Six classes
+  cover everything. Class&nbsp;A, from 18,000 feet to 60,000 feet MSL, is
+  instrument-only &mdash; IFR clearances mandatory, visual flight not permitted.
+  Class&nbsp;B is the thick, layered cylinder over the busiest terminal areas
+  &mdash; a wedding-cake of shelves rising from the surface to typically 10,000
+  feet &mdash; requiring an ATC clearance before entry, an operating transponder
+  with altitude reporting, and for students, specific endorsement and training.
+  Class&nbsp;C surrounds moderately busy airports with radar approach control:
+  two-way radio contact must be established before entry, and a transponder with
+  altitude reporting is required. Class&nbsp;D is the simple cylinder &mdash;
+  typically to 2,500 feet &mdash; over any airport with an operating control
+  tower: establish two-way radio contact and you may enter without a word of
+  clearance. Class&nbsp;E is everything else that is controlled &mdash; the wide
+  controlled sky with no requirement to talk to anybody, with minimums rising
+  with altitude. Class&nbsp;G is uncontrolled: the low, quiet air near untowered
+  airports, with the lightest minimums. Figure&nbsp;8&ndash;1 shows the whole
+  architecture in the classic profile view.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 330" role="img" aria-label="Airspace class profile diagram">
+      <!-- altitude scale -->
+      <line x1="60" y1="290" x2="60" y2="24" stroke="#5a7a96" stroke-width="1.2"/>
+      <text x="52" y="296" class="sm" text-anchor="end">SFC</text>
+      <text x="52" y="246" class="sm" text-anchor="end">1,200</text>
+      <text x="52" y="180" class="sm" text-anchor="end">FL180</text>
+      <text x="52" y="30"  class="sm" text-anchor="end">FL600</text>
+      <text x="40" y="170" class="sm" transform="rotate(-90 40 170)">MSL</text>
+      <!-- ground -->
+      <path d="M70,290 L620,290 L620,284 L70,284 Z" fill="#5a7a96" opacity="0.4"/>
+      <!-- Class A -->
+      <rect x="70" y="34" width="550" height="136" fill="#1a4a7a" fill-opacity="0.88"/>
+      <text x="345" y="70" text-anchor="middle" class="swh">CLASS A</text>
+      <text x="345" y="92" text-anchor="middle" class="sm" style="fill:#dce7f3">18,000&ndash;60,000 ft MSL &middot; IFR only &middot; clearance required</text>
+      <text x="345" y="110" text-anchor="middle" class="sm" style="fill:#dce7f3">level flight on assigned altitudes &middot; VFR flight prohibited</text>
+      <!-- Class B cake -->
+      <path d="M470,284 L470,210 L560,170 L620,170 L620,284 Z" fill="#2d7ab3" fill-opacity="0.30" stroke="#2d7ab3" stroke-width="2"/>
+      <text x="548" y="196" class="slb" style="fill:#1a4a7a">CLASS B</text>
+      <text x="502" y="214" class="sm">clearance + Mode C</text>
+      <text x="536" y="230" class="sm">30-mile veil</text>
+      <text x="502" y="278" class="sm" style="fill:#1a4a7a">cap &asymp; 10,000 ft AGL</text>
+      <!-- Class C -->
+      <path d="M340,284 L340,236 L406,214 L440,214 L440,284 Z" fill="#4d8fbf" fill-opacity="0.22" stroke="#2d7ab3" stroke-width="1.8"/>
+      <text x="384" y="248" class="slb" style="fill:#1a4a7a">CLASS C</text>
+      <text x="384" y="266" class="sm">radio contact + Mode C</text>
+      <text x="384" y="282" class="sm">5 NM / 4,000 ft core</text>
+      <!-- Class D -->
+      <rect x="212" y="252" width="86" height="32" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.8"/>
+      <text x="255" y="266" text-anchor="middle" class="slb" style="fill:#1a4a7a">CLASS D</text>
+      <text x="255" y="280" text-anchor="middle" class="sm">radio contact</text>
+      <!-- Class E floor -->
+      <path d="M70,284 L70,224 L140,224 L212,252 L298,252 L340,236 L406,214 L470,210 L560,170 L560,224 L440,224 L340,246 L298,258 L212,268 L140,240 L70,240 Z"
+            fill="none" stroke="#2d7ab3" stroke-width="1.6" stroke-dasharray="7 5"/>
+      <text x="150" y="212" class="slb" style="fill:#1a4a7a">CLASS E</text>
+      <text x="150" y="230" class="sm">controlled, no clearance</text>
+      <text x="150" y="246" class="sm">700/1,200 ft floors</text>
+      <!-- Class G -->
+      <rect x="72" y="258" width="60" height="26" fill="#f7fafd" stroke="#5a7a96" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <rect x="144" y="258" width="64" height="26" fill="#f7fafd" stroke="#5a7a96" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="150" y="276" class="slb" style="fill:#5a7a96">CLASS G</text>
+      <text x="110" y="276" class="sm" style="fill:#5a7a96" text-anchor="middle">uncontrolled</text>
+      <text x="345" y="318" text-anchor="middle" class="sm">controlled airspace is the rule; uncontrolled the low-lying exception &mdash; the floor of Class E is the boundary</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 8&ndash;1.</b> The airspace profile: Class&nbsp;A
+    above 18,000 feet; Class&nbsp;B layered over the busiest hubs; Class&nbsp;C and
+    D over towered fields; Class&nbsp;E filling all other controlled sky;
+    Class&nbsp;G hugging the ground around untowered airports.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">8&ndash;2</span>VFR Weather Minimums</h2>
+
+  <p>Each class pairs with visibility and cloud-clearance minimums that rise as
+  protection falls. The logic: in busier airspace, keep more visibility and
+  distance from cloud; where radar and controllers watch, less separation is left
+  to your eyes. Table&nbsp;8&ndash;1 states the daytime minimums below 10,000
+  feet MSL. Above 10,000 feet, controlled airspace demands 5 miles visibility and
+  the generous one-thousand-above / one-thousand-below / one-mile-lateral cloud
+  clearance, because closing speeds at altitude give eyes and reflexes less time
+  than they need.</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>Class</th><th>Visibility</th><th>Cloud clearance</th><th>Entry requirement</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A</td><td colspan="2">VFR flight not permitted &mdash; IFR only</td><td>IFR clearance</td></tr>
+        <tr><td>B</td><td>3 SM</td><td>clear of clouds</td><td>ATC clearance, Mode C transponder</td></tr>
+        <tr><td>C</td><td>3 SM</td><td>500 below / 1,000 above / 2,000 horizontal</td><td>two-way radio contact, Mode C</td></tr>
+        <tr><td>D</td><td>3 SM</td><td>500 below / 1,000 above / 2,000 horizontal</td><td>two-way radio contact</td></tr>
+        <tr><td>E (below 10,000 MSL)</td><td>3 SM</td><td>500 below / 1,000 above / 2,000 horizontal</td><td>none</td></tr>
+        <tr><td>G (day, below 1,200 AGL)</td><td>1 SM</td><td>clear of clouds</td><td>none</td></tr>
+        <tr><td>G (day, 1,200&ndash;10,000 AGL)</td><td>1 SM</td><td>500 below / 1,000 above / 2,000 horizontal</td><td>none</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap"><b>Table 8&ndash;1.</b> Daytime VFR minimums below 10,000 feet
+    MSL (class A excepted, where VFR does not exist). Night and higher-altitude
+    rules are stricter.</div>
+  </div>
+
+  <div class="note">
+    <div class="note-label">Special Use Airspace</div>
+    <p>Prohibited areas (P) are no-entry, period. Restricted areas (R) mean
+    hazardous activity &mdash; enter only when the controlling agency confirms
+    them cold. Alert areas (A) warn of high traffic or unusual operations; MOAs
+    (military operations areas) host military flying; warning areas extend the
+    concept offshore. The sectional chart's magenta and blue hatching tells you
+    what each is; the FAA's real-time status tells you whether it is hot.</p>
+  </div>
+
+  <h2 class="sec"><span class="secnum">8&ndash;3</span>Airport Operations</h2>
+
+  <p>Airports speak a physical language of geometry, paint, and light. Runway
+  numbers are their magnetic heading divided by ten and rounded &mdash; runway 27
+  points about 270 degrees; the reciprocal end is 09. Parallel runways append
+  left, center, right. Taxiways are lettered with their centerlines painted
+  yellow (while runway centerlines are white) &mdash; the simplest and most
+  important marking distinction on any field. Hold-short markings &mdash; four
+  yellow lines, two solid, two dashed &mdash; guard every runway entrance, and
+  you hold on the solid side until cleared. Signs answer questions in colors:
+  red for mandatory instruction (runway numbers, hold positions), yellow with
+  black for location and direction. Lights continue the code at night: white
+  runway edge lights, blue taxiway edge lights, green threshold lights marking
+  the usable beginning, red the end; a rotating beacon identifies the field by
+  its color pattern &mdash; white and green for a land airport; and PAPI or
+  VASI lights give glidepath guidance from final approach onward.
+  Figure&nbsp;8&ndash;2 assembles the pattern; Figure&nbsp;8&ndash;3 decodes the
+  paint.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Airport traffic pattern">
+      <defs>
+        <marker id="f82-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+        <marker id="f82-arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b3532d"/>
+        </marker>
+      </defs>
+      <!-- runway -->
+      <rect x="290" y="110" width="60" height="180" fill="#d4e2f0" stroke="#1a4a7a" stroke-width="2"/>
+      <line x1="320" y1="118" x2="320" y2="282" stroke="#ffffff" stroke-width="3" stroke-dasharray="18 14"/>
+      <text x="358" y="132" class="slb" style="fill:#1a4a7a">27</text>
+      <text x="284" y="282" class="slb" style="fill:#1a4a7a" text-anchor="end">09</text>
+      <!-- pattern legs -->
+      <path d="M320,150 L470,150" stroke="#2d7ab3" stroke-width="2.6" marker-end="url(#f82-arw)"/>
+      <text x="396" y="140" class="sm">upwind</text>
+      <path d="M470,150 L470,220" stroke="#2d7ab3" stroke-width="2.6" marker-end="url(#f82-arw)"/>
+      <text x="486" y="190" class="sm">crosswind</text>
+      <path d="M470,220 L330,220" stroke="#2d7ab3" stroke-width="2.6" marker-end="url(#f82-arw)"/>
+      <text x="400" y="212" class="sm">downwind</text>
+      <path d="M330,220 L320,178" stroke="#2d7ab3" stroke-width="2.6" marker-end="url(#f82-arw)"/>
+      <text x="352" y="204" class="sm">base</text>
+      <path d="M320,178 L320,150" stroke="#2d7ab3" stroke-width="2.6" marker-end="url(#f82-arw)"/>
+      <text x="334" y="168" class="sm">final</text>
+      <!-- 45 entry -->
+      <path d="M540,282 L476,222" stroke="#b3532d" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#f82-arw2)"/>
+      <text x="536" y="262" class="sm" style="fill:#b3532d" text-anchor="end">45&deg; entry to downwind</text>
+      <!-- altitudes -->
+      <text x="120" y="150" class="sl">pattern altitude:</text>
+      <text x="120" y="170" class="sm">typically 1,000 ft AGL</text>
+      <text x="120" y="188" class="sm">(left turns unless charted)</text>
+      <text x="320" y="318" text-anchor="middle" class="sm">announce position on CTAF at each turn &middot; lights and paint are the airport's grammar</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 8&ndash;2.</b> The standard left traffic pattern:
+    upwind, crosswind, downwind, base, and final, entered at a 45-degree angle
+    to the downwind leg.</div>
+  </div>
+
+  <div class="fig-row">
+    <div class="fig">
+      <img class="fig-photo" src="images/photo_tower.jpg" alt="Control tower and runway at dusk">
+      <div class="fig-credit">Photo: r/aviation</div>
+      <div class="fig-cap"><b>Figure 8&ndash;3.</b> A towered field at dusk: the
+      Class&nbsp;D core of the airspace profile, its rotating beacon beginning
+      the night's color language.</div>
+    </div>
+    <div class="fig">
+      <img class="fig-photo" src="images/photo_taxiway.jpg" alt="Taxiway direction sign">
+      <div class="fig-credit">Photo: Blokhin Films</div>
+      <div class="fig-cap"><b>Figure 8&ndash;4.</b> A taxiway direction sign array:
+      yellow-on-black guidance pointing the way onto each taxiway route &mdash;
+      read the signs before you move.</div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 240" role="img" aria-label="Runway and taxiway markings">
+      <text x="60" y="30" class="slb">RUNWAY MARKINGS</text>
+      <rect x="40" y="46" width="180" height="170" fill="#d4e2f0" stroke="#1a4a7a" stroke-width="2"/>
+      <text x="130" y="76" text-anchor="middle" class="slb" style="fill:#1a4a7a">27</text>
+      <line x1="130" y1="90" x2="130" y2="200" stroke="#ffffff" stroke-width="4" stroke-dasharray="20 16"/>
+      <text x="130" y="222" text-anchor="middle" class="sm">white centerline &middot; white threshold bars</text>
+      <text x="360" y="30" class="slb">TAXIWAY MARKINGS</text>
+      <rect x="340" y="46" width="120" height="170" fill="#eef3fa" stroke="#5a7a96" stroke-width="2"/>
+      <line x1="400" y1="56" x2="400" y2="206" stroke="#c9a227" stroke-width="4"/>
+      <text x="400" y="222" text-anchor="middle" class="sm">yellow centerline</text>
+      <text x="540" y="30" class="slb">HOLD SHORT</text>
+      <line x1="490" y1="56" x2="490" y2="206" stroke="#c9a227" stroke-width="3"/>
+      <line x1="500" y1="46" x2="500" y2="216" stroke="#c9a227" stroke-width="3.4"/>
+      <line x1="512" y1="46" x2="512" y2="216" stroke="#c9a227" stroke-width="3.4" stroke-dasharray="10 8"/>
+      <text x="560" y="130" class="sm" text-anchor="middle">solid side:</text>
+      <text x="560" y="146" class="sm" text-anchor="middle">aircraft holds</text>
+      <text x="320" y="236" text-anchor="middle" class="sm">white paint means you are on (or entering) a runway &middot; yellow paint means taxiway</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 8&ndash;5.</b> The marking language: white belongs
+    to runways, yellow to taxiways, and the hold-short lines belong to the runway
+    alone &mdash; stop on the solid side until cleared to cross.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">8&ndash;4</span>Navigation</h2>
+
+  <p>Navigation begins with the map and the clock. Pilotage is flying by
+  landmarks: matching the sectional chart's rivers, towns, towers, and highways
+  to the ground below, a skill as valid over today's terrain as it was in 1930.
+  Dead reckoning is the arithmetic layered on top: from true course measured on
+  the chart, corrected for variation to magnetic course, corrected again for
+  forecast wind to a heading &mdash; and flown for a computed time to each
+  checkpoint, with the groundspeed's arrival confirming the wind's vote.
+  Figure&nbsp;8&ndash;6 shows the wind triangle that converts course to heading.
+  The discipline of dead reckoning is what keeps GPS honest: checkpoints every
+  few miles, arrival times compared against plan, and a pencil note of the
+  difference.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Wind triangle for dead reckoning">
+      <defs>
+        <marker id="f86-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b3532d"/>
+        </marker>
+        <marker id="f86-arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+        <marker id="f86-arw3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1a4a7a"/>
+        </marker>
+      </defs>
+      <!-- course line -->
+      <line x1="60" y1="200" x2="420" y2="200" stroke="#1a4a7a" stroke-width="2.6" marker-end="url(#f86-arw3)"/>
+      <text x="240" y="226" text-anchor="middle" class="slb" style="fill:#1a4a7a">TRUE COURSE (across the ground)</text>
+      <!-- wind vector -->
+      <line x1="60" y1="200" x2="230" y2="80" stroke="#b3532d" stroke-width="2.6" marker-end="url(#f86-arw)"/>
+      <text x="90" y="110" class="slb" style="fill:#b3532d">WIND</text>
+      <text x="96" y="128" class="sm" style="fill:#b3532d">from the left, ahead</text>
+      <!-- heading vector -->
+      <line x1="230" y1="80" x2="420" y2="200" stroke="#2d7ab3" stroke-width="2.6" marker-end="url(#f86-arw2)"/>
+      <text x="392" y="118" class="slb" style="fill:#2d7ab3">HEADING</text>
+      <text x="392" y="136" class="sm" style="fill:#2d7ab3">crab into the wind</text>
+      <!-- WCA angle -->
+      <path d="M60,178 A26,26 0 0 1 84,180" stroke="#5a7a96" stroke-width="1.2" fill="none"/>
+      <text x="92" y="176" class="sm">WCA</text>
+      <circle cx="230" cy="80" r="4.5" fill="#1a4a7a"/>
+      <text x="240" y="66" class="sm">start here: TAS + wind = track</text>
+      <rect x="452" y="60" width="170" height="140" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="537" y="88" text-anchor="middle" class="slb">THE CHAIN</text>
+      <text x="537" y="114" text-anchor="middle" class="sl">true course</text>
+      <text x="537" y="130" text-anchor="middle" class="sm">+ east / &minus; west variation</text>
+      <text x="537" y="148" text-anchor="middle" class="sl">magnetic course</text>
+      <text x="537" y="164" text-anchor="middle" class="sm">&minus; deviation (card)</text>
+      <text x="537" y="182" text-anchor="middle" class="sl">magnetic heading</text>
+      <text x="537" y="196" text-anchor="middle" class="sm">+ WCA from the wind</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 8&ndash;6.</b> The wind triangle: true airspeed
+    plus wind vector resolves into the ground track. The correction chain runs
+    course &rarr; magnetic &rarr; heading.</div>
+  </div>
+
+  <p>Electronic navigation adds two references. The VOR is a decades-old but
+  reliable ground station: the cockpit instrument displays the aircraft's radial
+  &mdash; the magnetic bearing <em>from</em> the station &mdash; and the CDI
+  needle shows deviation from the selected course, with full-scale deflection
+  typically meaning 10 to 12 degrees off. GPS replaced the ground network with
+  satellites: the receiver computes position from ranging signals, offers
+  direct-to routing, moving maps, and vertical guidance, and its integrity is
+  monitored (RAIM) so that a failed satellite is flagged rather than silently
+  believed. The craft of GPS navigation is discipline: verify the loaded
+  waypoint before accepting direct-to, keep the database current, carry the
+  sectional chart and the dead-reckoning numbers behind the plan, and never let
+  programming substitute for flying. Figure&nbsp;8&ndash;7 shows both systems'
+  geometry.</p>
+
+  <div class="fig-row">
+    <div class="fig">
+      <svg viewBox="0 0 300 230" role="img" aria-label="VOR radials">
+        <circle cx="150" cy="115" r="10" fill="#1a4a7a"/>
+        <text x="150" y="42" text-anchor="middle" class="slb">VOR</text>
+        <g stroke="#2d7ab3" stroke-width="1.6">
+          <line x1="150" y1="105" x2="150" y2="30"/>
+          <line x1="158" y1="120" x2="220" y2="156"/>
+          <line x1="142" y1="120" x2="80" y2="156"/>
+          <line x1="158" y1="110" x2="220" y2="74"/>
+          <line x1="142" y1="110" x2="80" y2="74"/>
+        </g>
+        <text x="216" y="30" class="sm">360&deg; radial</text>
+        <text x="228" y="160" class="sm">090&deg;</text>
+        <text x="52" y="160" class="sm">270&deg;</text>
+        <circle cx="204" cy="136" r="6" fill="#b3532d"/>
+        <text x="204" y="184" text-anchor="middle" class="sm" style="fill:#b3532d">aircraft on the 075&deg; radial</text>
+        <text x="150" y="212" text-anchor="middle" class="sm">radials point FROM the station</text>
+      </svg>
+      <div class="fig-cap"><b>Figure 8&ndash;7.</b> VOR geometry: radials radiate from
+      the station, and the CDI flags deviation from the selected one.</div>
+    </div>
+    <div class="fig">
+      <img class="fig-photo" src="images/photo_chart.jpg" alt="Sectional chart with plotter">
+      <div class="fig-credit">Photo: Flight Training Shop</div>
+      <div class="fig-cap"><b>Figure 8&ndash;8.</b> The sectional chart, plotter, and
+      E6B: the ground school tools that back up every electron in the panel.</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">8&ndash;5</span>Aeronautical Decision-Making</h2>
+
+  <p>Aeronautical decision-making is the formal name for the judgment that
+  experience would otherwise have to buy at full price. The core tools fit on one
+  page. The DECIDE model is the decision loop: <b>D</b>etect the fact that
+  something has changed, <b>E</b>stimate how much it matters, <b>C</b>hoose the
+  safest outcome, <b>I</b>dentify the actions that produce it, <b>D</b>o them,
+  and <b>E</b>valuate the result against expectations &mdash; then loop again,
+  as Figure&nbsp;8&ndash;9 shows. PAVE is the pre-flight risk inventory:
+  <b>P</b>ilot, <b>A</b>ircraft, <b>E</b>nvironment, and <b>E</b>xternal
+  pressures &mdash; the four families of risk that every flight carries. The
+  I'M SAFE checklist interrogates the pilot &mdash; illness, medication,
+  stress, alcohol, fatigue, emotion (eating and exercise complete the picture)
+  &mdash; because the most safety-critical instrument aboard is the one between
+  the ears.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 280" role="img" aria-label="DECIDE model loop">
+      <defs>
+        <marker id="f89-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <rect x="20"  y="60" width="180" height="64" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.6"/>
+      <text x="110" y="86" text-anchor="middle" class="slb">D &middot; DETECT</text>
+      <text x="110" y="106" text-anchor="middle" class="sm">the weather turned, fuel is short</text>
+      <rect x="240" y="60" width="180" height="64" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.6"/>
+      <text x="330" y="86" text-anchor="middle" class="slb">E &middot; ESTIMATE</text>
+      <text x="330" y="106" text-anchor="middle" class="sm">how badly, how soon</text>
+      <rect x="460" y="60" width="160" height="64" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.6"/>
+      <text x="540" y="86" text-anchor="middle" class="slb">C &middot; CHOOSE</text>
+      <text x="540" y="106" text-anchor="middle" class="sm">the safest outcome</text>
+      <rect x="460" y="180" width="160" height="64" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.6"/>
+      <text x="540" y="206" text-anchor="middle" class="slb">I &middot; IDENTIFY</text>
+      <text x="540" y="226" text-anchor="middle" class="sm">actions that get you there</text>
+      <rect x="240" y="180" width="180" height="64" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.6"/>
+      <text x="330" y="206" text-anchor="middle" class="slb">D &middot; DO</text>
+      <text x="330" y="226" text-anchor="middle" class="sm">execute, deliberately</text>
+      <rect x="20" y="180" width="180" height="64" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.6"/>
+      <text x="110" y="206" text-anchor="middle" class="slb">E &middot; EVALUATE</text>
+      <text x="110" y="226" text-anchor="middle" class="sm">did it work? loop again</text>
+      <line x1="200" y1="92" x2="238" y2="92" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f89-arw)"/>
+      <line x1="420" y1="92" x2="458" y2="92" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f89-arw)"/>
+      <path d="M540,124 L540,178" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f89-arw)"/>
+      <line x1="458" y1="212" x2="422" y2="212" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f89-arw)"/>
+      <line x1="238" y1="212" x2="202" y2="212" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f89-arw)"/>
+      <path d="M110,178 L110,126" stroke="#2d7ab3" stroke-width="2.2" marker-end="url(#f89-arw)"/>
+      <text x="320" y="160" text-anchor="middle" class="sm">the loop runs continuously, not once per flight</text>
+      <text x="320" y="264" text-anchor="middle" class="sm">PAVE the risks before &middot; I'M SAFE the pilot &middot; DECIDE the situation</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 8&ndash;9.</b> The DECIDE loop, running for the
+    whole flight. Good aeronautical decision-making is a habit of small
+    decisions made early, not one big decision made late.</div>
+  </div>
+
+  <p>The hazardous attitudes are the psychological traps, each with its
+  standard-issue antidote in Table&nbsp;8&ndash;2. They matter because they are
+  not exotic: every pilot owns all five, and the difference between a safe
+  record and a statistic is noticing which one is talking at the moment. External
+  pressure is the deadliest family &mdash; the schedule, the waiting passengers,
+  the sunk cost of the drive to the airport &mdash; because it manufactures
+  reasons to ignore everything this manual has taught.</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead>
+        <tr><th style="width:22%">Attitude</th><th>The thought it whispers</th><th>The antidote to answer</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Anti-authority</td><td>"The rules do not apply to me."</td><td>Follow the rules &mdash; they usually exist for exactly this situation.</td></tr>
+        <tr><td>Impulsivity</td><td>"Do something, quickly!"</td><td>Not so fast &mdash; think first, then act deliberately.</td></tr>
+        <tr><td>Invulnerability</td><td>"It won't happen to me."</td><td>It has happened to pilots exactly like me.</td></tr>
+        <tr><td>Macho</td><td>"I'll show them I can do it."</td><td>Taking chances is foolish, not impressive.</td></tr>
+        <tr><td>Resignation</td><td>"What's the use? It happens anyway."</td><td>I make the outcome &mdash; I am not a passenger in it.</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap"><b>Table 8&ndash;2.</b> The five hazardous attitudes and their
+    antidotes. Recognizing the whisper is the skill; the antidote is the answer.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">8&ndash;6</span>Aeromedical Factors</h2>
+
+  <p>Altitude is a physiological hazard dressed as geography. Above roughly
+  10,000 feet at night and 12,500 by day, unpressurized pilots are legally and
+  biologically on borrowed oxygen: hypoxia's first symptoms are a pleasant
+  euphoria and degraded judgment &mdash; precisely the instruments you need to
+  notice hypoxia. The time of useful consciousness collapses with altitude, as
+  Table&nbsp;8&ndash;3 shows; the only reliable response is immediate descent
+  or oxygen. Hyperventilation mimics it from the other side &mdash; rapid
+  anxious breathing washes carbon dioxide out of the blood, producing
+  lightheadedness and tingling; the cure is consciously slowing the breathing
+  rate. Carbon monoxide from a cracked exhaust system binds hemoglobin 200
+  times more tightly than oxygen, announcing itself as headache, nausea, and a
+  strange lethargy in a heated cabin; the response is ventilation, 100 percent
+  oxygen if available, and landing. At night, the eye's chemistry dims
+  everything: the blind spot at the center of the retina grows, color fades,
+  and depth perception collapses, so night flying runs on off-center scanning,
+  dimmed cockpit lighting, and a flashlight that works when the electrical
+  system does not. Spatial disorientation &mdash; the leans, the graveyard
+  spiral &mdash; is the inner ear believing a false horizon; the answer in
+  visual conditions is eyes outside, and in anything else, trust the
+  instruments over the body, every time.</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>Altitude (MSL)</th><th>Time of useful consciousness</th><th>What it means</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>18,000 ft</td><td>20&ndash;30 minutes</td><td>judgment degrades before you notice anything wrong</td></tr>
+        <tr><td>22,000 ft</td><td>5&ndash;10 minutes</td><td>useful work still possible &mdash; briefly</td></tr>
+        <tr><td>25,000 ft</td><td>3&ndash;5 minutes</td><td>task saturation within moments</td></tr>
+        <tr><td>30,000 ft</td><td>1&ndash;2 minutes</td><td>immediate oxygen or descent required</td></tr>
+        <tr><td>35,000 ft</td><td>30&ndash;60 seconds</td><td>rapid incapacitation</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap"><b>Table 8&ndash;3.</b> Approximate time of useful
+    consciousness at altitude without supplemental oxygen. The figures shrink
+    further under exertion or rapid decompression.</div>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 230" role="img" aria-label="I'M SAFE checklist card">
+      <rect x="20" y="20" width="600" height="190" rx="12" fill="#eef3fa" stroke="#2d7ab3" stroke-width="2"/>
+      <text x="320" y="54" text-anchor="middle" class="sxl">I'M SAFE</text>
+      <text x="320" y="74" text-anchor="middle" class="sm">the personal pre-flight check &mdash; run it before every flight</text>
+      <text x="60" y="106" class="slb">I &middot; ILLNESS</text>
+      <text x="220" y="106" class="sm">any symptom that steals attention from flying</text>
+      <text x="60" y="132" class="slb">M &middot; MEDICATION</text>
+      <text x="220" y="132" class="sm">any drug with side effects or untested effects</text>
+      <text x="60" y="158" class="slb">S &middot; STRESS</text>
+      <text x="220" y="158" class="sm">the mental load you are carrying aboard</text>
+      <text x="60" y="184" class="slb">A &middot; ALCOHOL</text>
+      <text x="220" y="184" class="sm">8 hours, bottle to throttle &mdash; and zero residual impairment</text>
+      <text x="400" y="106" class="slb">F &middot; FATIGUE</text>
+      <text x="460" y="106" class="sm">tired pilots make slow, wrong choices</text>
+      <text x="400" y="132" class="slb">E &middot; EMOTION</text>
+      <text x="460" y="132" class="sm">anger and grief fly badly too</text>
+      <text x="400" y="158" class="slb">E &middot; EATING</text>
+      <text x="460" y="158" class="sm">a normal meal &mdash; flying is not fasting</text>
+      <text x="400" y="184" class="slb">E &middot; EXERCISE</text>
+      <text x="460" y="184" class="sm">physical readiness, not just absence of illness</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 8&ndash;10.</b> The I'M SAFE checklist. The airplane
+    gets a preflight; so does the pilot.</div>
+  </div>
+
+  <div class="key-terms">
+    <div class="kt-label">Key Terms</div>
+    <div class="kt-list">
+      <dl>
+        <dt>Class B / C / D airspace</dt><dd>Layered terminal airspace requiring,
+        respectively, clearance, radio contact, and radio contact to enter.</dd>
+        <dt>Class E / G</dt><dd>General controlled airspace, and the uncontrolled
+        airspace near the ground.</dd>
+        <dt>Hold-short lines</dt><dd>Runway guard markings: solid side holds,
+        dashed side crosses.</dd>
+        <dt>Dead reckoning</dt><dd>Navigation by course, heading, time, and
+        groundspeed computed from the wind triangle.</dd>
+        <dt>Radial</dt><dd>The magnetic bearing from a VOR station to the
+        aircraft.</dd>
+        <dt>DECIDE model</dt><dd>Detect, Estimate, Choose, Identify, Do, Evaluate
+        &mdash; the continuous ADM loop.</dd>
+        <dt>PAVE</dt><dd>Pilot, Aircraft, EnVironment, External pressures &mdash;
+        the pre-flight risk inventory.</dd>
+        <dt>Hypoxia</dt><dd>Oxygen deficiency at altitude; euphoria and impaired
+        judgment come first.</dd>
+        <dt>Time of useful consciousness</dt><dd>How long hypoxia leaves you
+        functional at a given altitude.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="summary-panel">
+    <div class="sp-label">Chapter Summary</div>
+    <p>Airspace is a ladder of requirements: Class&nbsp;A is IFR-only above
+    18,000 feet; B, C, and D demand clearance, radio contact with Mode C, and
+    radio contact respectively; E is the broad controlled default; G hugs the
+    ground. VFR minimums scale visibility and cloud clearance with altitude and
+    traffic. Airports speak in geometry and paint &mdash; numbered runways keyed
+    to magnetic headings, white runway and yellow taxiway centerlines,
+    solid-side hold-short lines, and a light language from beacon to PAPI &mdash;
+    all choreographed by the standard traffic pattern. Navigation stacks
+    pilotage on dead reckoning's wind triangle, then adds VOR radials and GPS
+    with its database and RAIM discipline. Aeronautical decision-making binds
+    the syllabus together: the DECIDE loop, PAVE's risk inventory, the
+    hazardous attitudes and their antidotes, and I'M SAFE for the pilot.
+    Aeromedical factors &mdash; hypoxia's collapsing time of useful
+    consciousness, hyperventilation, carbon monoxide, night vision, and spatial
+    disorientation &mdash; close the manual where it began: with the human
+    being who flies it.</p>
+  </div>
+
+  <div class="review-panel">
+    <div class="rp-label">Review Questions</div>
+    <ol>
+      <li>State the entry requirement and transponder requirement for each of
+      Classes B, C, and D.</li>
+      <li>What are the daytime VFR minimums in Class E below 10,000 feet, and why
+      do they rise above it?</li>
+      <li>Why does a runway numbered 27 usually have 09 at its other end? What
+      are parallel runway designators?</li>
+      <li>Which color paint belongs to runways, which to taxiways, and on which
+      side of hold-short markings does the aircraft stop?</li>
+      <li>Walk through the standard traffic pattern legs and how a
+      45-degree entry joins them.</li>
+      <li>Convert a true course to a magnetic heading, naming every correction
+      in order.</li>
+      <li>What does a VOR radial measure, and what does full-scale CDI
+      deflection represent?</li>
+      <li>Write out DECIDE and PAVE, and apply them to a flight with
+      deteriorating weather and waiting passengers.</li>
+      <li>Match each hazardous attitude to its antidote.</li>
+      <li>State the time of useful consciousness at 25,000 feet and the correct
+      response to hypoxia.</li>
+    </ol>
+  </div>
+
+</div>

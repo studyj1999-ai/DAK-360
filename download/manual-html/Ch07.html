@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aviation Academy Study Manual — Chapter 7</title>
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; src: url('fonts/Inter-300.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('fonts/Inter-400.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url('fonts/Inter-500.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('fonts/Inter-600.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('fonts/Inter-700.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('fonts/Inter-800.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 900; src: url('fonts/Inter-900.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 400; src: url('fonts/SourceSerif4-400i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 600; src: url('fonts/SourceSerif4-600i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; src: url('fonts/SourceSerif4-400.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; src: url('fonts/SourceSerif4-600.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 700; src: url('fonts/SourceSerif4-700.ttf') format('truetype'); }
+
+/* ============================================================
+   AVIATION ACADEMY STUDY MANUAL — Book Design System
+   Style modeled on full-color official aeronautical handbooks
+   (FAA-H-8083-25A tradition): numbered figure captions in
+   italic blue, chapter openers with objectives, key-term
+   panels, chapter-prefixed page numbers.
+   Palette: Crystal Blue (one hue family ~215°).
+   Type: Inter (heads/labels) + Source Serif 4 (body).
+   Page: 794 x 1123 px (A4 @ 96dpi), full bleed, margin 0.
+   ============================================================ */
+
+@page { size: 794px 1123px; margin: 0; }
+
+:root {
+  /* body palette (light, Crystal Blue) */
+  --c-bg: #f5f8fc;         /* XL page background            */
+  --c-section: #edf2f9;    /* XL section / panel background */
+  --c-card: #e4ecf5;       /* L  card background            */
+  --c-stripe: #eef3fa;     /* L  table stripe               */
+  --c-header: #1a4a7a;     /* M  deep blue (table headers)  */
+  --c-border: #c0d0e2;     /* S  borders                    */
+  --c-border-soft: #d8e2ee;
+  --c-accent: #2d7ab3;     /* XS accent                     */
+  --c-text: #142840;       /* text primary                  */
+  --c-muted: #5a7a96;      /* text secondary                */
+  --c-ghost: #dfe9f4;      /* ghost numerals                */
+
+  /* cover palette (dark night-sky blue) */
+  --cov-bg: #0a1628;
+  --cov-accent: #4da8da;
+  --cov-title: #e8f0f8;
+  --cov-muted: #7a9bb8;
+  --cov-glow: #2d7ab3;
+
+  /* semantic warning (low-saturation amber, safety notes only) */
+  --warn-bg: #f8f2e7;
+  --warn-border: #b08a4a;
+  --warn-text: #6b5326;
+}
+
+html, body {
+  margin: 0; padding: 0;
+  width: 794px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.62;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+@media screen {
+  html { height: auto; display: flex; justify-content: center; background: #1c2735; }
+  body { margin: 20px auto; box-shadow: 0 0 42px rgba(0,0,0,0.35); }
+}
+
+p { margin: 0 0 12px 0; text-align: justify; hyphens: auto; }
+img, svg { max-width: 100%; height: auto; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ============================================================
+   BOOK COVER  (fixed page, dark crystal blue)
+   ============================================================ */
+.book-cover {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--cov-bg);
+  break-after: page;
+  overflow: hidden;
+}
+.cov-glow-a, .cov-glow-b { position: absolute; border-radius: 50%; }
+.cov-glow-a { width: 560px; height: 560px; left: -180px; top: -160px;
+  background: radial-gradient(circle, rgba(45,122,179,0.16) 0%, rgba(45,122,179,0) 70%); }
+.cov-glow-b { width: 640px; height: 640px; right: -220px; bottom: -200px;
+  background: radial-gradient(circle, rgba(77,168,218,0.12) 0%, rgba(77,168,218,0) 70%); }
+.cov-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.cov-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; }
+.cov-kicker { margin-top: 96px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 12px; font-weight: 300; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--cov-accent); }
+.cov-title { margin-top: 34px; max-width: 560px;
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 58px; font-weight: 700; line-height: 1.12; color: var(--cov-title); }
+.cov-sub { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 15px; font-weight: 400; color: var(--cov-accent); letter-spacing: 1.5px; }
+.cov-summary { margin-top: 44px; max-width: 500px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1.75; color: var(--cov-muted); }
+.cov-rule { width: 74px; height: 3px; background: var(--cov-accent); margin-top: 40px; }
+.cov-org { margin-top: auto; margin-bottom: 88px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 18px; font-weight: 500; color: var(--cov-title); letter-spacing: 1px; }
+.cov-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 10px; font-weight: 400; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+/* ============================================================
+   INSIDE TITLE PAGE  (fixed page, light)
+   ============================================================ */
+.inside-title {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 90px 96px;
+  display: flex; flex-direction: column;
+}
+.it-series { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.it-title { margin-top: 30px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 40px; font-weight: 700; line-height: 1.15; color: var(--c-text); }
+.it-sub { margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 14.5px;
+  color: var(--c-muted); line-height: 1.6; max-width: 520px; }
+.it-rule { width: 64px; height: 3px; background: var(--c-accent); margin: 36px 0; }
+.it-about { max-width: 560px; }
+.it-about p { font-size: 14.5px; }
+.it-meta { margin-top: auto;
+  font-family: 'Inter', sans-serif; font-size: 11px; color: var(--c-muted);
+  letter-spacing: 2px; text-transform: uppercase; }
+
+/* ============================================================
+   CONTENTS
+   ============================================================ */
+.toc-head { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800;
+  color: var(--c-header); margin: 6px 0 4px; }
+.toc-sub { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-muted);
+  margin-bottom: 22px; }
+.toc-item { display: flex; gap: 18px; align-items: flex-start;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;
+  break-inside: avoid; }
+.toc-num { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 900;
+  color: var(--c-accent); line-height: 1; min-width: 52px; }
+.toc-body h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 700;
+  color: var(--c-text); margin: 0 0 5px; }
+.toc-body p { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--c-muted);
+  margin: 0; text-align: left; line-height: 1.55; }
+
+/* ============================================================
+   CHAPTER OPENER  (fixed page)
+   ============================================================ */
+.chapter-opener {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 70px 72px;
+}
+.co-ghost { position: absolute; right: 34px; top: 8px;
+  font-family: 'Inter', sans-serif; font-size: 300px; font-weight: 900;
+  color: var(--c-ghost); line-height: 1; letter-spacing: -10px; }
+.co-side { position: absolute; left: 0; top: 70px; bottom: 70px; width: 7px;
+  background: linear-gradient(180deg, var(--c-accent), rgba(45,122,179,0.25)); }
+.co-series { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 3.5px; text-transform: uppercase; color: var(--c-muted); }
+.co-kicker { margin-top: 130px; font-family: 'Inter', sans-serif; font-size: 13px;
+  font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.co-title { margin-top: 14px; max-width: 580px;
+  font-family: 'Inter', sans-serif; font-size: 37px; font-weight: 800;
+  line-height: 1.14; color: var(--c-text); }
+.co-rule { width: 88px; height: 4px; background: var(--c-accent); margin: 26px 0 24px; }
+.co-intro { max-width: 590px; font-size: 16px; line-height: 1.7; color: var(--c-text); }
+.co-objectives { position: absolute; left: 72px; right: 72px; bottom: 96px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 12px;
+  padding: 20px 26px 16px; }
+.co-obj-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-accent); margin-bottom: 10px; }
+.co-obj-list { list-style: none; padding: 0; margin: 0;
+  columns: 2; column-gap: 30px; }
+.co-obj-list li { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; margin-bottom: 8px; padding-left: 20px; position: relative;
+  break-inside: avoid; text-align: left; }
+.co-obj-list li::before { content: ''; position: absolute; left: 0; top: 5px;
+  width: 9px; height: 9px; border-radius: 2px; background: var(--c-accent); }
+.co-topics { position: absolute; left: 72px; right: 72px; bottom: 40px;
+  font-family: 'Inter', sans-serif; font-size: 10px; color: var(--c-muted);
+  letter-spacing: 1.6px; text-transform: uppercase; text-align: center; }
+
+/* ============================================================
+   MAIN CONTENT  (flows naturally — no fixed height)
+   ============================================================ */
+.main-content { padding: 56px 64px 64px 64px; }
+
+h2.sec { font-family: 'Inter', sans-serif; font-size: 21px; font-weight: 800;
+  color: var(--c-header); line-height: 1.25;
+  margin: 26px 0 12px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--c-accent);
+  break-after: avoid; break-inside: avoid; text-align: left; }
+h2.sec .secnum { color: var(--c-accent); margin-right: 10px; }
+
+h3.sub { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 700;
+  color: var(--c-accent); margin: 20px 0 8px;
+  break-after: avoid; text-align: left; }
+
+h4.minor { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--c-text); margin: 16px 0 6px; break-after: avoid; text-align: left; }
+
+ul.flow, ol.flow { margin: 0 0 12px; padding-left: 24px; }
+ul.flow li, ol.flow li { margin-bottom: 7px; text-align: left; }
+ul.flow li::marker { color: var(--c-accent); }
+
+/* ============================================================
+   FIGURES  (block-level, never floated)
+   ============================================================ */
+.fig { display: block; width: 100%; box-sizing: border-box;
+  break-inside: avoid; margin: 16px 0;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 18px 18px 13px; }
+.fig-cap { margin-top: 10px; padding-top: 9px;
+  border-top: 1px solid var(--c-border-soft);
+  font-family: 'Inter', sans-serif; font-size: 12.5px; font-style: italic;
+  color: var(--c-header); line-height: 1.5; text-align: left; }
+.fig-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+.fig-photo { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-photo img { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-row { display: flex; flex-wrap: wrap; gap: 14px;
+  max-width: 100%; margin: 16px 0; }
+.fig-row .fig { flex: 1 1 300px; min-width: 260px; max-width: 100%; margin: 0; }
+
+/* credit line for collected photographs */
+.fig-credit { font-family: 'Inter', sans-serif; font-size: 9.5px;
+  color: var(--c-muted); margin-top: 5px; text-align: right; letter-spacing: 0.4px; }
+
+/* ============================================================
+   SVG diagram text classes (shared by all figures)
+   ============================================================ */
+.sl   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12.5px; font-weight: 500; fill: #142840; }
+.slb  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 13px; font-weight: 700; fill: #1a4a7a; }
+.sxl  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 15px; font-weight: 800; fill: #1a4a7a; }
+.sm   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 11px; font-weight: 500; fill: #5a7a96; }
+.sacc { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 700; fill: #2d7ab3; }
+.swh  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 600; fill: #ffffff; }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.tbl-wrap { break-inside: avoid; margin: 16px 0; }
+table.data { width: 100%; border-collapse: collapse; box-sizing: border-box;
+  font-family: 'Inter', sans-serif; font-size: 12.5px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 8px;
+  overflow: hidden; }
+table.data thead th { background: var(--c-header); color: #ffffff;
+  font-weight: 600; padding: 9px 12px; text-align: left; }
+table.data tbody td { padding: 8px 12px; border-bottom: 1px solid var(--c-border-soft);
+  text-align: left; vertical-align: top; }
+table.data tbody tr:nth-child(even) { background: var(--c-stripe); }
+table.data tbody tr:last-child td { border-bottom: none; }
+.tbl-cap { margin-top: 8px; font-family: 'Inter', sans-serif; font-size: 12.5px;
+  font-style: italic; color: var(--c-header); text-align: left; }
+.tbl-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+
+/* ============================================================
+   CALLOUTS
+   ============================================================ */
+.note, .safety { break-inside: avoid; border-radius: 0 10px 10px 0;
+  padding: 14px 18px 12px; margin: 14px 0; }
+.note { background: var(--c-section); border-left: 4px solid var(--c-accent); }
+.safety { background: var(--warn-bg); border-left: 4px solid var(--warn-border); }
+.note-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--c-accent);
+  margin-bottom: 6px; }
+.safety-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--warn-text);
+  margin-bottom: 6px; }
+.note p, .safety p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; }
+.note p:last-child, .safety p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   KEY TERMS / SUMMARY / REVIEW
+   ============================================================ */
+.key-terms { break-inside: avoid; background: var(--c-card);
+  border-left: 4px solid var(--c-accent); border-radius: 0 10px 10px 0;
+  padding: 16px 22px 12px; margin: 22px 0 14px; }
+.kt-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.kt-list { margin: 0; columns: 2; column-gap: 28px; }
+.kt-list dl { margin: 0; }
+.kt-list dt { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 700;
+  color: var(--c-accent); margin-top: 8px; break-inside: avoid; text-align: left; }
+.kt-list dd { margin: 1px 0 4px 0; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; text-align: left; }
+
+.summary-panel { break-inside: avoid; background: #ffffff;
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 14px; margin: 14px 0; }
+.sp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 9px; }
+.summary-panel p { font-size: 13.5px; line-height: 1.62; margin-bottom: 9px; }
+
+.review-panel { break-inside: avoid; background: var(--c-section);
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 12px; margin: 14px 0 8px; }
+.rp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.review-panel ol { margin: 0; padding-left: 22px; }
+.review-panel ol li { font-size: 13.5px; line-height: 1.55; margin-bottom: 9px;
+  text-align: left; }
+.review-panel ol li::marker { color: var(--c-accent); font-weight: 700; }
+
+/* ============================================================
+   CLOSING PAGE  (fixed page, dark)
+   ============================================================ */
+.ending { width: 794px; height: 1123px; position: relative; box-sizing: border-box;
+  background: var(--cov-bg); break-before: page; overflow: hidden; }
+.end-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.end-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; justify-content: center; }
+.end-kicker { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 300;
+  letter-spacing: 5px; text-transform: uppercase; color: var(--cov-accent); }
+.end-title { margin-top: 22px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 34px; font-weight: 700; color: var(--cov-title); line-height: 1.2; }
+.end-text { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400;
+  line-height: 1.8; color: var(--cov-muted); }
+.end-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+</style>
+</head>
+<body>
+<!-- ============ CHAPTER 7: AVIATION WEATHER ============ -->
+
+<div class="chapter-opener">
+  <div class="co-ghost">07</div>
+  <div class="co-side"></div>
+  <div class="co-series">Aviation Academy Study Manual</div>
+  <div class="co-kicker">Chapter Seven</div>
+  <div class="co-title">Aviation Weather</div>
+  <div class="co-rule"></div>
+  <div class="co-intro">
+    <p style="text-align:left">Weather is the atmosphere doing exactly what physics tells it to &mdash; and general
+    aviation's most consequential hazard. This chapter makes the atmosphere legible: how uneven heating drives
+    the wind, how moisture and stability decide whether the sky stays clear or builds a cumulonimbus, what fronts
+    and pressure systems mean for a cross-country, and how to read the coded language of METARs, TAFs, and
+    briefings. The goal is not to forecast but to recognize: to look at a sky, a chart, or a coded report and
+    know what it is telling you.</p>
+  </div>
+  <div class="co-objectives">
+    <div class="co-obj-label">In This Chapter You Will Learn</div>
+    <ul class="co-obj-list">
+      <li>What drives the wind: pressure gradients and Coriolis</li>
+      <li>Dew point, spread, lapse rates, and atmospheric stability</li>
+      <li>The cloud families and the weather each implies</li>
+      <li>Fronts, pressure systems, and their cross-country signatures</li>
+      <li>Thunderstorms, icing, fog, wind shear, and microbursts</li>
+      <li>Decoding METARs and TAFs, and getting a weather briefing</li>
+    </ul>
+  </div>
+  <div class="co-topics">Wind &middot; Stability &middot; Clouds &middot; Fronts &middot; Hazards &middot; METAR</div>
+</div>
+
+<div class="main-content">
+
+  <h2 class="sec"><span class="secnum">7&ndash;1</span>The Atmosphere in Motion</h2>
+
+  <p>Wind begins with sunlight landing unevenly. Surfaces heat differently &mdash;
+  land faster than water, low ground faster than high, the equator more than the
+  poles &mdash; and the air above them warms and rises or cools and sinks by
+  different amounts. The result is horizontal pressure differences, and air
+  accelerates from high pressure toward low, down the pressure gradient. Three
+  forces then shape it: the Coriolis effect, turning moving air right in the
+  Northern Hemisphere (left in the Southern), until around two kilometers up the
+  flow parallels the isobars as the geostrophic wind; surface friction, dragging
+  the flow across isobars at an angle inward toward low pressure; and centrifugal
+  effects around the tight curvature of lows and highs.</p>
+
+  <p>The pilot's practical conclusions from the same physics: wind flows clockwise
+  around a surface high in the Northern Hemisphere and counterclockwise around a
+  low; converging air at a low rises, cools, and makes weather, while diverging
+  air at a high sinks, warms, dries, and usually clears the sky. Tight isobar
+  spacing on a surface analysis means strong pressure gradient and strong wind;
+  widely spaced isobars promise calm. Terrain adds its own channeling &mdash; the
+  valley breeze up-slope by day, the katabatic drain down-slope at night &mdash;
+  and a "wind at 15 gusting 28" report is telling you that thermal turbulence is
+  mixing fast air down to the runway.</p>
+
+  <h2 class="sec"><span class="secnum">7&ndash;2</span>Moisture, Temperature, and Stability</h2>
+
+  <p>Water is the atmosphere's special ingredient, and its state changes power
+  weather. Air holds water vapor in amounts that depend on temperature: warm air
+  holds much more than cold. Relative humidity expresses how full the air is;
+  the dew point is the temperature at which it becomes full. The spread between
+  air temperature and dew point is a direct measure of how close the air is to
+  condensation &mdash; a spread of a few degrees at dusk means fog by dark; a
+  spread of thirty means a dry day. When air is cooled to its dew point, vapor
+  condenses onto nuclei and forms cloud droplets; when that condensation happens
+  at the surface, it is fog or dew.</p>
+
+  <p>Whether a lifted parcel keeps rising is the stability question, and the
+  answer compares two lapse rates. The dry adiabatic lapse rate &mdash; about
+  3&nbsp;&deg;C per 1,000 feet &mdash; is how fast unsaturated air cools as it
+  rises. The moist (saturated) rate &mdash; roughly 1.5 to 2&nbsp;&deg;C per
+  1,000 feet &mdash; is slower, because condensation releases latent heat into
+  the parcel. The environmental lapse rate is whatever the actual atmosphere is
+  doing today. If the environment cools faster than the parcel, the parcel ends
+  warmer and lighter than its surroundings and keeps rising &mdash; unstable,
+  convective, cumulus-forming air. If the environment cools more slowly, the
+  parcel becomes heavier and sinks back &mdash; stable, stratified, layer-cloud
+  air. An inversion, where temperature rises with height, is stability's
+  fortress: nothing below it breaks through, and haze, fog, and low ceilings
+  accumulate in its trapped layers. Figure&nbsp;7&ndash;1 organizes the three
+  rates.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Lapse rates and stability">
+      <line x1="90" y1="250" x2="600" y2="250" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="90" y1="250" x2="90" y2="24" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="90" y1="194" x2="600" y2="194" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="90" y1="138" x2="600" y2="138" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="90" y1="82"  x2="600" y2="82"  stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <text x="345" y="276" text-anchor="middle" class="sm">temperature (cooler to the right)</text>
+      <text x="56" y="252" class="sm">0</text>
+      <text x="56" y="196" class="sm">1</text>
+      <text x="56" y="140" class="sm">2</text>
+      <text x="56" y="84"  class="sm">3</text>
+      <text x="44" y="160" class="sm" transform="rotate(-90 44 160)">altitude (1,000 ft)</text>
+      <!-- dry adiabat steep -->
+      <path d="M170,250 L450,54" stroke="#2d7ab3" stroke-width="2.6" fill="none"/>
+      <text x="456" y="58" class="slb" style="fill:#2d7ab3">DRY 3&deg;C / 1,000 ft</text>
+      <!-- moist adiabat shallow -->
+      <path d="M170,250 L500,152" stroke="#1a4a7a" stroke-width="2.6" fill="none" stroke-dasharray="10 5"/>
+      <text x="508" y="150" class="slb">MOIST &asymp;1.7&deg;C / 1,000 ft</text>
+      <!-- unstable environment steeper than dry -->
+      <path d="M170,250 L470,30" stroke="#b3532d" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+      <text x="476" y="34" class="sm" style="fill:#b3532d">unstable day</text>
+      <!-- stable environment shallow -->
+      <path d="M170,250 L470,196" stroke="#2d6b2d" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+      <text x="476" y="200" class="sm" style="fill:#2d6b2d">stable day / inversion</text>
+      <text x="250" y="228" class="sm">steeper than the parcel &rarr; unstable &middot; flatter &rarr; stable</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 7&ndash;1.</b> Lapse rates compared. Rising dry air
+    cools fastest; saturated air cools slower; the environment's own profile decides
+    whether lifted air keeps rising &mdash; the whole stability question in one
+    picture.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">7&ndash;3</span>Cloud Families</h2>
+
+  <p>Clouds are classified by altitude and form, and for a pilot each combination
+  is a forecast in itself. Low clouds &mdash; bases below about 6,500 feet &mdash;
+  include stratus, the flat gray sheet of stable air and poor ceilings; stratocumulus,
+  lumpy layers with only weak convection; and nimbostratus, the dark rain-maker of
+  steady precipitation. Middle clouds, from about 6,500 to 20,000 feet, carry the
+  alto- prefix: altostratus veiling the sun signals an approaching warm front
+  hours ahead, and altocumulus in rows or patches can mark instability aloft
+  &mdash; turrets castellanus are a thunderstorm's audition. High clouds above
+  20,000 feet &mdash; cirrus, cirrostratus, cirrocumulus &mdash; are ice-crystal
+  streamers and halos, frequently the 24-hour advance notice of a frontal system.
+  Vertically developed clouds ignore the altitude bins: a fair-weather cumulus
+  humilis is harmless convection, but the same species grown into towering
+  cumulus and then cumulonimbus is the thunderstorm &mdash; the item on this page
+  with its own dedicated section.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 320" role="img" aria-label="Cloud families chart">
+      <!-- high band -->
+      <rect x="16" y="20" width="608" height="70" rx="10" fill="#f7fafd" stroke="#c0d0e2"/>
+      <text x="36" y="44" class="slb">HIGH &middot; above 20,000 ft</text>
+      <path d="M150,66 q10,-18 26,-14 q6,-12 22,-8 q16,-4 24,8 q16,-2 16,12 l-84,0 q-8,-6 -4,-10z" fill="#ffffff" stroke="#1a4a7a" stroke-width="1.6"/>
+      <text x="250" y="52" class="sl">CIRRUS &middot; CIRROSTRATUS</text>
+      <text x="470" y="52" class="sm">ice crystals &middot; halos</text>
+      <text x="470" y="72" class="sm">front's 24-hr calling card</text>
+      <!-- middle band -->
+      <rect x="16" y="100" width="608" height="70" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="36" y="124" class="slb">MIDDLE &middot; 6,500&ndash;20,000 ft</text>
+      <path d="M150,150 q10,-18 28,-13 q8,-13 24,-8 q18,-5 26,9 q18,-2 18,13 l-96,0z" fill="#ffffff" stroke="#1a4a7a" stroke-width="1.6"/>
+      <text x="270" y="132" class="sl">ALTOSTRATUS &middot; ALTOCUMULUS</text>
+      <text x="470" y="132" class="sm">sun-veiling sheet =</text>
+      <text x="470" y="152" class="sm">warm front approaching</text>
+      <!-- low band -->
+      <rect x="16" y="180" width="608" height="70" rx="10" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <text x="36" y="204" class="slb">LOW &middot; below 6,500 ft</text>
+      <path d="M150,232 q12,-20 30,-14 q10,-14 28,-8 q20,-6 28,10 q20,-2 20,14 l-106,0z" fill="#d4e2f0" stroke="#1a4a7a" stroke-width="1.6"/>
+      <text x="270" y="212" class="sl">STRATUS &middot; STRATOCUMULUS &middot; NIMBOSTRATUS</text>
+      <text x="470" y="212" class="sm">ceilings &middot; fog's cousin</text>
+      <text x="470" y="232" class="sm">steady rain from nimbo</text>
+      <!-- vertical -->
+      <rect x="16" y="260" width="608" height="50" rx="10" fill="#d4e2f0" stroke="#2d7ab3"/>
+      <text x="36" y="284" class="slb" style="fill:#1a4a7a">VERTICAL DEVELOPMENT</text>
+      <text x="270" y="284" class="sl">cumulus humilis (fair) &rarr; towering cumulus &rarr; CUMULONIMBUS (keep away)</text>
+      <text x="36" y="300" class="sm">one species, three behaviors &mdash; the difference is instability and moisture</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 7&ndash;2.</b> The cloud families. Altitude sets the
+    family; form sets the forecast. The vertical developers are the only family
+    that graduates from weather to hazard.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">7&ndash;4</span>Fronts and Pressure Systems</h2>
+
+  <p>A front is a boundary between air masses, and each type has a personality a
+  cross-country pilot can plan around. A warm front advances slowly, its warm air
+  gliding up a shallow ramp of retreating cold air: the cloud sequence descends
+  over hours &mdash; cirrus, cirrostratus, altostratus, nimbostratus &mdash; with
+  steady precipitation, poor visibilities, and sometimes embedded thunderstorms
+  in the warm sector. A cold front is steep and fast: cold air bulldozes under
+  the warm mass, convection fires along the sharp leading edge, and a narrow line
+  of towering cumulus, squalls, and gusty shifts from southerly to northerly wind
+  blows through in an hour. An occluded front &mdash; a cold front catching a
+  warm front &mdash; combines the worst of both, and a stationary front parks the
+  boundary in place, breeding days of marginal weather along its length.
+  Figure&nbsp;7&ndash;3 shows the two basic cross-sections.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Warm and cold front cross-sections">
+      <!-- warm front -->
+      <rect x="14" y="20" width="300" height="250" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="164" y="44" text-anchor="middle" class="slb">WARM FRONT</text>
+      <path d="M34,250 L280,120" stroke="#b3532d" stroke-width="3" fill="none"/>
+      <path d="M280,120 C296,106 306,100 310,96 L310,250 L34,250 Z" fill="#e4ecf5"/>
+      <path d="M60,232 q14,-16 32,-11 q10,-13 28,-7 q18,-5 26,9 q18,-2 18,13 z" fill="#ffffff" stroke="#1a4a7a" stroke-width="1.4"/>
+      <path d="M130,200 q14,-16 32,-11 q10,-13 28,-7 q18,-5 26,9 q18,-2 18,13 z" fill="#ffffff" stroke="#1a4a7a" stroke-width="1.4"/>
+      <text x="164" y="96" text-anchor="middle" class="sm" style="fill:#b3532d">warm air rides the slope</text>
+      <text x="100" y="268" class="sm">cold air retreats</text>
+      <text x="90" y="164" text-anchor="middle" class="sm">gradual cloud descent</text>
+      <text x="90" y="178" text-anchor="middle" class="sm">steady rain, low ceilings</text>
+      <!-- cold front -->
+      <rect x="326" y="20" width="300" height="250" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="476" y="44" text-anchor="middle" class="slb">COLD FRONT</text>
+      <path d="M560,250 L420,110" stroke="#1a4a7a" stroke-width="3" fill="none"/>
+      <path d="M420,110 C400,96 380,90 346,86 L346,250 L560,250 Z" fill="#e4ecf5"/>
+      <path d="M540,120 q10,-24 28,-18 q12,-16 32,-9 q20,-6 28,12 q18,-2 16,20 z" fill="#d4e2f0" stroke="#1a4a7a" stroke-width="1.8"/>
+      <path d="M560,190 q8,-18 24,-13 q10,-12 26,-7 q16,-4 22,10 q16,-2 14,16 z" fill="#d4e2f0" stroke="#1a4a7a" stroke-width="1.4" opacity="0.6"/>
+      <text x="476" y="86" text-anchor="middle" class="sm" style="fill:#1a4a7a">steep face, fast advance</text>
+      <text x="480" y="268" class="sm">warm air bulldozed upward</text>
+      <text x="400" y="170" text-anchor="middle" class="sm">sharp squall line</text>
+      <text x="400" y="186" text-anchor="middle" class="sm">gusty wind shift, brief violence</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 7&ndash;3.</b> Front cross-sections. The warm front's
+    shallow slope makes long-duration misery; the cold front's steep face makes
+    short-duration drama.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">7&ndash;5</span>Hazards: Thunderstorms, Icing, Fog, and Wind Shear</h2>
+
+  <p>The cumulonimbus is the atmosphere's single greatest hazard to light aircraft,
+  and it runs a three-act life cycle, shown with a photograph in
+  Figure&nbsp;7&ndash;4. In the towering cumulus stage, updrafts alone build the
+  cloud &mdash; no precipitation yet, all growth. In the mature stage, precipitation
+  begins to fall, dragging cold air down alongside the updrafts; the storm contains
+  both, plus its full payload of lightning, hail, and turbulence. In the
+  dissipating stage, downdrafts strangle the updrafts and the storm collapses into
+  rain and anvil debris. Inside, updrafts can exceed 100 knots; hail can tower
+  above the anvil's apparent top; and the turbulent interface under the anvil can
+  toss a light airplane structurally past its limits from smooth air. The
+  operating rule is absolute: never penetrate, and give mature cells at least
+  20 miles of respect, because the outflow under an anvil is a hazard without a
+  cloud.</p>
+
+  <div class="fig">
+    <img class="fig-photo" src="images/photo_storm.jpg" alt="Developing cumulonimbus over an airfield">
+    <div class="fig-credit">Photo: Higgins Storm Chasing</div>
+    <div class="fig-cap"><b>Figure 7&ndash;4.</b> A cumulonimbus in early maturity.
+    The crisp cauliflower texture marks active updrafts; the flat spreading base
+    is precipitation already descending.</div>
+  </div>
+
+  <p>Icing, fog, and wind shear complete the core hazard list. Structural icing
+  forms when supercooled droplets &mdash; liquid water between 0 and about
+  &minus;20&nbsp;&deg;C &mdash; strike and freeze on the airframe, distorting the
+  airfoil (raising stall speed), blocking the pitot tube and static ports, and
+  adding weight. It lives in visible moisture between those temperatures, and the
+  escape is a change of altitude or a turn to warmer or drier air &mdash; not
+  ice-protected light aircraft pressing on. Fog is a ceiling at the surface:
+  radiation fog forms on clear calm nights when the spread vanishes;
+  advection fog when warm moist air crosses cool water or ground; steam fog when
+  cold air crosses warm water; upslope fog when air is lifted by terrain. Wind
+  shear is any abrupt change in wind vector &mdash; speed or direction &mdash;
+  with altitude or distance, and its most violent form is the microburst of
+  Figure&nbsp;7&ndash;5: a thunderstorm's downdraft hitting the ground and
+  fanning out, first as headwind, then as sink, then as tailwind, taking a
+  landing airplane from above glidepath to below it in seconds. The escape for
+  the microburst is maximum power and a climb through the headwind side;
+  avoidance is always cheaper.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Microburst outflow">
+      <defs>
+        <marker id="f75-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b3532d"/>
+        </marker>
+        <marker id="f75-arw2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <!-- storm base -->
+      <path d="M120,20 q40,-14 80,-2 q30,-16 70,-4 q40,-10 80,2 q50,-6 90,8 L440,64 q-40,10 -80,4 q-50,10 -100,2 q-60,10 -140,-2 z" fill="#d4e2f0" stroke="#1a4a7a" stroke-width="1.8"/>
+      <text x="320" y="46" text-anchor="middle" class="sm">storm base</text>
+      <!-- downdraft -->
+      <line x1="320" y1="70" x2="320" y2="176" stroke="#b3532d" stroke-width="4" marker-end="url(#f75-arw)"/>
+      <text x="334" y="130" class="slb" style="fill:#b3532d">downdraft</text>
+      <!-- ground -->
+      <line x1="40" y1="212" x2="600" y2="212" stroke="#5a7a96" stroke-width="2"/>
+      <text x="320" y="232" text-anchor="middle" class="sm">ground level &middot; runway somewhere beneath</text>
+      <!-- outflow -->
+      <line x1="306" y1="184" x2="120" y2="196" stroke="#b3532d" stroke-width="2.6" marker-end="url(#f75-arw)"/>
+      <line x1="334" y1="184" x2="520" y2="196" stroke="#b3532d" stroke-width="2.6" marker-end="url(#f75-arw)"/>
+      <text x="120" y="182" class="sm" style="fill:#b3532d" text-anchor="middle">headwind</text>
+      <text x="520" y="182" class="sm" style="fill:#b3532d" text-anchor="middle">tailwind</text>
+      <!-- airplane path -->
+      <path d="M80,120 C180,110 280,120 320,130 C380,144 460,170 560,178" stroke="#2d7ab3" stroke-width="2.4" fill="none" stroke-dasharray="8 5"/>
+      <g transform="translate(150,116)">
+        <path d="M-14,0 L14,0 L10,-2 M14,0 L10,2" stroke="#1a4a7a" stroke-width="2" fill="none"/>
+      </g>
+      <g transform="translate(480,168) rotate(14)">
+        <path d="M-14,0 L14,0 L10,-2 M14,0 L10,2" stroke="#1a4a7a" stroke-width="2" fill="none"/>
+      </g>
+      <text x="96" y="96" class="sm" style="fill:#2d7ab3">approach: rising indicated airspeed, lift float</text>
+      <text x="420" y="216" class="sm" style="fill:#2d7ab3">past center: sink, then falling airspeed</text>
+      <text x="320" y="252" text-anchor="middle" class="sm">escape: max power, climb into the headwind, go around early</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 7&ndash;5.</b> Microburst anatomy. The same outflow
+    that first helps a landing airplane (headwind) then destroys it (sink plus
+    tailwind) &mdash; inside a few seconds and a few hundred feet.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">7&ndash;6</span>Weather Services: Reports and Briefings</h2>
+
+  <p>The weather observation is the METAR: an hourly, coded, airport-specific
+  report of wind, visibility, clouds, temperature, dew point, and altimeter
+  setting, plus remarks on everything from pressure trends to lightning. The
+  forecast counterpart is the TAF, issued for larger fields and valid for hours
+  ahead, with change groups (TEMPO, BECMG) flagging deteriorations. Learning to
+  read them fluently is the single highest-return study investment in this
+  chapter &mdash; Table&nbsp;7&ndash;1 decodes a realistic example line by
+  line.</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead>
+        <tr><th style="width:38%">METAR segment</th><th>Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>KABC 121753Z</b></td><td>station KABC, report for the 17th, at
+        17:53 Zulu (UTC)</td></tr>
+        <tr><td><b>22015G25KT</b></td><td>wind from 220&deg; at 15 knots, gusting
+        25</td></tr>
+        <tr><td><b>3/4SM R27/2600FT</b></td><td>visibility 3/4 statute mile; runway
+        27 visual range 2,600 feet</td></tr>
+        <tr><td><b>-RA BR</b></td><td>light rain, mist</td></tr>
+        <tr><td><b>OVC008</b></td><td>overcast ceiling at 800 feet</td></tr>
+        <tr><td><b>18/16 A2992</b></td><td>temperature 18&nbsp;&deg;C, dew point
+        16&nbsp;&deg;C, altimeter 29.92 in Hg</td></tr>
+        <tr><td><b>RMK SLP182</b></td><td>remarks: sea-level pressure 1018.2 hPa</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap"><b>Table 7&ndash;1.</b> Decoding a realistic instrument-conditions
+    METAR. The spread of 2 degrees with a mist report is the fog signature;
+    the gust factor is the turbulence advisory.</div>
+  </div>
+
+  <p>Briefings complete the picture. A standard briefing covers adverse conditions,
+  synopsis, current conditions, forecast, and winds aloft, and should be obtained
+  &mdash; from a flight service station, a pilot portal, or a commercial provider
+  &mdash; before every flight away from the pattern. AIRMETs advise of moderate
+  hazards over broad areas (Sierra for instrument conditions and icing, Tango for
+  turbulence, Zulu for freezing level); SIGMETs warn of severe or imminent danger
+  like severe icing, severe turbulence, or embedded thunderstorms; convective
+  SIGMETs track thunderstorm lines. The professional habit is triangulation: the
+  coded reports tell you what is happening, the forecast products tell you what
+  should happen, and the sky out the window settles any disagreement &mdash;
+  because every product is an observation of the past or a model of the future,
+  and only the sky is real time.</p>
+
+  <div class="key-terms">
+    <div class="kt-label">Key Terms</div>
+    <div class="kt-list">
+      <dl>
+        <dt>Dew point spread</dt><dd>Temperature minus dew point; near-zero means
+        fog is close.</dd>
+        <dt>Dry adiabatic lapse rate</dt><dd>&asymp;3&nbsp;&deg;C cooling per 1,000 ft
+        for rising unsaturated air.</dd>
+        <dt>Moist lapse rate</dt><dd>&asymp;1.5&ndash;2&nbsp;&deg;C per 1,000 ft for
+        rising saturated air, slowed by latent heat.</dd>
+        <dt>Stability</dt><dd>The atmosphere's resistance to vertical motion;
+        set by comparing parcel and environmental lapse rates.</dd>
+        <dt>Inversion</dt><dd>A layer where temperature rises with height &mdash;
+        the lid on haze, fog, and low ceilings.</dd>
+        <dt>Cold front</dt><dd>Steep, fast boundary of advancing cold air; squalls,
+        gusty shifts, brief violence.</dd>
+        <dt>Microburst</dt><dd>A thunderstorm downdraft striking the ground and
+        fanning out as headwind-sink-tailwind.</dd>
+        <dt>METAR</dt><dd>Hourly coded aviation weather observation.</dd>
+        <dt>TAF</dt><dd>Terminal aerodrome forecast, with TEMPO/BECMG change
+        groups.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="summary-panel">
+    <div class="sp-label">Chapter Summary</div>
+    <p>Uneven heating creates pressure gradients; Coriolis and friction shape them
+    into the geostrophic and surface winds, circulating weather around highs and
+    lows. Moisture sets the dew point, the spread measures how close the air is to
+    fog, and the race between parcel lapse rates and the environmental profile
+    decides stability &mdash; the single concept behind every cloud family. Fronts
+  bring the personalities: warm fronts with slow descending cloud sequences and
+  low ceilings; cold fronts with sharp squall lines and wind shifts. The hazards
+  concentrate in the cumulonimbus life cycle, supercooled-droplet icing, radiation
+  and advection fog, and the microburst's headwind-sink-tailwind trap. METARs,
+  TAFs, and standard briefings make the whole system readable &mdash; and the sky
+  itself remains the final authority.</p>
+  </div>
+
+  <div class="review-panel">
+    <div class="rp-label">Review Questions</div>
+    <ol>
+      <li>What three forces shape the wind between the pressure gradient and the
+      surface?</li>
+      <li>Explain why the dew point spread at dusk predicts the night's fog
+      risk.</li>
+      <li>Why does saturated air cool more slowly than dry air when lifted, and
+      what does that difference do to stability?</li>
+      <li>Compare the cloud sequence and precipitation of a warm front with a cold
+      front's passage.</li>
+      <li>Name the three stages of a thunderstorm's life cycle and what defines
+      each.</li>
+      <li>What conditions produce structural icing, and what are the two escape
+      strategies?</li>
+      <li>Describe the sequence of wind and performance changes a landing airplane
+      experiences in a microburst.</li>
+      <li>Decode: 21012KT 2SM -SHRA BKN010 OVC020 14/13 A3003.</li>
+      <li>What does a standard briefing contain, and what is the role of AIRMETs
+      and SIGMETs relative to it?</li>
+    </ol>
+  </div>
+
+</div>
+
+</body>
+</html>

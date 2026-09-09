@@ -1,0 +1,394 @@
+<!-- ============ CHAPTER 6: FLIGHT MANUALS, WEIGHT AND BALANCE, AND PERFORMANCE ============ -->
+
+<div class="chapter-opener">
+  <div class="co-ghost">06</div>
+  <div class="co-side"></div>
+  <div class="co-series">Aviation Academy Study Manual</div>
+  <div class="co-kicker">Chapter Six</div>
+  <div class="co-title">Flight Manuals, Weight and Balance,<br>and Performance</div>
+  <div class="co-rule"></div>
+  <div class="co-intro">
+    <p style="text-align:left">Numbers make the difference between a flight that works and a flight that
+    merely felt like working. The Pilot's Operating Handbook is where an airplane's numbers live:
+    its limits, its empty weights and arms, its takeoff distances and climb gradients. This chapter
+    opens the POH section by section, works a complete weight and balance computation by hand,
+    and reads performance charts the way they were drawn to be read &mdash; slowly, with conditions
+    checked twice. Density altitude, the performance thief from Chapter&nbsp;2, returns here as a
+    line item on every chart.</p>
+  </div>
+  <div class="co-objectives">
+    <div class="co-obj-label">In This Chapter You Will Learn</div>
+    <ul class="co-obj-list">
+      <li>The POH/AFM's required sections and what each contains</li>
+      <li>The colored airspeed arcs and the V-speed vocabulary</li>
+      <li>Weight, arm, moment, and the center of gravity</li>
+      <li>How to compute a loading problem and plot the CG</li>
+      <li>Reading takeoff, climb, and landing performance charts</li>
+      <li>How weight, altitude, and wind move every number</li>
+    </ul>
+  </div>
+  <div class="co-topics">POH &middot; Limitations &middot; Weight &amp; Balance &middot; Performance Charts</div>
+</div>
+
+<div class="main-content">
+
+  <h2 class="sec"><span class="secnum">6&ndash;1</span>The Pilot's Operating Handbook</h2>
+
+  <p>Every certificated aircraft has an approved flight manual &mdash; the AFM &mdash;
+  whose required contents are fixed by regulation. Manufacturers publish it in the
+  friendlier wrapper of the Pilot's Operating Handbook, the POH, whose
+  general-aviation sections follow a stable order: General (aircraft dimensions,
+  definitions, and serial-number data); Limitations (the certification envelope:
+  airspeeds, powerplant limits, fuel types, weight, and the maneuvers approved);
+  Emergency Procedures (the checklists that must be memorized or immediately
+  reachable); Normal Procedures (the every-flight flow, from preflight to
+  shutdown); Performance (the chart library this chapter reads); Weight and Balance
+  (the loading data and envelope graph); Systems (Chapter&nbsp;5's material, for your
+  specific airframe); Handling, Service, and Maintenance (the care and feeding
+  schedule); and Supplements (the equipment-specific documents &mdash; GPS units,
+  autopilots &mdash; each with its own revision control). Figure&nbsp;6&ndash;1 maps
+  the ground.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="POH sections">
+      <rect x="20" y="30" width="440" height="256" rx="12" fill="#eef3fa" stroke="#c0d0e2"/>
+      <rect x="40" y="52" width="90" height="34" rx="6" fill="#1a4a7a"/>
+      <text x="85" y="74" text-anchor="middle" class="swh">1 GENERAL</text>
+      <rect x="150" y="52" width="120" height="34" rx="6" fill="#e4ecf5" stroke="#2d7ab3"/>
+      <text x="210" y="74" text-anchor="middle" class="slb">2 LIMITATIONS</text>
+      <rect x="290" y="52" width="130" height="34" rx="6" fill="#fdf6ec" stroke="#b08a4a"/>
+      <text x="355" y="74" text-anchor="middle" class="slb" style="fill:#6b5326">3 EMERGENCY</text>
+      <rect x="40" y="100" width="140" height="34" rx="6" fill="#e4ecf5" stroke="#2d7ab3"/>
+      <text x="110" y="122" text-anchor="middle" class="slb">4 NORMAL PROC.</text>
+      <rect x="200" y="100" width="120" height="34" rx="6" fill="#e4ecf5" stroke="#2d7ab3"/>
+      <text x="260" y="122" text-anchor="middle" class="slb">5 PERFORMANCE</text>
+      <rect x="340" y="100" width="100" height="34" rx="6" fill="#e4ecf5" stroke="#2d7ab3"/>
+      <text x="390" y="122" text-anchor="middle" class="slb">6 W&amp;B</text>
+      <rect x="40" y="148" width="100" height="34" rx="6" fill="#e4ecf5" stroke="#2d7ab3"/>
+      <text x="90" y="170" text-anchor="middle" class="slb">7 SYSTEMS</text>
+      <rect x="160" y="148" width="150" height="34" rx="6" fill="#e4ecf5" stroke="#2d7ab3"/>
+      <text x="235" y="170" text-anchor="middle" class="slb">8 HANDLING / MAINT.</text>
+      <rect x="330" y="148" width="120" height="34" rx="6" fill="#e4ecf5" stroke="#2d7ab3"/>
+      <text x="390" y="170" text-anchor="middle" class="slb">9 SUPPLEMENTS</text>
+      <text x="240" y="212" text-anchor="middle" class="sm">Sections 1&ndash;3 are regulatory: the aircraft is certified</text>
+      <text x="240" y="230" text-anchor="middle" class="sm">against them, and the AFM pages they derive from are</text>
+      <text x="240" y="248" text-anchor="middle" class="sm">as binding as the regulations themselves.</text>
+      <text x="240" y="272" text-anchor="middle" class="sm" style="fill:#b3532d">know the emergency section before the first lesson</text>
+      <!-- side note -->
+      <rect x="480" y="30" width="140" height="256" rx="12" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <text x="550" y="60" text-anchor="middle" class="slb">READ FIRST</text>
+      <text x="550" y="90" text-anchor="middle" class="sl">Limitations</text>
+      <text x="550" y="112" text-anchor="middle" class="sl">Emergency</text>
+      <text x="550" y="134" text-anchor="middle" class="sl">Procedures</text>
+      <text x="550" y="156" text-anchor="middle" class="sl">and your</text>
+      <text x="550" y="178" text-anchor="middle" class="sl">supplements</text>
+      <text x="550" y="212" text-anchor="middle" class="sm">the POH is the airplane's</text>
+      <text x="550" y="228" text-anchor="middle" class="sm">rulebook, not a</text>
+      <text x="550" y="244" text-anchor="middle" class="sm">reference for later</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 6&ndash;1.</b> The nine standard POH sections. The
+    first three carry regulatory force; the rest are the manufacturer's own
+    operating doctrine and data.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">6&ndash;2</span>Limitations and the Airspeed Indicator</h2>
+
+  <p>The Limitations section draws the envelope in ink: maximum gross weight,
+  maneuvering and never-exceed speeds, load factor limits, approved maneuvers,
+  powerplant redlines, minimum fuel grade, and required placards &mdash; the little
+  metal sentences riveted where they matter. The airspeed indicator's colored arcs
+  summarize the flying limits in one dial, as Figure&nbsp;6&ndash;2 shows. The white
+  arc runs from the stall speed in the landing configuration (Vs0) to maximum flap
+  speed (Vfe). The green arc runs from clean stall (Vs1) to maximum structural
+  cruising speed (Vno) &mdash; smooth air only beyond the top of green. The yellow
+  arc ends at the never-exceed speed (Vne), marked by the red radial line, where
+  flutter and structural failure become possibilities rather than theories.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 280" role="img" aria-label="Airspeed indicator colored arcs">
+      <circle cx="200" cy="150" r="108" fill="#ffffff" stroke="#1a4a7a" stroke-width="3"/>
+      <path d="M200,42 A108,108 0 0 1 304,118" fill="none" stroke="#e8d5b0" stroke-width="16"/>
+      <path d="M304,122 A108,108 0 0 1 282,222" fill="none" stroke="#bcd8a8" stroke-width="16"/>
+      <path d="M280,226 A108,108 0 0 1 118,190" fill="none" stroke="#e8d5a0" stroke-width="16"/>
+      <path d="M114,186 A108,108 0 0 1 176,48" fill="none" stroke="#d9a6a6" stroke-width="16"/>
+      <line x1="200" y1="150" x2="118" y2="72" stroke="#1a4a7a" stroke-width="2.4"/>
+      <circle cx="200" cy="150" r="7" fill="#1a4a7a"/>
+      <text x="200" y="286" text-anchor="middle" class="sm">KNOTS</text>
+      <text x="348" y="52" class="slb">WHITE ARC &middot; flap range</text>
+      <text x="348" y="70" class="sm">Vs0 (landing-config stall) to Vfe (max flap)</text>
+      <text x="348" y="104" class="slb" style="fill:#2d6b2d">GREEN ARC &middot; normal ops</text>
+      <text x="348" y="122" class="sm">Vs1 (clean stall) to Vno (max cruise, smooth air)</text>
+      <text x="348" y="156" class="slb" style="fill:#8a6d1e">YELLOW ARC &middot; caution</text>
+      <text x="348" y="174" class="sm">Vno to Vne &mdash; smooth air, gentle inputs only</text>
+      <text x="348" y="208" class="slb" style="fill:#a03030">RED LINE &middot; Vne</text>
+      <text x="348" y="226" class="sm">never exceed &mdash; flutter territory</text>
+      <text x="348" y="258" class="sm">Vx &middot; best angle of climb &middot; Vy &middot; best rate</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 6&ndash;2.</b> The airspeed indicator's arcs. Each
+    boundary is a certification limit; flying the arc boundaries honestly is the
+    cheapest structural insurance there is.</div>
+  </div>
+
+  <p>Beyond the arcs, a working pilot carries a small fleet of V-speeds in memory:
+  Vr to rotate, Vx for the steepest climb, Vy for the fastest climb, Va (from
+  Chapter&nbsp;3) for control protection, Vfe with flaps, and the approach speed
+  the Normal Procedures section recommends for the pattern. The POH's abbreviations
+  table decodes them all &mdash; but the checkride expects them known, not
+  looked up.</p>
+
+  <h2 class="sec"><span class="secnum">6&ndash;3</span>Weight and Balance Theory</h2>
+
+  <p>An airplane flies at its certified performance only inside two envelopes at
+  once: not too heavy, and not too out of balance. Total weight is obvious &mdash;
+  gravity does not care where the pounds sit, and the wings pay for every one of
+  them. Balance is subtler: the center of gravity, the balance point where the
+  airplane would sit level on a fulcrum, must stay inside a forward-to-aft range
+  the certification process fixed. Chapter&nbsp;3 explained why: CG position sets
+  the tail's leverage, and with it the airplane's stability and its ability to
+  flare and recover from stalls.</p>
+
+  <p>The computation is a seesaw, formalized in three words. Weight is mass in
+  pounds. Arm is the distance of that weight from an arbitrary reference datum
+  &mdash; usually ahead of the firewall or at the wing's leading edge &mdash;
+  measured in inches. Moment is weight times arm, the torque each load exerts
+  about the datum. Total moment divided by total weight gives the loaded
+  airplane's center of gravity, which is then plotted on the envelope graph of
+  loaded weight against CG position. Figure&nbsp;6&ndash;3 builds the intuition,
+  and Table&nbsp;6&ndash;1 works a real problem with realistic numbers.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Weight, arm, and moment as a seesaw">
+      <defs>
+        <marker id="f63-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b3532d"/>
+        </marker>
+      </defs>
+      <path d="M60,120 L580,120" stroke="#1a4a7a" stroke-width="7"/>
+      <path d="M318,122 L318,180 M292,206 A30,30 0 0 0 344,206 M306,210 A14,14 0 0 0 330,210"
+            stroke="#1a4a7a" stroke-width="4" fill="none"/>
+      <circle cx="320" cy="120" r="8" fill="#2d7ab3"/>
+      <text x="320" y="98" text-anchor="middle" class="slb" style="fill:#2d7ab3">CG &middot; the balance point</text>
+      <line x1="160" y1="150" x2="160" y2="184" stroke="#b3532d" stroke-width="2.6" marker-end="url(#f63-arw)"/>
+      <text x="160" y="206" text-anchor="middle" class="slb" style="fill:#b3532d">big arm, small weight</text>
+      <text x="160" y="224" text-anchor="middle" class="sm">passengers up front</text>
+      <line x1="500" y1="150" x2="500" y2="176" stroke="#b3532d" stroke-width="2.6" marker-end="url(#f63-arw)"/>
+      <text x="500" y="198" text-anchor="middle" class="slb" style="fill:#b3532d">small arm, big weight</text>
+      <text x="500" y="216" text-anchor="middle" class="sm">baggage area behind</text>
+      <line x1="60" y1="132" x2="60" y2="76" stroke="#5a7a96" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="60" y="62" text-anchor="middle" class="sm">DATUM</text>
+      <text x="60" y="148" class="sm" text-anchor="middle">0</text>
+      <text x="160" y="44" text-anchor="middle" class="sm">ARM 38 in</text>
+      <text x="500" y="44" text-anchor="middle" class="sm">ARM 95 in</text>
+      <text x="320" y="244" text-anchor="middle" class="sm">moment = weight &times; arm &nbsp;&middot;&nbsp; total moment / total weight = CG</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 6&ndash;3.</b> The loading seesaw. Every load
+    exerts a moment about the datum; the loaded CG is where the seesaw balances
+    &mdash; and it must balance inside the envelope.</div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>Loading item</th><th>Weight (lb)</th><th>Arm (in)</th><th>Moment (lb-in / 1000)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Empty airplane (from the latest weighing)</td><td>1,674</td><td>38.6</td><td>64.62</td></tr>
+        <tr><td>Pilot and front passenger</td><td>340</td><td>37.0</td><td>12.58</td></tr>
+        <tr><td>Rear passenger</td><td>170</td><td>73.0</td><td>12.41</td></tr>
+        <tr><td>Fuel (44 gal &times; 6 lb/gal)</td><td>264</td><td>48.0</td><td>12.67</td></tr>
+        <tr><td>Baggage</td><td>60</td><td>95.0</td><td>5.70</td></tr>
+        <tr><td><b>Loaded total</b></td><td><b>2,508</b></td><td>&mdash;</td><td><b>107.98</b></td></tr>
+        <tr><td colspan="3"><b>Computed CG = 107,980 / 2,508</b></td><td colspan="1"><b>43.06 in</b></td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap"><b>Table 6&ndash;1.</b> A worked loading computation for a
+    typical trainer. The loaded weight and computed CG must both land inside the
+    envelope of Figure&nbsp;6&ndash;4.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">6&ndash;4</span>Reading the Envelope</h2>
+
+  <p>The envelope graph closes the computation. The horizontal axis is CG position;
+  the vertical axis is loaded weight. The certified normal-category envelope is a
+  polygon &mdash; typically narrower at heavy weights, generous at light ones &mdash;
+  and the plotted point of your loaded airplane must fall strictly inside it.
+  Plot Table&nbsp;6&ndash;1's airplane in Figure&nbsp;6&ndash;4 and it sits
+  comfortably in the middle; shift the rear passenger's 170 pounds into the baggage
+  area and the point marches aft toward the boundary. Two habits keep the plot
+  honest: recompute after every fuel burn if the flight is long (fuel arms differ
+  from cabin arms, so the CG <em>moves</em> as tanks empty), and treat the
+  utility-category envelope as a separate, smaller polygon when you intend to
+  practice steep turns or spins.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="CG envelope graph">
+      <line x1="90" y1="252" x2="600" y2="252" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="90" y1="252" x2="90" y2="24" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="230" y1="252" x2="230" y2="24" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="370" y1="252" x2="370" y2="24" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="510" y1="252" x2="510" y2="24" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="90" y1="196" x2="600" y2="196" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="90" y1="140" x2="600" y2="140" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="90" y1="84"  x2="600" y2="84"  stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <text x="90" y="272" text-anchor="middle" class="sm">35</text>
+      <text x="230" y="272" text-anchor="middle" class="sm">40</text>
+      <text x="370" y="272" text-anchor="middle" class="sm">45</text>
+      <text x="510" y="272" text-anchor="middle" class="sm">50</text>
+      <text x="345" y="292" text-anchor="middle" class="sm">center of gravity position (inches aft of datum)</text>
+      <text x="52" y="230" class="sm">2200</text>
+      <text x="56" y="174" class="sm">2400</text>
+      <text x="56" y="118" class="sm">2600</text>
+      <text x="56" y="62"  class="sm">2800</text>
+      <text x="40" y="150" class="sm" transform="rotate(-90 40 150)">loaded weight (lb)</text>
+      <!-- normal envelope -->
+      <path d="M205,252 L365,252 L415,196 L410,140 L330,120 L240,160 L225,220 Z"
+            fill="#e4ecf5" fill-opacity="0.55" stroke="#1a4a7a" stroke-width="2.6" stroke-linejoin="round"/>
+      <text x="300" y="232" class="slb" style="fill:#1a4a7a">NORMAL CATEGORY</text>
+      <!-- utility envelope -->
+      <path d="M280,252 L360,252 L378,196 L352,120 L315,120 L280,180 Z"
+            fill="#d4e2f0" fill-opacity="0.55" stroke="#2d7ab3" stroke-width="2" stroke-dasharray="8 5"/>
+      <text x="330" y="180" class="sm" style="fill:#2d7ab3">UTILITY</text>
+      <!-- plotted point from table -->
+      <circle cx="258" cy="88" r="7" fill="#b3532d"/>
+      <line x1="258" y1="88" x2="258" y2="252" stroke="#b3532d" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="90" y1="88" x2="258" y2="88" stroke="#b3532d" stroke-width="1" stroke-dasharray="4 4"/>
+      <text x="272" y="80" class="slb" style="fill:#b3532d">Table 6&ndash;1 load</text>
+      <text x="272" y="96" class="sm" style="fill:#b3532d">2,508 lb &middot; 43.06 in</text>
+      <text x="560" y="52" class="sm" text-anchor="middle">out of envelope:</text>
+      <text x="560" y="68" class="sm" text-anchor="middle">too heavy, or CG</text>
+      <text x="560" y="84" class="sm" text-anchor="middle">out of range</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 6&ndash;4.</b> The weight-and-balance envelope with
+    the Table&nbsp;6&ndash;1 airplane plotted inside normal limits. The smaller
+    utility envelope applies when maneuvers will exceed the normal load limits.</div>
+  </div>
+
+  <div class="safety">
+    <div class="safety-label">Safety Note</div>
+    <p>An out-of-envelope airplane is not illegal trivia &mdash; it flies differently.
+    Overweight: longer takeoffs, shallower climbs, higher stall speeds, exceeding
+    landing gear limits. CG aft of the limit: light controls, unwilling stall
+    recovery, possible inability to flare. CG forward: heavy elevator forces and a
+    nosewheel-first arrival. The computation takes ten minutes; the envelope takes
+    none of them back.</p>
+  </div>
+
+  <h2 class="sec"><span class="secnum">6&ndash;5</span>Takeoff, Climb, and Landing Performance</h2>
+
+  <p>Performance charts translate conditions into distances and rates, and every
+  chart is a conversation among four variables: weight, pressure altitude,
+  temperature (together: density altitude, exactly as Chapter&nbsp;2 defined it),
+  and wind. The takeoff distance chart &mdash; typically entered with flap setting
+  and weight, run through pressure altitude and temperature, and corrected for
+  headwind and surface &mdash; outputs ground roll and distance to clear the
+  mythical 50-foot obstacle. The climb chart outputs rate of climb at a given
+  weight and density altitude, from which climb gradient follows. Landing charts
+  mirror takeoff charts. Figure&nbsp;6&ndash;5 shows the reading discipline.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 310" role="img" aria-label="Reading a takeoff performance chart">
+      <rect x="16" y="20" width="610" height="120" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="36" y="48" class="sxl">CHART READING, STEP BY STEP</text>
+      <text x="36" y="76" class="sl">1. Enter with weight and flap setting &nbsp;&middot;&nbsp; 2. Intersect pressure altitude</text>
+      <text x="36" y="98" class="sl">3. Follow to temperature &nbsp;&middot;&nbsp; 4. Read ground roll &nbsp;&middot;&nbsp; 5. Wind correction &nbsp;&middot;&nbsp; 6. 50-ft distance</text>
+      <text x="36" y="126" class="sm">notes column tells you the chart's assumptions &mdash; hard runway, no slope, lift-off speed flown exactly</text>
+      <!-- small graph -->
+      <line x1="60" y1="280" x2="300" y2="280" stroke="#5a7a96" stroke-width="1.2"/>
+      <line x1="60" y1="280" x2="60" y2="160" stroke="#5a7a96" stroke-width="1.2"/>
+      <path d="M70,272 C120,268 180,258 230,240 C260,228 280,218 292,212" stroke="#2d7ab3" stroke-width="2.6" fill="none"/>
+      <circle cx="180" cy="258" r="4.5" fill="#b3532d"/>
+      <text x="168" y="248" class="sm" style="fill:#b3532d">your conditions</text>
+      <text x="180" y="298" text-anchor="middle" class="sm">temperature</text>
+      <text x="44" y="222" class="sm" transform="rotate(-90 44 222)">ground roll</text>
+      <path d="M186,262 L216,262" stroke="#5a7a96" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M186,262 L186,280" stroke="#5a7a96" stroke-width="1" stroke-dasharray="3 3"/>
+      <!-- factor cards -->
+      <rect x="360" y="160" width="130" height="60" rx="8" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <text x="425" y="184" text-anchor="middle" class="slb">+ 1,000 FT DA</text>
+      <text x="425" y="206" text-anchor="middle" class="sm">&asymp; +10% takeoff roll</text>
+      <rect x="500" y="160" width="130" height="60" rx="8" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <text x="565" y="184" text-anchor="middle" class="slb">+ 10 KTS HEADWIND</text>
+      <text x="565" y="206" text-anchor="middle" class="sm">&asymp; &minus;10% ground roll</text>
+      <rect x="360" y="230" width="130" height="60" rx="8" fill="#e4ecf5" stroke="#c0d0e2"/>
+      <text x="425" y="254" text-anchor="middle" class="slb">TALL GRASS</text>
+      <text x="425" y="276" text-anchor="middle" class="sm">&asymp; +20% or more</text>
+      <rect x="500" y="230" width="130" height="60" rx="8" fill="#fdf6ec" stroke="#b08a4a"/>
+      <text x="565" y="254" text-anchor="middle" class="slb" style="fill:#6b5326">PERSONAL RULE</text>
+      <text x="565" y="276" text-anchor="middle" class="sm">add 50% margin</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 6&ndash;5.</b> Reading a takeoff chart and the
+    corrections that matter. Density altitude and headwind dominate; surface and
+    slope add their own tax; a personal margin absorbs the chart's optimism.</div>
+  </div>
+
+  <p>The charts assume a new airplane flown by a test pilot on a perfect day, so
+  real-world margin is part of the computation. A working discipline: compute the
+  chart value, add a personal allowance for technique and surface (a common
+  rule-of-thumb is half again the computed distance), and compare the result
+  against the runway actually available &mdash; including its obstacles and its
+  midpoint abort possibilities. If the margin is thin at a short or high field,
+  the decision is made on the ground: less fuel, fewer passengers, an early-morning
+  departure when the density altitude is low, or another airport.</p>
+
+  <div class="key-terms">
+    <div class="kt-label">Key Terms</div>
+    <div class="kt-list">
+      <dl>
+        <dt>POH / AFM</dt><dd>The pilot's operating handbook and the approved flight
+        manual it wraps &mdash; the aircraft's own rulebook.</dd>
+        <dt>Placard</dt><dd>A required markings panel stating an operating limit at
+        the place it applies.</dd>
+        <dt>Vs0 / Vs1</dt><dd>Stall speeds in landing configuration and clean,
+        respectively.</dd>
+        <dt>Vno / Vne</dt><dd>Maximum structural cruising speed and never-exceed
+        speed &mdash; top of yellow and the red line.</dd>
+        <dt>Arm</dt><dd>Distance from the datum to a load's position, in inches.</dd>
+        <dt>Moment</dt><dd>Weight multiplied by arm &mdash; the torque about the
+        datum.</dd>
+        <dt>CG envelope</dt><dd>The graph of certified weight-and-CG limits; the
+        loaded point must fall inside.</dd>
+        <dt>Ground roll</dt><dd>Takeoff distance from brake release to lift-off.</dd>
+        <dt>50-foot obstacle distance</dt><dd>Distance to clear a 50-ft obstacle
+        &mdash; the planning standard for short fields.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="summary-panel">
+    <div class="sp-label">Chapter Summary</div>
+    <p>The POH's nine sections carry regulatory force in their first three and
+  the manufacturer's doctrine in the rest; its Limitations section draws the
+  envelope that the airspeed indicator's arcs summarize. Weight and balance
+  formalizes the loading seesaw: each load's weight times its arm yields its
+  moment, and total moment over total weight gives the CG to plot inside the
+  envelope &mdash; with a worked example landing at 2,508 pounds and 43.06 inches.
+  Performance charts convert weight, pressure altitude, temperature, and wind into
+  takeoff rolls, climb rates, and landing distances, with density altitude moving
+  every number and a personal margin covering the gap between chart conditions and
+  reality. The discipline throughout is the same: compute before the flight, and
+  decide on the ground.</p>
+  </div>
+
+  <div class="review-panel">
+    <div class="rp-label">Review Questions</div>
+    <ol>
+      <li>List the nine standard POH sections, and identify which three carry
+      regulatory force.</li>
+      <li>What speed limits bracket the white arc? The green arc? What does the red
+      radial line mean?</li>
+      <li>Define arm and moment, and give the formula for computed CG.</li>
+      <li>Work the Table&nbsp;6&ndash;1 loading with a 210-pound rear passenger
+      instead of 170 &mdash; which direction does the CG move and why?</li>
+      <li>Why does the CG shift as fuel burns in flight?</li>
+      <li>What planning habits keep a long cross-country's weight and balance honest?</li>
+      <li>State the four chart-entry conditions common to takeoff and landing
+      performance charts.</li>
+      <li>Approximate the takeoff-roll effects of +1,000 feet density altitude and
+      +10 knots of headwind.</li>
+      <li>What personal margin discipline does this chapter recommend for short or
+      high fields, and what ground-level alternatives exist when margin is
+      thin?</li>
+    </ol>
+  </div>
+
+</div>

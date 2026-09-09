@@ -1,0 +1,442 @@
+<!-- ============ CHAPTER 3: AERODYNAMICS OF FLIGHT ============ -->
+
+<div class="chapter-opener">
+  <div class="co-ghost">03</div>
+  <div class="co-side"></div>
+  <div class="co-series">Aviation Academy Study Manual</div>
+  <div class="co-kicker">Chapter Three</div>
+  <div class="co-title">Aerodynamics of Flight:<br>Stalls, Turns, and Stability</div>
+  <div class="co-rule"></div>
+  <div class="co-intro">
+    <p style="text-align:left">Chapter 2 built lift; this chapter takes it to its edges. The wing
+    gives up lift at one specific angle of attack &mdash; the stall &mdash; and everything about
+    slow flight, spins, and maneuvering speed follows from that single fact. The chapter then
+    follows the wing into a turn, where lift is divided between holding the airplane up and
+    pulling it around, and closes with stability: the quiet, built-in tendencies that let an
+    airplane fly hands-off and keep a poorly loaded one from flying at all.</p>
+  </div>
+  <div class="co-objectives">
+    <div class="co-obj-label">In This Chapter You Will Learn</div>
+    <ul class="co-obj-list">
+      <li>Why the stall is governed by angle of attack, not airspeed</li>
+      <li>The anatomy of a spin and the PARE recovery sequence</li>
+      <li>How bank angle multiplies load factor and stall speed</li>
+      <li>The meaning of maneuvering speed (Va) and its limits</li>
+      <li>How a turn really works, and why coordination matters</li>
+      <li>Static and dynamic stability, and the role of CG position</li>
+    </ul>
+  </div>
+  <div class="co-topics">Stall &middot; Spin &middot; Load Factor &middot; Turns &middot; Stability</div>
+</div>
+
+<div class="main-content">
+
+  <h2 class="sec"><span class="secnum">3&ndash;1</span>The Critical Angle of Attack</h2>
+
+  <p>Every airfoil has a limit. As angle of attack increases, coefficient of lift rises
+  in nearly straight-line proportion &mdash; until the airflow over the upper surface
+  can no longer follow the contour. Past the critical angle of attack, the flow
+  separates, the low-pressure field above the wing collapses, and lift falls off
+  sharply. This is the stall: a boundary-layer phenomenon, triggered by angle of
+  attack alone. The airspeed at which a given angle of attack becomes necessary is
+  merely a consequence of weight, load factor, and configuration.</p>
+
+  <p>The practical consequence deserves emphasis: an airplane can stall at any
+  airspeed and any attitude. It stalls in a 60-degree bank at nearly twice the
+  straight-and-level stall speed; it stalls descending, nose-down, at cruise power if
+  the angle of attack is forced past critical &mdash; the classic base-to-final
+  stall. It can also fly well below the published stall speed in a dive, because the
+  dive supplies the speed that the high angle of attack would otherwise demand. The
+  airspeed indicator paints stall speeds on its dial, but they are only the speeds at
+  which the wing reaches its critical angle in one specific condition.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Stall progression as angle of attack rises">
+      <defs>
+        <marker id="f31-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <!-- panel 1: normal -->
+      <text x="106" y="30" text-anchor="middle" class="slb">ATTACHED FLOW &middot; CLIMBING CL</text>
+      <path d="M30,120 C60,86 120,78 160,96 C180,106 196,110 206,112 L30,112 Z" fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2"/>
+      <line x1="30" y1="112" x2="206" y2="112" stroke="#1a4a7a" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <path d="M46,66 C90,42 150,44 190,64" stroke="#2d7ab3" stroke-width="2" fill="none"/>
+      <path d="M46,72 C90,50 150,52 190,70" stroke="#2d7ab3" stroke-width="1.4" fill="none" opacity="0.55"/>
+      <text x="118" y="146" text-anchor="middle" class="sm">airflow follows the surface</text>
+      <!-- panel 2: burble -->
+      <text x="330" y="30" text-anchor="middle" class="slb">BURBLE POINT &middot; FLOW SEPARATES</text>
+      <path d="M252,128 C282,88 342,76 382,94 C402,104 418,108 428,110 L252,110 Z" fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2"/>
+      <line x1="252" y1="110" x2="428" y2="110" stroke="#1a4a7a" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <path d="M266,72 C300,46 350,42 384,54" stroke="#2d7ab3" stroke-width="2" fill="none"/>
+      <path d="M384,54 C404,60 412,72 408,86 C404,96 396,100 390,96" stroke="#b3532d" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>
+      <text x="404" y="120" class="sm" style="fill:#b3532d">turbulence begins</text>
+      <text x="340" y="146" text-anchor="middle" class="sm">buffeting, soft controls</text>
+      <!-- panel 3: fully stalled -->
+      <text x="556" y="30" text-anchor="middle" class="slb">STALLED &middot; CL COLLAPSES</text>
+      <path d="M470,146 C494,96 554,76 596,86 C614,92 626,96 634,98 L470,104 Z" fill="#e4ecf5" stroke="#1a4a7a" stroke-width="2"/>
+      <path d="M486,84 C516,54 560,48 592,56" stroke="#2d7ab3" stroke-width="2" fill="none"/>
+      <path d="M560,64 C584,72 590,92 580,110 C572,124 560,132 550,128 C540,124 538,112 546,104" stroke="#b3532d" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+      <path d="M530,70 C544,84 540,100 528,108" stroke="#b3532d" stroke-width="1.6" fill="none" stroke-dasharray="5 4" opacity="0.7"/>
+      <text x="556" y="146" text-anchor="middle" class="sm">large separated wake &middot; lift lost</text>
+      <!-- AOA arrows -->
+      <g transform="translate(118,196)">
+        <path d="M0,30 L64,30" stroke="#5a7a96" stroke-width="1.6" marker-end="url(#f31-arw)"/>
+        <text x="70" y="34" class="sm">relative wind</text>
+      </g>
+      <g transform="translate(118,196)">
+        <path d="M0,30 L34,10" stroke="#1a4a7a" stroke-width="1.6" marker-end="url(#f31-arw)"/>
+        <text x="-16" y="6" class="sm" style="fill:#1a4a7a">moderate AOA</text>
+      </g>
+      <g transform="translate(340,196)">
+        <path d="M0,30 L64,30" stroke="#5a7a96" stroke-width="1.6" marker-end="url(#f31-arw)"/>
+        <path d="M0,30 L22,2" stroke="#1a4a7a" stroke-width="1.6" marker-end="url(#f31-arw)"/>
+        <text x="-20" y="-4" class="sm" style="fill:#1a4a7a">high AOA</text>
+      </g>
+      <g transform="translate(566,196)">
+        <path d="M0,30 L64,30" stroke="#5a7a96" stroke-width="1.6" marker-end="url(#f31-arw)"/>
+        <path d="M0,30 L12,-6" stroke="#b3532d" stroke-width="1.8" marker-end="url(#f31-arw)"/>
+        <text x="-30" y="-12" class="sm" style="fill:#b3532d">critical AOA</text>
+      </g>
+      <text x="320" y="270" text-anchor="middle" class="sm">as angle of attack rises: attached flow &rarr; separation begins near the trailing edge &rarr; full stall</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 3&ndash;1.</b> Stall progression. The boundary layer
+    separates from the upper surface as angle of attack increases; beyond the
+    critical angle, the wake swallows the wing and lift collapses.</div>
+  </div>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Coefficient of lift versus angle of attack">
+      <line x1="70" y1="216" x2="600" y2="216" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="70" y1="216" x2="70" y2="24" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="70" y1="60" x2="600" y2="60" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="70" y1="112" x2="600" y2="112" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="70" y1="164" x2="600" y2="164" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <path d="M100,190 L400,58 L440,50 L460,52 L478,84 L492,130" stroke="#2d7ab3" stroke-width="3" fill="none"/>
+      <circle cx="440" cy="50" r="5.5" fill="#1a4a7a"/>
+      <line x1="440" y1="216" x2="440" y2="56" stroke="#5a7a96" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="440" y="236" text-anchor="middle" class="sm">critical AOA (&asymp; 15&ndash;18&deg;)</text>
+      <text x="240" y="90" class="slb" style="fill:#2d7ab3">CL RISES LINEARLY</text>
+      <text x="240" y="108" class="sm">more AOA, more lift</text>
+      <text x="500" y="70" class="slb" style="fill:#1a4a7a">CLmax</text>
+      <text x="508" y="140" class="sm" style="fill:#b3532d">past critical:</text>
+      <text x="508" y="156" class="sm" style="fill:#b3532d">lift falls away</text>
+      <text x="335" y="252" text-anchor="middle" class="sm">angle of attack increases</text>
+      <text x="34" y="140" class="sm" transform="rotate(-90 34 140)">lift coefficient CL</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 3&ndash;2.</b> Coefficient of lift against angle of
+    attack. The peak is CLmax at the critical angle; beyond it the curve breaks, and
+    no control input that raises angle of attack can help.</div>
+  </div>
+
+  <p>Recovery from a stall is one sentence long: reduce the angle of attack. Break the
+  stall by relaxing elevator back-pressure &mdash; or pushing forward if the nose has
+  not already dropped &mdash; and let the airflow reattach; then level the wings with
+  coordinated rudder and aileron and add power to minimize altitude loss. The instinct
+  to pull back when the nose drops is precisely the wrong input, because it re-stalls
+  the wing at the moment it is beginning to fly again.</p>
+
+  <h2 class="sec"><span class="secnum">3&ndash;2</span>Spins</h2>
+
+  <p>A spin is a stalled airplane that has chosen a side. If a stall is allowed to
+  develop a yaw &mdash; from an uncoordinated turn, a slipping base-to-final, or
+  aggressive uncoordinated stall recovery &mdash; the rising wing un-stalls while the
+  falling wing stays stalled deeper. The airplane autorotates: the stalled wing keeps
+  dropping, drag yaws the nose toward it, and the rotation feeds itself. The spin has
+  three phases: the incipient spin, where autorotation is just beginning and recovery
+  is quickest; the developed spin, where rotation is stable and fixed; and recovery
+  &mdash; which must be taught and practiced with an instructor, because the recovery
+  sequence is exactly opposite to every instinct.</p>
+
+  <div class="note">
+    <div class="note-label">Note &mdash; PARE</div>
+    <p>The standard spin recovery sequence, memorized as <b>P</b>ower idle,
+    <b>A</b>ilerons neutral, <b>R</b>udder full opposite the rotation, and
+    <b>E</b>levator forward to break the stall. Hold the inputs until rotation
+    stops, then neutralize rudder and ease out of the dive. Spin training is required
+    only for flight instructor candidates, but spin <em>avoidance</em> &mdash;
+  staying coordinated in the pattern, never letting a stall yaw &mdash; is every
+  pilot's lifelong job.</p>
+  </div>
+
+  <div class="safety">
+    <div class="safety-label">Safety Note</div>
+    <p>The fatal stall-spin scenario is low, slow, and turning final: altitude too low
+    to complete a recovery even when flown perfectly. The defense is not heroic
+  recovery skill but simple pattern discipline &mdash; proper airspeed, coordinated
+  controls, and a go-around at the first sign that the approach is not working.</p>
+  </div>
+
+  <h2 class="sec"><span class="secnum">3&ndash;3</span>Load Factor, Bank, and Maneuvering Speed</h2>
+
+  <p>Load factor is the ratio of the load the wings actually carry to the airplane's
+  weight. Level flight is 1&nbsp;G. In a turn, the wing must still support the full
+  weight vertically while also providing the sideways force that curves the flight
+  path; only the vertical component of the tilted lift vector balances weight, so
+  total lift must grow. The steeper the bank, the more lift is tilted and the more
+  the wing must make &mdash; the load factor is 1 divided by the cosine of the bank
+  angle, a curve that is deceptively gentle until it is not, as
+  Figure&nbsp;3&ndash;3 shows.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Load factor versus bank angle">
+      <line x1="70" y1="252" x2="600" y2="252" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="70" y1="252" x2="70" y2="24" stroke="#5a7a96" stroke-width="1.4"/>
+      <line x1="118" y1="252" x2="118" y2="36" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="278" y1="252" x2="278" y2="36" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="528" y1="252" x2="528" y2="36" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="70" y1="206" x2="600" y2="206" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="70" y1="160" x2="600" y2="160" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <line x1="70" y1="114" x2="600" y2="114" stroke="#c0d0e2" stroke-width="0.8" stroke-dasharray="4 5"/>
+      <path d="M100,224 C160,220 220,210 278,160 C330,118 430,52 528,40" stroke="#2d7ab3" stroke-width="3" fill="none"/>
+      <circle cx="118" cy="222" r="4.5" fill="#1a4a7a"/>
+      <circle cx="278" cy="160" r="4.5" fill="#1a4a7a"/>
+      <circle cx="528" cy="40" r="4.5" fill="#1a4a7a"/>
+      <text x="118" y="270" text-anchor="middle" class="sm">30&deg; &middot; 1.15 G</text>
+      <text x="278" y="270" text-anchor="middle" class="sm">60&deg; &middot; 2.0 G</text>
+      <text x="528" y="270" text-anchor="middle" class="sm">80&deg; &middot; 5.8 G</text>
+      <text x="150" y="188" class="slb" style="fill:#2d7ab3">LOAD FACTOR = 1 / cos (bank)</text>
+      <text x="380" y="80" class="sm">curve steepens violently:</text>
+      <text x="380" y="96" class="sm">75&deg; &rarr; 3.9 G &middot; 80&deg; &rarr; 5.8 G</text>
+      <text x="30" y="150" class="sm" transform="rotate(-90 30 150)">load factor (G)</text>
+      <text x="335" y="292" text-anchor="middle" class="sm">bank angle increases</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 3&ndash;3.</b> Load factor against bank angle in a
+    level turn. Doubling the load factor takes only 60 degrees of bank; the curve
+    then rises toward infinity.</div>
+  </div>
+
+  <p>Load factor also multiplies stall speed: the wing must fly faster to make the
+  extra lift. In a 60-degree bank, load factor is 2.0 and the stall speed grows by the
+  square root of 2 &mdash; about 40 percent higher. A trainer that stalls cleanly at
+  50 knots stalls at 70 knots in a 60-degree level turn. This is why the descending
+  spiral turn on final, seemingly innocent at 45 degrees, eats margin so quickly.
+  Table&nbsp;3&ndash;1 tabulates the pattern every pilot should carry mentally.</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>Bank angle</th><th>Load factor</th><th>Stall speed increase (level turn)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0&deg; (level flight)</td><td>1.0 G</td><td>baseline stall speed</td></tr>
+        <tr><td>30&deg;</td><td>1.15 G</td><td>+7 percent</td></tr>
+        <tr><td>45&deg;</td><td>1.41 G</td><td>+19 percent</td></tr>
+        <tr><td>60&deg;</td><td>2.0 G</td><td>+41 percent</td></tr>
+        <tr><td>75&deg;</td><td>3.9 G</td><td>+96 percent</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap"><b>Table 3&ndash;1.</b> Load factor and stall speed versus bank
+    angle in a coordinated level turn. Stall speed scales with the square root of load
+    factor.</div>
+  </div>
+
+  <p>The airframe cannot accept unlimited G. Structural limits are set by
+  regulation: +3.8 and &minus;1.52 G for normal-category airplanes, +4.4 and
+  &minus;1.76 for utility, and +6.0 and &minus;3.0 for aerobatic designs. At some
+  speed below these limits sits <b>maneuvering speed (Va)</b> &mdash; the maximum
+  speed at which full abrupt control deflection will stall the wing before it
+  over-stresses the structure. Below Va the wing acts as its own fuse: a violent gust
+  or yank raises angle of attack past critical, the airplane stalls, and the load
+  never reaches the structural limit. Above Va the same gust can break something
+  first. Va is placarded and marked in the POH, and it decreases with weight: a
+  lighter airplane stalls at a lower angle of attack, so the protective margin
+  shrinks.</p>
+
+  <h2 class="sec"><span class="secnum">3&ndash;4</span>Turning Flight</h2>
+
+  <p>A turn is lift pointed sideways. Banking tilts the lift vector; its horizontal
+  component accelerates the airplane toward the inside of the turn, curving the flight
+  path, while its vertical component continues to fight gravity. With total lift
+  fixed by angle of attack and speed, every degree of bank is a trade: more turning
+  force means less holding force, and the elevator must raise total lift (and with it
+  load factor and stall speed) to keep the nose from dropping. A properly flown level
+  turn is a back-pressure maneuver as much as a yoke maneuver.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 280" role="img" aria-label="Lift components in a turn">
+      <defs>
+        <marker id="f34-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#1a4a7a"/>
+        </marker>
+      </defs>
+      <line x1="320" y1="230" x2="320" y2="120" stroke="#2d7ab3" stroke-width="3" marker-end="url(#f34-arw)"/>
+      <line x1="320" y1="230" x2="222" y2="180" stroke="#2d7ab3" stroke-width="2.6" marker-end="url(#f34-arw)"/>
+      <line x1="320" y1="230" x2="320" y2="272" stroke="#b3532d" stroke-width="2.2" marker-end="url(#f34-arw)"/>
+      <line x1="190" y1="230" x2="308" y2="230" stroke="#5a7a96" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#f34-arw)"/>
+      <line x1="318" y1="230" x2="318" y2="230" stroke="none"/>
+      <path d="M290,230 A32,32 0 0 0 300,212" stroke="#5a7a96" stroke-width="1.2" fill="none"/>
+      <text x="272" y="224" class="sm">bank &phi;</text>
+      <g transform="translate(320,196) rotate(-30)">
+        <path d="M-46,0 L46,0 L34,-3 M46,0 L34,3" stroke="#1a4a7a" stroke-width="2.4" fill="none"/>
+        <path d="M-12,-1 L-5,-10 M6,-1 L13,-10 M-4,0 L3,7" stroke="#1a4a7a" stroke-width="1.8" fill="none"/>
+      </g>
+      <text x="336" y="118" class="sacc">TOTAL LIFT</text>
+      <text x="120" y="176" class="sacc">HORIZONTAL</text>
+      <text x="120" y="192" class="sacc">COMPONENT</text>
+      <text x="336" y="262" class="sacc">VERTICAL</text>
+      <text x="336" y="276" class="sacc">= WEIGHT</text>
+      <text x="490" y="128" class="slb">What the turn costs</text>
+      <text x="490" y="150" class="sm">total lift must exceed weight;</text>
+      <text x="490" y="166" class="sm">load factor rises as 1/cos &phi;;</text>
+      <text x="490" y="182" class="sm">stall speed rises as &radic;load factor.</text>
+      <text x="490" y="208" class="slb">What keeps it coordinated</text>
+      <text x="490" y="230" class="sm">aileron into the turn, rudder with it &mdash;</text>
+      <text x="490" y="246" class="sm">the ball centered, yaw zero.</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 3&ndash;4.</b> The tilted lift vector in a level
+    turn. The horizontal component curves the flight path; the vertical component
+    must still equal weight, which is why bank costs load factor.</div>
+  </div>
+
+  <p>Two turning tendencies must be managed. Adverse yaw is the rudder's job: the
+  raised aileron (on the outside wing) makes more drag than the lowered one, yawing
+  the nose away from the turn at roll-in, and only coordinated rudder cancels it. The
+  overbanking tendency is the bank's own feedback: the outside wing travels a longer
+  arc and flies slightly faster, making more lift and deepening the bank, so
+  entering-roll aileron is often needed just to hold a steep turn steady. The turn
+  coordinator's inclinometer &mdash; the ball &mdash; reports the net result: ball
+  outside the turn means slipping, inside means skidding, and <b>step on the ball</b>
+  remains the shortest correction ever written.</p>
+
+  <h2 class="sec"><span class="secnum">3&ndash;5</span>Stability</h2>
+
+  <p>Stability is the airplane's answer to the question <i>when disturbed, do I come
+  back?</i> Static stability is the first answer at the moment of upset: positive
+  static stability returns toward the original attitude, neutral holds the new one,
+  and negative runs away from the old one. Dynamic stability is what happens over the
+  next several oscillations: a dynamically stable airplane returns with damped
+  swings, while a dynamically unstable one oscillates wider and wider. A training
+  airplane is built positive and well-damped in pitch &mdash; the longitudinal
+  mode &mdash; which is what makes it forgiving to hand-fly.</p>
+
+  <p>Longitudinal stability lives in the relationship between the center of gravity
+  and the wing's center of lift, moderated by the tail's download. If the CG sits
+  ahead of the center of lift, a nose-up gust raises the nose, the tail's moment
+  grows, and the airplane noses back down &mdash; stable, with the price of steady
+  tail download and slightly higher trim drag. Load the CG aft and stability decays:
+  control forces lighten, the airplane becomes eager and twitchy, and past the aft
+  limit it may refuse to recover from a stall at all. Load it too far forward and
+  full elevator cannot raise the nose for landing flare. The center of gravity
+  envelope on the loading graph in Chapter&nbsp;6 is the map of exactly this
+  physics.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 250" role="img" aria-label="CG position and longitudinal stability">
+      <rect x="16" y="18" width="196" height="200" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <rect x="222" y="18" width="196" height="200" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <rect x="428" y="18" width="196" height="200" rx="10" fill="#eef3fa" stroke="#c0d0e2"/>
+      <text x="114" y="44" text-anchor="middle" class="slb">CG FORWARD</text>
+      <text x="320" y="44" text-anchor="middle" class="slb">CG NEUTRAL</text>
+      <text x="526" y="44" text-anchor="middle" class="slb">CG AFT</text>
+      <g transform="translate(114,120)">
+        <path d="M-60,0 L60,0 L44,-4 M60,0 L44,4" stroke="#1a4a7a" stroke-width="2.4" fill="none"/>
+        <path d="M-16,-1 L-8,-11 M8,-1 L16,-11" stroke="#1a4a7a" stroke-width="1.8" fill="none"/>
+        <path d="M-44,10 L-36,26 M44,10 L36,26" stroke="#1a4a7a" stroke-width="1.6" fill="none"/>
+      </g>
+      <circle cx="94" cy="120" r="6" fill="#1a4a7a"/>
+      <text x="94" y="152" text-anchor="middle" class="sm">CG</text>
+      <circle cx="134" cy="120" r="6" fill="#2d7ab3"/>
+      <text x="140" y="152" text-anchor="middle" class="sm">CL</text>
+      <text x="114" y="180" text-anchor="middle" class="sl">strongly stable</text>
+      <text x="114" y="198" text-anchor="middle" class="sm">heavy controls, quick return</text>
+      <g transform="translate(320,120)">
+        <path d="M-60,0 L60,0 L44,-4 M60,0 L44,4" stroke="#1a4a7a" stroke-width="2.4" fill="none"/>
+        <path d="M-16,-1 L-8,-11 M8,-1 L16,-11" stroke="#1a4a7a" stroke-width="1.8" fill="none"/>
+        <path d="M-44,10 L-36,26 M44,10 L36,26" stroke="#1a4a7a" stroke-width="1.6" fill="none"/>
+      </g>
+      <circle cx="316" cy="120" r="6" fill="#1a4a7a"/>
+      <text x="304" y="152" text-anchor="middle" class="sm">CG</text>
+      <circle cx="330" cy="120" r="6" fill="#2d7ab3"/>
+      <text x="344" y="152" text-anchor="middle" class="sm">CL</text>
+      <text x="320" y="180" text-anchor="middle" class="sl">marginal stability</text>
+      <text x="320" y="198" text-anchor="middle" class="sm">light controls, vague return</text>
+      <g transform="translate(526,120)">
+        <path d="M-60,0 L60,0 L44,-4 M60,0 L44,4" stroke="#1a4a7a" stroke-width="2.4" fill="none"/>
+        <path d="M-16,-1 L-8,-11 M8,-1 L16,-11" stroke="#1a4a7a" stroke-width="1.8" fill="none"/>
+        <path d="M-44,10 L-36,26 M44,10 L36,26" stroke="#1a4a7a" stroke-width="1.6" fill="none"/>
+      </g>
+      <circle cx="546" cy="120" r="6" fill="#1a4a7a"/>
+      <text x="556" y="152" text-anchor="middle" class="sm">CG</text>
+      <circle cx="512" cy="120" r="6" fill="#2d7ab3"/>
+      <text x="496" y="152" text-anchor="middle" class="sm">CL</text>
+      <text x="526" y="180" text-anchor="middle" class="sl" style="fill:#b3532d">unstable</text>
+      <text x="526" y="198" text-anchor="middle" class="sm">runaway divergence &mdash; prohibited</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 3&ndash;5.</b> Longitudinal stability depends on CG
+    position relative to the center of lift. Forward CG buys stability with control
+    effort; aft CG trades it away; behind the aft limit, divergence.</div>
+  </div>
+
+  <p>Lateral-directional stability completes the picture. Dihedral &mdash; the slight
+  upward tilt of the wings &mdash; makes a slipped wing rise, giving positive lateral
+  stability. The fin and rudder area give directional stability, holding the nose
+  into the relative wind. These two interact: the spiral mode (bank gently deepening
+  into a descending turn) and the dutch roll mode (coupled side-to-side sway) are the
+  signature motions of most aircraft &mdash; one mildly unstable, one mildly
+  oscillatory &mdash; and designers balance them against each other deliberately.
+  The phugoid, the slow exchange of speed and altitude in pitch, is usually so
+  gentle pilots never notice it.</p>
+
+  <div class="key-terms">
+    <div class="kt-label">Key Terms</div>
+    <div class="kt-list">
+      <dl>
+        <dt>Critical angle of attack</dt><dd>The angle past which the boundary layer
+        separates and the wing stalls &mdash; typically 15 to 18 degrees.</dd>
+        <dt>Stall</dt><dd>The loss of lift caused by exceeding the critical angle of
+        attack, at any airspeed or attitude.</dd>
+        <dt>Spin</dt><dd>An autorotating stalled descent after a stall develops yaw;
+        phases are incipient, developed, and recovery.</dd>
+        <dt>Load factor</dt><dd>Load carried by the wings divided by aircraft weight;
+        1/cos of bank angle in a level turn.</dd>
+        <dt>Maneuvering speed (Va)</dt><dd>Maximum speed for full abrupt control
+        input; below it the wing stalls before the structure overloads.</dd>
+        <dt>Adverse yaw</dt><dd>Nose movement away from the turn caused by aileron
+        drag differential, corrected with rudder.</dd>
+        <dt>Static stability</dt><dd>The initial tendency to return after a
+        disturbance.</dd>
+        <dt>Dynamic stability</dt><dd>The damping (or growth) of the oscillations
+        that follow a disturbance.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="summary-panel">
+    <div class="sp-label">Chapter Summary</div>
+    <p>The stall is a boundary-layer event governed by angle of attack alone; recovery
+    is nothing more than reducing angle of attack. A stall that yaws becomes a spin,
+    recovered by the PARE sequence and best avoided by coordinated flying. In turns,
+    the tilted lift vector buys curvature at the price of load factor, which rises as
+    1/cos(bank) and multiplies stall speed as its square root &mdash; the physics
+    behind maneuvering speed and the structural G limits. Turning flight demands
+    rudder against adverse yaw and aileron against overbanking. Finally, stability is
+    designed into the airplane through the CG-to-center-of-lift relationship, the
+    tail, the fin, and dihedral &mdash; and the CG envelope is where that design is
+    either honored or defeated.</p>
+  </div>
+
+  <div class="review-panel">
+    <div class="rp-label">Review Questions</div>
+    <ol>
+      <li>What single parameter causes a stall? What does the airspeed indicator's
+      stall marking actually represent?</li>
+      <li>Describe the flow separation sequence from attached flow to full stall.</li>
+      <li>What is the complete stall recovery action, and why is pulling back the
+      wrong instinct?</li>
+      <li>What three phases does a spin pass through, and what does each letter of
+      PARE instruct?</li>
+      <li>Compute the load factor in a 60-degree level turn, and state what happens
+      to stall speed there.</li>
+      <li>Why does maneuvering speed provide structural protection, and why does it
+      decrease at lower weights?</li>
+      <li>Explain the roles of the horizontal and vertical components of lift in a
+      turn.</li>
+      <li>What causes adverse yaw and overbanking tendency, and how is each
+      corrected?</li>
+      <li>How does CG position relative to center of lift change longitudinal
+      stability, and what happens beyond the aft limit?</li>
+    </ol>
+  </div>
+
+</div>

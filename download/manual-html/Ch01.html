@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aviation Academy Study Manual — Chapter 1</title>
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; src: url('fonts/Inter-300.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('fonts/Inter-400.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url('fonts/Inter-500.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('fonts/Inter-600.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('fonts/Inter-700.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('fonts/Inter-800.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 900; src: url('fonts/Inter-900.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 400; src: url('fonts/SourceSerif4-400i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 600; src: url('fonts/SourceSerif4-600i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; src: url('fonts/SourceSerif4-400.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; src: url('fonts/SourceSerif4-600.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 700; src: url('fonts/SourceSerif4-700.ttf') format('truetype'); }
+
+/* ============================================================
+   AVIATION ACADEMY STUDY MANUAL — Book Design System
+   Style modeled on full-color official aeronautical handbooks
+   (FAA-H-8083-25A tradition): numbered figure captions in
+   italic blue, chapter openers with objectives, key-term
+   panels, chapter-prefixed page numbers.
+   Palette: Crystal Blue (one hue family ~215°).
+   Type: Inter (heads/labels) + Source Serif 4 (body).
+   Page: 794 x 1123 px (A4 @ 96dpi), full bleed, margin 0.
+   ============================================================ */
+
+@page { size: 794px 1123px; margin: 0; }
+
+:root {
+  /* body palette (light, Crystal Blue) */
+  --c-bg: #f5f8fc;         /* XL page background            */
+  --c-section: #edf2f9;    /* XL section / panel background */
+  --c-card: #e4ecf5;       /* L  card background            */
+  --c-stripe: #eef3fa;     /* L  table stripe               */
+  --c-header: #1a4a7a;     /* M  deep blue (table headers)  */
+  --c-border: #c0d0e2;     /* S  borders                    */
+  --c-border-soft: #d8e2ee;
+  --c-accent: #2d7ab3;     /* XS accent                     */
+  --c-text: #142840;       /* text primary                  */
+  --c-muted: #5a7a96;      /* text secondary                */
+  --c-ghost: #dfe9f4;      /* ghost numerals                */
+
+  /* cover palette (dark night-sky blue) */
+  --cov-bg: #0a1628;
+  --cov-accent: #4da8da;
+  --cov-title: #e8f0f8;
+  --cov-muted: #7a9bb8;
+  --cov-glow: #2d7ab3;
+
+  /* semantic warning (low-saturation amber, safety notes only) */
+  --warn-bg: #f8f2e7;
+  --warn-border: #b08a4a;
+  --warn-text: #6b5326;
+}
+
+html, body {
+  margin: 0; padding: 0;
+  width: 794px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.62;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+@media screen {
+  html { height: auto; display: flex; justify-content: center; background: #1c2735; }
+  body { margin: 20px auto; box-shadow: 0 0 42px rgba(0,0,0,0.35); }
+}
+
+p { margin: 0 0 12px 0; text-align: justify; hyphens: auto; }
+img, svg { max-width: 100%; height: auto; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ============================================================
+   BOOK COVER  (fixed page, dark crystal blue)
+   ============================================================ */
+.book-cover {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--cov-bg);
+  break-after: page;
+  overflow: hidden;
+}
+.cov-glow-a, .cov-glow-b { position: absolute; border-radius: 50%; }
+.cov-glow-a { width: 560px; height: 560px; left: -180px; top: -160px;
+  background: radial-gradient(circle, rgba(45,122,179,0.16) 0%, rgba(45,122,179,0) 70%); }
+.cov-glow-b { width: 640px; height: 640px; right: -220px; bottom: -200px;
+  background: radial-gradient(circle, rgba(77,168,218,0.12) 0%, rgba(77,168,218,0) 70%); }
+.cov-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.cov-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; }
+.cov-kicker { margin-top: 96px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 12px; font-weight: 300; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--cov-accent); }
+.cov-title { margin-top: 34px; max-width: 560px;
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 58px; font-weight: 700; line-height: 1.12; color: var(--cov-title); }
+.cov-sub { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 15px; font-weight: 400; color: var(--cov-accent); letter-spacing: 1.5px; }
+.cov-summary { margin-top: 44px; max-width: 500px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1.75; color: var(--cov-muted); }
+.cov-rule { width: 74px; height: 3px; background: var(--cov-accent); margin-top: 40px; }
+.cov-org { margin-top: auto; margin-bottom: 88px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 18px; font-weight: 500; color: var(--cov-title); letter-spacing: 1px; }
+.cov-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 10px; font-weight: 400; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+/* ============================================================
+   INSIDE TITLE PAGE  (fixed page, light)
+   ============================================================ */
+.inside-title {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 90px 96px;
+  display: flex; flex-direction: column;
+}
+.it-series { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.it-title { margin-top: 30px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 40px; font-weight: 700; line-height: 1.15; color: var(--c-text); }
+.it-sub { margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 14.5px;
+  color: var(--c-muted); line-height: 1.6; max-width: 520px; }
+.it-rule { width: 64px; height: 3px; background: var(--c-accent); margin: 36px 0; }
+.it-about { max-width: 560px; }
+.it-about p { font-size: 14.5px; }
+.it-meta { margin-top: auto;
+  font-family: 'Inter', sans-serif; font-size: 11px; color: var(--c-muted);
+  letter-spacing: 2px; text-transform: uppercase; }
+
+/* ============================================================
+   CONTENTS
+   ============================================================ */
+.toc-head { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800;
+  color: var(--c-header); margin: 6px 0 4px; }
+.toc-sub { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-muted);
+  margin-bottom: 22px; }
+.toc-item { display: flex; gap: 18px; align-items: flex-start;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;
+  break-inside: avoid; }
+.toc-num { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 900;
+  color: var(--c-accent); line-height: 1; min-width: 52px; }
+.toc-body h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 700;
+  color: var(--c-text); margin: 0 0 5px; }
+.toc-body p { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--c-muted);
+  margin: 0; text-align: left; line-height: 1.55; }
+
+/* ============================================================
+   CHAPTER OPENER  (fixed page)
+   ============================================================ */
+.chapter-opener {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 70px 72px;
+}
+.co-ghost { position: absolute; right: 34px; top: 8px;
+  font-family: 'Inter', sans-serif; font-size: 300px; font-weight: 900;
+  color: var(--c-ghost); line-height: 1; letter-spacing: -10px; }
+.co-side { position: absolute; left: 0; top: 70px; bottom: 70px; width: 7px;
+  background: linear-gradient(180deg, var(--c-accent), rgba(45,122,179,0.25)); }
+.co-series { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 3.5px; text-transform: uppercase; color: var(--c-muted); }
+.co-kicker { margin-top: 130px; font-family: 'Inter', sans-serif; font-size: 13px;
+  font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.co-title { margin-top: 14px; max-width: 580px;
+  font-family: 'Inter', sans-serif; font-size: 37px; font-weight: 800;
+  line-height: 1.14; color: var(--c-text); }
+.co-rule { width: 88px; height: 4px; background: var(--c-accent); margin: 26px 0 24px; }
+.co-intro { max-width: 590px; font-size: 16px; line-height: 1.7; color: var(--c-text); }
+.co-objectives { position: absolute; left: 72px; right: 72px; bottom: 96px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 12px;
+  padding: 20px 26px 16px; }
+.co-obj-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-accent); margin-bottom: 10px; }
+.co-obj-list { list-style: none; padding: 0; margin: 0;
+  columns: 2; column-gap: 30px; }
+.co-obj-list li { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; margin-bottom: 8px; padding-left: 20px; position: relative;
+  break-inside: avoid; text-align: left; }
+.co-obj-list li::before { content: ''; position: absolute; left: 0; top: 5px;
+  width: 9px; height: 9px; border-radius: 2px; background: var(--c-accent); }
+.co-topics { position: absolute; left: 72px; right: 72px; bottom: 40px;
+  font-family: 'Inter', sans-serif; font-size: 10px; color: var(--c-muted);
+  letter-spacing: 1.6px; text-transform: uppercase; text-align: center; }
+
+/* ============================================================
+   MAIN CONTENT  (flows naturally — no fixed height)
+   ============================================================ */
+.main-content { padding: 56px 64px 64px 64px; }
+
+h2.sec { font-family: 'Inter', sans-serif; font-size: 21px; font-weight: 800;
+  color: var(--c-header); line-height: 1.25;
+  margin: 26px 0 12px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--c-accent);
+  break-after: avoid; break-inside: avoid; text-align: left; }
+h2.sec .secnum { color: var(--c-accent); margin-right: 10px; }
+
+h3.sub { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 700;
+  color: var(--c-accent); margin: 20px 0 8px;
+  break-after: avoid; text-align: left; }
+
+h4.minor { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--c-text); margin: 16px 0 6px; break-after: avoid; text-align: left; }
+
+ul.flow, ol.flow { margin: 0 0 12px; padding-left: 24px; }
+ul.flow li, ol.flow li { margin-bottom: 7px; text-align: left; }
+ul.flow li::marker { color: var(--c-accent); }
+
+/* ============================================================
+   FIGURES  (block-level, never floated)
+   ============================================================ */
+.fig { display: block; width: 100%; box-sizing: border-box;
+  break-inside: avoid; margin: 16px 0;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 18px 18px 13px; }
+.fig-cap { margin-top: 10px; padding-top: 9px;
+  border-top: 1px solid var(--c-border-soft);
+  font-family: 'Inter', sans-serif; font-size: 12.5px; font-style: italic;
+  color: var(--c-header); line-height: 1.5; text-align: left; }
+.fig-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+.fig-photo { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-photo img { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-row { display: flex; flex-wrap: wrap; gap: 14px;
+  max-width: 100%; margin: 16px 0; }
+.fig-row .fig { flex: 1 1 300px; min-width: 260px; max-width: 100%; margin: 0; }
+
+/* credit line for collected photographs */
+.fig-credit { font-family: 'Inter', sans-serif; font-size: 9.5px;
+  color: var(--c-muted); margin-top: 5px; text-align: right; letter-spacing: 0.4px; }
+
+/* ============================================================
+   SVG diagram text classes (shared by all figures)
+   ============================================================ */
+.sl   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12.5px; font-weight: 500; fill: #142840; }
+.slb  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 13px; font-weight: 700; fill: #1a4a7a; }
+.sxl  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 15px; font-weight: 800; fill: #1a4a7a; }
+.sm   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 11px; font-weight: 500; fill: #5a7a96; }
+.sacc { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 700; fill: #2d7ab3; }
+.swh  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 600; fill: #ffffff; }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.tbl-wrap { break-inside: avoid; margin: 16px 0; }
+table.data { width: 100%; border-collapse: collapse; box-sizing: border-box;
+  font-family: 'Inter', sans-serif; font-size: 12.5px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 8px;
+  overflow: hidden; }
+table.data thead th { background: var(--c-header); color: #ffffff;
+  font-weight: 600; padding: 9px 12px; text-align: left; }
+table.data tbody td { padding: 8px 12px; border-bottom: 1px solid var(--c-border-soft);
+  text-align: left; vertical-align: top; }
+table.data tbody tr:nth-child(even) { background: var(--c-stripe); }
+table.data tbody tr:last-child td { border-bottom: none; }
+.tbl-cap { margin-top: 8px; font-family: 'Inter', sans-serif; font-size: 12.5px;
+  font-style: italic; color: var(--c-header); text-align: left; }
+.tbl-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+
+/* ============================================================
+   CALLOUTS
+   ============================================================ */
+.note, .safety { break-inside: avoid; border-radius: 0 10px 10px 0;
+  padding: 14px 18px 12px; margin: 14px 0; }
+.note { background: var(--c-section); border-left: 4px solid var(--c-accent); }
+.safety { background: var(--warn-bg); border-left: 4px solid var(--warn-border); }
+.note-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--c-accent);
+  margin-bottom: 6px; }
+.safety-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--warn-text);
+  margin-bottom: 6px; }
+.note p, .safety p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; }
+.note p:last-child, .safety p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   KEY TERMS / SUMMARY / REVIEW
+   ============================================================ */
+.key-terms { break-inside: avoid; background: var(--c-card);
+  border-left: 4px solid var(--c-accent); border-radius: 0 10px 10px 0;
+  padding: 16px 22px 12px; margin: 22px 0 14px; }
+.kt-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.kt-list { margin: 0; columns: 2; column-gap: 28px; }
+.kt-list dl { margin: 0; }
+.kt-list dt { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 700;
+  color: var(--c-accent); margin-top: 8px; break-inside: avoid; text-align: left; }
+.kt-list dd { margin: 1px 0 4px 0; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; text-align: left; }
+
+.summary-panel { break-inside: avoid; background: #ffffff;
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 14px; margin: 14px 0; }
+.sp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 9px; }
+.summary-panel p { font-size: 13.5px; line-height: 1.62; margin-bottom: 9px; }
+
+.review-panel { break-inside: avoid; background: var(--c-section);
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 12px; margin: 14px 0 8px; }
+.rp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.review-panel ol { margin: 0; padding-left: 22px; }
+.review-panel ol li { font-size: 13.5px; line-height: 1.55; margin-bottom: 9px;
+  text-align: left; }
+.review-panel ol li::marker { color: var(--c-accent); font-weight: 700; }
+
+/* ============================================================
+   CLOSING PAGE  (fixed page, dark)
+   ============================================================ */
+.ending { width: 794px; height: 1123px; position: relative; box-sizing: border-box;
+  background: var(--cov-bg); break-before: page; overflow: hidden; }
+.end-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.end-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; justify-content: center; }
+.end-kicker { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 300;
+  letter-spacing: 5px; text-transform: uppercase; color: var(--cov-accent); }
+.end-title { margin-top: 22px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 34px; font-weight: 700; color: var(--cov-title); line-height: 1.2; }
+.end-text { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400;
+  line-height: 1.8; color: var(--cov-muted); }
+.end-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+</style>
+</head>
+<body>
+<!-- ============ CHAPTER 1: BECOMING A PILOT ============ -->
+
+<div class="chapter-opener">
+  <div class="co-ghost">01</div>
+  <div class="co-side"></div>
+  <div class="co-series">Aviation Academy Study Manual</div>
+  <div class="co-kicker">Chapter One</div>
+  <div class="co-title">Becoming a Pilot:<br>The Training Pathway</div>
+  <div class="co-rule"></div>
+  <div class="co-intro">
+    <p style="text-align:left">Learning to fly is a journey with a well-marked trail. Before the
+    first lesson, it pays to know where the trail leads: what certificates exist, what each
+    one allows you to do, how training is organized, and how the knowledge in this manual
+    fits into the bigger picture. This chapter maps the pathway from your first briefing to
+    the day you hold a pilot certificate &mdash; and explains how to use the chapters that
+    follow to get there efficiently.</p>
+  </div>
+  <div class="co-objectives">
+    <div class="co-obj-label">In This Chapter You Will Learn</div>
+    <ul class="co-obj-list">
+      <li>How flight training is structured, and the role of ground school</li>
+      <li>The pilot certificates, ratings, and endorsements on the pathway</li>
+      <li>How a training syllabus and the lesson cycle work together</li>
+      <li>The privileges and limitations of a private pilot certificate</li>
+      <li>The currency and medical requirements that keep you legal</li>
+      <li>A study method for working through this manual chapter by chapter</li>
+    </ul>
+  </div>
+  <div class="co-topics">Flight Training &middot; Certificates &amp; Ratings &middot; The Syllabus &middot; Privileges &middot; Currency</div>
+</div>
+
+<div class="main-content">
+
+  <h2 class="sec"><span class="secnum">1&ndash;1</span>The World of Flight Training</h2>
+
+  <p>Every flight, no matter how routine, is the product of two kinds of learning that
+  happen side by side: flying skills, which you build in the airplane with an instructor,
+  and aeronautical knowledge, which you build on the ground. Flight training is designed
+  around this pairing. The practical test you will eventually take checks both halves
+  &mdash; you must fly the maneuvers to standard <em>and</em> answer oral questions on
+  weather, regulations, systems, and performance. Ground school exists to make sure the
+  knowledge half is solid long before the examiner starts asking.</p>
+
+  <p>Training in most countries follows one of two models, and it helps to know which one
+  your school uses. Under a self-paced framework (in the United States, training under
+  the civil aviation regulations for pilot schools operating under Part&nbsp;61), the
+  instructor adapts the sequence to the student, and the minimum experience requirements
+  are measured in flight hours. Under a structured school framework (Part&nbsp;141
+  approved schools), the syllabus, stage checks, and hour requirements are fixed and
+  audited, which allows slightly lower minimum hours. Both roads end at the same
+  certificate and the same practical test; neither is inherently better &mdash; the right
+  choice depends on your schedule, budget, and learning style.</p>
+
+  <p>Whatever the framework, the subjects you must master are the same, and they are the
+  subjects of this manual: how airplanes fly, how they are built, how their systems work,
+  how to compute weight and performance, how weather forms and where to read about it,
+  how the airspace system is organized, and how to make sound decisions as pilot in
+  command. Study them in that order &mdash; each chapter assumes the one before it.</p>
+
+  <div class="fig">
+    <img class="fig-photo" src="images/photo_students.jpg" alt="Flight instructor and student pilot in a training aircraft">
+    <div class="fig-credit">Photo: Flight Training Central</div>
+    <div class="fig-cap"><b>Figure 1&ndash;1.</b> Dual instruction: the instructor demonstrates,
+    coaches, and signs off each skill before you practice it solo. Most students fly with
+    an instructor for the first portion of training, then build solo skill under
+    instructor supervision.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">1&ndash;2</span>Pilot Certificates and Ratings</h2>
+
+  <p>A certificate is your license to act as pilot in command at a given level; a rating
+  adds privileges to it. You begin with a student pilot certificate, whose only purpose
+  is to let you fly solo while training &mdash; and even that requires an instructor's
+  endorsement for each supervised solo flight. The first full certificate on the pathway
+  is the private pilot certificate: it lets you carry passengers and fly for your own
+  business or pleasure, but not for compensation or hire. Beyond it, each step adds
+  capability and responsibility, as Figure&nbsp;1&ndash;2 shows.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 330" role="img" aria-label="Pilot certificate pathway">
+      <defs>
+        <marker id="f12-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <line x1="14" y1="300" x2="610" y2="64" stroke="#c0d0e2" stroke-width="2"
+            stroke-dasharray="7 6" marker-end="url(#f12-arw)"/>
+      <rect x="2"   y="252" width="98" height="46" rx="8" fill="#eef3fa" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="108" y="218" width="98" height="46" rx="8" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="214" y="184" width="98" height="46" rx="8" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="320" y="150" width="98" height="46" rx="8" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="426" y="116" width="98" height="46" rx="8" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="532" y="82"  width="98" height="46" rx="8" fill="#1a4a7a" stroke="#1a4a7a" stroke-width="1.4"/>
+      <text x="51"  y="272" text-anchor="middle" class="slb" style="fill:#1a4a7a">STUDENT</text>
+      <text x="157" y="238" text-anchor="middle" class="slb">PRIVATE</text>
+      <text x="263" y="204" text-anchor="middle" class="slb">INSTRUMENT</text>
+      <text x="369" y="170" text-anchor="middle" class="slb">COMMERCIAL</text>
+      <text x="475" y="136" text-anchor="middle" class="slb">CFI</text>
+      <text x="581" y="102" text-anchor="middle" class="slb" style="fill:#ffffff">ATP</text>
+      <text x="51"  y="308" text-anchor="middle" class="sm">first solo</text>
+      <text x="157" y="274" text-anchor="middle" class="sm">passengers</text>
+      <text x="263" y="240" text-anchor="middle" class="sm">fly in clouds</text>
+      <text x="369" y="206" text-anchor="middle" class="sm">fly for hire</text>
+      <text x="475" y="172" text-anchor="middle" class="sm">teach</text>
+      <text x="581" y="138" text-anchor="middle" class="sm">airlines</text>
+      <text x="318" y="322" text-anchor="middle" class="sm">experience + training + testing at every step</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 1&ndash;2.</b> The certificate pathway. Each step requires
+    meeting aeronautical experience minimums, passing a knowledge test where applicable,
+    and passing a practical test &mdash; a checkride &mdash; with an examiner.</div>
+  </div>
+
+  <p>The private pilot certificate is where this manual is aimed, so its requirements
+  deserve a closer look. United States regulations set the minimum age at 17 (16 for
+  glider and balloon), require the ability to read, speak, write, and understand
+  English, and set a minimum of 40 flight hours under the self-paced rules &mdash;
+  though most students finish between 60 and 75 hours. Within those hours the rules
+  demand specific dual and solo experience, summarized in Table&nbsp;1&ndash;1. A
+  knowledge test (the written exam) and a practical test with a designated pilot
+  examiner complete the certificate.</p>
+
+  <div class="tbl-wrap">
+    <table class="data">
+      <thead>
+        <tr><th style="width:34%">Requirement (self-paced rules)</th><th>Minimum experience</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Total flight time</td><td>40 hours</td></tr>
+        <tr><td>Dual instruction</td><td>20 hours, including 3 hours of night flight, one night
+        cross-country over 100 nautical miles, and 3 hours of practical-test preparation within
+        the preceding 60 days</td></tr>
+        <tr><td>Solo flight</td><td>10 hours, including 5 hours of solo cross-country, one
+        cross-country over 150 nautical miles with full-stop landings at three points, and
+        three full-stop landings to a full stop at night at an airport with an operating tower</td></tr>
+        <tr><td>Tests</td><td>Knowledge test passed; practical test (checkride) passed</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-cap"><b>Table 1&ndash;1.</b> Core aeronautical experience for the private
+    pilot certificate (airplane, self-paced training rules). Approved schools may reduce
+    some minimums.</div>
+  </div>
+
+  <p>Ratings extend a certificate rather than replacing it. The instrument rating, added
+  to a private or commercial certificate, trains you to fly by reference to instruments
+  alone &mdash; the skill that removes weather as a hard wall between you and your
+  destination. A multi-engine rating qualifies you on airplanes with more than one
+  engine. Endorsements are smaller, instructor-signed entries in your logbook that
+  unlock specific aircraft: complex airplanes (with retractable landing gear, flaps, and
+  a controllable-pitch propeller), high-performance airplanes (engines above 200
+  horsepower), tailwheel airplanes, and pressurized aircraft above 25,000 feet each
+  require one. The pattern is always the same: training, demonstration of skill, and a
+  signature in your logbook.</p>
+
+  <div class="note">
+    <div class="note-label">Note</div>
+    <p>A certificate says you meet a standard; a rating says you meet it in additional
+    conditions or equipment; an endorsement says an instructor has verified a specific
+    skill. Knowing which document gives you which privilege is itself part of the
+    aeronautical knowledge the examiner will probe.</p>
+  </div>
+
+  <h2 class="sec"><span class="secnum">1&ndash;3</span>The Syllabus and the Lesson Cycle</h2>
+
+  <p>A training syllabus is the route map of your flight training: an ordered list of
+  lessons, each with objectives, standards, and completion criteria. A typical private
+  pilot syllabus has three stages. The first stage builds the fundamentals &mdash;
+  preflight, taxiing, slow flight, takeoffs and landings &mdash; and ends with your
+  first solo. The second stage expands your reach: short and soft-field techniques,
+  night flying, and cross-country navigation, first with an instructor and then alone.
+  The third stage polishes everything to practical-test standard and ends with a mock
+  checkride. Stage checks with a senior instructor confirm readiness before you move
+  on, catching problems while they are still cheap to fix.</p>
+
+  <p>Each lesson within a stage follows the same rhythm, shown in
+  Figure&nbsp;1&ndash;3: a briefing before the flight, the flight itself, a debriefing
+  after it, and home study between lessons. The briefing sets the goals and reviews the
+  theory behind the maneuvers; the flight practices them; the debriefing compares what
+  happened against the standard; and the home study fixes the gaps the debriefing
+  exposed. Students who treat the debrief and the study phases as seriously as the
+  flight itself consistently finish sooner and test better.</p>
+
+  <div class="fig">
+    <svg viewBox="0 0 640 270" role="img" aria-label="The lesson cycle">
+      <defs>
+        <marker id="f13-arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#2d7ab3"/>
+        </marker>
+      </defs>
+      <line x1="242" y1="58" x2="356" y2="58" stroke="#2d7ab3" stroke-width="2" marker-end="url(#f13-arw)"/>
+      <line x1="452" y1="96" x2="452" y2="176" stroke="#2d7ab3" stroke-width="2" marker-end="url(#f13-arw)"/>
+      <line x1="356" y1="214" x2="242" y2="214" stroke="#2d7ab3" stroke-width="2" marker-end="url(#f13-arw)"/>
+      <line x1="156" y1="176" x2="156" y2="96" stroke="#2d7ab3" stroke-width="2" marker-end="url(#f13-arw)"/>
+      <rect x="20"  y="22" width="216" height="72" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="360" y="22" width="216" height="72" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="360" y="178" width="216" height="72" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <rect x="20"  y="178" width="216" height="72" rx="10" fill="#e4ecf5" stroke="#2d7ab3" stroke-width="1.4"/>
+      <circle cx="52" cy="50" r="13" fill="#1a4a7a"/>
+      <text x="52" y="55" text-anchor="middle" class="swh">1</text>
+      <text x="76" y="54" class="slb">BRIEFING</text>
+      <text x="36" y="82" class="sm">objectives, maneuver theory, standards</text>
+      <circle cx="392" cy="50" r="13" fill="#1a4a7a"/>
+      <text x="392" y="55" text-anchor="middle" class="swh">2</text>
+      <text x="416" y="54" class="slb">FLIGHT LESSON</text>
+      <text x="376" y="82" class="sm">demonstration, guided practice, solo</text>
+      <circle cx="392" cy="206" r="13" fill="#1a4a7a"/>
+      <text x="392" y="211" text-anchor="middle" class="swh">3</text>
+      <text x="416" y="210" class="slb">DEBRIEF</text>
+      <text x="376" y="238" class="sm">results vs. standard, grades, next goals</text>
+      <circle cx="52" cy="206" r="13" fill="#1a4a7a"/>
+      <text x="52" y="211" text-anchor="middle" class="swh">4</text>
+      <text x="76" y="210" class="slb">HOME STUDY</text>
+      <text x="36" y="238" class="sm">review, chair-flying, this manual</text>
+    </svg>
+    <div class="fig-cap"><b>Figure 1&ndash;3.</b> The lesson cycle. Every training flight is
+    bracketed by a briefing and a debriefing, with home study powering the next
+    iteration around the loop.</div>
+  </div>
+
+  <h2 class="sec"><span class="secnum">1&ndash;4</span>Privileges, Limitations, and Currency</h2>
+
+  <p>A private pilot certificate is broad but not unlimited. You may act as pilot in
+  command of an aircraft in the category and class on your certificate, carry
+  passengers, fly day or night in visual weather, and share the operating expenses with
+  your passengers &mdash; as long as you pay at least your pro-rata share and the flight
+  is not for business or compensation. Flying for hire, towing, or aerial work requires
+  a commercial certificate. Two other documents travel with the certificate: a medical
+  certificate (or an approved basic-medical qualification), which must be current, and
+  your logbook, which must show the currency required for the flight.</p>
+
+  <p>Currency rules are the heartbeat of the certificate. To carry passengers, you must
+  have made at least three takeoffs and three landings in the same category and class
+  within the preceding 90 days; to carry passengers at night, those landings must be
+  full-stop landings at night. Independently, to exercise the certificate at all you
+  must complete a flight review with an instructor every 24 calendar months &mdash; a
+  minimum of one hour of flight and one hour of ground review. None of these make you
+  current for a flight you are not proficient in; they are legal minimums, and the
+  aeronautical decision-making process in Chapter&nbsp;8 treats them as a floor, not a
+  target.</p>
+
+  <div class="safety">
+    <div class="safety-label">Safety Note</div>
+    <p>Legal currency and real proficiency are different things. A pilot who has flown
+    once in 89 days is legal to carry passengers but may be far from sharp. The old
+    training maxim applies: the requirements get you to the airport; judgment decides
+    whether the flight should launch.</p>
+  </div>
+
+  <h2 class="sec"><span class="secnum">1&ndash;5</span>How to Study This Manual</h2>
+
+  <p>Each chapter of this manual is built to be studied as one sitting, then revisited.
+  Begin with the objectives on the opening page &mdash; they tell you what the examiner
+  will consider fair game. Work through the sections in order, pausing at every figure
+  and table until you could redraw it from memory: the diagrams in this book are the
+  mental models you will use in the cockpit, and a mental model you can draw is one you
+  own. Finish with the key terms, the summary, and the review questions, and only then
+  close the chapter. If a question stumps you, the section to reread is the answer.</p>
+
+  <p>Pair the chapters with your flight training as it unfolds. Read Chapter&nbsp;2 and
+  Chapter&nbsp;3 before your first lessons on slow flight and stalls; Chapter&nbsp;4 and
+  Chapter&nbsp;5 before your aircraft systems lessons; Chapter&nbsp;6 before your
+  performance and cross-country work; Chapter&nbsp;7 and Chapter&nbsp;8 before your
+  solo cross-countries. The manual follows the syllabus's natural order on purpose.
+  Ground school is not a box to tick before flying &mdash; it is the half of your skill
+  that keeps the flying half safe.</p>
+
+  <div class="key-terms">
+    <div class="kt-label">Key Terms</div>
+    <div class="kt-list">
+      <dl>
+        <dt>Certificate</dt><dd>The pilot license defining the level at which you may act
+        as pilot in command.</dd>
+        <dt>Rating</dt><dd>An addition to a certificate granting privileges in new
+        conditions or equipment, such as instrument or multi-engine.</dd>
+        <dt>Endorsement</dt><dd>An instructor's signed logbook entry unlocking a specific
+        aircraft or operation.</dd>
+        <dt>Checkride</dt><dd>The practical test with an examiner: an oral exam plus a
+        flight to standard.</dd>
+        <dt>Syllabus</dt><dd>The ordered lesson plan of a training course, with
+        objectives and completion criteria.</dd>
+        <dt>Stage check</dt><dd>A progress evaluation with a senior instructor between
+        syllabus stages.</dd>
+        <dt>Flight review</dt><dd>Required instructor review every 24 calendar months to
+        keep the certificate exercisable.</dd>
+        <dt>90-day currency</dt><dd>Three takeoffs and landings in 90 days required to
+        carry passengers (full-stop at night).</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="summary-panel">
+    <div class="sp-label">Chapter Summary</div>
+    <p>Flight training pairs airborne skill with ground-school knowledge, and this manual
+    carries the knowledge half. The certificate pathway runs from student to private,
+    instrument, commercial, and airline transport pilot, with ratings and endorsements
+    widening privileges at each step. Training is organized into a syllabus of stages
+    executed through a briefing&ndash;flight&ndash;debrief&ndash;study cycle. A private
+    certificate permits passenger carrying without compensation, subject to a current
+    medical, 90-day landing currency, and a flight review every 24 calendar months.
+    Studying chapter by chapter &mdash; objectives, sections, figures, key terms, and
+    review questions &mdash; keeps the ground school and flight lessons reinforcing
+    each other.</p>
+  </div>
+
+  <div class="review-panel">
+    <div class="rp-label">Review Questions</div>
+    <ol>
+      <li>What two halves of learning does flight training pair together, and where is
+      each one built?</li>
+      <li>What may a private pilot do with operating expenses when carrying passengers,
+      and what is the limit on compensation?</li>
+      <li>List the experience requirements that must fall inside your 40 total hours
+      under the self-paced rules.</li>
+      <li>What is the difference between a rating and an endorsement? Give one example
+      of each.</li>
+      <li>Describe the four phases of the lesson cycle and what happens in each.</li>
+      <li>What must your logbook show to carry passengers during the day? At night?</li>
+      <li>How often is a flight review required, and what does it minimally consist
+      of?</li>
+      <li>Why does this manual recommend studying Chapter 2 and Chapter 3 before slow
+      flight and stalls lessons?</li>
+    </ol>
+  </div>
+
+</div>
+
+</body>
+</html>

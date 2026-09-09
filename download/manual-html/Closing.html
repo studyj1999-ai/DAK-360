@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aviation Academy Study Manual — Closing</title>
+<style>
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; src: url('fonts/Inter-300.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('fonts/Inter-400.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url('fonts/Inter-500.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('fonts/Inter-600.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('fonts/Inter-700.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('fonts/Inter-800.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 900; src: url('fonts/Inter-900.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 400; src: url('fonts/SourceSerif4-400i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 600; src: url('fonts/SourceSerif4-600i.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; src: url('fonts/SourceSerif4-400.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; src: url('fonts/SourceSerif4-600.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 700; src: url('fonts/SourceSerif4-700.ttf') format('truetype'); }
+
+/* ============================================================
+   AVIATION ACADEMY STUDY MANUAL — Book Design System
+   Style modeled on full-color official aeronautical handbooks
+   (FAA-H-8083-25A tradition): numbered figure captions in
+   italic blue, chapter openers with objectives, key-term
+   panels, chapter-prefixed page numbers.
+   Palette: Crystal Blue (one hue family ~215°).
+   Type: Inter (heads/labels) + Source Serif 4 (body).
+   Page: 794 x 1123 px (A4 @ 96dpi), full bleed, margin 0.
+   ============================================================ */
+
+@page { size: 794px 1123px; margin: 0; }
+
+:root {
+  /* body palette (light, Crystal Blue) */
+  --c-bg: #f5f8fc;         /* XL page background            */
+  --c-section: #edf2f9;    /* XL section / panel background */
+  --c-card: #e4ecf5;       /* L  card background            */
+  --c-stripe: #eef3fa;     /* L  table stripe               */
+  --c-header: #1a4a7a;     /* M  deep blue (table headers)  */
+  --c-border: #c0d0e2;     /* S  borders                    */
+  --c-border-soft: #d8e2ee;
+  --c-accent: #2d7ab3;     /* XS accent                     */
+  --c-text: #142840;       /* text primary                  */
+  --c-muted: #5a7a96;      /* text secondary                */
+  --c-ghost: #dfe9f4;      /* ghost numerals                */
+
+  /* cover palette (dark night-sky blue) */
+  --cov-bg: #0a1628;
+  --cov-accent: #4da8da;
+  --cov-title: #e8f0f8;
+  --cov-muted: #7a9bb8;
+  --cov-glow: #2d7ab3;
+
+  /* semantic warning (low-saturation amber, safety notes only) */
+  --warn-bg: #f8f2e7;
+  --warn-border: #b08a4a;
+  --warn-text: #6b5326;
+}
+
+html, body {
+  margin: 0; padding: 0;
+  width: 794px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.62;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+@media screen {
+  html { height: auto; display: flex; justify-content: center; background: #1c2735; }
+  body { margin: 20px auto; box-shadow: 0 0 42px rgba(0,0,0,0.35); }
+}
+
+p { margin: 0 0 12px 0; text-align: justify; hyphens: auto; }
+img, svg { max-width: 100%; height: auto; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+
+/* ============================================================
+   BOOK COVER  (fixed page, dark crystal blue)
+   ============================================================ */
+.book-cover {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--cov-bg);
+  break-after: page;
+  overflow: hidden;
+}
+.cov-glow-a, .cov-glow-b { position: absolute; border-radius: 50%; }
+.cov-glow-a { width: 560px; height: 560px; left: -180px; top: -160px;
+  background: radial-gradient(circle, rgba(45,122,179,0.16) 0%, rgba(45,122,179,0) 70%); }
+.cov-glow-b { width: 640px; height: 640px; right: -220px; bottom: -200px;
+  background: radial-gradient(circle, rgba(77,168,218,0.12) 0%, rgba(77,168,218,0) 70%); }
+.cov-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.cov-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; }
+.cov-kicker { margin-top: 96px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 12px; font-weight: 300; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--cov-accent); }
+.cov-title { margin-top: 34px; max-width: 560px;
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-size: 58px; font-weight: 700; line-height: 1.12; color: var(--cov-title); }
+.cov-sub { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 15px; font-weight: 400; color: var(--cov-accent); letter-spacing: 1.5px; }
+.cov-summary { margin-top: 44px; max-width: 500px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 14px; font-weight: 400; line-height: 1.75; color: var(--cov-muted); }
+.cov-rule { width: 74px; height: 3px; background: var(--cov-accent); margin-top: 40px; }
+.cov-org { margin-top: auto; margin-bottom: 88px;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 18px; font-weight: 500; color: var(--cov-title); letter-spacing: 1px; }
+.cov-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 10px; font-weight: 400; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+/* ============================================================
+   INSIDE TITLE PAGE  (fixed page, light)
+   ============================================================ */
+.inside-title {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 90px 96px;
+  display: flex; flex-direction: column;
+}
+.it-series { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.it-title { margin-top: 30px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 40px; font-weight: 700; line-height: 1.15; color: var(--c-text); }
+.it-sub { margin-top: 18px; font-family: 'Inter', sans-serif; font-size: 14.5px;
+  color: var(--c-muted); line-height: 1.6; max-width: 520px; }
+.it-rule { width: 64px; height: 3px; background: var(--c-accent); margin: 36px 0; }
+.it-about { max-width: 560px; }
+.it-about p { font-size: 14.5px; }
+.it-meta { margin-top: auto;
+  font-family: 'Inter', sans-serif; font-size: 11px; color: var(--c-muted);
+  letter-spacing: 2px; text-transform: uppercase; }
+
+/* ============================================================
+   CONTENTS
+   ============================================================ */
+.toc-head { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800;
+  color: var(--c-header); margin: 6px 0 4px; }
+.toc-sub { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-muted);
+  margin-bottom: 22px; }
+.toc-item { display: flex; gap: 18px; align-items: flex-start;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 16px 20px; margin-bottom: 12px;
+  break-inside: avoid; }
+.toc-num { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 900;
+  color: var(--c-accent); line-height: 1; min-width: 52px; }
+.toc-body h3 { font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 700;
+  color: var(--c-text); margin: 0 0 5px; }
+.toc-body p { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--c-muted);
+  margin: 0; text-align: left; line-height: 1.55; }
+
+/* ============================================================
+   CHAPTER OPENER  (fixed page)
+   ============================================================ */
+.chapter-opener {
+  width: 794px; height: 1123px;
+  position: relative; box-sizing: border-box;
+  background: var(--c-bg);
+  break-after: page;
+  overflow: hidden;
+  padding: 70px 72px;
+}
+.co-ghost { position: absolute; right: 34px; top: 8px;
+  font-family: 'Inter', sans-serif; font-size: 300px; font-weight: 900;
+  color: var(--c-ghost); line-height: 1; letter-spacing: -10px; }
+.co-side { position: absolute; left: 0; top: 70px; bottom: 70px; width: 7px;
+  background: linear-gradient(180deg, var(--c-accent), rgba(45,122,179,0.25)); }
+.co-series { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 3.5px; text-transform: uppercase; color: var(--c-muted); }
+.co-kicker { margin-top: 130px; font-family: 'Inter', sans-serif; font-size: 13px;
+  font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--c-accent); }
+.co-title { margin-top: 14px; max-width: 580px;
+  font-family: 'Inter', sans-serif; font-size: 37px; font-weight: 800;
+  line-height: 1.14; color: var(--c-text); }
+.co-rule { width: 88px; height: 4px; background: var(--c-accent); margin: 26px 0 24px; }
+.co-intro { max-width: 590px; font-size: 16px; line-height: 1.7; color: var(--c-text); }
+.co-objectives { position: absolute; left: 72px; right: 72px; bottom: 96px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 12px;
+  padding: 20px 26px 16px; }
+.co-obj-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-accent); margin-bottom: 10px; }
+.co-obj-list { list-style: none; padding: 0; margin: 0;
+  columns: 2; column-gap: 30px; }
+.co-obj-list li { font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; margin-bottom: 8px; padding-left: 20px; position: relative;
+  break-inside: avoid; text-align: left; }
+.co-obj-list li::before { content: ''; position: absolute; left: 0; top: 5px;
+  width: 9px; height: 9px; border-radius: 2px; background: var(--c-accent); }
+.co-topics { position: absolute; left: 72px; right: 72px; bottom: 40px;
+  font-family: 'Inter', sans-serif; font-size: 10px; color: var(--c-muted);
+  letter-spacing: 1.6px; text-transform: uppercase; text-align: center; }
+
+/* ============================================================
+   MAIN CONTENT  (flows naturally — no fixed height)
+   ============================================================ */
+.main-content { padding: 56px 64px 64px 64px; }
+
+h2.sec { font-family: 'Inter', sans-serif; font-size: 21px; font-weight: 800;
+  color: var(--c-header); line-height: 1.25;
+  margin: 26px 0 12px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--c-accent);
+  break-after: avoid; break-inside: avoid; text-align: left; }
+h2.sec .secnum { color: var(--c-accent); margin-right: 10px; }
+
+h3.sub { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 700;
+  color: var(--c-accent); margin: 20px 0 8px;
+  break-after: avoid; text-align: left; }
+
+h4.minor { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--c-text); margin: 16px 0 6px; break-after: avoid; text-align: left; }
+
+ul.flow, ol.flow { margin: 0 0 12px; padding-left: 24px; }
+ul.flow li, ol.flow li { margin-bottom: 7px; text-align: left; }
+ul.flow li::marker { color: var(--c-accent); }
+
+/* ============================================================
+   FIGURES  (block-level, never floated)
+   ============================================================ */
+.fig { display: block; width: 100%; box-sizing: border-box;
+  break-inside: avoid; margin: 16px 0;
+  background: #ffffff; border: 1px solid var(--c-border);
+  border-radius: 10px; padding: 18px 18px 13px; }
+.fig-cap { margin-top: 10px; padding-top: 9px;
+  border-top: 1px solid var(--c-border-soft);
+  font-family: 'Inter', sans-serif; font-size: 12.5px; font-style: italic;
+  color: var(--c-header); line-height: 1.5; text-align: left; }
+.fig-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+.fig-photo { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-photo img { display: block; width: 100%; border-radius: 6px;
+  max-height: 470px; object-fit: cover; }
+.fig-row { display: flex; flex-wrap: wrap; gap: 14px;
+  max-width: 100%; margin: 16px 0; }
+.fig-row .fig { flex: 1 1 300px; min-width: 260px; max-width: 100%; margin: 0; }
+
+/* credit line for collected photographs */
+.fig-credit { font-family: 'Inter', sans-serif; font-size: 9.5px;
+  color: var(--c-muted); margin-top: 5px; text-align: right; letter-spacing: 0.4px; }
+
+/* ============================================================
+   SVG diagram text classes (shared by all figures)
+   ============================================================ */
+.sl   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12.5px; font-weight: 500; fill: #142840; }
+.slb  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 13px; font-weight: 700; fill: #1a4a7a; }
+.sxl  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 15px; font-weight: 800; fill: #1a4a7a; }
+.sm   { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 11px; font-weight: 500; fill: #5a7a96; }
+.sacc { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 700; fill: #2d7ab3; }
+.swh  { font-family: 'Inter', 'Noto Sans SC', Arial, sans-serif;
+        font-size: 12px; font-weight: 600; fill: #ffffff; }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.tbl-wrap { break-inside: avoid; margin: 16px 0; }
+table.data { width: 100%; border-collapse: collapse; box-sizing: border-box;
+  font-family: 'Inter', sans-serif; font-size: 12.5px;
+  background: #ffffff; border: 1px solid var(--c-border); border-radius: 8px;
+  overflow: hidden; }
+table.data thead th { background: var(--c-header); color: #ffffff;
+  font-weight: 600; padding: 9px 12px; text-align: left; }
+table.data tbody td { padding: 8px 12px; border-bottom: 1px solid var(--c-border-soft);
+  text-align: left; vertical-align: top; }
+table.data tbody tr:nth-child(even) { background: var(--c-stripe); }
+table.data tbody tr:last-child td { border-bottom: none; }
+.tbl-cap { margin-top: 8px; font-family: 'Inter', sans-serif; font-size: 12.5px;
+  font-style: italic; color: var(--c-header); text-align: left; }
+.tbl-cap b { font-weight: 700; font-style: normal; color: var(--c-accent); }
+
+/* ============================================================
+   CALLOUTS
+   ============================================================ */
+.note, .safety { break-inside: avoid; border-radius: 0 10px 10px 0;
+  padding: 14px 18px 12px; margin: 14px 0; }
+.note { background: var(--c-section); border-left: 4px solid var(--c-accent); }
+.safety { background: var(--warn-bg); border-left: 4px solid var(--warn-border); }
+.note-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--c-accent);
+  margin-bottom: 6px; }
+.safety-label { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--warn-text);
+  margin-bottom: 6px; }
+.note p, .safety p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; }
+.note p:last-child, .safety p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   KEY TERMS / SUMMARY / REVIEW
+   ============================================================ */
+.key-terms { break-inside: avoid; background: var(--c-card);
+  border-left: 4px solid var(--c-accent); border-radius: 0 10px 10px 0;
+  padding: 16px 22px 12px; margin: 22px 0 14px; }
+.kt-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.kt-list { margin: 0; columns: 2; column-gap: 28px; }
+.kt-list dl { margin: 0; }
+.kt-list dt { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 700;
+  color: var(--c-accent); margin-top: 8px; break-inside: avoid; text-align: left; }
+.kt-list dd { margin: 1px 0 4px 0; font-size: 12.5px; color: var(--c-text);
+  line-height: 1.5; text-align: left; }
+
+.summary-panel { break-inside: avoid; background: #ffffff;
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 14px; margin: 14px 0; }
+.sp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 9px; }
+.summary-panel p { font-size: 13.5px; line-height: 1.62; margin-bottom: 9px; }
+
+.review-panel { break-inside: avoid; background: var(--c-section);
+  border: 1px solid var(--c-border); border-radius: 10px;
+  padding: 18px 22px 12px; margin: 14px 0 8px; }
+.rp-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 2.5px; text-transform: uppercase; color: var(--c-header);
+  margin-bottom: 10px; }
+.review-panel ol { margin: 0; padding-left: 22px; }
+.review-panel ol li { font-size: 13.5px; line-height: 1.55; margin-bottom: 9px;
+  text-align: left; }
+.review-panel ol li::marker { color: var(--c-accent); font-weight: 700; }
+
+/* ============================================================
+   CLOSING PAGE  (fixed page, dark)
+   ============================================================ */
+.ending { width: 794px; height: 1123px; position: relative; box-sizing: border-box;
+  background: var(--cov-bg); break-before: page; overflow: hidden; }
+.end-frame { position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--cov-accent); }
+.end-inner { position: absolute; left: 100px; right: 100px; top: 80px; bottom: 80px;
+  display: flex; flex-direction: column; justify-content: center; }
+.end-kicker { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 300;
+  letter-spacing: 5px; text-transform: uppercase; color: var(--cov-accent); }
+.end-title { margin-top: 22px; font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 34px; font-weight: 700; color: var(--cov-title); line-height: 1.2; }
+.end-text { margin-top: 26px; max-width: 480px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 400;
+  line-height: 1.8; color: var(--cov-muted); }
+.end-edition { position: absolute; bottom: 100px; left: 0;
+  font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--cov-muted); }
+
+</style>
+</head>
+<body>
+<!-- ============ CLOSING PAGE ============ -->
+
+<div class="ending">
+  <div class="end-frame"></div>
+  <div class="end-inner">
+    <div class="end-kicker">Aviation Academy &middot; Ground School Series</div>
+    <div class="end-title">Keep the Book,<br>Keep the Habit</div>
+    <div class="end-text">
+      This manual was compiled from the official body of aeronautical knowledge
+      &mdash; the training handbooks, flight manuals, regulations, and airmen
+      certification standards that govern flight training &mdash; and written as
+      original study text for the Aviation Academy ground school. Study one
+      chapter at a time, return to the figures often, and fly every lesson with
+      the objectives in mind.<br><br>
+      Chapter PDFs are provided individually for study-session use: open a
+      chapter, study it, close it &mdash; exactly as this book was designed to
+      be read.
+    </div>
+    <div class="end-edition">First Edition &middot; 2026 &middot; Aviation Academy Ground School Series</div>
+  </div>
+</div>
+
+</body>
+</html>
