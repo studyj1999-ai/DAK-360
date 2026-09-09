@@ -14,9 +14,12 @@ describe("restored Advisor and current-rate journey", () => {
     expect(advisor).toContain("buildAdvisorSchemeComparisons");
   });
 
-  it("keeps the main Booking post-office search above service selection", () => {
-    expect(booking.indexOf("Find Post Office")).toBeLessThan(booking.indexOf("BOOKING_SERVICES.map"));
-    expect(booking).toContain("Search a PIN or place before entering booking details.");
+  it("keeps the main Booking post-office search above service selection and calculates rates in-app", () => {
+    expect(booking.indexOf("Find Post Office")).toBeGreaterThan(0);
+    expect(booking.indexOf("Find Post Office")).toBeLessThan(booking.indexOf("BOOKING_SERVICES_META.map"));
+    expect(booking).toContain("Search a PIN or place before entering booking details");
+    expect(booking).toContain("quoteBooking");
+    expect(booking).toContain("the rate appears here instantly");
   });
 
   it("records the current rate window and explicit next-period start", () => {

@@ -1,140 +1,118 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ExternalLink, MapPin, Package, Route, Scale, Send, ShieldCheck, CheckCircle2, Info } from "lucide-react";
+import { ExternalLink, MapPin, Package, Scale, Send, ShieldCheck, Info, Receipt, Table2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PostOfficeLookup } from "./CitizenWorkspace";
+import {
+  quoteBooking,
+  BOOKING_SERVICES_META,
+  DESTINATION_BANDS,
+  PARCEL_SLABS,
+  SPEED_PARCEL_SLABS,
+  PARCEL_ADDL_PER_KG,
+  SPEED_PARCEL_ADDL_PER_KG,
+  type BookingServiceId,
+  type DestinationBand,
+  type ParcelSlab,
+} from "@/lib/bookingRates";
 
-const INDIA_POST_CALCULATOR_URL = "https://www.indiapost.gov.in/calculate-postage";
-const INDIA_POST_DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff";
+const DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff";
+const PARCEL_RETAIL_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/indiapostparcel";
+const SPEED_POST_URL = "https://www.indiapost.gov.in/mailproducts/premiumservices/speedpostparcel";
 
-type BookingService = "letter" | "book-post" | "parcel" | "speed-document" | "speed-parcel";
+const rupees = (n: number) =>
+  `₹${n.toLocaleString("en-IN", { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
 
-const BOOKING_SERVICES: Array<{
-  id: BookingService;
-  title: string;
-  shortTitle: string;
-  description: string;
-  icon: string;
-  color: string;
-  officialSurface: "Letter" | "Parcel" | "Letter Packet" | "Available service";
-  counterSteps: string[];
-}> = [
-  {
-    id: "letter",
-    title: "Letter",
-    shortTitle: "Letter",
-    description: "Documents and correspondence",
-    icon: "✉️",
-    color: "from-sky-500 to-blue-600",
-    officialSurface: "Letter",
-    counterSteps: [
-      "Weigh the letter — postage steps every 20 g",
-      "Sticking stamp or franking at the counter",
-      "Drop in the letter box, or register it for proof",
-    ],
-  },
-  {
-    id: "book-post",
-    title: "Book Post",
-    shortTitle: "Book Post",
-    description: "Books and printed matter",
-    icon: "📚",
-    color: "from-amber-500 to-orange-500",
-    officialSurface: "Letter Packet",
-    counterSteps: [
-      "Packet must be open for inspection at booking",
-      "Max 5 kg for book packets",
-      "Weigh — steps every 50 g after the first 50 g",
-    ],
-  },
-  {
-    id: "parcel",
-    title: "Parcel",
-    shortTitle: "Parcel",
-    description: "Domestic parcel service",
-    icon: "📦",
-    color: "from-violet-500 to-purple-600",
-    officialSurface: "Parcel",
-    counterSteps: [
-      "Pack and seal; insured parcels need declaration",
-      "Weigh and note contents on the label",
-      "Registration and insurance are extra options",
-    ],
-  },
-  {
-    id: "speed-document",
-    title: "Speed Post",
-    shortTitle: "Speed Post",
-    description: "Time-sensitive document",
-    icon: "⚡",
-    color: "from-emerald-500 to-teal-600",
-    officialSurface: "Available service",
-    counterSteps: [
-      "Time-bound delivery with tracking number",
-      "Rate depends on distance zone and weight",
-      "Keep the receipt for tracking",
-    ],
-  },
-  {
-    id: "speed-parcel",
-    title: "Speed Parcel",
-    shortTitle: "Speed Parcel",
-    description: "Time-sensitive parcel",
-    icon: "🚚",
-    color: "from-rose-500 to-red-600",
-    officialSurface: "Available service",
-    counterSteps: [
-      "Time-bound parcel with tracking",
-      "Volumetric weight may apply",
-      "Insurance available up to declared value",
-    ],
-  },
-];
-
-type VerifiedBaseQuote = { amount: number; label: string; detail: string } | null;
-
-function getVerifiedBaseQuote(service: BookingService, weight: number): VerifiedBaseQuote {
-  if (!Number.isFinite(weight) || weight <= 0) return null;
-
-  if (service === "letter") {
-    const amount = weight <= 20 ? 5 : 5 + Math.ceil((weight - 20) / 20) * 5;
-    return {
-      amount,
-      label: `₹${amount.toLocaleString("en-IN")} base postage`,
-      detail: weight <= 20 ? "Letter not exceeding 20 g" : "₹5 for the first 20 g and ₹5 for every further 20 g or fraction",
-    };
-  }
-
-  if (service === "book-post") {
-    const amount = weight <= 50 ? 4 : 4 + Math.ceil((weight - 50) / 50) * 3;
-    return {
-      amount,
-      label: `₹${amount.toLocaleString("en-IN")} base postage`,
-      detail: weight <= 50 ? "Book Post: first 50 g or fraction" : "₹4 for the first 50 g and ₹3 for every further 50 g or fraction",
-    };
-  }
-
-  return null;
+function SlabTable({
+  slabs,
+  addlPerKg,
+  activeBand,
+  activeWeight,
+}: {
+  slabs: ParcelSlab[];
+  addlPerKg: Record<DestinationBand, number>;
+  activeBand: DestinationBand | null;
+  activeWeight: number;
+}) {
+  const keyOf: Record<DestinationBand, "local" | "withinState" | "zoneMetro" | "otherStates"> = {
+    local: "local",
+    "within-state": "withinState",
+    "zone-metro": "zoneMetro",
+    "other-states": "otherStates",
+  };
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[430px] text-left text-[10px]">
+        <thead>
+          <tr className="border-b border-border text-muted-foreground">
+            <th className="py-1.5 pr-2 font-bold">Weight slab</th>
+            {DESTINATION_BANDS.map((b) => (
+              <th key={b.id} className={`py-1.5 pr-2 font-bold ${activeBand === b.id ? "text-primary" : ""}`}>
+                {b.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {slabs.map((s) => {
+            const isActive = activeWeight > 0 && activeWeight <= s.maxGrams && (!slabs.find((x) => x.maxGrams < s.maxGrams && activeWeight <= x.maxGrams));
+            return (
+              <tr key={s.maxGrams} className={`border-b border-border/50 ${isActive ? "bg-primary/5 font-bold" : ""}`}>
+                <td className="py-1.5 pr-2">{s.label}</td>
+                {DESTINATION_BANDS.map((b) => (
+                  <td key={b.id} className={`py-1.5 pr-2 ${activeBand === b.id ? "text-foreground" : "text-muted-foreground"}`}>
+                    {rupees(s[keyOf[b.id]])}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+          <tr className="text-muted-foreground">
+            <td className="py-1.5 pr-2">Each addl. 1 kg after 5 kg</td>
+            {DESTINATION_BANDS.map((b) => (
+              <td key={b.id} className="py-1.5 pr-2">
+                {rupees(addlPerKg[b.id])}
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
-const WEIGHT_CHIPS = [20, 50, 100, 250, 500, 1000];
-
 export default function BookingRateFinder() {
-  const [service, setService] = useState<BookingService>("letter");
-  const [origin, setOrigin] = useState("");
-  const [destination, setDestination] = useState("");
+  const [service, setService] = useState<BookingServiceId>("letter");
   const [weightInput, setWeightInput] = useState("");
+  const [band, setBand] = useState<DestinationBand | null>(null);
+  const [localDelivery, setLocalDelivery] = useState(true);
+  const [withPod, setWithPod] = useState(false);
   const [showOfficeLookup, setShowOfficeLookup] = useState(false);
+  const [showTable, setShowTable] = useState(false);
 
-  const activeService = BOOKING_SERVICES.find((item) => item.id === service)!;
+  const activeService = BOOKING_SERVICES_META.find((item) => item.id === service)!;
   const weight = Number(weightInput);
-  const baseQuote = useMemo(() => getVerifiedBaseQuote(service, weight), [service, weight]);
-  const canCheck = origin.trim().length > 0 && destination.trim().length > 0 && Number.isFinite(weight) && weight > 0;
+
+  const quote = useMemo(
+    () =>
+      quoteBooking({
+        service,
+        weightGrams: weight,
+        band: band ?? undefined,
+        localDelivery,
+        withPod,
+      }),
+    [service, weight, band, localDelivery, withPod]
+  );
+
+  const needsBand = activeService.needsBand;
+  const ready = weight > 0 && (!needsBand || band !== null);
+  const parcelTable = service === "parcel" ? { slabs: PARCEL_SLABS, addl: PARCEL_ADDL_PER_KG } : service === "speed-parcel" ? { slabs: SPEED_PARCEL_SLABS, addl: SPEED_PARCEL_ADDL_PER_KG } : null;
 
   return (
     <div className="min-w-0 max-w-full space-y-3 overflow-x-hidden">
@@ -146,10 +124,11 @@ export default function BookingRateFinder() {
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <h2 className="text-sm font-black">Postal Articles &amp; Booking</h2>
-              <Badge variant="outline" className="h-5 px-1.5 text-[8px]">OFFICIAL CHECK</Badge>
+              <Badge variant="outline" className="h-5 px-1.5 text-[8px]">CALCULATED IN-APP</Badge>
             </div>
             <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-              Pick an article, enter the weight, and get the verified base rate plus what to do at the counter.
+              Pick an article, enter the weight and destination band — the verified current tariff is
+              calculated here in the app, with the full breakdown shown.
             </p>
           </div>
         </div>
@@ -174,8 +153,8 @@ export default function BookingRateFinder() {
       </Card>
 
       {/* service picker */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-        {BOOKING_SERVICES.map((item) => (
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {BOOKING_SERVICES_META.map((item) => (
           <button key={item.id} type="button" onClick={() => setService(item.id)} className="text-left">
             <Card className={`h-full p-2.5 transition-all ${service === item.id ? "ring-2 ring-primary/40 border-primary/40" : "dak-card-hover"}`}>
               <div className={`mb-1 grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br text-base text-white ${item.color}`}>{item.icon}</div>
@@ -186,30 +165,30 @@ export default function BookingRateFinder() {
         ))}
       </div>
 
-      {/* rate check */}
+      {/* rate calculator — computes in the app, live */}
       <Card className="p-3">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold">{activeService.title} rate check</h3>
-            <p className="text-[10px] text-muted-foreground">India Post calculator category: {activeService.officialSurface}</p>
+            <h3 className="text-sm font-bold">{activeService.title} rate calculator</h3>
+            <p className="text-[10px] text-muted-foreground">The amount updates as you type — no external page needed.</p>
           </div>
           <Badge variant="outline" className="shrink-0 text-[9px]">{activeService.icon} Selected</Badge>
         </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-3">
-          <div>
-            <Label className="text-[11px]"><MapPin className="mr-1 inline h-3 w-3" />Origin PIN or place</Label>
-            <Input value={origin} onChange={(event) => setOrigin(event.target.value)} placeholder="e.g., 110001 or New Delhi" className="mt-1 h-9 text-xs" />
-          </div>
-          <div>
-            <Label className="text-[11px]"><Route className="mr-1 inline h-3 w-3" />Destination PIN or place</Label>
-            <Input value={destination} onChange={(event) => setDestination(event.target.value)} placeholder="e.g., 400001 or Mumbai" className="mt-1 h-9 text-xs" />
-          </div>
+        <div className="grid gap-2.5 sm:grid-cols-2">
           <div>
             <Label className="text-[11px]"><Scale className="mr-1 inline h-3 w-3" />Weight (grams)</Label>
-            <Input type="number" inputMode="numeric" min="1" value={weightInput} onChange={(event) => setWeightInput(event.target.value.replace(/[^0-9.]/g, ""))} placeholder="Enter weight" className="mt-1 h-9 text-xs" />
+            <Input
+              type="number"
+              inputMode="numeric"
+              min="1"
+              value={weightInput}
+              onChange={(event) => setWeightInput(event.target.value.replace(/[^0-9.]/g, ""))}
+              placeholder="Enter weight"
+              className="mt-1 h-9 text-xs"
+            />
             <div className="mt-1.5 flex flex-wrap gap-1">
-              {WEIGHT_CHIPS.map((chip) => (
+              {activeService.weightChips.map((chip) => (
                 <button
                   key={chip}
                   type="button"
@@ -225,27 +204,152 @@ export default function BookingRateFinder() {
               ))}
             </div>
           </div>
+
+          {/* destination selector */}
+          {needsBand ? (
+            <div>
+              <Label className="text-[11px]"><MapPin className="mr-1 inline h-3 w-3" />Destination band</Label>
+              <div className="mt-1 grid grid-cols-2 gap-1.5">
+                {DESTINATION_BANDS.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setBand(b.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
+                      band === b.id
+                        ? "border-primary bg-primary/10"
+                        : "border-border bg-card hover:border-primary/40"
+                    }`}
+                  >
+                    <div className={`text-[11px] font-bold leading-tight ${band === b.id ? "text-primary" : ""}`}>{b.label}</div>
+                    <div className="text-[9px] leading-3 text-muted-foreground">{b.hint}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : service === "speed-document" ? (
+            <div>
+              <Label className="text-[11px]"><MapPin className="mr-1 inline h-3 w-3" />Delivery distance</Label>
+              <div className="mt-1 grid grid-cols-2 gap-1.5">
+                {[
+                  { id: true, label: "Local", hint: "Within the same city" },
+                  { id: false, label: "Across India", hint: "Any destination nationwide" },
+                ].map((opt) => (
+                  <button
+                    key={String(opt.id)}
+                    type="button"
+                    onClick={() => setLocalDelivery(opt.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
+                      localDelivery === opt.id
+                        ? "border-primary bg-primary/10"
+                        : "border-border bg-card hover:border-primary/40"
+                    }`}
+                  >
+                    <div className={`text-[11px] font-bold leading-tight ${localDelivery === opt.id ? "text-primary" : ""}`}>{opt.label}</div>
+                    <div className="text-[9px] leading-3 text-muted-foreground">{opt.hint}</div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
 
-        <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-center">
-          <div className="rounded-lg border border-border bg-muted/30 p-2.5">
-            {baseQuote ? (
-              <><p className="text-sm font-black text-primary">{baseQuote.label}</p><p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">{baseQuote.detail}. This is the verified domestic base tariff; applicable value-added services, registration or other conditions can change the final charge.</p></>
-            ) : service === "speed-document" && weight > 0 && weight <= 50 ? (
-              <><p className="text-sm font-black text-primary">Speed Post up to 50 g: ₹19 local / ₹47 nationwide</p><p className="mt-0.5 text-[10px] leading-4 text-muted-foreground">GST is extra as applicable. The final service result depends on origin, destination, weight and selected options, so verify it on India Post&apos;s official calculator.</p></>
-            ) : (
-              <p className="text-[10px] leading-4 text-muted-foreground">Enter the article weight. For parcel and speed services, DAK 360 does not guess a tariff zone or a final amount from PIN/place data.</p>
+        {/* Proof of Delivery — speed parcel only */}
+        {service === "speed-parcel" && (
+          <label className="mt-2.5 flex cursor-pointer items-start gap-2 rounded-lg border border-border bg-muted/30 p-2.5">
+            <input
+              type="checkbox"
+              checked={withPod}
+              onChange={(event) => setWithPod(event.target.checked)}
+              className="mt-0.5 h-3.5 w-3.5 accent-primary"
+            />
+            <span className="text-[11px] leading-4">
+              <span className="font-bold">Add Proof of Delivery (₹10 per article)</span>
+              <span className="block text-[10px] text-muted-foreground">Signed delivery confirmation, charged in addition to Speed Post charges.</span>
+            </span>
+          </label>
+        )}
+
+        {/* ── the result ── */}
+        <div className="mt-3 rounded-xl border border-primary/25 bg-primary/[0.04] p-3">
+          {!ready ? (
+            <p className="text-[10px] leading-4 text-muted-foreground">
+              Enter the article weight{needsBand ? " and choose the destination band" : ""} — the rate appears here instantly.
+            </p>
+          ) : quote && quote.baseAmount > 0 ? (
+            <div className="space-y-2">
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    {quote.slabLabel}
+                  </div>
+                  <div className="text-2xl font-black text-primary leading-tight">{rupees(quote.baseAmount)}</div>
+                  <div className="text-[10px] text-muted-foreground">verified tariff</div>
+                </div>
+                {quote.totalWithGst !== null && (
+                  <div className="text-right">
+                    <div className="text-[10px] text-muted-foreground">
+                      + GST 18% {quote.podFee ? "+ POD ₹10 " : ""}= <span className="text-sm font-black text-foreground">{rupees(quote.totalWithGst)}</span>
+                    </div>
+                    <div className="text-[9px] text-muted-foreground">indicative payable</div>
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-lg border border-border bg-card p-2 text-[10px] leading-4">
+                <p className="flex items-start gap-1.5">
+                  <Receipt className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+                  <span>{quote.methodNote}</span>
+                </p>
+                <p className="mt-1 flex items-start gap-1.5">
+                  <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                  <span>{quote.effectiveNote}</span>
+                </p>
+                {quote.warnings.map((w) => (
+                  <p key={w} className="mt-1 flex items-start gap-1.5 text-amber-700 dark:text-amber-300">
+                    <Info className="mt-0.5 h-3 w-3 shrink-0" />
+                    <span>{w}</span>
+                  </p>
+                ))}
+              </div>
+            </div>
+          ) : quote ? (
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-bold">This weight is outside the listed {activeService.title.toLowerCase()} range</p>
+              {quote.warnings.map((w) => (
+                <p key={w} className="flex items-start gap-1.5 text-[10px] leading-4 text-amber-700 dark:text-amber-300">
+                  <Info className="mt-0.5 h-3 w-3 shrink-0" />
+                  <span>{w}</span>
+                </p>
+              ))}
+              <p className="text-[10px] leading-4 text-muted-foreground">{quote.methodNote}</p>
+            </div>
+          ) : (
+            <p className="text-[10px] leading-4 text-muted-foreground">Enter a valid weight to see the rate.</p>
+          )}
+        </div>
+
+        {/* full tariff table for the parcel family */}
+        {parcelTable && (
+          <div className="mt-2">
+            <button
+              type="button"
+              onClick={() => setShowTable((open) => !open)}
+              className="flex items-center gap-1.5 text-[10px] font-bold text-primary hover:underline"
+            >
+              <Table2 className="h-3.5 w-3.5" />
+              {showTable ? "Hide" : "View"} the full {activeService.title} tariff table (effective 1 Aug 2026)
+            </button>
+            {showTable && (
+              <div className="mt-1.5 rounded-lg border border-border bg-card p-2">
+                <SlabTable slabs={parcelTable.slabs} addlPerKg={parcelTable.addl} activeBand={band} activeWeight={weight} />
+                <p className="mt-1.5 text-[9px] leading-3 text-muted-foreground">
+                  GST is stated as applicable over these rates; value-added services are charged separately. Source: S.O. 4241(E), Gazette dated 31.07.2026.
+                </p>
+              </div>
             )}
           </div>
-          <Button type="button" className="h-10 text-xs" disabled={!canCheck} onClick={() => window.open(INDIA_POST_CALCULATOR_URL, "_blank", "noopener,noreferrer")}>
-            Check official current rate <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
-          </Button>
-        </div>
-
-        <div className="mt-2 flex items-start gap-1.5 text-[10px] leading-4 text-muted-foreground">
-          <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
-          <span>Use the same origin, destination and weight in the official calculator. India Post&apos;s current calculator determines available services; DAK 360 does not infer postal distance or use its legacy 2020 tariff tables as a current quote.</span>
-        </div>
+        )}
       </Card>
 
       {/* what to do at the counter */}
@@ -261,10 +365,15 @@ export default function BookingRateFinder() {
             </div>
           ))}
         </div>
-        <a href={INDIA_POST_DOMESTIC_TARIFF_URL} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-primary hover:underline">
-          View India Post domestic tariff source <ExternalLink className="h-3 w-3" />
-        </a>
       </Card>
+
+      {/* reference sources — secondary, not the action */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[10px] text-muted-foreground">
+        <span className="font-bold">Reference sources:</span>
+        <a href={DOMESTIC_TARIFF_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">Domestic Tariff <ExternalLink className="h-2.5 w-2.5" /></a>
+        <a href={PARCEL_RETAIL_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">India Post Parcel <ExternalLink className="h-2.5 w-2.5" /></a>
+        <a href={SPEED_POST_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">Speed Post <ExternalLink className="h-2.5 w-2.5" /></a>
+      </div>
     </div>
   );
 }

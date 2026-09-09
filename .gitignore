@@ -55,3 +55,4 @@ tool-results/
 skills/
 scripts/
 .python-version
+tsconfig.tsbuildinfo

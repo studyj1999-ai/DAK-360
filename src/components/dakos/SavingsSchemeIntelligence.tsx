@@ -176,9 +176,10 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators }: Props) 
                     href={selectedRate?.sourceUrl ?? "https://www.indiapost.gov.in/banking-services/savings"}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs font-medium hover:bg-accent"
+                    title="Reference only — the facts above are already calculated in-app"
+                    className="inline-flex h-8 items-center rounded-md border border-dashed border-input bg-transparent px-3 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent"
                   >
-                    Official scheme page <ExternalLink className="ml-1.5 h-3 w-3" />
+                    Reference: official scheme page <ExternalLink className="ml-1.5 h-3 w-3" />
                   </a>
                 </div>
               </div>

@@ -28,7 +28,14 @@ export type BusinessFeatureId =
   | "financial"
   | "claims";
 
-type SectionId = string;
+type SectionId =
+  | "dashboard"
+  | "academy"
+  | "business"
+  | "citizen"
+  | "calculators"
+  | "assistant"
+  | "settings";
 
 interface Props {
   role: UserRole;
@@ -96,7 +103,13 @@ const BUSINESS_FEATURES: Array<{
   },
 ];
 
-const WORKSPACES = [
+const WORKSPACES: Array<{
+  id: SectionId;
+  label: string;
+  desc: string;
+  icon: typeof GraduationCap;
+  gradient: string;
+}> = [
   {
     id: "academy",
     label: "Academy",
