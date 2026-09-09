@@ -19,7 +19,7 @@ import {
   Target,
   Timer,
 } from "lucide-react";
-import { academyApi, type AcademyExam, type AcademyPaper, type AcademyTopic, type TopicDetail } from "@/lib/academy";
+import { academyApi, type AcademyExam, type AcademyPaper, type AcademyTopic, type TopicDetail, type AcademyQuestion } from "@/lib/academy";
 import { AcademyBookIndex } from "@/components/dakos/AcademyBookIndex";
 import { AcademySyllabusSheet } from "@/components/dakos/AcademySyllabusSheet";
 import { AcademyTextbookReader } from "@/components/dakos/AcademyTextbookReader";
@@ -113,7 +113,7 @@ export default function AcademyWorkspace() {
     {view === "materials" && <MaterialPapers papers={activePapers} onSelect={loadTopics} />}
     {view === "books" && paper && <AcademyBookIndex paper={paper} topics={topics} onSelect={openTopic} />}
     {view === "topic" && topicDetail && <AcademyTextbookReader detail={topicDetail} />}
-    {view === "questions" && <QuestionsIntro />}
+    {view === "questions" && <QuestionsView />}
     {loading && <div className="fixed inset-0 z-50 grid place-items-center bg-background/55 backdrop-blur-sm"><div className="rounded-2xl border bg-card px-5 py-3 text-sm font-semibold shadow-xl">Loading source-backed Academy content…</div></div>}
   </section>;
 }
@@ -142,4 +142,103 @@ function MaterialPapers({ papers, onSelect }: { papers: AcademyPaper[]; onSelect
 function TopicList({ paper, topics, onSelect }: { paper: AcademyPaper; topics: AcademyTopic[]; onSelect: (topic: AcademyTopic) => void }) { return <><div className="rounded-3xl border bg-card p-5 sm:p-6"><p className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{paper.code.replace("_", " ")} · {topics.length} syllabus topics</p><h1 className="mt-1 text-2xl font-black">{paper.title.replace(/^Paper (I|II) — /, "")}</h1><p className="mt-2 text-sm leading-6 text-muted-foreground">Open one topic at a time. Each topic retains its manual, clause or rule, and source-page mapping.</p></div><div className="grid gap-3">{topics.map((topic, index) => <button key={topic.id} onClick={() => onSelect(topic)} className="group flex items-center gap-4 rounded-2xl border bg-card p-4 text-left transition hover:border-primary/40 hover:shadow-md"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-sm font-black text-primary">{index + 1}</div><div className="min-w-0 flex-1"><p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">{topic.sectionLabel}</p><h2 className="mt-0.5 font-bold">{topic.title}</h2><p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{topic.syllabusText}</p></div><div className="hidden max-w-52 text-right text-[11px] text-muted-foreground sm:block"><div className="font-semibold text-foreground">{topic.sourceLabel}</div><div>{topic.sourceSection}</div></div><ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" /></button>)}</div></>;
 }
 
-function QuestionsIntro() { return <div className="rounded-[2rem] border bg-card p-6 shadow-sm sm:p-8"><div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md"><NotebookPen className="h-5 w-5" /></div><h1 className="mt-5 text-2xl font-black">Verified PYQs</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{academyWorkspacePyqDescription}</p><div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-sm font-semibold text-muted-foreground"><CalendarClock className="h-4 w-4" /> A PYQ is shown only after its actual source is verified.</div></div>; }
+function QuestionsView() {
+  const [questions, setQuestions] = useState<AcademyQuestion[] | null>(null);
+  const [topicTitles, setTopicTitles] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [qs, topics] = await Promise.all([
+          academyApi.listQuestions(),
+          academyApi.listTopics().catch(() => [] as AcademyTopic[]),
+        ]);
+        if (cancelled) return;
+        const titles: Record<string, string> = {};
+        for (const t of topics) titles[t.id] = t.title;
+        setTopicTitles(titles);
+        setQuestions(qs);
+      } catch (cause) {
+        if (!cancelled) setError(cause instanceof Error ? cause.message : "Unable to load the question bank.");
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  const pyqCount = questions?.filter((q) => q.questionKind === "verified_pyq").length ?? 0;
+  const practiceCount = questions?.filter((q) => q.questionKind !== "verified_pyq").length ?? 0;
+  const grouped = useMemo(() => {
+    if (!questions) return [];
+    const map = new Map<string, AcademyQuestion[]>();
+    for (const q of questions) {
+      const list = map.get(q.topicId) ?? [];
+      list.push(q);
+      map.set(q.topicId, list);
+    }
+    return Array.from(map.entries());
+  }, [questions]);
+
+  if (error) {
+    return <div className="rounded-[2rem] border border-red-500/30 bg-red-500/10 p-6 text-sm text-red-900 dark:text-red-100"><strong>Question bank is unavailable.</strong><p className="mt-1 opacity-85">{error}</p></div>;
+  }
+
+  return <div className="space-y-4">
+    <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-6 text-white shadow-xl sm:p-8">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em]"><NotebookPen className="h-3.5 w-3.5" /> Question bank</div>
+          <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Source-referenced questions</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-emerald-50/85">Each question states its kind and source reference. Practice questions are generated from the official manual text — a question is labelled a PYQ only when its actual exam source is verified.</p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:w-64">
+          <Stat label="Questions" value={questions ? questions.length : "…"} icon={NotebookPen} />
+          <Stat label="Topics" value={grouped.length || "…"} icon={Target} />
+        </div>
+      </div>
+    </div>
+
+    {questions === null && <div className="rounded-2xl border bg-card p-5 text-sm text-muted-foreground">Loading questions from the study backend…</div>}
+
+    {questions !== null && questions.length === 0 && (
+      <div className="rounded-[2rem] border bg-card p-6 shadow-sm sm:p-8">
+        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md"><NotebookPen className="h-5 w-5" /></div>
+        <h1 className="mt-5 text-2xl font-black">Verified PYQs</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{academyWorkspacePyqDescription}</p>
+        <div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-dashed px-4 py-3 text-sm font-semibold text-muted-foreground"><CalendarClock className="h-4 w-4" /> A PYQ is shown only after its actual source is verified.</div>
+      </div>
+    )}
+
+    {(pyqCount === 0 && practiceCount > 0) && (
+      <div className="rounded-2xl border border-dashed bg-muted/40 p-4 text-sm text-muted-foreground">No verified PYQ is published yet. The {practiceCount} question{practiceCount > 1 ? "s" : ""} below are practice questions generated from official source text — each one shows its source reference.</div>
+    )}
+
+    {grouped.map(([topicId, list]) => (
+      <div key={topicId} className="space-y-2">
+        <div className="flex items-center gap-2 px-1">
+          <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.12em] text-emerald-700 dark:text-emerald-300">{list.length} question{list.length > 1 ? "s" : ""}</span>
+          <h2 className="text-sm font-bold">{topicTitles[topicId] || topicId}</h2>
+        </div>
+        {list.map((q) => {
+          const open = !!revealed[q.id];
+          const isPyq = q.questionKind === "verified_pyq";
+          return <div key={q.id} className="rounded-2xl border bg-card p-4 shadow-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${isPyq ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/15 text-amber-700 dark:text-amber-300"}`}>{isPyq ? "Verified PYQ" : "Practice"}</span>
+              {q.verificationStatus === "verified" && <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Source verified</span>}
+            </div>
+            <p className="mt-2.5 text-sm font-semibold leading-6">{q.questionText}</p>
+            {q.sourceReference && <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Source · {q.sourceReference}</p>}
+            <button onClick={() => setRevealed((r) => ({ ...r, [q.id]: !r[q.id] }))} className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition hover:bg-muted">{open ? <><CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Hide answer</> : <>Reveal answer <ChevronRight className="h-3.5 w-3.5" /></>}</button>
+            {open && <div className="mt-3 space-y-2 rounded-xl bg-muted/40 p-3">
+              {q.correctAnswer && <div><div className="text-[9px] font-black uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">Answer</div><p className="mt-0.5 text-sm font-semibold leading-5">{q.correctAnswer}</p></div>}
+              {q.explanation && <div><div className="text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">Explanation</div><p className="mt-0.5 text-sm leading-5 text-muted-foreground">{q.explanation}</p></div>}
+            </div>}
+          </div>;
+        })}
+      </div>
+    ))}
+  </div>;
+}

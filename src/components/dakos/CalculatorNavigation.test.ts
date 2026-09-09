@@ -21,7 +21,7 @@ describe("Calculator navigation", () => {
     const business = readFileSync(new URL("./BusinessWorkspace.tsx", import.meta.url), "utf8");
 
     expect(page).toContain('{ id: "calculators", label: "Calculators", icon: Calculator');
-    expect(page).toContain('{activeSection === "calculators" && <CalculatorsHub />}');
+    expect(page).toContain('{activeSection === "calculators" && <CalculatorsHub onNavigate');
     expect(dashboard).toContain("Open postal calculators");
     expect(dashboard).toContain('onNavigate("calculators")');
     expect(dashboard).not.toContain('{ label: "Calculators", description: "Maturity & premium calculators"');

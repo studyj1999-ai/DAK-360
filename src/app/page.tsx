@@ -99,8 +99,8 @@ export default function Home() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
-	  const [searchOpen, setSearchOpen] = useState(false);
-	  const [businessInitialFeature, setBusinessInitialFeature] = useState<"articles" | undefined>();
+          const [searchOpen, setSearchOpen] = useState(false);
+          const [businessInitialFeature, setBusinessInitialFeature] = useState<"articles" | undefined>();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -108,6 +108,16 @@ export default function Home() {
       setRole(loadRole());
       setHydrated(true);
     });
+  }, []);
+
+  // Live role switching — Settings → Workspace Role dispatches this event
+  useEffect(() => {
+    const onRoleChange = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail) setRole(detail as UserRole);
+    };
+    window.addEventListener("dakos-role-change", onRoleChange as EventListener);
+    return () => window.removeEventListener("dakos-role-change", onRoleChange as EventListener);
   }, []);
 
   // Global search keyboard shortcut (Ctrl+K / Cmd+K)
@@ -336,15 +346,15 @@ export default function Home() {
                 />
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
-		              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
-	              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => { setBusinessInitialFeature("articles"); navigateTo("business"); }} />}
+                              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
+                      {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => { setBusinessInitialFeature("articles"); navigateTo("business"); }} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
               {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
               {activeSection === "analytics" && <AnalyticsEngine role={role} />}
-              {activeSection === "calculators" && <CalculatorsHub />}
-				  {activeSection === "products" && <SavingsSchemeIntelligence onOpenCalculators={() => navigateTo("calculators")} />}
+              {activeSection === "calculators" && <CalculatorsHub onNavigate={(s) => navigateTo(s as SectionId)} />}
+                                  {activeSection === "products" && <SavingsSchemeIntelligence onOpenCalculators={() => navigateTo("calculators")} />}
               {activeSection === "financial" && <FinancialIntelligence />}
               {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
               {activeSection === "claims" && <ClaimIntelligence />}

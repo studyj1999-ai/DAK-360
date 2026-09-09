@@ -32,7 +32,18 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-type SettingsTab = "about" | "developer_info" | "tech" | "credits" | "admin";
+type SettingsTab = "about" | "role" | "developer_info" | "tech" | "credits" | "admin";
+
+type UserRole = "ASPIRANT" | "EMPLOYEE" | "TRAINER" | "ADMINISTRATOR" | "KNOWLEDGE_MANAGER" | "SUPER_ADMIN";
+
+const ROLE_META: Record<UserRole, { label: string; desc: string }> = {
+  ASPIRANT: { label: "Aspirant", desc: "Exam candidate — MTS, Postman, Mail Guard study path" },
+  EMPLOYEE: { label: "Employee", desc: "Working postal staff — PA, Postman, Mail Guard, IPO" },
+  TRAINER: { label: "Trainer", desc: "Content creator — faculty and assessor" },
+  ADMINISTRATOR: { label: "Administrator", desc: "Governance console access" },
+  KNOWLEDGE_MANAGER: { label: "Knowledge Manager", desc: "Source review and knowledge governance" },
+  SUPER_ADMIN: { label: "Super Admin", desc: "Full platform governance" },
+};
 
 interface SettingsProps {
   onNavigate?: (s: any) => void;
@@ -44,6 +55,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
 
   const tabs = [
     { id: "about" as SettingsTab, label: "About DAK 360", icon: Info },
+    { id: "role" as SettingsTab, label: "Workspace Role", icon: User },
     { id: "developer_info" as SettingsTab, label: "Developer", icon: User },
     { id: "tech" as SettingsTab, label: "Tech Stack", icon: Code },
     { id: "credits" as SettingsTab, label: "Credits & License", icon: Shield },
@@ -97,12 +109,81 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
           exit={{ opacity: 0, y: -6 }}
         >
           {activeTab === "about" && <AboutTab />}
+          {activeTab === "role" && <RoleTab />}
           {activeTab === "developer_info" && <DeveloperTab copied={copied} setCopied={setCopied} />}
           {activeTab === "tech" && <TechTab />}
           {activeTab === "credits" && <CreditsTab />}
           {activeTab === "admin" && <AdminTab onNavigate={onNavigate} />}
         </motion.div>
       </AnimatePresence>
+    </div>
+  );
+}
+
+// ============================================================================
+// ROLE TAB — switch the workspace role (persisted, takes effect immediately)
+// ============================================================================
+
+function RoleTab() {
+  const [role, setRole] = useState<UserRole>(() => {
+    if (typeof window === "undefined") return "ASPIRANT";
+    try {
+      const saved = localStorage.getItem("dakos-role") as UserRole | null;
+      return saved && ROLE_META[saved] ? saved : "ASPIRANT";
+    } catch {
+      return "ASPIRANT";
+    }
+  });
+
+  const applyRole = (next: UserRole) => {
+    setRole(next);
+    try {
+      localStorage.setItem("dakos-role", next);
+      // Notify the app shell so the sidebar and workspaces update without a reload.
+      window.dispatchEvent(new CustomEvent("dakos-role-change", { detail: next }));
+    } catch { /* storage unavailable */ }
+  };
+
+  return (
+    <div className="space-y-4">
+      <Card className="p-5">
+        <h3 className="font-bold text-sm flex items-center gap-2 mb-1">
+          <User className="h-4 w-4 text-primary" /> Workspace Role
+        </h3>
+        <p className="text-xs text-muted-foreground mb-4">
+          Choose how you use DAK 360. The role is saved on this device and applied immediately — every workspace stays available, and administrative areas still require their own login.
+        </p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {(Object.keys(ROLE_META) as UserRole[]).map((r) => {
+            const meta = ROLE_META[r];
+            const active = role === r;
+            return (
+              <button
+                key={r}
+                onClick={() => applyRole(r)}
+                className={`text-left p-3 rounded-lg border transition-all ${
+                  active
+                    ? "border-primary bg-primary/10 shadow-sm"
+                    : "border-border bg-card hover:border-primary/40 hover:bg-muted/40"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <div className={`h-2 w-2 rounded-full ${active ? "bg-primary" : "bg-muted-foreground/40"}`} />
+                  <span className="text-sm font-bold">{meta.label}</span>
+                  {active && <Badge variant="outline" className="ml-auto text-[9px] py-0 text-primary border-primary/40">Active</Badge>}
+                </div>
+                <p className="mt-1.5 text-xs text-muted-foreground leading-4">{meta.desc}</p>
+              </button>
+            );
+          })}
+        </div>
+      </Card>
+      <Card className="p-3 bg-muted/30">
+        <div className="flex items-start gap-2 text-xs text-muted-foreground">
+          <CheckCheck className="h-3.5 w-3.5 text-primary flex-shrink-0 mt-0.5" />
+          <p>Current role: <strong className="text-foreground">{ROLE_META[role].label}</strong>. Switching a role changes emphasis across the dashboard — it does not unlock administrative consoles, which require 2FA login.</p>
+        </div>
+      </Card>
     </div>
   );
 }
@@ -152,11 +233,11 @@ function AboutTab() {
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
           {[
-            { label: "Neural Knowledge Brain", desc: "In-memory compiled Go knowledge store with 7 API endpoints" },
+            { label: "Neural Knowledge Brain", desc: "In-memory compiled Go knowledge store with 12 Academy endpoints" },
             { label: "DAK AI response path", desc: "Primary assistant → model router → source-backed continuity" },
             { label: "RAG Pipeline", desc: "PostgreSQL ILIKE → External APIs → Live Web Search → AI synthesis" },
-            { label: "Exam Intelligence", desc: "AI-scored PYQs with 4-dimensional scoring + source traceability" },
-            { label: "Learning Platform", desc: "Study materials, AI tutor, mock tests, flashcards" },
+            { label: "Question Bank", desc: "Source-referenced questions; PYQ labelling only after verification" },
+            { label: "Learning Platform", desc: "Study materials and source readers; mock tests disabled pending verified sources" },
             { label: "Products Intelligence", desc: "12 savings products with live interest rates + calculators" },
             { label: "Advisory System", desc: "Customer profiling + AI scheme recommendation" },
             { label: "2FA Admin Auth", desc: "Password → OTP (Gmail SMTP + MSG91 SMS) → JWT" },
@@ -196,11 +277,11 @@ function AboutTab() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
             { label: "React Components", value: "45+", icon: Sparkles },
-            { label: "Go API Endpoints", value: "24", icon: Code },
+            { label: "Go API Endpoints", value: "29", icon: Code },
             { label: "PostgreSQL Tables", value: "6", icon: Database },
             { label: "Postal Products", value: "12", icon: BookOpen },
             { label: "User Roles", value: "6", icon: User },
-            { label: "Next.js API Routes", value: "18", icon: Activity },
+            { label: "Next.js API Routes", value: "13", icon: Activity },
             { label: "Knowledge Chapters", value: "6+", icon: Shield },
             { label: "Free APIs Integrated", value: "6", icon: Calendar },
           ].map((s) => {
@@ -357,8 +438,6 @@ function TechTab() {
         { name: "Tailwind CSS 4", note: "oklch color system, custom India Post theme" },
         { name: "shadcn/ui (44)", note: "new-york style, Radix UI primitives" },
         { name: "Framer Motion 12", note: "AnimatePresence, page transitions" },
-        { name: "React Query 5", note: "Server state & async data management" },
-        { name: "Zustand 5", note: "Client-side state management" },
         { name: "React Hook Form 7", note: "Form handling with Zod validation" },
         { name: "Recharts 2", note: "Charts & analytics dashboard" },
         { name: "Lucide React", note: "Consistent icon system (500+ icons)" },
@@ -388,9 +467,9 @@ function TechTab() {
         { name: "Resilient response path", note: "Primary provider → model router → source-backed continuity" },
         { name: "RAG Pipeline (Go)", note: "Knowledge → External APIs → Web Search → AI" },
         { name: "Neural Knowledge Brain", note: "Postal exam data compiled in Go source code" },
-        { name: "Question Intelligence", note: "4-dimensional AI scoring (difficulty/frequency/importance/probability)" },
+        { name: "Question Intelligence API", note: "Scoring endpoints available; UI pending verified PYQ sources" },
         { name: "Action Routing", note: "Rule/Circular/Exam/Advisory/General detection" },
-        { name: "Mock Test Engine", note: "Random 25-Q tests, +2/0 marking" },
+        { name: "Mock Test Engine", note: "Disabled pending verified PYQ sources" },
       ],
     },
     {
@@ -401,7 +480,7 @@ function TechTab() {
         { name: "Render (Free)", note: "Go backend Docker, Singapore region" },
         { name: "Supabase (Free)", note: "PostgreSQL 16, port 6543 connection pooler" },
         { name: "Next.js Rewrites", note: "/api/v1/* → Render backend (no CORS)" },
-        { name: "PWA (Service Worker)", note: "Installable, cache-first static, network-first API" },
+        { name: "PWA Manifest", note: "Installable app manifest (service worker not enabled)" },
         { name: "Docker Compose", note: "PostgreSQL + Redis + Backend local dev" },
         { name: "Gmail SMTP + MSG91", note: "2FA OTP delivery (email + SMS)" },
         { name: "6 Free APIs", note: "Pincode, Weather, Geocode, Holidays, IFSC, AI" },

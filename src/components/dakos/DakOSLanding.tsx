@@ -1,786 +1,847 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import {
   Mail,
   ArrowRight,
-  Sparkles,
-  Leaf,
-  Check,
-  Wind,
   GraduationCap,
   Users,
   Globe,
   Bot,
-  ChevronDown,
-  Database,
-  Trophy,
   Calculator,
-  Spline,
-  Shield,
-  Calendar,
+  Settings,
+  ShieldCheck,
+  CheckCircle2,
+  ChevronRight,
+  Sparkles,
+  BookOpen,
+  Landmark,
   Search,
-  type LucideIcon,
+  HeartPulse,
+  FileCheck2,
+  Scale,
+  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 /* ─────────────────────────────────────────────────────────────────────
- * Retained public modes — the heart of DAK 360
+ * DAK 360 — Landing (Professional Government Portal design)
+ * Fixed palette (light + dark identical, like a government portal):
+ *   Navy #0A1F44 / #10295C / #16337A · India Post Red #C8102E
+ *   Saffron #FF9933 · India Green #138808 · Gold #F5C542
  * ───────────────────────────────────────────────────────────────────── */
 
-type Mode = {
+const NAVY_900 = "#0A1F44";
+const NAVY_700 = "#10295C";
+const POST_RED = "#C8102E";
+const SAFFRON = "#FF9933";
+const INDIA_GREEN = "#138808";
+const GOLD = "#F5C542";
+
+const scrollToId = (id: string) => {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Workspace catalog — the six pillars, each one opens a real section
+ * ───────────────────────────────────────────────────────────────────── */
+
+type Workspace = {
   id: string;
   name: string;
   hindi: string;
   tagline: string;
   description: string;
-  quote: string;
-  icon: LucideIcon;
-  accent: string; // tailwind gradient classes
+  icon: typeof GraduationCap;
+  color: string;      // solid accent
+  soft: string;       // soft tint background
+  ring: string;       // icon circle border
 };
 
-const MODES: Mode[] = [
+const WORKSPACES: Workspace[] = [
   {
     id: "academy",
     name: "Academy",
     hindi: "अकादमी",
-	  tagline: "Learn & Prepare",
-	  description:
-	    "A source-traceable study path for MTS, Postman and Mail Guard: read-only syllabus, Book/Volume index, and complete Guide or Manual source text presented once in source order. PA/SA and IPO are coming soon.",
-    quote: "Learn like the exam is tomorrow.",
+    tagline: "Learn & prepare",
+    description:
+      "MTS, Postman and Mail Guard exam paths with a read-only syllabus, Book/Volume index and complete Guide or Manual source text presented once in source order. Each Guide or Manual fact is presented once — as source text or a source-faithful table.",
     icon: GraduationCap,
-    accent: "from-red-500 to-orange-500",
+    color: SAFFRON,
+    soft: "rgba(255, 153, 51, 0.08)",
+    ring: "rgba(255, 153, 51, 0.35)",
   },
   {
     id: "business",
     name: "Business",
     hindi: "व्यवसाय",
-	  tagline: "Serve Customers",
-	  description:
-	    "A source-governed Business workspace for postal products and services. Current customer facts are shown only after review against a first-party India Post or Government source.",
-    quote: "Recommend with conviction.",
+    tagline: "Serve customers",
+    description:
+      "A DOB-driven PLI/RPLI scheme checker with indicative premiums, savings-scheme intelligence, booking rate guidance, claim procedures and customer advisory — current facts shown only after review against a first-party source.",
     icon: Users,
-    accent: "from-amber-500 to-yellow-500",
+    color: POST_RED,
+    soft: "rgba(200, 16, 46, 0.07)",
+    ring: "rgba(200, 16, 46, 0.32)",
   },
   {
     id: "citizen",
     name: "Citizen",
     hindi: "नागरिक",
-	  tagline: "Public Services",
-	  description:
-	    "A focused Citizen workspace for public-service journeys. Changing conditions, rates, and eligibility are kept separate from historic manuals and must be verified from current official sources.",
-    quote: "Serve every citizen, gently.",
+    tagline: "Public services",
+    description:
+      "Track articles, find any of 1.55 lakh post offices by PIN with map and weather, read the 12-service guide, follow the grievance route and get plain answers in the FAQ centre.",
     icon: Globe,
-    accent: "from-emerald-500 to-teal-500",
+    color: INDIA_GREEN,
+    soft: "rgba(19, 136, 8, 0.07)",
+    ring: "rgba(19, 136, 8, 0.32)",
+  },
+  {
+    id: "calculators",
+    name: "Calculators",
+    hindi: "गणक",
+    tagline: "11 postal tools",
+    description:
+      "RD, TD, MIS, SCSS, NSC, KVP, PPF, SSY and Savings Bank projections on reviewed current rates — plus PLI/RPLI eligibility and indicative-premium checks driven by date of birth.",
+    icon: Calculator,
+    color: "#1D6FD1",
+    soft: "rgba(29, 111, 209, 0.08)",
+    ring: "rgba(29, 111, 209, 0.32)",
   },
   {
     id: "assistant",
     name: "DAK AI",
     hindi: "डाक एआई",
-	  tagline: "Universal Assistant",
-	  description:
-	    "An assistant workspace that should surface source status and explain what is available. It does not promise an answer, provider, or current rule unless the supporting source is available.",
-    quote: "Ask. Always answered.",
+    tagline: "Ask anything",
+    description:
+      "One assistant across the whole platform — rules, circulars, syllabus, schemes and services. Answers state their source mode honestly; no answer is presented as a current rule without an available source.",
     icon: Bot,
-    accent: "from-rose-500 to-red-500",
+    color: "#7C3AED",
+    soft: "rgba(124, 58, 237, 0.07)",
+    ring: "rgba(124, 58, 237, 0.32)",
   },
   {
     id: "settings",
-    name: "Settings & Admin",
+    name: "Settings",
     hindi: "व्यवस्थापन",
-    tagline: "Governance",
+    tagline: "Roles & governance",
     description:
-      "2FA admin authentication with SHA-256 hashed passwords, OTP via Gmail SMTP + MSG91 SMS, developer console, GitHub push integration, and a role-switcher across 5 user types. Built for governance, not guesswork.",
-    quote: "Govern with intention.",
-    icon: Shield,
-    accent: "from-purple-500 to-fuchsia-500",
+      "Switch your workspace role instantly, review the honest tech-stack register, and reach the 2FA-protected developer console for GitHub sync and knowledge governance.",
+    icon: Settings,
+    color: "#334155",
+    soft: "rgba(51, 65, 85, 0.07)",
+    ring: "rgba(51, 65, 85, 0.32)",
   },
 ];
 
 /* ─────────────────────────────────────────────────────────────────────
- * Roles — typewriter quote on hover
+ * Hero stats — count up when scrolled into view
  * ───────────────────────────────────────────────────────────────────── */
 
-type Role = {
-  id: string;
-  name: string;
-  circle: string;
-  years: string;
-  initial: string;
-  accent: string;
-  quote: string;
-  bio: string;
-};
-
-const ROLES: Role[] = [
-  {
-    id: "aspirant",
-    name: "The Aspirant",
-    circle: "Exam Candidate",
-    years: "MTS · Postman · PA/SA · IP",
-    initial: "AS",
-    accent: "from-red-500 to-orange-500",
-	    quote: "Start with one active examination, see the complete syllabus, then study the exact Guide or Manual chapter in source order.",
-	    bio: "MTS / Postman / Mail Guard Academy with source status and source-faithful tables where the book uses tables.",
-  },
-  {
-    id: "employee",
-    name: "The Employee",
-    circle: "Working Postal Staff",
-    years: "PA · Postman · Mail Guard · IPO",
-    initial: "EM",
-    accent: "from-orange-500 to-amber-500",
-	    quote: "Use the workspace only where the source, status, and date are visible; historic manuals must not be mistaken for current operational instructions.",
-	    bio: "Use Academy, Business and Calculators for the retained source-governed journeys.",
-  },
-  {
-    id: "trainer",
-    name: "The Trainer",
-    circle: "Content Creator",
-    years: "Faculty · Assessor",
-    initial: "TR",
-    accent: "from-amber-500 to-yellow-500",
-	    quote: "Use the textbook-first chapter structure: official source text and source-faithful tables presented once in the syllabus order.",
-	    bio: "The Academy uses source-backed chapter readers rather than invented PYQ or mock-test claims.",
-  },
+const HERO_STATS = [
+  { value: 155000, suffix: "+", label: "Post Offices across India" },
+  { value: 6, suffix: "", label: "Integrated workspaces" },
+  { value: 11, suffix: "", label: "Postal calculators" },
+  { value: 12, suffix: "", label: "PLI/RPLI schemes DOB-checked" },
 ];
 
-/* ─────────────────────────────────────────────────────────────────────
- * Feature catalog — expandable rows
- * ───────────────────────────────────────────────────────────────────── */
+function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-30px" });
+  const [val, setVal] = useState(0);
 
-type Feature = {
-  id: string;
-  category: string;
-  title: string;
-  stat: string;
-  detail: string;
-  prerequisite: string;
-};
-
-const FEATURES: Feature[] = [
-  {
-    id: "f1",
-    category: "Knowledge",
-	    title: "Source-Governed Knowledge",
-	    stat: "Source · status · version",
-	    detail: "The Academy records bounded textbook extracts, source references, verification status, current-facts boundaries, and visual-learning blueprints in the Go/PostgreSQL knowledge layer.",
-	    prerequisite: "Raw PDFs are not served by the website; source text is added only after review.",
-  },
-  {
-    id: "f2",
-    category: "Exam",
-	    title: "Exam-First Academy",
-	    stat: "Syllabus → Book → chapter",
-	    detail: "The active MTS / Postman / Mail Guard path keeps the syllabus read-only, then leads learners through Paper, Book or Volume, chapter, and complete official study text in source order.",
-	    prerequisite: "Each Guide or Manual fact is presented once as source text, a source-faithful table, or an approved official chart.",
-  },
-  {
-    id: "f3",
-    category: "AI",
-	    title: "DAK AI",
-	    stat: "Availability is explicit",
-	    detail: "Assistant behavior and provider availability are shown honestly in the application. Source-backed answers must preserve the document and verification boundary behind the response.",
-	    prerequisite: "No answer should be presented as a current rule without an available current source.",
-  },
-  {
-    id: "f4",
-    category: "Calculators",
-	    title: "Source-Governed Tools",
-	    stat: "Verify before use",
-	    detail: "Any calculator, rate, eligibility result, or service condition must cite its current governing source and effective date before being presented as an operational answer.",
-	    prerequisite: "Historic manuals are never a substitute for current rates or customer conditions.",
-  },
-  {
-    id: "f5",
-    category: "Admin",
-    title: "2FA Admin Authentication",
-    stat: "SHA-256 + OTP",
-    detail: "Password hashed with salt, OTP delivered via Gmail SMTP (email) and MSG91 (SMS to Indian mobiles), HMAC-SHA256 signed token with 1-hour expiry. Full admin console for governance.",
-    prerequisite: "Configure EMAIL_APP_PASSWORD + MSG91_AUTH_KEY env vars",
-  },
-  {
-    id: "f6",
-    category: "Creative",
-    title: "Calculus Lab + Boutique",
-    stat: "2 showcase experiences",
-    detail: "Calculus Lab: derivatives, integrals, ε-δ limits with KaTeX on graph paper. Boutique: India Post reimagined as a calm sanctuary. Both demonstrate the design system's range.",
-    prerequisite: "Accessible from Academy and Citizen menus",
-  },
-];
-
-/* ─────────────────────────────────────────────────────────────────────
- * Floating particles — slow drifting dots in the hero background
- * ───────────────────────────────────────────────────────────────────── */
-
-function FloatingParticles({ count = 18 }: { count?: number }) {
-  const particles = useMemo(
-    () =>
-      Array.from({ length: count }, (_, i) => ({
-        id: i,
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        size: 1 + Math.random() * 3,
-        duration: 8 + Math.random() * 12,
-        delay: Math.random() * 8,
-        hue: ["#dc2626", "#ea580c", "#f59e0b", "#fbbf24"][i % 4],
-      })),
-    [count]
-  );
+  useEffect(() => {
+    if (!inView) return;
+    const start = performance.now();
+    const duration = 1600;
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(Math.round(to * eased));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, to]);
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {particles.map((p) => (
+    <span ref={ref} className="tabular-nums">
+      {val.toLocaleString("en-IN")}
+      {suffix}
+    </span>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Background words — huge faint Devanagari/English watermark drift
+ * ───────────────────────────────────────────────────────────────────── */
+
+function WatermarkWords() {
+  const words = useMemo(
+    () => [
+      { text: "डाक सेवा", top: "12%", left: "4%", size: "clamp(5rem, 14vw, 11rem)", drift: 26 },
+      { text: "जन सेवा", top: "52%", left: "38%", size: "clamp(4rem, 11vw, 9rem)", drift: -30 },
+      { text: "SEVA", top: "78%", left: "8%", size: "clamp(3.5rem, 9vw, 7rem)", drift: 18 },
+      { text: "भारतीय डाक", top: "20%", left: "60%", size: "clamp(3.5rem, 10vw, 8rem)", drift: -22 },
+      { text: "PLI · RPLI", top: "66%", left: "66%", size: "clamp(2.5rem, 7vw, 5rem)", drift: 14 },
+    ],
+    []
+  );
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden>
+      {words.map((w, i) => (
         <motion.span
-          key={p.id}
-          className="absolute rounded-full"
+          key={i}
+          className="absolute font-black tracking-tight whitespace-nowrap"
           style={{
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            width: p.size,
-            height: p.size,
-            background: p.hue,
-            boxShadow: `0 0 ${p.size * 4}px ${p.hue}`,
+            top: w.top,
+            left: w.left,
+            fontSize: w.size,
+            color: "rgba(255,255,255,0.045)",
+            WebkitTextStroke: "0.5px rgba(255,255,255,0.06)",
           }}
-          animate={{
-            y: [0, -60, 0],
-            opacity: [0, 0.9, 0],
-            scale: [0.5, 1.4, 0.5],
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            delay: p.delay,
-            ease: "easeInOut",
-          }}
-        />
+          animate={{ y: [0, w.drift, 0], opacity: [0.7, 1, 0.7] }}
+          transition={{ duration: 18 + i * 4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          {w.text}
+        </motion.span>
       ))}
     </div>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * Staggered word-by-word headline reveal
+ * Tricolor accents
  * ───────────────────────────────────────────────────────────────────── */
 
-function StaggeredHeadline() {
-  const line1 = ["DAK", "360,"];
-  const line2 = ["breathed", "into"];
-  const line3 = ["being."];
-
-  const Word = ({ word, delay, accent = false }: { word: string; delay: number; accent?: boolean }) => (
-    <motion.span
-      initial={{ opacity: 0, y: 30, rotateX: -90 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={{ duration: 0.7, delay, ease: [0.215, 0.61, 0.355, 1] }}
-      className={`inline-block mr-[0.25em] ${accent ? "dak-text-gradient-animated" : ""}`}
-    >
-      {word}
-    </motion.span>
-  );
-
+function TricolorStripe({ className = "" }: { className?: string }) {
   return (
-    <h1 className="text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6 font-bold tracking-tight text-foreground">
-      <div>
-        {line1.map((w, i) => (
-          <Word key={w} word={w} delay={0.2 + i * 0.12} />
-        ))}
-      </div>
-      <div>
-        {line2.map((w, i) => (
-          <Word key={w} word={w} delay={0.5 + i * 0.12} accent={i === 0} />
-        ))}
-      </div>
-      <div>
-        {line3.map((w, i) => (
-          <Word key={w} word={w} delay={0.8 + i * 0.12} />
-        ))}
-      </div>
-    </h1>
+    <div
+      className={`h-1 w-full ${className}`}
+      style={{
+        background:
+          "linear-gradient(90deg, #FF9933 0%, #FF9933 33.4%, #FFFFFF 33.4%, #FFFFFF 39.8%, #FFFFFF 60.2%, #FFFFFF 66.6%, #138808 66.6%, #138808 100%)",
+      }}
+      aria-hidden
+    />
+  );
+}
+
+function TricolorDivider() {
+  return (
+    <div className="relative h-2.5 w-full" aria-hidden>
+      <div
+        className="absolute inset-x-0 top-1 h-0.5 mx-auto max-w-5xl rounded-full opacity-80"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, #FF9933 15%, #FF9933 33%, #C8102E 33%, #C8102E 66%, #138808 66%, #138808 85%, transparent)",
+        }}
+      />
+    </div>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * Scroll indicator — bouncing chevron at the bottom of hero
+ * India Post rubber date stamp — live date, rotating dashed honour ring
  * ───────────────────────────────────────────────────────────────────── */
 
-function ScrollIndicator() {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 2, duration: 1 }}
-      className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted-foreground"
-    >
-      <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
-      <motion.div
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <ChevronDown className="h-4 w-4" />
-      </motion.div>
-    </motion.div>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────
- * Breath Hero — CINEMATIC dark gradient with dramatic effects
- * ───────────────────────────────────────────────────────────────────── */
-
-function BreathHero({ onEnter }: { onEnter: () => void }) {
-  const [breathPhase, setBreathPhase] = useState<"in" | "out">("in");
-
-  // Live date — updates daily so the date stamp always shows today
+function DateStamp() {
   const [today, setToday] = useState(() => new Date());
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setBreathPhase((p) => (p === "in" ? "out" : "in"));
-    }, 2000);
-    return () => clearInterval(interval);
+    const dateCheck = setInterval(() => setToday(new Date()), 60000);
+    return () => clearInterval(dateCheck);
   }, []);
 
-  // Check for date rollover every minute — keeps stamp in sync across midnight
-  useEffect(() => {
-    const dateCheck = setInterval(() => {
-      const now = new Date();
-      const cur = today;
-      if (now.getDate() !== cur.getDate() ||
-          now.getMonth() !== cur.getMonth() ||
-          now.getFullYear() !== cur.getFullYear()) {
-        setToday(now);
-      }
-    }, 60000);
-    return () => clearInterval(dateCheck);
-  }, [today]);
-
-  // Format the live date for the stamp: "DD MMM" and "YYYY"
-  const dayMonth = today.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }).toUpperCase();
+  const dayMonth = today
+    .toLocaleDateString("en-GB", { day: "2-digit", month: "short" })
+    .toUpperCase();
   const year = String(today.getFullYear());
 
   return (
-    <section
-      className="relative min-h-[92vh] flex items-center overflow-hidden"
-      style={{
-        background:
-          "radial-gradient(ellipse at 20% 30%, rgba(254, 215, 170, 0.5) 0%, transparent 50%), radial-gradient(ellipse at 80% 70%, rgba(254, 205, 211, 0.4) 0%, transparent 50%), linear-gradient(135deg, #fdfcf8 0%, #fff7ed 50%, #fef3c7 100%)",
-      }}
-    >
-      {/* Soft sunbeam diagonals — light warm washes for light bg */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[10, 25, 40, 55, 70, 85].map((left, i) => (
-          <motion.div
-            key={i}
-            className="absolute top-0 h-[140%] w-32 origin-top"
-            style={{
-              left: `${left}%`,
-              background:
-                "linear-gradient(180deg, rgba(255, 200, 100, 0.0) 0%, rgba(234, 88, 12, 0.12) 50%, rgba(220, 38, 38, 0.0) 100%)",
-              transform: "rotate(18deg)",
-              filter: "blur(3px)",
-            }}
-            initial={{ opacity: 0.5 }}
-            animate={{ opacity: [0.3, 0.7, 0.3] }}
-            transition={{ duration: 6, repeat: Infinity, delay: i * 0.6 }}
-          />
-        ))}
-      </div>
-
-      {/* Floating particles — soft warm dots */}
-      <FloatingParticles count={18} />
-
-      {/* Aurora ambient sweep — soft warm wash */}
+    <div className="relative h-[300px] w-[300px] sm:h-[340px] sm:w-[340px] flex items-center justify-center">
+      {/* Rotating dashed honour ring */}
       <motion.div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "conic-gradient(from 0deg at 50% 50%, rgba(220, 38, 38, 0.06), rgba(234, 88, 12, 0.06), rgba(245, 158, 11, 0.06), rgba(220, 38, 38, 0.06))",
-          filter: "blur(60px)",
-        }}
+        className="absolute rounded-full border-2 border-dashed"
+        style={{ width: 300, height: 300, borderColor: "rgba(245, 197, 66, 0.45)" }}
         animate={{ rotate: 360 }}
-        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+      />
+      <motion.div
+        className="absolute rounded-full"
+        style={{
+          width: 260,
+          height: 260,
+          background: "radial-gradient(circle, rgba(245,197,66,0.14) 0%, rgba(200,16,46,0.10) 45%, transparent 70%)",
+          filter: "blur(8px)",
+        }}
+        animate={{ scale: [1, 1.06, 1], opacity: [0.8, 1, 0.8] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
-        {/* Text column */}
+      <motion.svg
+        width="230"
+        height="230"
+        viewBox="0 0 200 200"
+        className="relative z-10 max-w-full h-auto"
+        initial={{ scale: 0.85, opacity: 0, rotate: -8 }}
+        animate={{ scale: 1, opacity: 1, rotate: 0 }}
+        transition={{ duration: 0.9, delay: 0.5, ease: [0.215, 0.61, 0.355, 1] }}
+        style={{ filter: "drop-shadow(0 10px 28px rgba(0,0,0,0.45))" }}
+      >
+        <defs>
+          <path id="stampTopArc" d="M 32,100 A 68,68 0 0,1 168,100" fill="none" />
+          <path id="stampBottomArc" d="M 32,100 A 68,68 0 0,0 168,100" fill="none" />
+          <linearGradient id="stampInk" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#E04658" />
+            <stop offset="50%" stopColor="#C8102E" />
+            <stop offset="100%" stopColor="#8E1230" />
+          </linearGradient>
+        </defs>
+
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#stampInk)" strokeWidth="3.5" />
+        <circle cx="100" cy="100" r="85" fill="none" stroke="url(#stampInk)" strokeWidth="1.2" opacity="0.7" />
+
+        <text fontSize="14" fontWeight="800" fill="#F6E8D6" letterSpacing="3.5" fontFamily="Inter, system-ui, sans-serif">
+          <textPath href="#stampTopArc" startOffset="50%" textAnchor="middle">INDIA POST</textPath>
+        </text>
+        <text x="34" y="106" textAnchor="middle" fontSize="13" fill="#F6E8D6" fontWeight="700">★</text>
+        <text x="166" y="106" textAnchor="middle" fontSize="13" fill="#F6E8D6" fontWeight="700">★</text>
+        <text fontSize="11" fontWeight="700" fill="#F6E8D6" letterSpacing="2.5" fontFamily="Inter, system-ui, sans-serif">
+          <textPath href="#stampBottomArc" startOffset="50%" textAnchor="middle">भारतीय डाक</textPath>
+        </text>
+
+        <text x="100" y="82" textAnchor="middle" fontSize="10" fontWeight="700" fill="#F5C542" letterSpacing="2" fontFamily="Inter, system-ui, sans-serif">
+          DAK 360
+        </text>
+        <line x1="58" y1="89" x2="142" y2="89" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
+        <text x="100" y="110" textAnchor="middle" fontSize="20" fontWeight="900" fill="#FFFFFF" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
+          {dayMonth}
+        </text>
+        <text x="100" y="126" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" letterSpacing="3" fontFamily="Inter, system-ui, sans-serif">
+          {year}
+        </text>
+        <line x1="58" y1="133" x2="142" y2="133" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
+        <text x="100" y="146" textAnchor="middle" fontSize="8" fontWeight="700" fill="#F5C542" letterSpacing="1.5" fontFamily="Inter, system-ui, sans-serif">
+          KNOWLEDGE PLATFORM
+        </text>
+        <text x="100" y="158" textAnchor="middle" fontSize="7" fontWeight="600" fill="#F6E8D6" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif" opacity="0.85">
+          डाक सेवा · जन सेवा
+        </text>
+      </motion.svg>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Government header — tricolor top edge, navy band, sticky
+ * ───────────────────────────────────────────────────────────────────── */
+
+function GovtHeader({ onEnter }: { onEnter: () => void }) {
+  const links = [
+    { id: "workspaces", label: "Workspaces" },
+    { id: "trust", label: "Source Governance" },
+    { id: "roles", label: "Who it serves" },
+  ];
+  return (
+    <div className="sticky top-0 z-50 shadow-lg shadow-black/20">
+      <TricolorStripe />
+      <div
+        className="px-4 sm:px-6 py-2.5 flex items-center justify-between"
+        style={{ background: `linear-gradient(90deg, ${NAVY_900} 0%, ${NAVY_700} 60%, #16337A 100%)` }}
+      >
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div
+            className="h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 border"
+            style={{ background: "linear-gradient(135deg, #C8102E, #8E1230)", borderColor: "rgba(245,197,66,0.5)" }}
+          >
+            <Mail className="h-4 w-4 text-white" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm font-extrabold tracking-tight text-white leading-tight">
+              DAK <span style={{ color: GOLD }}>360</span>
+            </div>
+            <div className="text-[9px] uppercase tracking-[0.18em] text-white/60 leading-tight truncate">
+              भारतीय डाक ज्ञान मंच
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 sm:gap-4">
+          <nav className="hidden md:flex items-center gap-1">
+            {links.map((l) => (
+              <button
+                key={l.id}
+                onClick={() => scrollToId(l.id)}
+                className="px-3 py-1.5 text-xs font-medium text-white/70 hover:text-white rounded-md hover:bg-white/10 transition-colors"
+              >
+                {l.label}
+              </button>
+            ))}
+          </nav>
+          <Button
+            size="sm"
+            onClick={onEnter}
+            className="rounded-full text-white border-0 font-bold shadow-md"
+            style={{ background: `linear-gradient(135deg, #D91E36, ${POST_RED})` }}
+          >
+            Enter <ArrowRight className="h-3 w-3 ml-1" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Hero — navy field, watermark words, staggered headline, quick actions
+ * ───────────────────────────────────────────────────────────────────── */
+
+const HEADLINE_LINES = [
+  [{ t: "Postal", accent: false }, { t: "knowledge,", accent: false }],
+  [{ t: "served", accent: false }, { t: "with", accent: false }, { t: "integrity.", accent: true }],
+];
+
+function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: string) => void }) {
+  const quickActions = [
+    { label: "Check PLI by date of birth", section: "business", icon: ShieldCheck, color: GOLD },
+    { label: "Track an article", section: "citizen", icon: Search, color: "#7DD3FC" },
+    { label: "Study postal exams", section: "academy", icon: BookOpen, color: SAFFRON },
+    { label: "Ask DAK AI", section: "assistant", icon: Sparkles, color: "#C4B5FD" },
+  ];
+
+  let wordIndex = 0;
+  return (
+    <section
+      className="relative overflow-hidden"
+      style={{
+        background: `radial-gradient(ellipse 70% 60% at 70% 10%, #16337A 0%, transparent 55%), radial-gradient(ellipse 50% 45% at 15% 85%, rgba(200,16,46,0.28) 0%, transparent 60%), linear-gradient(160deg, ${NAVY_900} 0%, ${NAVY_700} 55%, #0B2A5B 100%)`,
+      }}
+    >
+      {/* Fine dot grid pattern */}
+      <div
+        className="absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)",
+          backgroundSize: "26px 26px",
+        }}
+        aria-hidden
+      />
+      {/* Watermark words */}
+      <WatermarkWords />
+      {/* Legibility scrim — keeps watermark words from fighting the copy column */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: "linear-gradient(90deg, rgba(10,31,68,0.55) 0%, rgba(10,31,68,0.30) 42%, transparent 70%)" }}
+        aria-hidden
+      />
+      {/* Soft tricolor glows */}
+      <motion.div
+        className="absolute -left-24 bottom-0 h-72 w-72 rounded-full pointer-events-none"
+        style={{ background: `radial-gradient(circle, ${SAFFRON}22 0%, transparent 65%)` }}
+        animate={{ opacity: [0.5, 0.9, 0.5] }}
+        transition={{ duration: 8, repeat: Infinity }}
+        aria-hidden
+      />
+      <motion.div
+        className="absolute -right-16 top-10 h-80 w-80 rounded-full pointer-events-none"
+        style={{ background: `radial-gradient(circle, ${INDIA_GREEN}1F 0%, transparent 65%)` }}
+        animate={{ opacity: [0.4, 0.8, 0.4] }}
+        transition={{ duration: 10, repeat: Infinity, delay: 2 }}
+        aria-hidden
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 py-16 md:py-24 grid lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
+        {/* Left — copy */}
         <div>
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 mb-6"
+            style={{ borderColor: "rgba(245,197,66,0.45)", background: "rgba(245,197,66,0.08)" }}
           >
-            <Badge variant="outline" className="mb-5 border-primary/30 text-primary bg-primary/5">
-              <Sparkles className="h-3 w-3 mr-1" /> Postal Knowledge & Learning · v1.0.0
-            </Badge>
+            <Landmark className="h-3.5 w-3.5" style={{ color: GOLD }} />
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: GOLD }}>
+              An India Post knowledge & services platform
+            </span>
           </motion.div>
 
-          <StaggeredHeadline />
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+            {HEADLINE_LINES.map((line, li) => (
+              <div key={li}>
+                {line.map((w) => {
+                  const delay = 0.25 + wordIndex++ * 0.11;
+                  return (
+                    <motion.span
+                      key={w.t}
+                      initial={{ opacity: 0, y: 26, rotateX: -80 }}
+                      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                      transition={{ duration: 0.65, delay, ease: [0.215, 0.61, 0.355, 1] }}
+                      className="inline-block mr-[0.28em]"
+                      style={
+                        w.accent
+                          ? { background: `linear-gradient(90deg, ${SAFFRON}, ${GOLD} 55%, #FEDA7A)`, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }
+                          : undefined
+                      }
+                    >
+                      {w.t}
+                    </motion.span>
+                  );
+                })}
+              </div>
+            ))}
+          </h1>
+
+          {/* Tricolor underline reveal */}
+          <motion.div
+            className="mt-5 h-1.5 w-36 rounded-full"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
+            style={{ transformOrigin: "left center", background: `linear-gradient(90deg, ${SAFFRON} 0%, ${SAFFRON} 34%, #FFFFFF 34%, #FFFFFF 40%, #FFFFFF 60%, #FFFFFF 66%, ${INDIA_GREEN} 66%, ${INDIA_GREEN} 100%)` }}
+          />
 
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.1, ease: "easeOut" }}
-            className="text-lg md:text-xl leading-relaxed mb-8 max-w-md text-muted-foreground"
-            style={{ lineHeight: 1.6 }}
+            transition={{ duration: 0.6, delay: 1.05 }}
+            className="mt-6 max-w-lg text-base sm:text-lg text-white/75 leading-[1.75]"
           >
-            One intelligent postal knowledge platform for India Post — Academy, Business, Citizen, and DAK AI
-            in one calm, considered interface. Built for the rigorous, the curious, and the exam-ready.
+            Academy for exam preparation, Business for PLI/RPLI and savings intelligence,
+            Citizen services, calculators and one honest AI assistant — every rate, rule and
+            fact carries its source and date.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.3, ease: "easeOut" }}
-            className="flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.6, delay: 1.2 }}
+            className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <motion.div
-              animate={{
-                boxShadow: [
-                  "0 0 20px -2px rgba(220, 38, 38, 0.4), 0 0 40px -8px rgba(234, 88, 12, 0.2)",
-                  "0 0 32px -2px rgba(220, 38, 38, 0.7), 0 0 64px -10px rgba(234, 88, 12, 0.4)",
-                  "0 0 20px -2px rgba(220, 38, 38, 0.4), 0 0 40px -8px rgba(234, 88, 12, 0.2)",
-                ],
-              }}
-              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-              className="rounded-full"
+            <motion.button
+              onClick={onEnter}
+              className="rounded-full px-7 py-3 text-sm font-bold text-white shadow-lg flex items-center gap-2"
+              style={{ background: `linear-gradient(135deg, #D91E36, ${POST_RED})`, boxShadow: "0 10px 30px -8px rgba(200,16,46,0.55)" }}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
             >
-              <Button
-                size="lg"
-                onClick={onEnter}
-                className="rounded-full px-7 dak-gradient text-white border-0"
-              >
-                Enter DAK 360
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
-            </motion.div>
-            <a
-              href="#modes"
-              className="text-sm underline-offset-4 hover:underline text-primary"
+              Enter the Dashboard
+              <ArrowRight className="h-4 w-4" />
+            </motion.button>
+            <button
+              onClick={() => scrollToId("workspaces")}
+              className="rounded-full px-6 py-3 text-sm font-bold text-white border border-white/30 hover:border-white/60 hover:bg-white/5 transition-colors flex items-center gap-2"
             >
-              Or explore the six modes →
-            </a>
+              Explore workspaces
+              <ChevronRight className="h-4 w-4" />
+            </button>
           </motion.div>
 
+          {/* Quick actions — one click to a real feature */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.8 }}
-            className="mt-12 flex items-center gap-3 text-xs text-muted-foreground"
+            transition={{ duration: 0.8, delay: 1.45 }}
+            className="mt-9"
           >
-            <Wind className="h-3.5 w-3.5" />
-            <span>Inhale · Exhale · Send</span>
-            <span className="opacity-50">·</span>
-            <span>Built by Shankar Jadhav</span>
+            <div className="text-[9px] uppercase tracking-[0.22em] text-white/45 font-bold mb-2.5">
+              Popular services
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {quickActions.map((qa) => {
+                const QIcon = qa.icon;
+                return (
+                  <motion.button
+                    key={qa.label}
+                    onClick={() => onNavigate?.(qa.section)}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.97 }}
+                    className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] backdrop-blur-sm px-3 py-2 text-xs font-semibold text-white/85 hover:border-white/35 hover:bg-white/10 transition-colors"
+                  >
+                    <QIcon className="h-3.5 w-3.5" style={{ color: qa.color }} />
+                    {qa.label}
+                    <ArrowRight className="h-3 w-3 text-white/40" />
+                  </motion.button>
+                );
+              })}
+            </div>
           </motion.div>
         </div>
 
-        {/* India Post Date Stamp Visual — circular rubber stamp with arced text */}
-        <div className="relative h-[420px] md:h-[500px] flex items-center justify-center">
-          {/* Radiating signal beams — short RF transmission from the stamp */}
-          <div className="absolute inset-0 pointer-events-none">
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
-              <motion.div
-                key={i}
-                className="absolute top-1/2 left-1/2 origin-left"
-                style={{
-                  width: "28%",
-                  height: "1px",
-                  background: `linear-gradient(90deg, rgba(234, 88, 12, 0.5) 0%, rgba(245, 158, 11, 0.15) 40%, transparent 100%)`,
-                  transform: `rotate(${angle}deg)`,
-                  transformOrigin: "0 50%",
-                }}
-                animate={{
-                  opacity: [0, 0.7, 0],
-                  scaleX: [0.3, 1, 0.3],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  delay: i * 0.2,
-                  ease: "easeInOut",
-                }}
-              />
-            ))}
-          </div>
-
-          {/* Glow halo behind stamp — circular soft blur */}
-          <motion.div
-            className="absolute rounded-full"
-            style={{
-              width: 180,
-              height: 180,
-              background: "radial-gradient(circle at center, rgba(234, 88, 12, 0.28) 0%, rgba(220, 38, 38, 0.16) 45%, transparent 70%)",
-              filter: "blur(16px)",
-            }}
-            animate={{
-              opacity: breathPhase === "in" ? [0.6, 1] : [1, 0.6],
-              scale: breathPhase === "in" ? [1, 1.08] : [1.08, 1],
-            }}
-            transition={{ duration: 2, ease: "easeInOut" }}
-          />
-
-          {/* The India Post Date Stamp — circular rubber stamp design (small) */}
-          <motion.div
-            className="relative z-10"
-            animate={{
-              y: breathPhase === "in" ? [0, -6] : [-6, 0],
-              rotate: breathPhase === "in" ? [-2, 2] : [2, -2],
-            }}
-            transition={{ duration: 2, ease: "easeInOut" }}
-            style={{
-              filter: "drop-shadow(0 8px 20px rgba(234, 88, 12, 0.3)) drop-shadow(0 0 16px rgba(220, 38, 38, 0.2))",
-            }}
-          >
-            <svg
-              width="140"
-              height="140"
-              viewBox="0 0 200 200"
-              className="max-w-full h-auto"
-            >
-              <defs>
-                {/* Arc paths for circular text — top arc (L-to-R via top) and bottom arc (L-to-R via bottom) */}
-                <path id="topArc" d="M 32,100 A 68,68 0 0,1 168,100" fill="none" />
-                <path id="bottomArc" d="M 32,100 A 68,68 0 0,0 168,100" fill="none" />
-                <linearGradient id="dateStampInk" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#dc2626" />
-                  <stop offset="50%" stopColor="#ea580c" />
-                  <stop offset="100%" stopColor="#9a3412" />
-                </linearGradient>
-                {/* Subtle ink texture — slight noise via turbulence */}
-                <filter id="inkTexture" x="-5%" y="-5%" width="110%" height="110%">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
-                  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0" />
-                  <feComposite in2="SourceGraphic" operator="in" />
-                  <feMerge>
-                    <feMergeNode in="SourceGraphic" />
-                    <feMergeNode />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              {/* Outer ring — bold */}
-              <circle cx="100" cy="100" r="92" fill="none" stroke="url(#dateStampInk)" strokeWidth="3.5" />
-              {/* Inner ring — thin, creates the classic double-ring date stamp look */}
-              <circle cx="100" cy="100" r="85" fill="none" stroke="url(#dateStampInk)" strokeWidth="1.2" opacity="0.7" />
-
-              {/* Top arc text: INDIA POST (arced across the top) */}
-              <text
-                fontSize="14"
-                fontWeight="800"
-                fill="#1f2937"
-                letterSpacing="3.5"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                <textPath href="#topArc" startOffset="50%" textAnchor="middle">INDIA POST</textPath>
-              </text>
-
-              {/* Star separators at 9 o'clock and 3 o'clock (classic date stamp dividers) */}
-              <text x="34" y="106" textAnchor="middle" fontSize="13" fill="#1f2937" fontWeight="700">★</text>
-              <text x="166" y="106" textAnchor="middle" fontSize="13" fill="#1f2937" fontWeight="700">★</text>
-
-              {/* Bottom arc text: भारतीय डाक (arced across the bottom) */}
-              <text
-                fontSize="11"
-                fontWeight="700"
-                fill="#1f2937"
-                letterSpacing="2.5"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                <textPath href="#bottomArc" startOffset="50%" textAnchor="middle">भारतीय डाक</textPath>
-              </text>
-
-              {/* Center top: DAK 360 label */}
-              <text
-                x="100"
-                y="82"
-                textAnchor="middle"
-                fontSize="10"
-                fontWeight="700"
-                fill="#9a3412"
-                letterSpacing="2"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                DAK 360
-              </text>
-
-              {/* Upper divider line */}
-              <line x1="58" y1="89" x2="142" y2="89" stroke="#9a3412" strokeWidth="0.6" opacity="0.6" />
-
-              {/* Center: Date (day month) — large bold, the focal point of a date stamp. LIVE: today's date */}
-              <text
-                x="100"
-                y="110"
-                textAnchor="middle"
-                fontSize="20"
-                fontWeight="900"
-                fill="#dc2626"
-                letterSpacing="1"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                {dayMonth}
-              </text>
-
-              {/* Center: Year — LIVE: current year */}
-              <text
-                x="100"
-                y="126"
-                textAnchor="middle"
-                fontSize="13"
-                fontWeight="700"
-                fill="#dc2626"
-                letterSpacing="3"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                {year}
-              </text>
-
-              {/* Lower divider line */}
-              <line x1="58" y1="133" x2="142" y2="133" stroke="#9a3412" strokeWidth="0.6" opacity="0.6" />
-
-              {/* Center bottom: location/quality label */}
-              <text
-                x="100"
-                y="146"
-                textAnchor="middle"
-                fontSize="8"
-                fontWeight="700"
-                fill="#9a3412"
-                letterSpacing="1.5"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                INTELLIGENCE
-              </text>
-
-              {/* Center bottom small: hindi tagline */}
-              <text
-                x="100"
-                y="158"
-                textAnchor="middle"
-                fontSize="7"
-                fontWeight="600"
-                fill="#9a3412"
-                letterSpacing="1"
-                fontFamily="Inter, system-ui, sans-serif"
-                opacity="0.8"
-              >
-                डाक अनुभव
-              </text>
-            </svg>
-          </motion.div>
-
-          {/* Floating quote */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 1, 1, 0] }}
-            transition={{ duration: 8, repeat: Infinity, delay: 1 }}
-            className="absolute bottom-0 left-1/2 -translate-x-1/2 text-center text-xs italic text-muted-foreground"
-          >
-            "Intelligence, sent with intention."
-          </motion.div>
+        {/* Right — the date stamp */}
+        <div className="hidden sm:flex justify-center items-center py-4">
+          <DateStamp />
         </div>
       </div>
 
-      <ScrollIndicator />
+      {/* Stats strip */}
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="rounded-2xl border border-white/12 bg-white/[0.05] backdrop-blur-md grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10 overflow-hidden"
+        >
+          {HERO_STATS.map((s, i) => (
+            <div key={i} className="px-5 py-4 text-center lg:text-left">
+              <div className="text-2xl sm:text-3xl font-black text-white">
+                <CountUp to={s.value} suffix={s.suffix} />
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.14em] text-white/55 font-bold mt-1">
+                {s.label}
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      <TricolorStripe />
     </section>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * Modes section — six pillars of DAK 360
+ * Workspaces — government service-card grid, each card opens a section
  * ───────────────────────────────────────────────────────────────────── */
 
-function ModesSection() {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-
+function WorkspacesSection({ onNavigate }: { onNavigate?: (s: string) => void }) {
   return (
-    <section id="modes" className="py-24 px-6 bg-background">
+    <section id="workspaces" className="py-16 md:py-20 px-6" style={{ background: "#F7F9FC" }}>
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
-          <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5">
-            <Sparkles className="h-3 w-3 mr-1" /> Six modes
-          </Badge>
-          <h2 className="text-4xl md:text-5xl mb-4 font-bold tracking-tight">
-            One platform, <span className="dak-text-gradient">six</span> ways in
+          <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 mb-4" style={{ borderColor: "rgba(200,16,46,0.25)", background: "rgba(200,16,46,0.05)" }}>
+            <Landmark className="h-3.5 w-3.5" style={{ color: POST_RED }} />
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: POST_RED }}>
+              Six workspaces
+            </span>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+            Every service, <span style={{ background: `linear-gradient(90deg, ${SAFFRON}, ${POST_RED}, ${INDIA_GREEN})`, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>one national platform</span>
           </h2>
-          <p className="max-w-xl mx-auto text-base leading-relaxed text-muted-foreground" style={{ lineHeight: 1.7 }}>
-            Every mode is a complete workspace — not a tab, not a page, but a way of being with postal work.
-            From the brisk vinyasa of Academy to the restorative stillness of Settings.
+          <p className="max-w-xl mx-auto text-sm text-slate-500 mt-4 leading-relaxed">
+            Pick a workspace and start working — each one opens the full section, no sign-up needed.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {MODES.map((m, i) => {
-            const Icon = m.icon;
-            const isHovered = hoveredId === m.id;
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {WORKSPACES.map((w, i) => {
+            const WIcon = w.icon;
             return (
-              <motion.div
-                key={m.id}
-                initial={{ opacity: 0, y: 60, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: i * 0.1, ease: [0.215, 0.61, 0.355, 1] }}
-                whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                onHoverStart={() => setHoveredId(m.id)}
-                onHoverEnd={() => setHoveredId(null)}
-                className="group relative rounded-2xl p-8 cursor-pointer overflow-hidden border border-border bg-card dak-card-hover"
+              <motion.button
+                key={w.id}
+                initial={{ opacity: 0, y: 34 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.215, 0.61, 0.355, 1] }}
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onNavigate?.(w.id)}
+                className="group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-xl transition-shadow text-left p-6"
               >
-                <motion.div
-                  className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-br ${m.accent}`}
-                />
-                <div className="relative z-10">
-                  <div className="flex items-baseline justify-between mb-2">
-                    <div>
-                      <h3
-                        className={`text-2xl font-bold transition-colors duration-500 ${
-                          isHovered ? "text-white" : "text-foreground"
-                        }`}
-                      >
-                        {m.name}
-                      </h3>
-                      <div
-                        className={`text-sm mt-0.5 transition-colors duration-500 ${
-                          isHovered ? "text-white/80" : "text-muted-foreground"
-                        }`}
-                      >
-                        {m.hindi} · {m.tagline}
-                      </div>
-                    </div>
-                    <motion.div
-                      animate={isHovered ? { rotate: 360, scale: 1.1 } : { rotate: 0, scale: 1 }}
-                      transition={{ duration: 1.2, ease: "easeInOut" }}
-                      className={`h-10 w-10 rounded-lg flex items-center justify-center transition-colors duration-500 ${
-                        isHovered ? "bg-white/20" : "bg-muted"
-                      }`}
-                    >
-                      <Icon className={`h-5 w-5 transition-colors duration-500 ${isHovered ? "text-white" : "text-primary"}`} />
-                    </motion.div>
-                  </div>
+                {/* Top accent bar */}
+                <div className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${w.color}, ${w.color}55)` }} />
+                {/* Soft corner wash */}
+                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: w.soft }} />
 
-                  <p
-                    className={`text-base leading-relaxed mt-4 transition-colors duration-500 ${
-                      isHovered ? "text-white/90" : "text-muted-foreground"
-                    }`}
-                    style={{ lineHeight: 1.65 }}
-                  >
-                    {m.description}
-                  </p>
-
+                <div className="relative flex items-start justify-between">
                   <div
-                    className={`mt-5 text-lg italic font-medium transition-colors duration-500 ${
-                      isHovered ? "text-white" : "text-primary"
-                    }`}
+                    className="h-12 w-12 rounded-xl flex items-center justify-center border shadow-sm"
+                    style={{ background: w.soft, borderColor: w.ring }}
                   >
-                    "{m.quote}"
+                    <WIcon className="h-6 w-6" style={{ color: w.color }} />
+                  </div>
+                  <div className="text-right">
+                    <div className="text-[11px] font-bold" style={{ color: w.color }}>{w.hindi}</div>
+                    <div className="text-[9px] uppercase tracking-[0.16em] text-slate-400 font-bold">{w.tagline}</div>
                   </div>
                 </div>
+
+                <h3 className="mt-5 text-xl font-black text-slate-900 tracking-tight">{w.name}</h3>
+                <p className="mt-2 text-[13px] leading-[1.6] text-slate-500">{w.description}</p>
+
+                <div className="mt-5 flex items-center gap-1.5 text-xs font-bold" style={{ color: w.color }}>
+                  Open workspace
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1.5" />
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Trust band — source governance, the official-notice look
+ * ───────────────────────────────────────────────────────────────────── */
+
+const TRUST_ITEMS = [
+  { icon: FileCheck2, title: "Source-labelled facts", desc: "Rules, rates and clauses carry their manual, circular or portal reference." },
+  { icon: ShieldCheck, title: "Reviewed current rates", desc: "Savings and insurance numbers are shown only after a first-party source review." },
+  { icon: Scale, title: "No invented PYQs", desc: "A question is labelled a PYQ only when its actual exam source is verified." },
+  { icon: HeartPulse, title: "Official route links", desc: "Consequential actions — quotes, tracking, grievances — route to official portals." },
+];
+
+function TrustSection() {
+  return (
+    <section id="trust" className="py-14 px-6" style={{ background: "#FFFFFF" }}>
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="rounded-2xl border-l-4 p-6 md:p-8 shadow-sm"
+          style={{ borderColor: POST_RED, background: "linear-gradient(100deg, #FBF6F2 0%, #F7F9FC 100%)" }}
+        >
+          <div className="flex items-center gap-2.5 mb-1">
+            <ShieldCheck className="h-5 w-5" style={{ color: POST_RED }} />
+            <h2 className="text-lg md:text-xl font-black text-slate-900 tracking-tight">Source governance notice</h2>
+          </div>
+          <p className="text-sm text-slate-500 leading-relaxed max-w-3xl mb-6">
+            DAK 360 is an independent educational platform. Current conditions, rates and eligibility are kept
+            separate from historic manuals and must be verified from current official sources before any
+            operational decision.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {TRUST_ITEMS.map((t, i) => {
+              const TIcon = t.icon;
+              return (
+                <motion.div
+                  key={t.title}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className="rounded-xl bg-white border border-slate-200/70 p-4"
+                >
+                  <div className="h-9 w-9 rounded-lg flex items-center justify-center" style={{ background: "rgba(200,16,46,0.07)" }}>
+                    <TIcon className="h-[18px] w-[18px]" style={{ color: POST_RED }} />
+                  </div>
+                  <div className="mt-3 text-[13px] font-bold text-slate-900">{t.title}</div>
+                  <div className="mt-1 text-[11px] leading-[1.55] text-slate-500">{t.desc}</div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Roles — who the platform serves
+ * ───────────────────────────────────────────────────────────────────── */
+
+const ROLES = [
+  {
+    name: "Exam Aspirants",
+    hindi: "प्रतियोगी",
+    color: SAFFRON,
+    icon: GraduationCap,
+    points: [
+      "MTS, Postman & Mail Guard exam path with the official syllabus copy",
+      "Complete Guide/Manual chapters in source order",
+      "Source-referenced question bank with honest PYQ labelling",
+    ],
+  },
+  {
+    name: "Postal Staff & Agents",
+    hindi: "कर्मचारी",
+    color: POST_RED,
+    icon: Users,
+    points: [
+      "DOB-based PLI/RPLI eligibility verdicts with indicative premiums",
+      "Savings-scheme comparison on reviewed current rates",
+      "Claim and maturity procedures with document checklists",
+    ],
+  },
+  {
+    name: "Citizens & Customers",
+    hindi: "नागरिक",
+    color: INDIA_GREEN,
+    icon: Globe,
+    points: [
+      "Post-office finder by PIN with map and local weather",
+      "Article tracking and the CPGRAMS grievance route",
+      "Plain-language FAQ and 12-service guide",
+    ],
+  },
+];
+
+function RolesSection({ onNavigate }: { onNavigate?: (s: string) => void }) {
+  const targets = ["academy", "business", "citizen"];
+  return (
+    <section id="roles" className="py-16 md:py-20 px-6" style={{ background: "#F7F9FC" }}>
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 mb-4" style={{ borderColor: "rgba(19,136,8,0.3)", background: "rgba(19,136,8,0.05)" }}>
+            <Users className="h-3.5 w-3.5" style={{ color: INDIA_GREEN }} />
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: INDIA_GREEN }}>
+              Who it serves
+            </span>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+            Built for <span style={{ color: POST_RED }}>every</span> postal citizen
+          </h2>
+          <p className="max-w-lg mx-auto text-sm text-slate-500 mt-4 leading-relaxed">
+            One platform, three primary journeys — each backed by traceable sources and honest labelling.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-5">
+          {ROLES.map((r, i) => {
+            const RIcon = r.icon;
+            return (
+              <motion.div
+                key={r.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.55, delay: i * 0.1 }}
+                className="rounded-2xl bg-white border border-slate-200/80 shadow-sm p-6 flex flex-col"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="h-11 w-11 rounded-xl flex items-center justify-center border" style={{ background: `${r.color}12`, borderColor: `${r.color}45` }}>
+                    <RIcon className="h-5 w-5" style={{ color: r.color }} />
+                  </div>
+                  <span className="text-[12px] font-bold" style={{ color: r.color }}>{r.hindi}</span>
+                </div>
+                <h3 className="mt-4 text-lg font-black text-slate-900">{r.name}</h3>
+                <ul className="mt-3 space-y-2.5 flex-1">
+                  {r.points.map((p) => (
+                    <li key={p} className="flex gap-2 text-[13px] leading-[1.55] text-slate-600">
+                      <CheckCircle2 className="h-4 w-4 flex-shrink-0 mt-0.5" style={{ color: r.color }} />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <motion.button
+                  onClick={() => onNavigate?.(targets[i])}
+                  whileTap={{ scale: 0.97 }}
+                  className="mt-5 rounded-lg py-2.5 text-xs font-bold text-white"
+                  style={{ background: r.color }}
+                >
+                  Open {["Academy", "Business", "Citizen"][i]}
+                  <ArrowRight className="inline h-3.5 w-3.5 ml-1.5" />
+                </motion.button>
               </motion.div>
             );
           })}
@@ -791,373 +852,146 @@ function ModesSection() {
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * Typewriter quote — types out character-by-character on hover
+ * CTA + Footer
  * ───────────────────────────────────────────────────────────────────── */
 
-function TypewriterQuote({ text, active }: { text: string; active: boolean }) {
-  const [displayed, setDisplayed] = useState("");
-  const [typing, setTyping] = useState(false);
-
-  useEffect(() => {
-    if (!active) {
-      setDisplayed("");
-      setTyping(false);
-      return;
-    }
-    setTyping(true);
-    let i = 0;
-    const timer = setInterval(() => {
-      i++;
-      setDisplayed(text.substring(0, i));
-      if (i >= text.length) {
-        clearInterval(timer);
-        setTyping(false);
-      }
-    }, 18);
-    return () => clearInterval(timer);
-  }, [active, text]);
-
+function CtaSection({ onEnter }: { onEnter: () => void }) {
   return (
-    <p className="text-base md:text-lg leading-relaxed italic text-muted-foreground" style={{ lineHeight: 1.7 }}>
-      "{displayed}
-      {typing && (
-        <span className="inline-block w-0.5 h-4 ml-0.5 align-middle animate-pulse bg-primary" />
-      )}
-      {displayed && !typing && '"'}
-    </p>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────
- * Roles — Ken Burns zoom + typewriter quote
- * ───────────────────────────────────────────────────────────────────── */
-
-function RolesSection() {
-  const [active, setActive] = useState<string | null>(null);
-
-  return (
-    <section className="py-24 px-6 bg-muted/30">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
+    <section className="relative overflow-hidden px-6 py-16 md:py-20" style={{ background: `linear-gradient(150deg, ${NAVY_900} 0%, ${NAVY_700} 60%, #16337A 100%)` }}>
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
+        aria-hidden
+      />
+      <div className="relative max-w-3xl mx-auto text-center">
+        <motion.h2
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-3xl md:text-4xl font-black tracking-tight text-white"
         >
-          <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5">
-            <Sparkles className="h-3 w-3 mr-1" /> Built for every role
-          </Badge>
-          <h2 className="text-4xl md:text-5xl mb-4 font-bold tracking-tight">
-            Why they <span className="dak-text-gradient">use it</span>
-          </h2>
-	          <p className="max-w-xl mx-auto text-base text-muted-foreground" style={{ lineHeight: 1.7 }}>
-	            The platform is designed for these three real use cases: structured exam study, source-aware postal work, and learner-facing teaching material.
-	          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {ROLES.map((r, i) => (
-            <motion.div
-              key={r.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.12 }}
-              onHoverStart={() => setActive(r.id)}
-              onHoverEnd={() => setActive(null)}
-              className="text-center cursor-pointer group"
-            >
-              <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-5 overflow-hidden rounded-full border-2 border-border bg-gradient-to-br from-muted to-muted/50">
-                <motion.div
-                  className={`absolute inset-0 flex items-center justify-center bg-gradient-to-br ${r.accent}`}
-                  animate={active === r.id ? { scale: 1.12 } : { scale: 1 }}
-                  transition={{ duration: 4, ease: "easeOut" }}
-                >
-                  <span className="text-3xl md:text-4xl font-bold text-white tracking-[0.05em]">
-                    {r.initial}
-                  </span>
-                </motion.div>
-                <div className="absolute inset-2 rounded-full border border-white/30" />
-              </div>
-
-              <div className="text-xs uppercase tracking-widest mb-1 text-primary">{r.circle}</div>
-              <h3 className="text-2xl mb-1 font-bold text-foreground">{r.name}</h3>
-              <div className="text-xs mb-4 text-muted-foreground">{r.years}</div>
-
-              <div className="min-h-[140px] px-2">
-                {active === r.id ? (
-                  <TypewriterQuote text={r.quote} active={true} />
-                ) : (
-                  <p className="text-sm italic text-muted-foreground/70">{r.bio}</p>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────
- * Feature catalog — expandable rows
- * ───────────────────────────────────────────────────────────────────── */
-
-const FEATURE_ICONS: Record<string, LucideIcon> = {
-  Knowledge: Database,
-  Exam: Trophy,
-  AI: Bot,
-  Calculators: Calculator,
-  Admin: Shield,
-  Creative: Spline,
-};
-
-function FeaturesSection() {
-  const [expanded, setExpanded] = useState<string | null>("f1");
-
-  return (
-    <section className="py-24 px-6 bg-background">
-      <div className="max-w-4xl mx-auto">
+          Begin where you are.
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-4 text-sm md:text-base text-white/70 leading-relaxed max-w-md mx-auto"
+        >
+          One click takes you to the dashboard. Pick a workspace — Academy, Business, Citizen —
+          or simply ask DAK AI. No setup, no account, no waiting.
+        </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-8"
         >
-          <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5">
-            <Database className="h-3 w-3 mr-1" /> What's inside
-          </Badge>
-          <h2 className="text-4xl md:text-5xl mb-4 font-bold tracking-tight">
-            Every <span className="dak-text-gradient">feature</span>, accounted for
-          </h2>
-          <p className="text-base text-muted-foreground">
-            Tap any row to reveal the technical detail and setup requirements.
-          </p>
-        </motion.div>
-
-        <div className="rounded-2xl overflow-hidden border border-border bg-card shadow-sm">
-          {FEATURES.map((f, i) => {
-            const isOpen = expanded === f.id;
-            const Icon = FEATURE_ICONS[f.category] || Sparkles;
-            return (
-              <div key={f.id} style={{ borderTop: i === 0 ? "none" : "1px solid var(--border)" }}>
-                <button
-                  onClick={() => setExpanded(isOpen ? null : f.id)}
-                  className="w-full text-left px-5 py-4 flex items-center gap-4 hover:bg-muted/40 transition-colors"
-                >
-                  {/* Category icon */}
-                  <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <Icon className="h-4 w-4 text-primary" />
-                  </div>
-
-                  {/* Title + category */}
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[10px] uppercase tracking-widest text-primary">{f.category}</div>
-                    <div className="text-base truncate font-semibold text-foreground">{f.title}</div>
-                  </div>
-
-                  {/* Stat */}
-                  <div className="hidden sm:block flex-shrink-0 text-right">
-                    <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Scope</div>
-                    <div className="text-xs font-mono text-foreground/80">{f.stat}</div>
-                  </div>
-
-                  <ChevronDown
-                    className="h-4 w-4 flex-shrink-0 transition-transform text-muted-foreground"
-                    style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 pb-5 pt-1 grid sm:grid-cols-2 gap-4 text-sm">
-                        <div className="flex items-start gap-2">
-                          <Search className="h-4 w-4 flex-shrink-0 mt-0.5 text-primary" />
-                          <div>
-                            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                              What it does
-                            </div>
-                            <div className="text-foreground">{f.detail}</div>
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-2">
-                          <Check className="h-4 w-4 flex-shrink-0 mt-0.5 text-emerald-600" />
-                          <div>
-                            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                              How to access
-                            </div>
-                            <div className="text-foreground">{f.prerequisite}</div>
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────
- * Enter CTA — single button to enter the dashboard
- * ───────────────────────────────────────────────────────────────────── */
-
-function EnterCTA({ onEnter }: { onEnter: () => void }) {
-  return (
-    <section id="book" className="py-24 px-6 bg-muted/30">
-      <div className="max-w-3xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="rounded-3xl p-10 md:p-14 text-center bg-card border border-border shadow-xl"
-        >
-          <Badge variant="outline" className="mb-4 border-primary/30 text-primary bg-primary/5">
-            <Sparkles className="h-3 w-3 mr-1" /> Ready when you are
-          </Badge>
-          <h2 className="text-3xl md:text-4xl mb-3 font-bold tracking-tight text-foreground">
-            Begin where you are.
-          </h2>
-          <p className="max-w-md mx-auto mb-8 text-base text-muted-foreground" style={{ lineHeight: 1.7 }}>
-            One click takes you to the dashboard. Pick a mode — Academy, Business, Citizen — or
-            just ask DAK AI. No setup, no pressure. Just an exhale and a beginning.
-          </p>
-
-          <Button
-            size="lg"
+          <motion.button
             onClick={onEnter}
-            className="rounded-full px-8 dak-gradient text-white dak-glow-primary"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-full px-8 py-3.5 text-sm font-bold text-white shadow-xl"
+            style={{ background: `linear-gradient(135deg, #D91E36, ${POST_RED})`, boxShadow: "0 12px 36px -8px rgba(200,16,46,0.6)" }}
           >
             Enter DAK 360 Dashboard
-            <ArrowRight className="h-4 w-4 ml-2" />
-          </Button>
-
-          <div className="mt-8 grid grid-cols-3 gap-4 text-center">
-            <div>
-              <div className="text-2xl font-bold text-primary">1</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Active Academy</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold text-primary">2</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Study Papers</div>
-            </div>
-            <div>
-              <div className="text-2xl font-bold text-primary">4</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Exam Papers Shown</div>
-            </div>
-          </div>
+            <ArrowRight className="inline h-4 w-4 ml-2" />
+          </motion.button>
         </motion.div>
       </div>
     </section>
   );
 }
 
+function GovtFooter() {
+  return (
+    <footer style={{ background: "#081836" }}>
+      <TricolorStripe />
+      <div className="max-w-6xl mx-auto px-6 py-10">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
+          <div className="max-w-sm">
+            <div className="flex items-center gap-2.5">
+              <div className="h-8 w-8 rounded-full flex items-center justify-center border" style={{ background: "linear-gradient(135deg, #C8102E, #8E1230)", borderColor: "rgba(245,197,66,0.5)" }}>
+                <Mail className="h-4 w-4 text-white" />
+              </div>
+              <div>
+                <div className="text-sm font-extrabold text-white">DAK <span style={{ color: GOLD }}>360</span></div>
+                <div className="text-[9px] uppercase tracking-[0.18em] text-white/50">Postal Knowledge & Learning</div>
+              </div>
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-white/55">
+              डाक सेवा · जन सेवा — an independent educational platform for India Post knowledge,
+              services and exam preparation. Not affiliated with the Department of Posts.
+            </p>
+          </div>
+
+          <div className="flex gap-10">
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-white/40 font-bold mb-3">Platform</div>
+              <div className="space-y-2">
+                {[
+                  { label: "Official India Post", href: "https://www.indiapost.gov.in/" },
+                  { label: "PLI Customer Portal", href: "https://pli.indiapost.gov.in/" },
+                  { label: "CPGRAMS Grievances", href: "https://pgportal.gov.in/" },
+                ].map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs text-white/70 hover:text-white transition-colors">
+                    {l.label}
+                    <ExternalLink className="h-2.5 w-2.5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-white/40 font-bold mb-3">Project</div>
+              <div className="space-y-2">
+                <a href="https://github.com/studyj1999-ai/DAK-360" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs text-white/70 hover:text-white transition-colors">
+                  GitHub repository
+                  <ExternalLink className="h-2.5 w-2.5" />
+                </a>
+                <div className="text-xs text-white/70">Version 1.0.0</div>
+                <div className="text-xs text-white/70">Built by Shankar Jadhav</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div className="text-[10px] text-white/40">
+            © 2026 DAK 360 · Current rates, eligibility and service conditions are shown only from reviewed first-party sources.
+          </div>
+          <div className="flex items-center gap-1.5 text-[10px] text-white/40">
+            <span style={{ color: SAFFRON }}>●</span>
+            <span className="text-white/60">●</span>
+            <span style={{ color: INDIA_GREEN }}>●</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 /* ─────────────────────────────────────────────────────────────────────
- * Main page — assembles all sections + opt-in chime
+ * Main landing page
  * ───────────────────────────────────────────────────────────────────── */
 
 export default function DakOSLanding({ onNavigate }: { onNavigate?: (s: string) => void }) {
-  // One-time soft chime on first scroll (opt-in via state, no autoplay)
-  const [chimed, setChimed] = useState(false);
-  const [chimeEnabled, setChimeEnabled] = useState(false);
-
-  useEffect(() => {
-    if (!chimeEnabled || chimed) return;
-    const onScroll = () => {
-      if (window.scrollY > 50 && !chimed) {
-        setChimed(true);
-        try {
-          const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.frequency.value = 660;
-          osc.type = "sine";
-          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.5);
-          osc.start();
-          osc.stop(ctx.currentTime + 1.5);
-        } catch {
-          /* no-op */
-        }
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [chimeEnabled, chimed]);
-
   const handleEnter = () => {
-    if (onNavigate) onNavigate("dashboard");
+    onNavigate?.("dashboard");
   };
 
   return (
-    <div className="bg-background text-foreground">
-      {/* Top bar — sticky, glassmorphism with dark hero in mind */}
-      <div className="sticky top-0 z-50 backdrop-blur-md px-6 py-3 flex items-center justify-between text-xs bg-card/80 border-b border-border">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full flex items-center justify-center dak-gradient dak-glow-primary">
-            <Mail className="h-3.5 w-3.5 text-white" />
-          </div>
-          <span className="font-semibold tracking-wide text-foreground">DAK 360 · Postal Intelligence</span>
-          <Badge variant="outline" className="ml-2 text-[9px] border-primary/30 text-primary hidden sm:inline-flex">
-            v1.0.0
-          </Badge>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => setChimeEnabled((v) => !v)}
-            className="flex items-center gap-1.5 hover:opacity-70 transition-opacity text-muted-foreground"
-            title={chimeEnabled ? "Chime on — one soft tone at first scroll" : "Chime off — click to enable"}
-          >
-            <Wind className="h-3 w-3" />
-            <span className="hidden sm:inline">{chimeEnabled ? "Chime on" : "Chime off"}</span>
-          </button>
-          <Button
-            size="sm"
-            onClick={handleEnter}
-            className="rounded-full dak-gradient text-white"
-          >
-            Enter
-            <ArrowRight className="h-3 w-3 ml-1" />
-          </Button>
-        </div>
-      </div>
-
-      <BreathHero onEnter={handleEnter} />
-      <ModesSection />
-      <RolesSection />
-      <FeaturesSection />
-      <EnterCTA onEnter={handleEnter} />
-
-      {/* Footer */}
-      <footer className="py-12 px-6 text-center bg-card border-t border-border">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-lg mb-2 italic text-foreground">"Intelligence, sent with intention."</div>
-          <div className="text-xs text-muted-foreground">
-            DAK 360 · Postal Knowledge, Services & Learning · Built by Shankar Jadhav · v1.0.0
-          </div>
-          <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-muted-foreground">
-            <Calendar className="h-3 w-3" />
-	            <span>Current rates, eligibility, and service conditions are shown only from reviewed first-party sources.</span>
-          </div>
-        </div>
-      </footer>
+    <div className="bg-white text-slate-900">
+      <GovtHeader onEnter={handleEnter} />
+      <Hero onEnter={handleEnter} onNavigate={onNavigate} />
+      <WorkspacesSection onNavigate={onNavigate} />
+      <TricolorDivider />
+      <TrustSection />
+      <RolesSection onNavigate={onNavigate} />
+      <CtaSection onEnter={handleEnter} />
+      <GovtFooter />
     </div>
   );
 }

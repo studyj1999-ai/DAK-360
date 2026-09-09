@@ -50,51 +50,54 @@ export type StudyMaterial = {
   teachingAidLabel?: string;
   teachingAidText?: string;
   verificationStatus: string;
-	contentVersion: number;
+        contentVersion: number;
 };
 
 export type TopicVisualBlueprint = {
-	id: string;
-	topicId: string;
-	sourceDocumentId?: string;
-	visualKind: "hierarchy" | "process" | "comparison" | string;
-	title: string;
-	visualData: string;
-	sourceBasis?: string;
-	verificationStatus: string;
-	sortOrder: number;
+        id: string;
+        topicId: string;
+        sourceDocumentId?: string;
+        visualKind: "hierarchy" | "process" | "comparison" | string;
+        title: string;
+        visualData: string;
+        sourceBasis?: string;
+        verificationStatus: string;
+        sortOrder: number;
 };
 
 export type AcademyChapterNote = {
-	id: string;
-	topicId: string;
-	sourceDocumentId: string;
-	noteKind: "official_note" | "coaching_note" | "current_detail" | "source_boundary" | string;
-	title: string;
-	body: string;
-	sourceReference?: string;
-	sourceUrl?: string;
-	verificationStatus: string;
-	currentFactsAllowed: boolean;
-	effectiveDate?: string;
-	contentVersion: number;
-	sortOrder: number;
+        id: string;
+        topicId: string;
+        sourceDocumentId: string;
+        noteKind: "official_note" | "coaching_note" | "current_detail" | "source_boundary" | string;
+        title: string;
+        body: string;
+        sourceReference?: string;
+        sourceUrl?: string;
+        verificationStatus: string;
+        currentFactsAllowed: boolean;
+        effectiveDate?: string;
+        contentVersion: number;
+        sortOrder: number;
+};
+
+export type AcademyQuestion = {
+  id: string;
+  topicId: string;
+  questionKind: "verified_pyq" | "practice" | string;
+  questionText: string;
+  correctAnswer?: string;
+  explanation?: string;
+  sourceReference?: string;
+  verificationStatus: string;
 };
 
 export type TopicDetail = {
-	topic: AcademyTopic;
-	studyMaterial: StudyMaterial;
-	visuals: TopicVisualBlueprint[];
-	chapterNotes: AcademyChapterNote[];
-	questions: Array<{
-    id: string;
-    questionKind: "verified_pyq" | "practice";
-    questionText: string;
-    correctAnswer?: string;
-    explanation?: string;
-    sourceReference?: string;
-    verificationStatus: string;
-  }>;
+        topic: AcademyTopic;
+        studyMaterial: StudyMaterial;
+        visuals: TopicVisualBlueprint[];
+        chapterNotes: AcademyChapterNote[];
+        questions: AcademyQuestion[];
 };
 
 type ApiEnvelope<T> = { status: string; data: T; message?: string };
@@ -122,4 +125,8 @@ export const academyApi = {
   getExam: (code: string) => academyRequest<{ exam: AcademyExam; papers: AcademyPaper[] }>(`/exams/${code}`),
   getSyllabus: (exam = "MTS_PM_MG", paper?: string) => academyRequest<{ exam: AcademyExam; papers: AcademyPaper[]; topics: AcademyTopic[] }>(`/syllabus?exam=${encodeURIComponent(exam)}${paper ? `&paper=${encodeURIComponent(paper)}` : ""}`),
   getTopic: (id: string) => academyRequest<TopicDetail>(`/topics/${id}`),
+  listTopics: (exam = "MTS_PM_MG", paper?: string) =>
+    academyRequest<AcademyTopic[]>(`/topics?exam=${encodeURIComponent(exam)}${paper ? `&paper=${encodeURIComponent(paper)}` : ""}`),
+  listQuestions: (topicId?: string) =>
+    academyRequest<AcademyQuestion[]>(`/questions${topicId ? `?topicId=${encodeURIComponent(topicId)}` : ""}`),
 };

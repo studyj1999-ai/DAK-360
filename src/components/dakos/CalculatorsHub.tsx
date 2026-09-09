@@ -57,7 +57,7 @@ const CALCULATORS: CalcMeta[] = [
   { code: "RPLI", name: "RPLI Calculator", icon: "🛡️", description: "Rural eligibility & official quote", color: "from-rose-500 to-orange-500" },
 ];
 
-export default function CalculatorsHub() {
+export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string) => void }) {
           const [active, setActive] = useState<CalcType | null>(null);
 
   return (
@@ -102,7 +102,7 @@ export default function CalculatorsHub() {
           exit={{ opacity: 0, y: -8 }}
         >
                   {active === "PLI" || active === "RPLI" ? (
-                    <PLICalculator type={active} />
+                    <PLICalculator type={active} onNavigate={onNavigate} />
                   ) : (
                     <SchemeCalculator schemeCode={active as Exclude<CalcType, "PLI" | "RPLI">} />
                   )}
@@ -336,7 +336,7 @@ function TenureControl({ scheme, months, onChange }: { scheme: SchemeConfig; mon
   );
 }
 
-function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
+function PLICalculator({ type, onNavigate }: { type: "PLI" | "RPLI"; onNavigate?: (s: string) => void }) {
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [saStr, setSaStr] = useState("500000");
   const calculatedAge = calculateAgeFromDob(dateOfBirth);
@@ -453,7 +453,7 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
               <div className="text-2xl font-extrabold flex items-center gap-1">
                 <IndianRupee className="h-6 w-6" />
                 {cheapest.monthly.toLocaleString("en-IN")}
-                <span className="text-xs font-normal text-white/80">/month (indicative ±{cheapest.tolerancePercent}%)</span>
+                <span className="text-xs font-normal text-white/80">/month (indicative ±{cheapest.tolerance}%)</span>
               </div>
               <div className="text-xs text-white/80 mt-1">
                 {cheapest.label} · SA ₹{sa.toLocaleString("en-IN")} · monthly mode
@@ -486,12 +486,15 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
             >
               Open official PLI/RPLI quote
             </a>
-            <a
-              href="/dashboard?section=business"
-              className="block mt-2 text-[10px] text-primary hover:underline"
-            >
-              Open the full Postal Insurance Intelligence workspace →
-            </a>
+            {onNavigate && (
+              <button
+                type="button"
+                onClick={() => onNavigate("business")}
+                className="block mt-2 text-[10px] text-primary hover:underline"
+              >
+                Open the full Postal Insurance Intelligence workspace →
+              </button>
+            )}
           </div>
         </div>
       </div>

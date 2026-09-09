@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-	Globe, Search, MapPin, Package, Calculator,
-  HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2,
+        Globe, Search, MapPin, Package, Calculator,
+  HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2, CheckCircle2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -17,11 +17,11 @@ interface Props { onNavigate?: (s: any) => void; onOpenBooking?: () => void; }
 
 const FEATURES = [
   { id: "track" as CitizenFeature, label: "Track Article", desc: "Track Speed Post, registered post, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
-	  { id: "postage" as CitizenFeature, label: "Booking Rate Finder", desc: "Current-rate check with India Post calculator", icon: Calculator, gradient: "from-violet-500 to-fuchsia-500" },
+          { id: "postage" as CitizenFeature, label: "Booking Rate Finder", desc: "Current-rate check with India Post calculator", icon: Calculator, gradient: "from-violet-500 to-fuchsia-500" },
   { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search 1.55 lakh post offices by PIN code", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
   { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 citizen-facing postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
   { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions about postal services answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
-	  { id: "complaints" as CitizenFeature, label: "Service Grievance", desc: "CPGRAMS route for postal service issues", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
+          { id: "complaints" as CitizenFeature, label: "Service Grievance", desc: "CPGRAMS route for postal service issues", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
 ];
 
 export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
@@ -98,10 +98,10 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "track" && <TrackArticle />}
-	          {feature === "find" && <PostOfficeLookup />}
+                  {feature === "find" && <PostOfficeLookup />}
           {feature === "services" && <ServiceGuide />}
-	          {feature === "postage" && <PostageCalculator onOpenBooking={onOpenBooking} />}
-	          {feature === "complaints" && <ComplaintAssistant onOpenBusiness={() => onNavigate?.("business")} />}
+                  {feature === "postage" && <PostageCalculator onOpenBooking={onOpenBooking} />}
+                  {feature === "complaints" && <ComplaintAssistant onOpenBusiness={() => onNavigate?.("business")} />}
           {feature === "faq" && <FaqCenter />}
         </motion.div>
       </AnimatePresence>
@@ -151,6 +151,41 @@ function TrackArticle() {
 // ============================================================================
 // FIND POST OFFICE
 // ============================================================================
+// WMO weather codes mapped to descriptions (client-side fallback — mirrors the Go backend map).
+const WMO_CODES: Record<number, string> = {
+  0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+  45: "Fog", 48: "Depositing rime fog",
+  51: "Light drizzle", 53: "Moderate drizzle", 55: "Dense drizzle",
+  61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
+  71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
+  80: "Slight rain showers", 81: "Moderate rain showers", 82: "Violent rain showers",
+  95: "Thunderstorm", 96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail",
+};
+
+// Direct open-meteo.com fallback (free, no key, CORS-enabled) used when the
+// backend weather proxy is unavailable. Shape matches models.WeatherData.
+async function fetchWeatherDirect(lat: number, lon: number) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,cloud_cover,wind_speed_10m" +
+    "&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto";
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("weather request failed");
+  const data = await res.json();
+  return {
+    temperature: data.current?.temperature_2m,
+    humidity: data.current?.relative_humidity_2m,
+    apparentTemperature: data.current?.apparent_temperature,
+    weatherCode: data.current?.weather_code,
+    weatherDescription: WMO_CODES[data.current?.weather_code] ?? "Current conditions",
+    cloudCover: data.current?.cloud_cover,
+    windSpeed: data.current?.wind_speed_10m,
+    maxTemp: data.daily?.temperature_2m_max?.[0],
+    minTemp: data.daily?.temperature_2m_min?.[0],
+    sunrise: data.daily?.sunrise?.[0],
+    sunset: data.daily?.sunset?.[0],
+  };
+}
+
 export function PostOfficeLookup() {
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"pin" | "name">("pin");
@@ -159,6 +194,7 @@ export function PostOfficeLookup() {
   const [errorMsg, setErrorMsg] = useState("");
   const [selected, setSelected] = useState<any | null>(null);
   const [weather, setWeather] = useState<any | null>(null);
+  const [weatherError, setWeatherError] = useState(false);
   const [geo, setGeo] = useState<any | null>(null);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
@@ -190,6 +226,7 @@ export function PostOfficeLookup() {
   const handleSelectPostOffice = async (po: any) => {
     setSelected(po);
     setWeather(null);
+    setWeatherError(false);
     setGeo(null);
     setWeatherLoading(true);
 
@@ -202,15 +239,26 @@ export function PostOfficeLookup() {
       const geoData = await geoRes.json();
       if (geoData.status === "success" && geoData.location) {
         setGeo(geoData.location);
-        // Fetch weather using the geocoded coordinates
-        const wRes = await fetch(`/api/v1/external/weather?lat=${geoData.location.lat}&lon=${geoData.location.lon}`);
-        const wData = await wRes.json();
-        if (wData.status === "success") {
-          setWeather(wData.weather);
+        // Fetch weather using the geocoded coordinates — backend first, then a
+        // direct open-meteo fallback so the widget still works when the backend
+        // weather proxy is unavailable.
+        const { lat, lon } = geoData.location;
+        let w: any = null;
+        try {
+          const wRes = await fetch(`/api/v1/external/weather?lat=${lat}&lon=${lon}`);
+          const wData = await wRes.json();
+          if (wData.status === "success" && wData.weather) w = wData.weather;
+        } catch { /* fall through to direct */ }
+        if (!w) {
+          try { w = await fetchWeatherDirect(lat, lon); } catch { /* leave null */ }
         }
+        if (w) setWeather(w); else setWeatherError(true);
+      } else {
+        setWeatherError(true);
       }
     } catch (e) {
       console.log("Weather/geo fetch failed");
+      setWeatherError(true);
     } finally {
       setWeatherLoading(false);
     }
@@ -226,10 +274,10 @@ export function PostOfficeLookup() {
       <div className="flex items-center gap-2 mb-3">
         <MapPin className="h-4 w-4 text-primary" />
         <h3 className="font-bold text-sm">Find Post Office</h3>
-	        <Badge variant="outline" className="text-[8px] py-0 ml-auto">Lookup result</Badge>
+                <Badge variant="outline" className="text-[8px] py-0 ml-auto">Lookup result</Badge>
       </div>
       <p className="text-xs text-muted-foreground mb-3">
-	        Search post-office records by PIN code or name — results, map and weather shown inline. Use the official details link to verify service information.
+                Search post-office records by PIN code or name — results, map and weather shown inline. Use the official details link to verify service information.
       </p>
 
       {/* Mode toggle */}
@@ -317,10 +365,10 @@ export function PostOfficeLookup() {
       {/* Selected post office details + map + weather */}
       {selected && (
         <div className="space-y-3 border-t border-border pt-3">
-	          <div className="text-[10px] uppercase tracking-widest text-primary font-semibold">
-	            Selected: {selected.name} · PIN {selected.pincode}
-	          </div>
-	          <a href="https://www.indiapost.gov.in/locate-postoffice" target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center rounded-md border border-primary/30 bg-primary/5 px-2.5 text-[10px] font-semibold text-primary hover:bg-primary/10">More official details <ExternalLink className="ml-1 h-3 w-3" /></a>
+                  <div className="text-[10px] uppercase tracking-widest text-primary font-semibold">
+                    Selected: {selected.name} · PIN {selected.pincode}
+                  </div>
+                  <a href="https://www.indiapost.gov.in/locate-postoffice" target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center rounded-md border border-primary/30 bg-primary/5 px-2.5 text-[10px] font-semibold text-primary hover:bg-primary/10">More official details <ExternalLink className="ml-1 h-3 w-3" /></a>
 
           {/* Details grid */}
           <div className="grid grid-cols-2 gap-2 text-xs">
@@ -414,11 +462,15 @@ export function PostOfficeLookup() {
                 </div>
               )}
             </div>
+          ) : weatherError ? (
+            <div className="p-2 rounded-md border border-dashed border-border bg-muted/30 text-[10px] text-muted-foreground">
+              Current weather is unavailable right now. Post-office details and the map above are unaffected.
+            </div>
           ) : null}
         </div>
-	      )}
-	      <p className="mt-3 rounded-md border border-pink-200 bg-pink-50/60 p-2 text-[10px] leading-4 text-muted-foreground dark:border-pink-900 dark:bg-pink-950/20">Result data is supplied by a postal-code lookup provider, not presented as an official India Post API response. Verify service or delivery information on the India Post page above. PIN/place results are never used to infer booking rates or tariff zones.</p>
-	    </Card>
+              )}
+              <p className="mt-3 rounded-md border border-pink-200 bg-pink-50/60 p-2 text-[10px] leading-4 text-muted-foreground dark:border-pink-900 dark:bg-pink-950/20">Result data is supplied by a postal-code lookup provider, not presented as an official India Post API response. Verify service or delivery information on the India Post page above. PIN/place results are never used to infer booking rates or tariff zones.</p>
+            </Card>
   );
 }
 
@@ -460,11 +512,11 @@ function ServiceGuide() {
 // POSTAGE CALCULATOR (accurate tariff)
 // ============================================================================
 function PostageCalculator({ onOpenBooking }: { onOpenBooking?: () => void }) {
-	return <Card className="border-violet-200 bg-violet-50/50 p-4 dark:border-violet-900 dark:bg-violet-950/20">
-		<div className="flex items-start gap-2.5"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-700 dark:text-violet-300"><Calculator className="h-4 w-4" /></div><div className="min-w-0"><div className="flex flex-wrap items-center gap-1.5"><h3 className="text-sm font-bold">Booking Rate Finder</h3><Badge variant="outline" className="text-[8px] py-0">OFFICIAL CHECK</Badge></div><p className="mt-1 text-xs leading-5 text-muted-foreground">Current postage depends on the article, weight, origin and destination. Use the single Business Booking Rate Finder for the compact service selection and current India Post rate check.</p></div></div>
-		<div className="mt-3 rounded-md border border-violet-200 bg-background/70 p-2.5 text-[10px] leading-4 text-muted-foreground dark:border-violet-900">The former local 2020 tariff calculator is intentionally unavailable here. DAK 360 does not guess a distance zone, GST or final Parcel/Speed Post charge from outdated tables.</div>
-		<div className="mt-3 flex flex-wrap gap-2">{onOpenBooking && <Button type="button" size="sm" className="h-8 text-xs" onClick={onOpenBooking}>Open Booking Rate Finder</Button>}<a href="https://www.indiapost.gov.in/calculate-postage" target="_blank" rel="noreferrer" className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs font-medium hover:bg-accent">Open India Post calculator <ExternalLink className="ml-1 h-3 w-3" /></a></div>
-	</Card>;
+        return <Card className="border-violet-200 bg-violet-50/50 p-4 dark:border-violet-900 dark:bg-violet-950/20">
+                <div className="flex items-start gap-2.5"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-700 dark:text-violet-300"><Calculator className="h-4 w-4" /></div><div className="min-w-0"><div className="flex flex-wrap items-center gap-1.5"><h3 className="text-sm font-bold">Booking Rate Finder</h3><Badge variant="outline" className="text-[8px] py-0">OFFICIAL CHECK</Badge></div><p className="mt-1 text-xs leading-5 text-muted-foreground">Current postage depends on the article, weight, origin and destination. Use the single Business Booking Rate Finder for the compact service selection and current India Post rate check.</p></div></div>
+                <div className="mt-3 rounded-md border border-violet-200 bg-background/70 p-2.5 text-[10px] leading-4 text-muted-foreground dark:border-violet-900">The former local 2020 tariff calculator is intentionally unavailable here. DAK 360 does not guess a distance zone, GST or final Parcel/Speed Post charge from outdated tables.</div>
+                <div className="mt-3 flex flex-wrap gap-2">{onOpenBooking && <Button type="button" size="sm" className="h-8 text-xs" onClick={onOpenBooking}>Open Booking Rate Finder</Button>}<a href="https://www.indiapost.gov.in/calculate-postage" target="_blank" rel="noreferrer" className="inline-flex h-8 items-center rounded-md border border-input bg-background px-3 text-xs font-medium hover:bg-accent">Open India Post calculator <ExternalLink className="ml-1 h-3 w-3" /></a></div>
+        </Card>;
 }
 
 // ============================================================================
@@ -472,19 +524,82 @@ function PostageCalculator({ onOpenBooking }: { onOpenBooking?: () => void }) {
 // ============================================================================
 function ComplaintAssistant({ onOpenBusiness }: { onOpenBusiness?: () => void }) {
   const [type, setType] = useState("");
-	  const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "Savings-account service issue", "Other service issue"];
+  const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "Savings-account service issue", "Other service issue"];
+
+  const GUIDANCE: Record<string, { prepare: string[]; steps: string[] }> = {
+    "Loss of article": {
+      prepare: ["Booking receipt with the article number", "Sender and addressee details", "Date and office of booking"],
+      steps: ["Track the article first — loss can only be investigated after the tracking trail is checked", "Lodge the complaint at the booking post office with the receipt", "If unresolved, escalate on CPGRAMS selecting Department of Posts"],
+    },
+    "Delay in delivery": {
+      prepare: ["Article / tracking number", "Booking date and service used (Speed, Registered, Parcel)"],
+      steps: ["Track the article and note the last scanned location", "Raise an enquiry at the booking or delivery post office", "Escalate on CPGRAMS if there is no movement or no reply"],
+    },
+    "Wrong delivery": {
+      prepare: ["Tracking number of the delivered article", "Date of delivery", "Name of the post office concerned"],
+      steps: ["Report at the delivery post office immediately — misdelivery needs a PO investigation", "Keep any delivery slip or photograph of the wrong article", "Escalate on CPGRAMS with the same reference"],
+    },
+    "Damaged article": {
+      prepare: ["Booking receipt and article number", "Photographs of the damaged article and packing", "Proof of value (invoice) for insured / VP articles"],
+      steps: ["Keep the article, its packing and the receipt until inspection is complete", "Apply at the booking post office — insured and registered articles have a claim process", "Escalate on CPGRAMS with photographs if the claim is refused"],
+    },
+    "Non-delivery of MO": {
+      prepare: ["Money Order receipt with the MO number", "Remitter and payee details", "Date of remittance"],
+      steps: ["Enquire at the remitting post office with the MO receipt", "Note the enquiry reference for follow-up", "Escalate on CPGRAMS if payment is not traced"],
+    },
+    "Misbehavior by staff": {
+      prepare: ["Date, time and office concerned", "Name or designation of the staff member if known", "Witnesses or any written record"],
+      steps: ["Report to the Sub-Postmaster or Postmaster of the office concerned first", "Escalate to the Superintendent / Senior Superintendent of Post Offices of the division", "Use CPGRAMS if no action is taken at the divisional level"],
+    },
+    "Savings-account service issue": {
+      prepare: ["Account number and branch (post office) name", "Transaction receipts / passbook", "Written request already submitted, if any"],
+      steps: ["Submit a written request at the account-holding post office and keep a stamped acknowledgement", "Use the Business workspace below for maturity, closure, loan or claim preparation", "Escalate on CPGRAMS if there is no response within a reasonable period"],
+    },
+    "Other service issue": {
+      prepare: ["Any receipt, booking slip or reference number", "Dates and the office concerned"],
+      steps: ["Raise the issue at the concerned post office and keep the acknowledgement", "Escalate to the divisional office if unresolved", "Use CPGRAMS for a formal, tracked grievance"],
+    },
+  };
+
+  const guidance = type ? GUIDANCE[type] : null;
+
   return (
-	  <div className="space-y-3">
-	    <Card className="border-blue-200 bg-blue-50/60 p-3 dark:border-blue-900 dark:bg-blue-950/20"><div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="text-xs font-bold text-blue-950 dark:text-blue-100">Account or policy service—not a CPGRAMS claim?</p><p className="mt-0.5 text-[10px] leading-4 text-blue-950/75 dark:text-blue-100/75">For savings maturity, death, premature closure, loan or withdrawal preparation, use Savings Scheme Intelligence. For PLI/RPLI maturity, surrender, loan or death claim, use Postal Insurance Intelligence.</p></div>{onOpenBusiness && <Button type="button" size="sm" className="h-8 shrink-0 text-xs" onClick={onOpenBusiness}>Open Business services</Button>}</div></Card>
-	  <Card className="p-4">
-	    <div className="flex items-center gap-2 mb-3"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Service Grievance</h3></div>
-	    <p className="text-xs text-muted-foreground mb-3">Use CPGRAMS for a postal service grievance. This is not the route to calculate, approve or settle a savings or insurance claim.</p>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-1 mb-3">
-        {types.map((t) => (<button key={t} onClick={() => setType(t)} className={`px-1.5 py-1 rounded text-[9px] font-medium text-left ${type === t ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70"}`}>{t}</button>))}
-      </div>
-      <Button className="w-full" disabled={!type} onClick={() => window.open("https://pgportal.gov.in/", "_blank")}><ExternalLink className="h-3.5 w-3.5 mr-1" /> Open CPGRAMS Portal</Button>
-	  </Card>
-	  </div>
+    <div className="space-y-3">
+      <Card className="border-blue-200 bg-blue-50/60 p-3 dark:border-blue-900 dark:bg-blue-950/20"><div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="text-xs font-bold text-blue-950 dark:text-blue-100">Account or policy service—not a CPGRAMS claim?</p><p className="mt-0.5 text-[10px] leading-4 text-blue-950/75 dark:text-blue-100/75">For savings maturity, death, premature closure, loan or withdrawal preparation, use Savings Scheme Intelligence. For PLI/RPLI maturity, surrender, loan or death claim, use Postal Insurance Intelligence.</p></div>{onOpenBusiness && <Button type="button" size="sm" className="h-8 shrink-0 text-xs" onClick={onOpenBusiness}>Open Business services</Button>}</div></Card>
+      <Card className="p-4">
+        <div className="flex items-center gap-2 mb-3"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Service Grievance</h3></div>
+        <p className="text-xs text-muted-foreground mb-3">Pick your issue to see what to prepare and how to escalate. This is not the route to calculate, approve or settle a savings or insurance claim.</p>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-1 mb-3">
+          {types.map((t) => (<button key={t} onClick={() => setType(t === type ? "" : t)} className={`px-1.5 py-1 rounded text-[9px] font-medium text-left ${type === t ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70"}`}>{t}</button>))}
+        </div>
+
+        {guidance && (
+          <div className="mb-3 rounded-lg border border-primary/25 bg-primary/5 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-widest text-primary">Guidance · {type}</div>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <div>
+                <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Keep ready</div>
+                <ul className="mt-1 space-y-1">
+                  {guidance.prepare.map((item) => (<li key={item} className="flex gap-1.5 text-[11px] leading-4 text-foreground"><CheckCircle2 className="mt-0.5 h-3 w-3 flex-shrink-0 text-emerald-600" />{item}</li>))}
+                </ul>
+              </div>
+              <div>
+                <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">How to escalate</div>
+                <ol className="mt-1 space-y-1">
+                  {guidance.steps.map((step, i) => (<li key={step} className="flex gap-1.5 text-[11px] leading-4 text-foreground"><span className="mt-0.5 grid h-3.5 w-3.5 flex-shrink-0 place-items-center rounded-full bg-primary/15 text-[8px] font-black text-primary">{i + 1}</span>{step}</li>))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <Button className="w-full" disabled={!type} onClick={() => window.open("https://pgportal.gov.in/", "_blank")}><ExternalLink className="h-3.5 w-3.5 mr-1" /> Open CPGRAMS Portal{type ? ` for ${type}` : ""}</Button>
+        <div className="mt-2 flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
+          <span>Start at the concerned post office — CPGRAMS is the formal escalation route.</span>
+          <a href="https://www.indiapost.gov.in/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-primary hover:underline">India Post <ExternalLink className="h-2.5 w-2.5" /></a>
+        </div>
+      </Card>
+    </div>
   );
 }
 
