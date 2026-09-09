@@ -5,15 +5,7 @@ import { motion, useInView } from "framer-motion";
 import {
   Mail,
   ArrowRight,
-  GraduationCap,
-  Users,
-  Globe,
-  Bot,
-  Calculator,
-  Settings,
   ShieldCheck,
-  CheckCircle2,
-  ChevronRight,
   Sparkles,
   BookOpen,
   Landmark,
@@ -38,101 +30,6 @@ const POST_RED = "#C8102E";
 const SAFFRON = "#FF9933";
 const INDIA_GREEN = "#138808";
 const GOLD = "#F5C542";
-
-const scrollToId = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-};
-
-/* ─────────────────────────────────────────────────────────────────────
- * Workspace catalog — the six doors into the app
- * ───────────────────────────────────────────────────────────────────── */
-
-type Workspace = {
-  id: string;
-  name: string;
-  hindi: string;
-  tagline: string;
-  description: string;
-  icon: typeof GraduationCap;
-  color: string;      // solid accent
-  soft: string;       // soft tint background
-  ring: string;       // icon circle border
-};
-
-const WORKSPACES: Workspace[] = [
-  {
-    id: "academy",
-    name: "Academy",
-    hindi: "अकादमी",
-    tagline: "Learn & prepare",
-    description:
-      "MTS, Postman and Mail Guard exam paths with the official syllabus, Guide or Manual source text and an honest question bank.",
-    icon: GraduationCap,
-    color: SAFFRON,
-    soft: "rgba(255, 153, 51, 0.08)",
-    ring: "rgba(255, 153, 51, 0.35)",
-  },
-  {
-    id: "business",
-    name: "Business",
-    hindi: "व्यवसाय",
-    tagline: "Serve customers",
-    description:
-      "A DOB-driven PLI/RPLI scheme checker with indicative premiums, savings-scheme intelligence, booking rates, claims and customer advisory.",
-    icon: Users,
-    color: POST_RED,
-    soft: "rgba(200, 16, 46, 0.07)",
-    ring: "rgba(200, 16, 46, 0.32)",
-  },
-  {
-    id: "citizen",
-    name: "Citizen",
-    hindi: "नागरिक",
-    tagline: "Public services",
-    description:
-      "Track articles, find any of 1.55 lakh post offices by PIN with map and weather, the 12-service guide and the grievance route.",
-    icon: Globe,
-    color: INDIA_GREEN,
-    soft: "rgba(19, 136, 8, 0.07)",
-    ring: "rgba(19, 136, 8, 0.32)",
-  },
-  {
-    id: "calculators",
-    name: "Calculators",
-    hindi: "गणक",
-    tagline: "11 postal tools",
-    description:
-      "RD, TD, MIS, SCSS, NSC, KVP, PPF, SSY and Savings Bank projections on reviewed current rates — plus PLI/RPLI DOB checks.",
-    icon: Calculator,
-    color: "#1D6FD1",
-    soft: "rgba(29, 111, 209, 0.08)",
-    ring: "rgba(29, 111, 209, 0.32)",
-  },
-  {
-    id: "assistant",
-    name: "DAK AI",
-    hindi: "डाक एआई",
-    tagline: "Ask anything",
-    description:
-      "One assistant across the whole platform — rules, circulars, syllabus, schemes and services, with honest source labelling.",
-    icon: Bot,
-    color: "#7C3AED",
-    soft: "rgba(124, 58, 237, 0.07)",
-    ring: "rgba(124, 58, 237, 0.32)",
-  },
-  {
-    id: "settings",
-    name: "Settings",
-    hindi: "व्यवस्थापन",
-    tagline: "Roles & governance",
-    description:
-      "Switch your workspace role instantly and review the honest tech-stack register.",
-    icon: Settings,
-    color: "#334155",
-    soft: "rgba(51, 65, 85, 0.07)",
-    ring: "rgba(51, 65, 85, 0.32)",
-  },
-];
 
 /* ─────────────────────────────────────────────────────────────────────
  * Hero stats — count up when scrolled into view
@@ -350,14 +247,6 @@ function GovtHeader({ onEnter }: { onEnter: () => void }) {
         </div>
 
         <div className="flex items-center gap-1 sm:gap-4">
-          <nav className="hidden md:flex items-center gap-1">
-            <button
-              onClick={() => scrollToId("gateway")}
-              className="px-3 py-1.5 text-xs font-medium text-white/70 hover:text-white rounded-md hover:bg-white/10 transition-colors"
-            >
-              Workspaces
-            </button>
-          </nav>
           <Button
             size="sm"
             onClick={onEnter}
@@ -508,13 +397,6 @@ function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: s
               Enter the Dashboard
               <ArrowRight className="h-4 w-4" />
             </motion.button>
-            <button
-              onClick={() => scrollToId("gateway")}
-              className="rounded-full px-6 py-3 text-sm font-bold text-white border border-white/30 hover:border-white/60 hover:bg-white/5 transition-colors flex items-center gap-2"
-            >
-              Explore workspaces
-              <ChevronRight className="h-4 w-4" />
-            </button>
           </motion.div>
 
           {/* Quick actions — one click to a real feature */}
@@ -577,128 +459,6 @@ function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: s
       </div>
 
       <TricolorStripe />
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────────────────────────────
- * The Gateway — one short screen: six doors + the big entrance
- * ───────────────────────────────────────────────────────────────────── */
-
-function GatewaySection({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: string) => void }) {
-  return (
-    <section id="gateway" className="relative px-6 py-14 md:py-16" style={{ background: "#F7F9FC" }}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 mb-4" style={{ borderColor: "rgba(200,16,46,0.25)", background: "rgba(200,16,46,0.05)" }}>
-            <Landmark className="h-3.5 w-3.5" style={{ color: POST_RED }} />
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: POST_RED }}>
-              Six workspaces
-            </span>
-          </div>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-slate-900">
-            Every service, <span style={{ background: `linear-gradient(90deg, ${SAFFRON}, ${POST_RED}, ${INDIA_GREEN})`, WebkitBackgroundClip: "text", backgroundClip: "text", WebkitTextFillColor: "transparent" }}>one national platform</span>
-          </h2>
-          <p className="max-w-xl mx-auto text-sm text-slate-500 mt-3 leading-relaxed">
-            Pick a workspace and start working — each one opens the full section, no sign-up needed.
-          </p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {WORKSPACES.map((w, i) => {
-            const WIcon = w.icon;
-            return (
-              <motion.button
-                key={w.id}
-                initial={{ opacity: 0, y: 34 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.215, 0.61, 0.355, 1] }}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => onNavigate?.(w.id)}
-                className="group relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-xl transition-shadow text-left p-5"
-              >
-                {/* Top accent bar */}
-                <div className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${w.color}, ${w.color}55)` }} />
-                {/* Soft corner wash */}
-                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: w.soft }} />
-
-                <div className="relative flex items-start justify-between">
-                  <div
-                    className="h-11 w-11 rounded-xl flex items-center justify-center border shadow-sm"
-                    style={{ background: w.soft, borderColor: w.ring }}
-                  >
-                    <WIcon className="h-[22px] w-[22px]" style={{ color: w.color }} />
-                  </div>
-                  <div className="text-right">
-                    <div className="text-[11px] font-bold" style={{ color: w.color }}>{w.hindi}</div>
-                    <div className="text-[9px] uppercase tracking-[0.16em] text-slate-400 font-bold">{w.tagline}</div>
-                  </div>
-                </div>
-
-                <h3 className="mt-4 text-lg font-black text-slate-900 tracking-tight">{w.name}</h3>
-                <p className="mt-1.5 text-[12px] leading-[1.55] text-slate-500 line-clamp-2">{w.description}</p>
-
-                <div className="mt-4 flex items-center gap-1.5 text-xs font-bold" style={{ color: w.color }}>
-                  Open workspace
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1.5" />
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
-
-        {/* ── THE GATEWAY — the door into the app ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-          className="relative mt-12 overflow-hidden rounded-2xl px-6 py-10 text-center"
-          style={{ background: `linear-gradient(150deg, ${NAVY_900} 0%, ${NAVY_700} 60%, #16337A 100%)` }}
-        >
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
-            aria-hidden
-          />
-          <h2 className="relative text-2xl md:text-3xl font-black tracking-tight text-white">
-            Begin where you are.
-          </h2>
-          <p className="relative mt-3 text-sm text-white/70 leading-relaxed max-w-md mx-auto">
-            One click takes you into the app — Academy, Business, Citizen or DAK AI.
-            No setup, no account, no waiting.
-          </p>
-          <motion.button
-            onClick={onEnter}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            className="relative mt-7 inline-flex items-center gap-2 rounded-full px-8 py-3.5 text-sm font-bold text-white shadow-xl"
-            style={{ background: `linear-gradient(135deg, #D91E36, ${POST_RED})`, boxShadow: "0 12px 36px -8px rgba(200,16,46,0.6)" }}
-          >
-            <Sparkles className="h-4 w-4" />
-            Enter DAK 360
-            <ArrowRight className="h-4 w-4" />
-          </motion.button>
-          <div className="relative mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-white/55">
-            <span className="inline-flex items-center gap-1">
-              <CheckCircle2 className="h-3.5 w-3.5" style={{ color: INDIA_GREEN }} />
-              Source-aware answers
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="h-3.5 w-3.5" style={{ color: GOLD }} />
-              Reviewed current rates
-            </span>
-          </div>
-        </motion.div>
-      </div>
     </section>
   );
 }
@@ -774,7 +534,7 @@ function GovtFooter() {
 }
 
 /* ─────────────────────────────────────────────────────────────────────
- * Main landing page — the classic intro, a couple of screens, the door
+ * Main landing page — the classic intro screen, then the door straight to the app
  * ───────────────────────────────────────────────────────────────────── */
 
 export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) => void }) {
@@ -786,7 +546,6 @@ export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) =
     <div className="bg-white text-slate-900">
       <GovtHeader onEnter={handleEnter} />
       <Hero onEnter={handleEnter} onNavigate={onNavigate} />
-      <GatewaySection onEnter={handleEnter} onNavigate={onNavigate} />
       <GovtFooter />
     </div>
   );

@@ -12,6 +12,7 @@ import {
   Clock3,
   FileText,
   GraduationCap,
+  Library,
   LockKeyhole,
   Medal,
   NotebookPen,
@@ -21,10 +22,11 @@ import {
 } from "lucide-react";
 import { academyApi, type AcademyExam, type AcademyPaper, type AcademyTopic, type TopicDetail, type AcademyQuestion } from "@/lib/academy";
 import { AcademyBookIndex } from "@/components/dakos/AcademyBookIndex";
+import AcademyManualsLibrary, { academyManualsLensDescription } from "@/components/dakos/AcademyManualsLibrary";
 import { AcademySyllabusSheet } from "@/components/dakos/AcademySyllabusSheet";
 import { AcademyTextbookReader } from "@/components/dakos/AcademyTextbookReader";
 
-type View = "exams" | "examHome" | "syllabus" | "materials" | "books" | "topic" | "questions";
+type View = "exams" | "examHome" | "syllabus" | "materials" | "manuals" | "books" | "topic" | "questions";
 
 const examPalette = [
   "from-rose-600 via-red-500 to-orange-400",
@@ -48,6 +50,8 @@ export default function AcademyWorkspace() {
   const [syllabusTopics, setSyllabusTopics] = useState<AcademyTopic[]>([]);
   const [paper, setPaper] = useState<AcademyPaper | null>(null);
   const [topicDetail, setTopicDetail] = useState<TopicDetail | null>(null);
+  const [allTopics, setAllTopics] = useState<AcademyTopic[] | null>(null);
+  const [topicOrigin, setTopicOrigin] = useState<"books" | "manuals">("books");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -87,18 +91,27 @@ export default function AcademyWorkspace() {
     finally { setLoading(false); }
   }
 
-  async function openTopic(topic: AcademyTopic) {
+  async function openTopic(topic: AcademyTopic, origin: "books" | "manuals" = "books") {
     setLoading(true); setError("");
-    try { setTopicDetail(await academyApi.getTopic(topic.id)); setView("topic"); }
+    try { setTopicOrigin(origin); setTopicDetail(await academyApi.getTopic(topic.id)); setView("topic"); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load study material."); }
+    finally { setLoading(false); }
+  }
+
+  async function openManuals() {
+    if (allTopics) { setView("manuals"); return; }
+    setLoading(true); setError("");
+    try { setAllTopics(await academyApi.listTopics()); setView("manuals"); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to load the manuals shelf."); }
     finally { setLoading(false); }
   }
 
   const back = () => {
     if (view === "examHome") setView("exams");
     else if (view === "syllabus" || view === "materials" || view === "questions") setView("examHome");
+    else if (view === "manuals") setView("examHome");
     else if (view === "books") setView("materials");
-    else if (view === "topic") setView("books");
+    else if (view === "topic") setView(topicOrigin === "manuals" ? "manuals" : "books");
   };
 
   if (loading && !exams.length) return <div className="rounded-3xl border bg-card p-8 text-sm text-muted-foreground">Loading Academy from the Go study backend…</div>;
@@ -108,9 +121,10 @@ export default function AcademyWorkspace() {
     {error && <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-100"><strong>Academy data is unavailable.</strong><p className="mt-1 opacity-85">{error}</p></div>}
 
     {view === "exams" && <ExamList exams={exams} onOpen={openExam} />}
-    {view === "examHome" && exam && <ExamHome exam={exam} papers={papers} onOpen={(next) => next === "syllabus" ? void openSyllabus() : setView(next)} />}
+    {view === "examHome" && exam && <ExamHome exam={exam} papers={papers} onOpen={(next) => next === "syllabus" ? void openSyllabus() : next === "manuals" ? void openManuals() : setView(next)} />}
     {view === "syllabus" && exam && <AcademySyllabusSheet exam={exam} papers={papers} topics={syllabusTopics} />}
     {view === "materials" && <MaterialPapers papers={activePapers} onSelect={loadTopics} />}
+    {view === "manuals" && allTopics && <AcademyManualsLibrary topics={allTopics} onOpenTopic={(topic) => openTopic(topic, "manuals")} />}
     {view === "books" && paper && <AcademyBookIndex paper={paper} topics={topics} onSelect={openTopic} />}
     {view === "topic" && topicDetail && <AcademyTextbookReader detail={topicDetail} />}
     {view === "questions" && <QuestionsView />}
@@ -128,7 +142,7 @@ function ExamList({ exams, onOpen }: { exams: AcademyExam[]; onOpen: (exam: Acad
 function ExamHome({ exam, papers, onOpen }: { exam: AcademyExam; papers: AcademyPaper[]; onOpen: (view: View) => void }) {
   const paperI = papers.find((entry) => entry.code === "PAPER_I");
   const paperII = papers.find((entry) => entry.code === "PAPER_II");
-  return <><div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white shadow-xl sm:p-8"><div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between"><div><div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-100"><Medal className="h-3.5 w-3.5" /> Active exam</div><h1 className="mt-4 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">{exam.title}</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-indigo-100/80">One exam path. Paper I is common; Paper II is available for Postman and Mail Guard. Study only what the uploaded syllabus asks for.</p></div><div className="grid grid-cols-2 gap-2 sm:w-64"><Stat label="Papers" value={papers.length} icon={FileText} /><Stat label="Source mapped" value="Yes" icon={CheckCircle2} /></div></div></div><div className="grid gap-4 md:grid-cols-3"><ActionCard icon={ClipboardList} title="Syllabus Copy" description="Colorful exam brief with marks, duration, source books, and exact syllabus topics." accent="from-red-500 to-orange-500" onClick={() => onOpen("syllabus")} /><ActionCard icon={BookOpen} title="Study Material" description="Paper I or II → Book / Volume → complete official textbook chapter." accent="from-indigo-500 to-violet-600" onClick={() => onOpen("materials")} /><ActionCard icon={NotebookPen} title="Verified PYQs" description={academyWorkspacePyqDescription} accent="from-emerald-500 to-teal-600" onClick={() => onOpen("questions")} /></div><div className="grid gap-3 sm:grid-cols-2">{[paperI, paperII].filter(Boolean).map((entry) => <div key={entry!.id} className="rounded-2xl border bg-card p-4"><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">{entry!.code.replace("_", " ")}</p><h2 className="mt-1 font-bold">{entry!.title.replace(/^Paper (I|II) — /, "")}</h2><p className="mt-2 text-xs text-muted-foreground">{entry!.eligibilityNote}</p><div className="mt-3 flex gap-2 text-xs"><span className="rounded-lg bg-muted px-2 py-1"><Clock3 className="mr-1 inline h-3 w-3" />{entry!.durationMinutes} min</span><span className="rounded-lg bg-muted px-2 py-1">{entry!.maximumMarks} marks</span><span className="rounded-lg bg-muted px-2 py-1">{entry!.questionCount} Qs</span></div></div>)}</div></>;
+  return <><div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 p-6 text-white shadow-xl sm:p-8"><div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between"><div><div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-indigo-100"><Medal className="h-3.5 w-3.5" /> Active exam</div><h1 className="mt-4 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">{exam.title}</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-indigo-100/80">One exam path. Paper I is common; Paper II is available for Postman and Mail Guard. Study only what the uploaded syllabus asks for.</p></div><div className="grid grid-cols-2 gap-2 sm:w-64"><Stat label="Papers" value={papers.length} icon={FileText} /><Stat label="Source mapped" value="Yes" icon={CheckCircle2} /></div></div></div><div className="grid gap-4 md:grid-cols-2"><ActionCard icon={ClipboardList} title="Syllabus Copy" description="Colorful exam brief with marks, duration, source books, and exact syllabus topics." accent="from-red-500 to-orange-500" onClick={() => onOpen("syllabus")} /><ActionCard icon={BookOpen} title="Study Material" description="Paper I or II → Book / Volume → complete official textbook chapter." accent="from-indigo-500 to-violet-600" onClick={() => onOpen("materials")} /><ActionCard icon={Library} title="Manuals &amp; Guides" description={academyManualsLensDescription} accent="from-amber-500 to-red-600" onClick={() => onOpen("manuals")} /><ActionCard icon={NotebookPen} title="Verified PYQs" description={academyWorkspacePyqDescription} accent="from-emerald-500 to-teal-600" onClick={() => onOpen("questions")} /></div><div className="grid gap-3 sm:grid-cols-2">{[paperI, paperII].filter(Boolean).map((entry) => <div key={entry!.id} className="rounded-2xl border bg-card p-4"><p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">{entry!.code.replace("_", " ")}</p><h2 className="mt-1 font-bold">{entry!.title.replace(/^Paper (I|II) — /, "")}</h2><p className="mt-2 text-xs text-muted-foreground">{entry!.eligibilityNote}</p><div className="mt-3 flex gap-2 text-xs"><span className="rounded-lg bg-muted px-2 py-1"><Clock3 className="mr-1 inline h-3 w-3" />{entry!.durationMinutes} min</span><span className="rounded-lg bg-muted px-2 py-1">{entry!.maximumMarks} marks</span><span className="rounded-lg bg-muted px-2 py-1">{entry!.questionCount} Qs</span></div></div>)}</div></>;
 }
 
 function ActionCard({ icon: Icon, title, description, accent, onClick }: { icon: typeof BookOpen; title: string; description: string; accent: string; onClick: () => void }) { return <button onClick={onClick} className="group rounded-3xl border bg-card p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg"><div className={`grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br ${accent} text-white shadow-md`}><Icon className="h-5 w-5" /></div><h2 className="mt-5 text-lg font-extrabold">{title}</h2><p className="mt-2 text-sm leading-5 text-muted-foreground">{description}</p><span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-primary">Open <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" /></span></button>; }

@@ -14,11 +14,12 @@ describe("public Academy source-only copy", () => {
   });
 
   it("keeps the landing a lean entrance door and leaves detailed Academy source-order claims inside the Academy workspace", () => {
-    // The intro page is intentionally minimal: no long Academy (or any workspace) prose,
-    // no duplicated source-order claims — just the door and short workspace names.
+    // The intro page is intentionally minimal: the classic animated hero,
+    // the enter door, and the reference footer — no workspace feature cards.
     expect(landingSource).not.toContain("complete Guide or Manual source text presented once in source order");
     expect(landingSource).not.toContain("Each Guide or Manual fact is presented once");
-    expect(landingSource).toContain("Enter DAK 360");
+    expect(landingSource).not.toContain("Every service, one national platform");
+    expect(landingSource).toContain("Enter the Dashboard");
     expect(landingSource).toContain('onNavigate("dashboard")');
   });
 });
