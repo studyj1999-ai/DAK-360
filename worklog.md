@@ -51,3 +51,23 @@ Stage Summary:
   occasional line-start em-dashes in justified English text).
 - Scripts persisted: scripts/book/{style.css, build.py, fetch_fonts.py,
   ch1..ch8.html, front.html, closing.html}.
+
+---
+Task ID: 2
+Agent: Super Z (main agent)
+Task: Push the Academy Study Manual work to github.com/studyj1999-ai/DAK-360
+
+Work Log:
+- Local sandbox history was unrelated to the remote DAK-360 repo (which already
+  held the website project); grafted the book work as a new commit on top of
+  origin/main (parent 4601b2f) instead of force-pushing.
+- Staged: 11 book PDFs (8 chapters + front matter + closing + complete book),
+  download/manual-html sources (HTML, images, fonts), scripts/book build system,
+  worklog.md. Excluded internal QA screenshots and raw image-search caches.
+- Committed as studyj1999-ai <Study.j1999@gmail.com>, pushed main
+  4601b2f..f836929, verified via ls-remote, then removed the PAT from git config.
+
+Stage Summary:
+- Remote main now contains the full Academy Study Manual deliverable set.
+- Commit: f836929 "Add Academy Study Manual book: 8 chapter PDFs, complete
+  71-page book, HTML sources and build scripts".
