@@ -29,36 +29,23 @@ import {
 
 import DashboardHome from "@/components/dakos/DashboardHome";
 import DakAssistant from "@/components/dakos/DakAssistant";
-import KnowledgeEngine from "@/components/dakos/KnowledgeEngine";
 import CircularIntelligence from "@/components/dakos/CircularIntelligence";
-import AnalyticsEngine from "@/components/dakos/AnalyticsEngine";
 import CalculatorsHub from "@/components/dakos/CalculatorsHub";
-import KnowledgeGraphExplorer from "@/components/dakos/KnowledgeGraphExplorer";
-import AdminControlCenter from "@/components/dakos/AdminControlCenter";
-import SavingsSchemeIntelligence from "@/components/dakos/SavingsSchemeIntelligence";
-import FinancialIntelligence from "@/components/dakos/FinancialIntelligence";
-import PostalAdvisoryIntelligence from "@/components/dakos/PostalAdvisoryIntelligence";
 import SettingsPage from "@/components/dakos/SettingsPage";
-import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
-import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
 import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
 import BusinessWorkspace, { type Feature as BusinessFeature } from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
-import CalculusLab from "@/components/dakos/CalculusLab";
-import BoutiqueLanding from "@/components/dakos/BoutiqueLanding";
 import DakOSLanding from "@/components/dakos/DakOSLanding";
 
 export type SectionId =
-  | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
-  | "circulars" | "analytics" | "graph" | "calculators"
-  | "products" | "financial" | "advisory" | "claims"
-  | "calendar"
-  | "settings" | "github" | "admin"
+  | "dashboard" | "assistant" | "exam" | "learning"
+  | "circulars" | "calculators" | "calendar"
+  | "settings"
   | "academy" | "business" | "citizen" | "developer"
-  | "calculus" | "boutique" | "landing";
+  | "landing";
 
 interface NavItem {
   id: SectionId;
@@ -142,8 +129,8 @@ export default function Home() {
 
   const navigateTo = (section: SectionId, businessFeature?: BusinessFeature) => {
     const resolvedSection = section === "exam" || section === "learning" ? "academy" : section;
-    // Allow hidden sections (knowledge, learning, graph, calculators, financial, claims, calendar, analytics, github, admin)
-    // to be navigated via dashboard quick links even though they're not in the sidebar
+    // Hidden sections (circulars, calendar, developer) are reachable via
+    // notifications, dashboard cards and Settings even though they're not in the sidebar
     const navItem = NAV_ITEMS.find((n) => n.id === resolvedSection);
     if (navItem && !navItem.roles.includes(role)) {
       toast({ title: "Access restricted", description: `${navItem.label} requires a different role.`, variant: "destructive" });
@@ -162,28 +149,16 @@ export default function Home() {
   const visibleNav = useMemo(() => NAV_ITEMS.filter((n) => n.roles.includes(role)), [role]);
   const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
 
-  // Friendly title for hidden sections (not in sidebar but accessible via dashboard)
+  // Friendly title for hidden sections (not in sidebar but accessible via dashboard/notifications/settings)
   const HIDDEN_TITLES: Partial<Record<SectionId, string>> = {
-    knowledge: "Knowledge Engine",
-    graph: "Knowledge Graph",
-    calculators: "Calculators",
-    financial: "Financial Intelligence",
-    claims: "Claim Intelligence",
-    calendar: "Postal Calendar",
-    analytics: "Analytics",
-    github: "Push to GitHub",
-    admin: "Admin Control",
-    advisory: "Advisory Intelligence",
-    products: "Products & Services",
     circulars: "Circular Intelligence",
+    calendar: "Postal Calendar",
     developer: "Developer Console",
-    calculus: "Calculus Lab",
-    boutique: "Boutique India Post",
   };
   const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK 360";
 
   // ── Full-page sections render without the sidebar/header chrome ──
-  const isFullScreen = activeSection === "calculus" || activeSection === "boutique" || activeSection === "landing";
+  const isFullScreen = activeSection === "landing";
   if (isFullScreen) {
     return (
       <div className="h-screen overflow-y-auto dak-scroll">
@@ -196,8 +171,6 @@ export default function Home() {
             transition={{ duration: 0.3 }}
           >
             {activeSection === "landing" && <DakOSLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
-            {activeSection === "calculus" && <CalculusLab onNavigate={(s) => navigateTo(s as SectionId)} />}
-            {activeSection === "boutique" && <BoutiqueLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -350,18 +323,10 @@ export default function Home() {
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => navigateTo("business", "articles")} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
-              {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
-              {activeSection === "analytics" && <AnalyticsEngine role={role} />}
               {activeSection === "calculators" && <CalculatorsHub onNavigate={(s) => navigateTo(s as SectionId)} />}
-                                  {activeSection === "products" && <SavingsSchemeIntelligence onOpenCalculators={() => navigateTo("calculators")} />}
-              {activeSection === "financial" && <FinancialIntelligence />}
-              {activeSection === "advisory" && <PostalAdvisoryIntelligence />}
-              {activeSection === "claims" && <ClaimIntelligence />}
-              {activeSection === "graph" && <KnowledgeGraphExplorer />}
+              {activeSection === "calendar" && <PostalCalendar />}
               {activeSection === "settings" && <SettingsPage onNavigate={navigateTo} />}
-              {activeSection === "github" && <GitHubPushPage />}
-              {activeSection === "admin" && <AdminControlCenter />}
             </motion.div>
           </AnimatePresence>
         </main>

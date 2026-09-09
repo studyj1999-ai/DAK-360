@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   Calendar, IndianRupee, Sparkles, ArrowRight, RotateCcw, Calculator,
-  MessageCircle, CheckCircle2, TrendingUp, Wallet, Baby,
+  MessageCircle, CheckCircle2, TrendingUp, Wallet, Baby, Bot, Loader2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -78,6 +78,8 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
   const [hasGirlChild, setHasGirlChild] = useState(false);
   const [girlChildAge, setGirlChildAge] = useState("");
   const [showAll, setShowAll] = useState(false);
+  const [aiExplanation, setAiExplanation] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
 
   const age = useMemo(() => calculateAge(dob), [dob]);
   const amount = Number.parseInt(amountInput, 10) || 0;
@@ -99,6 +101,56 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
     setHasGirlChild(false);
     setGirlChildAge("");
     setShowAll(false);
+    setAiExplanation("");
+  };
+
+  /* Ask the advisory API for a warm, customer-friendly explanation the
+   * counter official can read out loud — turns the comparison rows into
+   * a conversation script. */
+  const explainToCustomer = async () => {
+    if (!canAdvise || ranked.length === 0 || aiLoading) return;
+    setAiLoading(true);
+    setAiExplanation("");
+    try {
+      const bestRow = ranked[0];
+      const durationYears = Number.parseInt(bestRow.term, 10) || 5;
+      const principal = mode === "monthly" ? amount * 12 * durationYears : amount;
+      const profile = {
+        age,
+        goal: mode === "monthly" ? "regular monthly saving" : "one-time lump-sum growth",
+        monthlyInvestment: mode === "monthly" ? amount : 0,
+        duration: durationYears,
+        riskTolerance: "capital safety (postal deposits)",
+        taxBracket: "not discussed yet",
+        hasGirlChild,
+        girlChildAge: childAge,
+        isSeniorCitizen: age >= 60,
+      };
+      const recommendations = ranked.slice(0, 3).map((row, i) => ({
+        schemeName: row.name,
+        icon: "",
+        matchScore: 95 - i * 10,
+        projectedValue: Math.round(row.resultValue),
+        projectedInterest: Math.max(0, Math.round(row.resultValue - principal)),
+        monthlyIncome: row.periodicPayout > 0 ? Math.round(row.periodicPayout) : undefined,
+        reasons: [row.eligibilityNote, `Current rate ${row.currentRate}`],
+      }));
+      const res = await fetch("/api/advisory/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ profile, recommendations }),
+      });
+      const data = await res.json();
+      if (data.status === "success" && data.data?.explanation) {
+        setAiExplanation(data.data.explanation);
+      } else {
+        setAiExplanation("Sorry — the explanation service is not responding right now. Please explain the recommended cards above in your own words.");
+      }
+    } catch {
+      setAiExplanation("Sorry — the explanation service is not responding right now. Please explain the recommended cards above in your own words.");
+    } finally {
+      setAiLoading(false);
+    }
   };
 
   return (
@@ -322,6 +374,25 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
             <Button type="button" size="sm" className="mt-2.5 h-8 text-xs" onClick={onOpenCalculators}>
               <Calculator className="mr-1.5 h-3.5 w-3.5" /> Open Postal Calculators
             </Button>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="mt-2.5 h-8 text-xs"
+            disabled={aiLoading}
+            onClick={explainToCustomer}
+          >
+            {aiLoading ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : <Bot className="mr-1.5 h-3.5 w-3.5" />}
+            {aiLoading ? "Writing the explanation..." : aiExplanation ? "Regenerate AI explanation" : "Generate customer-friendly explanation"}
+          </Button>
+          {aiLoading && (
+            <p className="mt-1.5 text-[10px] text-muted-foreground">DAK AI drafts a warm script you can read out to the customer.</p>
+          )}
+          {aiExplanation && (
+            <div className="mt-2.5 rounded-lg border border-primary/30 bg-primary/5 p-2.5 text-[11px] leading-5 whitespace-pre-line">
+              {aiExplanation}
+            </div>
           )}
         </Card>
       )}

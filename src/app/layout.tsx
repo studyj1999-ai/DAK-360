@@ -1,30 +1,32 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import ServiceWorkerRegister from "@/components/dakos/ServiceWorkerRegister";
 
 const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
+        variable: "--font-geist-sans",
+        subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin"],
+        variable: "--font-geist-mono",
+        subsets: ["latin"],
 });
 
 const manrope = Manrope({
-	variable: "--font-manrope",
-	subsets: ["latin"],
+        variable: "--font-manrope",
+        subsets: ["latin"],
 });
 
 const spaceGrotesk = Space_Grotesk({
-	variable: "--font-space-grotesk",
-	subsets: ["latin"],
+        variable: "--font-space-grotesk",
+        subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: "DAK 360 — Postal Knowledge, Services & Learning",
+  manifest: "/manifest.json",
   description:
     "Postal Knowledge, Services & Learning. Unified platform for postal aspirants, employees, trainers, administrators, and knowledge managers. AI-powered knowledge engine, exam intelligence, learning suite, circular intelligence, analytics, calculators, and knowledge graph.",
   keywords: [
@@ -43,6 +45,10 @@ export const metadata: Metadata = {
   authors: [{ name: "Shankar Jadhav" }],
 };
 
+export const viewport: Viewport = {
+  themeColor: "#dc2626",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -51,10 +57,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-		className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${spaceGrotesk.variable} antialiased bg-background text-foreground`}
+                className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} ${spaceGrotesk.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <Toaster />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

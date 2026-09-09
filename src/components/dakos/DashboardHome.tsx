@@ -17,6 +17,7 @@ import {
   Users,
   Send,
   ClipboardCheck,
+  CalendarDays,
 } from "lucide-react";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
@@ -35,7 +36,8 @@ type SectionId =
   | "citizen"
   | "calculators"
   | "assistant"
-  | "settings";
+  | "settings"
+  | "calendar";
 
 interface Props {
   role: UserRole;
@@ -137,6 +139,13 @@ const WORKSPACES: Array<{
     desc: "Ask anything postal",
     icon: Bot,
     gradient: "from-violet-500 to-purple-600",
+  },
+  {
+    id: "calendar",
+    label: "Calendar",
+    desc: "2026 holidays & key dates",
+    icon: CalendarDays,
+    gradient: "from-rose-400 to-pink-600",
   },
 ];
 
@@ -270,7 +279,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature 
             <h2 className="text-sm font-bold">More workspaces</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">Study, public services, tools and answers.</p>
           </motion.div>
-          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
             {WORKSPACES.map((w, i) => {
               const Icon = w.icon;
               return (

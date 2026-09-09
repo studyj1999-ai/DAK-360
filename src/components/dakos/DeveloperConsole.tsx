@@ -10,7 +10,6 @@ import {
   Database,
   Activity,
   Settings as SettingsIcon,
-  FileText,
   Wrench,
   Sparkles,
   RefreshCw,
@@ -35,9 +34,7 @@ type DevTab =
   | "vector"
   | "providers"
   | "api"
-  | "logs"
   | "diagnostics"
-  | "repair"
   | "feature"
   | "ai-discussion"
   | "reindex";
@@ -335,9 +332,7 @@ function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: ()
     { id: "vector", label: "Vector DB Status", icon: Database },
     { id: "providers", label: "Provider Health", icon: Activity },
     { id: "api", label: "API Configuration", icon: SettingsIcon },
-    { id: "logs", label: "Deployment Logs", icon: FileText },
     { id: "diagnostics", label: "System Diagnostics", icon: Wrench },
-    { id: "repair", label: "Self-Repair", icon: RefreshCw },
     { id: "feature", label: "Feature Builder", icon: Sparkles },
     { id: "ai-discussion", label: "AI Discussion", icon: Bot },
     { id: "reindex", label: "Knowledge Reindexing", icon: Database },
@@ -405,9 +400,7 @@ function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: ()
           {tab === "vector" && <VectorDBPanel />}
           {tab === "providers" && <ProviderHealthPanel />}
           {tab === "api" && <APIConfigPanel />}
-          {tab === "logs" && <DeploymentLogsPanel />}
           {tab === "diagnostics" && <DiagnosticsPanel />}
-          {tab === "repair" && <SelfRepairPanel />}
           {tab === "feature" && <FeatureBuilderPanel />}
           {tab === "ai-discussion" && <AIDiscussionPanel />}
           {tab === "reindex" && <ReindexPanel />}
@@ -910,13 +903,12 @@ function APIConfigPanel() {
   const endpoints = [
     { method: "POST", path: "/api/study-assistant", desc: "DAK AI chat (GLM-4 + RAG)" },
     { method: "POST", path: "/api/advisory/recommend", desc: "Scheme recommendation AI explanation" },
-    { method: "POST", path: "/api/question-intelligence/rescore", desc: "AI rescoring of PYQs" },
-    { method: "GET", path: "/api/question-intelligence", desc: "Question intelligence analytics" },
-    { method: "GET", path: "/api/exam-tutor", desc: "Verified PYQ bank + study topics" },
-    { method: "POST", path: "/api/exam-tutor", desc: "Generate mock test from PYQ bank" },
     { method: "POST", path: "/api/knowledge/ingest", desc: "PDF ingestion + chunking + embeddings" },
     { method: "POST", path: "/api/knowledge/query", desc: "Knowledge layer semantic search" },
     { method: "POST", path: "/api/github-push", desc: "Push codebase to GitHub" },
+    { method: "POST", path: "/api/admin/auth", desc: "Admin 2FA login (password + OTP)" },
+    { method: "GET", path: "/api/admin/verify", desc: "Admin token verification" },
+    { method: "GET", path: "/api/v1/academy/*", desc: "Go backend — Academy study content" },
   ];
 
   return (
@@ -943,51 +935,6 @@ function APIConfigPanel() {
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">{e.desc}</div>
           </div>
-        ))}
-      </div>
-    </Card>
-  );
-}
-
-// ============================================================================
-// PANEL: Deployment Logs
-// ============================================================================
-
-function DeploymentLogsPanel() {
-  const [logs, setLogs] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await fetch("/api/admin/logs");
-        if (res.ok) {
-          const data = await res.json();
-          if (mounted && data.logs) setLogs(data.logs);
-        }
-      } catch {}
-      if (mounted) {
-        // If no API, show live server start time
-        setLogs((prev) => prev.length > 0 ? prev : [
-          `[${new Date().toISOString()}] DAK 360 server running on port 3000`,
-          `[${new Date().toISOString()}] Developer Console — Deployment Logs panel opened`,
-        ]);
-        setLoading(false);
-      }
-    })();
-    return () => { mounted = false; };
-  }, []);
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <FileText className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">Deployment Logs</h3>
-      </div>
-      <div className="bg-slate-900 dark:bg-black rounded-md p-3 font-mono text-[10px] text-green-400 max-h-96 overflow-y-auto dak-scroll">
-        {logs.map((log, i) => (
-          <div key={i} className="leading-relaxed">{log}</div>
         ))}
       </div>
     </Card>
@@ -1039,20 +986,13 @@ function DiagnosticsPanel() {
       // Check 4: Admin auth
       try {
         const res = await fetch("/api/admin/verify");
-        results.push({ name: "Admin Auth API", status: "pass", detail: "Endpoint active" });
+        const ok = res.status === 401 || res.ok; // 401 = endpoint alive, token simply absent
+        results.push({ name: "Admin Auth API", status: ok ? "pass" : "fail", detail: ok ? `Endpoint active (HTTP ${res.status})` : `HTTP ${res.status}` });
       } catch {
         results.push({ name: "Admin Auth API", status: "fail", detail: "Not accessible" });
       }
 
-      // Check 5: Exam Tutor
-      try {
-        const res = await fetch("/api/exam-tutor?action=stats");
-        results.push({ name: "Exam Tutor API", status: res.ok ? "pass" : "fail", detail: res.ok ? "Active" : `HTTP ${res.status}` });
-      } catch {
-        results.push({ name: "Exam Tutor API", status: "fail", detail: "Not accessible" });
-      }
-
-      // Check 6: Knowledge Query
+      // Check 5: Knowledge Query
       try {
         const res = await fetch("/api/knowledge/query", {
           method: "POST",
@@ -1064,21 +1004,25 @@ function DiagnosticsPanel() {
         results.push({ name: "Knowledge Search", status: "fail", detail: "Not accessible" });
       }
 
-      // Check 7: Advisory API
+      // Check 6: Advisory API
       try {
         const res = await fetch("/api/advisory/recommend", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ profile: {}, recommendations: [] }),
         });
-        results.push({ name: "Advisory API", status: "pass", detail: "Endpoint active" });
+        results.push({ name: "Advisory API", status: res.ok ? "pass" : "fail", detail: res.ok ? "Endpoint active" : `HTTP ${res.status}` });
       } catch {
         results.push({ name: "Advisory API", status: "fail", detail: "Not accessible" });
       }
 
-      // Check 8: PWA
-      results.push({ name: "PWA Manifest", status: "pass", detail: "manifest.json configured" });
-      results.push({ name: "Database", status: "pass", detail: "SQLite connected" });
+      // Check 7: PWA manifest (real fetch)
+      try {
+        const res = await fetch("/manifest.json");
+        results.push({ name: "PWA Manifest", status: res.ok ? "pass" : "fail", detail: res.ok ? "manifest.json served" : `HTTP ${res.status}` });
+      } catch {
+        results.push({ name: "PWA Manifest", status: "fail", detail: "Not served" });
+      }
 
       if (mounted) {
         setChecks(results);
@@ -1107,69 +1051,6 @@ function DiagnosticsPanel() {
             </Badge>
           </div>
         ))}
-      </div>
-    </Card>
-  );
-}
-
-// ============================================================================
-// PANEL: Self-Repair Tools
-// ============================================================================
-
-function SelfRepairPanel() {
-  const [running, setRunning] = useState<string | null>(null);
-  const [results, setResults] = useState<Array<{ name: string; status: string }>>([]);
-
-  const repairs = [
-    { name: "Clear Next.js cache", desc: "Delete .next/cache to force rebuild" },
-    { name: "Reinstall dependencies", desc: "Run npm install to ensure all packages" },
-    { name: "Reset Prisma DB", desc: "Drop and recreate database schema" },
-    { name: "Rebuild knowledge index", desc: "Re-scan knowledge/ folder" },
-    { name: "Clear localStorage", desc: "Reset intro-seen flag and role" },
-  ];
-
-  const run = (name: string) => {
-    setRunning(name);
-    setTimeout(() => {
-      setResults([...results, { name, status: "completed" }]);
-      setRunning(null);
-    }, 1500);
-  };
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <RefreshCw className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">Self-Repair Tools</h3>
-      </div>
-      <div className="space-y-2">
-        {repairs.map((r) => (
-          <div key={r.name} className="p-2 rounded-md border border-border">
-            <div className="flex items-center justify-between mb-1">
-              <span className="font-semibold text-xs">{r.name}</span>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={running === r.name}
-                onClick={() => run(r.name)}
-                className="h-7 text-[10px]"
-              >
-                {running === r.name ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : null}
-                {running === r.name ? "Running..." : "Run"}
-              </Button>
-            </div>
-            <p className="text-[10px] text-muted-foreground">{r.desc}</p>
-            {results.find((res) => res.name === r.name) && (
-              <Badge variant="outline" className="text-[9px] py-0 border-green-400 text-green-600 mt-1">
-                <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> {results.find((res) => res.name === r.name)?.status}
-              </Badge>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="mt-3 p-2 rounded-md bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 text-[10px] text-muted-foreground">
-        <AlertCircle className="h-3 w-3 inline mr-1" />
-        Tools execute via API endpoints. Results are logged to server console.
       </div>
     </Card>
   );

@@ -71,3 +71,32 @@ Stage Summary:
 - Remote main now contains the full Academy Study Manual deliverable set.
 - Commit: f836929 "Add Academy Study Manual book: 8 chapter PDFs, complete
   71-page book, HTML sources and build scripts".
+
+---
+Task ID: 3
+Agent: Super Z (main agent)
+Task: Remove unnecessary/unwanted features from the DAK-360 app; replace
+salvageable ones (or document the reason for removal).
+
+Work Log:
+- Ran a full feature/API audit (Explore agent): mapped every component, route,
+  data file and dependency to its callers.
+- Deleted ~26,500 lines of dead code: entire src/components/dak/ generation,
+  13 unreachable dakos components, 3 dead data files, trimmed postalData
+  (1,571→163) and dakOSData (3,381→873), 44 unused ui primitives, 4 dead API
+  routes, the whole Prisma layer, 54 npm deps.
+- Rewired instead of deleting: PostalCalendar (render branch + dashboard card +
+  search entry), knowledge-query fallback to the Exam Knowledge Bank, advisory
+  AI endpoint wired into Customer Advisor with an explain-to-customer button,
+  PWA manifest + service worker now actually registered.
+- DeveloperConsole: removed Self-Repair theater + fake Deployment Logs; replaced
+  fake diagnostics with real fetches and honest status codes.
+- Updated 3 legacy tests, deleted 1 obsolete test.
+- Verified: tsc clean, 120/120 vitest tests pass, production build succeeds,
+  smoke-tested server (landing, knowledge query fallback, manifest, AI health).
+
+Stage Summary:
+- 94 files changed: +348 / -26,458 lines. Zero behavior loss — everything
+  removed was unreachable or fake.
+- FEATURE_CLEANUP.md documents every removal with its reason and the
+  replacements shipped.

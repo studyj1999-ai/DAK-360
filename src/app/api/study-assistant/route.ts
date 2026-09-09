@@ -174,45 +174,6 @@ export async function POST(req: NextRequest) {
       knowledgeBankSources.push(`Mock Test: 10 random PYQs from bank`);
     }
 
-    // ─── RAG Layer 2: Query backend knowledge memory (DB) ───
-    let memoryContext = "";
-    let memorySources: string[] = [];
-    try {
-      const { db } = await import("@/lib/db");
-      const keywords = message.toLowerCase()
-        .replace(/[^a-z0-9\s]/g, " ")
-        .split(/\s+/)
-        .filter((w) => w.length > 3)
-        .slice(0, 5);
-
-      if (keywords.length > 0) {
-        const conditions = keywords.flatMap((kw) => [
-          { content: { contains: kw } },
-          { topic: { contains: kw } },
-          { summary: { contains: kw } },
-        ]);
-
-        const memoryResults = await db.knowledgeMemory.findMany({
-          where: { OR: conditions },
-          take: 3,
-          orderBy: { createdAt: "desc" },
-          select: { manual: true, chapter: true, topic: true, content: true, summary: true, ruleNumber: true },
-        });
-
-        if (memoryResults.length > 0) {
-          memoryContext = "\n\n=== RETRIEVED FROM BACKEND KNOWLEDGE MEMORY ===\n";
-          memoryResults.forEach((r, i) => {
-            const excerpt = r.content.substring(0, 500);
-            memoryContext += `\n[Source ${i + 1}: ${r.manual} — ${r.topic}]\n${excerpt}...\n`;
-            memorySources.push(`${r.manual} — ${r.topic}${r.ruleNumber ? ` (${r.ruleNumber})` : ""}`);
-          });
-          memoryContext += "=== END KNOWLEDGE MEMORY ===\n";
-        }
-      }
-    } catch (e) {
-      console.log("[DAK Tutor] Knowledge memory not available, using Exam Knowledge Bank + system prompt only");
-    }
-
     // ─── RAG Layer 2.5: Live external API tools (pincode, weather, holidays, IFSC) ───
     // Detects pincode/weather/holiday/IFSC queries and fetches real-time data
     // from free external APIs (no API key needed). Injects into AI context.
@@ -317,38 +278,37 @@ export async function POST(req: NextRequest) {
     // ─── RAG Layer 3: Live India Post web search (real-time internet data) ───
     // Fetches current India Post news, circulars, rate changes, recruitment updates
     // from the live web. Supplements the static knowledge layer with real-time data.
-	let liveWebContext = "";
-	let liveWebSources: string[] = [];
-	let officialLiveWebHits = 0;
-	try {
-	  const liveData = await fetchLiveIndiaPostData(message, 4);
-	  if (liveData.context && liveData.results.length > 0) {
-		liveWebContext = liveData.context;
-		liveWebSources = liveData.sources;
-		officialLiveWebHits = liveData.results.filter((result) =>
-		  /(^|\.)indiapost\.gov\.in\b|(^|\.)dea\.gov\.in\b|(^|\.)gov\.in\b|(^|\.)indiacode\.nic\.in\b/i.test(result.url)
-		).length;
-	  }
+        let liveWebContext = "";
+        let liveWebSources: string[] = [];
+        let officialLiveWebHits = 0;
+        try {
+          const liveData = await fetchLiveIndiaPostData(message, 4);
+          if (liveData.context && liveData.results.length > 0) {
+                liveWebContext = liveData.context;
+                liveWebSources = liveData.sources;
+                officialLiveWebHits = liveData.results.filter((result) =>
+                  /(^|\.)indiapost\.gov\.in\b|(^|\.)dea\.gov\.in\b|(^|\.)gov\.in\b|(^|\.)indiacode\.nic\.in\b/i.test(result.url)
+                ).length;
+          }
     } catch (e) {
       console.log("[DAK AI] Live web search failed:", e instanceof Error ? e.message : "unknown");
     }
 
-	const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...memorySources, ...externalApiSources, ...liveWebSources];
-	const sourceModes: string[] = [];
-	if (knowledgeLayerContext || memoryContext) sourceModes.push("Academy / Manual");
-	if (knowledgeBankContext) sourceModes.push("PYQ / Study Note");
-	if (officialLiveWebHits > 0) sourceModes.push("Official live source");
-	else if (liveWebSources.length > 0) sourceModes.push("Live web source");
-	if (externalApiContext) sourceModes.push("Lookup API");
+        const allSources = [...knowledgeLayerSources, ...knowledgeBankSources, ...externalApiSources, ...liveWebSources];
+        const sourceModes: string[] = [];
+        if (knowledgeLayerContext) sourceModes.push("Academy / Manual");
+        if (knowledgeBankContext) sourceModes.push("PYQ / Study Note");
+        if (officialLiveWebHits > 0) sourceModes.push("Official live source");
+        else if (liveWebSources.length > 0) sourceModes.push("Live web source");
+        if (externalApiContext) sourceModes.push("Lookup API");
 
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
 
     const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
       (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK 360 Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
       (knowledgeBankContext ? `\n\nYou also have context from the DAK 360 Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
-      (memoryContext ? `\n\nAdditional backend knowledge memory (use as supplementary context):${memoryContext}` : "") +
       (externalApiContext ? `\n\nYou also have LIVE EXTERNAL API RESULTS — real-time data fetched from free public APIs. Use this for: pincode/post office lookups (India Post API), weather (Open-Meteo), Indian public holidays (Nager.Date), and IFSC bank code lookup (Razorpay). Present this data directly to the user in a clean format:${externalApiContext}` : "") +
-	  (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this only as a current-information lead and cite URLs. When the user asks for an official update, use a first-party India Post / Government URL; otherwise state that a result is live-web information, not officially verified:${liveWebContext}` : "") +
+          (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this only as a current-information lead and cite URLs. When the user asks for an official update, use a first-party India Post / Government URL; otherwise state that a result is live-web information, not officially verified:${liveWebContext}` : "") +
       (allSources.length > 0 ? `\n\nAVAILABLE SOURCES for citation: ${allSources.join(" | ")}` : "");
 
     const messages: ChatMessage[] = [
@@ -423,8 +383,8 @@ export async function POST(req: NextRequest) {
       actionType,
       aiProvider,
       ts: Date.now(),
-	  memorySources: allSources.length > 0 ? allSources : undefined,
-	  sourceModes: sourceModes.length > 0 ? sourceModes : ["No retrieved source"],
+          memorySources: allSources.length > 0 ? allSources : undefined,
+          sourceModes: sourceModes.length > 0 ? sourceModes : ["No retrieved source"],
       knowledgeBankHits: {
         notes: kbResults.notes.length,
         pyqs: kbResults.pyqs.length,

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { readFile, readdir, stat } from "fs/promises";
 import { existsSync } from "fs";
 import path from "path";
+import { pyqBank, studyNotes } from "@/data/examKnowledgeBank";
 
 export const runtime = "nodejs";
 
@@ -31,6 +32,10 @@ interface SearchResult {
  *
  * This is the unified knowledge layer that DAK AI queries BEFORE falling back
  * to external AI providers. Knowledge is shared across all modes.
+ *
+ * If the uploaded-documents store (knowledge/) is empty — the default until an
+ * admin uploads PDFs — the search falls back to the built-in Exam Knowledge
+ * Bank (verified PYQs + study notes) so knowledge results are never blank.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -61,7 +66,9 @@ async function searchKnowledge(query: string, maxResults: number): Promise<Searc
   const queryTerms = extractTerms(query);
   const results: SearchResult[] = [];
 
-  if (!existsSync(KNOWLEDGE_DIR)) return results;
+  if (!existsSync(KNOWLEDGE_DIR)) {
+    return searchBuiltinKnowledge(queryTerms, maxResults);
+  }
 
   const allEntries = await readdir(KNOWLEDGE_DIR);
   // Filter to only directories (skip README.md, index.json, etc.)
@@ -105,6 +112,44 @@ async function searchKnowledge(query: string, maxResults: number): Promise<Searc
   }
 
   // Sort by score descending, take top N
+  results.sort((a, b) => b.score - a.score);
+  if (results.length === 0) {
+    // Uploaded store exists but is empty — fall back to the built-in bank.
+    return searchBuiltinKnowledge(queryTerms, maxResults);
+  }
+  return results.slice(0, maxResults);
+}
+
+/* Built-in corpus: the same verified Exam Knowledge Bank that powers DAK AI's
+ * RAG layer. Every PYQ and study note becomes a searchable chunk. */
+function searchBuiltinKnowledge(queryTerms: Record<string, number>, maxResults: number): SearchResult[] {
+  const results: SearchResult[] = [];
+
+  for (const pyq of pyqBank) {
+    const text =
+      `Q (${pyq.circle} ${pyq.year} · ${pyq.subject} · ${pyq.topic}): ${pyq.question}\n` +
+      `Options: ${pyq.options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join(" | ")}\n` +
+      `Answer: ${pyq.correctOptionLetter}. ${pyq.options[pyq.correctOptionIndex]}\n` +
+      `Explanation: ${pyq.explanation}\nSource: ${pyq.source}`;
+    const score = cosineSimilarity(queryTerms, extractTerms(`${pyq.question} ${pyq.topic} ${pyq.subject} ${pyq.explanation}`));
+    if (score > 0.01) {
+      results.push({ docId: `builtin-pyq-${pyq.id}`, category: "pyq", filename: pyq.id, chunkId: 0, text, score });
+    }
+  }
+
+  for (const note of studyNotes) {
+    const rulesText = note.rules.map((r) => `${r.ruleNumber} (${r.manual}): ${r.ruleText} — ${r.plainExplanation}`).join("\n");
+    const text =
+      `Study note — ${note.topic} (${note.subject}, ${note.paper}):\n${note.summary}\n` +
+      `Key points: ${note.keyPoints.join("; ")}\n${rulesText}\n` +
+      (note.memoryTrick ? `Memory trick: ${note.memoryTrick}\n` : "") +
+      `One-minute revision: ${note.oneMinuteRevision}`;
+    const score = cosineSimilarity(queryTerms, extractTerms(`${note.topic} ${note.subject} ${note.summary} ${note.keyPoints.join(" ")} ${rulesText}`));
+    if (score > 0.01) {
+      results.push({ docId: `builtin-note-${note.id}`, category: "study-note", filename: note.id, chunkId: 0, text, score });
+    }
+  }
+
   results.sort((a, b) => b.score - a.score);
   return results.slice(0, maxResults);
 }

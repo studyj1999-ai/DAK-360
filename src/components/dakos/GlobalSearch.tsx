@@ -152,21 +152,14 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
       }
     });
 
-    // 6. Static feature entries — Calculus Lab + Boutique Experience
+    // 6. Static feature entry — Postal Calendar
     const staticFeatures = [
       {
-        title: "Calculus Lab",
-        keywords: "calculus derivative integral limit riemann tangent epsilon delta math visualization",
-        description: "Visualize derivatives, integrals, and limits with KaTeX-rendered formulas on graph paper.",
-        source: "Feature · Academy",
-        section: "calculus",
-      },
-      {
-        title: "Boutique India Post",
-        keywords: "boutique calm sanctuary yoga postal speed post registered parcel savings philately landing",
-        description: "A calmer way to send — India Post reimagined as a sanctuary. Slow, deliberate, considered.",
-        source: "Feature · Citizen",
-        section: "boutique",
+        title: "Postal Calendar 2026",
+        keywords: "calendar holidays gazetted restricted postal holiday exam dates 2026 leave list",
+        description: "Gazetted, restricted and postal holidays plus exam and important dates for 2026, with CSV export.",
+        source: "Feature · Reference",
+        section: "calendar",
       },
     ];
     staticFeatures.forEach((f) => {
