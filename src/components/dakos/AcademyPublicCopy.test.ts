@@ -13,10 +13,12 @@ describe("public Academy source-only copy", () => {
     expect(landingSource).not.toContain("before attempting Practice Questions");
   });
 
-it("keeps detailed source-order claims in Academy-facing copy rather than duplicating them on Dashboard", () => {
-			expect(dashboardSource).not.toContain('title: "Academy"');
-		expect(dashboardSource).not.toContain("Official source text is shown once only");
-		expect(landingSource).toContain("complete Guide or Manual source text presented once in source order");
-		expect(landingSource).toContain("Each Guide or Manual fact is presented once");
-	});
+  it("keeps the landing a lean entrance door and leaves detailed Academy source-order claims inside the Academy workspace", () => {
+    // The intro page is intentionally minimal: no long Academy (or any workspace) prose,
+    // no duplicated source-order claims — just the door and short workspace names.
+    expect(landingSource).not.toContain("complete Guide or Manual source text presented once in source order");
+    expect(landingSource).not.toContain("Each Guide or Manual fact is presented once");
+    expect(landingSource).toContain("Enter DAK 360");
+    expect(landingSource).toContain('onNavigate("dashboard")');
+  });
 });

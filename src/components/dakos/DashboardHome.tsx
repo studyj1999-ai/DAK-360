@@ -5,113 +5,303 @@ import {
   ArrowRight,
   Bot,
   Calculator,
-  Compass,
-  FileSearch,
+  GraduationCap,
+  Globe,
   Mail,
-  MessageSquareText,
-  ShieldCheck,
+  Search,
+  Settings,
   Sparkles,
+  Package,
+  ShieldCheck,
+  TrendingUp,
+  Users,
+  Send,
+  ClipboardCheck,
 } from "lucide-react";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
-type SectionId =
-  | "dashboard" | "assistant" | "knowledge" | "exam" | "learning"
-  | "circulars" | "analytics" | "calculators" | "graph"
-  | "products" | "advisory" | "claims"
-  | "calendar" | "settings" | "github" | "admin"
-  | "academy" | "business" | "citizen" | "developer"
-  | "calculus" | "boutique";
+export type BusinessFeatureId =
+  | "advisory"
+  | "savings"
+  | "insurance"
+  | "articles"
+  | "financial"
+  | "claims";
+
+type SectionId = string;
 
 interface Props {
   role: UserRole;
   onNavigate: (section: SectionId) => void;
-  xp?: number;
-  level?: number;
-  xpToNext?: number;
-  streak?: number;
+  onOpenBusinessFeature?: (feature: BusinessFeatureId) => void;
 }
 
-const AI_PATHS: Array<{
-  title: string;
-  description: string;
-  icon: typeof Bot;
+/* The six Business counter tools — shown right on the home screen,
+ * one tap from the front door, no sidebar hunting. */
+const BUSINESS_FEATURES: Array<{
+  id: BusinessFeatureId;
+  label: string;
+  desc: string;
+  icon: typeof Sparkles;
   gradient: string;
+  tint: string;
 }> = [
   {
-    title: "Ask & explain",
-    description: "Get a direct answer, reasoning and a clear next step.",
-    icon: MessageSquareText,
-    gradient: "from-cyan-400 to-blue-600",
+    id: "advisory",
+    label: "Customer Advisor",
+    desc: "Enter DOB + amount → suitable schemes",
+    icon: Sparkles,
+    gradient: "from-emerald-500 to-teal-500",
+    tint: "border-emerald-200/70",
   },
   {
-    title: "Find a source",
-    description: "Ask DAK AI to locate the relevant official route or record.",
-    icon: FileSearch,
-    gradient: "from-violet-400 to-fuchsia-600",
+    id: "savings",
+    label: "Savings Schemes",
+    desc: "SB, RD, TD, MIS, SCSS, NSC, KVP, PPF, SSA",
+    icon: Package,
+    gradient: "from-teal-500 to-cyan-500",
+    tint: "border-teal-200/70",
   },
   {
-    title: "Calculate with context",
-    description: "Turn customer details into a transparent planning summary.",
-    icon: Calculator,
-    gradient: "from-amber-300 to-orange-600",
+    id: "insurance",
+    label: "Postal Insurance (PLI/RPLI)",
+    desc: "DOB-based scheme & premium check",
+    icon: ShieldCheck,
+    gradient: "from-rose-500 to-orange-500",
+    tint: "border-rose-200/70",
+  },
+  {
+    id: "articles",
+    label: "Articles & Booking",
+    desc: "Mail, parcel & booking rates",
+    icon: Send,
+    gradient: "from-sky-500 to-indigo-500",
+    tint: "border-sky-200/70",
+  },
+  {
+    id: "financial",
+    label: "Financial Intelligence",
+    desc: "Current small-savings rates",
+    icon: TrendingUp,
+    gradient: "from-green-500 to-emerald-500",
+    tint: "border-green-200/70",
+  },
+  {
+    id: "claims",
+    label: "Claims Intelligence",
+    desc: "Documents, steps & forms",
+    icon: ClipboardCheck,
+    gradient: "from-amber-500 to-orange-600",
+    tint: "border-amber-200/70",
   },
 ];
 
-export default function DashboardHome({ role, onNavigate }: Props) {
-  const hour = typeof window === "undefined" ? 8 : new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
+const WORKSPACES = [
+  {
+    id: "academy",
+    label: "Academy",
+    desc: "Exam prep & postal study",
+    icon: GraduationCap,
+    gradient: "from-orange-400 to-amber-500",
+  },
+  {
+    id: "citizen",
+    label: "Citizen",
+    desc: "Track, find offices, FAQ",
+    icon: Globe,
+    gradient: "from-green-500 to-emerald-600",
+  },
+  {
+    id: "calculators",
+    label: "Calculators",
+    desc: "11 postal calculators",
+    icon: Calculator,
+    gradient: "from-sky-500 to-blue-600",
+  },
+  {
+    id: "assistant",
+    label: "DAK AI",
+    desc: "Ask anything postal",
+    icon: Bot,
+    gradient: "from-violet-500 to-purple-600",
+  },
+];
+
+const cardAnim = (i: number) => ({
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay: 0.05 + i * 0.045, duration: 0.3, ease: "easeOut" as const },
+});
+
+export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature }: Props) {
+  const hour = new Date().getHours();
+  const greeting =
+    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
   const profile = roleProfiles.find((item) => item.id === role);
+  const dateLine = new Date().toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 
   return (
-    <main className="min-h-full overflow-hidden rounded-2xl bg-[#060d18] text-slate-100 shadow-2xl shadow-slate-950/15">
-      <div className="relative isolate mx-auto flex min-h-full w-full max-w-6xl flex-col gap-5 overflow-hidden px-4 py-5 sm:px-6 sm:py-7">
-        <div className="pointer-events-none absolute -left-28 top-16 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 top-0 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" />
+    <main className="min-w-0 max-w-full">
+      {/* soft light backdrop — earlier colours with a slight bluish tint */}
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/90 via-white to-white" />
+      <div className="pointer-events-none fixed -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-sky-100/70 blur-3xl" />
+      <div className="pointer-events-none fixed -right-32 top-40 -z-10 h-80 w-80 rounded-full bg-emerald-50/80 blur-3xl" />
 
+      <div className="mx-auto w-full max-w-5xl space-y-6">
+        {/* ── greeting header ── */}
         <motion.header
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28 }}
-          className="relative flex items-center justify-between gap-3"
+          transition={{ duration: 0.3 }}
+          className="flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative flex h-12 w-12 flex-none items-center justify-center rounded-2xl border border-cyan-300/30 bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 shadow-lg shadow-cyan-950/50">
-              <Mail className="h-6 w-6 text-white" strokeWidth={2.2} />
-              <span className="absolute -bottom-1 -right-1 rounded-full border-2 border-[#060d18] bg-amber-300 px-1.5 py-0.5 text-[8px] font-black leading-none text-slate-950">360</span>
+            <div className="grid h-11 w-11 flex-none place-items-center rounded-xl dak-gradient text-white shadow-md dak-glow">
+              <Mail className="h-5 w-5" strokeWidth={2.2} />
             </div>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2"><h1 className="text-lg font-black tracking-tight text-white">DAK 360</h1><span className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.16em] text-cyan-200">AI command centre</span></div>
-              <p className="mt-0.5 truncate text-xs text-slate-400">{greeting}{profile ? `, ${profile.label}` : ""}. Start with a question.</p>
+              <h1 className="truncate text-lg font-black tracking-tight">
+                {greeting}
+                {profile ? `, ${profile.label}` : ""}
+              </h1>
+              <p className="text-xs text-muted-foreground">{dateLine} · What would you like to do?</p>
             </div>
           </div>
-          <div className="hidden items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[9px] font-bold text-emerald-200 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />Assistant ready</div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => onNavigate("assistant")}
+              className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-[11px] font-bold text-violet-700 transition-colors hover:bg-violet-100 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-300"
+            >
+              <Bot className="h-3.5 w-3.5" /> Ask DAK AI
+            </button>
+            <button
+              onClick={() => onNavigate("settings")}
+              className="grid h-8 w-8 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
+              aria-label="Settings"
+            >
+              <Settings className="h-4 w-4" />
+            </button>
+          </div>
         </motion.header>
 
-        <motion.button
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.06, duration: 0.32 }}
-          onClick={() => onNavigate("assistant")}
-          className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0d2140] via-[#102f55] to-[#331664] p-5 text-left shadow-2xl shadow-black/30 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 md:p-7"
-        >
-          <div className="absolute -right-14 -top-16 h-60 w-60 rounded-full border border-white/10 bg-cyan-300/10" />
-          <div className="absolute bottom-0 right-8 h-40 w-40 rounded-full bg-fuchsia-400/15 blur-3xl" />
-          <div className="relative grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
+        {/* ── BUSINESS: serve customers — the six counter tools, front and centre ── */}
+        <section>
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.04, duration: 0.28 }}
+            className="mb-2.5 flex items-end justify-between gap-3"
+          >
             <div>
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.17em] text-cyan-200"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-300/15"><Bot className="h-4 w-4" /></span>DAK AI</div>
-              <h2 className="mt-4 max-w-2xl text-2xl font-black tracking-tight text-white sm:text-3xl">One question. A clear answer.</h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-200/80">Use DAK AI to understand a postal task, prepare a customer discussion, find an official route or work through a calculation with its assumptions visible.</p>
+              <h2 className="flex items-center gap-2 text-sm font-bold">
+                <Users className="h-4 w-4 text-emerald-600" />
+                Serve customers
+                <span className="text-[11px] font-semibold text-muted-foreground">— Business workspace</span>
+              </h2>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Every counter tool opens directly — one tap each.
+              </p>
             </div>
-            <span className="inline-flex items-center gap-2 self-start rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-sm font-bold text-white backdrop-blur-sm lg:self-end">Open DAK AI <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" /></span>
-          </div>
-        </motion.button>
+            <button
+              onClick={() => onNavigate("business")}
+              className="hidden shrink-0 items-center gap-1 text-[11px] font-bold text-primary hover:underline sm:inline-flex"
+            >
+              All business tools <ArrowRight className="h-3 w-3" />
+            </button>
+          </motion.div>
 
-        <section aria-labelledby="ai-paths-heading" className="relative">
-          <div className="mb-2.5 flex items-end justify-between gap-3"><div><h2 id="ai-paths-heading" className="text-sm font-bold text-white">Start with DAK AI</h2><p className="mt-0.5 text-xs text-slate-400">Choose a conversation path; you can switch to any workspace from the sidebar.</p></div><ShieldCheck className="h-4 w-4 flex-none text-emerald-300" aria-label="Source-aware answers" /></div>
-          <div className="grid gap-2.5 md:grid-cols-3">{AI_PATHS.map((path, index) => { const Icon = path.icon; return <motion.button key={path.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + index * 0.05, duration: 0.24 }} onClick={() => onNavigate("assistant")} className="group rounded-2xl border border-white/10 bg-white/[0.045] p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-white/[0.075] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"><span className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${path.gradient} shadow-lg shadow-slate-950/30`}><Icon className="h-4 w-4 text-white" /></span><h3 className="mt-3 text-sm font-bold text-white">{path.title}</h3><p className="mt-1 text-xs leading-relaxed text-slate-400">{path.description}</p><span className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-cyan-200">Ask DAK AI <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" /></span></motion.button>; })}</div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {BUSINESS_FEATURES.map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <motion.button
+                  key={f.id}
+                  {...cardAnim(i)}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() =>
+                    onOpenBusinessFeature
+                      ? onOpenBusinessFeature(f.id)
+                      : onNavigate("business")
+                  }
+                  className={`group flex min-w-0 items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg ${f.tint}`}
+                >
+                  <span
+                    className={`grid h-10 w-10 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-md ${f.gradient}`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold">{f.label}</span>
+                    <span className="block truncate text-[11px] text-muted-foreground">{f.desc}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+                </motion.button>
+              );
+            })}
+          </div>
         </section>
 
-        <div className="relative flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-950/35 px-3 py-2.5 text-[10px] text-slate-400"><span className="inline-flex items-center gap-1.5"><Compass className="h-3.5 w-3.5 text-cyan-200" />Ask in your own words—DAK AI will ask a clarifying question when details are missing.</span><button type="button" onClick={() => onNavigate("calculators")} className="font-bold text-cyan-200 transition-colors hover:text-white">Open postal calculators <ArrowRight className="ml-0.5 inline h-3 w-3" /></button></div>
+        {/* ── other workspaces ── */}
+        <section>
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.28 }}
+            className="mb-2.5"
+          >
+            <h2 className="text-sm font-bold">More workspaces</h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">Study, public services, tools and answers.</p>
+          </motion.div>
+          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            {WORKSPACES.map((w, i) => {
+              const Icon = w.icon;
+              return (
+                <motion.button
+                  key={w.id}
+                  {...cardAnim(i + 6)}
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => onNavigate(w.id)}
+                  className="group flex min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg"
+                >
+                  <span
+                    className={`grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br text-white shadow-sm ${w.gradient}`}
+                  >
+                    <Icon className="h-4.5 w-4.5 h-[18px] w-[18px]" />
+                  </span>
+                  <span>
+                    <span className="block truncate text-sm font-bold">{w.label}</span>
+                    <span className="block truncate text-[11px] text-muted-foreground">{w.desc}</span>
+                  </span>
+                </motion.button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── quick help strip ── */}
+        <motion.footer
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.55, duration: 0.3 }}
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card/70 px-3.5 py-2.5 text-[11px] text-muted-foreground"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Search className="h-3.5 w-3.5 text-primary" />
+            Press <kbd className="rounded border border-border bg-muted px-1 font-mono text-[9px]">Ctrl K</kbd> to search everything
+          </span>
+          <button
+            onClick={() => onNavigate("calculators")}
+            className="font-bold text-primary hover:underline"
+          >
+            Open postal calculators <ArrowRight className="inline h-3 w-3" />
+          </button>
+        </motion.footer>
       </div>
     </main>
   );

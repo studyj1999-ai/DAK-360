@@ -13,7 +13,7 @@ describe("Business product navigation", () => {
 		expect(productHubSource).toContain('savings: ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF"]');
 		expect(productHubSource).toContain('insurance: ["PLI", "RPLI"]');
 		expect(productHubSource).toContain('articles: ["IPPB", "Postal Services"]');
-			expect(businessSource).toContain('<ProductsServicesHub scope="savings" />');
+		expect(businessSource).toContain('<SavingsSchemeIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
 		expect(businessSource).toContain('<PostalInsuranceIntelligence />');
 		expect(businessSource).not.toContain('<ProductsServicesHub scope="insurance" />');
 		expect(businessSource).toContain('<BookingRateFinder />');

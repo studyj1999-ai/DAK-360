@@ -43,7 +43,7 @@ import ClaimIntelligence from "@/components/dakos/ClaimIntelligence";
 import GitHubPushPage from "@/components/dakos/GitHubPushPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
 import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
-import BusinessWorkspace from "@/components/dakos/BusinessWorkspace";
+import BusinessWorkspace, { type Feature as BusinessFeature } from "@/components/dakos/BusinessWorkspace";
 import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
@@ -100,7 +100,7 @@ export default function Home() {
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
           const [searchOpen, setSearchOpen] = useState(false);
-          const [businessInitialFeature, setBusinessInitialFeature] = useState<"articles" | undefined>();
+  const [businessInitialFeature, setBusinessInitialFeature] = useState<BusinessFeature | undefined>();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -140,7 +140,7 @@ export default function Home() {
     []
   );
 
-  const navigateTo = (section: SectionId) => {
+  const navigateTo = (section: SectionId, businessFeature?: BusinessFeature) => {
     const resolvedSection = section === "exam" || section === "learning" ? "academy" : section;
     // Allow hidden sections (knowledge, learning, graph, calculators, financial, claims, calendar, analytics, github, admin)
     // to be navigated via dashboard quick links even though they're not in the sidebar
@@ -149,6 +149,9 @@ export default function Home() {
       toast({ title: "Access restricted", description: `${navItem.label} requires a different role.`, variant: "destructive" });
       return;
     }
+    // Deep-link a specific Business feature from the home screen / citizen handoff.
+    // Plain sidebar navigation (no explicit feature) always lands on the Business feature list.
+    if (resolvedSection === "business") setBusinessInitialFeature(businessFeature);
     setActiveSection(resolvedSection);
     setMobileNavOpen(false);
     if (typeof window !== "undefined") {
@@ -339,15 +342,12 @@ export default function Home() {
                 <DashboardHome
                   role={role}
                   onNavigate={navigateTo}
-                  xp={0}
-                  level={1}
-                  xpToNext={200}
-                  streak={1}
+                  onOpenBusinessFeature={(f) => navigateTo("business", f)}
                 />
               )}
               {activeSection === "academy" && <AcademyWorkspace />}
-                              {activeSection === "business" && <BusinessWorkspace role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
-                      {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => { setBusinessInitialFeature("articles"); navigateTo("business"); }} />}
+              {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
+              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => navigateTo("business", "articles")} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
               {activeSection === "knowledge" && <KnowledgeEngine onXpEarn={addXp} />}

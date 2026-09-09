@@ -2,24 +2,34 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("Dashboard/Home hierarchy", () => {
-	it("makes DAK AI the home-screen focus without promoting Academy", () => {
-		const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
+        const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
+        const page = readFileSync(new URL("../../app/page.tsx", import.meta.url), "utf8");
 
-		expect(dashboard).toContain("One question. A clear answer.");
-		expect(dashboard).toContain("AI command centre");
-		expect(dashboard).toContain('onClick={() => onNavigate("assistant")}');
-		expect(dashboard).toContain("Start with DAK AI");
-		expect(dashboard).toContain("Calculate with context");
-		expect(dashboard).toContain('onClick={() => onNavigate("calculators")}');
-		expect(dashboard).not.toContain('section: "academy"');
-		expect(dashboard).not.toContain("Study material for MTS");
-		expect(dashboard).not.toContain("MODE_MENUS");
-	});
+        it("shows every Business counter feature directly on the home screen — no sidebar hunting", () => {
+                expect(dashboard).toContain("Customer Advisor");
+                expect(dashboard).toContain("Savings Schemes");
+                expect(dashboard).toContain("Postal Insurance (PLI/RPLI)");
+                expect(dashboard).toContain("Articles & Booking");
+                expect(dashboard).toContain("Financial Intelligence");
+                expect(dashboard).toContain("Claims Intelligence");
+                expect(dashboard).toContain("onOpenBusinessFeature");
+                expect(dashboard).not.toContain('section: "academy"');
+                expect(dashboard).not.toContain("Study material for MTS");
+                expect(dashboard).not.toContain("MODE_MENUS");
+        });
 
-	it("keeps the main sidebar as the single route list for the remaining workspaces", () => {
-		const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
+        it("deep-links Business features from the home screen through the page router", () => {
+                expect(page).toContain('onOpenBusinessFeature={(f) => navigateTo("business", f)}');
+                expect(page).toContain('<BusinessWorkspace key={businessInitialFeature ?? "home"}');
+                expect(page).toContain('initialFeature={businessInitialFeature}');
+        });
 
-		expect(dashboard).toContain("you can switch to any workspace from the sidebar");
-		expect(dashboard).toContain("Open postal calculators");
-	});
+        it("keeps the other workspaces and calculator access one tap away", () => {
+                expect(dashboard).toContain('id: "academy"');
+                expect(dashboard).toContain('id: "citizen"');
+                expect(dashboard).toContain('id: "calculators"');
+                expect(dashboard).toContain('id: "assistant"');
+                expect(dashboard).toContain('onClick={() => onNavigate(w.id)}');
+                expect(dashboard).toContain("Open postal calculators");
+        });
 });

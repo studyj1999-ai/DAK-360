@@ -10,7 +10,7 @@ describe("Citizen Booking Rate Finder routing", () => {
     expect(citizen).toContain('label: "Booking Rate Finder"');
     expect(citizen).toContain('<PostageCalculator onOpenBooking={onOpenBooking} />');
     expect(citizen).not.toContain('tariffData');
-    expect(page).toContain('setBusinessInitialFeature("articles"); navigateTo("business");');
-    expect(business).toContain('initialFeature?: "articles"');
+    expect(page).toContain('onOpenBooking={() => navigateTo("business", "articles")}');
+    expect(business).toContain('initialFeature?: Feature');
   });
 });

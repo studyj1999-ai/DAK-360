@@ -6,12 +6,12 @@ const booking = readFileSync(new URL("./BookingRateFinder.tsx", import.meta.url)
 const rates = readFileSync(new URL("../../data/currentSchemeRates.ts", import.meta.url), "utf8");
 
 describe("restored Advisor and current-rate journey", () => {
-  it("renders automatic multiple suitable schemes and direct selection controls before the one-scheme detail", () => {
-    expect(advisor).toContain("Suitable schemes for this profile");
-    expect(advisor).toContain("AUTO-UPDATED");
-    expect(advisor).toContain("Scheme comparison");
-    expect(advisor).toContain("Tap any scheme tab above to include or remove it");
-    expect(advisor).toContain("Open one suitable scheme detail");
+  it("shows ranked suitable schemes with one clear headline figure before any detail", () => {
+    expect(advisor).toContain("Recommended for this customer");
+    expect(advisor).toContain("BEST FIT");
+    expect(advisor).toContain("Other matching schemes");
+    expect(advisor).toContain("How to open the discussion");
+    expect(advisor).toContain("buildAdvisorSchemeComparisons");
   });
 
   it("keeps the main Booking post-office search above service selection", () => {
