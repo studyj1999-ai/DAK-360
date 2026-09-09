@@ -3,62 +3,77 @@ import { describe, expect, it } from "vitest";
 
 const source = readFileSync(new URL("./PostalInsuranceIntelligence.tsx", import.meta.url), "utf8");
 
-describe("Postal Insurance New Policy and Claims journey", () => {
-	it("keeps New Policy and Policy Claims as separate feature entries", () => {
-		expect(source).toContain('type InsuranceFeature = "new-policy" | "claims"');
-		expect(source).toContain('useState<InsuranceFeature | null>(null)');
-		expect(source).toContain("New Policy");
-		expect(source).toContain("Policy Claims");
-		expect(source).toContain('feature === "claims"');
-	});
+describe("Postal Insurance DOB-driven scheme checking system", () => {
+  it("keeps the DOB-first architecture: one DOB entry drives every verdict, premium and ladder", () => {
+    expect(source).toContain('type="date"');
+    expect(source).toContain("ageOnDate(dob)");
+    expect(source).toContain("eligibilityVerdicts(family, entryAge)");
+    expect(source).toContain("maturityLadderRows(");
+    expect(source).toContain("estimateIndicativePremium(");
+    expect(source).toContain("schemeComparisonRows(");
+  });
 
-	it("uses one customer facts entry to reveal all policy families and a term discussion dashboard", () => {
-		expect(source).toContain('label="Date of birth"');
-		expect(source).toContain('"Desired sum assured"');
-		expect(source).toContain('"Premium commitment"');
-		expect(source).toContain('label="Premium frequency"');
-		expect(source).toContain('"Official maturity age / term"');
-		expect(source).toContain('"Planning start date"');
-		expect(source).toContain('const newPolicyBasicsEntered = Boolean(form.dateOfBirth && form.sumAssured && form.premiumAmount && form.acceptanceDate)');
-		expect(source).toContain('All {form.family} policy families are compared automatically below');
-		expect(source).not.toContain('newPolicyPlanChosen');
-		expect(source).not.toContain('Tap a policy name to view its details below');
-		expect(source).toContain('if (feature === "new-policy") setShowResult(newPolicyBasicsEntered)');
-		expect(source).toContain("OFFICIAL_MATURITY_OPTIONS");
-	expect(source).not.toContain("DEFAULT_TERM_PLANNER_YEARS");
-	expect(source).not.toContain("TERM_PLANNER_YEARS");
-		expect(source).toContain("Customer policy dashboard");
-		expect(source).toContain("policyOptions.map((policy, index)");
-		expect(source).toContain("official policy family");
-	expect(source).toContain("Official quote required");
-		expect(source).toContain("Get official {form.family} quote");
-	});
+  it("gives every scheme a smart verdict chip with a human reason and a nearest alternative", () => {
+    expect(source).toContain("verdict.chip");
+    expect(source).toContain("verdict.reason");
+    expect(source).toContain("bestAlternativeFor(verdict, allVerdicts)");
+    expect(source).toContain("Closest open option:");
+  });
 
-			it("provides official policy-specific maturity controls and click-to-open policy detail", () => {
-			expect(source).toContain("Official maturity options for {selectedPolicy.label}");
-			expect(source).toContain("Select only a maturity age or term published for this policy.");
-			expect(source).not.toContain("Choose the maturity scenarios to compare");
-			expect(source).not.toContain("Add another whole-year scenario");
+  it("keeps indicative premiums clearly separated from verified reference-table figures", () => {
+    expect(source).toContain("PremiumSourceBadge");
+    expect(source).toContain("fromReferenceTable");
+    expect(source).toContain("Indicative · ±");
+    expect(source).toContain("Reference table · ±");
+    expect(source).toContain("INDICATIVE_DISCLOSURE");
+    expect(source).toContain("How these numbers are produced");
+    expect(source).toContain("band {formatInr(row.premium.band.low)}");
+  });
 
-		expect(source).toContain("Step 2 · Open a policy detail");
-		expect(source).toContain("policyDiscussionGuide(selectedPolicy.policyClass)");
-		expect(source).toContain("Ask the official quote for the plan-specific maturity schedule and premium.");
-		expect(source).toContain("No public plan-specific term table loaded");
-		expect(source).toContain("Maturity & premium summary");
-		expect(source).toContain("For planning reference only");
-		expect(source).not.toContain('min-w-[670px] w-full border-collapse text-left');
-	});
+  it("offers the full customer profile: DOB, sum assured, premium frequency and family toggle", () => {
+    expect(source).toContain("Date of Birth");
+    expect(source).toContain("Sum assured to price");
+    expect(source).toContain('text-[10px] font-bold text-white/70">\n                  Premium frequency');
+    expect(source).toContain('"PLI", "RPLI"');
+    expect(source).toContain('"Monthly", "Quarterly", "Half-yearly", "Annual"');
+    expect(source).toContain("paymentsPerYear(localFrequency)");
+  });
 
-	it("gates the return view behind official bonus and deduction values", () => {
-		expect(source).toContain("Official values → unlock the return view");
-		expect(source).toContain("officialRecordReturnDifference");
-		expect(source).toContain("Return view stays locked until both official values are copied.");
-		expect(source).toContain("Formula: sum assured + official bonus − official deductions.");
-		expect(source).toContain("it is not an interest rate or promised return.");
-	});
+  it("renders infographic views: cards, compare matrix and DOB life timeline", () => {
+    expect(source).toContain('type MatrixView = "cards" | "compare" | "timeline"');
+    expect(source).toContain("CompareMatrix");
+    expect(source).toContain("LifeTimeline");
+    expect(source).toContain("PayoutFlow");
+    expect(source).toContain("DonutChart");
+    expect(source).toContain("HBarList");
+    expect(source).toContain("HeroRing");
+    expect(source).toContain("Cheapest cover from");
+  });
 
-	it("does not present a generic age-and-premium final policy payout estimate", () => {
-		expect(source).toContain("DAK 360 does not estimate a final payable amount.");
-		expect(source).toContain("Before visiting the concerned branch");
-	});
+  it("keeps claim procedures, documents and official SOP links wired", () => {
+    expect(source).toContain('type ClaimType = "maturity" | "death" | "surrender" | "loan"');
+    expect(source).toContain("CLAIM_DOCS");
+    expect(source).toContain("MATURITY_SOP_URL");
+    expect(source).toContain("DEATH_SOP_URL");
+    expect(source).toContain("SURRENDER_SOP_URL");
+    expect(source).toContain("LOAN_SOP_URL");
+    expect(source).toContain("ProcessFlow");
+  });
+
+  it("always routes the customer to the official quote — no premium is presented as final", () => {
+    expect(source).toContain("PLI_QUOTE_URL");
+    expect(source).toContain("Get an official quote");
+    expect(source).toContain("must be confirmed with an official quote from a Head Post Office PLI counter");
+    expect(source).toContain("future bonuses are re-declared every year");
+  });
+
+  it("keeps children policies age-checked against the child, with SA caps intact", () => {
+    const lib = readFileSync(new URL("../../lib/insuranceIntelligence.ts", import.meta.url), "utf8");
+    expect(lib).toContain("childAgeBased: true");
+    expect(lib).toContain("Entry-age window is checked against the child's age (5 to 20 years)");
+    expect(lib).toContain('saMax: 300000');
+    expect(source).toContain("saMax: 300000");
+    expect(source).toContain('(child)');
+    expect(source).toContain("child cover");
+  });
 });

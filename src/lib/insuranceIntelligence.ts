@@ -346,3 +346,616 @@ export function eaPlanOptionsForEntryAge(entryAge: number, sumAssured: number): 
     };
   });
 }
+
+// ─────────────────────────────────────────────────────────────────────────
+// DOB-DRIVEN SCHEME CHECKING SYSTEM
+//
+// Shared rules + an INDICATIVE premium estimate engine used by both the
+// Business "Postal Insurance Intelligence" workspace and the Calculators
+// hub so the two surfaces always agree.
+//
+// VERIFIED DATA (no invention):
+// - Entry-age windows and SA ranges per policy (India Post product pages)
+// - FY 2026-27 bonus rates (Gazette notifications, above)
+// - PLI EA premium table, ages 19-36 (2022 reference table, above)
+// - Money-back schedules per official AEA / Gram Priya structures
+//
+// ESTIMATE-ONLY DATA (clearly labelled in every UI):
+// - Class premium factors approximate WLA / CWLA / AEA / YS / CHILD / PRIYA
+//   premiums from the verified EA anchor
+// - RPLI family factor approximates rural-pool pricing
+// - Mode (frequency) rebates approximate published collection-cost rebates
+// All indicative figures carry a tolerance band and the official-quote CTA.
+// ─────────────────────────────────────────────────────────────────────────
+
+export interface PolicyLimits {
+  entryMin: number;
+  entryMax: number;
+  saMin: number;
+  saMax: number;
+  maturityAges?: readonly number[];
+  terms?: readonly number[];
+  /** WLA family: premiums stop at 60, cover and bonus run to 80. */
+  premiumCeasingAge?: number;
+  /** Children policies: eligibility is driven by the child's age. */
+  childAgeBased?: boolean;
+}
+
+export const POSTAL_POLICY_LIMITS: Record<string, PolicyLimits> = {
+  "PLI-WLA":    { entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000, premiumCeasingAge: 60 },
+  "PLI-EA":     { entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
+  "PLI-CWLA":   { entryMin: 19, entryMax: 50, saMin: 20000, saMax: 5000000, premiumCeasingAge: 60 },
+  "PLI-AEA":    { entryMin: 19, entryMax: 40, saMin: 20000, saMax: 5000000, terms: [15, 20] },
+  "PLI-YS":     { entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
+  "PLI-CHILD":  { entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000, terms: [10, 15, 20], childAgeBased: true },
+  "RPLI-WLA":   { entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000, premiumCeasingAge: 60 },
+  "RPLI-EA":    { entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
+  "RPLI-CWLA":  { entryMin: 19, entryMax: 50, saMin: 10000, saMax: 1000000, premiumCeasingAge: 60 },
+  "RPLI-AEA":   { entryMin: 19, entryMax: 45, saMin: 10000, saMax: 1000000, terms: [15, 20] },
+  "RPLI-PRIYA": { entryMin: 18, entryMax: 45, saMin: 10000, saMax: 1000000, terms: [10] },
+  "RPLI-CHILD": { entryMin: 5, entryMax: 20, saMin: 10000, saMax: 300000, terms: [10, 15, 20], childAgeBased: true },
+};
+
+export function policyLimitsKey(family: InsuranceFamily, policyClass: PolicyClass): string {
+  return `${family}-${policyClass}`;
+}
+
+export function getPolicyLimits(family: InsuranceFamily, policyClass: PolicyClass): PolicyLimits | undefined {
+  return POSTAL_POLICY_LIMITS[policyLimitsKey(family, policyClass)];
+}
+
+// ─── Smart eligibility verdicts ───────────────────────────────────────────
+
+export type InsuranceFamilyFilter = InsuranceFamily | "ALL";
+
+export interface EligibilityVerdict {
+  key: string;
+  family: InsuranceFamily;
+  policyClass: PolicyClass;
+  label: string;
+  entryMin: number;
+  entryMax: number;
+  childAgeBased: boolean;
+  /** null = no DOB entered yet; verdict is "needs DOB". */
+  eligible: boolean | null;
+  chip: string;
+  reason: string;
+  yearsToEligibility?: number;
+  yearsPast?: number;
+}
+
+const POLICY_LABELS: Record<string, string> = {
+  "PLI-WLA": "Suraksha — Whole Life Assurance",
+  "PLI-EA": "Santosh — Endowment Assurance",
+  "PLI-CWLA": "Suvidha — Convertible Whole Life",
+  "PLI-AEA": "Sumangal — Anticipated Endowment",
+  "PLI-YS": "Yugal Suraksha — Joint Life",
+  "PLI-CHILD": "Children Policy",
+  "RPLI-WLA": "Gram Suraksha — Whole Life",
+  "RPLI-EA": "Gram Santosh — Endowment",
+  "RPLI-CWLA": "Gram Suvidha — Convertible WLA",
+  "RPLI-AEA": "Gram Sumangal — Anticipated Endowment",
+  "RPLI-PRIYA": "Gram Priya — 10-Year Money Back",
+  "RPLI-CHILD": "Gram Bal Jeevan Bima",
+};
+
+export function policyLabel(key: string): string {
+  return POLICY_LABELS[key] ?? key;
+}
+
+/**
+ * DOB → per-policy verdict with a human reason and a short chip.
+ * Too young: "opens at 19 — 3 years to go". Too old: "closed at 40 —
+ * 2 years past the window". Eligible: window confirmation.
+ */
+export function eligibilityVerdicts(family: InsuranceFamilyFilter, entryAge: number | null): EligibilityVerdict[] {
+  const entries = Object.entries(POSTAL_POLICY_LIMITS)
+    .filter(([key]) => family === "ALL" || key.startsWith(family === "PLI" ? "PLI-" : "RPLI-"));
+
+  const verdicts: EligibilityVerdict[] = entries.map(([key, limits]) => {
+    const [fam, cls] = key.split("-") as [InsuranceFamily, PolicyClass];
+    const base: EligibilityVerdict = {
+      key,
+      family: fam,
+      policyClass: cls,
+      label: policyLabel(key),
+      entryMin: limits.entryMin,
+      entryMax: limits.entryMax,
+      childAgeBased: !!limits.childAgeBased,
+      eligible: null,
+      chip: "Enter DOB",
+      reason: limits.childAgeBased
+        ? "Entry-age window is checked against the child's age (5 to 20 years)."
+        : `Entry-age window: ${limits.entryMin} to ${limits.entryMax} years.`,
+    };
+    if (entryAge === null) return base;
+
+    const who = limits.childAgeBased ? "child" : "customer";
+    if (entryAge < limits.entryMin) {
+      const yearsToEligibility = limits.entryMin - entryAge;
+      return {
+        ...base,
+        eligible: false,
+        chip: `Opens in ${yearsToEligibility}y`,
+        reason: `Entry window opens at age ${limits.entryMin} — the ${who} is ${yearsToEligibility} year${yearsToEligibility > 1 ? "s" : ""} away from it.`,
+        yearsToEligibility,
+      };
+    }
+    if (entryAge > limits.entryMax) {
+      const yearsPast = entryAge - limits.entryMax;
+      return {
+        ...base,
+        eligible: false,
+        chip: `${yearsPast}y past limit`,
+        reason: `Entry window closed at age ${limits.entryMax} — the ${who} is ${yearsPast} year${yearsPast > 1 ? "s" : ""} past it.`,
+        yearsPast,
+      };
+    }
+    return {
+      ...base,
+      eligible: true,
+      chip: "Eligible now",
+      reason: `${who === "child" ? "Child's age" : "Age"} ${entryAge} is inside the ${limits.entryMin}–${limits.entryMax} entry window.`,
+    };
+  });
+
+  return verdicts;
+}
+
+/**
+ * For an ineligible policy, the best same-family alternative: the eligible
+ * policy with the longest remaining entry runway (most future-proof advice).
+ */
+export function bestAlternativeFor(verdict: EligibilityVerdict, all: EligibilityVerdict[]): EligibilityVerdict | null {
+  const eligible = all.filter((v) => v.family === verdict.family && v.eligible === true);
+  if (eligible.length === 0) return null;
+  return eligible.reduce((best, v) => (v.entryMax > best.entryMax ? v : best), eligible[0]);
+}
+
+// ─── Indicative premium estimate engine ───────────────────────────────────
+
+export const INDICATIVE_TOLERANCE_PERCENT = 15;
+export const INDICATIVE_TOLERANCE_PERCENT_CHILD = 20;
+export const INDICATIVE_DISCLOSURE =
+  "Indicative estimate only — derived from the verified PLI Endowment reference table (2022) with class, family and mode adjustments. It is not an official premium. Get the exact figure from the official PLI/RPLI quote or a Head Post Office PLI counter.";
+
+/**
+ * Class multipliers — how each policy class prices relative to the EA anchor
+ * for the same entry age and equivalent term:
+ * - WLA / CWLA: SA is paid at 80 (not at a chosen maturity), and premiums
+ *   cease at 60 → structurally cheaper (≈ 0.72).
+ * - AEA: survival benefits are paid before maturity, so the same term costs
+ *   more (≈ 1.15).
+ * - YS: two lives under one endowment (≈ 1.10).
+ * - CHILD: child-age rates are favourable (≈ 0.95).
+ * - PRIYA: very short 10-year money-back (≈ 1.12).
+ */
+const CLASS_PREMIUM_FACTORS: Record<PolicyClass, number> = {
+  WLA: 0.72, EA: 1.0, CWLA: 0.72, AEA: 1.15, YS: 1.10, CHILD: 0.95, PRIYA: 1.12,
+};
+
+/** RPLI pool pricing relative to PLI for the same class and term (indicative). */
+const RPLI_FAMILY_FACTOR = 1.08;
+
+/** Mode rebates: total annual outlay relative to 12 × monthly premium. */
+export const MODE_REBATE_FACTORS: Record<PremiumFrequency, number> = {
+  Monthly: 1.0,
+  Quarterly: 0.99,
+  "Half-yearly": 0.985,
+  Annual: 0.98,
+};
+
+/** First-year premiums carry 4.5% tax vs 2.25% for renewals — blended average. */
+const FIRST_YEAR_TAX_BLEND = 0.965;
+
+export function paymentsPerYear(frequency: PremiumFrequency): number {
+  return frequency === "Monthly" ? 12 : frequency === "Quarterly" ? 4 : frequency === "Half-yearly" ? 2 : 1;
+}
+
+/**
+ * EA anchor premium (₹/month per ₹1,00,000 SA) for any (entryAge, maturityAge).
+ * - Exact cell inside the table where it exists.
+ * - Maturity ages between columns (e.g. 51) interpolate between neighbours.
+ * - Entry ages above 36 / below 19 extrapolate along the age axis using the
+ *   per-column end slope; short-term cells missing at older entry ages (term
+ *   < 10y not offered) continue the same slope past the last offered row.
+ * - Hard clamps keep extrapolations sane.
+ */
+export function eaAnchorMonthlyPremium(entryAge: number, maturityAge: number): number | null {
+  const maturities = [...EA_MATURITY_AGES];
+  const mLo = maturities[0];
+  const mHi = maturities[maturities.length - 1];
+  const clampedM = Math.max(mLo, Math.min(mHi, maturityAge));
+
+  const col = (age: number, maturity: number): number | null => {
+    const row = EA_PREMIUM_TABLE_SA_100000[age];
+    const cell = row?.[maturity as EaMaturityAge];
+    return cell ? cell.monthlyInitial : null;
+  };
+
+  const ages = Object.keys(EA_PREMIUM_TABLE_SA_100000).map(Number).sort((a, b) => a - b);
+  const minAge = ages[0];
+  const maxAge = ages[ages.length - 1];
+
+  /** Value of one maturity column at any entry age: exact cell, or slope extrapolation. */
+  const columnAt = (maturity: number, age: number): number | null => {
+    const exact = col(age, maturity);
+    if (exact !== null) return exact;
+
+    // Rows that actually carry this column (columns stop at short terms).
+    const rowsWith = ages.filter((a) => col(a, maturity) !== null);
+    if (rowsWith.length === 0) return null;
+
+    const slope = (a: number, b: number): number | null => {
+      const va = col(a, maturity);
+      const vb = col(b, maturity);
+      return va !== null && vb !== null && vb > va ? vb - va : null;
+    };
+
+    if (age > rowsWith[rowsWith.length - 1]) {
+      // Beyond the last offered row (older age, or extrapolating past 36).
+      const lastAge = rowsWith[rowsWith.length - 1];
+      const prevAge = rowsWith[rowsWith.length - 2] ?? lastAge - 1;
+      const edge = col(lastAge, maturity);
+      if (edge === null) return null;
+      const s = slope(prevAge, lastAge) ?? 18;
+      return Math.min(2600, edge + s * (age - lastAge));
+    }
+    if (age < rowsWith[0]) {
+      // Younger than the first row (children policies).
+      const firstAge = rowsWith[0];
+      const nextAge = rowsWith[1] ?? firstAge + 1;
+      const edge = col(firstAge, maturity);
+      if (edge === null) return null;
+      const s = slope(firstAge, nextAge) ?? 18;
+      return Math.max(30, edge - s * (firstAge - age));
+    }
+    return null; // hole between rows with no slope context — fall through
+  };
+
+  // Neighbouring maturity columns around the (clamped) requested maturity.
+  const lo = maturities.filter((m) => m <= clampedM).pop();
+  const hi = maturities.find((m) => m >= clampedM);
+  if (lo === undefined || hi === undefined) return null;
+
+  const a = lo === hi ? columnAt(lo, entryAge) : columnAt(lo, entryAge);
+  const b = columnAt(hi, entryAge);
+  if (a === null && b === null) return null;
+  if (a === null) return b;
+  if (b === null) return a;
+  if (lo === hi) return Math.max(30, Math.min(a, 2600));
+
+  const t = (clampedM - lo) / (hi - lo);
+  const value = a + (b - a) * t;
+  return Math.max(30, Math.min(value, 2600));
+}
+
+export interface IndicativePremiumInput {
+  family: InsuranceFamily;
+  policyClass: PolicyClass;
+  entryAge: number;
+  sumAssured: number;
+  frequency?: PremiumFrequency;
+  /** EA/YS: chosen maturity age. */
+  maturityAge?: number;
+  /** AEA/PRIYA/CHILD: chosen term. */
+  termYears?: number;
+}
+
+export interface IndicativePremium {
+  monthlyPremium: number;
+  frequency: PremiumFrequency;
+  billedPerPeriod: number;
+  annualOutlay: number;
+  /** Years premiums are actually billed (WLA stops at 60). */
+  premiumTermYears: number;
+  totalOutlay: number;
+  tolerancePercent: number;
+  band: { low: number; high: number };
+  /** true when the figure comes straight from the verified EA table. */
+  fromReferenceTable: boolean;
+  methodNote: string;
+}
+
+/**
+ * Indicative premium for ANY of the 12 PLI/RPLI policy classes.
+ * PLI EA inside the table's ages/maturities uses the exact verified figures;
+ * everything else is the EA anchor × documented adjustment factors.
+ */
+export function estimateIndicativePremium(input: IndicativePremiumInput): IndicativePremium | null {
+  const { family, policyClass, entryAge, sumAssured } = input;
+  const frequency = input.frequency ?? "Monthly";
+  const limits = getPolicyLimits(family, policyClass);
+  if (!limits || sumAssured <= 0 || entryAge < 0) return null;
+
+  const scale = sumAssured / 100000;
+
+  // Resolve the premium-billing term and the anchor maturity age.
+  let premiumTermYears: number;
+  let anchorMaturity: number;
+  let fromReferenceTable = false;
+  let methodNote: string;
+
+  if (policyClass === "WLA" || policyClass === "CWLA") {
+    premiumTermYears = Math.max(5, (limits.premiumCeasingAge ?? 60) - entryAge);
+    anchorMaturity = 60;
+    methodNote =
+      policyClass === "CWLA"
+        ? "Anchored to the EA table at premium-ceasing age 60 with the whole-life class factor; premium rises to the Endowment rate if converted after 5–6 years."
+        : "Anchored to the EA table at premium-ceasing age 60 with the whole-life class factor (SA pays at 80, premiums stop at 60).";
+  } else if (policyClass === "EA" || policyClass === "YS") {
+    const maturityAge = input.maturityAge ?? limits.maturityAges?.[Math.floor((limits.maturityAges?.length ?? 0) / 2)] ?? 60;
+    premiumTermYears = Math.max(5, maturityAge - entryAge);
+    anchorMaturity = maturityAge;
+    methodNote = policyClass === "YS"
+      ? "EA anchor for the same maturity age with the joint-life (two-lives) class factor."
+      : "Scaled directly from the verified PLI Endowment reference table (Ver 4, 26.06.2022).";
+    if (family === "PLI" && policyClass === "EA") {
+      const cell = EA_PREMIUM_TABLE_SA_100000[entryAge]?.[maturityAge as EaMaturityAge];
+      if (cell) fromReferenceTable = true;
+    }
+  } else if (policyClass === "AEA" || policyClass === "PRIYA") {
+    const term = input.termYears ?? limits.terms?.[0] ?? 15;
+    premiumTermYears = term;
+    anchorMaturity = entryAge + term;
+    methodNote = `EA anchor for an equivalent ${term}-year term with the money-back class factor (survival benefits paid before maturity).`;
+  } else {
+    // CHILD
+    const term = input.termYears ?? 15;
+    premiumTermYears = term;
+    anchorMaturity = 35;
+    methodNote = "EA young-age anchor with the child-policy class factor; child premiums are favourable and the term is indicative.";
+  }
+
+  const anchor = eaAnchorMonthlyPremium(
+    policyClass === "CHILD" ? Math.min(entryAge, 19) : entryAge,
+    anchorMaturity,
+  );
+  if (anchor === null) return null;
+
+  const ages = Object.keys(EA_PREMIUM_TABLE_SA_100000).map(Number);
+  const extrapolated = entryAge < Math.min(...ages) || entryAge > Math.max(...ages);
+
+  const classFactor = CLASS_PREMIUM_FACTORS[policyClass];
+  const familyFactor = family === "RPLI" ? RPLI_FAMILY_FACTOR : 1;
+  const childDiscount = policyClass === "CHILD" ? Math.pow(0.97, Math.max(0, 19 - entryAge)) : 1;
+
+  let monthlyPremium: number;
+  let totalOutlay: number;
+
+  if (fromReferenceTable) {
+    const cell = EA_PREMIUM_TABLE_SA_100000[entryAge]![anchorMaturity as EaMaturityAge]!;
+    monthlyPremium = Math.round(cell.monthlyInitial * scale);
+    totalOutlay = Math.round(cell.totalPremium * scale);
+  } else {
+    monthlyPremium = Math.round(anchor * scale * classFactor * familyFactor * childDiscount);
+    totalOutlay = Math.round(monthlyPremium * 12 * premiumTermYears * FIRST_YEAR_TAX_BLEND);
+  }
+
+  const rebate = MODE_REBATE_FACTORS[frequency];
+  const annualOutlay = Math.round(monthlyPremium * 12 * rebate);
+  const billedPerPeriod =
+    frequency === "Monthly" ? monthlyPremium
+    : frequency === "Quarterly" ? Math.round(monthlyPremium * 3 * rebate)
+    : frequency === "Half-yearly" ? Math.round(monthlyPremium * 6 * rebate)
+    : Math.round(monthlyPremium * 12 * rebate);
+  const adjustedTotalOutlay = fromReferenceTable ? totalOutlay : Math.round(totalOutlay * rebate);
+
+  const tolerancePercent =
+    fromReferenceTable ? 10
+    : policyClass === "CHILD" || extrapolated ? INDICATIVE_TOLERANCE_PERCENT_CHILD
+    : INDICATIVE_TOLERANCE_PERCENT;
+
+  return {
+    monthlyPremium,
+    frequency,
+    billedPerPeriod,
+    annualOutlay,
+    premiumTermYears,
+    totalOutlay: adjustedTotalOutlay,
+    tolerancePercent,
+    band: {
+      low: Math.round(monthlyPremium * (1 - tolerancePercent / 100)),
+      high: Math.round(monthlyPremium * (1 + tolerancePercent / 100)),
+    },
+    fromReferenceTable,
+    methodNote,
+  };
+}
+
+// ─── Money-back schedules (official structures) ───────────────────────────
+
+export interface MoneyBackMilestone {
+  year: number;
+  pct: number;
+  isMaturity: boolean;
+}
+
+/** AEA 15-year: 20% at 6/9/12 + 40% at maturity. AEA 20-year: 20% at 6/9/12/15 + 20% at maturity. */
+export function aeaMoneyBackSchedule(termYears: number): MoneyBackMilestone[] {
+  if (termYears === 20) {
+    return [6, 9, 12, 15].map((year) => ({ year, pct: 20, isMaturity: false })).concat({ year: 20, pct: 20, isMaturity: true });
+  }
+  return [6, 9, 12].map((year) => ({ year, pct: 20, isMaturity: false })).concat({ year: 15, pct: 40, isMaturity: true });
+}
+
+/** Gram Priya: 20% at 4 and 7, 60% + bonus at 10. */
+export function priyaMoneyBackSchedule(): MoneyBackMilestone[] {
+  return [
+    { year: 4, pct: 20, isMaturity: false },
+    { year: 7, pct: 20, isMaturity: false },
+    { year: 10, pct: 60, isMaturity: true },
+  ];
+}
+
+// ─── Maturity ladder ──────────────────────────────────────────────────────
+
+export interface MaturityLadderRow {
+  label: string;
+  maturityAge: number;
+  /** Years cover runs (to maturity, or 80 for whole life). */
+  termYears: number;
+  /** Years premiums are billed. */
+  premiumTermYears: number;
+  premium: IndicativePremium;
+  bonusEstimate: ReversionaryBonusEstimate;
+  moneyBack?: MoneyBackMilestone[];
+  premiumCeasingAge?: number;
+}
+
+export interface MaturityLadderInput {
+  family: InsuranceFamily;
+  policyClass: PolicyClass;
+  entryAge: number;
+  sumAssured: number;
+  frequency?: PremiumFrequency;
+}
+
+/**
+ * Every achievable maturity option for the given DOB-derived entry age,
+ * one row per maturity age (EA/YS), term (AEA/PRIYA/CHILD) or the single
+ * age-80 whole-life row (WLA/CWLA).
+ */
+export function maturityLadderRows(input: MaturityLadderInput): MaturityLadderRow[] {
+  const { family, policyClass, entryAge, sumAssured } = input;
+  const frequency = input.frequency ?? "Monthly";
+  const limits = getPolicyLimits(family, policyClass);
+  if (!limits || sumAssured <= 0) return [];
+
+  const rows: MaturityLadderRow[] = [];
+
+  if (policyClass === "WLA" || policyClass === "CWLA") {
+    const bonus = estimateReversionaryBonus(family, policyClass, sumAssured, 80 - entryAge);
+    const premium = estimateIndicativePremium({ family, policyClass, entryAge, sumAssured, frequency });
+    if (bonus && premium) {
+      rows.push({
+        label: "Cover to age 80",
+        maturityAge: 80,
+        termYears: 80 - entryAge,
+        premiumTermYears: premium.premiumTermYears,
+        premium,
+        bonusEstimate: bonus,
+        premiumCeasingAge: 60,
+      });
+    }
+    return rows;
+  }
+
+  if (policyClass === "AEA" || policyClass === "PRIYA") {
+    for (const term of limits.terms ?? []) {
+      // Money-back maturities are capped at age 60 like endowment maturities —
+      // a 20-year term is only offered while entryAge + 20 ≤ 60.
+      if (entryAge + term > 60) continue;
+      const bonus = estimateReversionaryBonus(family, policyClass, sumAssured, term);
+      const premium = estimateIndicativePremium({ family, policyClass, entryAge, sumAssured, frequency, termYears: term });
+      if (bonus && premium) {
+        rows.push({
+          label: `${term}-year money back`,
+          maturityAge: entryAge + term,
+          termYears: term,
+          premiumTermYears: term,
+          premium,
+          bonusEstimate: bonus,
+          moneyBack: policyClass === "PRIYA" ? priyaMoneyBackSchedule() : aeaMoneyBackSchedule(term),
+        });
+      }
+    }
+    return rows;
+  }
+
+  if (policyClass === "CHILD") {
+    // Children-policy premiums are driven by the child's age; the term is
+    // chosen at underwriting (10–20 yrs). One indicative row avoids implying
+    // a term-specific premium that the anchor cannot honestly distinguish.
+    const term = 15;
+    const bonus = estimateReversionaryBonus(family, policyClass, sumAssured, term);
+    const premium = estimateIndicativePremium({ family, policyClass, entryAge, sumAssured, frequency, termYears: term });
+    if (bonus && premium) {
+      rows.push({
+        label: "Child endowment (indicative 15-year term)",
+        maturityAge: entryAge + term,
+        termYears: term,
+        premiumTermYears: term,
+        premium,
+        bonusEstimate: bonus,
+      });
+    }
+    return rows;
+  }
+
+  // EA / YS — one row per achievable maturity age.
+  for (const maturityAge of limits.maturityAges ?? []) {
+    const termYears = maturityAge - entryAge;
+    if (termYears < 5) continue;
+    const bonus = estimateReversionaryBonus(family, policyClass, sumAssured, termYears);
+    const premium = estimateIndicativePremium({ family, policyClass, entryAge, sumAssured, frequency, maturityAge });
+    if (bonus && premium) {
+      rows.push({
+        label: `Mature at ${maturityAge}`,
+        maturityAge,
+        termYears,
+        premiumTermYears: premium.premiumTermYears,
+        premium,
+        bonusEstimate: bonus,
+      });
+    }
+  }
+  return rows;
+}
+
+// ─── Comparison matrix ────────────────────────────────────────────────────
+
+export interface SchemeComparisonRow {
+  key: string;
+  family: InsuranceFamily;
+  policyClass: PolicyClass;
+  label: string;
+  verdict: EligibilityVerdict;
+  entryWindow: string;
+  bonusRate: number;
+  /** Best indicative monthly premium across the ladder (null if none). */
+  startingMonthlyPremium: number | null;
+  startingPremiumIsReference: boolean;
+  /** Best maturity estimate across the ladder at the given SA. */
+  bestMaturity: { value: number; atAge: number; termYears: number } | null;
+  loanAfterYrs: number | null;
+  surrenderAfterYrs: number | null;
+  moneyBack: boolean;
+}
+
+export function schemeComparisonRows(
+  family: InsuranceFamily,
+  entryAge: number | null,
+  sumAssured: number,
+  frequency?: PremiumFrequency,
+): SchemeComparisonRow[] {
+  const verdicts = eligibilityVerdicts(family, entryAge);
+  return verdicts.map((verdict) => {
+    const rows = entryAge !== null && verdict.eligible === true
+      ? maturityLadderRows({ family: verdict.family, policyClass: verdict.policyClass, entryAge, sumAssured, frequency })
+      : [];
+    const bestPremium = rows.length > 0
+      ? rows.reduce((min, r) => (r.premium.monthlyPremium < min.premium.monthlyPremium ? r : min), rows[0])
+      : null;
+    const bestMaturityRow = rows.length > 0
+      ? rows.reduce((max, r) => (r.bonusEstimate.maturityEstimate > max.bonusEstimate.maturityEstimate ? r : max), rows[0])
+      : null;
+    return {
+      key: verdict.key,
+      family: verdict.family,
+      policyClass: verdict.policyClass,
+      label: verdict.label,
+      verdict,
+      entryWindow: `${verdict.entryMin}–${verdict.entryMax}`,
+      bonusRate: BONUS_RATES_FY2026_27[verdict.family]?.[verdict.policyClass] ?? 0,
+      startingMonthlyPremium: bestPremium ? bestPremium.premium.monthlyPremium : null,
+      startingPremiumIsReference: bestPremium?.premium.fromReferenceTable ?? false,
+      bestMaturity: bestMaturityRow
+        ? { value: bestMaturityRow.bonusEstimate.maturityEstimate, atAge: bestMaturityRow.maturityAge, termYears: bestMaturityRow.termYears }
+        : null,
+      loanAfterYrs: loanMinimumMonths(verdict.policyClass) !== null ? (loanMinimumMonths(verdict.policyClass) as number) / 12 : null,
+      surrenderAfterYrs: isSurrenderPolicyClass(verdict.policyClass) ? 3 : null,
+      moneyBack: verdict.policyClass === "AEA" || verdict.policyClass === "PRIYA",
+    };
+  });
+}

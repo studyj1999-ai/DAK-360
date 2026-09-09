@@ -9,9 +9,9 @@ import {
   IndianRupee,
   Info,
   PiggyBank,
-	  Heart,
-	  ArrowLeft,
-	  Sparkles,
+          Heart,
+          ArrowLeft,
+          Sparkles,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,9 +26,12 @@ import {
   calculatePostalProjection,
   formatTenure,
   getTenureOptions,
-  isRpliEntryAgeEligible,
   type PostalCalculatorCode,
 } from "@/lib/postalCalculator";
+import {
+  eligibilityVerdicts,
+  estimateIndicativePremium,
+} from "@/lib/insuranceIntelligence";
 
 type CalcType = "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "SB" | "PLI" | "RPLI";
 
@@ -55,11 +58,11 @@ const CALCULATORS: CalcMeta[] = [
 ];
 
 export default function CalculatorsHub() {
-	  const [active, setActive] = useState<CalcType | null>(null);
+          const [active, setActive] = useState<CalcType | null>(null);
 
   return (
     <div className="space-y-4">
-	      <header className="flex items-center gap-3">
+              <header className="flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <Calculator className="h-6 w-6 text-white" />
         </div>
@@ -72,9 +75,9 @@ export default function CalculatorsHub() {
             9 savings scheme calculators + PLI/RPLI eligibility and official quote access · rates verified for Jul–Sep 2026
           </p>
         </div>
-	      </header>
+              </header>
 
-			{active && <button type="button" onClick={() => setActive(null)} className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Back to all calculators</button>}
+                        {active && <button type="button" onClick={() => setActive(null)} className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Back to all calculators</button>}
 
       {/* Calculator grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2">
@@ -91,20 +94,20 @@ export default function CalculatorsHub() {
         ))}
       </div>
 
-	      <AnimatePresence mode="wait">
-	        {active && <motion.div
+              <AnimatePresence mode="wait">
+                {active && <motion.div
           key={active}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
         >
-	          {active === "PLI" || active === "RPLI" ? (
-	            <PLICalculator type={active} />
-	          ) : (
-	            <SchemeCalculator schemeCode={active as Exclude<CalcType, "PLI" | "RPLI">} />
-	          )}
-	        </motion.div>}
-	      </AnimatePresence>
+                  {active === "PLI" || active === "RPLI" ? (
+                    <PLICalculator type={active} />
+                  ) : (
+                    <SchemeCalculator schemeCode={active as Exclude<CalcType, "PLI" | "RPLI">} />
+                  )}
+                </motion.div>}
+              </AnimatePresence>
     </div>
   );
 }
@@ -335,9 +338,37 @@ function TenureControl({ scheme, months, onChange }: { scheme: SchemeConfig; mon
 
 function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
   const [dateOfBirth, setDateOfBirth] = useState("");
+  const [saStr, setSaStr] = useState("500000");
   const calculatedAge = calculateAgeFromDob(dateOfBirth);
   const isRPLI = type === "RPLI";
-  const rpliAgeEligible = isRpliEntryAgeEligible(calculatedAge);
+  const family = isRPLI ? "RPLI" : "PLI";
+
+  const verdicts = useMemo(
+    () => eligibilityVerdicts(family, calculatedAge),
+    [family, calculatedAge],
+  );
+  const eligible = verdicts.filter((v) => v.eligible === true);
+  const sa = parseInt(saStr) || 0;
+
+  const cheapest = useMemo(() => {
+    if (calculatedAge === null || eligible.length === 0 || sa <= 0) return null;
+    let best: { label: string; monthly: number; tolerance: number; fromRef: boolean } | null = null;
+    for (const v of eligible) {
+      const est = estimateIndicativePremium({
+        family: v.family,
+        policyClass: v.policyClass,
+        entryAge: calculatedAge,
+        sumAssured: sa,
+        frequency: "Monthly",
+      });
+      if (est && (best === null || est.monthlyPremium < best.monthly)) {
+        best = { label: v.label, monthly: est.monthlyPremium, tolerance: est.tolerancePercent, fromRef: est.fromReferenceTable };
+      }
+    }
+    return best;
+  }, [eligible, calculatedAge, sa]);
+
+  const rpliAgeEligible = isRPLI ? (calculatedAge !== null ? calculatedAge >= 19 && calculatedAge <= 55 : null) : null;
 
   return (
     <Card className="p-3">
@@ -345,10 +376,10 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
         <div>
           <h3 className="font-bold text-base flex items-center gap-2">
             <Heart className="h-5 w-5 text-primary" />
-            {type === "PLI" ? "Postal Life Insurance" : "Rural PLI"} Eligibility & Official Quote
+            {type === "PLI" ? "Postal Life Insurance" : "Rural PLI"} DOB Scheme Check
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Premium and maturity benefits depend on policy type, entry age, term and the applicable official table.
+            Enter a date of birth — every {family} scheme is checked and priced for that age, with an indicative premium.
           </p>
         </div>
         <Badge variant="secondary" className="text-sm">
@@ -374,23 +405,73 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
             )}
           </div>
 
-          {isRPLI && rpliAgeEligible !== null && (
-            <div className={`rounded-md border p-3 ${rpliAgeEligible ? "border-green-200 bg-green-50/60 dark:border-green-900 dark:bg-green-950/20" : "border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20"}`}>
-              <div className="text-xs font-semibold">{rpliAgeEligible ? "RPLI age condition met" : "RPLI age condition not met"}</div>
-              <p className="text-[10px] text-muted-foreground mt-1">
-                RPLI entry age is 19–55 years. Permanent rural residence, ordinary residence in India and official underwriting conditions still apply.
-              </p>
+          <div>
+            <Label className="text-xs">Sum assured to price (₹)</Label>
+            <Input
+              type="number"
+              inputMode="numeric"
+              value={saStr}
+              onChange={(e) => setSaStr(e.target.value.replace(/[^0-9]/g, ""))}
+              className="mt-1"
+            />
+            <p className="text-[10px] text-muted-foreground mt-0.5">
+              {isRPLI ? "₹10,000 – ₹10,00,000" : "₹20,000 – ₹50,00,000"}
+            </p>
+          </div>
+
+          {calculatedAge !== null && (
+            <div className={`rounded-md border p-3 ${eligible.length > 0 ? "border-green-200 bg-green-50/60 dark:border-green-900 dark:bg-green-950/20" : "border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20"}`}>
+              <div className="text-xs font-semibold">
+                {eligible.length} of {verdicts.length} {family} schemes open at age {calculatedAge}
+              </div>
+              <ul className="mt-1.5 space-y-1">
+                {verdicts.map((v) => (
+                  <li key={v.key} className="flex items-center gap-1.5 text-[10px]">
+                    <span className={v.eligible === true ? "text-green-700 dark:text-green-300" : "text-amber-700 dark:text-amber-300"}>
+                      {v.eligible === true ? "✓" : "✗"}
+                    </span>
+                    <span className="font-semibold">{v.label.split(" — ")[0]}</span>
+                    <span className="text-muted-foreground">· {v.chip}</span>
+                  </li>
+                ))}
+              </ul>
+              {isRPLI && rpliAgeEligible !== null && (
+                <p className="mt-2 text-[10px] text-muted-foreground">
+                  RPLI entry age is 19–55 years. Permanent rural residence, ordinary residence in India and official underwriting conditions still apply.
+                </p>
+              )}
             </div>
           )}
         </div>
 
         <div className="space-y-3">
-          <div className="p-3 rounded-lg border border-blue-200 bg-blue-50/60 dark:border-blue-900 dark:bg-blue-950/20">
-            <div className="text-[10px] uppercase font-bold text-blue-700 dark:text-blue-300 mb-1">Why no generic maturity amount?</div>
-            <p className="text-xs text-muted-foreground">
-              Whole Life, Endowment and Money Back policies have different maturity ages, terms, survival benefits and declared bonuses. A universal 20-year benefit would be misleading.
-            </p>
-          </div>
+          {cheapest ? (
+            <div className="p-3 rounded-md dak-gradient text-white">
+              <div className="text-[10px] uppercase font-bold text-white/70 mb-1">
+                Cheapest eligible cover from
+              </div>
+              <div className="text-2xl font-extrabold flex items-center gap-1">
+                <IndianRupee className="h-6 w-6" />
+                {cheapest.monthly.toLocaleString("en-IN")}
+                <span className="text-xs font-normal text-white/80">/month (indicative ±{cheapest.tolerancePercent}%)</span>
+              </div>
+              <div className="text-xs text-white/80 mt-1">
+                {cheapest.label} · SA ₹{sa.toLocaleString("en-IN")} · monthly mode
+                {cheapest.fromRef && " · verified reference table"}
+              </div>
+              <p className="mt-2 text-[10px] text-white/60 leading-relaxed">
+                Indicative estimate from the DOB-driven engine (same numbers as the Business workspace). Not an official premium — confirm at the counter.
+              </p>
+            </div>
+          ) : (
+            <div className="p-3 rounded-md bg-muted/40 border border-dashed border-border">
+              <p className="text-xs text-muted-foreground">
+                {calculatedAge === null
+                  ? "Enter a date of birth (and sum assured) to see which schemes are open and their indicative premium."
+                  : "No scheme is open for this age — try the other family (PLI/RPLI) or check the entry windows above."}
+              </p>
+            </div>
+          )}
 
           <div className="p-3 rounded-lg border border-border bg-muted/30">
             <div className="text-xs font-semibold">Use the official India Post quote</div>
@@ -404,6 +485,12 @@ function PLICalculator({ type }: { type: "PLI" | "RPLI" }) {
               className="inline-flex mt-3 h-8 items-center justify-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Open official PLI/RPLI quote
+            </a>
+            <a
+              href="/dashboard?section=business"
+              className="block mt-2 text-[10px] text-primary hover:underline"
+            >
+              Open the full Postal Insurance Intelligence workspace →
             </a>
           </div>
         </div>
