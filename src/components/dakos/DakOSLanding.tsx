@@ -143,7 +143,7 @@ function DateStamp() {
   const year = String(today.getFullYear());
 
   return (
-    <div className="relative h-[300px] w-[300px] sm:h-[340px] sm:w-[340px] flex items-center justify-center">
+    <div className="relative h-[300px] w-[300px] sm:h-[340px] sm:w-[340px] flex items-center justify-center scale-[0.8] sm:scale-100">
       {/* Rotating dashed honour ring */}
       <motion.div
         className="absolute rounded-full border-2 border-dashed"
@@ -430,8 +430,10 @@ function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: s
           </motion.div>
         </div>
 
-        {/* Right — the date stamp */}
-        <div className="hidden sm:flex justify-center items-center py-4">
+        {/* Date stamp — leads the hero on portrait phones (<sm), right column on desktop.
+            Was `hidden sm:flex`, which hid the emblem entirely on portrait mobiles
+            because Tailwind's sm breakpoint is width-based (640px), not orientation-based. */}
+        <div className="flex justify-center items-center order-first sm:order-none py-2 sm:py-4">
           <DateStamp />
         </div>
       </div>
