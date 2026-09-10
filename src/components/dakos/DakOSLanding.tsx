@@ -430,10 +430,11 @@ function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: s
           </motion.div>
         </div>
 
-        {/* Date stamp — leads the hero on portrait phones (<sm), right column on desktop.
-            Was `hidden sm:flex`, which hid the emblem entirely on portrait mobiles
-            because Tailwind's sm breakpoint is width-based (640px), not orientation-based. */}
-        <div className="flex justify-center items-center order-first sm:order-none py-2 sm:py-4">
+        {/* Date stamp — after the copy column on every screen size (same
+            position as desktop's right column); scaled to fit narrow phones.
+            Was `hidden sm:flex`, which hid the emblem entirely on portrait
+            mobiles because Tailwind's sm breakpoint is width-based (640px). */}
+        <div className="flex justify-center items-center py-2 sm:py-4">
           <DateStamp />
         </div>
       </div>
