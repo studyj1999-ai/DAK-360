@@ -15,7 +15,7 @@ import {
 } from "../../data/currentSchemeRates";
 
 describe("Calculator navigation", () => {
-	  it("exposes the existing Calculator workspace globally and keeps duplicate calculator redirects out of Business product sections", () => {
+          it("exposes the existing Calculator workspace globally and keeps duplicate calculator redirects out of Business product sections", () => {
     const page = readFileSync(new URL("../../app/page.tsx", import.meta.url), "utf8");
     const dashboard = readFileSync(new URL("./DashboardHome.tsx", import.meta.url), "utf8");
     const business = readFileSync(new URL("./BusinessWorkspace.tsx", import.meta.url), "utf8");
@@ -26,20 +26,19 @@ describe("Calculator navigation", () => {
     expect(dashboard).toContain('onNavigate("calculators")');
     expect(dashboard).not.toContain('{ label: "Calculators", description: "Maturity & premium calculators"');
     expect(business).not.toContain('label: "Calculators"');
-    expect(business).toContain('<FinancialIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />');
     expect(business).not.toContain('<ProductsServicesHub scope="articles" />');
   });
 
-	  it("keeps Calculator selection cards compact so the active calculator is visible sooner on mobile", () => {
-	    const calculators = readFileSync(new URL("./CalculatorsHub.tsx", import.meta.url), "utf8");
+          it("keeps Calculator selection cards compact so the active calculator is visible sooner on mobile", () => {
+            const calculators = readFileSync(new URL("./CalculatorsHub.tsx", import.meta.url), "utf8");
 
     expect(calculators).toContain('gap-1.5 sm:gap-2');
     expect(calculators).toContain('p-2 min-h-[68px] h-full dak-card-hover');
     expect(calculators).toContain('h-7 w-7 rounded-md');
-	    expect(calculators).toContain('hidden sm:block text-[10px] text-muted-foreground');
-	    expect(calculators).toContain('Back to all calculators');
-	    expect(calculators).toContain('setActive(null)');
-	  });
+            expect(calculators).toContain('hidden sm:block text-[10px] text-muted-foreground');
+            expect(calculators).toContain('Back to all calculators');
+            expect(calculators).toContain('setActive(null)');
+          });
 
   it("derives an existing PLI/RPLI premium age band from a valid date of birth", () => {
     const beforeBirthday = new Date(2026, 7, 26);

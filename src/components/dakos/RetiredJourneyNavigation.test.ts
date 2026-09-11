@@ -13,7 +13,7 @@ describe("retired Office navigation", () => {
     // Financial Intelligence now lives inside the Business workspace only —
     // the page-level duplicate section was removed in the feature cleanup.
     expect(page).not.toContain('activeSection === "financial"');
-    expect(business).toContain("<FinancialIntelligence");
+    expect(business).not.toContain("<FinancialIntelligence");
     expect(landing).not.toContain('id: "office"');
     expect(landing).not.toContain("Academy, Office, Business");
   });

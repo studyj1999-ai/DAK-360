@@ -10,13 +10,11 @@ import {
   Mail,
   Search,
   Settings,
-  Sparkles,
-  Package,
   ShieldCheck,
   TrendingUp,
   Users,
   Send,
-  ClipboardCheck,
+  Sparkles,
   CalendarDays,
 } from "lucide-react";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
@@ -25,9 +23,7 @@ export type BusinessFeatureId =
   | "advisory"
   | "savings"
   | "insurance"
-  | "articles"
-  | "financial"
-  | "claims";
+  | "articles";
 
 type SectionId =
   | "dashboard"
@@ -45,8 +41,9 @@ interface Props {
   onOpenBusinessFeature?: (feature: BusinessFeatureId) => void;
 }
 
-/* The six Business counter tools — shown right on the home screen,
- * one tap from the front door, no sidebar hunting. */
+/* The four Business counter tools — small cards right on the home screen,
+ * one tap from the front door, no sidebar hunting. Claims and current
+ * rates live inside Savings & Claims; PLI/RPLI claims inside Insurance. */
 const BUSINESS_FEATURES: Array<{
   id: BusinessFeatureId;
   label: string;
@@ -56,52 +53,36 @@ const BUSINESS_FEATURES: Array<{
   tint: string;
 }> = [
   {
-    id: "advisory",
-    label: "Customer Advisor",
-    desc: "Enter DOB + amount → suitable schemes",
-    icon: Sparkles,
-    gradient: "from-emerald-500 to-teal-500",
-    tint: "border-emerald-200/70",
-  },
-  {
-    id: "savings",
-    label: "Savings Schemes",
-    desc: "SB, RD, TD, MIS, SCSS, NSC, KVP, PPF, SSA",
-    icon: Package,
-    gradient: "from-teal-500 to-cyan-500",
-    tint: "border-teal-200/70",
-  },
-  {
     id: "insurance",
-    label: "Postal Insurance (PLI/RPLI)",
-    desc: "DOB-based scheme & premium check",
+    label: "PLI / RPLI Insurance",
+    desc: "DOB check, premiums & claims",
     icon: ShieldCheck,
     gradient: "from-rose-500 to-orange-500",
     tint: "border-rose-200/70",
   },
   {
+    id: "savings",
+    label: "Savings & Claims",
+    desc: "9 schemes, rates, claim steps",
+    icon: TrendingUp,
+    gradient: "from-teal-500 to-cyan-500",
+    tint: "border-teal-200/70",
+  },
+  {
+    id: "advisory",
+    label: "Customer Advisor",
+    desc: "DOB + amount → best schemes",
+    icon: Sparkles,
+    gradient: "from-emerald-500 to-teal-500",
+    tint: "border-emerald-200/70",
+  },
+  {
     id: "articles",
     label: "Articles & Booking",
-    desc: "Mail, parcel & booking rates",
+    desc: "Mail, parcel & Speed Post rates",
     icon: Send,
     gradient: "from-sky-500 to-indigo-500",
     tint: "border-sky-200/70",
-  },
-  {
-    id: "financial",
-    label: "Financial Intelligence",
-    desc: "Current small-savings rates",
-    icon: TrendingUp,
-    gradient: "from-green-500 to-emerald-500",
-    tint: "border-green-200/70",
-  },
-  {
-    id: "claims",
-    label: "Claims Intelligence",
-    desc: "Documents, steps & forms",
-    icon: ClipboardCheck,
-    gradient: "from-amber-500 to-orange-600",
-    tint: "border-amber-200/70",
   },
 ];
 
@@ -236,7 +217,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature 
             </button>
           </motion.div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {BUSINESS_FEATURES.map((f, i) => {
               const Icon = f.icon;
               return (
@@ -250,18 +231,18 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature 
                       ? onOpenBusinessFeature(f.id)
                       : onNavigate("business")
                   }
-                  className={`group flex min-w-0 items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg ${f.tint}`}
+                  className={`group flex min-w-0 flex-col gap-2 rounded-xl border bg-card p-2.5 text-left shadow-sm transition-shadow hover:shadow-lg ${f.tint}`}
                 >
                   <span
-                    className={`grid h-10 w-10 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-md ${f.gradient}`}
+                    className={`grid h-8 w-8 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-md ${f.gradient}`}
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-4 w-4" />
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold">{f.label}</span>
-                    <span className="block truncate text-[11px] text-muted-foreground">{f.desc}</span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-xs font-bold">{f.label}</span>
+                    <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{f.desc}</span>
                   </span>
-                  <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+                  <ArrowRight className="h-3.5 w-3.5 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                 </motion.button>
               );
             })}

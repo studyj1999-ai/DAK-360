@@ -11,17 +11,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
-type CitizenFeature = "home" | "track" | "find" | "services" | "postage" | "savings" | "complaints" | "faq" | "help";
+type CitizenFeature = "home" | "track" | "find" | "services" | "complaints" | "faq";
 
 interface Props { onNavigate?: (s: any) => void; onOpenBooking?: () => void; }
 
+/* Small cards — compact tiles for the six citizen services. Booking rates
+ * deep-links straight into the Business rate finder instead of a stub page. */
 const FEATURES = [
-  { id: "track" as CitizenFeature, label: "Track Article", desc: "Track Speed Post, registered post, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
-          { id: "postage" as CitizenFeature, label: "Booking Rate Finder", desc: "Current-rate check with India Post calculator", icon: Calculator, gradient: "from-violet-500 to-fuchsia-500" },
-  { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search 1.55 lakh post offices by PIN code", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
-  { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 citizen-facing postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
-  { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions about postal services answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
-          { id: "complaints" as CitizenFeature, label: "Service Grievance", desc: "CPGRAMS route for postal service issues", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
+  { id: "track" as CitizenFeature, label: "Track Article", desc: "Speed Post, registered, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
+  { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search by PIN or name + map", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
+  { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
+  { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
+  { id: "complaints" as CitizenFeature, label: "Grievance", desc: "CPGRAMS escalation route", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
 ];
 
 export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
@@ -36,43 +37,59 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
           </div>
           <div>
             <h1 className="text-base font-bold">Citizen</h1>
-            <p className="text-[11px] text-muted-foreground">Select a service to continue</p>
+            <p className="text-[11px] text-muted-foreground">Small cards — one tap each</p>
           </div>
         </div>
 
-        <div className="dak-stagger space-y-1.5">
+        {/* Small cards grid — every service visible at once */}
+        <div className="dak-stagger grid grid-cols-2 gap-2 sm:grid-cols-3">
           {FEATURES.map((f) => {
             const Icon = f.icon;
             return (
               <button key={f.id} onClick={() => setFeature(f.id)}
-                className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left">
-                <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${f.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                className="dak-lift group flex min-w-0 flex-col gap-2 p-2.5 rounded-xl border border-border bg-card hover:border-primary/40 transition-all text-left">
+                <div className={`h-8 w-8 rounded-lg bg-gradient-to-br ${f.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
                   <Icon className="h-4 w-4 text-white" />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-sm">{f.label}</div>
-                  <div className="text-[11px] text-muted-foreground line-clamp-1">{f.desc}</div>
+                <div className="min-w-0">
+                  <div className="text-xs font-bold leading-tight">{f.label}</div>
+                  <div className="mt-0.5 text-[10px] leading-3 text-muted-foreground line-clamp-2">{f.desc}</div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
               </button>
             );
           })}
 
-          {/* Citizen Help → navigates to DAK AI */}
-          {onNavigate && (
-            <button onClick={() => onNavigate("assistant")}
-              className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/5 to-transparent transition-all text-left">
-              <div className="h-9 w-9 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
-                <Headphones className="h-4 w-4 text-white" />
+          {/* Booking rates — deep-links straight into the Business rate finder */}
+          {onOpenBooking && (
+            <button onClick={onOpenBooking}
+              className="dak-lift group flex min-w-0 flex-col gap-2 p-2.5 rounded-xl border border-violet-200/70 bg-card hover:border-primary/40 transition-all text-left">
+              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center flex-shrink-0 shadow-sm">
+                <Calculator className="h-4 w-4 text-white" />
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm">Ask DAK AI</div>
-                <div className="text-[11px] text-muted-foreground line-clamp-1">Get instant help with any postal question</div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold leading-tight">Booking Rates</div>
+                <div className="mt-0.5 text-[10px] leading-3 text-muted-foreground line-clamp-2">Current verified tariffs</div>
               </div>
-              <ChevronRight className="h-4 w-4 text-primary group-hover:translate-x-0.5 transition-all" />
+              <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
             </button>
           )}
         </div>
+
+        {/* Citizen Help → navigates to DAK AI */}
+        {onNavigate && (
+          <button onClick={() => onNavigate("assistant")}
+            className="dak-lift group w-full flex items-center gap-3 p-2.5 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/5 to-transparent transition-all text-left">
+            <div className="h-9 w-9 rounded-full dak-gradient flex items-center justify-center flex-shrink-0 shadow-md">
+              <Headphones className="h-4 w-4 text-white" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="font-semibold text-sm">Ask DAK AI</div>
+              <div className="text-[11px] text-muted-foreground line-clamp-1">Get instant help with any postal question</div>
+            </div>
+            <ChevronRight className="h-4 w-4 text-primary group-hover:translate-x-0.5 transition-all" />
+          </button>
+        )}
       </div>
     );
   }
@@ -100,7 +117,6 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
           {feature === "track" && <TrackArticle />}
                   {feature === "find" && <PostOfficeLookup />}
           {feature === "services" && <ServiceGuide />}
-                  {feature === "postage" && <PostageCalculator onOpenBooking={onOpenBooking} />}
                   {feature === "complaints" && <ComplaintAssistant onOpenBusiness={() => onNavigate?.("business")} />}
           {feature === "faq" && <FaqCenter />}
         </motion.div>
@@ -151,41 +167,6 @@ function TrackArticle() {
 // ============================================================================
 // FIND POST OFFICE
 // ============================================================================
-// WMO weather codes mapped to descriptions (client-side fallback — mirrors the Go backend map).
-const WMO_CODES: Record<number, string> = {
-  0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
-  45: "Fog", 48: "Depositing rime fog",
-  51: "Light drizzle", 53: "Moderate drizzle", 55: "Dense drizzle",
-  61: "Slight rain", 63: "Moderate rain", 65: "Heavy rain",
-  71: "Slight snow", 73: "Moderate snow", 75: "Heavy snow",
-  80: "Slight rain showers", 81: "Moderate rain showers", 82: "Violent rain showers",
-  95: "Thunderstorm", 96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail",
-};
-
-// Direct open-meteo.com fallback (free, no key, CORS-enabled) used when the
-// backend weather proxy is unavailable. Shape matches models.WeatherData.
-async function fetchWeatherDirect(lat: number, lon: number) {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
-    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,cloud_cover,wind_speed_10m" +
-    "&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto";
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("weather request failed");
-  const data = await res.json();
-  return {
-    temperature: data.current?.temperature_2m,
-    humidity: data.current?.relative_humidity_2m,
-    apparentTemperature: data.current?.apparent_temperature,
-    weatherCode: data.current?.weather_code,
-    weatherDescription: WMO_CODES[data.current?.weather_code] ?? "Current conditions",
-    cloudCover: data.current?.cloud_cover,
-    windSpeed: data.current?.wind_speed_10m,
-    maxTemp: data.daily?.temperature_2m_max?.[0],
-    minTemp: data.daily?.temperature_2m_min?.[0],
-    sunrise: data.daily?.sunrise?.[0],
-    sunset: data.daily?.sunset?.[0],
-  };
-}
-
 export function PostOfficeLookup() {
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"pin" | "name">("pin");
@@ -193,10 +174,8 @@ export function PostOfficeLookup() {
   const [postOffices, setPostOffices] = useState<any[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
   const [selected, setSelected] = useState<any | null>(null);
-  const [weather, setWeather] = useState<any | null>(null);
-  const [weatherError, setWeatherError] = useState(false);
   const [geo, setGeo] = useState<any | null>(null);
-  const [weatherLoading, setWeatherLoading] = useState(false);
+  const [mapLoading, setMapLoading] = useState(false);
 
   const handleSearch = async () => {
     const q = query.trim();
@@ -205,7 +184,6 @@ export function PostOfficeLookup() {
     setErrorMsg("");
     setPostOffices([]);
     setSelected(null);
-    setWeather(null);
     setGeo(null);
 
     try {
@@ -225,42 +203,23 @@ export function PostOfficeLookup() {
 
   const handleSelectPostOffice = async (po: any) => {
     setSelected(po);
-    setWeather(null);
-    setWeatherError(false);
     setGeo(null);
-    setWeatherLoading(true);
+    setMapLoading(true);
 
     // Build a search query from the post office details
     const placeQuery = `${po.name}, ${po.district}, ${po.state}, ${po.pincode}, India`;
 
     try {
-      // Geocode the post office to get coordinates
+      // Geocode the post office to get coordinates for the map
       const geoRes = await fetch(`/api/v1/external/geocode?q=${encodeURIComponent(placeQuery)}`);
       const geoData = await geoRes.json();
       if (geoData.status === "success" && geoData.location) {
         setGeo(geoData.location);
-        // Fetch weather using the geocoded coordinates — backend first, then a
-        // direct open-meteo fallback so the widget still works when the backend
-        // weather proxy is unavailable.
-        const { lat, lon } = geoData.location;
-        let w: any = null;
-        try {
-          const wRes = await fetch(`/api/v1/external/weather?lat=${lat}&lon=${lon}`);
-          const wData = await wRes.json();
-          if (wData.status === "success" && wData.weather) w = wData.weather;
-        } catch { /* fall through to direct */ }
-        if (!w) {
-          try { w = await fetchWeatherDirect(lat, lon); } catch { /* leave null */ }
-        }
-        if (w) setWeather(w); else setWeatherError(true);
-      } else {
-        setWeatherError(true);
       }
     } catch (e) {
-      console.log("Weather/geo fetch failed");
-      setWeatherError(true);
+      console.log("Geocode fetch failed");
     } finally {
-      setWeatherLoading(false);
+      setMapLoading(false);
     }
   };
 
@@ -277,7 +236,7 @@ export function PostOfficeLookup() {
                 <Badge variant="outline" className="text-[8px] py-0 ml-auto">Lookup result</Badge>
       </div>
       <p className="text-xs text-muted-foreground mb-3">
-                Search post-office records by PIN code or name — results, map and weather shown inline. Use the official details link to verify service information.
+                Search post-office records by PIN code or name — results and location map shown inline. Use the official details link to verify service information.
       </p>
 
       {/* Mode toggle */}
@@ -362,7 +321,7 @@ export function PostOfficeLookup() {
         </div>
       )}
 
-      {/* Selected post office details + map + weather */}
+      {/* Selected post office details + map */}
       {selected && (
         <div className="space-y-3 border-t border-border pt-3">
                   <div className="text-[10px] uppercase tracking-widest text-primary font-semibold">
@@ -412,59 +371,9 @@ export function PostOfficeLookup() {
                 </a>
               </div>
             </div>
-          ) : weatherLoading ? (
+          ) : mapLoading ? (
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <Loader2 className="h-3 w-3 animate-spin" /> Locating on map...
-            </div>
-          ) : null}
-
-          {/* Weather widget */}
-          {weatherLoading ? (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Loader2 className="h-3 w-3 animate-spin" /> Fetching current weather...
-            </div>
-          ) : weather ? (
-            <div className="p-3 rounded-md bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30 border border-blue-200/50 dark:border-blue-800/40">
-              <div className="text-[10px] uppercase tracking-widest text-blue-700 dark:text-blue-300 font-semibold mb-2 flex items-center gap-1">
-                <span>🌤️</span> Current Weather
-              </div>
-              <div className="grid grid-cols-3 gap-2 text-xs">
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Temp</div>
-                  <div className="font-bold text-lg text-foreground">{weather.temperature.toFixed(1)}°C</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Condition</div>
-                  <div className="font-semibold text-[11px]">{weather.weatherDescription}</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Feels like</div>
-                  <div className="font-semibold">{weather.apparentTemperature.toFixed(1)}°C</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Humidity</div>
-                  <div className="font-semibold">{weather.humidity}%</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Wind</div>
-                  <div className="font-semibold">{weather.windSpeed.toFixed(1)} km/h</div>
-                </div>
-                <div>
-                  <div className="text-[9px] uppercase text-muted-foreground">Cloud</div>
-                  <div className="font-semibold">{weather.cloudCover}%</div>
-                </div>
-              </div>
-              {(weather.maxTemp || weather.sunrise) && (
-                <div className="mt-2 pt-2 border-t border-blue-200/50 dark:border-blue-800/40 text-[10px] text-muted-foreground">
-                  🌡️ H: {weather.maxTemp?.toFixed(1)}°C · L: {weather.minTemp?.toFixed(1)}°C
-                  &nbsp;·&nbsp;🌅 {weather.sunrise ? new Date(weather.sunrise).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
-                  &nbsp;·&nbsp;🌇 {weather.sunset ? new Date(weather.sunset).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) : "—"}
-                </div>
-              )}
-            </div>
-          ) : weatherError ? (
-            <div className="p-2 rounded-md border border-dashed border-border bg-muted/30 text-[10px] text-muted-foreground">
-              Current weather is unavailable right now. Post-office details and the map above are unaffected.
             </div>
           ) : null}
         </div>
@@ -506,17 +415,6 @@ function ServiceGuide() {
       </div>
     </div>
   );
-}
-
-// ============================================================================
-// POSTAGE CALCULATOR (accurate tariff)
-// ============================================================================
-function PostageCalculator({ onOpenBooking }: { onOpenBooking?: () => void }) {
-        return <Card className="border-violet-200 bg-violet-50/50 p-4 dark:border-violet-900 dark:bg-violet-950/20">
-                <div className="flex items-start gap-2.5"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-violet-500/15 text-violet-700 dark:text-violet-300"><Calculator className="h-4 w-4" /></div><div className="min-w-0"><div className="flex flex-wrap items-center gap-1.5"><h3 className="text-sm font-bold">Booking Rate Finder</h3><Badge variant="outline" className="text-[8px] py-0">CALCULATED IN-APP</Badge></div><p className="mt-1 text-xs leading-5 text-muted-foreground">Letters, Book Post, Gyan Post, parcels and Speed Post are priced right here on the verified current tariff tables — weight and destination band in, full rate breakdown out.</p></div></div>
-                <div className="mt-3 rounded-md border border-violet-200 bg-background/70 p-2.5 text-[10px] leading-4 text-muted-foreground dark:border-violet-900">Every quote shows its own slab, method, effective date (parcel tariffs effective 1 Aug 2026) and source. Official pages remain linked as references, never as the required next step.</div>
-                <div className="mt-3 flex flex-wrap gap-2">{onOpenBooking && <Button type="button" size="sm" className="h-8 text-xs" onClick={onOpenBooking}>Open Booking Rate Finder</Button>}</div>
-        </Card>;
 }
 
 // ============================================================================

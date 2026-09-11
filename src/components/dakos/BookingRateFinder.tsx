@@ -128,31 +128,14 @@ export default function BookingRateFinder() {
             </div>
             <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
               Pick an article, enter the weight and destination band — the verified current tariff is
-              calculated here in the app, with the full breakdown shown.
+              calculated here in the app, with the full breakdown shown. The post-office finder sits
+              at the end, next to the counter steps.
             </p>
           </div>
         </div>
       </header>
 
-      {/* post office finder — kept above service selection */}
-      <Card className="p-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-xs font-bold">Find Post Office</p>
-            <p className="text-[9px] leading-3 text-muted-foreground">Search a PIN or place before entering booking details. Lookup information does not set a tariff zone or rate.</p>
-          </div>
-          <Button type="button" variant="outline" size="sm" className="h-8 shrink-0 text-xs" onClick={() => setShowOfficeLookup((open) => !open)}>
-            {showOfficeLookup ? "Hide search" : "Find post office"}
-          </Button>
-        </div>
-        {showOfficeLookup && (
-          <div className="mt-2 rounded-xl border border-border bg-muted/20 p-2.5">
-            <PostOfficeLookup />
-          </div>
-        )}
-      </Card>
-
-      {/* service picker */}
+      {/* service picker — the flow starts here: article → weight → destination → rate */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {BOOKING_SERVICES_META.map((item) => (
           <button key={item.id} type="button" onClick={() => setService(item.id)} className="text-left">
@@ -365,6 +348,24 @@ export default function BookingRateFinder() {
             </div>
           ))}
         </div>
+      </Card>
+
+      {/* post office finder — secondary, after the rate: where to actually go */}
+      <Card className="p-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-xs font-bold">Heading to the counter? Find your post office</p>
+            <p className="text-[9px] leading-3 text-muted-foreground">Search a PIN or place after checking the rate. Lookup information does not set a tariff zone or rate.</p>
+          </div>
+          <Button type="button" variant="outline" size="sm" className="h-8 shrink-0 text-xs" onClick={() => setShowOfficeLookup((open) => !open)}>
+            {showOfficeLookup ? "Hide search" : "Find post office"}
+          </Button>
+        </div>
+        {showOfficeLookup && (
+          <div className="mt-2 rounded-xl border border-border bg-muted/20 p-2.5">
+            <PostOfficeLookup />
+          </div>
+        )}
       </Card>
 
       {/* reference sources — secondary, not the action */}

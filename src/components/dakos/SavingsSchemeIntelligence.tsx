@@ -10,8 +10,9 @@ import { Card } from "@/components/ui/card";
 import { products, type Product } from "@/data/productsData";
 import { CURRENT_SCHEME_RATES, CURRENT_SMALL_SAVINGS_SOURCE, type CurrentSchemeRate } from "@/data/currentSchemeRates";
 import { CurrentRateStatus } from "./CurrentRateStatus";
+import ClaimIntelligence from "./ClaimIntelligence";
 
-interface Props { onOpenCalculators?: () => void; }
+interface Props { onOpenCalculators?: () => void; onOpenInsurance?: () => void; }
 
 const SAVINGS_CATEGORIES = ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF"];
 
@@ -33,14 +34,23 @@ function rateFor(product: Product): CurrentSchemeRate | undefined {
   return CURRENT_SCHEME_RATES[code as CurrentSchemeRate["code"]];
 }
 
-export default function SavingsSchemeIntelligence({ onOpenCalculators }: Props) {
+export default function SavingsSchemeIntelligence({ onOpenCalculators, onOpenInsurance }: Props) {
   const [selectedCode, setSelectedCode] = useState<string>("SB");
-  const [view, setView] = useState<"explore" | "compare">("explore");
+  const [view, setView] = useState<"explore" | "compare" | "claims">("explore");
 
   const savingsProducts = useMemo(
     () => products.filter((p) => SAVINGS_CATEGORIES.includes(p.category)),
     [],
   );
+  /* Compare rows sorted highest rate first — one glance shows the best current return. */
+  const sortedByRate = useMemo(
+    () => [...savingsProducts].sort((a, b) => (rateFor(b)?.rate ?? 0) - (rateFor(a)?.rate ?? 0)),
+    [savingsProducts],
+  );
+  const interestPaid = (p: Product): string => {
+    const label = rateFor(p)?.label ?? "";
+    return label.replace(/^\d+\.\d+(–\d+\.\d+)?% p\.a\. ?· ?/, "").replace(/^\d+\.\d+% p\.a\.$/, "—") || "—";
+  };
   const selected = savingsProducts.find((p) => p.code === selectedCode) ?? savingsProducts[0];
   const selectedRate = selected ? rateFor(selected) : undefined;
   const selectedTone = CARD_TONES[selected?.code] ?? { tone: "from-teal-500 to-cyan-500", icon: "📦" };
@@ -59,16 +69,28 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators }: Props) 
               <Badge variant="outline" className="h-5 border-teal-300 bg-white/70 px-1.5 text-[8px] text-teal-800 dark:bg-background/40 dark:text-teal-200">SAVINGS ONLY</Badge>
             </div>
             <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-              Tap any scheme for its rate, rules, documents and who can open it. PLI/RPLI remain separate in Postal Insurance Intelligence.
+              Tap any scheme for its rate, rules, documents and who can open it — current rates, claim procedures and the interest table all live here. PLI/RPLI remain separate in Postal Insurance Intelligence.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setView(view === "explore" ? "compare" : "explore")}
-            className="hidden shrink-0 items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-[10px] font-bold text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-          >
-            <GitCompare className="h-3.5 w-3.5" /> {view === "explore" ? "Compare all" : "Back to schemes"}
-          </button>
+          {/* View switcher — schemes / compare / claims */}
+          <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-card p-0.5">
+            {([
+              { id: "explore", label: "Schemes" },
+              { id: "compare", label: "Compare" },
+              { id: "claims", label: "Claims" },
+            ] as const).map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                onClick={() => setView(v.id)}
+                className={`rounded-md px-2.5 py-1 text-[10px] font-bold transition-colors ${
+                  view === v.id ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
@@ -195,35 +217,38 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators }: Props) 
             <GitCompare className="h-3.5 w-3.5" /> Compare all 9 schemes
           </button>
         </>
-      ) : (
-        /* ── compare view: one simple table ── */
+      ) : view === "compare" ? (
+        /* ── compare view: one simple table, sorted highest rate first ── */
         <Card className="p-0">
           <div className="border-b border-border bg-muted/40 px-3 py-2">
             <p className="text-xs font-bold">All savings schemes at a glance</p>
-            <p className="text-[10px] text-muted-foreground">Current rates · effective {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveFrom).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} – {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</p>
+            <p className="text-[10px] text-muted-foreground">Sorted by current rate, highest first · effective {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveFrom).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} – {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</p>
           </div>
           <div className="overflow-x-auto dak-scroll">
-            <table className="w-full min-w-[520px] text-left text-[11px]">
+            <table className="w-full min-w-[560px] text-left text-[11px]">
               <thead>
                 <tr className="border-b border-border">
                   <th className="p-2 font-bold">Scheme</th>
                   <th className="p-2 font-bold">Rate</th>
+                  <th className="p-2 font-bold">Interest paid</th>
                   <th className="p-2 font-bold">Min</th>
                   <th className="p-2 font-bold">Term</th>
                   <th className="p-2 font-bold">80C</th>
                 </tr>
               </thead>
               <tbody>
-                {savingsProducts.map((p) => {
+                {sortedByRate.map((p, i) => {
                   const rate = rateFor(p);
                   return (
-                    <tr key={p.code} className="border-b border-border/50 hover:bg-muted/30">
+                    <tr key={p.code} className={`border-b border-border/50 hover:bg-muted/30 ${i === 0 ? "bg-emerald-50/50 dark:bg-emerald-950/20" : ""}`}>
                       <td className="p-2">
                         <button type="button" className="font-bold text-primary hover:underline" onClick={() => { setSelectedCode(p.code); setView("explore"); }}>
                           {CARD_TONES[p.code]?.icon} {p.code === "SSA" ? "SSA" : p.code} · {p.shortName}
                         </button>
+                        {i === 0 && <span className="ml-1.5 rounded bg-emerald-100 px-1 py-0.5 text-[8px] font-black text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">BEST RATE</span>}
                       </td>
                       <td className="p-2 font-black text-primary">{(rate?.rate ?? p.interestRateValue ?? 0).toFixed(1)}%</td>
+                      <td className="p-2 text-muted-foreground">{interestPaid(p)}</td>
                       <td className="p-2 text-muted-foreground">{p.minInvestment}</td>
                       <td className="p-2 text-muted-foreground">{p.tenure}</td>
                       <td className="p-2">{p.taxBenefit ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <span className="text-muted-foreground">—</span>}</td>
@@ -239,6 +264,9 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators }: Props) 
             </Button>
           </div>
         </Card>
+      ) : (
+        /* ── claims view: savings-side claim preparation (was a separate feature) ── */
+        <ClaimIntelligence onOpenInsurance={onOpenInsurance} />
       )}
 
       {/* boundary + counter FAQ */}
