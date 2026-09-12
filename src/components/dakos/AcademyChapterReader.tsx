@@ -107,8 +107,12 @@ export default function AcademyChapterReader({
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* ── Sticky reading bar ─────────────────────────────────────────── */}
-      <div className="sticky top-0 z-30 -mx-1 border-b border-border/70 bg-background/90 backdrop-blur-md">
+      {/* ── Sticky reading bar ───────────────────────────────────────────
+          Solid opaque toolbar, flush with the top of the scroll viewport
+          (negative top offsets cancel main's p-4/lg:p-6 padding so no
+          content sliver shows above it). Content slides cleanly
+          underneath — no translucency, no backdrop blur. */}
+      <div className="sticky z-30 -top-4 -mx-1 border-b border-border bg-background lg:-top-6">
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-1 py-2.5 sm:gap-3">
           <button
             type="button"

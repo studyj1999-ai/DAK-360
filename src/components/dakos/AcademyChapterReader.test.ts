@@ -23,8 +23,10 @@ describe("AcademyChapterReader — the complete colorful study lesson page", () 
     expect(readerSource).toContain("scroll-mt-24");
   });
 
-  it("carries a sticky reading bar with chapter position and mark-as-read", () => {
-    expect(readerSource).toContain("sticky top-0 z-30");
+  it("carries a solid sticky reading bar flush with the viewport top, with chapter position and mark-as-read", () => {
+    expect(readerSource).toContain(
+      'className="sticky z-30 -top-4 -mx-1 border-b border-border bg-background lg:-top-6"',
+    );
     expect(readerSource).toContain("Mark read");
     expect(readerSource).toContain("Chapter {indexInBook + 1} of {totalInBook}");
   });
