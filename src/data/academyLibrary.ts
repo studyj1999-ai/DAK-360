@@ -61,8 +61,8 @@ export const academyBooks: AcademyBook[] = [
     shortTitle: "PO Guide I",
     tagline: "The Mail Manual — how a letter lives its life",
     description:
-      "The complete inland mail story: how the Department is organised, what a postal article is, how postage is paid, and how registration, insurance, parcels and money orders protect what you send. Ten chapters from the first posting to the last delivery.",
-    edition: "2023 edition · Clauses 1-262",
+      "The complete inland mail story: how the Department is organised, business hours and night post offices, addressing, post boxes and bags, postage, prohibited articles, official mail, and how registration, insurance, parcels and money orders protect what you send — closing with the current Products & Services portfolio from the official website. Sixteen chapters from the first posting to the last delivery.",
+    edition: "Classic clauses 1-273 · current website data",
     icon: "guide",
     palette: {
       gradient: "from-rose-600 via-red-500 to-orange-400",
@@ -83,6 +83,12 @@ export const academyBooks: AcademyBook[] = [
       byId("ch-08-insurance-of-articles"),
       byId("ch-09-parcel-post-inland"),
       byId("ch-10-money-order-service"),
+      byId("ch-28-business-hours-night-mobile-offices"),
+      byId("ch-29-methods-of-address-certificate-of-posting"),
+      byId("ch-30-post-boxes-post-bags-window-delivery"),
+      byId("ch-31-official-postal-articles-service-stamps"),
+      byId("ch-32-prohibited-articles-complete-list"),
+      byId("ch-33-products-services-india-post"),
     ],
   },
   {
@@ -121,8 +127,8 @@ export const academyBooks: AcademyBook[] = [
     shortTitle: "RMS Network",
     tagline: "The Violet Book — the night train of bags",
     description:
-      "The Railway Mail Service explained: how sorting really works, the bag family from labelled bundles to transit bags, the offices that forward or open them, and the Mail Guard who rides the night train as custodian of the mail.",
-    edition: "Vol V Ch. I rules · Vol VII Ch. 1-8",
+      "The Railway Mail Service explained: the complete Volume V definitions dictionary, how sorting really works, the bag family from labelled bundles to transit bags, the offices that forward or open them, and the Mail Guard who rides the night train as custodian of the mail.",
+    edition: "Vol V Ch. I rules 1-57 · Vol VII Ch. 1-8",
     icon: "rail",
     palette: {
       gradient: "from-violet-600 via-purple-500 to-fuchsia-500",
@@ -133,6 +139,7 @@ export const academyBooks: AcademyBook[] = [
     },
     examPapers: ["Paper II — Mail Abstract, exchange of mails, bags, Mail Guard duties"],
     chapters: [
+      byId("ch-34-definitions-dictionary-vol5"),
       byId("ch-21-rms-operations-mail-transmission"),
       byId("ch-22-sorting-and-dispatch"),
       byId("ch-24-mail-guard-responsibilities"),
@@ -266,7 +273,7 @@ export function searchChapters(query: string, limit = 12): ChapterSearchHit[] {
   const hits: ChapterSearchHit[] = [];
   for (const book of academyBooks) {
     for (const chapter of book.chapters) {
-      const haystack = `${chapter.syllabusTopic} ${chapter.title ?? ""} ${chapter.beginnerExplanation} ${chapter.detailedExplanation}`.toLowerCase();
+      const haystack = `${chapter.syllabusTopic} ${chapter.beginnerExplanation} ${chapter.detailedExplanation}`.toLowerCase();
       const at = haystack.indexOf(q);
       if (at >= 0) {
         const start = Math.max(0, chapter.beginnerExplanation.toLowerCase().indexOf(q));
