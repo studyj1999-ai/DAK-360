@@ -9,10 +9,17 @@
  * backend, no cold start, no loading screens.
  */
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ClipboardList, NotebookPen, RotateCcw } from "lucide-react";
 import type { AcademyChapter } from "@/data/academyChapters";
-import { academyBooks, examPapers, type AcademyBook } from "@/data/academyLibrary";
+import {
+  academyBooks,
+  findBookOfChapter,
+  getExamTrack,
+  type AcademyBook,
+  type ExamTrack,
+  type ExamTrackId,
+} from "@/data/academyLibrary";
 import {
   getServerProgress,
   loadProgress,
@@ -28,14 +35,76 @@ import AcademyLibraryShelf from "@/components/dakos/AcademyLibraryShelf";
 
 type View = "library" | "book" | "chapter" | "syllabus" | "pyqbank";
 
-export const academyWorkspaceLibraryDescription =
-  "Four study books built manual by manual from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII — every chapter a complete colorful lesson that opens instantly.";
+const EXAM_TRACK_STORAGE_KEY = "dak360.academy.examTrack.v1";
 
-export default function AcademyWorkspace() {
-  const [view, setView] = useState<View>("library");
-  const [book, setBook] = useState<AcademyBook | null>(null);
-  const [chapter, setChapter] = useState<AcademyChapter | null>(null);
+/** Persisted exam-track choice (study pages are arranged exam-wise). */
+function loadExamTrackId(): ExamTrackId {
+  if (typeof window === "undefined") return "mts-pm-mg";
+  try {
+    const saved = window.localStorage.getItem(EXAM_TRACK_STORAGE_KEY);
+    if (saved === "pa-sa") return "pa-sa";
+  } catch {
+    // Storage unavailable — default track.
+  }
+  return "mts-pm-mg";
+}
+
+function saveExamTrackId(id: ExamTrackId) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(EXAM_TRACK_STORAGE_KEY, id);
+  } catch {
+    // Private browsing — track choice just won't persist.
+  }
+}
+
+export const academyWorkspaceLibraryDescription =
+  "Study pages arranged exam-wise: pick your exam track — MTS / Postman / Mail Guard (complete today) or PA / SA (coming next) — then study four books built manual by manual from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII. Every chapter opens instantly as a complete colorful lesson.";
+
+export default function AcademyWorkspace({
+  initialChapterId,
+  initialView,
+}: {
+  /** Deep link from GlobalSearch — open this chapter's lesson directly. */
+  initialChapterId?: string;
+  /** Deep link from GlobalSearch — open a named view (PYQ bank / syllabus). */
+  initialView?: "syllabus" | "pyqbank";
+} = {}) {
+  // Deep links arrive via a keyed remount (page.tsx switches the component
+  // key per deep-link nonce), so the chapter is resolved once at mount —
+  // no setState-in-effect, and no stale view when the link changes.
+  const deepBook = initialChapterId ? findBookOfChapter(initialChapterId) : null;
+  const deepChapter = deepBook?.chapters.find((candidate) => candidate.id === initialChapterId) ?? null;
+  const [view, setView] = useState<View>(initialView ?? (deepChapter ? "chapter" : "library"));
+  const [book, setBook] = useState<AcademyBook | null>(deepChapter ? deepBook : null);
+  const [chapter, setChapter] = useState<AcademyChapter | null>(deepChapter);
+  const [examTrackId, setExamTrackId] = useState<ExamTrackId>(() => loadExamTrackId());
   const progress = useSyncExternalStore(subscribeAcademyProgress, loadProgress, getServerProgress);
+
+  // A deep-linked chapter becomes "Continue reading" on the shelf — pure
+  // external-store update, no React state is set here. Mount-only by design:
+  // deep links arrive through a keyed remount (see page.tsx).
+  useEffect(() => {
+    if (deepBook && deepChapter) setLastOpened(deepBook.id, deepChapter.id);
+  }, []);
+
+  const examTrack = getExamTrack(examTrackId);
+  const trackBooks = useMemo(
+    () =>
+      examTrack.bookIds
+        .map((id) => academyBooks.find((candidate) => candidate.id === id))
+        .filter((candidate): candidate is AcademyBook => Boolean(candidate)),
+    [examTrack]
+  );
+
+  function selectExamTrack(id: ExamTrackId) {
+    setExamTrackId(id);
+    saveExamTrackId(id);
+    // Switching tracks always returns to that track's shelf view.
+    setView("library");
+    setBook(null);
+    setChapter(null);
+  }
 
   function openBook(nextBook: AcademyBook) {
     setBook(nextBook);
@@ -78,6 +147,9 @@ export default function AcademyWorkspace() {
         <AcademyLibraryShelf
           readChapterIds={progress.read}
           lastOpened={progress.last}
+          examTrack={examTrack}
+          trackBooks={trackBooks}
+          onSelectExamTrack={selectExamTrack}
           onOpenBook={openBook}
           onOpenChapter={openChapter}
           onOpenSyllabus={() => setView("syllabus")}
@@ -107,15 +179,16 @@ export default function AcademyWorkspace() {
         />
       )}
 
-      {view === "syllabus" && <SyllabusSheet />}
+      {view === "syllabus" && <SyllabusSheet examTrack={examTrack} trackBookCount={trackBooks.length} />}
       {view === "pyqbank" && <PyqBank onOpenChapter={openChapter} />}
     </section>
   );
 }
 
-/* ── Exam pattern & syllabus (static sheet) ───────────────────────────── */
+/* ── Exam pattern & syllabus (static sheet, per exam track) ──────────── */
 
-function SyllabusSheet() {
+function SyllabusSheet({ examTrack, trackBookCount }: { examTrack: ExamTrack; trackBookCount: number }) {
+  const comingSoon = examTrack.status === "coming-soon";
   return (
     <div className="space-y-4">
       <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 p-6 text-white shadow-xl sm:p-8">
@@ -124,21 +197,33 @@ function SyllabusSheet() {
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]">
               <ClipboardList className="h-3.5 w-3.5" /> Official exam pattern
             </div>
-            <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">MTS / Postman / Mail Guard</h1>
+            <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
             <p className="mt-3 text-sm leading-6 text-slate-100/85">
-              The complete four-paper pattern with marks, duration and topic groups. Every paper topic links back to a
-              chapter in the library books — study the book, and the syllabus takes care of itself.
+              {comingSoon
+                ? "The planned PA/SA paper pattern — the dedicated chapters for this track are being built after the MTS · Postman · Mail Guard track. The books already on the shelf cover a large share of Part A today."
+                : "The complete four-paper pattern with marks, duration and topic groups. Every paper topic links back to a chapter in the library books — study the book, and the syllabus takes care of itself."}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:w-64">
-            <SheetStat label="Papers" value={examPapers.length} />
-            <SheetStat label="Books" value={academyBooks.length} />
+            <SheetStat label="Papers" value={examTrack.papers.length} />
+            <SheetStat label="Books" value={trackBookCount} />
           </div>
         </div>
       </div>
 
+      {comingSoon && (
+        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
+          <ClipboardList className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <p className="leading-6">
+            <span className="font-black">Track under construction.</span> The pattern below is real and researched, but the
+            PA/SA chapter series, PYQ sets and typing-test guidance are still being written. Until then, the PO Guide, POSB
+            and RMS books on the shelf already teach most of Part A — postal knowledge is shared across exams.
+          </p>
+        </div>
+      )}
+
       <div className="grid gap-4">
-        {examPapers.map((paper, index) => (
+        {examTrack.papers.map((paper, index) => (
           <article key={paper.code} className="relative overflow-hidden rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
             <div className={`absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b ${index % 2 === 0 ? "from-slate-700 to-slate-500" : "from-rose-500 to-orange-400"}`} aria-hidden />
             <div className="ml-2 space-y-4 sm:ml-3">

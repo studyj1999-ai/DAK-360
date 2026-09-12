@@ -100,3 +100,68 @@ Stage Summary:
   removed was unreachable or fake.
 - FEATURE_CLEANUP.md documents every removal with its reason and the
   replacements shipped.
+
+---
+Task ID: 7
+Agent: Super Z (main agent)
+Task: Make the corner controls real and understandable (notification bell,
+GlobalSearch deep links), restructure the Settings page with an honest
+developer showcase, and arrange study pages exam-wise (MTS/PM/MG active +
+PA/SA coming next) — per the user's directive to finish every open task.
+
+Work Log:
+- Pushed the previously blocked commit 207ec7b (complete POG syllabus coverage:
+  ch-28..ch-34, night post offices, business hours, post boxes/bags, letter box
+  peon, official/prohibited articles, Products & Services with current official
+  data, Vol V definitions) to GitHub with the fresh PAT.
+- Notification bell made honest: new lib/notificationStore.ts (localStorage +
+  useSyncExternalStore, storage-event aware, mirrors academyProgress) powers an
+  unread-count badge, All/New filter chips, Mark-all-read, per-item dismiss with
+  an "All caught up → Restore dismissed alerts" empty state. Red dot no longer
+  always on; read state persists across reloads.
+- Corner controls clarified: Search and Bell now carry tooltips + aria-labels
+  ("Search everything (Ctrl+K)", "Notifications — N unread"); ⌘K badge hidden
+  on tiny screens instead of overflowing.
+- GlobalSearch deep links: chapter results open the exact lesson in the Academy
+  reader (page.tsx keyed remount + AcademyWorkspace initialChapterId/initialView
+  props, deep-linked chapter recorded as last-opened); PYQ results open the PYQ
+  bank; source labels now name the book ("Academy · PO Guide I · Ch 11").
+- Exam-wise study tracks: examTracks in academyLibrary.ts — MTS · Postman ·
+  Mail Guard (active, all 4 books + the 4 official papers) and PA · SA (coming
+  next: real single-paper 120-min pattern with Parts A/B/C from the 2025 circle
+  notifications, 3 books already usable today). Shelf renders a track selector
+  with Available-now / Coming-soon badges, a PA/SA under-construction panel with
+  usable books + syllabus + switch-back, track-aware bookshelf/search/quick
+  doors; SyllabusSheet renders the selected track's papers with an honest
+  under-construction banner; track choice persists in localStorage.
+- Settings restructured: About tab now describes the real app with LIVE stats
+  (imported academyLibraryStats — 4 books / 34 chapters / 178 rules / 101 PYQs /
+  2 tracks / 4 papers), a PWA works-offline badge and the 8 real features;
+  Developer tab rebuilt as a showcase (gradient hero with SJ monogram, solo-
+  builder stat strip 1 dev / 100% code / 0 ads / ₹0, role-vision-motivation
+  cards, GitHub + live links, note from the developer); Tech tab split honestly
+  ("runs in your browser" vs "server-side layer, configures on demand", fixed
+  the wrong "service worker not enabled" claim); Admin tab now lists the nine
+  real console tabs — deleted Deployment Logs / Self-Repair stale copy.
+- Fixed the long-standing InfographicKit lint error (react-hooks/immutability):
+  donut arc geometry now computed with a pure reduce instead of mutating acc in
+  the JSX map. eslint is now completely clean.
+- Tests: +9 notificationStore tests (node-safe fake window/localStorage), exam-
+  track and deep-link assertions in academyLibrary/AcademyWorkspace/Shelf tests
+  — 28 files / 125 tests pass. tsc clean, webpack production build clean.
+- Browser QA (1440x900 + 390x844): bell badge 9+ → mark all read → badge gone
+  after reload; dismiss-all → All caught up → Restore brings 17 back; search
+  "night post office" → chapter lesson opens directly; PA/SA track panel,
+  syllabus and persistence verified; Settings tabs verified; no horizontal
+  overflow on mobile; no console errors. Screenshots: scripts/qa-settings-*,
+  qa-academy-exam-tracks.png, qa-mobile-*.png.
+- FEATURE_CLEANUP.md: struck through the GlobalSearch deep-links and
+  notification-bell debts (now fixed).
+
+Stage Summary:
+- The three corner things (Search, Bell, ⌘K hint) are labeled, working and
+  honest; the bell behaves like a real notification center.
+- Study pages are arranged exam-wise with a persisted track picker: MTS ·
+  Postman · Mail Guard complete today, PA · SA visibly next in line.
+- Settings is restructured with an honest About/Tech/Admin and a polished
+  developer showcase; every stat updates live from the library data.

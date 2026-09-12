@@ -31,4 +31,26 @@ describe("AcademyLibraryShelf — the colorful bookshelf home", () => {
     expect(shelfSource).toContain("onOpenSyllabus");
     expect(shelfSource).toContain("onOpenPyqBank");
   });
+
+  it("offers the exam-wise track selector — MTS/PM/MG active, PA/SA coming soon", () => {
+    expect(shelfSource).toContain("examTracks");
+    expect(shelfSource).toContain("Your exam track");
+    expect(shelfSource).toContain("Available now");
+    expect(shelfSource).toContain("Coming soon");
+    expect(shelfSource).toContain("onSelectExamTrack(track.id)");
+    expect(shelfSource).toContain("trackBooks.map((book)");
+    // The bookshelf shows the selected track's books, not a hardcoded list.
+    expect(shelfSource).not.toContain("academyBooks.map((book)");
+  });
+
+  it("shows an honest under-construction panel with usable books for the PA/SA track", () => {
+    expect(shelfSource).toContain("comingSoon");
+    expect(shelfSource).toContain("Track under construction");
+    expect(shelfSource).toContain("content building next");
+    expect(shelfSource).toContain("Usable today — these books cover the PA/SA postal-knowledge portion");
+    expect(shelfSource).toContain("View the PA/SA syllabus");
+    expect(shelfSource).toContain('onSelectExamTrack("mts-pm-mg")');
+    // Search and quick doors stay active-track only.
+    expect(shelfSource).toContain("!comingSoon && (");
+  });
 });

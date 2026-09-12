@@ -11,15 +11,19 @@
 import { useMemo, useState } from "react";
 import {
   BookOpen,
+  CheckCircle2,
   ChevronRight,
   ClipboardList,
+  Clock,
   Footprints,
+  HardHat,
   Library,
   NotebookPen,
   PiggyBank,
   PlayCircle,
   RotateCcw,
   Search,
+  Target,
   Train,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -28,8 +32,11 @@ import {
   academyBooks,
   academyLibraryStats,
   bookStats,
+  examTracks,
   searchChapters,
   type AcademyBook,
+  type ExamTrack,
+  type ExamTrackId,
 } from "@/data/academyLibrary";
 
 const BOOK_ICONS = { guide: BookOpen, savings: PiggyBank, rail: Train, postman: Footprints } as const;
@@ -37,6 +44,9 @@ const BOOK_ICONS = { guide: BookOpen, savings: PiggyBank, rail: Train, postman: 
 export default function AcademyLibraryShelf({
   readChapterIds,
   lastOpened,
+  examTrack,
+  trackBooks,
+  onSelectExamTrack,
   onOpenBook,
   onOpenChapter,
   onOpenSyllabus,
@@ -45,6 +55,11 @@ export default function AcademyLibraryShelf({
 }: {
   readChapterIds: string[];
   lastOpened: { bookId: string; chapterId: string } | null;
+  /** The exam track the user is studying for (MTS/PM/MG active · PA/SA coming soon) */
+  examTrack: ExamTrack;
+  /** Books of the selected track, in shelf order */
+  trackBooks: AcademyBook[];
+  onSelectExamTrack: (id: ExamTrackId) => void;
   onOpenBook: (book: AcademyBook) => void;
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
   onOpenSyllabus: () => void;
@@ -54,11 +69,15 @@ export default function AcademyLibraryShelf({
   const [query, setQuery] = useState("");
   const hits = useMemo(() => searchChapters(query), [query]);
   const searching = query.trim().length >= 2;
+  const comingSoon = examTrack.status === "coming-soon";
 
+  // "Continue reading" is library-wide — the last chapter may sit in any book,
+  // even one outside the currently selected exam track.
   const lastBook = lastOpened ? academyBooks.find((b) => b.id === lastOpened.bookId) ?? null : null;
   const lastChapter = lastBook && lastOpened ? lastBook.chapters.find((c) => c.id === lastOpened.chapterId) ?? null : null;
   const readCount = readChapterIds.length;
   const overallProgress = Math.round((readCount / academyLibraryStats.chapters) * 100);
+  const trackChapterCount = trackBooks.reduce((sum, book) => sum + book.chapters.length, 0);
 
   return (
     <div className="space-y-5">
@@ -83,6 +102,64 @@ export default function AcademyLibraryShelf({
             <Stat label="Key rules" value={academyLibraryStats.rules} />
             <Stat label="PYQs" value={academyLibraryStats.pyqs} />
           </div>
+        </div>
+      </div>
+
+      {/* ── Exam tracks — study pages arranged exam-wise ─────────────── */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <h2 className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
+            <Target className="h-3.5 w-3.5" aria-hidden /> Your exam track
+          </h2>
+          <span className="text-[10px] font-semibold text-muted-foreground">{examTrack.shortLabel} · {trackChapterCount} chapters</span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {examTracks.map((track) => {
+            const selected = track.id === examTrack.id;
+            const trackCount = track.bookIds.reduce(
+              (sum, id) => sum + (academyBooks.find((b) => b.id === id)?.chapters.length ?? 0),
+              0
+            );
+            return (
+              <button
+                key={track.id}
+                type="button"
+                onClick={() => onSelectExamTrack(track.id)}
+                className={`group rounded-2xl border p-4 text-left transition ${
+                  selected
+                    ? "border-primary/60 bg-primary/5 shadow-sm"
+                    : "border-border bg-card hover:border-primary/30 hover:shadow-sm"
+                }`}
+                aria-pressed={selected}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className={`text-sm font-black ${selected ? "text-primary" : "text-foreground"}`}>{track.shortLabel}</span>
+                      {track.status === "active" ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                          <CheckCircle2 className="h-3 w-3" aria-hidden /> Available now
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                          <Clock className="h-3 w-3" aria-hidden /> Coming soon
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-xs leading-5 text-muted-foreground">{track.tagline}</p>
+                  </div>
+                  <span
+                    className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border transition ${
+                      selected ? "border-primary bg-primary text-primary-foreground" : "border-border text-transparent group-hover:border-primary/40"
+                    }`}
+                    aria-hidden
+                  >
+                    <CheckCircle2 className="h-3 w-3" />
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -134,7 +211,88 @@ export default function AcademyLibraryShelf({
         )
       )}
 
-      {/* ── Search ────────────────────────────────────────────────────── */}
+      {/* ── PA / SA track — under construction panel ──────────────────── */}
+      {comingSoon && (
+        <div className="space-y-4">
+          <div className="overflow-hidden rounded-[1.75rem] border border-amber-500/30 bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 p-6 shadow-sm dark:from-amber-950/30 dark:via-orange-950/20 dark:to-yellow-950/10 sm:p-7">
+            <div className="flex items-start gap-4">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md">
+                <HardHat className="h-6 w-6" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">
+                  <Clock className="h-3 w-3" aria-hidden /> Track under construction
+                </div>
+                <h2 className="mt-2.5 text-2xl font-black tracking-tight">{examTrack.title} — content building next</h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                  {examTrack.description} The MTS · Postman · Mail Guard track is complete today — PA/SA chapters,
+                  PYQ sets and typing-test guidance start right after it. Postal knowledge overlaps heavily between
+                  the exams, so the books below already give you a real head start.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {examTrack.papers.flatMap((paper) => paper.groups.map((group) => (
+                    <span key={`${paper.code}-${group.label}`} className="rounded-full border border-amber-500/30 bg-white/60 px-2.5 py-1 text-[10px] font-bold text-amber-800 dark:bg-card/60 dark:text-amber-200">
+                      {group.label}{group.count ? ` · ${group.count}` : ""}
+                    </span>
+                  )))}
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={onOpenSyllabus}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-foreground px-4 py-2.5 text-xs font-black text-background transition hover:opacity-90"
+                  >
+                    <ClipboardList className="h-3.5 w-3.5" /> View the PA/SA syllabus
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectExamTrack("mts-pm-mg")}
+                    className="inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-black text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Study the complete MTS · PM · MG track
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Books that already teach PA/SA postal knowledge today */}
+          <div className="space-y-2.5">
+            <h3 className="px-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
+              Usable today — these books cover the PA/SA postal-knowledge portion
+            </h3>
+            {trackBooks.map((book) => {
+              const stats = bookStats(book);
+              const BookIcon = BOOK_ICONS[book.icon];
+              return (
+                <button
+                  key={book.id}
+                  type="button"
+                  onClick={() => onOpenBook(book)}
+                  className="group flex w-full items-center gap-4 rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:border-primary/40 hover:shadow-md"
+                >
+                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br ${book.palette.gradient} text-white shadow-md`}>
+                    <BookIcon className="h-6 w-6" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="truncate text-sm font-black">{book.title}</span>
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${book.palette.chip}`}>{stats.chapters} chapters</span>
+                    </span>
+                    <span className="mt-0.5 block line-clamp-1 text-xs text-muted-foreground">{book.tagline}</span>
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-black text-primary">
+                    Open <ChevronRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ── Search (active track only) ─────────────────────────────────── */}
+      {!comingSoon && (
       <div className="space-y-3">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -179,11 +337,12 @@ export default function AcademyLibraryShelf({
           </div>
         )}
       </div>
+      )}
 
-      {/* ── The bookshelf ─────────────────────────────────────────────── */}
-      {!searching && (
+      {/* ── The bookshelf — books of the selected exam track ──────────── */}
+      {!comingSoon && !searching && (
         <div className="grid gap-4 md:grid-cols-2">
-          {academyBooks.map((book) => {
+          {trackBooks.map((book) => {
             const stats = bookStats(book);
             const readInBook = book.chapters.filter((c) => readChapterIds.includes(c.id)).length;
             const BookIcon = BOOK_ICONS[book.icon];
@@ -243,8 +402,8 @@ export default function AcademyLibraryShelf({
         </div>
       )}
 
-      {/* ── Quick doors: syllabus + PYQ bank ──────────────────────────── */}
-      {!searching && (
+      {/* ── Quick doors: syllabus + PYQ bank (active track) ────────────── */}
+      {!comingSoon && !searching && (
         <div className="grid gap-4 md:grid-cols-2">
           <button
             type="button"
@@ -257,7 +416,7 @@ export default function AcademyLibraryShelf({
               </span>
               <div>
                 <h2 className="text-lg font-black">Exam pattern &amp; syllabus</h2>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">MTS / Postman / Mail Guard — all four papers with marks, duration and topic groups.</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">{examTrack.title} — {examTrack.papers.length === 1 ? "the single-paper pattern" : "all four papers"} with marks, duration and topic groups.</p>
               </div>
             </div>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-black text-primary">Open the sheet <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
@@ -284,7 +443,7 @@ export default function AcademyLibraryShelf({
       {!searching && (
         <p className="px-1 text-[10px] leading-4 text-muted-foreground">
           All {academyLibraryStats.chapters} chapters are written from the Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, and the POSB scheme rules — arranged
-          as lessons, not raw clause dumps. Progress is saved on this device only.
+          as lessons, not raw clause dumps. You are studying the {examTrack.shortLabel} track{comingSoon ? " (chapters in building)" : ""}. Progress is saved on this device only.
         </p>
       )}
     </div>

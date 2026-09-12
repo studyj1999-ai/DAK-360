@@ -5,7 +5,10 @@ import {
   academyLibraryStats,
   bookStats,
   chapterReadingMinutes,
+  examPapers,
+  examTracks,
   findBookOfChapter,
+  getExamTrack,
   nextChapter,
   previousChapter,
   searchChapters,
@@ -114,5 +117,39 @@ describe("academy library data — built manual by manual", () => {
     expect(searchChapters("Speed Post").map((h) => h.chapter.id)).toContain("ch-33-products-services-india-post");
     expect(searchChapters("check-slip").map((h) => h.chapter.id)).toContain("ch-34-definitions-dictionary-vol5");
     expect(searchChapters("x")).toHaveLength(0);
+  });
+
+  it("arranges study pages exam-wise: MTS/PM/MG active, PA/SA coming next", () => {
+    expect(examTracks).toHaveLength(2);
+
+    const active = examTracks.find((t) => t.id === "mts-pm-mg");
+    expect(active?.status).toBe("active");
+    expect(active?.bookIds).toEqual(academyBooks.map((b) => b.id));
+    expect(active?.papers).toBe(examPapers); // all four official papers
+    expect(active?.pyqExamCodes).toContain("MTS");
+    expect(active?.pyqExamCodes).toContain("POSTMAN_MG");
+
+    const paSa = examTracks.find((t) => t.id === "pa-sa");
+    expect(paSa?.status).toBe("coming-soon");
+    expect(paSa?.papers).toHaveLength(1); // the single 120-minute paper
+    expect(paSa?.papers[0].marks).toContain("100 questions");
+    expect(paSa?.papers[0].groups.map((g) => g.label)).toEqual([
+      "Part A — Postal Knowledge",
+      "Part B — Arithmetic",
+      "Part C — General Awareness",
+    ]);
+    // The PA/SA track already points at real books usable today.
+    for (const id of paSa?.bookIds ?? []) {
+      expect(academyBooks.find((b) => b.id === id), id).toBeTruthy();
+    }
+    expect(paSa?.bookIds).toContain("book-po-guide-part-i");
+  });
+
+  it("resolves track ids safely, falling back to the first track", () => {
+    expect(getExamTrack("mts-pm-mg").id).toBe("mts-pm-mg");
+    expect(getExamTrack("pa-sa").id).toBe("pa-sa");
+    expect(getExamTrack("nonsense").id).toBe("mts-pm-mg");
+    expect(getExamTrack(null).id).toBe("mts-pm-mg");
+    expect(getExamTrack(undefined).id).toBe("mts-pm-mg");
   });
 });

@@ -16,8 +16,28 @@ describe("AcademyWorkspace — library-first local study home", () => {
     expect(workspaceSource).toContain("AcademyLibraryShelf");
     expect(workspaceSource).toContain("AcademyBookIndex");
     expect(workspaceSource).toContain("AcademyChapterReader");
-    expect(workspaceSource).toContain("<SyllabusSheet />");
+    expect(workspaceSource).toContain("<SyllabusSheet examTrack={examTrack}");
     expect(workspaceSource).toContain("<PyqBank");
+  });
+
+  it("arranges study pages exam-wise with a persisted track choice", () => {
+    expect(workspaceSource).toContain("loadExamTrackId");
+    expect(workspaceSource).toContain("dak360.academy.examTrack.v1");
+    expect(workspaceSource).toContain("getExamTrack(examTrackId)");
+    expect(workspaceSource).toContain("examTrack={examTrack}");
+    expect(workspaceSource).toContain("trackBooks={trackBooks}");
+    expect(workspaceSource).toContain("onSelectExamTrack={selectExamTrack}");
+    // The active syllabus sheet renders the selected track's papers.
+    expect(workspaceSource).toContain("examTrack.papers.map");
+  });
+
+  it("honours GlobalSearch deep links: a chapter opens its lesson, a view opens directly", () => {
+    expect(workspaceSource).toContain("initialChapterId");
+    expect(workspaceSource).toContain("initialView");
+    expect(workspaceSource).toContain("findBookOfChapter(initialChapterId)");
+    expect(workspaceSource).toContain('initialView ?? (deepChapter ? "chapter" : "library")');
+    // A deep-linked chapter is recorded as last-opened for "Continue reading".
+    expect(workspaceSource).toContain("setLastOpened(deepBook.id, deepChapter.id)");
   });
 
   it("describes the library as instant and manual-arranged", () => {

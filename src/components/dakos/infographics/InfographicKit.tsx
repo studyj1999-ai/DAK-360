@@ -156,7 +156,20 @@ export function DonutChart({
   const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
   const r = (size - thickness) / 2;
   const c = 2 * Math.PI * r;
-  let acc = 0;
+
+  // Arc geometry computed up-front with a pure reduce — no reassignment
+  // during render (react-hooks/immutability) and stable across re-renders.
+  const arcs = segments.reduce(
+    (state, seg) => {
+      const frac = seg.value / total;
+      const geometry = {
+        dash: `${c * frac - 2} ${c - c * frac + 2}`,
+        offset: -c * state.running,
+      };
+      return { running: state.running + frac, list: [...state.list, geometry] };
+    },
+    { running: 0, list: [] as Array<{ dash: string; offset: number }> }
+  ).list;
 
   return (
     <div className="flex flex-wrap items-center gap-5">
@@ -164,10 +177,7 @@ export function DonutChart({
         <svg width={size} height={size} className="-rotate-90">
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" className="text-border" strokeWidth={thickness} />
           {segments.map((seg, i) => {
-            const frac = seg.value / total;
-            const dash = `${c * frac - 2} ${c - c * frac + 2}`;
-            const offset = -c * acc;
-            acc += frac;
+            const { dash, offset } = arcs[i];
             return (
               <motion.circle
                 key={seg.label}

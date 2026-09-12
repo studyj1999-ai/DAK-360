@@ -427,3 +427,106 @@ export const examPapers: SyllabusPaper[] = [
     ],
   },
 ];
+
+// ============================================================================
+// EXAM TRACKS — study pages arranged exam-wise
+// ============================================================================
+
+/**
+ * Every study page in the library belongs to an exam track. The first track
+ * (MTS / Postman / Mail Guard) is complete and fully built; the PA/SA track
+ * shows the planned pattern and the books that already apply while its
+ * dedicated chapters are being authored.
+ */
+
+export type ExamTrackId = "mts-pm-mg" | "pa-sa";
+
+export interface ExamTrack {
+  id: ExamTrackId;
+  shortLabel: string;
+  title: string;
+  status: "active" | "coming-soon";
+  tagline: string;
+  description: string;
+  /** Books of this track, in shelf order */
+  bookIds: string[];
+  /** Papers of this exam's official pattern */
+  papers: SyllabusPaper[];
+  /** PYQ exam codes served by this track */
+  pyqExamCodes: string[];
+}
+
+/** The PA/SA single-paper pattern (2025 circle notifications). */
+const paSaPapers: SyllabusPaper[] = [
+  {
+    code: "PAPER_I",
+    title: "Postal Knowledge, Arithmetic & General Awareness",
+    audience: "PA · SA — single paper",
+    duration: "120 minutes",
+    marks: "100 marks · 100 questions · −0.25 per wrong answer",
+    groups: [
+      {
+        label: "Part A — Postal Knowledge",
+        count: "50 questions",
+        items: [
+          "Post Office Guide Part I — all clauses",
+          "Postal Manual Vol V — definitions",
+          "Postal Manual Vol VI Part III — delivery & postman duties",
+          "Postal Manual Vol VII — RMS rules",
+          "POSB schemes & remittances · PLI / RPLI · Philately",
+          "IT Modernization 2.0",
+        ],
+      },
+      {
+        label: "Part B — Arithmetic",
+        count: "25 questions",
+        items: [
+          "Profit & loss · Simple & compound interest",
+          "Time & work · Time & distance · Average",
+          "Percentage · Ratio & proportion · BODMAS",
+        ],
+      },
+      {
+        label: "Part C — General Awareness",
+        count: "25 questions",
+        items: [
+          "Indian Constitution & polity · Freedom struggle",
+          "Indian geography · General science",
+          "Current affairs (last 6 months)",
+        ],
+      },
+    ],
+  },
+];
+
+export const examTracks: ExamTrack[] = [
+  {
+    id: "mts-pm-mg",
+    shortLabel: "MTS · Postman · Mail Guard",
+    title: "MTS / Postman / Mail Guard",
+    status: "active",
+    tagline: "Complete — the whole library is arranged for this exam",
+    description:
+      "The full recruitment track: Paper I (postal knowledge, general awareness and arithmetic), Paper II (postal operations for Postman and Mail Guard), Paper III (local language) and Paper IV (data-entry skill test). Every book, key rule and PYQ in the library today serves this exam.",
+    bookIds: academyBooks.map((book) => book.id),
+    papers: examPapers,
+    pyqExamCodes: ["MTS", "POSTMAN_MG"],
+  },
+  {
+    id: "pa-sa",
+    shortLabel: "PA · SA",
+    title: "Postal Assistant / Sorting Assistant",
+    status: "coming-soon",
+    tagline: "Next in line — building starts once the MTS · Postman · Mail Guard track is finished",
+    description:
+      "The PA/SA recruitment track: a single 120-minute paper of 100 questions — postal knowledge from the PO Guide and manuals, arithmetic, and general awareness. The dedicated PA/SA chapter series, PYQ sets and typing-test guidance are being prepared.",
+    bookIds: ["book-po-guide-part-i", "book-posb-savings", "book-rms-mail-network"],
+    papers: paSaPapers,
+    pyqExamCodes: ["PA", "SA"],
+  },
+];
+
+/** Resolve a track id safely (falls back to the first track). */
+export function getExamTrack(id: string | null | undefined): ExamTrack {
+  return examTracks.find((track) => track.id === id) ?? examTracks[0];
+}

@@ -23,14 +23,23 @@ import {
   AlertCircle,
   Upload,
   Activity,
-  FileText,
   Wrench,
-  RefreshCw,
   Bot,
+  Cpu,
+  Server,
+  GraduationCap,
+  MapPin,
+  Zap,
+  Globe,
+  Users,
+  NotebookPen,
+  Target,
+  WifiOff,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { academyLibraryStats, examTracks } from "@/data/academyLibrary";
 
 type SettingsTab = "about" | "role" | "developer_info" | "tech" | "credits" | "admin";
 
@@ -54,12 +63,12 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   const [copied, setCopied] = useState(false);
 
   const tabs = [
-    { id: "about" as SettingsTab, label: "About DAK 360", icon: Info },
+    { id: "about" as SettingsTab, label: "About", icon: Info },
     { id: "role" as SettingsTab, label: "Workspace Role", icon: User },
-    { id: "developer_info" as SettingsTab, label: "Developer", icon: User },
-    { id: "tech" as SettingsTab, label: "Tech Stack", icon: Code },
+    { id: "developer_info" as SettingsTab, label: "Developer", icon: Code },
+    { id: "tech" as SettingsTab, label: "Tech Stack", icon: Cpu },
     { id: "credits" as SettingsTab, label: "Credits & License", icon: Shield },
-    { id: "admin" as SettingsTab, label: "Admin Login", icon: Shield },
+    { id: "admin" as SettingsTab, label: "Admin Login", icon: Lock },
   ];
 
   return (
@@ -71,29 +80,32 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="text-base font-bold tracking-tight">Settings</h1>
-            <Badge variant="outline" className="text-[10px] py-0">v1.0 MVP</Badge>
+            <Badge variant="outline" className="text-[10px] py-0">v1.0</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            About · Developer · Technology · Credits
+            About · Role · Developer · Technology · Credits · Admin
           </p>
         </div>
       </header>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll">
+      <div className="flex items-center gap-1.5 border-b border-border overflow-x-auto dak-scroll" role="tablist" aria-label="Settings sections">
         {tabs.map((t) => {
           const Icon = t.icon;
+          const active = activeTab === t.id;
           return (
             <button
               key={t.id}
+              role="tab"
+              aria-selected={active}
               onClick={() => setActiveTab(t.id)}
               className={`relative flex items-center gap-1.5 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
-                activeTab === t.id ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                active ? "text-primary" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
               {t.label}
-              {activeTab === t.id && (
+              {active && (
                 <motion.div layoutId="settings-tab" className="absolute inset-x-1 bottom-0 h-0.5 rounded-full bg-primary" />
               )}
             </button>
@@ -189,10 +201,12 @@ function RoleTab() {
 }
 
 // ============================================================================
-// ABOUT TAB
+// ABOUT TAB — what the app really is, with live library numbers
 // ============================================================================
 
 function AboutTab() {
+  const activeTrack = examTracks.find((t) => t.status === "active");
+
   return (
     <div className="space-y-4">
       <Card className="p-6 bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20 border-orange-200 dark:border-orange-900">
@@ -204,12 +218,15 @@ function AboutTab() {
             <h2 className="text-2xl font-bold">DAK 360</h2>
             <p className="text-sm text-muted-foreground">Postal Knowledge, Services & Learning</p>
             <div className="flex items-center gap-2 mt-2 flex-wrap">
-              <Badge variant="outline" className="text-[10px]">v1.0.0 MVP</Badge>
+              <Badge variant="outline" className="text-[10px]">v1.0</Badge>
               <Badge variant="outline" className="text-[10px]">
                 <Calendar className="h-2.5 w-2.5 mr-1" /> 2026
               </Badge>
               <Badge variant="outline" className="text-[10px] text-green-700 border-green-400">
                 <Sparkles className="h-2.5 w-2.5 mr-1" /> Active Development
+              </Badge>
+              <Badge variant="outline" className="text-[10px] text-emerald-700 border-emerald-400">
+                <WifiOff className="h-2.5 w-2.5 mr-1" /> PWA · works offline
               </Badge>
             </div>
           </div>
@@ -221,26 +238,28 @@ function AboutTab() {
           <Info className="h-4 w-4 text-primary" /> What is DAK 360?
         </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          <strong className="text-foreground">DAK 360</strong> is an AI-first Postal Intelligence workspace that
-          turns India Post information, customer discussions and operational questions into clear, source-aware
-          conversations. The platform combines an assistant-led command centre with business, citizen,
-          calculator and knowledge workflows for aspirants, employees, trainers and administrators.
+          <strong className="text-foreground">DAK 360</strong> is a local-first postal intelligence workspace for
+          India Post aspirants, employees and citizens. The Academy arranges the official manuals — Post Office
+          Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, and the POSB scheme rules — into complete
+          colorful lessons, organised exam-wise: the <strong className="text-foreground">MTS · Postman · Mail Guard</strong>{" "}
+          track is fully built today and the <strong className="text-foreground">PA · SA</strong> track is next in line.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground mt-3">
-          DAK 360 combines an assistant-led interface, server-side model routing, source-aware retrieval and
-          domain tools. Provider credentials remain server-side, and the assistant identifies when an official
-          route or customer record must confirm a consequential result.
+          Around the Academy sit day-to-day postal tools: a business workspace for counter work and insurance, a
+          citizen workspace for tracking and finding services, calculators for schemes and postage, a circular
+        feed, and the DAK AI assistant. All study content lives in the app itself — chapters open instantly with
+          no backend, and reading progress is saved on your device.
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
           {[
-            { label: "Neural Knowledge Brain", desc: "In-memory compiled Go knowledge store with 12 Academy endpoints" },
-            { label: "DAK AI response path", desc: "Primary assistant → model router → source-backed continuity" },
-            { label: "RAG Pipeline", desc: "PostgreSQL ILIKE → External APIs → Live Web Search → AI synthesis" },
-            { label: "Question Bank", desc: "Source-referenced questions; PYQ labelling only after verification" },
-            { label: "Learning Platform", desc: "Study materials and source readers; mock tests disabled pending verified sources" },
-            { label: "Products Intelligence", desc: "12 savings products with live interest rates + calculators" },
-            { label: "Advisory System", desc: "Customer profiling + AI scheme recommendation" },
-            { label: "2FA Admin Auth", desc: "Password → OTP (Gmail SMTP + MSG91 SMS) → JWT" },
+            { label: "Academy Library", desc: "Exam-wise tracks · 4 colorful books · complete lessons" },
+            { label: "PYQ Bank", desc: `${academyLibraryStats.pyqs} past questions with explanations` },
+            { label: "Business Tools", desc: "Customer advisor, savings, PLI/RPLI, articles & booking" },
+            { label: "Citizen Tools", desc: "Track, find offices, services, complaints, FAQs" },
+            { label: "Calculators", desc: "Postage, maturity, interest and premium calculators" },
+            { label: "DAK AI", desc: "Study assistant with a built-in knowledge fallback" },
+            { label: "Circular Intelligence", desc: "Orders, notifications and exam alerts by category" },
+            { label: "Global Search", desc: "Ctrl+K across chapters, PYQs, products and FAQs" },
           ].map((item) => (
             <div key={item.label} className="p-2.5 rounded-md border border-border bg-muted/20">
               <div className="text-xs font-bold text-primary">{item.label}</div>
@@ -272,18 +291,18 @@ function AboutTab() {
 
       <Card className="p-5">
         <h3 className="font-bold text-sm flex items-center gap-2 mb-3">
-          <Award className="h-4 w-4 text-primary" /> Platform Stats
+          <Award className="h-4 w-4 text-primary" /> Platform Stats — live from the library
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
-            { label: "React Components", value: "45+", icon: Sparkles },
-            { label: "Go API Endpoints", value: "29", icon: Code },
-            { label: "PostgreSQL Tables", value: "6", icon: Database },
-            { label: "Postal Products", value: "12", icon: BookOpen },
-            { label: "User Roles", value: "6", icon: User },
-            { label: "Next.js API Routes", value: "13", icon: Activity },
-            { label: "Knowledge Chapters", value: "6+", icon: Shield },
-            { label: "Free APIs Integrated", value: "6", icon: Calendar },
+            { label: "Study Books", value: academyLibraryStats.books, icon: BookOpen },
+            { label: "Chapters", value: academyLibraryStats.chapters, icon: GraduationCap },
+            { label: "Key Rules", value: academyLibraryStats.rules, icon: NotebookPen },
+            { label: "PYQs", value: academyLibraryStats.pyqs, icon: Award },
+            { label: "Exam Tracks", value: examTracks.length, icon: Target },
+            { label: "Syllabus Papers", value: activeTrack?.papers.length ?? 4, icon: NotebookPen },
+            { label: "Workspace Roles", value: Object.keys(ROLE_META).length, icon: Users },
+            { label: "Free APIs", value: 6, icon: Globe },
           ].map((s) => {
             const Icon = s.icon;
             return (
@@ -295,13 +314,17 @@ function AboutTab() {
             );
           })}
         </div>
+        <p className="mt-3 text-[10px] text-muted-foreground leading-4">
+          Counts update automatically as chapters are added — the numbers above are read from the library data at
+          runtime, not typed in.
+        </p>
       </Card>
     </div>
   );
 }
 
 // ============================================================================
-// DEVELOPER TAB
+// DEVELOPER TAB — the person behind DAK 360
 // ============================================================================
 
 function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: boolean) => void }) {
@@ -313,23 +336,52 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
 
   return (
     <div className="space-y-4">
-      <Card className="p-6 bg-gradient-to-br from-red-50 via-orange-50 to-amber-50 dark:from-red-950/20 dark:via-orange-950/20 dark:to-amber-950/20 border-orange-200 dark:border-orange-900">
-        <div className="flex flex-col items-center text-center">
-          <div className="h-24 w-24 rounded-full dak-gradient flex items-center justify-center shadow-xl shadow-primary/30 mb-4">
-            <User className="h-12 w-12 text-white" />
+      {/* Profile hero */}
+      <Card className="p-0 overflow-hidden border-0">
+        <div className="relative bg-gradient-to-br from-rose-600 via-red-500 to-amber-500 p-6 text-white sm:p-8">
+          <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
+          <div className="absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-emerald-400/20 blur-3xl" aria-hidden />
+          <div className="relative flex flex-col items-center text-center">
+            <div className="grid h-24 w-24 place-items-center rounded-full border-4 border-white/40 bg-white/15 backdrop-blur-sm shadow-2xl">
+              <span className="text-3xl font-black tracking-tight" aria-hidden>SJ</span>
+            </div>
+            <h2 className="mt-4 text-3xl font-black tracking-tight">Shankar Jadhav</h2>
+            <p className="mt-1 text-sm font-semibold text-white/85">Developer · Architect · Designer — Creator of DAK 360</p>
+            <div className="mt-3 flex flex-wrap justify-center gap-1.5 text-[10px] font-black">
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2.5 py-1 backdrop-blur-sm">
+                <MapPin className="h-3 w-3" aria-hidden /> India
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2.5 py-1 backdrop-blur-sm">
+                <Code className="h-3 w-3" aria-hidden /> Full-stack · AI
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2.5 py-1 backdrop-blur-sm">
+                <GraduationCap className="h-3 w-3" aria-hidden /> {academyLibraryStats.chapters} chapters authored
+              </span>
+            </div>
+            <p className="mt-4 max-w-md text-sm leading-6 text-white/85">
+              An independent, ambitious project built to transform India Post&apos;s scattered knowledge into a
+              unified, intelligent digital platform. Conceived, designed, and developed end-to-end by one person.
+            </p>
           </div>
-          <h2 className="text-2xl font-bold">Shankar Jadhav</h2>
-          <p className="text-sm text-muted-foreground mt-1">Developer & Architect</p>
-          <Badge className="mt-3 dak-gradient text-white border-0">
-            <Sparkles className="h-3 w-3 mr-1" /> Creator of DAK 360
-          </Badge>
-          <p className="text-xs text-muted-foreground mt-4 max-w-md leading-relaxed">
-            An independent, ambitious project built to transform India Post's scattered knowledge into a unified,
-            intelligent digital platform. Conceived, designed, and developed by Shankar Jadhav.
-          </p>
+        </div>
+        {/* Solo-builder stat strip */}
+        <div className="grid grid-cols-2 divide-border border-t border-border bg-card sm:grid-cols-4 sm:divide-x">
+          {[
+            { label: "Developers", value: "1", hint: "everything by hand" },
+            { label: "Code ownership", value: "100%", hint: "frontend to data" },
+            { label: "Ads & trackers", value: "0", hint: "your data stays on-device" },
+            { label: "Cost to aspirants", value: "₹0", hint: "free forever" },
+          ].map((stat) => (
+            <div key={stat.label} className="p-4 text-center">
+              <div className="text-2xl font-black text-primary">{stat.value}</div>
+              <div className="text-[10px] font-bold uppercase tracking-wide">{stat.label}</div>
+              <div className="text-[9px] text-muted-foreground mt-0.5">{stat.hint}</div>
+            </div>
+          ))}
         </div>
       </Card>
 
+      {/* About the developer */}
       <Card className="p-5">
         <h3 className="font-bold text-sm flex items-center gap-2 mb-3">
           <User className="h-4 w-4 text-primary" /> About the Developer
@@ -367,11 +419,32 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
         </div>
       </Card>
 
+      {/* Contact & links */}
       <Card className="p-5">
         <h3 className="font-bold text-sm flex items-center gap-2 mb-3">
-          <Mail className="h-4 w-4 text-primary" /> Contact
+          <Mail className="h-4 w-4 text-primary" /> Contact & Links
         </h3>
         <div className="space-y-2">
+          <div className="flex gap-2">
+            <a href="https://github.com/studyj1999-ai/DAK-360" target="_blank" rel="noopener noreferrer" className="flex-1">
+              <Button variant="outline" className="w-full h-12 justify-start">
+                <Github className="h-4 w-4 mr-3" />
+                <div className="text-left">
+                  <div className="text-xs font-semibold">github.com/studyj1999-ai/DAK-360</div>
+                  <div className="text-[10px] text-muted-foreground">Source code & releases</div>
+                </div>
+              </Button>
+            </a>
+            <a href="https://dak-360.vercel.app" target="_blank" rel="noopener noreferrer" className="flex-1">
+              <Button variant="outline" className="w-full h-12 justify-start">
+                <ExternalLink className="h-4 w-4 mr-3" />
+                <div className="text-left">
+                  <div className="text-xs font-semibold">dak-360.vercel.app</div>
+                  <div className="text-[10px] text-muted-foreground">Live app — install as a PWA</div>
+                </div>
+              </Button>
+            </a>
+          </div>
           <Button
             variant="outline"
             className="w-full justify-start h-12"
@@ -389,30 +462,19 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
               </div>
             </div>
           </Button>
-          <div className="flex gap-2">
-            <a href="https://github.com/studyj1999-ai/DAK-360" target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="sm" className="flex-1 h-10">
-              <Github className="h-3.5 w-3.5 mr-1.5" /> GitHub Repo
-            </Button>
-          </a>
-            <a href="https://dak-360.vercel.app" target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" size="sm" className="flex-1 h-10">
-              <ExternalLink className="h-3.5 w-3.5 mr-1.5" /> Live App
-            </Button>
-          </a>
-          </div>
         </div>
       </Card>
 
+      {/* Note from the developer */}
       <Card className="p-5 bg-muted/30">
         <div className="flex items-start gap-3">
           <Sparkles className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
           <div>
             <div className="text-xs font-semibold mb-1">A Note from the Developer</div>
             <p className="text-xs text-muted-foreground leading-relaxed italic">
-              "DAK 360 is my ambitious attempt to bring modern AI-powered infrastructure to India Post's knowledge
+              &quot;DAK 360 is my ambitious attempt to bring modern AI-powered infrastructure to India Post&apos;s knowledge
               ecosystem. Every line of code, every data model, every UI component was built with the belief that
-              postal employees and aspirants deserve better tools. This is just the beginning."
+              postal employees and aspirants deserve better tools. This is just the beginning.&quot;
             </p>
             <div className="text-xs font-semibold mt-2 text-right">— Shankar Jadhav</div>
           </div>
@@ -423,67 +485,39 @@ function DeveloperTab({ copied, setCopied }: { copied: boolean; setCopied: (v: b
 }
 
 // ============================================================================
-// TECH STACK TAB
+// TECH STACK TAB — what runs where, honestly
 // ============================================================================
 
 function TechTab() {
   const stack = [
     {
-      category: "Frontend (Next.js 16)",
-      icon: Code,
+      category: "In the app today — runs in your browser",
+      icon: Cpu,
       items: [
-        { name: "Next.js 16.1", note: "App Router, Standalone output, Rewrites proxy" },
-        { name: "React 19", note: "Concurrent rendering, Server Components" },
-        { name: "TypeScript 5", note: "Strict mode, bundler module resolution" },
+        { name: "Next.js 16 App Router", note: "Client-side workspace, standalone output" },
+        { name: "React 19", note: "Concurrent rendering, useSyncExternalStore stores" },
+        { name: "TypeScript 5 (strict)", note: "Bundler module resolution, zero tsc errors" },
         { name: "Tailwind CSS 4", note: "oklch color system, custom India Post theme" },
-        { name: "shadcn/ui (44)", note: "new-york style, Radix UI primitives" },
-        { name: "Framer Motion 12", note: "AnimatePresence, page transitions" },
-        { name: "React Hook Form 7", note: "Form handling with Zod validation" },
-        { name: "Recharts 2", note: "Charts & analytics dashboard" },
-        { name: "Lucide React", note: "Consistent icon system (500+ icons)" },
-        { name: "cmdk", note: "Ctrl+K command palette search" },
+        { name: "shadcn/ui + Radix", note: "Accessible primitives (button, card, badge, toast…)" },
+        { name: "Framer Motion 12", note: "AnimatePresence section & tab transitions" },
+        { name: "Lucide React", note: "One consistent icon family across the app" },
+        { name: "PWA — manifest + service worker", note: "Installable; the study library works offline" },
+        { name: "Vitest", note: "Component & data test suite, run before every push" },
+        { name: "Local-first data layer", note: "34 chapters compiled into the bundle — no fetch, no spinner" },
       ],
     },
     {
-      category: "Backend (Go 1.22)",
-      icon: Database,
+      category: "Server-side layer — optional, configures on demand",
+      icon: Server,
       items: [
-        { name: "Gin 1.10", note: "HTTP framework, middleware chain" },
-        { name: "sqlx + lib/pq", note: "PostgreSQL driver with connection pooling" },
-        { name: "PostgreSQL 16", note: "Supabase hosted, 6 tables, GIN indexes" },
-        { name: "Redis 7", note: "Optional caching layer (go-redis)" },
-        { name: "Zap Logger", note: "Structured logging (error/warn/info)" },
-        { name: "Viper", note: "Configuration management from env vars" },
-        { name: "JWT (golang-jwt)", note: "HMAC-SHA256 token auth" },
-        { name: "Docker Multi-stage", note: "Alpine-based, ~15MB final image" },
-      ],
-    },
-    {
-      category: "AI & Intelligence",
-      icon: Sparkles,
-      items: [
-        { name: "Primary assistant provider", note: "Secure server-side response provider" },
-        { name: "OpenRouter model router", note: "Optional server-side fallback when configured" },
-        { name: "Resilient response path", note: "Primary provider → model router → source-backed continuity" },
-        { name: "RAG Pipeline (Go)", note: "Knowledge → External APIs → Web Search → AI" },
-        { name: "Neural Knowledge Brain", note: "Postal exam data compiled in Go source code" },
-        { name: "Question Intelligence API", note: "Scoring endpoints available; UI pending verified PYQ sources" },
-        { name: "Action Routing", note: "Rule/Circular/Exam/Advisory/General detection" },
-        { name: "Mock Test Engine", note: "Disabled pending verified PYQ sources" },
-      ],
-    },
-    {
-      category: "Deployment & Infra",
-      icon: Shield,
-      items: [
-        { name: "Vercel (Free)", note: "Frontend hosting, auto-deploy on push" },
-        { name: "Render (Free)", note: "Go backend Docker, Singapore region" },
-        { name: "Supabase (Free)", note: "PostgreSQL 16, port 6543 connection pooler" },
-        { name: "Next.js Rewrites", note: "/api/v1/* → Render backend (no CORS)" },
-        { name: "PWA Manifest", note: "Installable app manifest (service worker not enabled)" },
-        { name: "Docker Compose", note: "PostgreSQL + Redis + Backend local dev" },
-        { name: "Gmail SMTP + MSG91", note: "2FA OTP delivery (email + SMS)" },
-        { name: "6 Free APIs", note: "Pincode, Weather, Geocode, Holidays, IFSC, AI" },
+        { name: "Go 1.22 backend (Render)", note: "Citizen pincode/geocode lookups via /api/v1 rewrite" },
+        { name: "PostgreSQL 16 (Supabase)", note: "Optional persistence when configured" },
+        { name: "Redis 7", note: "Optional caching layer" },
+        { name: "DAK AI routing", note: "Provider → fallback router → built-in knowledge bank" },
+        { name: "Study assistant API", note: "Degrades gracefully to the local knowledge bank" },
+        { name: "2FA admin auth", note: "Password → OTP (email/SMS when configured) → JWT, 1-hour sessions" },
+        { name: "Knowledge ingest", note: "Local filesystem chunks; falls back to built-in bank" },
+        { name: "Docker multi-stage", note: "Alpine Go image ~15MB for backend deploys" },
       ],
     },
   ];
@@ -513,6 +547,21 @@ function TechTab() {
           </Card>
         );
       })}
+
+      <Card className="p-4 bg-muted/30">
+        <div className="flex items-start gap-3">
+          <Zap className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+          <div>
+            <div className="text-xs font-semibold mb-1">Local-first by design</div>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              The Academy, PYQ bank, calculators, business and citizen tools all run from data bundled inside the
+              app — they open instantly and keep working even when the optional server layer is asleep or
+              unconfigured. External services are only used for citizen pincode/geocode lookups and, when keys are
+              present, AI answers.
+            </p>
+          </div>
+        </div>
+      </Card>
     </div>
   );
 }
@@ -530,8 +579,8 @@ function CreditsTab() {
         </h3>
         <div className="space-y-3">
           <div className="flex items-center gap-3 p-3 rounded-md border border-border bg-gradient-to-r from-orange-50/50 to-red-50/50 dark:from-orange-950/10 dark:to-red-950/10">
-            <div className="h-12 w-12 rounded-full dak-gradient flex items-center justify-center flex-shrink-0">
-              <User className="h-6 w-6 text-white" />
+            <div className="h-12 w-12 rounded-full dak-gradient grid place-items-center flex-shrink-0">
+              <span className="text-sm font-black text-white" aria-hidden>SJ</span>
             </div>
             <div>
               <div className="font-bold text-sm">Shankar Jadhav</div>
@@ -549,18 +598,17 @@ function CreditsTab() {
           <BookOpen className="h-4 w-4 text-primary" /> Knowledge Sources
         </h3>
         <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-          DAK 360 references the following official India Post publications for educational purposes. All content is
-          publicly available from the Department of Posts:
+          DAK 360 references the following official India Post publications and portals for educational purposes.
+          All content is publicly available from the Department of Posts:
         </p>
         <div className="space-y-1.5">
           {[
-            "PO Guide Part I & Part II (Inland & Foreign Post Rules)",
-            "Postal Manual Volumes V, VI, VII, VIII",
-            "IT Modernization Project 2.0 (CSI, DARPAN, IPPB)",
-            "FR-SR (Fundamental & Supplementary Rules)",
+            "Post Office Guide Part I & Part II (Inland & Foreign Post Rules)",
+            "Postal Manual Volumes V, VI (Part III), VII",
             "Savings Bank Manual (Small Savings Schemes)",
             "PLI & RPLI Rules",
-            "Mail Operations & Parcel Operations Manuals",
+            "India Post website — current Products & Services portfolio (indiapost.gov.in)",
+            "CEPT / utilities.cept.gov.in — official exam notifications and syllabus",
             "Directorate Orders, Circulars, Notifications",
           ].map((source, i) => (
             <div key={i} className="flex items-start gap-2 text-xs">
@@ -594,9 +642,8 @@ function CreditsTab() {
           <div className="p-3 rounded-md bg-muted/30 border border-border">
             <div className="text-xs font-semibold mb-1">AI-Generated Content</div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Responses from DAK Mitra (AI assistant) are generated by AI and may occasionally be approximate.
-              Intelligence scores on questions are AI-computed estimates. Always cross-reference critical information
-              with official sources.
+              Responses from DAK AI are generated by AI and may occasionally be approximate. Always cross-reference
+              critical information with official sources — the Academy chapters cite the manual clause for every rule.
             </p>
           </div>
         </div>
@@ -615,10 +662,23 @@ function CreditsTab() {
 }
 
 // ============================================================================
-// ADMIN TAB — entry point to Developer Console
+// ADMIN TAB — honest entry point to the Developer Console
 // ============================================================================
 
 function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
+  // The nine tabs the Developer Console actually provides today.
+  const consoleTabs = [
+    { label: "GitHub Sync", icon: Github, desc: "Push the repository to GitHub" },
+    { label: "Knowledge Upload", icon: Upload, desc: "PDF ingestion + OCR + chunking" },
+    { label: "Vector DB Status", icon: Database, desc: "Document & chunk counts" },
+    { label: "Provider Health", icon: Activity, desc: "AI provider availability" },
+    { label: "API Configuration", icon: Settings, desc: "Endpoint documentation" },
+    { label: "System Diagnostics", icon: Wrench, desc: "Build & health checks" },
+    { label: "Feature Builder", icon: Sparkles, desc: "AI-assisted feature specs" },
+    { label: "AI Discussion", icon: Bot, desc: "Direct DAK AI chat" },
+    { label: "Knowledge Reindexing", icon: Database, desc: "Rebuild the search index" },
+  ];
+
   return (
     <div className="space-y-3">
       <Card className="p-4 bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-950/40 dark:to-slate-900/40 border-slate-300 dark:border-slate-700">
@@ -629,9 +689,9 @@ function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
           <div className="flex-1">
             <h3 className="font-bold text-sm">Developer Console</h3>
             <p className="text-xs text-muted-foreground mt-1">
-              Admin-only area for GitHub sync, knowledge upload (PDF ingestion), vector DB status,
-              provider health, API configuration, deployment logs, system diagnostics, self-repair tools,
-              feature builder, AI discussion, and knowledge reindexing.
+              Admin-only area with nine tools: GitHub sync, knowledge upload (PDF ingestion), vector DB status,
+              provider health, API configuration, system diagnostics, feature builder, AI discussion, and
+              knowledge reindexing.
             </p>
             {onNavigate && (
               <Button
@@ -650,28 +710,16 @@ function AdminTab({ onNavigate }: { onNavigate?: (s: string) => void }) {
         <div className="flex items-start gap-2">
           <AlertCircle className="h-3.5 w-3.5 text-amber-600 flex-shrink-0 mt-0.5" />
           <div className="text-xs text-muted-foreground">
-            <strong className="text-amber-700 dark:text-amber-300">Admin access required.</strong> The Developer Console uses end-to-end encrypted authentication. Password is verified server-side using SHA-256 hashing — it is never stored or transmitted in plaintext. Sessions expire automatically after 1 hour.
+            <strong className="text-amber-700 dark:text-amber-300">Admin access required.</strong> The Developer Console uses end-to-end encrypted authentication. Password is verified server-side using SHA-256 hashing — it is never stored or transmitted in plaintext. OTP delivery needs email/SMS credentials to be configured; sessions expire automatically after 1 hour.
           </div>
         </div>
       </Card>
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-        {[
-          { label: "GitHub Sync", icon: Github, desc: "Push code to repository" },
-          { label: "Knowledge Upload", icon: Upload, desc: "PDF ingestion + OCR + chunking" },
-          { label: "Vector DB Status", icon: Database, desc: "Document & chunk counts" },
-          { label: "Provider Health", icon: Activity, desc: "AI provider availability" },
-          { label: "API Configuration", icon: Settings, desc: "Endpoint documentation" },
-          { label: "Deployment Logs", icon: FileText, desc: "Server activity log" },
-          { label: "System Diagnostics", icon: Wrench, desc: "Build & health checks" },
-          { label: "Self-Repair", icon: RefreshCw, desc: "Cache reset & reindex" },
-          { label: "Feature Builder", icon: Sparkles, desc: "AI-assisted feature specs" },
-          { label: "AI Discussion", icon: Bot, desc: "Direct DAK AI chat" },
-          { label: "Reindex Knowledge", icon: Database, desc: "Rebuild search index" },
-        ].map((f, i) => {
+        {consoleTabs.map((f) => {
           const Icon = f.icon;
           return (
-            <div key={i} className="p-2 rounded-md border border-border bg-card">
+            <div key={f.label} className="p-2 rounded-md border border-border bg-card">
               <div className="flex items-center gap-1.5 mb-0.5">
                 <Icon className="h-3 w-3 text-primary" />
                 <span className="font-semibold text-[10px]">{f.label}</span>

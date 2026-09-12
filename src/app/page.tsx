@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
@@ -16,16 +16,25 @@ import {
   X,
   Bell,
   Check,
+  CheckCheck,
   ChevronRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import {
-  notifications,
   sortedNotifications,
   type UserRole,
 } from "@/data/dakOSData";
+import {
+  dismissNotification,
+  getServerNotificationState,
+  loadNotificationState,
+  markAllNotificationsRead,
+  markNotificationRead,
+  resetNotificationState,
+  subscribeNotificationState,
+} from "@/lib/notificationStore";
 
 import DashboardHome from "@/components/dakos/DashboardHome";
 import DakAssistant from "@/components/dakos/DakAssistant";
@@ -47,12 +56,18 @@ export type SectionId =
   | "academy" | "business" | "citizen" | "developer"
   | "landing";
 
-interface NavItem {
+export interface NavItem {
   id: SectionId;
   label: string;
   icon: React.ElementType;
   roles: UserRole[];
 }
+
+/** Deep link into the Academy — a specific chapter or a named view. */
+export type AcademyDeepLinkTarget = {
+  chapterId?: string;
+  view?: "syllabus" | "pyqbank";
+};
 
 // V2 Sidebar — Mode-driven architecture
 // Dashboard → Academy → Business → Citizen → Calculators → DAK AI → Settings
@@ -84,11 +99,15 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState<SectionId>("landing");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [notifFilter, setNotifFilter] = useState<"all" | "new">("all");
   const [role, setRole] = useState<UserRole>("ASPIRANT");
   const [hydrated, setHydrated] = useState(false);
           const [searchOpen, setSearchOpen] = useState(false);
   const [businessInitialFeature, setBusinessInitialFeature] = useState<BusinessFeature | undefined>();
+  const [academyDeepLink, setAcademyDeepLink] = useState<(AcademyDeepLinkTarget & { nonce: number }) | null>(null);
+  const deepLinkNonce = useRef(0);
   const { toast } = useToast();
+  const notifState = useSyncExternalStore(subscribeNotificationState, loadNotificationState, getServerNotificationState);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -139,12 +158,38 @@ export default function Home() {
     // Deep-link a specific Business feature from the home screen / citizen handoff.
     // Plain sidebar navigation (no explicit feature) always lands on the Business feature list.
     if (resolvedSection === "business") setBusinessInitialFeature(businessFeature);
+    // Plain Academy navigation always lands on the library shelf — only
+    // explicit deep links (GlobalSearch) open a chapter or the PYQ bank.
+    if (resolvedSection === "academy") setAcademyDeepLink(null);
     setActiveSection(resolvedSection);
     setMobileNavOpen(false);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
+  /** Open a specific Academy chapter / view straight from GlobalSearch results. */
+  const openAcademyDeepLink = (target: AcademyDeepLinkTarget) => {
+    deepLinkNonce.current += 1;
+    setAcademyDeepLink({ ...target, nonce: deepLinkNonce.current });
+    setActiveSection("academy");
+    setMobileNavOpen(false);
+    setSearchOpen(false);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  // ── Notification feed state (read / dismissed, persisted on this device) ──
+  const visibleNotifications = useMemo(
+    () => sortedNotifications.filter((n) => !notifState.dismissed.includes(n.id)),
+    [notifState.dismissed]
+  );
+  const unreadNotifications = useMemo(
+    () => visibleNotifications.filter((n) => !notifState.read.includes(n.id)),
+    [visibleNotifications, notifState.read]
+  );
+  const shownNotifications = notifFilter === "new" ? unreadNotifications : visibleNotifications;
 
   const visibleNav = useMemo(() => NAV_ITEMS.filter((n) => n.roles.includes(role)), [role]);
   const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
@@ -283,18 +328,35 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-1.5">
-            {/* Global Search button */}
-            <Button variant="ghost" size="sm" className="h-8 text-xs text-muted-foreground" onClick={() => setSearchOpen(true)}>
+            {/* Global Search button — Ctrl+K / Cmd+K shortcut */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-8 text-xs text-muted-foreground"
+              onClick={() => setSearchOpen(true)}
+              title="Search everything — chapters, PYQs, products, FAQs (Ctrl+K)"
+              aria-label="Search everything (Ctrl+K)"
+            >
               <Search className="h-3.5 w-3.5 mr-1" />
               <span className="hidden sm:inline">Search</span>
-              <Badge variant="outline" className="ml-1 text-[8px] py-0">⌘K</Badge>
+              <Badge variant="outline" className="ml-1 text-[8px] py-0 hidden sm:inline-flex">⌘K</Badge>
             </Button>
-            {/* Notifications bell — panel renders at root level to avoid backdrop-filter containing block */}
+            {/* Notifications bell — circulars, exam & order alerts. Read/dismiss
+                state is persisted, so the badge is an honest unread count. */}
             <div className="relative">
-              <Button variant="ghost" size="icon" className="relative h-8 w-8 z-30" onClick={() => setNotifOpen((v) => !v)}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="relative h-8 w-8 z-30"
+                onClick={() => setNotifOpen((v) => !v)}
+                title="Notifications — circulars, exam & order alerts"
+                aria-label={`Notifications — ${unreadNotifications.length} unread`}
+              >
                 <Bell className="h-4 w-4" />
-                {notifications.length > 0 && (
-                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500 ring-2 ring-card" />
+                {unreadNotifications.length > 0 && (
+                  <span className="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[9px] font-black leading-none text-white ring-2 ring-card">
+                    {unreadNotifications.length > 9 ? "9+" : unreadNotifications.length}
+                  </span>
                 )}
               </Button>
             </div>
@@ -318,7 +380,13 @@ export default function Home() {
                   onOpenBusinessFeature={(f) => navigateTo("business", f)}
                 />
               )}
-              {activeSection === "academy" && <AcademyWorkspace />}
+              {activeSection === "academy" && (
+                <AcademyWorkspace
+                  key={academyDeepLink ? `academy-deep-${academyDeepLink.nonce}` : "academy"}
+                  initialChapterId={academyDeepLink?.chapterId}
+                  initialView={academyDeepLink?.view}
+                />
+              )}
               {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
               {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => navigateTo("business", "articles")} />}
               {activeSection === "developer" && <DeveloperConsole />}
@@ -362,13 +430,24 @@ export default function Home() {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header bar */}
-              <div className="p-3 border-b border-border flex items-center justify-between flex-shrink-0">
-                <div className="flex items-center gap-2">
-                  <Bell className="h-4 w-4 text-primary" />
-                  <span className="font-bold text-sm">Notifications</span>
+              <div className="p-3 border-b border-border flex items-center justify-between gap-2 flex-shrink-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Bell className="h-4 w-4 text-primary shrink-0" />
+                  <span className="font-bold text-sm truncate">Notifications</span>
+                  <Badge variant="secondary" className="text-xs shrink-0">
+                    {unreadNotifications.length > 0 ? `${unreadNotifications.length} new` : "all read"}
+                  </Badge>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant="secondary" className="text-xs">{sortedNotifications.length} total</Badge>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {unreadNotifications.length > 0 && (
+                    <button
+                      onClick={() => markAllNotificationsRead(visibleNotifications.map((n) => n.id))}
+                      className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                      title="Mark every notification as read"
+                    >
+                      <CheckCheck className="h-3 w-3" /> Mark all read
+                    </button>
+                  )}
                   <button
                     onClick={() => setNotifOpen(false)}
                     className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded hover:bg-muted"
@@ -379,44 +458,111 @@ export default function Home() {
                 </div>
               </div>
 
+              {/* Filter chips — what the bell is for, in plain words */}
+              <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2 flex-shrink-0">
+                <div className="flex items-center gap-1.5">
+                  {(["all", "new"] as const).map((f) => (
+                    <button
+                      key={f}
+                      onClick={() => setNotifFilter(f)}
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-black transition ${
+                        notifFilter === f
+                          ? "bg-foreground text-background"
+                          : "border text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      }`}
+                    >
+                      {f === "all" ? `All · ${visibleNotifications.length}` : `New · ${unreadNotifications.length}`}
+                    </button>
+                  ))}
+                </div>
+                <span className="hidden sm:block text-[9px] text-muted-foreground">Exam, circle &amp; order alerts · tap to open</span>
+              </div>
+
               {/* Scrollable notification list */}
               <div className="overflow-y-auto dak-scroll flex-1">
-                {sortedNotifications.length === 0 ? (
+                {shownNotifications.length === 0 ? (
                   <div className="p-8 text-center text-sm text-muted-foreground">
-                    <Bell className="h-8 w-8 mx-auto mb-2 opacity-30" />
-                    No notifications yet
+                    <CheckCheck className="h-8 w-8 mx-auto mb-2 text-emerald-500" />
+                    <p className="font-semibold text-foreground">All caught up</p>
+                    {visibleNotifications.length === 0 ? (
+                      <>
+                        <p className="mt-1 text-xs">You dismissed every notification.</p>
+                        <button
+                          onClick={resetNotificationState}
+                          className="mt-3 inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[10px] font-bold transition hover:bg-muted"
+                        >
+                          <Check className="h-3 w-3" /> Restore dismissed alerts
+                        </button>
+                      </>
+                    ) : (
+                      <p className="mt-1 text-xs">Nothing new — switch to All to revisit read alerts.</p>
+                    )}
                   </div>
                 ) : (
-                  sortedNotifications.map((n) => (
-                    <div
-                      key={n.id}
-                      className={`p-3 border-b border-border/50 hover:bg-muted/40 cursor-pointer transition-colors ${
-                        n.priority === "critical" ? "bg-red-50/50 dark:bg-red-950/20" : n.priority === "high" ? "bg-orange-50/50 dark:bg-orange-950/20" : ""
-                      }`}
-                      onClick={() => {
-                        setNotifOpen(false);
-                        navigateTo("circulars");
-                      }}
-                    >
-                      <div className="flex items-start gap-2">
-                        <div className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${n.priority === "critical" ? "bg-red-500" : n.priority === "high" ? "bg-orange-500" : "bg-blue-500"}`} />
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                            <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
-                            {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
-                            {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 border-red-500/40">Critical</Badge>}
-                            {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 border-orange-500/40">High</Badge>}
-                          </div>
-                          <div className="font-semibold text-xs">{n.title}</div>
-                          <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
-                          <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
-                            <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
-                            {n.source && <span>· {n.source}</span>}
+                  shownNotifications.map((n) => {
+                    const unread = !notifState.read.includes(n.id);
+                    return (
+                      <div
+                        key={n.id}
+                        className={`group/item relative p-3 border-b border-border/50 hover:bg-muted/40 cursor-pointer transition-colors ${
+                          unread
+                            ? n.priority === "critical"
+                              ? "bg-red-50/50 dark:bg-red-950/20"
+                              : n.priority === "high"
+                                ? "bg-orange-50/50 dark:bg-orange-950/20"
+                                : ""
+                            : "opacity-60"
+                        }`}
+                        onClick={() => {
+                          markNotificationRead(n.id);
+                          setNotifOpen(false);
+                          navigateTo("circulars");
+                        }}
+                      >
+                        <div className="flex items-start gap-2 pr-6">
+                          <div
+                            className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${
+                              unread
+                                ? n.priority === "critical"
+                                  ? "bg-red-500"
+                                  : n.priority === "high"
+                                    ? "bg-orange-500"
+                                    : "bg-blue-500"
+                                : "bg-border"
+                            }`}
+                          />
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                              <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
+                              {unread && (
+                                <Badge variant="outline" className="text-[8px] py-0 font-black text-primary border-primary/40">NEW</Badge>
+                              )}
+                              {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
+                              {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 border-red-500/40">Critical</Badge>}
+                              {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 border-orange-500/40">High</Badge>}
+                            </div>
+                            <div className="font-semibold text-xs">{n.title}</div>
+                            <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
+                            <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+                              <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
+                              {n.source && <span>· {n.source}</span>}
+                            </div>
                           </div>
                         </div>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            dismissNotification(n.id);
+                          }}
+                          className="absolute right-2 top-2 rounded p-1 text-muted-foreground/60 opacity-0 transition hover:bg-muted hover:text-foreground focus-visible:opacity-100 group-hover/item:opacity-100"
+                          aria-label={`Dismiss: ${n.title}`}
+                          title="Dismiss this notification"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
                       </div>
-                    </div>
-                  ))
+                    );
+                  })
                 )}
               </div>
 
@@ -437,11 +583,13 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* GLOBAL SEARCH OVERLAY — Ctrl+K / Cmd+K */}
+      {/* GLOBAL SEARCH OVERLAY — Ctrl+K / Cmd+K. Chapter results deep-link
+          straight into the Academy reader; PYQ results open the PYQ bank. */}
       <GlobalSearch
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onNavigate={navigateTo}
+        onOpenAcademyDeepLink={openAcademyDeepLink}
       />
     </div>
   );

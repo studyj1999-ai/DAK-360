@@ -18,9 +18,11 @@ interface Props {
   open: boolean;
   onClose: () => void;
   onNavigate: (s: any) => void;
+  /** Deep-link into the Academy: open a chapter lesson or the PYQ bank directly. */
+  onOpenAcademyDeepLink?: (target: { chapterId?: string; view?: "syllabus" | "pyqbank" }) => void;
 }
 
-export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
+export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyDeepLink }: Props) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -52,27 +54,33 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
     setLoading(true);
     const allResults: SearchResult[] = [];
 
-    // 1. Search academy chapters (client-side)
+    // 1. Search academy chapters (client-side) — results deep-link straight
+    //    into the chapter lesson inside the Academy reader.
     try {
       const { academyChapters } = await import("@/data/academyChapters");
+      const { findBookOfChapter } = await import("@/data/academyLibrary");
       academyChapters.forEach((c) => {
         if (
           c.syllabusTopic.toLowerCase().includes(q.toLowerCase()) ||
           c.beginnerExplanation.toLowerCase().includes(q.toLowerCase()) ||
           c.detailedExplanation.toLowerCase().includes(q.toLowerCase())
         ) {
+          const book = findBookOfChapter(c.id);
           allResults.push({
             type: "chapter",
             title: c.syllabusTopic,
             description: c.beginnerExplanation.slice(0, 100) + "...",
-            source: `Academy · Chapter ${c.chapterNumber}`,
-            action: () => { onNavigate("academy"); onClose(); },
+            source: `Academy · ${book?.shortTitle ?? "Library"} · Ch ${c.chapterNumber} · opens the lesson`,
+            action: () => {
+              onOpenAcademyDeepLink?.({ chapterId: c.id });
+              onClose();
+            },
           });
         }
       });
     } catch {}
 
-    // 2. Search PYQs (client-side)
+    // 2. Search PYQs (client-side) — results open the Academy PYQ bank
     try {
       const { pyqBank } = await import("@/data/examTutorData");
       pyqBank.forEach((p) => {
@@ -85,8 +93,11 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
             type: "pyq",
             title: p.question,
             description: `${p.circle} ${p.year} · ${p.topic} · Answer: ${p.correctAnswer}`,
-            source: `PYQ · ${p.id}`,
-            action: () => { onNavigate("academy"); onClose(); },
+            source: `PYQ · ${p.id} · opens the PYQ bank`,
+            action: () => {
+              onOpenAcademyDeepLink?.({ view: "pyqbank" });
+              onClose();
+            },
           });
         }
       });
@@ -180,7 +191,7 @@ export default function GlobalSearch({ open, onClose, onNavigate }: Props) {
 
     setResults(allResults.slice(0, 20));
     setLoading(false);
-  }, [onNavigate, onClose]);
+  }, [onNavigate, onClose, onOpenAcademyDeepLink]);
 
   useEffect(() => {
     const debounce = setTimeout(() => search(query), 300);

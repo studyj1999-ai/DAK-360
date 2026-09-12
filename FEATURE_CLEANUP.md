@@ -2,8 +2,8 @@
 
 Removed 26,458 lines of dead, unreachable, duplicate or fake features and replaced
 the salvageable ones with working wiring. Everything below was verified by import
-tracing before deletion; TypeScript, all 120 tests and the production build pass
-after the cleanup.
+tracing before deletion; TypeScript, the full vitest suite and the production build
+pass after the cleanup.
 
 ## Removed — with reasons
 
@@ -40,5 +40,13 @@ Kept intentionally: `/academy-preview` (owner's Academy approval mockup) and the
 ## Suggested next replacements (not implemented yet)
 
 1. **Academy mock tests** — the Go endpoints are stubs ("PracticeUnavailable"). A real mock-test view inside AcademyWorkspace fed by `/api/v1/academy/questions` would replace the deleted `dak/MockTest.tsx` for good.
-2. **GlobalSearch deep links** — chapter/PYQ results currently land on the Academy home; deep-linking to the exact chapter would make the 4,100 lines of curated `academyChapters` / `examTutorData` pay off.
-3. **Notification bell** — still fed by curated static notifications; connect to a real circulars feed (official-source research already in `.research/`).
+
+## Fixed since this cleanup (2026-09 follow-ups)
+
+2. ~~**GlobalSearch deep links**~~ — **done.** Chapter results now open the exact lesson
+   inside the Academy reader (`initialChapterId` keyed remount); PYQ results open the
+   PYQ bank directly. Verified by browser QA.
+3. ~~**Notification bell**~~ — **made honest.** The feed is still curated, but the bell
+   now behaves like a real one: an unread-count badge (persisted read state in
+   `lib/notificationStore.ts`), mark-all-read, per-item dismiss with restore, and
+   All/New filters. No more always-on red dot.
