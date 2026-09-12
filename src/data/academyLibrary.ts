@@ -530,3 +530,101 @@ export const examTracks: ExamTrack[] = [
 export function getExamTrack(id: string | null | undefined): ExamTrack {
   return examTracks.find((track) => track.id === id) ?? examTracks[0];
 }
+
+// ============================================================================
+// PAPER-WISE STUDY MATERIALS — what belongs to which part of the exam
+// ============================================================================
+
+/**
+ * Every chapter carries the exam paper it primarily teaches (chapter.paper,
+ * e.g. "Paper I"). The official MTS/PM/MG Paper II syllabus additionally
+ * lists PO Guide delivery topics — delivery of mails, refusal of articles,
+ * payment of e-Money Orders and redirection — which the Guide chapters
+ * below teach under Paper I. They are cross-referenced so each paper's
+ * study list matches the official syllabus exactly.
+ */
+export const CHAPTER_CROSS_REFERENCES: Record<string, string> = {
+  "ch-06-posting-and-delivery": "Paper II",
+  "ch-07-redirection-and-return": "Paper II",
+  "ch-10-money-order-service": "Paper II",
+};
+
+/** "PAPER_II" → "Paper II" (matches the chapter.paper tagging). */
+export function paperLabel(code: string): string {
+  return code.replace("_", " ").replace("PAPER", "Paper");
+}
+
+export interface PaperChapterGroup {
+  /** The manual these chapters come from. */
+  book: AcademyBook;
+  /** Chapters of this manual that serve the paper, in book order. */
+  chapters: AcademyChapter[];
+  /** True when the chapters primarily serve another paper but the official
+   *  syllabus of this exam also asks them here (e.g. PO Guide delivery
+   *  topics inside Paper II). */
+  crossReferenced?: boolean;
+}
+
+function trackBooksOf(track: ExamTrack): AcademyBook[] {
+  return track.bookIds
+    .map((id) => academyBooks.find((candidate) => candidate.id === id))
+    .filter((candidate): candidate is AcademyBook => Boolean(candidate));
+}
+
+/**
+ * The study-material chapter groups of one paper of an exam track —
+ * chapters grouped by their manual, in shelf order. For the PA/SA track
+ * every chapter of the track's books teaches Part A (postal knowledge) of
+ * its single paper.
+ */
+export function paperStudyGroups(track: ExamTrack, paper: SyllabusPaper): PaperChapterGroup[] {
+  const books = trackBooksOf(track);
+  const singlePaperTrack = track.papers.length === 1;
+  const groups: PaperChapterGroup[] = [];
+  for (const book of books) {
+    const primary = singlePaperTrack
+      ? book.chapters // PA/SA: all chapters teach Part A of the one paper
+      : book.chapters.filter((chapter) => chapter.paper === paperLabel(paper.code));
+    if (primary.length > 0) {
+      groups.push({ book, chapters: primary });
+      continue;
+    }
+    // No chapter of this book is tagged for the paper — but the official
+    // syllabus may cross-reference chapters taught under the other paper.
+    if (!singlePaperTrack && paper.code === "PAPER_II") {
+      const crossed = book.chapters.filter((chapter) => CHAPTER_CROSS_REFERENCES[chapter.id] === "Paper II");
+      if (crossed.length > 0) groups.push({ book, chapters: crossed, crossReferenced: true });
+    }
+  }
+  return groups;
+}
+
+/** The other paper a chapter is also asked in, if any (e.g. "Paper II"). */
+export function alsoAskedIn(chapterId: string): string | null {
+  return CHAPTER_CROSS_REFERENCES[chapterId] ?? null;
+}
+
+/** Prev/next navigation scoped to an exam track's books, so reading never
+ *  drifts into another exam's material (e.g. the PA/SA track stops at its
+ *  own last chapter instead of rolling into the Postmen manual). */
+function trackChapterChain(track: ExamTrack): { book: AcademyBook; chapter: AcademyChapter }[] {
+  return trackBooksOf(track).flatMap((book) => book.chapters.map((chapter) => ({ book, chapter })));
+}
+
+export function nextChapterInTrack(
+  track: ExamTrack,
+  chapterId: string
+): { book: AcademyBook; chapter: AcademyChapter } | null {
+  const chain = trackChapterChain(track);
+  const index = chain.findIndex((entry) => entry.chapter.id === chapterId);
+  return index >= 0 && index < chain.length - 1 ? chain[index + 1] : null;
+}
+
+export function previousChapterInTrack(
+  track: ExamTrack,
+  chapterId: string
+): { book: AcademyBook; chapter: AcademyChapter } | null {
+  const chain = trackChapterChain(track);
+  const index = chain.findIndex((entry) => entry.chapter.id === chapterId);
+  return index > 0 ? chain[index - 1] : null;
+}

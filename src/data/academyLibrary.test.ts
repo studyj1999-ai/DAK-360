@@ -3,6 +3,7 @@ import { academyChapters } from "./academyChapters";
 import {
   academyBooks,
   academyLibraryStats,
+  alsoAskedIn,
   bookStats,
   chapterReadingMinutes,
   examPapers,
@@ -10,6 +11,8 @@ import {
   findBookOfChapter,
   getExamTrack,
   nextChapter,
+  paperLabel,
+  paperStudyGroups,
   previousChapter,
   searchChapters,
 } from "./academyLibrary";
@@ -151,5 +154,60 @@ describe("academy library data — built manual by manual", () => {
     expect(getExamTrack("nonsense").id).toBe("mts-pm-mg");
     expect(getExamTrack(null).id).toBe("mts-pm-mg");
     expect(getExamTrack(undefined).id).toBe("mts-pm-mg");
+  });
+
+  it("arranges study materials paper-wise: chapters grouped by their manual", () => {
+    expect(paperLabel("PAPER_II")).toBe("Paper II");
+
+    const mts = getExamTrack("mts-pm-mg");
+    const paper1 = mts.papers.find((p) => p.code === "PAPER_I");
+    const paper2 = mts.papers.find((p) => p.code === "PAPER_II");
+    expect(paper1).toBeTruthy();
+    expect(paper2).toBeTruthy();
+
+    // Paper I: every chapter tagged "Paper I" of the track's books, grouped by manual.
+    const paper1Groups = paperStudyGroups(mts, paper1!);
+    const paper1Chapters = paper1Groups.flatMap((g) => g.chapters);
+    expect(paper1Chapters).toHaveLength(academyChapters.filter((c) => c.paper === "Paper I").length);
+    for (const group of paper1Groups) {
+      for (const chapter of group.chapters) {
+        expect(chapter.paper).toBe("Paper I");
+        expect(group.book.chapters.some((c) => c.id === chapter.id)).toBe(true);
+      }
+    }
+
+    // Paper II: tagged chapters plus the cross-referenced PO Guide delivery topics.
+    const paper2Groups = paperStudyGroups(mts, paper2!);
+    const paper2Ids = paper2Groups.flatMap((g) => g.chapters.map((c) => c.id));
+    for (const id of ["ch-06-posting-and-delivery", "ch-07-redirection-and-return", "ch-10-money-order-service"]) {
+      expect(paper2Ids).toContain(id);
+    }
+    const guideGroup = paper2Groups.find((g) => g.book.id === "book-po-guide-part-i");
+    expect(guideGroup?.crossReferenced).toBe(true);
+    // The tagged Paper II chapters (RMS + Postmen books) are also present.
+    for (const chapter of academyChapters.filter((c) => c.paper === "Paper II")) {
+      expect(paper2Ids).toContain(chapter.id);
+    }
+
+    // Papers III and IV have no manual chapters — grouped lists are empty.
+    const paper3 = mts.papers.find((p) => p.code === "PAPER_III");
+    const paper4 = mts.papers.find((p) => p.code === "PAPER_IV");
+    expect(paperStudyGroups(mts, paper3!)).toHaveLength(0);
+    expect(paperStudyGroups(mts, paper4!)).toHaveLength(0);
+
+    // The PA/SA single paper: every chapter of its books teaches Part A.
+    const paSa = getExamTrack("pa-sa");
+    const paSaGroups = paperStudyGroups(paSa, paSa.papers[0]);
+    const paSaChapters = paSaGroups.flatMap((g) => g.chapters);
+    const paSaBookChapters = paSa.bookIds
+      .flatMap((id) => academyBooks.find((b) => b.id === id)?.chapters ?? []);
+    expect(paSaChapters).toHaveLength(paSaBookChapters.length);
+  });
+
+  it("cross-references the PO Guide delivery topics into Paper II", () => {
+    expect(alsoAskedIn("ch-06-posting-and-delivery")).toBe("Paper II");
+    expect(alsoAskedIn("ch-07-redirection-and-return")).toBe("Paper II");
+    expect(alsoAskedIn("ch-10-money-order-service")).toBe("Paper II");
+    expect(alsoAskedIn("ch-01-organization-types-of-offices")).toBeNull();
   });
 });

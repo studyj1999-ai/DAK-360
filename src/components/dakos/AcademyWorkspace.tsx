@@ -1,12 +1,13 @@
 "use client";
 
 /**
- * Academy Workspace — the library-first study home.
+ * Academy Workspace — the exam-first study home.
  *
- * Views: library shelf → book index → chapter reader, plus the static
- * exam pattern sheet and the aggregated PYQ bank. All content is local
- * (src/data/academyLibrary.ts) so the Academy opens instantly — no
- * backend, no cold start, no loading screens.
+ * Clicking Academy opens the exam picker first; each exam then shows
+ * exactly three things: its Study Materials (chapters arranged paper by
+ * paper, grouped by manual), its Syllabus sheet and its PYQ bank. All
+ * content is local (src/data/academyLibrary.ts) so the Academy opens
+ * instantly — no backend, no cold start, no loading screens.
  */
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -14,6 +15,7 @@ import { ArrowLeft, ClipboardList, NotebookPen, RotateCcw } from "lucide-react";
 import type { AcademyChapter } from "@/data/academyChapters";
 import {
   academyBooks,
+  examTracks,
   findBookOfChapter,
   getExamTrack,
   type AcademyBook,
@@ -29,11 +31,11 @@ import {
   setLastOpened,
   subscribeAcademyProgress,
 } from "@/lib/academyProgress";
-import AcademyBookIndex from "@/components/dakos/AcademyBookIndex";
 import AcademyChapterReader from "@/components/dakos/AcademyChapterReader";
-import AcademyLibraryShelf from "@/components/dakos/AcademyLibraryShelf";
+import AcademyExamHome from "@/components/dakos/AcademyExamHome";
+import AcademyExamPicker from "@/components/dakos/AcademyExamPicker";
 
-type View = "library" | "book" | "chapter" | "syllabus" | "pyqbank";
+type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank";
 
 const EXAM_TRACK_STORAGE_KEY = "dak360.academy.examTrack.v1";
 
@@ -59,7 +61,7 @@ function saveExamTrackId(id: ExamTrackId) {
 }
 
 export const academyWorkspaceLibraryDescription =
-  "Study pages arranged exam-wise: pick your exam track — MTS / Postman / Mail Guard (complete today) or PA / SA (coming next) — then study four books built manual by manual from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII. Every chapter opens instantly as a complete colorful lesson.";
+  "Study pages arranged exam-wise: the Academy opens on the exam picker — MTS / Postman / Mail Guard (complete today) or PA / SA (coming next). Each exam shows its own study materials arranged paper by paper from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII, plus its syllabus and PYQ bank. Every chapter opens instantly as a complete colorful lesson.";
 
 export default function AcademyWorkspace({
   initialChapterId,
@@ -75,13 +77,12 @@ export default function AcademyWorkspace({
   // no setState-in-effect, and no stale view when the link changes.
   const deepBook = initialChapterId ? findBookOfChapter(initialChapterId) : null;
   const deepChapter = deepBook?.chapters.find((candidate) => candidate.id === initialChapterId) ?? null;
-  const [view, setView] = useState<View>(initialView ?? (deepChapter ? "chapter" : "library"));
-  const [book, setBook] = useState<AcademyBook | null>(deepChapter ? deepBook : null);
+  const [view, setView] = useState<View>(initialView ?? (deepChapter ? "chapter" : "exams"));
   const [chapter, setChapter] = useState<AcademyChapter | null>(deepChapter);
   const [examTrackId, setExamTrackId] = useState<ExamTrackId>(() => loadExamTrackId());
   const progress = useSyncExternalStore(subscribeAcademyProgress, loadProgress, getServerProgress);
 
-  // A deep-linked chapter becomes "Continue reading" on the shelf — pure
+  // A deep-linked chapter becomes "Continue reading" on the exam home — pure
   // external-store update, no React state is set here. Mount-only by design:
   // deep links arrive through a keyed remount (see page.tsx).
   useEffect(() => {
@@ -89,105 +90,100 @@ export default function AcademyWorkspace({
   }, []);
 
   const examTrack = getExamTrack(examTrackId);
-  const trackBooks = useMemo(
-    () =>
-      examTrack.bookIds
-        .map((id) => academyBooks.find((candidate) => candidate.id === id))
-        .filter((candidate): candidate is AcademyBook => Boolean(candidate)),
-    [examTrack]
-  );
 
-  function selectExamTrack(id: ExamTrackId) {
+  function selectExam(id: ExamTrackId) {
     setExamTrackId(id);
     saveExamTrackId(id);
-    // Switching tracks always returns to that track's shelf view.
-    setView("library");
-    setBook(null);
+    setView("exam");
     setChapter(null);
-  }
-
-  function openBook(nextBook: AcademyBook) {
-    setBook(nextBook);
-    setView("book");
     window.scrollTo({ top: 0 });
   }
 
-  function openChapter(nextBook: AcademyBook, nextChapter: AcademyChapter) {
-    setBook(nextBook);
+  function openChapter(book: AcademyBook, nextChapter: AcademyChapter) {
     setChapter(nextChapter);
     setView("chapter");
-    setLastOpened(nextBook.id, nextChapter.id);
+    setLastOpened(book.id, nextChapter.id);
   }
 
   function toggleRead() {
+    const book = chapter ? findBookOfChapter(chapter.id) : null;
     if (!book || !chapter) return;
     if (progress.read.includes(chapter.id)) markUnread(chapter.id);
     else markRead(chapter.id, book.id);
   }
 
   const back = () => {
-    if (view === "chapter") setView("book");
-    else if (view === "book" || view === "syllabus" || view === "pyqbank") setView("library");
+    if (view === "chapter" || view === "syllabus" || view === "pyqbank") setView("exam");
+    else if (view === "exam") setView("exams");
+    window.scrollTo({ top: 0 });
   };
+
+  const backLabel =
+    view === "chapter" ? (chapter ? `${examTrack.shortLabel} materials` : "Exam") : view === "exam" ? "All exams" : "Exam";
 
   return (
     <section className="mx-auto max-w-6xl space-y-5 pb-8">
-      {view !== "library" && (
+      {view !== "exams" && (
         <button
           type="button"
           onClick={back}
           className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          {view === "chapter" ? "Back to the book" : view === "book" ? "All books" : view === "syllabus" ? "Library" : "Library"}
+          {backLabel}
         </button>
       )}
 
-      {view === "library" && (
-        <AcademyLibraryShelf
+      {view === "exams" && (
+        <AcademyExamPicker
+          examTracks={examTracks}
+          selectedTrackId={examTrackId}
+          lastStudiedTrackId={examTrackId}
+          onSelectExam={selectExam}
+        />
+      )}
+
+      {view === "exam" && (
+        <AcademyExamHome
+          examTrack={examTrack}
           readChapterIds={progress.read}
           lastOpened={progress.last}
-          examTrack={examTrack}
-          trackBooks={trackBooks}
-          onSelectExamTrack={selectExamTrack}
-          onOpenBook={openBook}
-          onOpenChapter={openChapter}
+          onBackToExams={() => {
+            setView("exams");
+            window.scrollTo({ top: 0 });
+          }}
           onOpenSyllabus={() => setView("syllabus")}
           onOpenPyqBank={() => setView("pyqbank")}
+          onOpenChapter={openChapter}
           onResetProgress={resetProgress}
         />
       )}
 
-      {view === "book" && book && (
-        <AcademyBookIndex
-          book={book}
-          readChapterIds={progress.read}
-          onBack={() => setView("library")}
-          onOpenChapter={openChapter}
-        />
-      )}
-
-      {view === "chapter" && book && chapter && (
+      {view === "chapter" && chapter && (
         <AcademyChapterReader
-          key={`${book.id}-${chapter.id}`}
-          book={book}
+          key={chapter.id}
+          book={findBookOfChapter(chapter.id)!}
           chapter={chapter}
+          examTrack={examTrack}
           read={progress.read.includes(chapter.id)}
           onToggleRead={toggleRead}
-          onBackToBook={() => setView("book")}
+          onBackToMaterials={() => {
+            setView("exam");
+            window.scrollTo({ top: 0 });
+          }}
           onOpenChapter={openChapter}
         />
       )}
 
-      {view === "syllabus" && <SyllabusSheet examTrack={examTrack} trackBookCount={trackBooks.length} />}
-      {view === "pyqbank" && <PyqBank onOpenChapter={openChapter} />}
+      {view === "syllabus" && <SyllabusSheet examTrack={examTrack} />}
+      {view === "pyqbank" && <PyqBank examTrack={examTrack} onOpenChapter={openChapter} />}
     </section>
   );
 }
 
 /* ── Exam pattern & syllabus (static sheet, per exam track) ──────────── */
 
-function SyllabusSheet({ examTrack, trackBookCount }: { examTrack: ExamTrack; trackBookCount: number }) {
+function SyllabusSheet({ examTrack }: { examTrack: ExamTrack }) {
   const comingSoon = examTrack.status === "coming-soon";
   return (
     <div className="space-y-4">
@@ -201,12 +197,12 @@ function SyllabusSheet({ examTrack, trackBookCount }: { examTrack: ExamTrack; tr
             <p className="mt-3 text-sm leading-6 text-slate-100/85">
               {comingSoon
                 ? "The planned PA/SA paper pattern — the dedicated chapters for this track are being built after the MTS · Postman · Mail Guard track. The books already on the shelf cover a large share of Part A today."
-                : "The complete four-paper pattern with marks, duration and topic groups. Every paper topic links back to a chapter in the library books — study the book, and the syllabus takes care of itself."}
+                : "The complete four-paper pattern with marks, duration and topic groups. Every paper topic links back to a chapter in the study materials — study the lessons, and the syllabus takes care of itself."}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:w-64">
             <SheetStat label="Papers" value={examTrack.papers.length} />
-            <SheetStat label="Books" value={trackBookCount} />
+            <SheetStat label="Chapters" value={examTrack.bookIds.reduce((sum, id) => sum + (academyBooks.find((b) => b.id === id)?.chapters.length ?? 0), 0)} />
           </div>
         </div>
       </div>
@@ -217,7 +213,7 @@ function SyllabusSheet({ examTrack, trackBookCount }: { examTrack: ExamTrack; tr
           <p className="leading-6">
             <span className="font-black">Track under construction.</span> The pattern below is real and researched, but the
             PA/SA chapter series, PYQ sets and typing-test guidance are still being written. Until then, the PO Guide, POSB
-            and RMS books on the shelf already teach most of Part A — postal knowledge is shared across exams.
+            and RMS lessons in the study materials already teach most of Part A — postal knowledge is shared across exams.
           </p>
         </div>
       )}
@@ -277,32 +273,28 @@ function SheetStat({ label, value }: { label: string; value: number }) {
   );
 }
 
-/* ── PYQ bank — every chapter's PYQs in one place ─────────────────────── */
+/* ── PYQ bank — this exam's past questions in one place ───────────────── */
 
-function PyqBank({ onOpenChapter }: { onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void }) {
+function PyqBank({ examTrack, onOpenChapter }: { examTrack: ExamTrack; onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void }) {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-  const [examFilter, setExamFilter] = useState<string>("ALL");
 
-  const allFilters = useMemo(() => {
-    const codes = new Set<string>();
-    for (const book of academyBooks) for (const chapter of book.chapters) codes.add(chapter.examCode);
-    return ["ALL", ...Array.from(codes).sort()];
-  }, []);
+  // Only this exam's books and PYQ exam codes — the bank is exam-wise.
+  const trackBooks = examTrack.bookIds
+    .map((id) => academyBooks.find((candidate) => candidate.id === id))
+    .filter((candidate): candidate is AcademyBook => Boolean(candidate));
 
-  const groups = useMemo(() => {
-    return academyBooks
-      .map((book) => ({
-        book,
-        questions: book.chapters.flatMap((chapter) =>
-          chapter.pyqs.map((pyq, i) => ({ key: `${chapter.id}-${i}`, chapter, pyq }))
-        ),
-      }))
-      .map((group) => ({
-        ...group,
-        questions: group.questions.filter((entry) => examFilter === "ALL" || entry.chapter.examCode === examFilter),
-      }))
-      .filter((group) => group.questions.length > 0);
-  }, [examFilter]);
+  const groups = useMemo(
+    () =>
+      trackBooks
+        .map((book) => ({
+          book,
+          questions: book.chapters
+            .flatMap((chapter) => chapter.pyqs.map((pyq, i) => ({ key: `${chapter.id}-${i}`, chapter, pyq })))
+            .filter((entry) => examTrack.pyqExamCodes.includes(entry.chapter.examCode)),
+        }))
+        .filter((group) => group.questions.length > 0),
+    [trackBooks, examTrack]
+  );
 
   const totalQuestions = groups.reduce((sum, g) => sum + g.questions.length, 0);
 
@@ -314,10 +306,10 @@ function PyqBank({ onOpenChapter }: { onOpenChapter: (book: AcademyBook, chapter
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]">
               <NotebookPen className="h-3.5 w-3.5" /> Question bank
             </div>
-            <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Every PYQ, one place</h1>
+            <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.shortLabel} — PYQ practice</h1>
             <p className="mt-3 text-sm leading-6 text-emerald-50/85">
-              All past questions from every chapter, grouped by book. Reveal the answer and its source explanation, or
-              jump straight to the chapter that teaches it.
+              The past questions of this exam, grouped by manual. Reveal the answer and its source explanation, or jump
+              straight to the lesson that teaches it.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:w-56">
@@ -326,27 +318,11 @@ function PyqBank({ onOpenChapter }: { onOpenChapter: (book: AcademyBook, chapter
               <p className="mt-1 text-xl font-black">{totalQuestions}</p>
             </div>
             <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
-              <p className="text-[10px] font-black uppercase tracking-[0.12em] text-emerald-50/75">Books</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.12em] text-emerald-50/75">Manuals</p>
               <p className="mt-1 text-xl font-black">{groups.length}</p>
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 px-1">
-        <span className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">Exam</span>
-        {allFilters.map((code) => (
-          <button
-            key={code}
-            type="button"
-            onClick={() => setExamFilter(code)}
-            className={`rounded-full px-3 py-1.5 text-[11px] font-black transition ${
-              examFilter === code ? "bg-foreground text-background" : "border bg-card text-muted-foreground hover:border-primary/40"
-            }`}
-          >
-            {code === "ALL" ? "All" : code.replace("_", " ")}
-          </button>
-        ))}
       </div>
 
       {groups.map(({ book, questions }) => (
@@ -363,12 +339,13 @@ function PyqBank({ onOpenChapter }: { onOpenChapter: (book: AcademyBook, chapter
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">PYQ {pyq.year}</span>
                   <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">{pyq.examCode.replace("_", " ")}</span>
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">{chapter.paper}</span>
                   <button
                     type="button"
                     onClick={() => onOpenChapter(book, chapter)}
                     className="ml-auto inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[10px] font-black text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
                   >
-                    Open chapter <ArrowLeft className="h-3 w-3 rotate-180" aria-hidden />
+                    Open lesson <ArrowLeft className="h-3 w-3 rotate-180" aria-hidden />
                   </button>
                 </div>
                 <p className="mt-2.5 text-sm font-bold leading-7">{pyq.question}</p>
@@ -399,7 +376,7 @@ function PyqBank({ onOpenChapter }: { onOpenChapter: (book: AcademyBook, chapter
 
       {totalQuestions === 0 && (
         <div className="flex items-center gap-2 rounded-2xl border border-dashed bg-muted/40 p-5 text-sm text-muted-foreground">
-          <RotateCcw className="h-4 w-4" aria-hidden /> No questions for this exam filter — switch back to All.
+          <RotateCcw className="h-4 w-4" aria-hidden /> This exam's PYQ sets arrive with its dedicated chapter series.
         </div>
       )}
     </div>

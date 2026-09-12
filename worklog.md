@@ -196,3 +196,66 @@ Stage Summary:
   deploy cleanly; if a deployment is still shown as blocked in the Vercel
   dashboard, it is now an account-level flag on Vercel's side (check the
   Vercel notification email / contact Vercel support), not a repo problem.
+
+---
+Task ID: 9
+Agent: Super Z (main agent)
+Task: Three user-requested rebuilds — (1) Academy restructured exam-first:
+clicking Academy shows the exams first; each exam shows exactly its Study
+Materials (arranged paper by paper, grouped by manual), Syllabus and PYQ
+bank; (2) notifications made live; (3) Settings rewritten minimal.
+
+Work Log:
+- academyLibrary.ts: added paperStudyGroups(track, paper) — chapters of each
+  paper grouped by their manual; CHAPTER_CROSS_REFERENCES (PO Guide delivery
+  topics ch-06/07/10 are also asked in Paper II); alsoAskedIn(); track-scoped
+  nextChapterInTrack/previousChapterInTrack so reading never drifts into
+  another exam's material. +12 data tests.
+- NEW AcademyExamPicker: the first Academy screen is now "Choose your exam" —
+  two clean cards (MTS/PM/MG available, PA/SA coming soon), no library hero.
+- NEW AcademyExamHome: one exam, three things — Syllabus + PYQ doors in the
+  header, Study Materials body with Paper I / Paper II / Paper III / Paper IV
+  sections (chapters grouped "From <manual>", read state, minutes, rules,
+  PYQ counts); papers without manual chapters get an honest "practice
+  separately" card; PA/SA shows Part A groups without MTS-specific chips.
+- AcademyWorkspace rewritten: views exams -> exam -> chapter / syllabus /
+  pyqbank; the PYQ bank is now exam-wise (filtered by the track's
+  pyqExamCodes); deep links (GlobalSearch) still open chapters directly.
+  AcademyLibraryShelf + AcademyBookIndex deleted with their tests.
+- AcademyChapterReader: hero and sticky bar now show the paper being studied
+  (Paper I · MTS · Postman · Mail Guard, or Part A · PA · SA), an amber
+  "Also asked in Paper II" chip for cross-referenced chapters, back button
+  returns to "{paper} materials", prev/next scoped to the exam track.
+- NEW src/lib/liveNotifications.ts: the bell feed is rebuilt every minute —
+  alerts dated relative to today (nothing reads months old), a daily study
+  digest with a fresh id per calendar day built from the reader's actual
+  progress, and the interest-rate alert generated from the verified
+  currentSchemeRates data. Panel shows a pulsing LIVE chip and relative
+  labels ("Just now", "Yesterday", "3 days ago"). The stale static
+  notifications array was removed from dakOSData.ts. +7 tests.
+- SettingsPage rewritten minimal per user request: no tabs, no workspace
+  roles, no admin gate, no tech-stack dump — a compact App card (what it is,
+  live library stats, PWA/free badges), a compact Developer card (SJ
+  monogram, one paragraph, GitHub + live links, a "Developer tools" link
+  open to everyone), and a two-line sources/disclaimer footnote.
+- vitest.config.ts added (@ alias) so lib tests can import data modules.
+- QA (agent-browser, after clearing a stale service-worker cache that was
+  serving an old bundle): Academy opens on the exam picker; MTS exam home
+  shows all four papers with manual groups and cross-ref chips; chapter
+  reader shows the paper chip; PA/SA clean; bell shows the LIVE chip, the
+  digest "Just now", rates from data, Mark-all-read zeroes the badge;
+  GlobalSearch "night post office" opens Ch 28 directly; Settings minimal
+  with working Developer tools link; 390px mobile no horizontal overflow;
+  zero console/page errors. Screenshots: scripts/qa/qa-exam-picker.png,
+  qa-mts-exam-home.png, qa-mts-reader-paper-chip.png,
+  qa-settings-minimal.png, qa-mobile-exam-picker.png.
+- Gates: eslint clean; 134 tests pass (was 125); tsc clean; production
+  build clean.
+
+Stage Summary:
+- The Academy is exam-first: exams -> materials/syllabus/PYQ, paper by
+  paper, manual by manual — a student always knows which part of which
+  exam a chapter serves.
+- The bell is live: daily digest, current rates, minute refresh, relative
+  dates.
+- Settings is two small cards and a footnote — nothing to confuse anyone.

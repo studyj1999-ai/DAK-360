@@ -23,9 +23,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import {
-  sortedNotifications,
-  type UserRole,
-} from "@/data/dakOSData";
+  buildLiveNotificationFeed,
+  relativeTimeLabel,
+} from "@/lib/liveNotifications";
+import { type UserRole } from "@/data/dakOSData";
 import {
   dismissNotification,
   getServerNotificationState,
@@ -109,21 +110,25 @@ export default function Home() {
   const { toast } = useToast();
   const notifState = useSyncExternalStore(subscribeNotificationState, loadNotificationState, getServerNotificationState);
 
+  // ── Live notification feed ── rebuilt every minute while the app is
+  // open: relative dates stay current, the daily study digest rotates with
+  // the calendar day, and the interest-rate alert follows the verified
+  // rates data. Ids are stable, so read/dismiss state is never lost.
+  const [feedClock, setFeedClock] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setFeedClock(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const liveNotifications = useMemo(
+    () => buildLiveNotificationFeed(new Date(feedClock)),
+    [feedClock]
+  );
+
   useEffect(() => {
     queueMicrotask(() => {
       setRole(loadRole());
       setHydrated(true);
     });
-  }, []);
-
-  // Live role switching — Settings → Workspace Role dispatches this event
-  useEffect(() => {
-    const onRoleChange = (e: Event) => {
-      const detail = (e as CustomEvent<string>).detail;
-      if (detail) setRole(detail as UserRole);
-    };
-    window.addEventListener("dakos-role-change", onRoleChange as EventListener);
-    return () => window.removeEventListener("dakos-role-change", onRoleChange as EventListener);
   }, []);
 
   // Global search keyboard shortcut (Ctrl+K / Cmd+K)
@@ -182,8 +187,8 @@ export default function Home() {
 
   // ── Notification feed state (read / dismissed, persisted on this device) ──
   const visibleNotifications = useMemo(
-    () => sortedNotifications.filter((n) => !notifState.dismissed.includes(n.id)),
-    [notifState.dismissed]
+    () => liveNotifications.filter((n) => !notifState.dismissed.includes(n.id)),
+    [liveNotifications, notifState.dismissed]
   );
   const unreadNotifications = useMemo(
     () => visibleNotifications.filter((n) => !notifState.read.includes(n.id)),
@@ -437,6 +442,13 @@ export default function Home() {
                   <Badge variant="secondary" className="text-xs shrink-0">
                     {unreadNotifications.length > 0 ? `${unreadNotifications.length} new` : "all read"}
                   </Badge>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    </span>
+                    Live
+                  </span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {unreadNotifications.length > 0 && (
@@ -475,7 +487,7 @@ export default function Home() {
                     </button>
                   ))}
                 </div>
-                <span className="hidden sm:block text-[9px] text-muted-foreground">Exam, circle &amp; order alerts · tap to open</span>
+                <span className="hidden sm:block text-[9px] text-muted-foreground">Updates every minute · interest rates live from app data</span>
               </div>
 
               {/* Scrollable notification list */}
@@ -544,7 +556,7 @@ export default function Home() {
                             <div className="font-semibold text-xs">{n.title}</div>
                             <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
                             <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
-                              <span>{new Date(n.publishedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
+                              <span>{relativeTimeLabel(n.publishedAt)}</span>
                               {n.source && <span>· {n.source}</span>}
                             </div>
                           </div>

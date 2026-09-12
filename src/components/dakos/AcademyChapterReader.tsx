@@ -33,10 +33,12 @@ import {
 } from "lucide-react";
 import type { AcademyChapter } from "@/data/academyChapters";
 import {
+  alsoAskedIn,
   chapterReadingMinutes,
-  nextChapter,
-  previousChapter,
+  nextChapterInTrack,
+  previousChapterInTrack,
   type AcademyBook,
+  type ExamTrack,
 } from "@/data/academyLibrary";
 
 const SECTION_ANCHORS = [
@@ -78,16 +80,20 @@ function SectionHeading({
 export default function AcademyChapterReader({
   book,
   chapter,
+  examTrack,
   read,
   onToggleRead,
-  onBackToBook,
+  onBackToMaterials,
   onOpenChapter,
 }: {
   book: AcademyBook;
   chapter: AcademyChapter;
+  /** The exam this chapter is being studied for — scopes prev/next so
+   *  reading never drifts into another exam's material. */
+  examTrack: ExamTrack;
   read: boolean;
   onToggleRead: () => void;
-  onBackToBook: () => void;
+  onBackToMaterials: () => void;
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
 }) {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -99,10 +105,14 @@ export default function AcademyChapterReader({
   const indexInBook = book.chapters.findIndex((c) => c.id === chapter.id);
   const totalInBook = book.chapters.length;
   const minutes = chapterReadingMinutes(chapter);
-  const next = nextChapter(book, chapter.id);
-  const previous = previousChapter(book, chapter.id);
+  const next = nextChapterInTrack(examTrack, chapter.id);
+  const previous = previousChapterInTrack(examTrack, chapter.id);
   const crossBookNext = next && next.book.id !== book.id;
   const crossBookPrev = previous && previous.book.id !== book.id;
+  const alsoIn = examTrack.papers.length > 1 ? alsoAskedIn(chapter.id) : null;
+  // Single-paper exams (PA/SA) serve chapters as Part A of the one paper;
+  // multi-paper exams show the chapter's own paper tag.
+  const paperTag = examTrack.papers.length === 1 ? "Part A" : chapter.paper;
   const paragraphs = chapter.detailedExplanation.split(/\n\n+/).filter(Boolean);
 
   return (
@@ -116,12 +126,12 @@ export default function AcademyChapterReader({
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-1 py-2.5 sm:gap-3">
           <button
             type="button"
-            onClick={onBackToBook}
+            onClick={onBackToMaterials}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-bold text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{book.shortTitle}</span>
-            <span className="sm:hidden">Book</span>
+            <span className="hidden sm:inline">{paperTag} materials</span>
+            <span className="sm:hidden">Back</span>
           </button>
           <span className="hidden h-4 w-px bg-border sm:block" aria-hidden />
           <p className="hidden min-w-0 flex-1 truncate text-xs font-bold text-muted-foreground sm:block">
@@ -173,8 +183,13 @@ export default function AcademyChapterReader({
               <BookOpen className="h-3.5 w-3.5" /> {book.shortTitle} · Chapter {indexInBook + 1}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
-              <GraduationCap className="h-3.5 w-3.5" /> {chapter.examCode.replace("_", " ")} · {chapter.paper}
+              <GraduationCap className="h-3.5 w-3.5" /> {paperTag} · {examTrack.shortLabel}
             </span>
+            {alsoIn && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-50 backdrop-blur-sm">
+                <Compass className="h-3.5 w-3.5" /> Also asked in {alsoIn}
+              </span>
+            )}
           </div>
           <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-4xl">{chapter.syllabusTopic}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">{chapter.subject} · arranged as a complete lesson with rules, exam focus and practice.</p>
@@ -439,7 +454,7 @@ export default function AcademyChapterReader({
           </button>
         ) : (
           <div className="flex items-center justify-end rounded-2xl border border-dashed bg-muted/40 p-4 text-right">
-            <span className="text-xs font-bold text-muted-foreground">You reached the end of the library — every chapter read.</span>
+            <span className="text-xs font-bold text-muted-foreground">You reached the end of this exam's study materials.</span>
           </div>
         )}
       </nav>

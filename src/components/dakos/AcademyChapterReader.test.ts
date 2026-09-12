@@ -44,13 +44,22 @@ describe("AcademyChapterReader — the complete colorful study lesson page", () 
     expect(readerSource).toContain("{pyq.explanation}");
   });
 
-  it("closes with one-minute revision, continue CTA and prev/next navigation", () => {
+  it("closes with one-minute revision, continue CTA and track-scoped prev/next navigation", () => {
     expect(readerSource).toContain("60-second recap");
     expect(readerSource).toContain("Mark read & continue");
     expect(readerSource).toContain("Previous chapter");
     expect(readerSource).toContain("Next chapter");
-    expect(readerSource).toContain("nextChapter(book, chapter.id)");
-    expect(readerSource).toContain("previousChapter(book, chapter.id)");
+    expect(readerSource).toContain("nextChapterInTrack(examTrack, chapter.id)");
+    expect(readerSource).toContain("previousChapterInTrack(examTrack, chapter.id)");
+  });
+
+  it("tells the user which part of the exam the chapter serves", () => {
+    expect(readerSource).toContain("const paperTag = examTrack.papers.length === 1 ? \"Part A\" : chapter.paper;");
+    expect(readerSource).toContain("{paperTag} · {examTrack.shortLabel}");
+    expect(readerSource).toContain("Also asked in {alsoIn}");
+    expect(readerSource).toContain("examTrack.papers.length > 1 ? alsoAskedIn(chapter.id)");
+    expect(readerSource).toContain("{paperTag} materials");
+    expect(readerSource).toContain("onBackToMaterials");
   });
 
   it("stays fully local — no backend dependency", () => {
