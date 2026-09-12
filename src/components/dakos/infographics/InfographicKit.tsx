@@ -146,12 +146,18 @@ export function DonutChart({
   thickness = 22,
   centerLabel,
   centerValue,
+  centerValueClass = "text-2xl",
+  formatValue,
 }: {
   segments: DonutSegment[];
   size?: number;
   thickness?: number;
   centerLabel?: string;
   centerValue?: string;
+  /** Tailwind class for the centre figure — shrink it when the donut is small so the value never overlaps the ring. */
+  centerValueClass?: string;
+  /** Formats legend values (e.g. INR compact); raw numbers when omitted. */
+  formatValue?: (value: number) => string;
 }) {
   const total = segments.reduce((sum, s) => sum + s.value, 0) || 1;
   const r = (size - thickness) / 2;
@@ -171,9 +177,13 @@ export function DonutChart({
     { running: 0, list: [] as Array<{ dash: string; offset: number }> }
   ).list;
 
+  // Keep the centre figure inside the ring hole (inner square, with padding).
+  const hole = Math.max(0, size - 2 * thickness);
+  const effectiveCenterClass = hole >= 64 ? centerValueClass : "text-base";
+
   return (
-    <div className="flex flex-wrap items-center gap-5">
-      <div className="relative" style={{ width: size, height: size }}>
+    <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+      <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="-rotate-90">
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" className="text-border" strokeWidth={thickness} />
           {segments.map((seg, i) => {
@@ -198,21 +208,21 @@ export function DonutChart({
           })}
         </svg>
         {(centerValue || centerLabel) && (
-          <div className="absolute inset-0 grid place-items-center text-center">
-            <div>
-              <div className="text-2xl font-black tabular-nums tracking-tight">{centerValue}</div>
-              <div className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{centerLabel}</div>
+          <div className="absolute inset-0 grid place-items-center overflow-hidden px-1 text-center">
+            <div className="min-w-0">
+              <div className={`${effectiveCenterClass} font-black tabular-nums tracking-tight leading-none`}>{centerValue}</div>
+              {centerLabel && <div className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-muted-foreground leading-tight">{centerLabel}</div>}
             </div>
           </div>
         )}
       </div>
-      <ul className="min-w-0 flex-1 space-y-2">
+      <ul className="min-w-0 flex-1 space-y-1.5">
         {segments.map((seg) => (
-          <li key={seg.label} className="flex items-center gap-2.5 text-xs">
-            <span className="h-3 w-3 shrink-0 rounded-[4px]" style={{ background: seg.color }} />
+          <li key={seg.label} className="flex items-center gap-2 text-[10px] sm:text-xs">
+            <span className="h-2.5 w-2.5 shrink-0 rounded-[4px]" style={{ background: seg.color }} />
             <span className="min-w-0 flex-1 truncate font-semibold text-foreground/90">{seg.label}</span>
-            <span className="shrink-0 font-black tabular-nums">{seg.value}</span>
-            <span className="shrink-0 text-[10px] font-semibold text-muted-foreground">
+            <span className="shrink-0 font-black tabular-nums">{formatValue ? formatValue(seg.value) : seg.value}</span>
+            <span className="shrink-0 text-[9px] font-semibold text-muted-foreground tabular-nums">
               {Math.round((seg.value / total) * 100)}%
             </span>
           </li>

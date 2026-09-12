@@ -77,3 +77,36 @@ describe("Postal Insurance DOB-driven scheme checking system", () => {
     expect(source).toContain("child cover");
   });
 });
+
+describe("PLI/RPLI expanding policy → age → detail accordion", () => {
+  it("nests every maturity option behind an expandable age row inside the expanded policy", () => {
+    expect(source).toContain("function AgeOptionRow(");
+    expect(source).toContain("aria-expanded={open}");
+    expect(source).toContain("All age options for entry age");
+    expect(source).toContain("openAge === row.label");
+    expect(source).toContain('<LadderCard row={row}');
+  });
+
+  it("makes the whole policy row one-tap expandable", () => {
+    expect(source).toContain("aria-expanded={selected}");
+    expect(source).toContain("tap a policy to see all ages");
+    expect(source).toContain("PLI policies");
+    expect(source).toContain("RPLI policies");
+  });
+
+  it("fits the maturity donut: compact centre value and formatted legend numbers, no ring overlap", () => {
+    const kit = readFileSync(new URL("./infographics/InfographicKit.tsx", import.meta.url), "utf8");
+    expect(source).toContain("formatInrCompact(est.maturityEstimate)");
+    expect(source).toContain('centerValueClass="text-lg"');
+    expect(source).toContain("formatValue={formatInrCompact}");
+    expect(source).not.toContain('.replace("₹", "₹")');
+    expect(kit).toContain("centerValueClass?: string");
+    expect(kit).toContain("formatValue?: (value: number) => string");
+    expect(kit).toContain('hole >= 64 ? centerValueClass : "text-base"');
+  });
+
+  it("lays money-back milestones in a wrapping grid so nothing overlaps on phones", () => {
+    expect(source).toContain("grid grid-cols-2 gap-x-2 gap-y-4 sm:flex sm:justify-between");
+    expect(source).not.toContain("flex w-1/3 flex-col items-center text-center sm:w-auto");
+  });
+});

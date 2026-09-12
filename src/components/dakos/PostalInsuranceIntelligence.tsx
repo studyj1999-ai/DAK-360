@@ -9,12 +9,12 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { CountUp, DonutChart, HBarList, ProcessFlow } from "./infographics/InfographicKit";
 import {
   ageOnDate,
   eaPlanOptionsForEntryAge,
   formatInr,
+  formatInrCompact,
   BONUS_RATE_SOURCE,
   PLI_PORTAL_URL,
   PLI_QUOTE_URL,
@@ -424,29 +424,29 @@ function PayoutFlow({
   accent: string;
   entryAge: number;
 }) {
-  const width = 100;
-  const maxYear = milestones[milestones.length - 1].year;
   return (
     <div className="rounded-xl border p-4" style={{ borderColor: `${accent}35`, backgroundColor: `${accent}08` }}>
       <p className="mb-3 text-[10px] font-black uppercase tracking-[0.14em]" style={{ color: accent }}>
         Payout timeline for {formatInr(sumAssured)} sum assured
       </p>
       <div className="relative">
-        {/* baseline */}
-        <div className="absolute left-0 right-0 top-[7px] h-1 rounded-full" style={{ backgroundColor: `${accent}22` }} />
+        {/* baseline — horizontal guide only where milestones sit in one row */}
+        <div className="absolute left-0 right-0 top-[7px] hidden h-1 rounded-full sm:block" style={{ backgroundColor: `${accent}22` }} />
         <motion.div
-          className="absolute left-0 top-[7px] h-1 rounded-full"
+          className="absolute left-0 top-[7px] hidden h-1 rounded-full sm:block"
           style={{ backgroundColor: accent }}
           initial={{ width: 0 }}
           whileInView={{ width: "100%" }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
         />
-        <div className="relative flex justify-between">
+        {/* Milestones: 2-up grid on phones so text never squeezes or overlaps;
+            an even horizontal spread from sm upwards. */}
+        <div className="grid grid-cols-2 gap-x-2 gap-y-4 sm:flex sm:justify-between sm:gap-x-0">
           {milestones.map((m, i) => (
             <motion.div
               key={m.year}
-              className="flex w-1/3 flex-col items-center text-center sm:w-auto"
+              className="flex min-w-0 flex-col items-center text-center"
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -460,7 +460,7 @@ function PayoutFlow({
                 {m.isMaturity ? "Maturity" : `Year ${m.year}`}
               </p>
               <p className="text-[8px] text-muted-foreground">age {entryAge + m.year}</p>
-              <p className="mt-1 rounded-md px-2 py-1 text-[10px] font-black text-white tabular-nums" style={{ backgroundColor: m.isMaturity ? accent : `${accent}cc` }}>
+              <p className="mt-1 max-w-full rounded-md px-1.5 py-1 text-[10px] font-black leading-tight text-white tabular-nums" style={{ backgroundColor: m.isMaturity ? accent : `${accent}cc` }}>
                 {m.pct}% = {formatInr((sumAssured * m.pct) / 100)}
               </p>
               {m.isMaturity && (
@@ -648,7 +648,7 @@ function LadderCard({
             <span className="text-[9px] text-muted-foreground">Est. gain vs outlay</span>
             <span className="ml-auto text-[10px] font-black text-emerald-700">{gain > 0 ? "+" : ""}{formatInr(gain)}</span>
           </div>
-          <p className="text-[8px] leading-3.5 text-muted-foreground">{row.premium.methodNote}</p>
+          <p className="text-[8px] leading-[13px] text-muted-foreground">{row.premium.methodNote}</p>
         </div>
 
         {/* Right: composition donut + payout flow */}
@@ -657,7 +657,17 @@ function LadderCard({
             <p className="mb-1.5 text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">
               Maturity composition at age {row.maturityAge}
             </p>
-            <DonutChart segments={donut} size={110} thickness={17} centerValue={formatInr(est.maturityEstimate).replace("₹", "₹")} centerLabel="est. maturity" />
+            {/* Compact centre figure (₹10.4L) + formatted legend values —
+                the full-width INR string used to spill over the ring. */}
+            <DonutChart
+              segments={donut}
+              size={120}
+              thickness={16}
+              centerValue={formatInrCompact(est.maturityEstimate)}
+              centerValueClass="text-lg"
+              centerLabel="est. maturity"
+              formatValue={formatInrCompact}
+            />
           </div>
           {row.moneyBack && (
             <PayoutFlow
@@ -669,6 +679,80 @@ function LadderCard({
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+// ─── Age option row (expandable maturity/term choice) ───────────────────────
+
+/**
+ * One ladder option (a maturity age, term or whole-life cover) as a
+ * collapsed row. Clicking it expands the full LadderCard detail —
+ * premiums, outlay, maturity composition and payout timeline.
+ */
+function AgeOptionRow({
+  row, scheme, entryAge, sumAssured, open, onToggle,
+}: {
+  row: MaturityLadderRow;
+  scheme: Scheme;
+  entryAge: number;
+  sumAssured: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const est = row.bonusEstimate;
+  const periodShort = row.premium.frequency === "Monthly" ? "mo"
+    : row.premium.frequency === "Quarterly" ? "qtr"
+    : row.premium.frequency === "Half-yearly" ? "half-yr" : "yr";
+
+  return (
+    <div className={`overflow-hidden rounded-xl border transition-colors ${open ? "shadow-sm" : "border-border bg-card hover:border-muted-foreground/30"}`} style={open ? { borderColor: `${scheme.accent}55` } : {}}>
+      {/* Age row header — click to expand/collapse */}
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="flex w-full flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2.5 text-left"
+        style={open ? { backgroundColor: `${scheme.accent}12` } : {}}
+      >
+        <motion.span
+          className="flex shrink-0 items-center"
+          animate={{ rotate: open ? 90 : 0 }}
+          transition={{ duration: 0.18 }}
+          style={{ color: scheme.accent }}
+        >
+          <ChevronRight className="h-4 w-4" />
+        </motion.span>
+        <span className="text-xs font-black" style={{ color: scheme.accent }}>{row.label}</span>
+        <span className="shrink-0 text-[9px] text-muted-foreground">{row.termYears}-yr cover</span>
+        <span className="ml-auto flex shrink-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+          <span className="text-[10px] font-black tabular-nums text-foreground">
+            {formatInr(row.premium.billedPerPeriod)}
+            <span className="text-[8px] font-normal text-muted-foreground">/{periodShort}</span>
+          </span>
+          <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-black tabular-nums text-emerald-700">
+            {formatInrCompact(est.maturityEstimate)} @ {row.maturityAge}
+          </span>
+        </span>
+      </button>
+
+      {/* Expanded: full details for this age */}
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="age-detail"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="border-t border-border/70 p-3">
+              <LadderCard row={row} scheme={scheme} accent={scheme.accent} entryAge={entryAge} sumAssured={sumAssured} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -688,6 +772,7 @@ function SchemeDetailPanel({
   const [tab, setTab] = useState<DetailTab>("plans");
   const [claimType, setClaimType] = useState<ClaimType>("maturity");
   const [localFrequency, setLocalFrequency] = useState<PremiumFrequency>(frequency);
+  const [openAge, setOpenAge] = useState<string | null>(null);
 
   const effectiveSa = Math.max(scheme.saMin, Math.min(scheme.saMax, sa));
 
@@ -751,7 +836,7 @@ function SchemeDetailPanel({
 
       {/* Tabs */}
       <div className="flex gap-1.5 overflow-x-auto border-b border-border pb-2">
-        {tabBtn("plans", entryAge === null ? "Premium & Maturity (enter DOB)" : "Premium & Maturity Ladder", BarChart3)}
+        {tabBtn("plans", entryAge === null ? "Ages & Premiums (enter DOB)" : "Ages & Premiums", BarChart3)}
         {tabBtn("features", "Features & Benefits", Star)}
         {tabBtn("claims", "Claim Procedure", ClipboardCheck)}
       </div>
@@ -761,7 +846,7 @@ function SchemeDetailPanel({
         <div className="space-y-4">
           {entryAge === null && (
             <div className="rounded-xl border border-dashed border-border p-4 text-center">
-              <p className="text-[10px] text-muted-foreground">Enter the date of birth above to unlock the premium ladder, maturity projections and payout timeline.</p>
+              <p className="text-[10px] text-muted-foreground">Enter the date of birth above to unlock every age option — premiums, maturity projections and payout timelines for {scheme.name}.</p>
             </div>
           )}
 
@@ -788,14 +873,22 @@ function SchemeDetailPanel({
                 </span>
               </div>
 
-              {/* Ladder */}
+              {/* Age options — expandable one at a time */}
               <SectionLabel>
-                Every maturity option for entry age {entryAge} — SA {formatInr(effectiveSa)}
+                All age options for entry age {entryAge} — SA {formatInr(effectiveSa)} · tap an age for full details
               </SectionLabel>
               {ladder.length > 0 ? (
                 <div className="grid gap-2">
                   {ladder.map((row) => (
-                    <LadderCard key={row.label} row={row} scheme={scheme} accent={scheme.accent} entryAge={entryAge} sumAssured={effectiveSa} />
+                    <AgeOptionRow
+                      key={row.label}
+                      row={row}
+                      scheme={scheme}
+                      entryAge={entryAge}
+                      sumAssured={effectiveSa}
+                      open={openAge === row.label}
+                      onToggle={() => setOpenAge((prev) => (prev === row.label ? null : row.label))}
+                    />
                   ))}
                 </div>
               ) : (
@@ -977,101 +1070,104 @@ function SchemeCard({
     <div
       className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
         selected ? "shadow-xl" : "shadow-sm hover:shadow-md"
-      } ${verdict?.eligible === false ? "opacity-60" : ""}`}
+      } ${verdict?.eligible === false ? "opacity-70" : ""}`}
       style={{ borderColor: selected ? scheme.accent : undefined }}
     >
-      {/* Card header — scheme identity */}
-      <div
-        className="relative flex items-start gap-3 p-4"
+      {/* Policy row — the whole row expands the policy */}
+      <button
+        type="button"
+        onClick={eligible ? onSelect : undefined}
+        disabled={!eligible}
+        aria-expanded={selected}
+        className="relative block w-full text-left disabled:cursor-not-allowed"
         style={{ backgroundColor: `${scheme.accent}0F` }}
       >
         {/* Thick left accent bar */}
         <div className="absolute left-0 top-0 h-full w-1 rounded-r-sm" style={{ backgroundColor: scheme.accent }} />
 
-        <div className="flex-1 pl-1">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-base font-black leading-none" style={{ color: scheme.accent }}>{scheme.hindi}</span>
-                {verdict && (
-                  <Badge
-                    variant="outline"
-                    className={`h-4 px-1.5 text-[8px] ${
-                      verdict.eligible === true ? "border-emerald-400 bg-emerald-50 text-emerald-800"
-                      : verdict.eligible === false ? "border-amber-400 bg-amber-50 text-amber-800"
-                      : "border-border bg-muted text-muted-foreground"
-                    }`}
-                  >
-                    {verdict.chip}
-                  </Badge>
-                )}
-              </div>
-              <p className="mt-0.5 text-[11px] font-semibold text-foreground/80">{scheme.name}</p>
-              <p className="text-[9px] text-muted-foreground">{scheme.fullName}</p>
+        <div className="flex items-center gap-3 py-3 pl-4 pr-3.5">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-base font-black leading-none" style={{ color: scheme.accent }}>{scheme.hindi}</span>
+              <span className="text-[11px] font-bold text-foreground/80">{scheme.name}</span>
+              {verdict && (
+                <Badge
+                  variant="outline"
+                  className={`h-4 px-1.5 text-[8px] ${
+                    verdict.eligible === true ? "border-emerald-400 bg-emerald-50 text-emerald-800"
+                    : verdict.eligible === false ? "border-amber-400 bg-amber-50 text-amber-800"
+                    : "border-border bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {verdict.chip}
+                </Badge>
+              )}
             </div>
-            <div className="text-right shrink-0">
-              <p className="text-[8px] text-muted-foreground">FY 26-27 bonus</p>
-              <p className="text-base font-black" style={{ color: scheme.accent }}>₹{scheme.bonusRate}</p>
-              <p className="text-[7px] text-muted-foreground">/₹1k/yr</p>
-            </div>
+            <p className="mt-1 truncate text-[9px] leading-4 text-muted-foreground">{scheme.tagline}</p>
           </div>
-
-          <p className="mt-2 text-[9px] leading-4 text-muted-foreground">{scheme.tagline}</p>
-
-          {/* Smart verdict reason line */}
-          {verdict && verdict.eligible !== null && (
-            <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-border/70 bg-card/60 px-2 py-1.5">
-              {verdict.eligible === true
-                ? <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
-                : <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-amber-600" />}
-              <p className="text-[9px] leading-3.5 text-muted-foreground">{verdict.reason}</p>
-            </div>
-          )}
-
-          {/* Alternative suggestion */}
-          {alternative && (
-            <div className="mt-1.5 flex items-center gap-1.5 rounded-lg border border-dashed border-emerald-300 bg-emerald-50/50 px-2 py-1.5">
-              <ArrowRight className="h-3 w-3 shrink-0 text-emerald-700" />
-              <p className="text-[9px] text-emerald-900">
-                Closest open option: <b>{alternative.label}</b> (entry to {alternative.entryMax}).
-              </p>
-            </div>
-          )}
-
-          {/* Indicative starting premium quick-stat */}
-          {startingPremium && (
-            <div className="mt-2 flex items-center gap-1.5 rounded-lg bg-white/60 border border-white/70 px-2 py-1.5 backdrop-blur">
-              <IndianRupee className="h-3 w-3 shrink-0 text-emerald-700" />
-              <span className="text-[8px] text-muted-foreground">From {formatInr(effectiveSa)} SA</span>
-              <span className="ml-auto text-[10px] font-black text-emerald-700">{formatInr(startingPremium.monthlyPremium)}/mo</span>
-              <Badge variant="outline" className="h-3.5 border-amber-300 bg-amber-50 px-1 text-[7px] text-amber-800">
-                {startingPremium.fromReferenceTable ? "ref table" : `±${startingPremium.tolerancePercent}%`}
-              </Badge>
-            </div>
-          )}
+          <div className="shrink-0 text-right">
+            <p className="text-[8px] leading-3 text-muted-foreground">bonus/₹1k</p>
+            <p className="text-sm font-black leading-5" style={{ color: scheme.accent }}>₹{scheme.bonusRate}</p>
+          </div>
+          <motion.span
+            className="flex shrink-0 items-center text-muted-foreground"
+            animate={{ rotate: selected ? 90 : 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </motion.span>
         </div>
-      </div>
-
-      {/* Expand button */}
-      <button
-        type="button"
-        onClick={eligible ? onSelect : undefined}
-        disabled={!eligible}
-        className={`flex w-full items-center justify-between px-4 py-2.5 text-[10px] font-bold transition-colors ${
-          selected ? "text-white" : "text-muted-foreground hover:bg-muted/60"
-        }`}
-        style={selected ? { backgroundColor: scheme.accent } : {}}
-      >
-        <span>{selected ? `Viewing ${scheme.name}` : `Explore ${scheme.name}`}</span>
-        <ChevronRight className="h-4 w-4" />
       </button>
 
-      {/* Expanded detail panel */}
-      {selected && (
-        <div className="border-t border-border p-4">
-          <SchemeDetailPanel scheme={scheme} entryAge={entryAge} sa={sa} frequency={frequency} />
-        </div>
-      )}
+      {/* Expanded detail panel — age options live inside the Plans tab */}
+      <AnimatePresence initial={false}>
+        {selected && (
+          <motion.div
+            key="scheme-detail"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="border-t border-border p-4">
+              {/* Smart verdict reason line */}
+              {verdict && verdict.eligible !== null && (
+                <div className="mb-3 flex items-start gap-1.5 rounded-lg border border-border/70 bg-card/60 px-2 py-1.5">
+                  {verdict.eligible === true
+                    ? <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                    : <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-amber-600" />}
+                  <p className="text-[9px] leading-[13px] text-muted-foreground">{verdict.reason}</p>
+                </div>
+              )}
+
+              {/* Alternative suggestion */}
+              {alternative && (
+                <div className="mb-3 flex items-center gap-1.5 rounded-lg border border-dashed border-emerald-300 bg-emerald-50/50 px-2 py-1.5">
+                  <ArrowRight className="h-3 w-3 shrink-0 text-emerald-700" />
+                  <p className="text-[9px] text-emerald-900">
+                    Closest open option: <b>{alternative.label}</b> (entry to {alternative.entryMax}).
+                  </p>
+                </div>
+              )}
+
+              {/* Indicative starting premium quick-stat */}
+              {startingPremium && (
+                <div className="mb-3 flex items-center gap-1.5 rounded-lg border border-border/70 bg-card px-2 py-1.5">
+                  <IndianRupee className="h-3 w-3 shrink-0 text-emerald-700" />
+                  <span className="text-[8px] text-muted-foreground">From {formatInr(effectiveSa)} SA</span>
+                  <span className="ml-auto text-[10px] font-black text-emerald-700">{formatInr(startingPremium.monthlyPremium)}/mo</span>
+                  <Badge variant="outline" className="h-3.5 border-amber-300 bg-amber-50 px-1 text-[7px] text-amber-800">
+                    {startingPremium.fromReferenceTable ? "ref table" : `±${startingPremium.tolerancePercent}%`}
+                  </Badge>
+                </div>
+              )}
+
+              <SchemeDetailPanel scheme={scheme} entryAge={entryAge} sa={sa} frequency={frequency} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -1410,7 +1506,7 @@ export default function PostalInsuranceIntelligence() {
                           : "border border-white/20 bg-white/10 text-white/80 backdrop-blur hover:bg-white/20"
                       }`}
                     >
-                      {f === "Half-yearly" ? "Half-yr" : f.slice(0, 4) === "Mont" ? "Monthly" : f.slice(0, 5)}
+                      {f === "Half-yearly" ? "Half-yr" : f}
                     </button>
                   ))}
                 </div>
@@ -1488,7 +1584,7 @@ export default function PostalInsuranceIntelligence() {
       {/* ── VIEW SWITCHER ─────────────────────────────────────────────────── */}
       <div className="mt-3 flex gap-1.5 overflow-x-auto">
         {([
-          { id: "cards", label: "Scheme Cards", icon: ShieldCheck },
+          { id: "cards", label: "Policies", icon: ShieldCheck },
           { id: "compare", label: "Compare Matrix", icon: Scale },
           { id: "timeline", label: "DOB Timeline", icon: Clock3 },
         ] as Array<{ id: MatrixView; label: string; icon: any }>).map((v) => {
@@ -1515,20 +1611,31 @@ export default function PostalInsuranceIntelligence() {
         <motion.div key={`${view}-${family}`} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {/* ── VIEW: Scheme cards ─────────────────────────────────────────── */}
           {view === "cards" && (
-            <div className="mt-4 space-y-3">
-              {schemes.map((scheme) => (
-                <SchemeCard
-                  key={scheme.id}
-                  scheme={scheme}
-                  verdict={verdictFor(scheme, verdicts)}
-                  allVerdicts={verdicts}
-                  entryAge={entryAge}
-                  sa={effectiveSa || 500000}
-                  frequency={frequency}
-                  selected={selectedId === scheme.id}
-                  onSelect={() => toggle(scheme.id)}
-                />
-              ))}
+            <div className="mt-4">
+              <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <p className="text-xs font-black">
+                  {family === "PLI" ? "PLI policies" : "RPLI policies"}
+                  <span className="ml-1.5 font-semibold text-muted-foreground">— tap a policy to see all ages</span>
+                </p>
+                <p className="text-[9px] text-muted-foreground">
+                  {schemes.length} policies · ages &amp; premiums inside
+                </p>
+              </div>
+              <div className="space-y-2.5">
+                {schemes.map((scheme) => (
+                  <SchemeCard
+                    key={scheme.id}
+                    scheme={scheme}
+                    verdict={verdictFor(scheme, verdicts)}
+                    allVerdicts={verdicts}
+                    entryAge={entryAge}
+                    sa={effectiveSa || 500000}
+                    frequency={frequency}
+                    selected={selectedId === scheme.id}
+                    onSelect={() => toggle(scheme.id)}
+                  />
+                ))}
+              </div>
             </div>
           )}
 

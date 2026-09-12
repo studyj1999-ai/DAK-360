@@ -259,3 +259,54 @@ Stage Summary:
 - The bell is live: daily digest, current rates, minute refresh, relative
   dates.
 - Settings is two small cards and a footnote — nothing to confuse anyone.
+
+---
+Task ID: 10
+Agent: Super Z (main agent)
+Task: PLI/RPLI policies as an expanding Policy -> Age -> Detail accordion; fix the circular donut and money-back text/number overlaps; fix every small error in the PLI/RPLI section.
+
+Work Log:
+- Rebuilt the Policies view as a two-level accordion: collapsed one-tap
+  policy rows (Hindi + English name, verdict chip, bonus rate, rotating
+  chevron) expand into the detail panel; the "Ages & Premiums" tab lists
+  every maturity/term option as its own collapsed row ("Mature at 40,
+  9-yr cover, 4,885/mo, est 7.3L @ 40"), and tapping an age expands the
+  full premium/maturity detail card (single-open, smooth height animation).
+- DonutChart (InfographicKit): new centerValueClass + formatValue props;
+  centre text auto-shrinks when the ring hole is small; legend values can
+  be formatted. The maturity donut now shows a compact centre figure
+  ("9.9L") and formatted legend values ("5L / 4.9L") instead of the full
+  INR string that spilled over the ring and raw numbers like 500000.
+- formatInrCompact util added to insuranceIntelligence (thousand/lakh/
+  crore with one decimal, sign-preserving for gain rows) + unit tests.
+- PayoutFlow: money-back milestones now sit in a 2-up grid on phones and
+  an even horizontal row from sm up — the old w-1/3 flex row squeezed 4-5
+  badges into overlapping text on mobile. Removed dead width/maxYear vars.
+- Small errors fixed in the section: invalid leading-3.5 classes -> 
+  leading-[13px], no-op .replace("₹","₹") removed, unused Input import
+  dropped, hero frequency buttons show full labels (Monthly / Quarterly /
+  Half-yr / Annual) instead of truncated "Quart"/"Annua", view renamed
+  "Scheme Cards" -> "Policies" with a "tap a policy to see all ages" hint.
+- Fixed two pre-existing react-hooks/set-state-in-effect lint errors that
+  blocked the gate in this environment: GlobalSearch resets query/results
+  via the adjust-state-on-prop-change pattern (plus timeout cleanup), and
+  useIsMobile now uses useSyncExternalStore.
+- QA (agent-browser, 375px + 1280px): policies list collapsed; Santosh
+  expands to 6 age rows (age 31); age row expands the full card with the
+  donut centre "9.9L" fully inside the ring; Sumangal 4-badge and Gram
+  Priya 3-badge payout timelines in a 2x2 grid with 0 overlaps / 0
+  overflow; desktop milestones in one horizontal row; expand/collapse
+  toggles and single-open age behaviour verified; no-DOB state shows the
+  friendly unlock prompt; element-level overlap scan of the section
+  reports zero real overlaps. Screenshots: scripts/qa-donut2.png,
+  qa-payout.png, qa-hero2.png, qa-final.png (in the sandbox scripts dir).
+- Gates: eslint clean; 140 tests pass (was 134); tsc clean; production
+  build clean.
+
+Stage Summary:
+- PLI/RPLI now reads exactly as requested: a clean list of policies;
+  tap a policy and it expands with all its age options; tap any age and
+  the created details (premiums, outlay, maturity composition, payout
+  timeline, reference-table check) unfold under it.
+- The circular donut and the money-back numbers no longer overlap
+  anything, on phone and desktop widths.

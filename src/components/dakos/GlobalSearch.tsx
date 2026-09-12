@@ -28,12 +28,21 @@ export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyD
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-    } else {
+  // Reset transient state when the dialog closes — the React-recommended
+  // adjust-state-on-prop-change pattern (no setState inside an effect).
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (!open) {
       setQuery("");
       setResults([]);
+    }
+  }
+
+  useEffect(() => {
+    if (open) {
+      const t = setTimeout(() => inputRef.current?.focus(), 100);
+      return () => clearTimeout(t);
     }
   }, [open]);
 

@@ -110,6 +110,24 @@ export function formatInr(value: number): string {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
 }
 
+/**
+ * Compact INR for tight infographic slots (donut centres, age rows,
+ * chip badges): ₹85k · ₹10.4L · ₹1.2Cr. One decimal, trailing ".0" trimmed,
+ * negative values keep their sign so gain/loss rows stay honest.
+ */
+export function formatInrCompact(value: number): string {
+  const sign = value < 0 ? "-" : "";
+  const abs = Math.abs(value);
+  const oneDecimal = (n: number) => {
+    const rounded = Math.round(n * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  };
+  if (abs >= 10000000) return `${sign}₹${oneDecimal(abs / 10000000)}Cr`;
+  if (abs >= 100000) return `${sign}₹${oneDecimal(abs / 100000)}L`;
+  if (abs >= 1000) return `${sign}₹${oneDecimal(abs / 1000)}k`;
+  return `${sign}₹${Math.round(abs)}`;
+}
+
 export function policyServiceEligibility(
   journey: InsuranceJourney,
   policyClass: PolicyClass,

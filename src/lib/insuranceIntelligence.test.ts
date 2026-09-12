@@ -6,6 +6,7 @@ import {
   eaAnchorMonthlyPremium,
   eligibilityVerdicts,
   estimateIndicativePremium,
+  formatInrCompact,
   loanMinimumMonths,
   maturityLadderRows,
   monthsBetween,
@@ -159,5 +160,21 @@ describe("DOB-driven scheme checking system", () => {
         expect(row.bestMaturity).not.toBeNull();
       }
     }
+  });
+});
+
+describe("compact INR formatting for tight infographic slots", () => {
+  it("compresses thousand, lakh and crore values to one clean decimal", () => {
+    expect(formatInrCompact(940)).toBe("₹940");
+    expect(formatInrCompact(50000)).toBe("₹50k");
+    expect(formatInrCompact(500000)).toBe("₹5L");
+    expect(formatInrCompact(1040000)).toBe("₹10.4L");
+    expect(formatInrCompact(12000000)).toBe("₹1.2Cr");
+    expect(formatInrCompact(10360000)).toBe("₹1Cr");
+  });
+
+  it("keeps the sign on losses so gain rows stay honest", () => {
+    expect(formatInrCompact(-250000)).toBe("-₹2.5L");
+    expect(formatInrCompact(-7500)).toBe("-₹7.5k");
   });
 });
