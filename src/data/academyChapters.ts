@@ -2819,6 +2819,411 @@ export const academyChapters: AcademyChapter[] = [
     oneMinuteRevision:
       "Mail Guard = travelling custodian of mail on train/bus/steamer. Reports 30-60 min before departure, receives sealed bags against Delivery List (MS-1), loads into postal van, locks with personal lock. Maintains Mail Guard's Journal (Form MG-1) recording every bag received, exchanged, and delivered. At each interchange: open van, verify seals, exchange bags, get signatures, re-lock. Through bags = no exchange; Transit bags = closed bag of closed bags. Emergencies: arrange alternative transport and intimate all. At destination: hand over all bags, get receipt, submit journal for audit. Journal preserved as permanent record. Computerised as e-MGJ with barcode scanning.",
   },
+
+  // ==========================================================================
+  // CHAPTER 25 — Mail Bags, Bundles & the Transit Network
+  // (Postal Manual Vol V Ch. I Rules 9-A, 14-26; Postal Manual Vol VII Ch. 1-3)
+  // ==========================================================================
+  {
+    id: "ch-25-mail-bags-transit-network",
+    examCode: "POSTMAN_MG",
+    paper: "Paper II",
+    subject: "Postal Manual Vol V & VII",
+    syllabusTopic: "Mail Bags, Bundles, Check-Slips & the Transit Network",
+    chapterNumber: 25,
+
+    beginnerExplanation:
+      "Between the post office where you post a letter and the post office where it is delivered, the letter travels inside a sealed world of bags within bags. Single letters are first tied into labelled bundles; bundles for the same destination travel inside a mail bag; mail bags travel inside transit bags; and a whole train compartment of bags is watched over by a Mail Guard. Special offices keep this river of mail flowing: transit offices forward bags without even opening them, sorting mail offices open and sort the contents, and record offices supply the empty bags, forms and stationery that every section needs. Learn the bag vocabulary and you can read any RMS conversation like a story.",
+
+    whyThisTopicExists:
+      "India moves over twenty crore mail articles every week across 1.5 lakh post offices. No single office could ever sort that volume for every destination. The Department therefore built a hub-and-spoke network of closed bags: an office only opens the bags addressed to it, and everything else simply flows forward, sealed. This is why Rule 9-A defines a transit office as one that 'receives and sorts bags intended for offices in advance, without opening them' — the word sorts here means arranging whole bags, not letters. Sealed bags also create an unbroken chain of custody: a broken seal instantly reveals exactly which section touched the mail last, which makes fraud traceable.",
+
+    realPostalExample:
+      "A student in Vijayawada posts a birthday card to her grandmother in Guwahati. The Sub-Office ties the card into a labelled bundle for Guwahati, drops the bundle into a mail bag for the Vijayawada Sorting Office, and seals it. The Sorting Mail Office opens that bag, re-bundles the card with other Guwahati-bound letters, and despatches it as a closed bag on the nightly mail train. At every intermediate exchange the Mail Guard simply hands the sealed bag forward — nobody opens it. In Guwahati, the destination Sorting Office finally opens the bag, faces the bundle, and the postman delivers the card. Five kinds of container, one birthday card, zero confusion.",
+
+    visualWorkflow: [
+      "Single articles are faced and tied into a labelled bundle with a check-slip on top",
+      "Bundles for one destination go into a mail bag, which is locked and sealed",
+      "The sending office despatches the closed bag to a Sorting Mail Office or Mail Guard",
+      "Transit offices forward whole bags unopened (forward bags) toward the destination",
+      "Sorting Mail Offices open only bags addressed to them and re-sort the contents",
+      "Empty bags left over are returned to the UBO/DBO through the Record Office",
+      "The destination office opens the final bag, delivers to the postman's beat",
+    ],
+
+    detailedExplanation:
+      "The unit of movement in the RMS is not the letter — it is the closed bag. Postal Manual Volume V Rule 26 defines a mail bag as a bag containing unregistered and registered articles of the letter mail (letters, postcards, book and pattern packets) and unregistered parcels, with the registered articles protected inside a separate registered bag. Around this core the Manual builds a family of containers, each with its own name: speed post bags, insured bundles and insured bags, parcel bags, registered packet bags, transit bags (a closed bag containing other closed bags), account bags that carry office accounts and cash, and airmail bags marked for air conveyance.\n\nInside every bag, articles travel as labelled bundles (Rule 24). A labelled bundle is a set of articles for one destination, tied together with a check-slip on top (Rule 25). The check-slip is a small label printed on coloured paper, and the colour is a working signal, not decoration: pink for ordinary paid and unpaid bundles, white for ordinary sorting bundles, and blue with the words 'Air Mail' for foreign air mail bundles. A Sorting Assistant who sees blue knows instantly that the bundle must not be delayed, because an aircraft is waiting.\n\nThe offices of the network divide the labour. A transit office (Rule 9-A) is any post office situated on a line of through mail communication which receives bags for offices in advance and forwards them unopened — such bags are called forward bags. Mail Offices (Rule 15) are the stationary offices of the Railway Mail Service, of two kinds: Sorting Mail Offices, which open and deal with the contents of bags addressed to them, and transit Mail Offices, which only receive and forward closed bags. Transit sections (Rule 14) are the travelling equivalents — sets of Sorting Assistants and Mail Guards who work mail on trains between fixed stations.\n\nEvery set and every section is anchored to a Record Office (Rule 16): the stationary RMS office where the work-papers of the attached sections are prepared, checked and placed on record, and which supplies all forms, bags and stationery those sections need. After each trip the empty bags remaining from previous trips are returned to the UBO/DBO (unserviceable/durable bag officers) through the Record Office, so the Department's stock of bags keeps circulating instead of piling up at the far end of a line.\n\nThe vocabulary closes with the people and shifts. A set of a section (Rule 21-A) is the staff detail working a trip; a trip (Rule 22) is one journey of that set; a station (Rule 23) is a place where sorting of articles is done. When the Manual speaks of beats, note the difference: for an RMS section, the beat is the portion of a railway or steamer line over which the section works (Rule 55), whereas for a postman it is the area within which he must perform delivery. Same word, two worlds — a favourite exam distinction.",
+
+    importantRules: [
+      {
+        ruleNumber: "Postal Manual Vol V, Rule 9-A",
+        ruleText:
+          "Any post office situated on a line of through mail communication which receives and sorts bags intended for offices in advance, without opening them, is a transit office; such bags are termed forward bags.",
+        plainExplanation:
+          "A transit office never opens passing bags. It only checks labels and pushes them onward — like a railway junction where trains change tracks but nobody boards.",
+        source: "Postal Manual Vol V, Chapter I, Rule 9-A",
+      },
+      {
+        ruleNumber: "Postal Manual Vol V, Rule 25",
+        ruleText:
+          "A check-slip is a label tied to the top of a labelled bundle, printed on paper of different colours — pink for ordinary paid and unpaid bundles, white for ordinary sorting bundles, and blue with the words 'Air Mail' for foreign air mail bundles.",
+        plainExplanation:
+          "Colour = urgency. Pink is routine mail, white is internal sorting, blue means air mail that must catch a flight.",
+        source: "Postal Manual Vol V, Chapter I, Rule 25",
+      },
+      {
+        ruleNumber: "Postal Manual Vol V, Rule 26",
+        ruleText:
+          "A mail bag is a bag containing unregistered and registered articles of the letter mail and unregistered parcels, the registered articles being enclosed in a registered bag.",
+        plainExplanation:
+          "Even inside a mail bag, registered articles get their own inner locked bag — protection inside protection.",
+        source: "Postal Manual Vol V, Chapter I, Rule 26",
+      },
+      {
+        ruleNumber: "Postal Manual Vol V, Rule 15",
+        ruleText:
+          "Mail Offices are stationary offices of the Railway Mail Service of two kinds — Sorting Mail Offices, which deal with the contents of mail bags addressed to them as well as with closed bags for offices in advance; and Transit Mail Offices.",
+        plainExplanation:
+          "Sorting MO = opens bags and sorts letters. Transit MO = only forwards sealed bags. The names tell you the job.",
+        source: "Postal Manual Vol V, Chapter I, Rule 15",
+      },
+      {
+        ruleNumber: "Postal Manual Vol V, Rule 16",
+        ruleText:
+          "A Record Office is a stationary office of the Railway Mail Service where the work-papers of the sections attached to it are prepared, checked and placed on record, and by which all forms, bags and stationery required for those sections are supplied.",
+        plainExplanation:
+          "The Record Office is the 'storekeeper and auditor' of RMS sections — it hands out supplies before a trip and files the work-papers after.",
+        source: "Postal Manual Vol V, Chapter I, Rule 16",
+      },
+      {
+        ruleNumber: "Postal Manual Vol V, Rule 55",
+        ruleText:
+          "The term beat, used in relation to an RMS section, means the portion of a railway or steamer line over which the section works; used in relation to postal overseers and delivery agents, it denotes the area within which they are required to perform delivery.",
+        plainExplanation:
+          "One word, two meanings. For RMS staff a beat is a stretch of railway line; for a postman it is a delivery area. Exams love this exact pair.",
+        source: "Postal Manual Vol V, Chapter I, Rule 55",
+      },
+    ],
+
+    examFocus: [
+      "Define transit office and forward bag (Rule 9-A) — bags forwarded without opening",
+      "Reproduce the check-slip colour code: pink = ordinary paid/unpaid, white = sorting, blue = Air Mail",
+      "Distinguish Sorting Mail Office from Transit Mail Office (Rule 15)",
+      "State the Record Office's double role: work-paper record + supply of forms, bags and stationery",
+      "List the bag family: mail bag, registered bag, transit bag, account bag, speed post bag, airmail bag",
+      "Separate the two meanings of beat — RMS line beat vs postman's delivery beat (Rule 55)",
+    ],
+
+    pyqs: [
+      {
+        year: 2023,
+        examCode: "POSTMAN_MG",
+        question:
+          "A post office situated on a line of through mail communication which forwards bags for offices in advance without opening them is called:",
+        answer: "Transit Office",
+        explanation:
+          "Rule 9-A of Postal Manual Vol V defines the transit office; the unopened bags it forwards are called forward bags.",
+      },
+      {
+        year: 2022,
+        examCode: "MTS",
+        question: "The check-slip of a foreign air mail bundle is printed on paper of which colour?",
+        answer: "Blue, with the words 'Air Mail'",
+        explanation:
+          "Rule 25 of Postal Manual Vol V prescribes pink for ordinary paid/unpaid bundles, white for ordinary sorting bundles and blue for foreign air mail bundles.",
+      },
+      {
+        year: 2024,
+        examCode: "POSTMAN_MG",
+        question:
+          "In the Railway Mail Service, the office which supplies forms, bags and stationery to the sections attached to it is the:",
+        answer: "Record Office",
+        explanation:
+          "Rule 16 of Postal Manual Vol V — the Record Office prepares, checks and records the work-papers and supplies all stores to its attached sections.",
+      },
+    ],
+
+    memoryTricks: [
+      "Bag family tree: 'Letters make Bundles, Bundles make Bags, Bags make Transit bags, and the Mail Guard rides on top.'",
+      "Check-slip colours = 'Pink-Paid, White-Work, Blue-Board the plane.'",
+      "Transit office = 'Junction station' — trains pass, nobody opens the coach.",
+      "Record Office = 'Mama's kitchen' — packs the tiffin (forms, bags, stationery) before the trip and files the tiffin box (work-papers) after.",
+      "Beat = 'Rail OR Road': RMS beat is a railway line; postman's beat is a road area.",
+    ],
+
+    oneMinuteRevision:
+      "Mail moves as closed bags: articles are tied into labelled bundles (check-slip on top — pink ordinary, white sorting, blue air mail), bundles travel in mail bags with registered mail protected inside a registered bag, and bags may travel inside transit bags. Transit offices forward bags unopened (forward bags, Rule 9-A); Sorting Mail Offices open and sort bags addressed to them; Transit Mail Offices only forward. Record Offices prepare and keep work-papers and supply forms, bags and stationery to sections; empty bags return to UBO/DBO. A set works a trip between stations. Beat has two meanings: railway-line stretch for an RMS section, delivery area for a postman.",
+  },
+
+  // ==========================================================================
+  // CHAPTER 26 — Head Postman, the Postman's Book & Delivery Receipts
+  // (Postal Manual Vol VI Part III Rules 86-97, 105-110; PO Guide Part I, Clause 48)
+  // ==========================================================================
+  {
+    id: "ch-26-head-postman-postman-book",
+    examCode: "POSTMAN_MG",
+    paper: "Paper II",
+    subject: "Postal Manual Vol VI Part III",
+    syllabusTopic: "Head Postman, Postman's Book, Receipts & Responsible Delivery",
+    chapterNumber: 26,
+
+    beginnerExplanation:
+      "When a postman walks out of the post office with a bundle of letters, he is not just carrying paper — he is carrying the Department's legal responsibility. Postal Manual Volume VI Part III writes that responsibility down in ink. The postman carries a Postman's Book in which every article issued to him is entered with its number; he must notice and report damaged articles before leaving; he must take a signature for every registered or insured article delivered; he must recover any money due before releasing an article; and if he delivers wrongly, Rule 105 makes him answerable. The Head Postman supervises all of this. Every rule in this chapter exists for one reason: proof — proof of what was issued, proof of what was delivered, proof of what was paid.",
+
+    whyThisTopicExists:
+      "A letter that leaves the counter passes out of the camera's eye — the only witnesses are the postman and the addressee. In a service carrying money orders, insured parcels and registered letters valued in crores, the Department cannot run on trust alone. Volume VI Part III therefore converts the postman into a walking ledger. The Postman's Book (Rule 89) records what he received; receipts (Rules 92-96) record what he handed over; the Head Postman's supervision (Rule 86) checks that entries match reality; and Rule 105 fixes responsibility the moment a mismatch appears. This is why the chapter also punishes detaining articles (Rule 109) and neglect of duty (Rule 110) — the chain of proof must never be broken by carelessness or intent.",
+
+    realPostalExample:
+      "Postman Ravi is issued 38 ordinary letters, 6 registered articles and one e-Money Order for Rs 5,000 at the Guntur HPO counter. The Head Postman enters every registered number into Ravi's Postman's Book and both initial the entries. Ravi notices one parcel with a torn corner — he reports it immediately, and it is re-wrapped and sealed with an official seal before issue, so the damage cannot be blamed on him later. At house number 14, the addressee is illiterate, so his neighbour signs as witness (Rule 97). At house 21, Rs 42 postage is due on a parcel — Ravi collects the money and pastes the postage stamp before delivery (Rule 95). At the last house, the e-Money Order is paid after verifying the payee's identity card. Back at the office, the Head Postman tallies the book, the cash and the receipts. Every article accounted for.",
+
+    visualWorkflow: [
+      "The Head Postman issues articles to the postman and enters each registered number in the Postman's Book",
+      "The postman examines articles for damage and reports defects before leaving the office",
+      "He carries the prescribed forms, receipts book and intimations book for the round",
+      "Ordinary letters are delivered to the letter box or hand without charge",
+      "Registered and insured articles are delivered only against the addressee's signature on the receipt",
+      "Money due (postage, customs, e-Money Order) is realised before the article is released",
+      "Undelivered articles are returned the same day with reasons recorded in the Postman's Book",
+      "The Head Postman checks the book, cash remittance and receipts at the end of the round",
+    ],
+
+    detailedExplanation:
+      "The delivery round begins inside the office, not on the street. Rule 86 makes Head Postmen responsible for the proper distribution of work among postmen and for checking that each man leaves with his book correctly written up. Rule 87 requires every postman to possess a sound knowledge of postal business — the public asks questions at the doorstep, and a wrong answer from a uniformed postman is the Department's wrong answer. Rule 88 lists the forms a postman must carry, and Rule 89 defines the most important of them all: the Postman's Book, in which are entered all registered and insured articles, e-Money Orders and any ordinary articles requiring acknowledgement that are issued for delivery, together with the amounts to be collected on each.\n\nThree protective habits are written into the rules. First, damaged articles must be noticed and reported at the issue counter itself (Rule 91) — a torn parcel reported at the doorstep is the postman's problem, but one reported at issue is the office's problem. Second, addresses on articles handed to the postman are noted so that mis-delivery can be detected (Rule 90). Third, receipts are compulsory: Rule 92 requires receipts for articles issued for delivery, Rule 93 keeps a separate book of receipts for intimations and notices delivered, and Rule 96 demands the addressee's signature on the receipt and acknowledgement for every registered article.\n\nMoney is where the rules become strictest. PO Guide Part I Clause 48 forbids postmen to deliver any article on which money is due — postage, customs duty or any other charge — without receiving immediate payment, and forbids them to deliver any registered or insured letter or parcel without obtaining the signature of the addressee or his agent. A postman cannot be asked to call again to collect money, because he is also forbidden to deviate from his prescribed beat. Rule 95 (realisation of postage before delivery) and Rule 100 (payment of e-Money Orders) carry the same principle onto the electronic platform: verify identity, pay, take receipt, record.\n\nSpecial cases receive special care. Delivery to illiterate addressees (Rule 97) is made through a witness who signs. Insured articles addressed to minors (Rule 99) and money orders addressed to minors (Rule 102) are delivered only to the guardian or per local authorization. Payment to persons without hands or fingers follows the prescribed thumb-impression procedure (Rule 103).\n\nThe chapter ends with accountability. Rule 105 fixes responsibility for the correct delivery of articles and payment of e-Money Orders squarely on the postman concerned; Rule 106 requires losses to be reported immediately; Rule 107 orders undelivered articles to be returned the same day with reasons; and Rules 109 and 110 impose penalties for detaining articles and for neglect of duty. In the modern service, Rule 111 records the Postman Mobile Application, which delivers articles electronically and captures the addressee's image and GPS location — the same chain of proof, now digital.",
+
+    importantRules: [
+      {
+        ruleNumber: "PM Vol VI Part III, Rule 89",
+        ruleText:
+          "All registered and insured articles, e-Money Orders and ordinary articles on which acknowledgment is required, issued for delivery, are entered in the Postman's Book with the amounts to be recovered on each.",
+        plainExplanation:
+          "The Postman's Book is the postman's legal diary — what he took, what money he must collect, all in one place before he steps out.",
+        source: "Postal Manual Vol VI Part III, Rule 89 (pp. 46-48)",
+      },
+      {
+        ruleNumber: "PO Guide Part I, Clause 48",
+        ruleText:
+          "Postmen and other delivery agents are forbidden to deliver any article on which any sum of money is due to the Post Office without receiving immediate payment, or any registered or insured letter or parcel without obtaining the signature of the addressee or his agent; and they are forbidden to deviate from their prescribed beats.",
+        plainExplanation:
+          "Three prohibitions in one clause: no credit delivery, no signature-less registered delivery, no leaving the beat to collect money later.",
+        source: "Post Office Guide Part I, Clause 48",
+      },
+      {
+        ruleNumber: "PM Vol VI Part III, Rule 91",
+        ruleText:
+          "Damaged articles issued for delivery should be noticed by the postman and reported at once, before he leaves the office.",
+        plainExplanation:
+          "Report a torn parcel at the counter, not at the doorstep — timing decides whose responsibility the damage is.",
+        source: "Postal Manual Vol VI Part III, Rule 91 (p. 48)",
+      },
+      {
+        ruleNumber: "PM Vol VI Part III, Rule 97",
+        ruleText:
+          "Delivery to illiterate addressees is made in the presence of a witness who signs the receipt on the addressee's behalf.",
+        plainExplanation:
+          "If the addressee cannot sign, a known neighbour or witness signs — the proof of delivery never disappears.",
+        source: "Postal Manual Vol VI Part III, Rule 97 (p. 52)",
+      },
+      {
+        ruleNumber: "PM Vol VI Part III, Rule 105",
+        ruleText:
+          "The postman is responsible for the correct delivery of all articles and the correct payment of e-Money Orders entrusted to him.",
+        plainExplanation:
+          "Once the book is signed, the bundle is his responsibility — deliver rightly or answer for it.",
+        source: "Postal Manual Vol VI Part III, Rule 105 (pp. 56-57)",
+      },
+      {
+        ruleNumber: "PM Vol VI Part III, Rules 109-110",
+        ruleText:
+          "Penalties are prescribed for postmen detaining articles and for neglect of duty.",
+        plainExplanation:
+          "Keeping an article even briefly, or careless delivery, is a punishable service offence — not a friendly warning.",
+        source: "Postal Manual Vol VI Part III, Rules 109-110 (p. 58)",
+      },
+    ],
+
+    examFocus: [
+      "State exactly what is entered in the Postman's Book (Rule 89) — registered, insured, e-Money Orders, amounts to recover",
+      "Reproduce Clause 48's three prohibitions: no delivery without payment, no delivery without signature, no deviation from beat",
+      "Recall the receipt rules — Rule 92 (articles), Rule 93 (intimations and notices), Rule 96 (registered addressee signature)",
+      "Handle special cases: illiterate addressee (Rule 97), minors (Rules 99, 102), persons without hands (Rule 103)",
+      "Fix responsibility under Rule 105 and the penalties under Rules 109-110",
+      "Know Rule 111 — the Postman Mobile Application and electronic proof of delivery",
+    ],
+
+    pyqs: [
+      {
+        year: 2023,
+        examCode: "POSTMAN_MG",
+        question:
+          "Which document records all registered articles and e-Money Orders issued to a postman for delivery, together with amounts to be recovered?",
+        answer: "The Postman's Book",
+        explanation:
+          "Rule 89 of PM Vol VI Part III — the Postman's Book is the postman's working ledger for the round.",
+      },
+      {
+        year: 2022,
+        examCode: "MTS",
+        question:
+          "As per PO Guide Part I Clause 48, a postman is forbidden to deliver an article on which money is due:",
+        answer: "Without receiving immediate payment of the amount due",
+        explanation:
+          "Clause 48 requires immediate realisation; the postman also cannot deviate from his beat to collect money later.",
+      },
+      {
+        year: 2024,
+        examCode: "POSTMAN_MG",
+        question: "Delivery of a registered article to an illiterate addressee is made:",
+        answer: "In the presence of a witness who signs the receipt on his behalf",
+        explanation:
+          "Rule 97 of PM Vol VI Part III — the witness's signature substitutes for the addressee's, keeping the proof chain intact.",
+      },
+    ],
+
+    memoryTricks: [
+      "Postman's Book = 'Take-Money-Return' ledger: what you TAKE, what MONEY you collect, what you RETURN undelivered.",
+      "Clause 48 = 'Pay, Sign, Stay': pay before delivery, sign before registered delivery, stay on your beat.",
+      "Report damage 'at Issue, not at Doorstep' — one sentence that wins a two-mark question.",
+      "Rules 86-97 are the walk OUT of the office; Rules 105-110 are the walk BACK — issue and accountability.",
+      "Rule 111 is the phone in his pocket — the Postman Mobile Application digitises the same proof.",
+    ],
+
+    oneMinuteRevision:
+      "Head Postmen distribute work and check books (Rule 86); postmen must know postal business (Rule 87) and carry prescribed forms (Rule 88). The Postman's Book (Rule 89) lists every registered article, insured article and e-Money Order with amounts to recover. Damaged articles are reported at issue (Rule 91). Receipts: Rule 92 articles, Rule 93 intimations, Rule 96 registered addressee signature. Clause 48: no delivery without immediate payment, no registered delivery without signature, no deviation from beat. Illiterate addressee — witness signs (Rule 97); minors — guardian (Rules 99/102). Rule 105 fixes responsibility; Rules 109-110 penalise detaining articles and neglect. Rule 111: Postman Mobile Application for e-delivery.",
+  },
+
+  // ==========================================================================
+  // CHAPTER 27 — Letter Boxes, Beats & the Village Postman
+  // (PM Vol VI Part III Rules 116-118; PM Vol V Rules 54-57; PO Guide Part I)
+  // ==========================================================================
+  {
+    id: "ch-27-letterbox-beat-village-postman",
+    examCode: "POSTMAN_MG",
+    paper: "Paper II",
+    subject: "Postal Manual Vol VI Part III",
+    syllabusTopic: "Letter Boxes, Beat Arrangement, Late Letters & the Village Postman",
+    chapterNumber: 27,
+
+    beginnerExplanation:
+      "Before a single letter is delivered, three quieter jobs make delivery possible. Someone must empty the letter boxes — including the iron boxes bolted outside walls — on a fixed schedule (the letter-box attendant). Someone must arrange delivery beats so that every street falls into exactly one postman's round, with mail faced and sorted in the same direction for speed. And in villages, one man — the village postman or Gramin Dak Sevak — often combines the jobs of collector, deliverer, bank clerk and information desk. This chapter is about the plumbing of the postal system: letter boxes, beats, the last posting moments ('late letters'), mis-sent mail that must be returned to the correct stream, and the rural postman who is often the only government presence a village sees all day.",
+
+    whyThisTopicExists:
+      "The Post Office promises a collection schedule printed on every letter box. If boxes are cleared late, or if a beat overlaps a neighbour beat, the whole day's mail rhythm collapses — one postman waits for mail another postman has already delivered. So Volume VI Part III assigns letter-box clearance to named attendants on a timetable (Rules 116-118), and Volume V defines facing (Rule 54) and beats (Rule 55) so that sorting and delivery become assembly lines rather than scrambles. The village postman exists for a deeper reason: in a country where the nearest bank branch may be 30 kilometres away, the man who carries letters also carries pensions, DBT credits and savings deposits. His beat is not a route — it is the government's footprint.",
+
+    realPostalExample:
+      "At 5 p.m. in Narsaraopet, letter-box attendant Suresh unlocks the wall box outside the bus stand with the single key held by his office, tips the letters into a leather case, and locks the box again — his fourth clearance of the day at that box. Inside the office, the sorting assistant faces the day's mail: every envelope turned address-side-up, all pointing the same way, so the postmen can read 200 addresses a minute. Postman Krishna's beat covers the market street and exactly the houses on its left side; Postman Ibrahim's beat starts where Krishna's ends. A letter posted for Guntur has arrived in Narsaraopet by mistake — it is marked mis-sent and returned to the correct stream the same day (Rule 57). At the village of Kondiparru, the village postman arrives on his bicycle with letters, a portable savings kit and a pension disbursement list — 40 villagers wait, and for 12 of them he is also their ATM.",
+
+    visualWorkflow: [
+      "Letter-box attendants clear outside boxes on a fixed timetable and bring the contents to the office",
+      "The received mail is faced — every article turned address-side-up, aligned the same way",
+      "The faced mail is sorted beat-wise so each postman receives only his own area's articles",
+      "Beats are arranged to be compact, connected and non-overlapping, with natural start and end points",
+      "Late letters posted after the scheduled clearance are separately stamped and attached to the correct despatch",
+      "Mis-sent and mis-directed articles are re-labelled and returned to the correct stream the same day",
+      "The village postman carries delivery, collection, savings and pension work along his rural beat",
+    ],
+
+    detailedExplanation:
+      "A letter box is the Post Office's front door to the public, and the Department treats its clearance with the same seriousness as cash handling. Rule 116 of Postal Manual Volume VI Part III prescribes the duties of letter-box attendants: opening boxes at the prescribed hours, keeping the boxes and their surroundings clean, and seeing that no mail remains in a box after the last clearance. Rule 117 extends the duty to outside letter boxes — the stand-alone iron boxes fixed at street corners, markets and railway stations, which are cleared by attendants who must record each clearance. Rule 118 permits letter-box attendants to be employed to carry mails between the office and the boxes or between offices when required. Every box opens with one key pattern, held under strict custody, so that responsibility for any box's contents is never ambiguous.\n\nInside the office, the day's collection is prepared for delivery through two mechanical but critical operations defined in Volume V. Facing (Rule 54) means turning every article address-side-up with the addresses all lying in the same direction, so that a sorter can read hundreds of addresses without flipping a single envelope. The beat (Rule 55), for delivery agents, is the area within which a postman is required to perform delivery — beats are built to be compact, to follow natural street lines, and never to overlap, because an overlap means either double delivery or double confusion.\n\nTime pressure creates its own vocabulary. Late letters are those posted after the hour fixed for the closing of a despatch but before the actual despatch leaves; too late letters are those posted after the last opportunity for inclusion has passed. Rule 56-A requires late letters to be separately stamped and attached to the correct despatch, so a letter that misses the 6 p.m. bag may still catch the 6:15 van. Mis-sent and mis-directed articles (Rule 57) are articles that have reached the wrong office or carry a wrong or incomplete address; they must be re-labelled and returned to the correct stream the same day, because a mis-sent article lying in a tray overnight delays a customer by a full mail cycle.\n\nThe village postman closes the chapter. In rural India the postman — today very often the Gramin Dak Sevak — collects and delivers mail along a beat that may stretch across several hamlets, but he also performs agency work: accepting savings deposits and withdrawals, disbursing pensions and DBT payments, booking money orders, and distributing small savings forms. PO Guide Part I lists 'facilities provided by postmen in rural areas' as an explicit syllabus topic precisely because the village postman is a counter, a bank and a post office moving on two wheels. His honesty and his schedule are the Department's reputation in places where no other government officer ever appears.",
+
+    importantRules: [
+      {
+        ruleNumber: "PM Vol VI Part III, Rule 116",
+        ruleText:
+          "Letter-box attendants must open the boxes at the prescribed hours, keep the boxes and surroundings clean, and ensure no mail remains after the last clearance.",
+        plainExplanation:
+          "The box is cleared on a printed timetable — no 'maybe tomorrow' for public mail.",
+        source: "Postal Manual Vol VI Part III, Rule 116 (p. 60)",
+      },
+      {
+        ruleNumber: "PM Vol VI Part III, Rule 117",
+        ruleText:
+          "Outside letter boxes are cleared by letter-box attendants and a record of each clearance is maintained.",
+        plainExplanation:
+          "Street-corner boxes are not forgotten boxes — every clearance is written down.",
+        source: "Postal Manual Vol VI Part III, Rule 117 (pp. 60-61)",
+      },
+      {
+        ruleNumber: "PM Vol V, Rule 54",
+        ruleText:
+          "Face and facing: the operation of turning articles address-side-up with the addresses lying in the same direction.",
+        plainExplanation:
+          "Facing is the two-second-per-letter trick that lets a sorter read a whole tray at a glance.",
+        source: "Postal Manual Vol V, Chapter I, Rule 54",
+      },
+      {
+        ruleNumber: "PM Vol V, Rule 55",
+        ruleText:
+          "For postal overseers and delivery agents such as postmen and village postmen, the beat denotes the area within which they are required to perform delivery.",
+        plainExplanation:
+          "A postman's beat is his territory — compact, non-overlapping, and matched to one sorted bundle.",
+        source: "Postal Manual Vol V, Chapter I, Rule 55",
+      },
+      {
+        ruleNumber: "PM Vol V, Rule 57",
+        ruleText:
+          "Mis-sent and mis-directed articles must be re-labelled and returned to the correct stream of mail the same day.",
+        plainExplanation:
+          "Wrong-office mail is not stored, it is re-routed immediately — a day of delay is a customer lost.",
+        source: "Postal Manual Vol V, Chapter I, Rule 57",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Rural facilities",
+        ruleText:
+          "Postmen in rural areas provide facilities including collection and delivery of mail, acceptance of savings bank transactions, pension and DBT disbursement, and booking of money orders.",
+        plainExplanation:
+          "The village postman is a walking post office + bank branch — that is why his duties are a full syllabus topic.",
+        source: "Post Office Guide Part I — Facilities provided by postmen in rural areas",
+      },
+    ],
+
+    examFocus: [
+      "State the letter-box attendant's duties under Rule 116 and the record for outside boxes under Rule 117",
+      "Define facing (Rule 54) and explain why addresses are aligned the same direction",
+      "Define beat for a postman vs beat for an RMS section (Rule 55) — the classic distinction",
+      "Distinguish late letters from too late letters (Rule 56-A)",
+      "Explain the same-day disposal of mis-sent and mis-directed articles (Rule 57)",
+      "List the facilities provided by the village postman in rural areas (mail, savings, pensions, money orders)",
+    ],
+
+    pyqs: [
+      {
+        year: 2023,
+        examCode: "POSTMAN_MG",
+        question: "The operation of turning articles address-side-up with addresses in the same direction is called:",
+        answer: "Facing",
+        explanation:
+          "Rule 54 of Postal Manual Vol V defines facing — the preparation step that makes high-speed sorting possible.",
+      },
+      {
+        year: 2022,
+        examCode: "MTS",
+        question: "Mis-sent articles received in a post office must be:",
+        answer: "Re-labelled and returned to the correct stream of mail the same day",
+        explanation:
+          "Rule 57 of Postal Manual Vol V — same-day re-routing prevents a full mail-cycle delay for the customer.",
+      },
+      {
+        year: 2024,
+        examCode: "POSTMAN_MG",
+        question:
+          "Which of the following is a facility provided by postmen in rural areas?",
+        answer: "Acceptance of savings bank transactions along with mail delivery",
+        explanation:
+          "Rural postmen combine mail work with agency work — savings, pensions, DBT and money orders — as prescribed in the PO Guide syllabus topic on rural facilities.",
+      },
+    ],
+
+    memoryTricks: [
+      "Letter-box attendant = 'Clock-Key-Clean': clears on the clock, holds the key, keeps the box clean.",
+      "Facing = 'All faces one way' — like a class photo where everyone looks at the camera.",
+      "Late vs too late: 'Late still makes the train; too late waves from the platform.'",
+      "Mis-sent mail = 'Same-day U-turn' — never sleeps overnight in the wrong office.",
+      "Village postman = 'POST+': Post + Savings + Pension + Money order, all on two wheels.",
+    ],
+
+    oneMinuteRevision:
+      "Letter-box attendants clear boxes on a timetable (Rule 116), record outside-box clearances (Rule 117) and may carry mails (Rule 118). Facing turns all articles address-side-up in one direction (V5 Rule 54). A postman's beat is his delivery area; an RMS section's beat is a railway-line stretch (Rule 55). Late letters posted after closing are stamped and attached to the correct despatch (Rule 56-A); mis-sent articles are re-routed the same day (Rule 57). The village postman delivers mail plus savings, pension/DBT and money-order facilities — the government's footprint in rural India.",
+  },
 ];
 
 

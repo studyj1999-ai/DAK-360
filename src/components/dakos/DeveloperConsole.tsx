@@ -908,7 +908,7 @@ function APIConfigPanel() {
     { method: "POST", path: "/api/github-push", desc: "Push codebase to GitHub" },
     { method: "POST", path: "/api/admin/auth", desc: "Admin 2FA login (password + OTP)" },
     { method: "GET", path: "/api/admin/verify", desc: "Admin token verification" },
-    { method: "GET", path: "/api/v1/academy/*", desc: "Go backend — Academy study content" },
+    { method: "GET", path: "/api/v1/external/*", desc: "Go backend — pincode & geocode lookups" },
   ];
 
   return (
