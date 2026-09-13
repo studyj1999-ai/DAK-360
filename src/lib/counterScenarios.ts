@@ -401,6 +401,55 @@ export const knowledgeQuestions: CounterQuestion[] = [
       "iMO works from ₹1,000 to ₹50,000 at a flat fee (₹100 / ₹110 depending on the payout route) — instant, ID-based transfer.",
     examTip: "iMO = instant window ₹1,000–₹50,000, flat fee.",
   },
+  {
+    kind: "knowledge",
+    persona: "Shalini",
+    customerLine: "You people also give insurance now? So IPPB is which kind of bank exactly?",
+    prompt: "What kind of bank is India Post Payments Bank (IPPB)?",
+    options: ["Payments bank", "Commercial bank", "Cooperative bank", "Non-banking finance company"],
+    answerIndex: 0,
+    explain:
+      "IPPB is a 100% Government of India owned payments bank, launched in September 2018. It accepts savings deposits but cannot lend or issue credit cards — which is exactly why its insurance role is distribution, not underwriting.",
+    examTip: "Payments banks: deposits yes, loans never. IPPB est. 2018, fully GOI-owned.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Dinesh",
+    customerLine: "Then whose name comes on the health policy — IPPB's or someone else's?",
+    prompt: "IPPB distributes insurance in which capacity?",
+    options: ["Direct underwriter", "IRDAI-registered corporate agent", "Insurance broker", "Reinsurance company"],
+    answerIndex: 1,
+    explain:
+      "IPPB holds an IRDAI corporate-agent licence — its counters and app connect customers to partner insurers (Bajaj Allianz, Niva Bupa, Tata AIG and others) who issue the actual policies and settle claims.",
+    examTip: "Corporate agent = licensed distributor; the partner insurer issues the policy.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Asha",
+    customerLine: "The super top-up health plan is so cheap — what is the catch?",
+    prompt: "When does a super top-up health plan start paying?",
+    options: [
+      "From the very first rupee of every bill",
+      "Only after the deductible threshold is crossed in a policy year",
+      "Only for accident-related treatment",
+      "From the second year of the policy",
+    ],
+    answerIndex: 1,
+    explain:
+      "A super top-up wakes up only after the deductible is crossed — e.g. ₹15 lakh of cover above a ₹5 lakh threshold means the first ₹5 lakh comes from your base plan or pocket. That is why each rupee of booster cover costs less.",
+    examTip: "Super top-up = cover after deductible; pair it with a smaller base plan.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Mangesh",
+    customerLine: "My brother says ₹436 a year gives life cover through the post office — true?",
+    prompt: "What does PMJJBY provide for its yearly premium?",
+    options: ["₹1 lakh health cover", "₹2 lakh life cover", "₹5 lakh accident cover", "₹10 lakh disability cover"],
+    answerIndex: 1,
+    explain:
+      "PMJJBY — ₹436 a year for a ₹2 lakh life cover (entry age 18–50). Its sibling PMSBY costs ₹20 a year for ₹2 lakh accident cover (₹1 lakh for partial disability). Both are enrolled through the IPPB network.",
+    examTip: "PMJJBY ₹436 → ₹2 L life; PMSBY ₹20 → ₹2 L accident. Learn them as a pair.",
+  },
 ];
 
 /* ============================================================================

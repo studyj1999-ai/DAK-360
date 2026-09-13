@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-        Globe, Search, MapPin, Package, Calculator, Store,
+        Globe, Search, MapPin, Package, Calculator, Store, HeartPulse,
   HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2, CheckCircle2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -11,14 +11,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import CounterTrainer from "./CounterTrainer";
+import HealthCoverGuide from "./HealthCoverGuide";
 
-type CitizenFeature = "home" | "counter" | "track" | "find" | "services" | "complaints" | "faq";
+type CitizenFeature = "home" | "counter" | "health" | "track" | "find" | "services" | "complaints" | "faq";
 
 interface Props { onNavigate?: (s: any) => void; onOpenBooking?: () => void; }
 
 /* Small cards — compact tiles for the six citizen services. Booking rates
  * deep-links straight into the Business rate finder instead of a stub page. */
 const FEATURES = [
+  { id: "health" as CitizenFeature, label: "Health Cover", desc: "IPPB route to insurance — full guide", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
   { id: "track" as CitizenFeature, label: "Track Article", desc: "Speed Post, registered, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
   { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search by PIN or name + map", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
   { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
@@ -33,6 +35,15 @@ const COUNTER_META = {
   desc: "Serve simulated customers at the counter",
   icon: Store,
   gradient: "from-red-500 to-orange-500",
+};
+
+/* Health Cover — first tile in the grid, also needs a header icon. */
+const HEALTH_META = {
+  id: "health" as CitizenFeature,
+  label: "Health Cover",
+  desc: "IPPB route to insurance — full guide",
+  icon: HeartPulse,
+  gradient: "from-rose-500 to-emerald-500",
 };
 
 export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
@@ -120,7 +131,7 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
     );
   }
 
-  const currentFeature = FEATURES.find(f => f.id === feature) ?? COUNTER_META;
+  const currentFeature = FEATURES.find(f => f.id === feature) ?? (feature === "counter" ? COUNTER_META : HEALTH_META);
   const Icon = currentFeature?.icon;
 
   return (
@@ -141,6 +152,7 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "counter" && <CounterTrainer />}
+          {feature === "health" && <HealthCoverGuide />}
           {feature === "track" && <TrackArticle />}
                   {feature === "find" && <PostOfficeLookup />}
           {feature === "services" && <ServiceGuide />}
