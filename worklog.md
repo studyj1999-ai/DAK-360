@@ -310,3 +310,24 @@ Stage Summary:
   timeline, reference-table check) unfold under it.
 - The circular donut and the money-back numbers no longer overlap
   anything, on phone and desktop widths.
+
+---
+Task ID: 9
+Agent: Super Z (main agent)
+Task: Enable the GLM AI agent backend — add API-key support for dak360 (user request: "I want to add api key at backend for dak360, ai agent of glm, how can i add")
+
+Work Log:
+- Verified existing AI chain (api/study-assistant + lib/ai-fallback.ts): code was already wired for ZAI_API_KEY but used the legacy /api/paas/v1 endpoint, which replies HTTP 200 with an error body on bad keys (silent failure) and defaulted to the older glm-4.5 model.
+- Confirmed the current official endpoint via docs.z.ai: https://api.z.ai/api/paas/v4 (curl-verified both paths) and GLM-4.6 as current flagship.
+- ai-fallback.ts: DEFAULT_ZAI_BASE_URL v1 -> v4; DEFAULT_ZAI_MODEL glm-4.5 -> glm-4.6; added body-level error detection (data.error / success:false) so rejected keys fall through loudly; added exported getZaiDirectConfig() snapshot helper.
+- New GET /api/ai-status route: free config check (configured?, model, endpoint, masked key preview, guidance) + ?ping=true live 1-token key test with a 30s in-memory throttle so it cannot be abused to burn tokens. Smoke-tested locally: unconfigured + invalid-key paths both behave correctly.
+- DeveloperConsole ProviderHealthPanel: first row now shows real ZAI_API_KEY configuration; second row reads the study-assistant aiProvider field and reports which layer actually answered (zai / openrouter / none) instead of trusting HTTP 200; fallback-chain note and API endpoint list updated.
+- .env.example: corrected URL/model and added the 4-step "enable GLM on Vercel" instructions incl. verification URL.
+- README: new "Enable DAK AI (GLM API Key) — How To" section with step-by-step key creation, Vercel env var setup, redeploy note and verification link.
+- Added src/lib/ai-fallback.test.ts (4 tests): unconfigured report, no key leak, official v4 endpoint + glm-4.6 default, env overrides with slash trimming.
+- Gates: eslint clean; 144 tests pass (was 140); production build clean; /api/ai-status smoke-tested via next start.
+
+Stage Summary:
+- The GLM backend is now key-ready: the user only needs to create a key at https://z.ai/manage-apikey/apikey-list, add ZAI_API_KEY in Vercel -> Settings -> Environment Variables (all environments), redeploy, and verify at https://dak360.com/api/ai-status?ping=true.
+- Fixed a real bug that would have made any newly added key silently fail (legacy v1 endpoint + HTTP-200-with-error-body).
+- No secrets committed; key preview is masked; ping is throttled.

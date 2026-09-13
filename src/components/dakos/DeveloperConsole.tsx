@@ -792,7 +792,22 @@ function ProviderHealthPanel() {
     (async () => {
       const results: { name: string; status: string; desc: string; latency: string }[] = [];
 
-      // Check GLM-4
+      // Check GLM key configuration (no token cost)
+      try {
+        const start = Date.now();
+        const res = await fetch("/api/ai-status");
+        const data = await res.json().catch(() => null);
+        const latency = `${Date.now() - start}ms`;
+        if (data?.primary?.configured) {
+          results.push({ name: "GLM key (Z.ai)", status: "active", desc: `ZAI_API_KEY is set · model ${data.primary.model}`, latency });
+        } else {
+          results.push({ name: "GLM key (Z.ai)", status: "error", desc: "ZAI_API_KEY missing — Vercel → Settings → Environment Variables → add it, then redeploy", latency });
+        }
+      } catch {
+        results.push({ name: "GLM key (Z.ai)", status: "error", desc: "Could not read /api/ai-status", latency: "timeout" });
+      }
+
+      // Check which AI layer actually answers a live query
       try {
         const start = Date.now();
         const res = await fetch("/api/study-assistant", {
@@ -801,9 +816,19 @@ function ProviderHealthPanel() {
           body: JSON.stringify({ message: "hi", role: "ASPIRANT" }),
         });
         const latency = `${Date.now() - start}ms`;
-        results.push({ name: "GLM-4 (z-ai-web-dev-sdk)", status: res.ok ? "active" : "error", desc: "Primary AI provider", latency });
+        const data = await res.json().catch(() => null);
+        const provider = data?.aiProvider;
+        if (provider === "zai") {
+          results.push({ name: "DAK AI live reply", status: "active", desc: "Answered by GLM (Z.ai key) — primary layer working", latency });
+        } else if (provider === "openrouter") {
+          results.push({ name: "DAK AI live reply", status: "external", desc: "Answered by OpenRouter backup — GLM key missing or rejected", latency });
+        } else if (provider === "none") {
+          results.push({ name: "DAK AI live reply", status: "error", desc: "No AI layer answered — knowledge bank fallback only", latency });
+        } else {
+          results.push({ name: "DAK AI live reply", status: res.ok ? "active" : "error", desc: "AI chat endpoint", latency });
+        }
       } catch {
-        results.push({ name: "GLM-4 (z-ai-web-dev-sdk)", status: "error", desc: "Primary AI provider", latency: "timeout" });
+        results.push({ name: "DAK AI live reply", status: "error", desc: "AI chat endpoint unreachable", latency: "timeout" });
       }
 
       // Check Knowledge Layer
@@ -889,7 +914,7 @@ function ProviderHealthPanel() {
         ))}
       </div>
       <div className="mt-3 p-2 rounded-md bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900 text-[10px] text-muted-foreground">
-        <strong>DAK AI Fallback Chain:</strong> Knowledge Layer → GLM-4 → Internet Search (planned). Never returns "Provider Error" — always falls back.
+        <strong>DAK AI Fallback Chain:</strong> GLM (Z.ai API key) → OpenRouter → Knowledge Bank. Never returns "Provider Error" — always falls back. Add ZAI_API_KEY on Vercel to activate the GLM layer.
       </div>
     </Card>
   );
@@ -901,7 +926,8 @@ function ProviderHealthPanel() {
 
 function APIConfigPanel() {
   const endpoints = [
-    { method: "POST", path: "/api/study-assistant", desc: "DAK AI chat (GLM-4 + RAG)" },
+    { method: "GET", path: "/api/ai-status", desc: "AI provider key status (?ping=true tests the GLM key live)" },
+    { method: "POST", path: "/api/study-assistant", desc: "DAK AI chat (GLM + RAG)" },
     { method: "POST", path: "/api/advisory/recommend", desc: "Scheme recommendation AI explanation" },
     { method: "POST", path: "/api/knowledge/ingest", desc: "PDF ingestion + chunking + embeddings" },
     { method: "POST", path: "/api/knowledge/query", desc: "Knowledge layer semantic search" },

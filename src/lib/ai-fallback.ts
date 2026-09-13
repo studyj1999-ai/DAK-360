@@ -9,7 +9,7 @@
  *   Layer 3:  (caller-supplied) knowledge text    — no external AI needed
  *
  * On Vercel:
- *   - ZAI_API_KEY (env)  → Layer 1a fires, returns GLM-4 replies
+ *   - ZAI_API_KEY (env)  → Layer 1a fires, returns GLM replies
  *   - OPENROUTER_API_KEY (env) → Layer 2 is the configurable safety net
  *   - Both fail → Layer 3 (knowledge bank) answers
  *
@@ -18,6 +18,8 @@
  *
  * The SDK does NOT read env vars on its own (it only reads .z-ai-config),
  * which is why Layer 1a is a hand-rolled fetch against the Z.ai REST API.
+ *
+ * Get a GLM API key: https://z.ai → API console → API Keys.
  */
 
 import ZAI from "z-ai-web-dev-sdk";
@@ -40,14 +42,26 @@ const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL?.trim() || "openrouter/fre
 
 /**
  * Default Z.ai public API endpoint. Override with ZAI_BASE_URL env if you
- * are using a custom endpoint. The path must end with /v1 (per Z.ai docs).
+ * are using a custom endpoint. The path must end with /v4 (per Z.ai docs:
+ * https://docs.z.ai/guides/overview/quick-start).
  */
-const DEFAULT_ZAI_BASE_URL = "https://api.z.ai/api/paas/v1";
+const DEFAULT_ZAI_BASE_URL = "https://api.z.ai/api/paas/v4";
 
 /**
  * Default model for Z.ai chat completions. Override with ZAI_MODEL env.
+ * GLM-4.6 is the current flagship — 200K context, ~30% more token-efficient
+ * than GLM-4.5. Cheaper option: set ZAI_MODEL=glm-4.5-air.
  */
-const DEFAULT_ZAI_MODEL = "glm-4.5";
+const DEFAULT_ZAI_MODEL = "glm-4.6";
+
+/** Resolve the effective Z.ai REST config (never leaks the key itself). */
+export function getZaiDirectConfig() {
+  return {
+    configured: Boolean(process.env.ZAI_API_KEY),
+    baseUrl: (process.env.ZAI_BASE_URL || DEFAULT_ZAI_BASE_URL).replace(/\/+$/, ""),
+    model: process.env.ZAI_MODEL || DEFAULT_ZAI_MODEL,
+  };
+}
 
 /* ─────────────────────────────────────────────────────────────────────
  * Layer 1a — ZAI direct REST (works on Vercel with ZAI_API_KEY env)
@@ -95,6 +109,18 @@ export async function callZaiDirect(
     }
 
     const data = await res.json();
+
+    // Some legacy/gateway paths reply HTTP 200 with an error body — detect
+    // those so an invalid key fails loudly (in logs) and falls through the
+    // chain instead of silently returning an empty reply.
+    if (data?.error || (data?.success === false && data?.code)) {
+      console.log(
+        `[ai-fallback] ZAI direct error body (HTTP ${res.status}):`,
+        JSON.stringify(data).substring(0, 300)
+      );
+      return null;
+    }
+
     const reply = data?.choices?.[0]?.message?.content;
     return reply || null;
   } catch (e) {

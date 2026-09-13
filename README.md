@@ -239,6 +239,51 @@ Kubernetes is **not currently used** in the DAK 360 deployment. The current $0/m
 
 ---
 
+## Enable DAK AI (GLM API Key) — How To
+
+DAK AI (the chat assistant inside DAK 360) runs on the **GLM** model family from **Z.ai**. The backend code is already wired — you only need to add one environment variable. The key stays 100% on the server (Vercel), never in the browser, so it is safe.
+
+### Step 1 — Get your GLM API key (2 minutes)
+1. Open **https://z.ai** and sign up / log in.
+2. Go to the API console: **https://z.ai/manage-apikey/apikey-list**
+3. Click **Create API Key**, copy the key (it looks like `xxxxxxxx.xxxxxxxxxxxx`).
+
+### Step 2 — Add the key on Vercel (dak360.com)
+1. Vercel dashboard → your **DAK-360** project.
+2. **Settings → Environment Variables**.
+3. Add a new variable:
+   - **Name:** `ZAI_API_KEY`
+   - **Value:** your copied key
+   - **Environments:** tick all three (Production, Preview, Development).
+4. Optional extras (sensible defaults already built in, override only if needed):
+   - `ZAI_MODEL` — default `glm-4.6` (current flagship). Use `glm-4.5-air` for a cheaper/lighter option.
+   - `OPENROUTER_API_KEY` — free backup AI layer from https://openrouter.ai/keys
+
+### Step 3 — Redeploy (required!)
+Environment variables only apply **after** a redeploy:
+Vercel → **Deployments → latest → ⋯ menu → Redeploy**.
+
+### Step 4 — Verify the key is live
+Open this URL in any browser (phone is fine):
+
+```
+https://dak360.com/api/ai-status?ping=true
+```
+
+- `"ping": { "ok": true }` → your GLM key works. DAK AI now answers with GLM-4.6.
+- `"ping": { "ok": false }` → check the reason; usually the key was copied incompletely or the Z.ai account has zero balance.
+- `/api/ai-status` (without `?ping=true`) → free config check, no tokens spent.
+
+The app NEVER breaks without a key: the fallback chain is **GLM (Z.ai key) → OpenRouter → built-in knowledge bank**, so DAK AI always answers something.
+
+### Local development
+```bash
+cp .env.example .env.local   # then fill ZAI_API_KEY="your-key"
+npm run dev
+```
+
+---
+
 ## Quick Start
 
 ### Prerequisites
