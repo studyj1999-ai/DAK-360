@@ -3,15 +3,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-        Globe, Search, MapPin, Package, Calculator,
+        Globe, Search, MapPin, Package, Calculator, Store,
   HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2, CheckCircle2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import CounterTrainer from "./CounterTrainer";
 
-type CitizenFeature = "home" | "track" | "find" | "services" | "complaints" | "faq";
+type CitizenFeature = "home" | "counter" | "track" | "find" | "services" | "complaints" | "faq";
 
 interface Props { onNavigate?: (s: any) => void; onOpenBooking?: () => void; }
 
@@ -24,6 +25,15 @@ const FEATURES = [
   { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
   { id: "complaints" as CitizenFeature, label: "Grievance", desc: "CPGRAMS escalation route", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
 ];
+
+/* Virtual Counter — not a grid tile: the flagship trainer gets a hero row. */
+const COUNTER_META = {
+  id: "counter" as CitizenFeature,
+  label: "Virtual Counter",
+  desc: "Serve simulated customers at the counter",
+  icon: Store,
+  gradient: "from-red-500 to-orange-500",
+};
 
 export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
   const [feature, setFeature] = useState<CitizenFeature>("home");
@@ -40,6 +50,22 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
             <p className="text-[11px] text-muted-foreground">Small cards — one tap each</p>
           </div>
         </div>
+
+        {/* Virtual Counter — the flagship: role-play trainer the official app cannot offer */}
+        <button onClick={() => setFeature("counter")}
+          className="dak-lift group w-full flex items-center gap-3 p-3 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent hover:border-primary/50 transition-all text-left">
+          <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center flex-shrink-0 shadow-md dak-glow">
+            <Store className="h-5 w-5 text-white" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="font-bold text-sm">Virtual Counter</span>
+              <Badge variant="outline" className="text-[8px] py-0 border-primary/40 text-primary">Trainer</Badge>
+            </div>
+            <div className="mt-0.5 text-[11px] text-muted-foreground line-clamp-2">Serve simulated customers — service choice, tariff quote, procedure. Graded on the verified tariff engine.</div>
+          </div>
+          <ChevronRight className="h-4 w-4 text-primary group-hover:translate-x-0.5 transition-all" />
+        </button>
 
         {/* Small cards grid — every service visible at once */}
         <div className="dak-stagger grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -94,7 +120,7 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
     );
   }
 
-  const currentFeature = FEATURES.find(f => f.id === feature);
+  const currentFeature = FEATURES.find(f => f.id === feature) ?? COUNTER_META;
   const Icon = currentFeature?.icon;
 
   return (
@@ -114,6 +140,7 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
 
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
+          {feature === "counter" && <CounterTrainer />}
           {feature === "track" && <TrackArticle />}
                   {feature === "find" && <PostOfficeLookup />}
           {feature === "services" && <ServiceGuide />}
