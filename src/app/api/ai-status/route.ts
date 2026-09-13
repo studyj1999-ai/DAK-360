@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getZaiDirectConfig, callZaiDirect } from "@/lib/ai-fallback";
+import { getZaiDirectConfig, callZaiDirect, getLastZaiDiagnostic } from "@/lib/ai-fallback";
 
 /**
  * GET /api/ai-status
@@ -7,8 +7,10 @@ import { getZaiDirectConfig, callZaiDirect } from "@/lib/ai-fallback";
  *
  * GET /api/ai-status?ping=true
  *   Runs a live 1-token GLM call to verify the ZAI_API_KEY actually works.
- *   Throttled to one ping per 30 seconds per server instance so it cannot
- *   be abused to burn tokens.
+ *   The call auto-detects the right Z.ai endpoint for the key (Open Platform
+ *   vs GLM Coding Plan) and returns per-attempt diagnostics, so a failure
+ *   shows the exact Z.ai error (expired key / zero balance / wrong product).
+ *   Throttled to one ping per 30 seconds per server instance.
  */
 
 export const runtime = "nodejs";
@@ -73,9 +75,28 @@ export async function GET(req: NextRequest) {
   const start = Date.now();
   const reply = await callZaiDirect(
     [{ role: "user", content: "Reply with exactly one word: ok" }],
-    { max_tokens: 8, temperature: 0 }
+    { max_tokens: 8, temperature: 0, force: true }
   );
   const latencyMs = Date.now() - start;
+  const diag = getLastZaiDiagnostic();
+
+  const attempts = (diag?.tried || []).map((t) => ({
+    endpoint: t.baseUrl.replace("https://api.z.ai/api", ""),
+    model: t.model,
+    httpStatus: t.httpStatus,
+    error: t.error,
+  }));
+
+  let reason: string;
+  if (reply) {
+    reason = `Success — ${diag?.usedModel} via ${diag?.usedBaseUrl?.replace("https://api.z.ai/api", "")} replied in ${latencyMs}ms. Your GLM key works.`;
+  } else if (attempts.some((a) => /balance|recharge|insufficient|arrear/i.test(a.error))) {
+    reason = "The key is valid but the Z.ai account has no balance. Top up at https://z.ai (or subscribe to a plan), then ping again.";
+  } else if (attempts.length > 0) {
+    reason = "All attempts failed — see attempts[] below for the exact Z.ai error on each endpoint. Usually an expired/incorrect key.";
+  } else {
+    reason = "Key was not tested (throttled or not configured).";
+  }
 
   return NextResponse.json({
     ...status,
@@ -83,10 +104,11 @@ export async function GET(req: NextRequest) {
       attempted: true,
       ok: Boolean(reply),
       latencyMs,
+      usedEndpoint: diag?.usedBaseUrl ? diag.usedBaseUrl.replace("https://api.z.ai/api", "") : null,
+      usedModel: diag?.usedModel || null,
+      attempts,
       sample: reply ? reply.substring(0, 40) : null,
-      reason: reply
-        ? `Success — ${zai.model} replied in ${latencyMs}ms. Your GLM key works.`
-        : "Key was rejected or the call failed. Check the server logs for [ai-fallback] lines — usually an expired/incorrect key or zero account balance.",
+      reason,
     },
   });
 }

@@ -41,11 +41,17 @@ export type ChatResult = {
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL?.trim() || "openrouter/free";
 
 /**
- * Default Z.ai public API endpoint. Override with ZAI_BASE_URL env if you
- * are using a custom endpoint. The path must end with /v4 (per Z.ai docs:
- * https://docs.z.ai/guides/overview/quick-start).
+ * Default Z.ai public API endpoint (Open Platform / PAAS keys). Override
+ * with ZAI_BASE_URL env. Per Z.ai docs: https://docs.z.ai/guides/overview/quick-start
  */
 const DEFAULT_ZAI_BASE_URL = "https://api.z.ai/api/paas/v4";
+
+/**
+ * Alternate Z.ai endpoint for GLM Coding Plan subscription keys. Both
+ * products use OpenAI-compatible request/response shapes, but a key only
+ * authenticates on ITS OWN endpoint — so we auto-detect (see callZaiDirect).
+ */
+const ZAI_CODING_BASE_URL = "https://api.z.ai/api/coding/paas/v4";
 
 /**
  * Default model for Z.ai chat completions. Override with ZAI_MODEL env.
@@ -53,6 +59,12 @@ const DEFAULT_ZAI_BASE_URL = "https://api.z.ai/api/paas/v4";
  * than GLM-4.5. Cheaper option: set ZAI_MODEL=glm-4.5-air.
  */
 const DEFAULT_ZAI_MODEL = "glm-4.6";
+
+/**
+ * If the configured model is not available on the account, these alternates
+ * are tried (in order) on the same endpoint until one works.
+ */
+const ZAI_MODEL_FALLBACKS = ["glm-4.6", "glm-4.5", "glm-4.5-air", "glm-4-flash"];
 
 /** Resolve the effective Z.ai REST config (never leaks the key itself). */
 export function getZaiDirectConfig() {
@@ -67,23 +79,149 @@ export function getZaiDirectConfig() {
  * Layer 1a — ZAI direct REST (works on Vercel with ZAI_API_KEY env)
  * ───────────────────────────────────────────────────────────────────── */
 
+export type ZaiAttemptLog = {
+  baseUrl: string;
+  model: string;
+  httpStatus: number | string;
+  error: string;
+};
+
+export type ZaiDiagnostic = {
+  ok: boolean;
+  usedBaseUrl?: string;
+  usedModel?: string;
+  tried: ZaiAttemptLog[];
+};
+
+/** Route (endpoint + model) that worked on this serverless instance. */
+let cachedZaiRoute: { baseUrl: string; model: string } | null = null;
+
+/**
+ * When every attempt fails (bad key / zero balance), stop retrying on this
+ * instance for a while so live chat stays fast and falls through to the
+ * backup layers immediately. /api/ai-status?ping=true bypasses this with
+ * opts.force to allow an immediate re-test after the user fixes the key.
+ */
+const ZAI_NEGATIVE_CACHE_MS = 5 * 60_000;
+let zaiFailedUntil = 0;
+
+/** Diagnostics from the most recent callZaiDirect (for /api/ai-status). */
+let lastZaiDiagnostic: ZaiDiagnostic | null = null;
+
+export function getLastZaiDiagnostic(): ZaiDiagnostic | null {
+  return lastZaiDiagnostic;
+}
+
 /**
  * Call Z.ai chat completions directly via REST, using ZAI_API_KEY env var.
  * This bypasses the SDK (which only reads .z-ai-config files and would
  * therefore fail on Vercel serverless where the filesystem is read-only).
  *
- * Returns reply text, or null if env var is missing or call fails.
+ * Z.ai issues keys for two different products on two different base URLs
+ * (Open Platform PAAS vs GLM Coding Plan). A key only works on its own
+ * endpoint, so this function auto-detects the right one on the first call:
+ *
+ *   1. cached route from an earlier successful call (fast path)
+ *   2. configured endpoint + configured model
+ *   3. on AUTH error  → same model on the other Z.ai endpoint
+ *   4. on MODEL error → alternate models on the same endpoint
+ *   5. on thinking-param rejection → same route without the param
+ *
+ * The winning route is cached per instance, so steady-state calls make
+ * exactly ONE request. Every attempt (success or failure) is recorded in
+ * getLastZaiDiagnostic() for the /api/ai-status debugging view.
+ *
+ * Returns reply text, or null if env var is missing or all attempts fail.
  */
 export async function callZaiDirect(
   messages: ChatMessage[],
-  opts: { temperature?: number; max_tokens?: number } = {}
+  opts: { temperature?: number; max_tokens?: number; force?: boolean } = {}
 ): Promise<string | null> {
   const apiKey = process.env.ZAI_API_KEY;
   if (!apiKey) return null;
+  if (!opts.force && Date.now() < zaiFailedUntil) return null;
 
-  const baseUrl = (process.env.ZAI_BASE_URL || DEFAULT_ZAI_BASE_URL).replace(/\/+$/, "");
-  const model = process.env.ZAI_MODEL || DEFAULT_ZAI_MODEL;
-  const url = `${baseUrl}/chat/completions`;
+  const diag: ZaiDiagnostic = { ok: false, tried: [] };
+  lastZaiDiagnostic = diag;
+
+  const primaryBase = (process.env.ZAI_BASE_URL || DEFAULT_ZAI_BASE_URL).replace(/\/+$/, "");
+  const primaryModel = process.env.ZAI_MODEL || DEFAULT_ZAI_MODEL;
+
+  type Attempt = { baseUrl: string; model: string; sendThinking: boolean };
+  const queue: Attempt[] = [];
+  const enqueue = (a: Attempt) => {
+    if (!queue.some((q) => q.baseUrl === a.baseUrl && q.model === a.model && q.sendThinking === a.sendThinking)) {
+      queue.push(a);
+    }
+  };
+
+  if (cachedZaiRoute) {
+    enqueue({ baseUrl: cachedZaiRoute.baseUrl, model: cachedZaiRoute.model, sendThinking: true });
+  }
+  enqueue({ baseUrl: primaryBase, model: primaryModel, sendThinking: true });
+
+  for (const attempt of queue) {
+    const reply = await zaiChatRequest(attempt, messages, opts, apiKey, diag);
+    if (reply !== null) {
+      cachedZaiRoute = { baseUrl: attempt.baseUrl, model: attempt.model };
+      zaiFailedUntil = 0;
+      diag.ok = true;
+      diag.usedBaseUrl = attempt.baseUrl;
+      diag.usedModel = attempt.model;
+      return reply;
+    }
+
+    const last = diag.tried[diag.tried.length - 1];
+    if (!last) continue;
+    const errText = last.error.toLowerCase();
+
+    const isAuthError =
+      last.httpStatus === 401 ||
+      /token|api[ _-]?key|unauthori[sz]ed|invalid key|authentication/.test(errText);
+    const isModelError =
+      /model.*(not|unavailable|invalid|unsupported|deprecat)|(?:no such|does not exist|not found).*model|model not found/.test(errText);
+    const isThinkingError = /thinking/.test(errText) && !isAuthError && !isModelError;
+
+    if (isAuthError && !isModelError) {
+      // This key belongs to the other Z.ai product — switch endpoint, keep model
+      const altBase = primaryBase === ZAI_CODING_BASE_URL ? DEFAULT_ZAI_BASE_URL : ZAI_CODING_BASE_URL;
+      enqueue({ baseUrl: altBase, model: attempt.model, sendThinking: true });
+    } else if (isModelError && !isAuthError) {
+      // Account does not offer this model — try alternates on the same endpoint
+      for (const altModel of ZAI_MODEL_FALLBACKS) {
+        if (altModel !== attempt.model) enqueue({ baseUrl: attempt.baseUrl, model: altModel, sendThinking: true });
+      }
+    } else if (isThinkingError) {
+      // Some endpoints reject the thinking param — retry without it
+      enqueue({ baseUrl: attempt.baseUrl, model: attempt.model, sendThinking: false });
+    }
+  }
+
+  console.log(
+    `[ai-fallback] ZAI direct failed after ${diag.tried.length} attempt(s):`,
+    JSON.stringify(diag.tried).substring(0, 500)
+  );
+  zaiFailedUntil = Date.now() + ZAI_NEGATIVE_CACHE_MS;
+  return null;
+}
+
+/** Single REST request against one Z.ai endpoint/model. Never throws. */
+async function zaiChatRequest(
+  attempt: { baseUrl: string; model: string; sendThinking: boolean },
+  messages: ChatMessage[],
+  opts: { temperature?: number; max_tokens?: number },
+  apiKey: string,
+  diag: ZaiDiagnostic
+): Promise<string | null> {
+  const url = `${attempt.baseUrl}/chat/completions`;
+
+  const body: Record<string, unknown> = {
+    model: attempt.model,
+    messages,
+    temperature: opts.temperature ?? 0.4,
+    max_tokens: opts.max_tokens ?? 1200,
+  };
+  if (attempt.sendThinking) body.thinking = { type: "disabled" };
 
   try {
     const res = await fetch(url, {
@@ -93,38 +231,55 @@ export async function callZaiDirect(
         "Content-Type": "application/json",
         "X-Z-AI-From": "Z",
       },
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: opts.temperature ?? 0.4,
-        max_tokens: opts.max_tokens ?? 1200,
-        thinking: { type: "disabled" },
-      }),
+      body: JSON.stringify(body),
     });
 
-    if (!res.ok) {
-      const errText = await res.text().catch(() => "");
-      console.log(`[ai-fallback] ZAI direct HTTP ${res.status}: ${errText.substring(0, 300)}`);
+    const raw = await res.text();
+    let data: Record<string, unknown> | null = null;
+    try {
+      data = JSON.parse(raw) as Record<string, unknown>;
+    } catch {
+      // non-JSON response (HTML error page etc.)
+    }
+
+    const errorObj = data?.error;
+    const errMsg = errorObj
+      ? typeof errorObj === "string"
+        ? errorObj
+        : `${String((errorObj as Record<string, unknown>).code ?? "")} ${String((errorObj as Record<string, unknown>).message ?? "")}`.trim()
+      : typeof data?.msg === "string"
+        ? (data.msg as string)
+        : "";
+
+    if (!res.ok || !data || data.error || data.success === false) {
+      diag.tried.push({
+        baseUrl: attempt.baseUrl,
+        model: attempt.model,
+        httpStatus: res.status,
+        error: (errMsg || raw || "empty response").substring(0, 200),
+      });
       return null;
     }
 
-    const data = await res.json();
-
-    // Some legacy/gateway paths reply HTTP 200 with an error body — detect
-    // those so an invalid key fails loudly (in logs) and falls through the
-    // chain instead of silently returning an empty reply.
-    if (data?.error || (data?.success === false && data?.code)) {
-      console.log(
-        `[ai-fallback] ZAI direct error body (HTTP ${res.status}):`,
-        JSON.stringify(data).substring(0, 300)
-      );
+    const choices = data.choices as Array<{ message?: { content?: string } }> | undefined;
+    const reply = choices?.[0]?.message?.content;
+    if (!reply) {
+      diag.tried.push({
+        baseUrl: attempt.baseUrl,
+        model: attempt.model,
+        httpStatus: res.status,
+        error: "response contained no message content",
+      });
       return null;
     }
-
-    const reply = data?.choices?.[0]?.message?.content;
-    return reply || null;
+    return reply;
   } catch (e) {
-    console.log("[ai-fallback] ZAI direct call failed:", e instanceof Error ? e.message : "unknown");
+    diag.tried.push({
+      baseUrl: attempt.baseUrl,
+      model: attempt.model,
+      httpStatus: "network",
+      error: (e instanceof Error ? e.message : "unknown network error").substring(0, 200),
+    });
     return null;
   }
 }

@@ -331,3 +331,22 @@ Stage Summary:
 - The GLM backend is now key-ready: the user only needs to create a key at https://z.ai/manage-apikey/apikey-list, add ZAI_API_KEY in Vercel -> Settings -> Environment Variables (all environments), redeploy, and verify at https://dak360.com/api/ai-status?ping=true.
 - Fixed a real bug that would have made any newly added key silently fail (legacy v1 endpoint + HTTP-200-with-error-body).
 - No secrets committed; key preview is masked; ping is throttled.
+
+---
+Task ID: 10
+Agent: Super Z (main agent)
+Task: User added the GLM API key on Vercel; integrate it with DAK 360 AI chat and make it work.
+
+Work Log:
+- Verified live deployment: ZAI_API_KEY IS configured (key preview 28288c...ThOX) but the live ping failed on the standard endpoint — the key format indicates a GLM Coding Plan key, which only authenticates on Z.ai's coding endpoint, not the standard PAAS endpoint.
+- Verified both Z.ai endpoints exist and are OpenAI-compatible (curl): /api/paas/v4 and /api/coding/paas/v4.
+- Rewrote Layer 1a (callZaiDirect) with endpoint/model auto-detection: tries cached route -> configured route -> on AUTH error switches to the other Z.ai product endpoint -> on MODEL error tries glm-4.6/glm-4.5/glm-4.5-air/glm-4-flash alternates -> on thinking-param rejection retries without it. Winning route cached per serverless instance so steady-state calls make exactly one request.
+- Added negative cache (5 min back-off) so a broken key never slows live chat; /api/ai-status?ping=true bypasses it with opts.force for immediate re-testing.
+- Added full per-attempt diagnostics (ZaiAttemptLog: endpoint, model, HTTP status, error text — no secrets) exposed via getLastZaiDiagnostic() and surfaced in /api/ai-status ping responses, including a specific "no balance" reason when Z.ai reports insufficient funds.
+- DakAssistant chat UI now shows an engine chip under each reply: "GLM engine" (emerald) when aiProvider=zai, "Backup engine" for openrouter, "Offline knowledge mode" for knowledge-bank fallback — making the integration visible in the product.
+- Tests: +5 (both endpoints known, auth/model switching + route caching, diagnostics + force bypass, ping surfaces real errors, chat engine chips). 149 tests pass (was 144).
+- Gates: eslint clean, build clean, local smoke test with fake key confirmed both endpoints are tried and reported.
+
+Stage Summary:
+- The GLM key integration is now product-aware and self-diagnosing. After this deploys, /api/ai-status?ping=true on dak-360.vercel.app will show exactly which endpoint+model the user's key works on (or the precise Z.ai error if it does not).
+- Expected outcome: the coding-plan key authenticates on /coding/paas/v4, the route gets cached, and DAK AI chat answers with GLM showing the "GLM engine" chip.
