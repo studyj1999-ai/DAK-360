@@ -381,6 +381,161 @@ export function quoteBooking(input: BookingQuoteInput): BookingQuote | null {
   return null;
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+ * Money transfer & volumetric weight — counter-verified companions
+ *
+ * eMO: India Post Money Remittance pages — ₹1 per ₹20 or part thereof,
+ * single eMO capped at ₹5,000. iMO: ₹1,000–₹50,000 at ₹100 / ₹110 flat.
+ * Volumetric weight: L × B × H (cm) ÷ 6000 for cuboids, and for
+ * cylindrical rolls π × (diameter ÷ 2)² × height (cm) ÷ 6000 — the
+ * higher of gross vs volumetric weight sets the billed weight.
+ * ───────────────────────────────────────────────────────────────────── */
+
+export const EMO_PER_20_COMMISSION = 1;   // ₹ per ₹20 or part thereof
+export const EMO_MAX_AMOUNT = 5000;       // single eMO ceiling
+export const IMO_MIN_AMOUNT = 1000;
+export const IMO_MAX_AMOUNT = 50000;
+
+const MONEY_REMITTANCE_URL = "https://www.indiapost.gov.in/money-remittance";
+
+export interface EMOQuote {
+  valid: boolean;
+  amount: number;
+  units: number;               // ₹20 units (rounded up)
+  commission: number;          // ₹1 × units
+  total: number;               // amount + commission
+  methodNote: string;
+  referenceUrl: string;
+  effectiveNote: string;
+  warnings: string[];
+}
+
+/* eMO — Electronic Money Order commission engine */
+export function quoteEMO(amount: number): EMOQuote {
+  const rounded = Math.round(amount);
+  const base = {
+    referenceUrl: MONEY_REMITTANCE_URL,
+    effectiveNote: "Money Remittance service pages, reviewed 13 September 2026.",
+  };
+  if (!Number.isFinite(rounded) || rounded <= 0) {
+    return {
+      valid: false, amount: rounded, units: 0, commission: 0, total: 0,
+      methodNote: "Enter the amount to send — the commission appears here.",
+      ...base, warnings: [],
+    };
+  }
+  if (rounded > EMO_MAX_AMOUNT) {
+    return {
+      valid: false, amount: rounded, units: 0, commission: 0, total: 0,
+      methodNote: `A single eMO is capped at ₹${EMO_MAX_AMOUNT.toLocaleString("en-IN")}.`,
+      ...base,
+      warnings: [
+        `Split amounts above ₹${EMO_MAX_AMOUNT.toLocaleString("en-IN")} across multiple eMOs, or use iMO (₹${IMO_MIN_AMOUNT.toLocaleString("en-IN")}–₹${IMO_MAX_AMOUNT.toLocaleString("en-IN")} at ₹100 / ₹110 flat).`,
+      ],
+    };
+  }
+  const units = Math.ceil(rounded / 20);
+  const commission = units * EMO_PER_20_COMMISSION;
+  return {
+    valid: true,
+    amount: rounded,
+    units,
+    commission,
+    total: rounded + commission,
+    methodNote: `eMO commission — ₹${EMO_PER_20_COMMISSION} for every ₹20 or part thereof (${units} unit${units === 1 ? "" : "s"}).`,
+    ...base,
+    warnings: [],
+  };
+}
+
+/* ── Volumetric weight — the billable weight for parcel bookings ── */
+
+export const VOLUMETRIC_DIVISOR = 6000;   // cm³ per kg — India Post standard
+export const PARCEL_MAX_DIMENSION_CM = 100; // standard article cap guidance
+
+export type ParcelShape = "box" | "roll";
+
+export interface VolumetricInput {
+  shape: ParcelShape;
+  /** box: length, breadth, height in cm */
+  lengthCm?: number;
+  breadthCm?: number;
+  heightCm?: number;
+  /** roll: outer diameter in cm (optional convenience — height doubles as the roll length) */
+  diameterCm?: number;
+}
+
+export interface VolumetricResult {
+  volumetricKg: number | null;
+  formulaNote: string;
+  warnings: string[];
+}
+
+/* L × B × H ÷ 6000 for boxes; π × (D/2)² × H ÷ 6000 for cylindrical rolls */
+export function volumetricWeightKg(input: VolumetricInput): VolumetricResult {
+  const positive = (n: number | undefined) => (typeof n === "number" && Number.isFinite(n) && n > 0);
+  const warnings: string[] = [];
+
+  if (input.shape === "box") {
+    if (!positive(input.lengthCm) || !positive(input.breadthCm) || !positive(input.heightCm)) {
+      return { volumetricKg: null, formulaNote: "Enter length, breadth and height in centimetres.", warnings };
+    }
+    const l = input.lengthCm!;
+    const b = input.breadthCm!;
+    const h = input.heightCm!;
+    const vol = (l * b * h) / VOLUMETRIC_DIVISOR;
+    const note = `${l} × ${b} × ${h} cm ÷ ${VOLUMETRIC_DIVISOR} = ${vol.toFixed(2)} kg`;
+    if (Math.max(l, b, h) > PARCEL_MAX_DIMENSION_CM) {
+      warnings.push(`Any side above ${PARCEL_MAX_DIMENSION_CM} cm may need prior booking-counter confirmation — oversized articles are accepted at the counter's discretion.`);
+    }
+    return { volumetricKg: Math.round(vol * 100) / 100, formulaNote: note, warnings };
+  }
+
+  if (!positive(input.diameterCm) || !positive(input.heightCm)) {
+    return { volumetricKg: null, formulaNote: "Enter the roll's outer diameter and length in centimetres.", warnings };
+  }
+  const d = input.diameterCm!;
+  const h = input.heightCm!;
+  const vol = (Math.PI * Math.pow(d / 2, 2) * h) / VOLUMETRIC_DIVISOR;
+  const note = `π × (${d} ÷ 2)² × ${h} cm ÷ ${VOLUMETRIC_DIVISOR} = ${vol.toFixed(2)} kg`;
+  if (Math.max(d, h) > PARCEL_MAX_DIMENSION_CM) {
+    warnings.push(`Rolls longer or wider than ${PARCEL_MAX_DIMENSION_CM} cm may need prior booking-counter confirmation.`);
+  }
+  return { volumetricKg: Math.round(vol * 100) / 100, formulaNote: note, warnings };
+}
+
+export interface BillableWeightResult {
+  billableGrams: number;
+  basis: "gross" | "volumetric" | "tie";
+  volumetricKg: number;
+  note: string;
+}
+
+/* The booked weight is the higher of gross and volumetric weight. */
+export function billableWeight(grossGrams: number, volumetricKg: number | null): BillableWeightResult | null {
+  if (!Number.isFinite(grossGrams) || grossGrams <= 0) return null;
+  if (volumetricKg === null || !Number.isFinite(volumetricKg)) {
+    return { billableGrams: Math.round(grossGrams), basis: "gross", volumetricKg: 0, note: "Billed on the gross weight you entered." };
+  }
+  const volGrams = volumetricKg * 1000;
+  if (volGrams <= grossGrams) {
+    return {
+      billableGrams: Math.round(grossGrams),
+      basis: volGrams === grossGrams ? "tie" : "gross",
+      volumetricKg,
+      note: volGrams === grossGrams
+        ? "Gross and volumetric weight are equal — billed at that weight."
+        : `Gross weight is higher (${(grossGrams / 1000).toFixed(2)} kg vs ${volumetricKg.toFixed(2)} kg volumetric) — billed on gross.`,
+    };
+  }
+  return {
+    billableGrams: Math.ceil(volGrams),
+    basis: "volumetric",
+    volumetricKg,
+    note: `Volumetric weight is higher (${volumetricKg.toFixed(2)} kg vs ${(grossGrams / 1000).toFixed(2)} kg gross) — billed on volumetric.`,
+  };
+}
+
 /* ── Service catalog for the UI ── */
 
 export interface BookingServiceMeta {

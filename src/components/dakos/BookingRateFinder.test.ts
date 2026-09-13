@@ -48,3 +48,43 @@ describe("Booking Rate Finder — in-app calculator", () => {
     expect(source).toContain("does not set a tariff zone or rate");
   });
 });
+
+describe("Booking Rate Finder — money transfer, volumetric weight & international 2026", () => {
+  it("prices eMO money transfer in-app with the ₹1-per-₹20 commission", () => {
+    expect(source).toContain("quoteEMO");
+    expect(source).toContain("eMO rate calculator");
+    expect(source).toContain("₹1 per ₹20 or part");
+    expect(source).toContain("EMO_AMOUNT_CHIPS");
+  });
+
+  it("keeps eMO capped at ₹5,000 and offers iMO as the larger-amount route", () => {
+    expect(source).toContain("EMO_MAX_AMOUNT");
+    expect(source).toContain("IMO_MIN_AMOUNT");
+    expect(source).toContain("IMO_MAX_AMOUNT");
+    expect(source).toContain("iMO covers");
+  });
+
+  it("computes volumetric weight for boxes and cylindrical rolls", () => {
+    expect(source).toContain("volumetricWeightKg");
+    expect(source).toContain("billableWeight");
+    expect(source).toContain("Box / cuboid");
+    expect(source).toContain("Cylindrical roll");
+    expect(source).toContain("VOLUMETRIC_DIVISOR");
+  });
+
+  it("bills on the higher weight and says so on the quote", () => {
+    expect(source).toContain("billable.billableGrams");
+    expect(source).toContain("Quote uses the billable weight");
+    expect(source).toContain("higher");
+  });
+
+  it("shows the 1 January 2026 international rationalization with live vs withdrawn services", () => {
+    expect(source).toContain("Sending abroad");
+    expect(source).toContain("INTL_LIVE_SERVICES");
+    expect(source).toContain("INTL_DISCONTINUED_SERVICES");
+    expect(source).toContain("International EMS / Speed Post");
+    expect(source).toContain("Registered Small Packets");
+    expect(source).toContain("Rationalization of International Letter Mail Services");
+    expect(source).toContain("international-services");
+  });
+});
