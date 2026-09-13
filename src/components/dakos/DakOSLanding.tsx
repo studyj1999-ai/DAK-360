@@ -13,6 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WhyDak360 from "./WhyDak360";
 
 /* ─────────────────────────────────────────────────────────────────────
  * DAK 360 — Landing (restored classic intro)
@@ -549,6 +550,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) =
     <div className="bg-white text-slate-900">
       <GovtHeader onEnter={handleEnter} />
       <Hero onEnter={handleEnter} onNavigate={onNavigate} />
+      <WhyDak360 onNavigate={onNavigate} />
       <GovtFooter />
     </div>
   );
