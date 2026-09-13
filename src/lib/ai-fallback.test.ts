@@ -63,10 +63,67 @@ describe("Z.ai key product auto-detection (Open Platform vs Coding Plan)", () =>
   });
 
   it("DAK AI chat shows which engine answered the message", () => {
-    expect(assistantSource).toContain('aiProvider?: "zai" | "openrouter" | "none"');
+    expect(assistantSource).toContain('aiProvider?: "zai" | "gemini" | "groq" | "openrouter" | "none"');
     expect(assistantSource).toContain("GLM engine");
+    expect(assistantSource).toContain("Gemini engine");
+    expect(assistantSource).toContain("Groq engine");
     expect(assistantSource).toContain("Backup engine");
     expect(assistantSource).toContain("Offline knowledge mode");
+  });
+});
+
+describe("Free AI providers — Gemini + Groq (no payment needed)", () => {
+  it("defines free Gemini + Groq providers with official endpoints and model fallbacks", () => {
+    expect(fallbackSource).toContain('baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai"');
+    expect(fallbackSource).toContain('["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]');
+    expect(fallbackSource).toContain('baseUrl: "https://api.groq.com/openai/v1"');
+    expect(fallbackSource).toContain('["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]');
+  });
+
+  it("accepts the standard env var names for the free keys", () => {
+    expect(fallbackSource).toContain('["GEMINI_API_KEY", "GOOGLE_API_KEY"]');
+    expect(fallbackSource).toContain('["GROQ_API_KEY"]');
+    expect(fallbackSource).toContain('"GEMINI_MODEL"');
+    expect(fallbackSource).toContain('"GROQ_MODEL"');
+  });
+
+  it("tries the free providers between ZAI and OpenRouter, with diagnostics, negative cache and a force bypass", () => {
+    expect(fallbackSource).toContain('callFreeProvider("gemini", messages, opts)');
+    expect(fallbackSource).toContain('callFreeProvider("groq", messages, opts)');
+    expect(fallbackSource).toContain('provider: "gemini"');
+    expect(fallbackSource).toContain('provider: "groq"');
+    expect(fallbackSource).toContain("getFreeProviderStatuses");
+    expect(fallbackSource).toContain("getLastFreeProviderDiagnostic");
+    expect(fallbackSource).toContain("PROVIDER_NEGATIVE_CACHE_MS");
+    expect(fallbackSource).toContain("opts.force");
+  });
+
+  it("stops early on auth errors (Gemini reports bad keys as HTTP 400 \"valid API key\")", () => {
+    expect(fallbackSource).toContain("last.httpStatus === 401");
+    expect(fallbackSource).toContain("last.httpStatus === 403");
+    expect(fallbackSource).toContain("Gemini's compat endpoint reports bad keys as HTTP 400");
+  });
+
+  it("ai-status lists every provider with free signup links and pings each configured key", () => {
+    expect(statusRouteSource).toContain("getFreeProviderStatuses");
+    expect(statusRouteSource).toContain("callFreeProvider");
+    expect(statusRouteSource).toContain("getLastFreeProviderDiagnostic");
+    expect(statusRouteSource).toContain("aistudio.google.com/apikey");
+    expect(statusRouteSource).toContain("console.groq.com/keys");
+    expect(statusRouteSource).toContain("GEMINI_API_KEY");
+    expect(statusRouteSource).toContain("GROQ_API_KEY");
+    expect(statusRouteSource).toContain("liveEngines");
+  });
+
+  it("documents the free keys in .env.example and the README free-keys section", () => {
+    const envExample = readFileSync(new URL("../../.env.example", import.meta.url), "utf8");
+    expect(envExample).toContain("GEMINI_API_KEY");
+    expect(envExample).toContain("GROQ_API_KEY");
+    expect(envExample).toContain("aistudio.google.com/apikey");
+    expect(envExample).toContain("console.groq.com/keys");
+    const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+    expect(readme).toContain("Free AI Keys — No Payment Needed");
+    expect(readme).toContain("aistudio.google.com/apikey");
   });
 });
 

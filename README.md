@@ -239,9 +239,33 @@ Kubernetes is **not currently used** in the DAK 360 deployment. The current $0/m
 
 ---
 
-## Enable DAK AI (GLM API Key) — How To
+## Free AI Keys — No Payment Needed
 
-DAK AI (the chat assistant inside DAK 360) runs on the **GLM** model family from **Z.ai**. The backend code is already wired — you only need to add one environment variable. The key stays 100% on the server (Vercel), never in the browser, so it is safe.
+DAK AI works **100% free** with any of these API keys. No credit card required for any of them. The app tries them in order — **Gemini → Groq → OpenRouter** — and each one answers with a real AI model.
+
+### Option 1 — Google Gemini (recommended: best free quality)
+1. Open **https://aistudio.google.com/apikey** on your phone and sign in with your Google account.
+2. Tap **Create API key** → copy it (no credit card asked).
+3. Vercel → your **DAK-360** project → **Settings → Environment Variables**.
+4. Add: **Name:** `GEMINI_API_KEY`, **Value:** your key, **Environments:** tick all three.
+5. **Deployments → latest → ⋯ → Redeploy** (new env vars only apply after a redeploy).
+6. Verify: open **https://dak-360.vercel.app/api/ai-status?ping=true** → `"ping": { "ok": true }` means your free Gemini key is live.
+
+Free limits: ~250 chat requests/day on `gemini-2.5-flash`, ~1000/day on `gemini-2.5-flash-lite` (the fallback chain switches automatically when a quota runs out). That is enough for hundreds of study questions every day.
+
+### Option 2 — Groq (fastest replies)
+Same Vercel steps with **`GROQ_API_KEY`**, key from **https://console.groq.com/keys** (free signup).
+
+### Option 3 — OpenRouter free models
+Same Vercel steps with **`OPENROUTER_API_KEY`**, key from **https://openrouter.ai/keys** (~50 free requests/day on a new account).
+
+**Tip:** you can add ALL of them. DAK AI automatically uses the first key that works and silently switches when a daily free quota runs out. The paid GLM key (`ZAI_API_KEY`) stays first in the chain and starts working again automatically if you ever recharge it — no code change needed.
+
+---
+
+## Enable DAK AI (GLM API Key — paid option) — How To
+
+DAK AI can also run on the **GLM** model family from **Z.ai** (pay-as-you-go, needs account balance). The backend code is already wired — you only need to add one environment variable. The key stays 100% on the server (Vercel), never in the browser, so it is safe. Prefer not to pay? Use the **free Gemini key** above instead.
 
 ### Step 1 — Get your GLM API key (2 minutes)
 1. Open **https://z.ai** and sign up / log in.
@@ -274,11 +298,11 @@ https://dak360.com/api/ai-status?ping=true
 - `"ping": { "ok": false }` → check the reason; usually the key was copied incompletely or the Z.ai account has zero balance.
 - `/api/ai-status` (without `?ping=true`) → free config check, no tokens spent.
 
-The app NEVER breaks without a key: the fallback chain is **GLM (Z.ai key) → OpenRouter → built-in knowledge bank**, so DAK AI always answers something.
+The app NEVER breaks without a key: the fallback chain is **GLM (Z.ai key) → Gemini (free) → Groq (free) → OpenRouter (free) → built-in knowledge bank**, so DAK AI always answers something.
 
 ### Local development
 ```bash
-cp .env.example .env.local   # then fill ZAI_API_KEY="your-key"
+cp .env.example .env.local   # then fill GEMINI_API_KEY="your-free-key" (and/or ZAI_API_KEY)
 npm run dev
 ```
 

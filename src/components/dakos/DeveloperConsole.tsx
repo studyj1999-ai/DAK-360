@@ -792,19 +792,27 @@ function ProviderHealthPanel() {
     (async () => {
       const results: { name: string; status: string; desc: string; latency: string }[] = [];
 
-      // Check GLM key configuration (no token cost)
+      // Check every AI provider key configuration (no token cost)
       try {
         const start = Date.now();
         const res = await fetch("/api/ai-status");
         const data = await res.json().catch(() => null);
         const latency = `${Date.now() - start}ms`;
-        if (data?.primary?.configured) {
-          results.push({ name: "GLM key (Z.ai)", status: "active", desc: `ZAI_API_KEY is set · model ${data.primary.model}`, latency });
+        const list: Array<{ id: string; name: string; tier: string; envName: string; configured: boolean; model: string; signupUrl: string }> =
+          Array.isArray(data?.providers) ? data.providers : [];
+        if (list.length > 0) {
+          for (const p of list) {
+            results.push(
+              p.configured
+                ? { name: `${p.name} key`, status: "active", desc: `${p.tier === "free" ? "FREE tier" : "Paid tier"} · ${p.envName} is set · models ${p.model}`, latency }
+                : { name: `${p.name} key`, status: "external", desc: `Not set · get a${p.tier === "free" ? " FREE" : ""} key at ${p.signupUrl} → Vercel env ${p.envName} → redeploy`, latency }
+            );
+          }
         } else {
-          results.push({ name: "GLM key (Z.ai)", status: "error", desc: "ZAI_API_KEY missing — Vercel → Settings → Environment Variables → add it, then redeploy", latency });
+          results.push({ name: "AI provider keys", status: "error", desc: "Could not read /api/ai-status", latency });
         }
       } catch {
-        results.push({ name: "GLM key (Z.ai)", status: "error", desc: "Could not read /api/ai-status", latency: "timeout" });
+        results.push({ name: "AI provider keys", status: "error", desc: "Could not read /api/ai-status", latency: "timeout" });
       }
 
       // Check which AI layer actually answers a live query
@@ -820,10 +828,14 @@ function ProviderHealthPanel() {
         const provider = data?.aiProvider;
         if (provider === "zai") {
           results.push({ name: "DAK AI live reply", status: "active", desc: "Answered by GLM (Z.ai key) — primary layer working", latency });
+        } else if (provider === "gemini") {
+          results.push({ name: "DAK AI live reply", status: "active", desc: "Answered by Gemini (FREE Google key) — free layer working", latency });
+        } else if (provider === "groq") {
+          results.push({ name: "DAK AI live reply", status: "active", desc: "Answered by Groq (FREE key) — free layer working", latency });
         } else if (provider === "openrouter") {
-          results.push({ name: "DAK AI live reply", status: "external", desc: "Answered by OpenRouter backup — GLM key missing or rejected", latency });
+          results.push({ name: "DAK AI live reply", status: "external", desc: "Answered by OpenRouter free models — backup layer", latency });
         } else if (provider === "none") {
-          results.push({ name: "DAK AI live reply", status: "error", desc: "No AI layer answered — knowledge bank fallback only", latency });
+          results.push({ name: "DAK AI live reply", status: "error", desc: "No AI layer answered — knowledge bank fallback only. Add a FREE key (Gemini/Groq) to activate AI replies.", latency });
         } else {
           results.push({ name: "DAK AI live reply", status: res.ok ? "active" : "error", desc: "AI chat endpoint", latency });
         }
@@ -914,7 +926,7 @@ function ProviderHealthPanel() {
         ))}
       </div>
       <div className="mt-3 p-2 rounded-md bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900 text-[10px] text-muted-foreground">
-        <strong>DAK AI Fallback Chain:</strong> GLM (Z.ai API key) → OpenRouter → Knowledge Bank. Never returns "Provider Error" — always falls back. Add ZAI_API_KEY on Vercel to activate the GLM layer.
+        <strong>DAK AI Fallback Chain:</strong> GLM (Z.ai) → Gemini (FREE) → Groq (FREE) → OpenRouter (FREE) → Knowledge Bank. Never returns "Provider Error" — always falls back. Get a FREE key at https://aistudio.google.com/apikey and add GEMINI_API_KEY on Vercel to activate the AI layers.
       </div>
     </Card>
   );
@@ -926,7 +938,7 @@ function ProviderHealthPanel() {
 
 function APIConfigPanel() {
   const endpoints = [
-    { method: "GET", path: "/api/ai-status", desc: "AI provider key status (?ping=true tests the GLM key live)" },
+    { method: "GET", path: "/api/ai-status", desc: "AI provider key status (?ping=true live-tests every configured key)" },
     { method: "POST", path: "/api/study-assistant", desc: "DAK AI chat (GLM + RAG)" },
     { method: "POST", path: "/api/advisory/recommend", desc: "Scheme recommendation AI explanation" },
     { method: "POST", path: "/api/knowledge/ingest", desc: "PDF ingestion + chunking + embeddings" },
