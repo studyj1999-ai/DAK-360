@@ -529,7 +529,7 @@ export interface CounterGrade {
 
 /** Career ladder mapped to session accuracy — the exam ladder itself. */
 export const GRADE_LADDER: CounterGrade[] = [
-  { title: "Trainee", note: "Revisit the Service Guide and Booking Rates — then serve the queue again.", gradient: "from-zinc-400 to-zinc-500" },
+  { title: "Trainee", note: "Revisit the Send Checker and Booking Rates — then serve the queue again.", gradient: "from-zinc-400 to-zinc-500" },
   { title: "Postman / Mail Guard", note: "Delivery-level command of everyday articles.", gradient: "from-emerald-500 to-teal-600" },
   { title: "Postal Assistant (PA/SA)", note: "Solid counter work — services, slabs and steps are clicking.", gradient: "from-sky-500 to-blue-600" },
   { title: "Inspector (IP)", note: "Sharp quoting — near-flawless service and tariff judgement.", gradient: "from-violet-500 to-purple-600" },
