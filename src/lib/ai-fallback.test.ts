@@ -1,10 +1,39 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { getZaiDirectConfig } from "./ai-fallback";
+import { cjkRatio, getZaiDirectConfig } from "./ai-fallback";
 
 const fallbackSource = readFileSync(new URL("./ai-fallback.ts", import.meta.url), "utf8");
 const statusRouteSource = readFileSync(new URL("../app/api/ai-status/route.ts", import.meta.url), "utf8");
 const assistantSource = readFileSync(new URL("../components/dakos/DakAssistant.tsx", import.meta.url), "utf8");
+const studyRouteSource = readFileSync(new URL("../app/api/study-assistant/route.ts", import.meta.url), "utf8");
+const advisoryRouteSource = readFileSync(new URL("../app/api/advisory/recommend/route.ts", import.meta.url), "utf8");
+
+describe("English-only guard — GLM must never reply in Chinese", () => {
+  it("cjkRatio scores language mix correctly", () => {
+    expect(cjkRatio("Speed Post is a fast service.")).toBe(0);
+    expect(cjkRatio("")).toBe(0);
+    expect(cjkRatio("快递是一种快速服务")).toBe(1);
+    // Mostly English with a few stray characters stays under the guard threshold
+    expect(cjkRatio("The 快递 service is fast")).toBeLessThanOrEqual(0.15);
+    // A substantially mixed reply trips the guard
+    expect(cjkRatio("快递 service 是 fast")).toBeGreaterThan(0.15);
+    // Chinese punctuation alone counts
+    expect(cjkRatio("Speed Post ，rate。")).toBeGreaterThan(0);
+  });
+
+  it("guard retries once with reinforced system prompt and returns the more English reply", () => {
+    expect(fallbackSource).toContain("export async function chatWithEnglishGuard");
+    expect(fallbackSource).toContain("ENGLISH_ONLY_REINFORCEMENT");
+    expect(fallbackSource).toContain("cjkRatio(second.text) < cjkRatio(first.text)");
+  });
+
+  it("both AI routes hard-lock English in the system prompt and use the guard", () => {
+    expect(studyRouteSource).toContain("Never reply in Chinese");
+    expect(studyRouteSource).toContain("chatWithEnglishGuard(messages");
+    expect(advisoryRouteSource).toContain("Never use Chinese characters");
+    expect(advisoryRouteSource).toContain("chatWithEnglishGuard(messages");
+  });
+});
 
 describe("Z.ai key product auto-detection (Open Platform vs Coding Plan)", () => {
   it("knows both official Z.ai endpoints — standard PAAS and the GLM Coding Plan", () => {

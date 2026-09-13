@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  chatWithFallback,
+  chatWithEnglishGuard,
   fetchLiveIndiaPostData,
   type ChatMessage,
 } from "@/lib/ai-fallback";
@@ -26,6 +26,8 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const SYSTEM_PROMPT = `You are **DAK AI**, the clear, dependable assistant inside DAK 360 for India Post work, customer conversations, official-service routing and transparent calculations.
+
+LANGUAGE: Always write your entire response in ENGLISH. Never reply in Chinese or use Chinese characters — the users are Indian postal staff and exam aspirants reading English.
 
 Your response standard is simple:
 1. Give the direct answer first.
@@ -325,7 +327,7 @@ export async function POST(req: NextRequest) {
     //   Layer 2: OpenRouter free tier (Llama 3.1 8B) — secondary, works on Vercel
     //   Layer 3: knowledge-layer / exam-bank fallback — no external AI needed
     // ────────────────────────────────────────────────────────────────────
-    const aiResult = await chatWithFallback(messages, { temperature: 0.4, max_tokens: 1200 });
+    const aiResult = await chatWithEnglishGuard(messages, { temperature: 0.4, max_tokens: 1200 });
     let reply = aiResult.text;
     let aiProvider = aiResult.provider;
 

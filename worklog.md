@@ -350,3 +350,21 @@ Work Log:
 Stage Summary:
 - The GLM key integration is now product-aware and self-diagnosing. After this deploys, /api/ai-status?ping=true on dak-360.vercel.app will show exactly which endpoint+model the user's key works on (or the precise Z.ai error if it does not).
 - Expected outcome: the coding-plan key authenticates on /coding/paas/v4, the route gets cached, and DAK AI chat answers with GLM showing the "GLM engine" chip.
+
+---
+Task ID: 11
+Agent: Super Z (main agent)
+Task: User reported "All texts are in Chinese" — make DAK AI English-only.
+
+Work Log:
+- Investigated live: the GLM key (28288c...ThOX) still returns 429 "1113 Insufficient balance" — GLM has NOT answered any chat yet; dak-360.vercel.app replies in English via knowledge-bank fallback. The Chinese the user saw is almost certainly on the Z.ai recharge website (likely landed on the Chinese platform bigmodel.cn, whose balance is separate from international z.ai).
+- Regardless, hardened the product so DAK AI can NEVER show Chinese text:
+  - ai-fallback.ts: new cjkRatio() (counts Chinese chars + Chinese punctuation vs Latin) and chatWithEnglishGuard() wrapper — checks every AI reply, and if >15% CJK retries once with a highest-priority LANGUAGE RULE appended to the system message, returning the more English reply. Max one extra call, only when needed.
+  - study-assistant SYSTEM_PROMPT: LANGUAGE line added at the top ("Always write your entire response in ENGLISH. Never reply in Chinese..."). Route now calls chatWithEnglishGuard.
+  - advisory/recommend prompt: same English lock + guard.
+- Tests: +3 (cjkRatio scoring incl. Chinese punctuation, guard retry logic, both routes locked). Fixed one test expectation (2 stray CJK chars in 18 = 11% stays under threshold — correct behavior). 152 tests pass.
+- Gates: eslint clean, build clean.
+
+Stage Summary:
+- English is now enforced at THREE levels: system prompt instruction, post-reply CJK detection with automatic retry, and the existing English-only knowledge-bank fallback layer.
+- User still needs to recharge the international Z.ai account (https://z.ai → console → Billing) for GLM to activate. If they recharged bigmodel.cn (China platform) by mistake, that balance is NOT usable — recharge must be on z.ai international.

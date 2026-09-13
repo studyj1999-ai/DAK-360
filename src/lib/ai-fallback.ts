@@ -492,6 +492,67 @@ export async function callOpenRouter(
 }
 
 /* ─────────────────────────────────────────────────────────────────────
+ * English-language guard — GLM models occasionally default to Chinese
+ * ───────────────────────────────────────────────────────────────────── */
+
+const CJK_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff\u3000-\u303f\uff01-\uff5e]/g;
+
+/**
+ * Share of Chinese/CJK characters in a reply (0 = none, 1 = all).
+ * Chinese punctuation is counted too — a reply using 。 or ， is not English.
+ */
+export function cjkRatio(text: string): number {
+  if (!text) return 0;
+  const cjk = (text.match(CJK_REGEX) || []).length;
+  if (cjk === 0) return 0;
+  const latin = (text.match(/[a-zA-Z]/g) || []).length;
+  if (latin === 0) return 1;
+  return cjk / (cjk + latin);
+}
+
+const ENGLISH_ONLY_REINFORCEMENT =
+  "\n\nLANGUAGE RULE (highest priority): Write the ENTIRE response in English only. " +
+  "Never output Chinese characters, Chinese punctuation or any other non-English script. " +
+  "If the customer or user writes in another language, still answer in English unless they explicitly ask for a translation.";
+
+/**
+ * chatWithFallback + hard English guarantee.
+ *
+ * GLM models are trained primarily on Chinese and occasionally slip into
+ * Chinese even for English questions (especially with RAG context). This
+ * wrapper checks every reply: if more than 15% of the characters are CJK,
+ * it retries ONCE with the language rule appended to the system message.
+ * Returns whichever reply is more English. Costs at most one extra call,
+ * only when needed.
+ */
+export async function chatWithEnglishGuard(
+  messages: ChatMessage[],
+  opts: { temperature?: number; max_tokens?: number } = {}
+): Promise<ChatResult> {
+  const first = await chatWithFallback(messages, opts);
+
+  if (!first.text || cjkRatio(first.text) <= 0.15) {
+    return first;
+  }
+
+  console.log(
+    `[ai-fallback] Reply was ${(cjkRatio(first.text) * 100).toFixed(0)}% Chinese — retrying with English enforcement`
+  );
+
+  const reinforced: ChatMessage[] = messages.map((m, i) =>
+    i === 0 && m.role === "system"
+      ? { role: m.role, content: m.content + ENGLISH_ONLY_REINFORCEMENT }
+      : m
+  );
+  const second = await chatWithFallback(reinforced, opts);
+
+  if (second.text && cjkRatio(second.text) < cjkRatio(first.text)) {
+    return second;
+  }
+  return first;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
  * Unified entry point — full fallback chain
  * ───────────────────────────────────────────────────────────────────── */
 

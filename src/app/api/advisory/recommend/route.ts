@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { chatWithFallback, type ChatMessage } from "@/lib/ai-fallback";
+import { chatWithEnglishGuard, type ChatMessage } from "@/lib/ai-fallback";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -34,6 +34,8 @@ export async function POST(req: NextRequest) {
     // Build prompt for AI to generate customer-friendly explanation
     const top3 = recommendations.slice(0, 3);
     const prompt = `You are a helpful India Post postal employee explaining savings scheme recommendations to a customer. Generate a customer-friendly explanation in simple, conversational English that a postal counter official can read directly to the customer.
+
+LANGUAGE: Write the ENTIRE explanation in English only. Never use Chinese characters — the customer reads English.
 
 CUSTOMER PROFILE:
 - Age: ${profile.age} years
@@ -74,7 +76,7 @@ Keep it conversational, warm, and easy to understand. Use "Sir/Madam" respectful
     ];
 
     // ─── Three-layer AI fallback: ZAI → OpenRouter → caller-supplied fallback ───
-    const aiResult = await chatWithFallback(messages, { temperature: 0.6, max_tokens: 600 });
+    const aiResult = await chatWithEnglishGuard(messages, { temperature: 0.6, max_tokens: 600 });
     const explanation = aiResult.text || generateFallbackExplanation(profile, recommendations);
 
     if (aiResult.provider === "none") {
