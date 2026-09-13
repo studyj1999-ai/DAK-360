@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Globe, Search, MapPin, Calculator, Store, HeartPulse, ScanSearch, PackageSearch,
-  Headphones, ChevronRight, ArrowLeft, ExternalLink, Loader2,
+  Headphones, ChevronRight, ArrowLeft, ExternalLink, Loader2, Timer, ClipboardCheck,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,23 +14,28 @@ import CounterTrainer from "./CounterTrainer";
 import HealthCoverGuide from "./HealthCoverGuide";
 import ArticleDecoder from "./ArticleDecoder";
 import SendChecker from "./SendChecker";
+import DeliveryClockGuide from "./DeliveryClockGuide";
+import CustomsDeskGuide from "./CustomsDeskGuide";
 
 /* ─────────────────────────────────────────────────────────────────────
  * Citizen Desk — rewritten from scratch.
  * One purpose: the postal counter, both sides of it.
  *   · Train behind it  → Virtual Counter (flagship)
- *   · Understand it    → Health Cover, Article Decoder, Send Checker
+ *   · Understand it    → Delivery Clock, Customs Desk, Health Cover,
+ *                         Article Decoder, Send Checker
  *   · Use it           → Find Post Office, Booking Rates, DAK AI
  * Static link-farm tiles (service list, FAQ, thin track-out, grievance
  * page) are gone — every tile below does real work.
  * ───────────────────────────────────────────────────────────────────── */
 
 type CitizenFeature =
-  | "home" | "counter" | "health" | "decode" | "send" | "find";
+  | "home" | "counter" | "clock" | "customs" | "health" | "decode" | "send" | "find";
 
 interface Props { onNavigate?: (s: any) => void; onOpenBooking?: () => void; }
 
 const FEATURES = [
+  { id: "clock" as CitizenFeature, label: "Delivery Clock", desc: "24 & 48-hr guaranteed Speed Post", icon: Timer, gradient: "from-amber-500 to-orange-600" },
+  { id: "customs" as CitizenFeature, label: "Customs Desk", desc: "Send abroad — full checklist", icon: ClipboardCheck, gradient: "from-indigo-500 to-violet-600" },
   { id: "decode" as CitizenFeature, label: "Article Decoder", desc: "Read any tracking number like a clerk", icon: ScanSearch, gradient: "from-sky-500 to-blue-600" },
   { id: "send" as CitizenFeature, label: "Send Checker", desc: "Can I post this? — rules verdict", icon: PackageSearch, gradient: "from-emerald-500 to-teal-600" },
   { id: "health" as CitizenFeature, label: "Health Cover", desc: "IPPB route to insurance — full guide", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
@@ -40,6 +45,8 @@ const FEATURES = [
 const META_BY_ID: Record<CitizenFeature, { label: string; icon: typeof Store; gradient: string }> = {
   home: { label: "Citizen", icon: Globe, gradient: "from-purple-500 to-pink-500" },
   counter: { label: "Virtual Counter", icon: Store, gradient: "from-red-500 to-orange-500" },
+  clock: { label: "Delivery Clock", icon: Timer, gradient: "from-amber-500 to-orange-600" },
+  customs: { label: "Customs Desk", icon: ClipboardCheck, gradient: "from-indigo-500 to-violet-600" },
   decode: { label: "Article Decoder", icon: ScanSearch, gradient: "from-sky-500 to-blue-600" },
   send: { label: "Send Checker", icon: PackageSearch, gradient: "from-emerald-500 to-teal-600" },
   health: { label: "Health Cover", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
@@ -152,6 +159,8 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "counter" && <CounterTrainer />}
+          {feature === "clock" && <DeliveryClockGuide />}
+          {feature === "customs" && <CustomsDeskGuide />}
           {feature === "decode" && <ArticleDecoder />}
           {feature === "send" && <SendChecker />}
           {feature === "health" && <HealthCoverGuide />}

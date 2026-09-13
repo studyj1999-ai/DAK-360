@@ -498,6 +498,65 @@ export const knowledgeQuestions: CounterQuestion[] = [
       "Perishables are accepted at the sender's risk — sturdy sealed packing, and a fast service like Speed Post so transit stays short. Pickles and liquids need leak-proof containers marked as liquid.",
     examTip: "Perishables: sender's risk + quick service. Liquids: sealed, marked, parcel only.",
   },
+  {
+    kind: "knowledge",
+    persona: "Anita",
+    customerLine: "It is urgent — this must reach Mumbai tomorrow. Can you promise that?",
+    prompt: "What does the 24 Speed Post service guarantee?",
+    options: [
+      "Next-day (D+1) delivery between the six metro cities",
+      "Delivery within 6 hours anywhere in India",
+      "Same-day delivery within the same city only",
+      "Delivery within 48 hours to foreign countries",
+    ],
+    answerIndex: 0,
+    explain:
+      "24 Speed Post, launched 17 March 2026, guarantees next-day (D+1) delivery between the six metros — New Delhi, Mumbai, Bengaluru, Chennai, Kolkata and Hyderabad — when booked before the 4 PM cut-off at identified offices. 48 Speed Post guarantees two days (D+2) on the same corridors.",
+    examTip: "24 Speed Post = D+1 metro-to-metro; 48 Speed Post = D+2. Cut-off 4 PM.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Manoj",
+    customerLine: "And if your guaranteed delivery misses the next day — then what?",
+    prompt: "What compensation applies if a 24 Speed Post D+1 delivery is missed?",
+    options: [
+      "Nothing — the norms are only indicative",
+      "Full postage refund, claimed online within 7 days",
+      "Double the postage as penalty",
+      "A ₹100 voucher at the counter",
+    ],
+    answerIndex: 1,
+    explain:
+      "The premium tiers carry a money-back promise: if the guaranteed D+1 delivery is not met, the full postage is refunded — a claim filed online within 7 days. It is the first hard refund promise on a domestic India Post product, and the premium clocks even run on Sundays in the six metros.",
+    examTip: "Miss the D+1 clock → full postage refund, online claim within 7 days.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Farhan",
+    customerLine: "I am posting this small gift abroad — which customs form goes on it?",
+    prompt: "Which customs declaration applies to a postal item valued under SDR 300?",
+    options: ["CN22", "CN23", "CN38", "No form needed for gifts"],
+    answerIndex: 0,
+    explain:
+      "International mail carries a customs declaration on the outside of the item: CN22 for value below SDR 300, and CN23 above that line or when the destination wants detail. True contents and true value are what move it through both borders — mis-declaration risks seizure.",
+    examTip: "CN22 under 300 SDR; CN23 above. Two form numbers, one line.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Kavita",
+    customerLine: "I sell online and want to export my products by post — what paperwork at the foreign post office?",
+    prompt: "Commercial exports by post require which filing at the FPO?",
+    options: [
+      "Nothing — same as a personal gift",
+      "Postal Bill of Export with invoice, packing list, IEC and GSTN",
+      "Only a CN23 form",
+      "A passport copy of the sender",
+    ],
+    answerIndex: 1,
+    explain:
+      "Personal gifts abroad are personal exports — no bill needed. But commercial and e-commerce exports must file a Postal Bill of Export (PBE) at the Foreign Post Office with invoice, packing list, IEC certificate, GSTN and remittance proof. Small exporters get hand-holding at Dak Ghar Niryat Kendras.",
+    examTip: "Gift = no bill. Business = PBE + IEC + GSTN at the FPO.",
+  },
 ];
 
 /* ============================================================================

@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 const citizen = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta.url), "utf8");
 const decoder = readFileSync(new URL("./ArticleDecoder.tsx", import.meta.url), "utf8");
 const sender = readFileSync(new URL("./SendChecker.tsx", import.meta.url), "utf8");
+const clock = readFileSync(new URL("./DeliveryClockGuide.tsx", import.meta.url), "utf8");
+const desk = readFileSync(new URL("./CustomsDeskGuide.tsx", import.meta.url), "utf8");
 
 describe("Citizen Desk — rewritten from scratch", () => {
   it("keeps the two flagship experiences mounted", () => {
@@ -19,6 +21,21 @@ describe("Citizen Desk — rewritten from scratch", () => {
     expect(citizen).toContain("<ArticleDecoder />");
     expect(citizen).toContain("Send Checker");
     expect(citizen).toContain("<SendChecker />");
+  });
+
+  it("mounts the 24/48 clock and the customs desk — the latest official data tiles", () => {
+    expect(citizen).toContain("Delivery Clock");
+    expect(citizen).toContain("<DeliveryClockGuide />");
+    expect(citizen).toContain("Customs Desk");
+    expect(citizen).toContain("<CustomsDeskGuide />");
+    // Routed as real features, listed in the grid and the meta map.
+    expect(citizen).toContain('{feature === "clock" && <DeliveryClockGuide />}');
+    expect(citizen).toContain('{feature === "customs" && <CustomsDeskGuide />}');
+    expect(citizen).toContain('id: "clock"');
+    expect(citizen).toContain('id: "customs"');
+    // The tiles say what they do — guarantee speed and the abroad checklist.
+    expect(citizen).toContain("24 & 48-hr guaranteed Speed Post");
+    expect(citizen).toContain("Send abroad — full checklist");
   });
 
   it("drops the unwanted static tiles — link-farm era is over", () => {
@@ -98,5 +115,22 @@ describe("Send Checker — the postal rule book in one tap", () => {
     expect(sender).toContain("bees");
     // Counter rule book keeps the final word.
     expect(sender).toContain("rule book");
+  });
+});
+
+describe("The guide pair — one anatomy, two desks", () => {
+  it("both guides follow the DAK-360 guide anatomy — hero, honest corner, exam corner, verify footer", () => {
+    for (const src of [clock, desk]) {
+      expect(src).toContain("bg-gradient-to-br");
+      expect(src).toContain("Honest corner");
+      expect(src).toContain("Exam corner");
+      expect(src).toContain("Our own summary for orientation");
+      expect(src).toContain("dak-glow");
+    }
+  });
+
+  it("both guides feed the exam queue through the Virtual Counter", () => {
+    expect(clock).toContain("24/48 Speed Post questions are now in the queue");
+    expect(desk).toContain("foreign-post questions are now in the queue");
   });
 });
