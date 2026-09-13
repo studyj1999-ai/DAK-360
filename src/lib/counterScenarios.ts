@@ -450,6 +450,54 @@ export const knowledgeQuestions: CounterQuestion[] = [
       "PMJJBY — ₹436 a year for a ₹2 lakh life cover (entry age 18–50). Its sibling PMSBY costs ₹20 a year for ₹2 lakh accident cover (₹1 lakh for partial disability). Both are enrolled through the IPPB network.",
     examTip: "PMJJBY ₹436 → ₹2 L life; PMSBY ₹20 → ₹2 L accident. Learn them as a pair.",
   },
+  {
+    kind: "knowledge",
+    persona: "Naseem",
+    customerLine: "Can I just put two thousand rupees inside this envelope and post it to my sister?",
+    prompt: "Can cash be sent inside a letter or parcel?",
+    options: [
+      "Yes, if the envelope is sealed well",
+      "Yes, up to ₹500 only",
+      "No — money must travel by Money Order",
+      "Yes, if registered instead of ordinary",
+    ],
+    answerIndex: 2,
+    explain:
+      "Cash inside letters or parcels is prohibited — even registered or insured does not make it legal. Money travels by the financial route: eMO up to ₹5,000 per order, iMO ₹1,000–₹50,000 instant.",
+    examTip: "Money in mail = prohibited. The route is always Money Order family. Classic exam MCQ.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Roopa",
+    customerLine: "I want to post my daughter's gold bangles for her wedding. How do I send them safely?",
+    prompt: "How may gold jewellery be sent by post?",
+    options: [
+      "Ordinary parcel with good packing",
+      "Insured parcel with declared value",
+      "Registered letter with ack",
+      "Speed Post document cover",
+    ],
+    answerIndex: 1,
+    explain:
+      "Valuables like jewellery travel only as insured parcels with the value declared at booking — never inside an ordinary letter or uninsured packet. The insurance premium is small against the value protected.",
+    examTip: "Valuables = insured + declared. Ordinary mail never carries jewellery.",
+  },
+  {
+    kind: "knowledge",
+    persona: "Vijay",
+    customerLine: "These homemade sweets for the festival — can they go by post to Nagpur?",
+    prompt: "How are perishable food articles handled?",
+    options: [
+      "Prohibited outright in all mail",
+      "Sender's risk with proper packing and a fast service",
+      "Only by insured parcel",
+      "Only within the same city",
+    ],
+    answerIndex: 1,
+    explain:
+      "Perishables are accepted at the sender's risk — sturdy sealed packing, and a fast service like Speed Post so transit stays short. Pickles and liquids need leak-proof containers marked as liquid.",
+    examTip: "Perishables: sender's risk + quick service. Liquids: sealed, marked, parcel only.",
+  },
 ];
 
 /* ============================================================================

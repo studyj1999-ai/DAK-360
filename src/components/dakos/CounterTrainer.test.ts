@@ -19,7 +19,7 @@ describe("Virtual Counter — citizen flagship trainer", () => {
     expect(citizen).toContain('setFeature("counter")');
     expect(citizen).toContain('feature === "counter"');
     expect(citizen).toContain("<CounterTrainer />");
-    expect(citizen).toContain("COUNTER_META");
+    expect(citizen).toContain("META_BY_ID");
     // The trainer itself builds sessions and grades them.
     expect(trainer).toContain("buildSession");
     expect(trainer).toContain("gradeFor");

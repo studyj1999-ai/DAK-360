@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-        Globe, Search, MapPin, Package, Calculator, Store, HeartPulse,
-  HelpCircle, Headphones, BookOpen, ChevronRight, ArrowLeft, ExternalLink, Loader2, CheckCircle2,
+  Globe, Search, MapPin, Calculator, Store, HeartPulse, ScanSearch, PackageSearch,
+  Headphones, ChevronRight, ArrowLeft, ExternalLink, Loader2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,38 +12,38 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import CounterTrainer from "./CounterTrainer";
 import HealthCoverGuide from "./HealthCoverGuide";
+import ArticleDecoder from "./ArticleDecoder";
+import SendChecker from "./SendChecker";
 
-type CitizenFeature = "home" | "counter" | "health" | "track" | "find" | "services" | "complaints" | "faq";
+/* ─────────────────────────────────────────────────────────────────────
+ * Citizen Desk — rewritten from scratch.
+ * One purpose: the postal counter, both sides of it.
+ *   · Train behind it  → Virtual Counter (flagship)
+ *   · Understand it    → Health Cover, Article Decoder, Send Checker
+ *   · Use it           → Find Post Office, Booking Rates, DAK AI
+ * Static link-farm tiles (service list, FAQ, thin track-out, grievance
+ * page) are gone — every tile below does real work.
+ * ───────────────────────────────────────────────────────────────────── */
+
+type CitizenFeature =
+  | "home" | "counter" | "health" | "decode" | "send" | "find";
 
 interface Props { onNavigate?: (s: any) => void; onOpenBooking?: () => void; }
 
-/* Small cards — compact tiles for the six citizen services. Booking rates
- * deep-links straight into the Business rate finder instead of a stub page. */
 const FEATURES = [
+  { id: "decode" as CitizenFeature, label: "Article Decoder", desc: "Read any tracking number like a clerk", icon: ScanSearch, gradient: "from-sky-500 to-blue-600" },
+  { id: "send" as CitizenFeature, label: "Send Checker", desc: "Can I post this? — rules verdict", icon: PackageSearch, gradient: "from-emerald-500 to-teal-600" },
   { id: "health" as CitizenFeature, label: "Health Cover", desc: "IPPB route to insurance — full guide", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
-  { id: "track" as CitizenFeature, label: "Track Article", desc: "Speed Post, registered, parcels", icon: Search, gradient: "from-purple-500 to-pink-500" },
   { id: "find" as CitizenFeature, label: "Find Post Office", desc: "Search by PIN or name + map", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
-  { id: "services" as CitizenFeature, label: "Service Guide", desc: "12 postal services explained", icon: Package, gradient: "from-fuchsia-500 to-purple-500" },
-  { id: "faq" as CitizenFeature, label: "FAQ Center", desc: "Common questions answered", icon: BookOpen, gradient: "from-fuchsia-600 to-purple-600" },
-  { id: "complaints" as CitizenFeature, label: "Grievance", desc: "CPGRAMS escalation route", icon: HelpCircle, gradient: "from-pink-600 to-rose-600" },
 ];
 
-/* Virtual Counter — not a grid tile: the flagship trainer gets a hero row. */
-const COUNTER_META = {
-  id: "counter" as CitizenFeature,
-  label: "Virtual Counter",
-  desc: "Serve simulated customers at the counter",
-  icon: Store,
-  gradient: "from-red-500 to-orange-500",
-};
-
-/* Health Cover — first tile in the grid, also needs a header icon. */
-const HEALTH_META = {
-  id: "health" as CitizenFeature,
-  label: "Health Cover",
-  desc: "IPPB route to insurance — full guide",
-  icon: HeartPulse,
-  gradient: "from-rose-500 to-emerald-500",
+const META_BY_ID: Record<CitizenFeature, { label: string; icon: typeof Store; gradient: string }> = {
+  home: { label: "Citizen", icon: Globe, gradient: "from-purple-500 to-pink-500" },
+  counter: { label: "Virtual Counter", icon: Store, gradient: "from-red-500 to-orange-500" },
+  decode: { label: "Article Decoder", icon: ScanSearch, gradient: "from-sky-500 to-blue-600" },
+  send: { label: "Send Checker", icon: PackageSearch, gradient: "from-emerald-500 to-teal-600" },
+  health: { label: "Health Cover", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
+  find: { label: "Find Post Office", icon: MapPin, gradient: "from-pink-500 to-rose-500" },
 };
 
 export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
@@ -58,11 +58,11 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
           </div>
           <div>
             <h1 className="text-base font-bold">Citizen</h1>
-            <p className="text-[11px] text-muted-foreground">Small cards — one tap each</p>
+            <p className="text-[11px] text-muted-foreground">The postal counter — both sides of it</p>
           </div>
         </div>
 
-        {/* Virtual Counter — the flagship: role-play trainer the official app cannot offer */}
+        {/* Virtual Counter — the flagship trainer */}
         <button onClick={() => setFeature("counter")}
           className="dak-lift group w-full flex items-center gap-3 p-3 rounded-xl border border-primary/30 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent hover:border-primary/50 transition-all text-left">
           <div className="h-11 w-11 rounded-xl dak-gradient flex items-center justify-center flex-shrink-0 shadow-md dak-glow">
@@ -78,7 +78,7 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
           <ChevronRight className="h-4 w-4 text-primary group-hover:translate-x-0.5 transition-all" />
         </button>
 
-        {/* Small cards grid — every service visible at once */}
+        {/* Real tools — every tile below does real work */}
         <div className="dak-stagger grid grid-cols-2 gap-2 sm:grid-cols-3">
           {FEATURES.map((f) => {
             const Icon = f.icon;
@@ -131,8 +131,8 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
     );
   }
 
-  const currentFeature = FEATURES.find(f => f.id === feature) ?? (feature === "counter" ? COUNTER_META : HEALTH_META);
-  const Icon = currentFeature?.icon;
+  const meta = META_BY_ID[feature];
+  const Icon = meta?.icon;
 
   return (
     <div className="space-y-2">
@@ -142,22 +142,20 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
           <ArrowLeft className="h-3.5 w-3.5" /> Back
         </button>
         {Icon && (
-          <div className={`h-6 w-6 rounded bg-gradient-to-br ${currentFeature?.gradient} flex items-center justify-center`}>
+          <div className={`h-6 w-6 rounded bg-gradient-to-br ${meta.gradient} flex items-center justify-center`}>
             <Icon className="h-3 w-3 text-white" />
           </div>
         )}
-        <span className="text-sm font-bold">{currentFeature?.label}</span>
+        <span className="text-sm font-bold">{meta?.label}</span>
       </div>
 
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "counter" && <CounterTrainer />}
+          {feature === "decode" && <ArticleDecoder />}
+          {feature === "send" && <SendChecker />}
           {feature === "health" && <HealthCoverGuide />}
-          {feature === "track" && <TrackArticle />}
-                  {feature === "find" && <PostOfficeLookup />}
-          {feature === "services" && <ServiceGuide />}
-                  {feature === "complaints" && <ComplaintAssistant onOpenBusiness={() => onNavigate?.("business")} />}
-          {feature === "faq" && <FaqCenter />}
+          {feature === "find" && <PostOfficeLookup />}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -165,46 +163,7 @@ export default function CitizenWorkspace({ onNavigate, onOpenBooking }: Props) {
 }
 
 // ============================================================================
-// TRACK ARTICLE
-// ============================================================================
-function TrackArticle() {
-  const [trackingId, setTrackingId] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ status: string; message: string; details?: string[] } | null>(null);
-
-  const track = () => {
-    if (!trackingId.trim()) return;
-    const trackingUrl = `https://www.indiapost.gov.in/_layouts/15/DOP.Portal.Tracking/TrackConsignment.aspx?consignmentno=${encodeURIComponent(trackingId)}`;
-    window.open(trackingUrl, "_blank", "noopener,noreferrer");
-    setResult({ status: "official", message: "Opened the official India Post tracking portal with your tracking number." });
-  };
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3"><Search className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Track Your Article</h3></div>
-      <p className="text-xs text-muted-foreground mb-3">Enter your Speed Post / Registered Post / Parcel tracking number.</p>
-      <div className="flex gap-2">
-        <Input placeholder="e.g. EM123456789IN" value={trackingId} onChange={(e) => setTrackingId(e.target.value.toUpperCase())} onKeyDown={(e) => e.key === "Enter" && track()} className="flex-1" />
-        <Button onClick={track} disabled={!trackingId.trim()}>
-          <>Track on India Post <ExternalLink className="h-3 w-3 ml-1" /></>
-        </Button>
-      </div>
-      {result && (
-        <div className={`mt-3 p-3 rounded-md border text-xs ${result.status === "official" ? "bg-green-50 dark:bg-green-950/20 border-green-200 text-green-700" : "bg-red-50 dark:bg-red-950/20 border-red-200 text-red-700"}`}>
-          <div className="font-semibold mb-1">{result.status === "official" ? "Official tracking opened" : "Error"}</div>
-          <p>{result.message}</p>
-        </div>
-      )}
-      <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-        <div className="p-2 rounded-md bg-muted/30"><div className="font-semibold">Speed Post</div><div className="text-muted-foreground">13-char (e.g. EM123456789IN)</div></div>
-        <div className="p-2 rounded-md bg-muted/30"><div className="font-semibold">Registered Post</div><div className="text-muted-foreground">9-digit RN (e.g. RN123456789IN)</div></div>
-      </div>
-    </Card>
-  );
-}
-
-// ============================================================================
-// FIND POST OFFICE
+// FIND POST OFFICE — live PIN/name lookup with map
 // ============================================================================
 export function PostOfficeLookup() {
   const [query, setQuery] = useState("");
@@ -419,156 +378,5 @@ export function PostOfficeLookup() {
               )}
               <p className="mt-3 rounded-md border border-pink-200 bg-pink-50/60 p-2 text-[10px] leading-4 text-muted-foreground dark:border-pink-900 dark:bg-pink-950/20">Result data is supplied by a postal-code lookup provider, not presented as an official India Post API response. Verify service or delivery information on the India Post page above. PIN/place results are never used to infer booking rates or tariff zones.</p>
             </Card>
-  );
-}
-
-
-// ============================================================================
-// SERVICE GUIDE
-// ============================================================================
-function ServiceGuide() {
-  const services = [
-    { name: "Letter Post", desc: "Inland letters, postcards" },
-    { name: "Registered Post", desc: "Tracked delivery with ack" },
-    { name: "Speed Post", desc: "Express (max 35 kg)" },
-    { name: "Parcel Post", desc: "Inland & foreign (max 20 kg)" },
-    { name: "Money Order", desc: "Send money across India" },
-    { name: "IPO", desc: "Indian Postal Orders (max Rs 100)" },
-    { name: "Savings Bank", desc: "POSB account" },
-    { name: "Bill Mail", desc: "Discounted rate for bills" },
-    { name: "Magazine Post", desc: "Concessional periodicals" },
-    { name: "Gyan Post", desc: "Discounted educational books" },
-    { name: "Philately", desc: "Stamp collection" },
-    { name: "PLI / RPLI", desc: "Postal Life Insurance" },
-  ];
-  return (
-    <div className="space-y-0.5">
-      <div className="text-[9px] uppercase text-muted-foreground font-semibold mb-0.5">Service Guide · 12 services</div>
-      <div className="grid grid-cols-3 md:grid-cols-4 gap-0.5">
-        {services.map((s, i) => (
-          <div key={i} className="p-1 rounded border border-border bg-card">
-            <div className="font-semibold text-[10px]">{s.name}</div>
-            <p className="text-[8px] text-muted-foreground line-clamp-1">{s.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// COMPLAINTS
-// ============================================================================
-function ComplaintAssistant({ onOpenBusiness }: { onOpenBusiness?: () => void }) {
-  const [type, setType] = useState("");
-  const types = ["Loss of article", "Delay in delivery", "Wrong delivery", "Damaged article", "Non-delivery of MO", "Misbehavior by staff", "Savings-account service issue", "Other service issue"];
-
-  const GUIDANCE: Record<string, { prepare: string[]; steps: string[] }> = {
-    "Loss of article": {
-      prepare: ["Booking receipt with the article number", "Sender and addressee details", "Date and office of booking"],
-      steps: ["Track the article first — loss can only be investigated after the tracking trail is checked", "Lodge the complaint at the booking post office with the receipt", "If unresolved, escalate on CPGRAMS selecting Department of Posts"],
-    },
-    "Delay in delivery": {
-      prepare: ["Article / tracking number", "Booking date and service used (Speed, Registered, Parcel)"],
-      steps: ["Track the article and note the last scanned location", "Raise an enquiry at the booking or delivery post office", "Escalate on CPGRAMS if there is no movement or no reply"],
-    },
-    "Wrong delivery": {
-      prepare: ["Tracking number of the delivered article", "Date of delivery", "Name of the post office concerned"],
-      steps: ["Report at the delivery post office immediately — misdelivery needs a PO investigation", "Keep any delivery slip or photograph of the wrong article", "Escalate on CPGRAMS with the same reference"],
-    },
-    "Damaged article": {
-      prepare: ["Booking receipt and article number", "Photographs of the damaged article and packing", "Proof of value (invoice) for insured / VP articles"],
-      steps: ["Keep the article, its packing and the receipt until inspection is complete", "Apply at the booking post office — insured and registered articles have a claim process", "Escalate on CPGRAMS with photographs if the claim is refused"],
-    },
-    "Non-delivery of MO": {
-      prepare: ["Money Order receipt with the MO number", "Remitter and payee details", "Date of remittance"],
-      steps: ["Enquire at the remitting post office with the MO receipt", "Note the enquiry reference for follow-up", "Escalate on CPGRAMS if payment is not traced"],
-    },
-    "Misbehavior by staff": {
-      prepare: ["Date, time and office concerned", "Name or designation of the staff member if known", "Witnesses or any written record"],
-      steps: ["Report to the Sub-Postmaster or Postmaster of the office concerned first", "Escalate to the Superintendent / Senior Superintendent of Post Offices of the division", "Use CPGRAMS if no action is taken at the divisional level"],
-    },
-    "Savings-account service issue": {
-      prepare: ["Account number and branch (post office) name", "Transaction receipts / passbook", "Written request already submitted, if any"],
-      steps: ["Submit a written request at the account-holding post office and keep a stamped acknowledgement", "Use the Business workspace below for maturity, closure, loan or claim preparation", "Escalate on CPGRAMS if there is no response within a reasonable period"],
-    },
-    "Other service issue": {
-      prepare: ["Any receipt, booking slip or reference number", "Dates and the office concerned"],
-      steps: ["Raise the issue at the concerned post office and keep the acknowledgement", "Escalate to the divisional office if unresolved", "Use CPGRAMS for a formal, tracked grievance"],
-    },
-  };
-
-  const guidance = type ? GUIDANCE[type] : null;
-
-  return (
-    <div className="space-y-3">
-      <Card className="border-blue-200 bg-blue-50/60 p-3 dark:border-blue-900 dark:bg-blue-950/20"><div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="text-xs font-bold text-blue-950 dark:text-blue-100">Account or policy service—not a CPGRAMS claim?</p><p className="mt-0.5 text-[10px] leading-4 text-blue-950/75 dark:text-blue-100/75">For savings maturity, death, premature closure, loan or withdrawal preparation, use Savings Scheme Intelligence. For PLI/RPLI maturity, surrender, loan or death claim, use Postal Insurance Intelligence.</p></div>{onOpenBusiness && <Button type="button" size="sm" className="h-8 shrink-0 text-xs" onClick={onOpenBusiness}>Open Business services</Button>}</div></Card>
-      <Card className="p-4">
-        <div className="flex items-center gap-2 mb-3"><HelpCircle className="h-4 w-4 text-primary" /><h3 className="font-bold text-sm">Service Grievance</h3></div>
-        <p className="text-xs text-muted-foreground mb-3">Pick your issue to see what to prepare and how to escalate. This is not the route to calculate, approve or settle a savings or insurance claim.</p>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-1 mb-3">
-          {types.map((t) => (<button key={t} onClick={() => setType(t === type ? "" : t)} className={`px-1.5 py-1 rounded text-[9px] font-medium text-left ${type === t ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:bg-muted/70"}`}>{t}</button>))}
-        </div>
-
-        {guidance && (
-          <div className="mb-3 rounded-lg border border-primary/25 bg-primary/5 p-3">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-primary">Guidance · {type}</div>
-            <div className="mt-2 grid gap-3 sm:grid-cols-2">
-              <div>
-                <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Keep ready</div>
-                <ul className="mt-1 space-y-1">
-                  {guidance.prepare.map((item) => (<li key={item} className="flex gap-1.5 text-[11px] leading-4 text-foreground"><CheckCircle2 className="mt-0.5 h-3 w-3 flex-shrink-0 text-emerald-600" />{item}</li>))}
-                </ul>
-              </div>
-              <div>
-                <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">How to escalate</div>
-                <ol className="mt-1 space-y-1">
-                  {guidance.steps.map((step, i) => (<li key={step} className="flex gap-1.5 text-[11px] leading-4 text-foreground"><span className="mt-0.5 grid h-3.5 w-3.5 flex-shrink-0 place-items-center rounded-full bg-primary/15 text-[8px] font-black text-primary">{i + 1}</span>{step}</li>))}
-                </ol>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <Button className="w-full" disabled={!type} onClick={() => window.open("https://pgportal.gov.in/", "_blank")}><ExternalLink className="h-3.5 w-3.5 mr-1" /> Open CPGRAMS Portal{type ? ` for ${type}` : ""}</Button>
-        <div className="mt-2 flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
-          <span>Start at the concerned post office — CPGRAMS is the formal escalation route.</span>
-          <a href="https://www.indiapost.gov.in/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-primary hover:underline">India Post <ExternalLink className="h-2.5 w-2.5" /></a>
-        </div>
-      </Card>
-    </div>
-  );
-}
-
-// ============================================================================
-// FAQ CENTER
-// ============================================================================
-function FaqCenter() {
-  const [expanded, setExpanded] = useState<number | null>(0);
-  const faqs = [
-    { q: "What is the maximum weight of a letter?", a: "A letter can weigh up to 2 kg. Beyond this, it must be sent as a parcel." },
-    { q: "Where should I affix postage stamps?", a: "Right-hand top corner of the address side." },
-    { q: "How long does Speed Post take?", a: "24-72 hours for domestic delivery." },
-    { q: "Registered Post vs Speed Post?", a: "Registered Post provides tracked delivery with acknowledgment. Speed Post is express time-bound delivery with end-to-end tracking." },
-    { q: "Can I redirect my mail?", a: "Yes. Submit written redirection instructions at your post office. Free for letters within India; parcels charged half prepaid rate (NIL for troops). Valid 3 months." },
-    { q: "How do I track my Speed Post article?", a: "Visit indiapost.gov.in and enter your 13-character tracking number (e.g. EM123456789IN)." },
-    { q: "What savings schemes does India Post offer?", a: "9 schemes: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF. Plus PLI/RPLI for insurance." },
-    { q: "How do I open Sukanya Samriddhi account?", a: "Visit post office with child's birth certificate + parent's Aadhaar/PAN. For girl child under 10. Min Rs 250/year, max Rs 1.5L/year. 8.2% interest." },
-  ];
-  return (
-    <div className="space-y-1">
-      <div className="text-[9px] uppercase text-muted-foreground font-semibold mb-0.5">FAQ · {faqs.length} questions</div>
-      {faqs.map((f, i) => {
-        const isOpen = expanded === i;
-        return (
-          <Card key={i} className="overflow-hidden">
-            <button onClick={() => setExpanded(isOpen ? null : i)} className="w-full text-left p-2 hover:bg-muted/30 transition-colors">
-              <div className="flex items-center justify-between gap-2"><span className="text-[11px] font-semibold">{f.q}</span><ChevronRight className={`h-3 w-3 text-muted-foreground flex-shrink-0 transition-transform ${isOpen ? "rotate-90" : ""}`} /></div>
-            </button>
-            {isOpen && <div className="px-2 pb-2 text-[10px] text-muted-foreground leading-relaxed">{f.a}</div>}
-          </Card>
-        );
-      })}
-    </div>
   );
 }

@@ -105,13 +105,17 @@ describe("Calculator navigation", () => {
 
   it("keeps official external handoffs truthful instead of simulating tracking or circular ingestion", () => {
     const citizen = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta.url), "utf8");
+    const decoder = readFileSync(new URL("./ArticleDecoder.tsx", import.meta.url), "utf8");
     const circulars = readFileSync(new URL("./CircularIntelligence.tsx", import.meta.url), "utf8");
 
-    expect(citizen).toContain('Track on India Post');
-    expect(citizen).toContain('Official tracking opened');
-    expect(citizen).not.toContain('Cannot connect to India Post.');
-    expect(circulars).toContain('Manual import is not active yet');
-    expect(circulars).not.toContain('Click to simulate PDF upload');
-    expect(circulars).not.toContain('Circular processed successfully!');
+    // The tracking handoff now lives in the Article Decoder — still the official
+    // portal, still honest, but with the anatomy explained instead of a blind link-out.
+    expect(decoder).toContain("indiapost.gov.in");
+    expect(decoder).toContain("confirm a live status on the official tracker");
+    expect(decoder).not.toContain("Cannot connect to India Post.");
+    expect(citizen).not.toContain("Cannot connect to India Post.");
+    expect(circulars).toContain("Manual import is not active yet");
+    expect(circulars).not.toContain("Click to simulate PDF upload");
+    expect(circulars).not.toContain("Circular processed successfully!");
   });
 });
