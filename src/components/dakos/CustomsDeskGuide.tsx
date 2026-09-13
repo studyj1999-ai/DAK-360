@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import StudyExpand from "./StudyExpand";
 
 /* The Customs Desk — our own guide to foreign post: how international mail
  * is really handled, the CN22/CN23 declaration line, the red lines, and a
@@ -413,8 +414,68 @@ export default function CustomsDeskGuide() {
         </Card>
       </motion.div>
 
-      {/* ── Honest corner ── */}
+      {/* ── Expanded study — tap to go deeper ── */}
       <motion.div {...fade(9)}>
+        <StudyExpand
+          accent="indigo"
+          topics={[
+            {
+              title: "Inside the Foreign Post Office",
+              blocks: [
+                {
+                  h: "The gateways",
+                  b: "International mail does not leave from every town — it funnels into Foreign Post Offices, the classic gateways being Mumbai, Delhi, Kolkata and Chennai, with sub-FPOs and Export Extension Counters widening the map. Everything you post abroad touches one of these doors.",
+                },
+                {
+                  h: "Customs inside a post office",
+                  b: "The Postal Appraising Department (PAD) is a customs formation physically stationed inside the FPO, led by a Deputy or Assistant Commissioner of Customs. It examines, classifies and assesses every inbound and outbound item — documents and bona-fide gifts pass with light handling; goods get assessed, duty-tagged or detained.",
+                },
+                {
+                  h: "What happens to a doubtful parcel",
+                  b: "Suspicious items are opened in the presence of records, assessed for prohibited content, and either released with duty, returned to sender, or confiscated and disposed under customs law. The declaration you wrote decides how gently this goes.",
+                },
+              ],
+            },
+            {
+              title: "CN22 vs CN23 in depth",
+              blocks: [
+                {
+                  h: "The 300 SDR line",
+                  b: "SDR is the IMF's Special Drawing Right — the neutral unit postal rules the world over use for value thresholds. Under SDR 300, the green CN22 carries your contents and value in brief; above it, the detailed CN23 takes over with item-by-item description and the extra fields destination customs wants.",
+                },
+                {
+                  h: "Why honesty is the strategy",
+                  b: "Under-declaration saves pennies of duty and risks the whole parcel — customs can seize, fine and blacklist. The declaration travels on the skin of the item precisely so both borders read the same truth: your words carry your parcel.",
+                },
+                {
+                  h: "The e-commerce wrinkle",
+                  b: "Commercial shipments above the line also ride the tracking and data pipelines — the CN23 feeds destination customs pre-arrival data in many countries, which is how e-commerce packets clear before the plane lands.",
+                },
+              ],
+            },
+            {
+              title: "The duty toolbox",
+              blocks: [
+                {
+                  h: "Receiving in India",
+                  b: "Personal imports by post up to ₹1,000 CIF value sail in duty-free; above that, heading 9804 of the customs tariff applies at 42.08% — 10% basic customs duty plus 10% Social Welfare Surcharge plus 28% IGST. Commercial imports classify under the full tariff instead.",
+                },
+                {
+                  h: "Selling abroad",
+                  b: "Commercial and e-commerce exporters file a Postal Bill of Export at the FPO with invoice, packing list, IEC and GSTN; small exporters get hand-holding at Dak Ghar Niryat Kendras. The USA route since 15 October 2025 runs Delivery Duty Paid — duty collected at booking itself.",
+                },
+                {
+                  h: "Reading the times we live in",
+                  b: "When America changed its de minimis rules in August 2025, India paused goods consignments to the USA — letters, documents and gifts under USD 100 still flew. It is the standing lesson: the destination's customs law shapes the postal service you buy.",
+                },
+              ],
+            },
+          ]}
+        />
+      </motion.div>
+
+      {/* ── Honest corner ── */}
+      <motion.div {...fade(10)}>
         <Card className="border-amber-300/60 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/20">
           <div className="mb-1.5 flex items-center gap-1.5">
             <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
@@ -438,7 +499,7 @@ export default function CustomsDeskGuide() {
       </motion.div>
 
       {/* ── Exam corner ── */}
-      <motion.div {...fade(10)}>
+      <motion.div {...fade(11)}>
         <Card className="border-violet-300/60 bg-violet-50/50 p-3 dark:border-violet-900 dark:bg-violet-950/20">
           <div className="mb-2 flex items-center gap-1.5">
             <GraduationCap className="h-3.5 w-3.5 text-violet-600" />
@@ -460,7 +521,7 @@ export default function CustomsDeskGuide() {
       </motion.div>
 
       {/* ── Footer — verify line ── */}
-      <motion.div {...fade(11)} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-2">
+      <motion.div {...fade(12)} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-2">
         <p className="min-w-0 text-[9px] leading-3.5 text-muted-foreground">
           Our own summary for orientation — prohibitions and country conditions change, so verify on the
           India Post prohibited-items page before booking.

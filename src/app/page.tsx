@@ -393,7 +393,7 @@ export default function Home() {
                 />
               )}
               {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
-              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} onOpenBooking={() => navigateTo("business", "articles")} />}
+              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}

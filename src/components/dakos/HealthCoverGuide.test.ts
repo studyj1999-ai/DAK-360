@@ -9,7 +9,7 @@ import {
 const citizen = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta.url), "utf8");
 const guide = readFileSync(new URL("./HealthCoverGuide.tsx", import.meta.url), "utf8");
 
-describe("Health Cover at the Postal Counter — IPPB route infographic", () => {
+describe("Health Cover at the Postal Counter — IPPB-resource infographic", () => {
   it("mounts the guide as a citizen feature tile routed to HealthCoverGuide", () => {
     expect(citizen).toContain("Health Cover");
     expect(citizen).toContain("IPPB route to insurance");
@@ -20,27 +20,46 @@ describe("Health Cover at the Postal Counter — IPPB route infographic", () => 
     expect(citizen).toContain('{feature === "find" && <PostOfficeLookup />}');
   });
 
-  it("is an original infographic — sections, stepper, layers, honest + exam corners", () => {
-    // Infographic structure: hero, stat blocks, four-step flow, six layers.
+  it("shows the shelf IPPB actually offers — plans, partners and price anchors", () => {
     expect(guide).toContain("Health Cover at the Postal Counter");
     expect(guide).toContain("The 30-second idea");
+    expect(guide).toContain("The plan shelf");
+    // Niva Bupa Super Top-Up — the ₹899 anchor over a ₹2 lakh deductible.
+    expect(guide).toContain("Super Top-Up");
+    expect(guide).toContain("Niva Bupa");
+    expect(guide).toContain("₹899");
+    expect(guide).toContain("₹1,399");
+    expect(guide).toContain("₹1,799");
+    expect(guide).toContain("₹15 lakh");
+    expect(guide).toContain("₹2 lakh deductible");
+    // Tata AIG Medicare — restore benefit and the 36-month PED wait.
+    expect(guide).toContain("Medicare");
+    expect(guide).toContain("Tata AIG");
+    expect(guide).toContain("100% Restore Benefit");
+    expect(guide).toContain("36-month wait");
+    // Personal accident and the Shramik scheme — the counter's own covers.
+    expect(guide).toContain("Personal Accident");
+    expect(guide).toContain("₹549");
+    expect(guide).toContain("₹749");
+    expect(guide).toContain("Shramik Suraksha");
+    expect(guide).toContain("₹289");
+    expect(guide).toContain("₹499");
+  });
+
+  it("carries the full infographic body — steps, spectrum, deductible, claims", () => {
     expect(guide).toContain("How it works — the four steps");
-    expect(guide).toContain("The six protection layers");
-    expect(guide).toContain("Hospital Shield");
-    expect(guide).toContain("The Booster");
-    expect(guide).toContain("Day-Care & Modern");
-    expect(guide).toContain("Around the Stay");
-    expect(guide).toContain("Wellness Layer");
-    expect(guide).toContain("Accident Guard");
-    // Our signature honesty and exam corners.
-    expect(guide).toContain("Honest corner — read before you buy");
-    expect(guide).toContain("bridge, not the promise");
-    expect(guide).toContain("Exam corner — rapid-fire facts");
-    expect(guide).toContain("Corporate Agent");
-    // The social-security strip and the verify footer.
-    expect(guide).toContain("PMJJBY");
-    expect(guide).toContain("PMSBY");
-    expect(guide).toContain("verify current");
+    expect(guide).toContain("What the cover pays");
+    expect(guide).toContain("Day-care procedures");
+    expect(guide).toContain("AYUSH");
+    expect(guide).toContain("Tele-consultation");
+    expect(guide).toContain("Preventive check-ups");
+    expect(guide).toContain("The deductible picture");
+    expect(guide).toContain("Claims — the two doors");
+    expect(guide).toContain("Cashless");
+    expect(guide).toContain("Reimbursement");
+    // Colourful, content-rich: the hero and the shelf use gradients.
+    expect(guide).toContain("bg-gradient-to-br");
+    expect(guide).toContain("dak-glow");
   });
 
   it("explains the model correctly in our own words — IPPB never underwrites", () => {
@@ -49,10 +68,29 @@ describe("Health Cover at the Postal Counter — IPPB route infographic", () => 
     expect(guide).toContain("never writes insurance");
     expect(guide).toContain("corporate-agent licence");
     expect(guide).toContain("IRDAI");
-    // Deductible logic is taught, not just named.
-    expect(guide).toContain("wakes up only after your deductible");
+    expect(guide).toContain("Bajaj Allianz");
+    // Deductible logic is taught with a worked picture.
+    expect(guide).toContain("wakes up after your deductible");
+    // Waiting-period truths, including the IRDAI cap.
+    expect(guide).toContain("3 years");
     // Tax benefit stated.
     expect(guide).toContain("Section 80D");
+  });
+
+  it("offers expanded study and keeps our signature honesty and exam corners", () => {
+    expect(guide).toContain("StudyExpand");
+    expect(guide).toContain("Payments bank vs a full bank");
+    expect(guide).toContain("The corporate-agent licence — who promises what");
+    expect(guide).toContain("Deductible math, worked out");
+    expect(guide).toContain("Tax: Section 80D");
+    expect(guide).toContain("Honest corner — read before you buy");
+    expect(guide).toContain("bridge, not the promise");
+    expect(guide).toContain("Exam corner — rapid-fire facts");
+    // The social-security strip and the verify footer.
+    expect(guide).toContain("PMJJBY");
+    expect(guide).toContain("PMSBY");
+    expect(guide).toContain("verify current");
+    expect(guide).toContain("ippbonline.bank.in/web/ippb/health-insurance");
   });
 
   it("keeps the guide our own summary — sells nothing and says so", () => {

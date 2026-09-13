@@ -3,16 +3,16 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  PackageSearch, CheckCircle2, AlertTriangle, Ban, Search, Send,
+  PackageSearch, CheckCircle2, AlertTriangle, Ban, Send,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import StudyExpand from "./StudyExpand";
 
 /* Send Checker — "Can I post this?" in one tap. Our own plain-English
  * summary of what the India Post rules prohibit, restrict or welcome,
- * each with the right service and packing note. Written for citizens
- * and counter practice alike — the same facts the exam asks. */
+ * each with the right service and packing note. The browse is the whole
+ * interface — no search box, just the verdicts, filterable at a tap. */
 
 type Verdict = "allowed" | "restricted" | "prohibited";
 
@@ -136,18 +136,11 @@ const VERDICT_META: Record<Verdict, { icon: typeof CheckCircle2; label: string; 
 };
 
 export default function SendChecker() {
-  const [query, setQuery] = useState("");
   const [verdictFilter, setVerdictFilter] = useState<Verdict | "all">("all");
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return ITEMS.filter((it) => {
-      const matchesVerdict = verdictFilter === "all" || it.verdict === verdictFilter;
-      if (!q) return matchesVerdict;
-      const hay = [it.item, ...it.keywords, it.rule].join(" ").toLowerCase();
-      return matchesVerdict && hay.includes(q);
-    });
-  }, [query, verdictFilter]);
+    return ITEMS.filter((it) => verdictFilter === "all" || it.verdict === verdictFilter);
+  }, [verdictFilter]);
 
   const counts = useMemo(() => ({
     allowed: ITEMS.filter((i) => i.verdict === "allowed").length,
@@ -164,19 +157,11 @@ export default function SendChecker() {
           <Badge variant="outline" className="ml-auto text-[8px] py-0">Can I post this?</Badge>
         </div>
         <p className="text-xs text-muted-foreground mb-3">
-          One tap before you queue at the counter — search any item and see whether the mail
-          rules say yes, yes-with-conditions, or never.
+          One tap before you queue at the counter — browse the mail rules at a glance and see
+          whether what you hold is welcome, travels with conditions, or never travels at all.
         </p>
 
-        <div className="flex gap-2 mb-2">
-          <div className="relative flex-1">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-            <Input placeholder="Search — cash, gold, liquids, sweets, batteries..." value={query}
-              onChange={(e) => setQuery(e.target.value)} className="pl-8" />
-          </div>
-        </div>
-
-        {/* verdict filter chips */}
+        {/* verdict filter chips — the browse controls */}
         <div className="flex flex-wrap gap-1 mb-1">
           {(["all", "allowed", "restricted", "prohibited"] as const).map((v) => {
             const active = verdictFilter === v;
@@ -214,11 +199,60 @@ export default function SendChecker() {
         {filtered.length === 0 && (
           <Card className="p-3 text-center">
             <p className="text-[11px] text-muted-foreground">
-              Nothing matches “{query}”. When in doubt, ask DAK AI — or simply ask at the counter; the rule book has the final word.
+              Nothing under this filter right now — switch back to All. When in doubt, ask DAK AI — or simply ask at the counter; the rule book has the final word.
             </p>
           </Card>
         )}
       </motion.div>
+
+      <StudyExpand
+        accent="emerald"
+        topics={[
+          {
+            title: "Why the mail bag is so strict",
+            blocks: [
+              {
+                h: "One sealed bag, many senders",
+                b: "Every postal article travels squeezed with hundreds of strangers' items in one sealed bag. A leaking bottle, a smouldering parcel or a frightened animal does not damage one mail piece — it damages everyone's. That shared space is the reason the prohibition list exists at all.",
+              },
+              {
+                h: "The restrictions are protective, not hostile",
+                b: "Most “restricted” verdicts simply demand honest packing and declaration: leak-proof seals for liquids, prescriptions for medicines abroad, battery declarations for electronics. The rule meets you halfway — the packing is your half.",
+              },
+            ],
+          },
+          {
+            title: "The legal spine behind the verdicts",
+            blocks: [
+              {
+                h: "Narcotics and psychotropics",
+                b: "The NDPS Act makes narcotic and psychotropic substances absolute non-starters in the mail — enforcement is criminal, not postal. No packing, declaration or insurance route around it exists.",
+              },
+              {
+                h: "Explosives, arms and dangerous goods",
+                b: "Explosives and ammunition are barred outright; acids, fuels and corrosives follow. For international air movement, lithium batteries live under air-transport rules — installed-and-switched-off travels differently from loose cells, which is why the counter asks.",
+              },
+              {
+                h: "Money has its own postal route",
+                b: "Currency in an envelope is prohibited because the mail is not a value channel — the Money Order family is. eMO, iMO and bank transfers carry the trail a financial transaction deserves; posting cash abandons it.",
+              },
+            ],
+          },
+          {
+            title: "Valuables and the insured route",
+            blocks: [
+              {
+                h: "Insured post, not ordinary post",
+                b: "Gold, jewellery and high-value items travel only when insured and declared at the counter. The premium buys an audited chain: sealed before acceptance, opened only at delivery with the addressee present.",
+              },
+              {
+                h: "Why the receipt is part of the protection",
+                b: "The booking receipt with the article number is the key to tracking, claims and — on the new 24/48 tiers — the postage refund. Keep it until delivery is confirmed, not just until you leave the counter.",
+              },
+            ],
+          },
+        ]}
+      />
 
       <p className="px-1 text-[9px] leading-3.5 text-muted-foreground">
         Our plain-English summary of the postal prohibitions and restrictions — the counter's rule book

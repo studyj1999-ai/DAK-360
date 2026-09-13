@@ -8,6 +8,7 @@ import {
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import StudyExpand from "./StudyExpand";
 
 /* The 24/48 Clock — our own infographic briefing on India Post's time-definite
  * Speed Post tiers (launched 17 March 2026; retail tariffs re-notified with
@@ -174,7 +175,7 @@ export default function DeliveryClockGuide() {
             Delivery reaches <span className="font-semibold text-foreground">every pin code of these six cities</span> —
             but the promise runs on <span className="font-semibold text-foreground">metro-to-metro corridors</span> only.
             From the metros outward, classic Speed Post windows hold: local about a day, same state 1–2 days,
-            the rest of the country 2–4 days — connectivity decides. The Article Decoder shows each
+            the rest of the country 2–4 days — connectivity decides. The Barcode Scan tool shows each
             family&apos;s honest window.
           </p>
         </Card>
@@ -261,8 +262,64 @@ export default function DeliveryClockGuide() {
         </Card>
       </motion.div>
 
-      {/* ── Honest corner ── */}
+      {/* ── Expanded study — tap to go deeper ── */}
       <motion.div {...fade(8)}>
+        <StudyExpand
+          accent="amber"
+          topics={[
+            {
+              title: "How a delivery date becomes a promise",
+              blocks: [
+                {
+                  h: "The cut-off is the contract",
+                  b: "The clock does not start when you decide to post — it starts at the 4 PM booking cut-off at an identified Post Office. Book at 3:50 PM and tomorrow is yours; book at 4:10 PM and the next working day owns the promise. The cut-off exists because metro sorting and dispatch flights are scheduled to the minute.",
+                },
+                {
+                  h: "The metro corridor machine",
+                  b: "Bookings from the six cities funnel into metro sorting hubs, ride overnight air or dedicated surface legs between them, and land for next-day or second-day delivery across every pin code of the destination metro — Sundays included, because the premium tiers count calendar days, not working days.",
+                },
+                {
+                  h: "When the promise breaks",
+                  b: "A missed D+1 or D+2 date triggers the money-back claim: file online within 7 days, quoting the article number on your booking receipt. The refund covers the postage — the premium you paid for the clock — and it is claimed by the sender.",
+                },
+              ],
+            },
+            {
+              title: "Reading the price ladder like a clerk",
+              blocks: [
+                {
+                  h: "Two anchors, one ladder",
+                  b: "24 Speed Post opens at ₹38 local and ₹94 inter-metro up to 50 g — distance decides the first rung. 48 Speed Post posts one price, ₹61, for any distance up to 50 g — the cheaper clock trades a day for a flat rate. Above 50 g, slab tables take over and the numbers climb by weight.",
+                },
+                {
+                  h: "The GST and Gazette discipline",
+                  b: "Every quoted slab excludes GST, which is added at booking. The ladder itself moves only by Gazette order — the current one notified vide S.O. 4241(E) with effect from 1 August 2026, after the May 2026 parcel-slab cut. A clerk quotes from the day's counter chart, never from memory.",
+                },
+                {
+                  h: "Document or parcel — the first test",
+                  b: "The July 2026 definition decides the lane before any rate is quoted: paper-like, 500 g or lighter, within 420 × 297 × 24 mm takes the document slabs; anything heavier, bigger or carrying goods takes parcel slabs. Misreading the lane is the classic pricing mistake — and a classic exam question.",
+                },
+              ],
+            },
+            {
+              title: "Beyond the six metros",
+              blocks: [
+                {
+                  h: "Where the guarantee ends",
+                  b: "Book Delhi to Guwahati and the 24/48 clocks do not apply — the guarantee is metro-to-metro only. What applies instead are the classic Speed Post norms: about a day within the same city, 1–2 days within the state, 2–4 days across the country, with connectivity always holding the final word.",
+                },
+                {
+                  h: "How to quote honestly",
+                  b: "Outside the six metros, give a window, not a date — and say which one you are giving. Inside the metros, ask what time it is: before 4 PM the promise is real, after it the next working day starts the clock. Honest quoting is the habit the exam tests and customers remember.",
+                },
+              ],
+            },
+          ]}
+        />
+      </motion.div>
+
+      {/* ── Honest corner ── */}
+      <motion.div {...fade(9)}>
         <Card className="border-amber-300/60 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/20">
           <div className="mb-1.5 flex items-center gap-1.5">
             <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
@@ -286,7 +343,7 @@ export default function DeliveryClockGuide() {
       </motion.div>
 
       {/* ── Exam corner ── */}
-      <motion.div {...fade(9)}>
+      <motion.div {...fade(10)}>
         <Card className="border-violet-300/60 bg-violet-50/50 p-3 dark:border-violet-900 dark:bg-violet-950/20">
           <div className="mb-2 flex items-center gap-1.5">
             <GraduationCap className="h-3.5 w-3.5 text-violet-600" />
@@ -308,7 +365,7 @@ export default function DeliveryClockGuide() {
       </motion.div>
 
       {/* ── Footer — verify line ── */}
-      <motion.div {...fade(10)} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-2">
+      <motion.div {...fade(11)} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-2">
         <p className="min-w-0 text-[9px] leading-3.5 text-muted-foreground">
           Our own summary for orientation — tariffs and corridors change by Gazette order, so verify
           today&apos;s chart at the counter or on the India Post portal before booking.
