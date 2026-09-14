@@ -434,9 +434,11 @@ export const examPapers: SyllabusPaper[] = [
 
 /**
  * Every study page in the library belongs to an exam track. The first track
- * (MTS / Postman / Mail Guard) is complete and fully built; the PA/SA track
- * shows the planned pattern and the books that already apply while its
- * dedicated chapters are being authored.
+ * (MTS / Postman / Mail Guard) is complete and fully built. The PA/SA track
+ * carries NO study materials yet — its bookIds stay empty and nothing from
+ * another exam's shelf is shown inside it; the track exists only to show
+ * the researched paper pattern and an honest "materials not added yet"
+ * state until the dedicated PA/SA series is authored.
  */
 
 export type ExamTrackId = "mts-pm-mg" | "pa-sa";
@@ -517,10 +519,10 @@ export const examTracks: ExamTrack[] = [
     shortLabel: "PA · SA",
     title: "Postal Assistant / Sorting Assistant",
     status: "coming-soon",
-    tagline: "Next in line — building starts once the MTS · Postman · Mail Guard track is finished",
+    tagline: "Coming next — study materials not added yet",
     description:
-      "The PA/SA recruitment track: a single 120-minute paper of 100 questions — postal knowledge from the PO Guide and manuals, arithmetic, and general awareness. The dedicated PA/SA chapter series, PYQ sets and typing-test guidance are being prepared.",
-    bookIds: ["book-po-guide-part-i", "book-posb-savings", "book-rms-mail-network"],
+      "The PA/SA recruitment track: a single 120-minute paper of 100 questions — postal knowledge, arithmetic and general awareness. The dedicated PA/SA chapter series, PYQ sets and typing-test guidance have not been added yet; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track. Study that complete track in the meantime.",
+    bookIds: [],
     papers: paSaPapers,
     pyqExamCodes: ["PA", "SA"],
   },
@@ -573,9 +575,9 @@ function trackBooksOf(track: ExamTrack): AcademyBook[] {
 
 /**
  * The study-material chapter groups of one paper of an exam track —
- * chapters grouped by their manual, in shelf order. For the PA/SA track
- * every chapter of the track's books teaches Part A (postal knowledge) of
- * its single paper.
+ * chapters grouped by their manual, in shelf order. A track with no books
+ * (PA/SA until its series is authored) returns no groups at all, so no
+ * other exam's chapters ever appear inside it.
  */
 export function paperStudyGroups(track: ExamTrack, paper: SyllabusPaper): PaperChapterGroup[] {
   const books = trackBooksOf(track);
@@ -583,7 +585,7 @@ export function paperStudyGroups(track: ExamTrack, paper: SyllabusPaper): PaperC
   const groups: PaperChapterGroup[] = [];
   for (const book of books) {
     const primary = singlePaperTrack
-      ? book.chapters // PA/SA: all chapters teach Part A of the one paper
+      ? book.chapters
       : book.chapters.filter((chapter) => chapter.paper === paperLabel(paper.code));
     if (primary.length > 0) {
       groups.push({ book, chapters: primary });
@@ -602,6 +604,13 @@ export function paperStudyGroups(track: ExamTrack, paper: SyllabusPaper): PaperC
 /** The other paper a chapter is also asked in, if any (e.g. "Paper II"). */
 export function alsoAskedIn(chapterId: string): string | null {
   return CHAPTER_CROSS_REFERENCES[chapterId] ?? null;
+}
+
+/** The track whose shelf actually owns this chapter's book — deep links and
+ *  cross-track opens resolve to the owner so a chapter is never displayed
+ *  under a track that does not carry it (the PA/SA track owns nothing). */
+export function owningTrackOf(bookId: string): ExamTrack | null {
+  return examTracks.find((track) => track.bookIds.includes(bookId)) ?? null;
 }
 
 /** Prev/next navigation scoped to an exam track's books, so reading never

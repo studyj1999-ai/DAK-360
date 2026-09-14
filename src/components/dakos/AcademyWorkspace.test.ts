@@ -113,3 +113,40 @@ describe("AcademyExamHome — one exam, three things: materials, syllabus, PYQs"
     expect(examHomeSource).not.toContain("fetch(");
   });
 });
+
+describe("Academy PA/SA track — no borrowed study materials", () => {
+  it("shows the coming-soon exam home without any MTS/PM/MG chapters", () => {
+    // The honest panel replaces the chapter lists on a track without materials.
+    expect(examHomeSource).toContain("PA/SA study materials not added yet");
+    expect(examHomeSource).toContain("Nothing is borrowed from another exam");
+    expect(examHomeSource).toContain("Switch to the complete track");
+    expect(examHomeSource).toContain('"Study materials not added yet"');
+    expect(examHomeSource).toContain('"Not added yet"');
+    // Continue reading and the progress strip stay hidden on that track.
+    expect(examHomeSource).toContain("{!comingSoon && (lastBook && lastChapter ?");
+    // The old "Part A books already teach" claim is gone.
+    expect(examHomeSource).not.toContain("already teach the postal-knowledge");
+    expect(examHomeSource).not.toContain("usable today");
+  });
+
+  it("keeps the syllabus sheet honest: pattern real, materials absent", () => {
+    expect(workspaceSource).toContain("Study materials not added yet.");
+    expect(workspaceSource).toContain("borrows nothing from the MTS");
+    expect(workspaceSource).toContain('"Not added"');
+    expect(workspaceSource).not.toContain("already teach most of Part A");
+    expect(workspaceSource).not.toContain("cover a large share of Part A");
+  });
+
+  it("opens chapters only under the track whose shelf owns their book", () => {
+    expect(workspaceSource).toContain("owningTrackOf");
+    expect(workspaceSource).toContain("!getExamTrack(examTrackId).bookIds.includes(book.id)");
+    expect(workspaceSource).toContain("getExamTrack(loaded).bookIds.includes(deepBook.id)");
+  });
+
+  it("marks the PA/SA picker card honestly — no MTS chapter counts on it", () => {
+    expect(pickerSource).toContain("Chapters — not added");
+    expect(pickerSource).toContain("PYQs — with the series");
+    expect(pickerSource).toContain("The PA · SA track carries no");
+    expect(pickerSource).not.toContain("Part A books are usable today");
+  });
+});

@@ -35,7 +35,6 @@ import {
   type ExamTrack,
   type SyllabusPaper,
 } from "@/data/academyLibrary";
-
 const BOOK_ICONS = { guide: BookOpen, savings: PiggyBank, rail: Train, postman: Footprints } as const;
 
 export default function AcademyExamHome({
@@ -88,7 +87,9 @@ export default function AcademyExamHome({
           <ArrowLeft className="h-3.5 w-3.5" /> All exams
         </button>
         <span className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
-          {trackChapterCount} chapters · {academyLibraryStats.rules} rules · {academyLibraryStats.pyqs} PYQs
+          {comingSoon
+            ? "Study materials not added yet"
+            : `${trackChapterCount} chapters · ${academyLibraryStats.rules} rules · ${academyLibraryStats.pyqs} PYQs`}
         </span>
       </div>
 
@@ -105,7 +106,7 @@ export default function AcademyExamHome({
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
               {comingSoon ? (
                 <>
-                  <HardHat className="h-3.5 w-3.5" /> Building next · usable today
+                  <HardHat className="h-3.5 w-3.5" /> Coming soon
                 </>
               ) : (
                 <>
@@ -116,7 +117,7 @@ export default function AcademyExamHome({
             <h1 className="mt-3.5 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
             <p className="mt-3 text-sm leading-6 text-white/85">
               {comingSoon
-                ? "The dedicated PA/SA chapter series and PYQ sets are being built after the MTS · Postman · Mail Guard track. The Part A books below already teach the postal-knowledge portion of the exam."
+                ? "The PA/SA study materials have not been added yet — no chapters, PYQ sets or typing guidance from this track. Study the complete MTS · Postman · Mail Guard track in the meantime; this page will open with its dedicated series when it is written."
                 : examTrack.description}
             </p>
           </div>
@@ -138,14 +139,14 @@ export default function AcademyExamHome({
             >
               <NotebookPen className="h-4 w-4" aria-hidden />
               <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">PYQ practice</p>
-              <p className="text-sm font-black">{academyLibraryStats.pyqs} questions</p>
+              <p className="text-sm font-black">{comingSoon ? "Not added yet" : `${academyLibraryStats.pyqs} questions`}</p>
             </button>
           </div>
         </div>
       </div>
 
-      {/* ── Continue reading ───────────────────────────────────────────── */}
-      {lastBook && lastChapter ? (
+      {/* ── Continue reading — hidden on a track without its own materials ── */}
+      {!comingSoon && (lastBook && lastChapter ? (
         <div className="flex flex-col gap-4 rounded-[1.75rem] border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div className="flex min-w-0 items-center gap-4">
             <button
@@ -189,7 +190,7 @@ export default function AcademyExamHome({
           </div>
         </div>
       ) : (
-        readCount > 0 && (
+        !comingSoon && readCount > 0 && (
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-dashed bg-muted/40 p-4 text-xs font-semibold text-muted-foreground">
             <span>
               {readCount} of {academyLibraryStats.chapters} chapters marked read ({overallProgress}%).
@@ -203,22 +204,50 @@ export default function AcademyExamHome({
             </button>
           </div>
         )
-      )}
+      ))}
 
-      {/* ── Study materials — paper by paper ──────────────────────────── */}
+      {/* ── Study materials — active tracks list chapters paper by paper;
+           a track without its own materials says so, honestly ───────── */}
       <div className="space-y-4">
         <h2 className="px-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">Study materials</h2>
-        {examTrack.papers.map((paper, index) => (
-          <PaperSection
-            key={paper.code}
-            paper={paper}
-            track={examTrack}
-            accent={index % 2 === 0 ? "from-slate-700 to-slate-500" : "from-rose-500 to-orange-400"}
-            readChapterIds={readChapterIds}
-            onOpenChapter={onOpenChapter}
-            onOpenSyllabus={onOpenSyllabus}
-          />
-        ))}
+        {comingSoon ? (
+          <div className="flex flex-col gap-3 rounded-[1.75rem] border border-amber-500/30 bg-gradient-to-br from-amber-50/70 via-orange-50/40 to-transparent p-5 dark:from-amber-950/20 dark:via-orange-950/10 dark:to-transparent sm:p-6">
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
+                <HardHat className="h-4 w-4" aria-hidden />
+              </span>
+              <div>
+                <p className="text-base font-black">PA/SA study materials not added yet</p>
+                <p className="text-xs font-semibold text-muted-foreground">Nothing is borrowed from another exam&apos;s shelf</p>
+              </div>
+            </div>
+            <p className="text-sm leading-6 text-muted-foreground">
+              The dedicated PA/SA chapter series, PYQ sets and typing-test guidance are not written yet — so this track
+              shows no chapters. The MTS · Postman · Mail Guard track beside it is complete with {academyLibraryStats.chapters} chapters,
+              {" "}{academyLibraryStats.rules} rules and {academyLibraryStats.pyqs} PYQs; study it from the exam picker until the
+              PA/SA series lands here.
+            </p>
+            <button
+              type="button"
+              onClick={onBackToExams}
+              className="inline-flex w-fit items-center gap-1.5 rounded-xl bg-foreground px-4 py-2.5 text-xs font-black text-background transition hover:opacity-90"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Switch to the complete track
+            </button>
+          </div>
+        ) : (
+          examTrack.papers.map((paper, index) => (
+            <PaperSection
+              key={paper.code}
+              paper={paper}
+              track={examTrack}
+              accent={index % 2 === 0 ? "from-slate-700 to-slate-500" : "from-rose-500 to-orange-400"}
+              readChapterIds={readChapterIds}
+              onOpenChapter={onOpenChapter}
+              onOpenSyllabus={onOpenSyllabus}
+            />
+          ))
+        )}
       </div>
     </div>
   );

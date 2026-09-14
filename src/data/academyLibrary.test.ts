@@ -11,6 +11,7 @@ import {
   findBookOfChapter,
   getExamTrack,
   nextChapter,
+  owningTrackOf,
   paperLabel,
   paperStudyGroups,
   previousChapter,
@@ -141,11 +142,9 @@ describe("academy library data — built manual by manual", () => {
       "Part B — Arithmetic",
       "Part C — General Awareness",
     ]);
-    // The PA/SA track already points at real books usable today.
-    for (const id of paSa?.bookIds ?? []) {
-      expect(academyBooks.find((b) => b.id === id), id).toBeTruthy();
-    }
-    expect(paSa?.bookIds).toContain("book-po-guide-part-i");
+    // PA/SA study materials are NOT added yet — the track owns no books and
+    // never borrows chapters from the MTS/PM/MG shelf.
+    expect(paSa?.bookIds).toEqual([]);
   });
 
   it("resolves track ids safely, falling back to the first track", () => {
@@ -195,13 +194,19 @@ describe("academy library data — built manual by manual", () => {
     expect(paperStudyGroups(mts, paper3!)).toHaveLength(0);
     expect(paperStudyGroups(mts, paper4!)).toHaveLength(0);
 
-    // The PA/SA single paper: every chapter of its books teaches Part A.
+    // The PA/SA track owns no books — its single paper shows NO chapters
+    // (MTS/PM/MG material must never appear inside it).
     const paSa = getExamTrack("pa-sa");
-    const paSaGroups = paperStudyGroups(paSa, paSa.papers[0]);
-    const paSaChapters = paSaGroups.flatMap((g) => g.chapters);
-    const paSaBookChapters = paSa.bookIds
-      .flatMap((id) => academyBooks.find((b) => b.id === id)?.chapters ?? []);
-    expect(paSaChapters).toHaveLength(paSaBookChapters.length);
+    expect(paperStudyGroups(paSa, paSa.papers[0])).toHaveLength(0);
+  });
+
+  it("resolves chapters only under the track whose shelf owns their book", () => {
+    // owningTrackOf maps every book to the MTS/PM/MG track (PA/SA owns nothing).
+    for (const book of academyBooks) {
+      expect(owningTrackOf(book.id)?.id).toBe("mts-pm-mg");
+    }
+    expect(owningTrackOf("book-po-guide-part-i")?.id).toBe("mts-pm-mg");
+    expect(owningTrackOf("no-such-book")).toBeNull();
   });
 
   it("cross-references the PO Guide delivery topics into Paper II", () => {

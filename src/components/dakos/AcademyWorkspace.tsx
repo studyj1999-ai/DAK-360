@@ -18,6 +18,7 @@ import {
   examTracks,
   findBookOfChapter,
   getExamTrack,
+  owningTrackOf,
   type AcademyBook,
   type ExamTrack,
   type ExamTrackId,
@@ -61,7 +62,7 @@ function saveExamTrackId(id: ExamTrackId) {
 }
 
 export const academyWorkspaceLibraryDescription =
-  "Study pages arranged exam-wise: the Academy opens on the exam picker — MTS / Postman / Mail Guard (complete today) or PA / SA (coming next). Each exam shows its own study materials arranged paper by paper from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII, plus its syllabus and PYQ bank. Every chapter opens instantly as a complete colorful lesson.";
+  "Study pages arranged exam-wise: the Academy opens on the exam picker — MTS / Postman / Mail Guard (complete today) or PA / SA (coming next — its study materials are not added yet, and nothing is borrowed from another exam). Each exam shows its own study materials arranged paper by paper from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII, plus its syllabus and PYQ bank. Every chapter opens instantly as a complete colorful lesson.";
 
 export default function AcademyWorkspace({
   initialChapterId,
@@ -79,7 +80,20 @@ export default function AcademyWorkspace({
   const deepChapter = deepBook?.chapters.find((candidate) => candidate.id === initialChapterId) ?? null;
   const [view, setView] = useState<View>(initialView ?? (deepChapter ? "chapter" : "exams"));
   const [chapter, setChapter] = useState<AcademyChapter | null>(deepChapter);
-  const [examTrackId, setExamTrackId] = useState<ExamTrackId>(() => loadExamTrackId());
+  const [examTrackId, setExamTrackId] = useState<ExamTrackId>(() => {
+    const loaded = loadExamTrackId();
+    // A deep-linked chapter belongs to the track whose shelf carries its
+    // book — never display a chapter under a track that does not own it
+    // (the PA/SA track owns nothing yet).
+    if (deepBook && !getExamTrack(loaded).bookIds.includes(deepBook.id)) {
+      const owner = owningTrackOf(deepBook.id);
+      if (owner) {
+        saveExamTrackId(owner.id);
+        return owner.id;
+      }
+    }
+    return loaded;
+  });
   const progress = useSyncExternalStore(subscribeAcademyProgress, loadProgress, getServerProgress);
 
   // A deep-linked chapter becomes "Continue reading" on the exam home — pure
@@ -100,6 +114,15 @@ export default function AcademyWorkspace({
   }
 
   function openChapter(book: AcademyBook, nextChapter: AcademyChapter) {
+    // Chapters open under the track that owns their book — the PA/SA track
+    // carries no materials, so nothing ever renders as its study page.
+    if (!getExamTrack(examTrackId).bookIds.includes(book.id)) {
+      const owner = owningTrackOf(book.id);
+      if (owner) {
+        setExamTrackId(owner.id);
+        saveExamTrackId(owner.id);
+      }
+    }
     setChapter(nextChapter);
     setView("chapter");
     setLastOpened(book.id, nextChapter.id);
@@ -196,13 +219,16 @@ function SyllabusSheet({ examTrack }: { examTrack: ExamTrack }) {
             <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
             <p className="mt-3 text-sm leading-6 text-slate-100/85">
               {comingSoon
-                ? "The planned PA/SA paper pattern — the dedicated chapters for this track are being built after the MTS · Postman · Mail Guard track. The books already on the shelf cover a large share of Part A today."
+                ? "The planned PA/SA paper pattern — researched and real. The study materials for this track have not been added yet; nothing from another exam's shelf is shown inside it."
                 : "The complete four-paper pattern with marks, duration and topic groups. Every paper topic links back to a chapter in the study materials — study the lessons, and the syllabus takes care of itself."}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:w-64">
-            <SheetStat label="Papers" value={examTrack.papers.length} />
-            <SheetStat label="Chapters" value={examTrack.bookIds.reduce((sum, id) => sum + (academyBooks.find((b) => b.id === id)?.chapters.length ?? 0), 0)} />
+            <SheetStat label="Papers" value={String(examTrack.papers.length)} />
+            <SheetStat
+              label="Chapters"
+              value={comingSoon ? "Not added" : String(examTrack.bookIds.reduce((sum, id) => sum + (academyBooks.find((b) => b.id === id)?.chapters.length ?? 0), 0))}
+            />
           </div>
         </div>
       </div>
@@ -211,9 +237,10 @@ function SyllabusSheet({ examTrack }: { examTrack: ExamTrack }) {
         <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
           <ClipboardList className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <p className="leading-6">
-            <span className="font-black">Track under construction.</span> The pattern below is real and researched, but the
-            PA/SA chapter series, PYQ sets and typing-test guidance are still being written. Until then, the PO Guide, POSB
-            and RMS lessons in the study materials already teach most of Part A — postal knowledge is shared across exams.
+            <span className="font-black">Study materials not added yet.</span> The pattern below is real and researched, but
+            the PA/SA chapter series, PYQ sets and typing-test guidance have not been written. This track shows no chapters
+            and borrows nothing from the MTS · Postman · Mail Guard shelf — study that complete track from the exam picker
+            until the PA/SA series lands.
           </p>
         </div>
       )}
@@ -264,7 +291,7 @@ function SyllabusSheet({ examTrack }: { examTrack: ExamTrack }) {
   );
 }
 
-function SheetStat({ label, value }: { label: string; value: number }) {
+function SheetStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
       <p className="text-[10px] font-black uppercase tracking-[0.12em] text-white/75">{label}</p>

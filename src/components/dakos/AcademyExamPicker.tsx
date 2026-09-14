@@ -94,17 +94,19 @@ export default function AcademyExamPicker({
                     )}
                   </div>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                    {available ? track.tagline : "Dedicated PA/SA series is built next — the syllabus and Part A books are usable today."}
+                    {available ? track.tagline : "Study materials not added yet — the exam pattern is ready and the dedicated PA/SA series is next in line."}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold">
                     <span className="rounded-full border px-2.5 py-1 text-muted-foreground">
                       <ClipboardList className="mr-1 inline h-3 w-3" aria-hidden />
                       {track.papers.length === 1 ? "1 paper" : `${track.papers.length} papers`}
                     </span>
-                    <span className="rounded-full border px-2.5 py-1 text-muted-foreground">{chapterCount} chapters</span>
+                    <span className="rounded-full border px-2.5 py-1 text-muted-foreground">
+                      {available ? `${chapterCount} chapters` : "Chapters — not added"}
+                    </span>
                     <span className="rounded-full border px-2.5 py-1 text-muted-foreground">
                       <NotebookPen className="mr-1 inline h-3 w-3" aria-hidden />
-                      PYQs
+                      {available ? "PYQs" : "PYQs — with the series"}
                     </span>
                     <span className="rounded-full border px-2.5 py-1 text-muted-foreground">Syllabus</span>
                   </div>
@@ -120,7 +122,8 @@ export default function AcademyExamPicker({
 
       <p className="px-1 text-[10px] leading-4 text-muted-foreground">
         Every chapter is written from the Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, and
-        the POSB scheme rules — arranged inside the exam it serves, paper by paper.
+        the POSB scheme rules — arranged inside the exam it serves, paper by paper. The PA · SA track carries no
+        chapters until its own series is written.
       </p>
     </div>
   );
