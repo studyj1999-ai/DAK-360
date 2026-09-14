@@ -1,10 +1,5 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  knowledgeQuestions,
-  serviceQuestions,
-  tariffQuestions,
-} from "@/lib/counterScenarios";
 
 const citizen = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta.url), "utf8");
 const guide = readFileSync(new URL("./HealthCoverGuide.tsx", import.meta.url), "utf8");
@@ -12,18 +7,30 @@ const guide = readFileSync(new URL("./HealthCoverGuide.tsx", import.meta.url), "
 describe("Health Cover at the Postal Counter — IPPB-resource infographic", () => {
   it("mounts the guide as a citizen feature tile routed to HealthCoverGuide", () => {
     expect(citizen).toContain("Health Cover");
-    expect(citizen).toContain("IPPB route to insurance");
     expect(citizen).toContain('feature === "health"');
     expect(citizen).toContain("<HealthCoverGuide />");
     // The small-card grid survives with the new tile in it.
-    expect(citizen).toContain("grid grid-cols-2 gap-2 sm:grid-cols-3");
+    expect(citizen).toContain("grid grid-cols-3 gap-1.5");
     expect(citizen).toContain('{feature === "find" && <PostOfficeLookup />}');
+  });
+
+  it("arranges the schemes as expandable rows — no card grid, each explains itself", () => {
+    // The card grid era is over: names only, tap to unfold everything.
+    expect(guide).toContain("The schemes");
+    expect(guide).toContain("tap a name — it explains itself");
+    expect(guide).toContain("openScheme");
+    expect(guide).toContain("aria-expanded");
+    expect(guide).not.toContain("The plan shelf");
+    expect(guide).not.toContain("dak-lift overflow-hidden p-0");
+    // Shared mechanics folded into their own expandable topics.
+    expect(guide).toContain("How the cover works");
+    expect(guide).toContain("TopicRow");
+    expect(guide).toContain("shared by every scheme — tap to unfold");
   });
 
   it("shows the shelf IPPB actually offers — plans, partners and price anchors", () => {
     expect(guide).toContain("Health Cover at the Postal Counter");
     expect(guide).toContain("The 30-second idea");
-    expect(guide).toContain("The plan shelf");
     // Niva Bupa Super Top-Up — the ₹899 anchor over a ₹2 lakh deductible.
     expect(guide).toContain("Super Top-Up");
     expect(guide).toContain("Niva Bupa");
@@ -44,6 +51,29 @@ describe("Health Cover at the Postal Counter — IPPB-resource infographic", () 
     expect(guide).toContain("Shramik Suraksha");
     expect(guide).toContain("₹289");
     expect(guide).toContain("₹499");
+  });
+
+  it("carries a calculation option inside each scheme — no separate calculator", () => {
+    // Super Top-Up: enter the bill, see the deductible split.
+    expect(guide).toContain("Calculate — what a claim pays");
+    expect(guide).toContain("SuperTopUpCalc");
+    expect(guide).toContain("DEDUCTIBLE");
+    expect(guide).toContain("TOPUP_COVER");
+    // Medicare: pick the sum insured, watch the restore refill.
+    expect(guide).toContain("Calculate — the 100% Restore refill");
+    expect(guide).toContain("MedicareCalc");
+    expect(guide).toContain("sum insured");
+    // Personal Accident: pick the lump sum, see the per-day price.
+    expect(guide).toContain("Calculate — pick your lump sum");
+    expect(guide).toContain("AccidentCalc");
+    // Shramik: the worker's price.
+    expect(guide).toContain("Calculate — the worker&apos;s price");
+    expect(guide).toContain("ShramikCalc");
+    // Rich, colourful, digital: the calcs live on tinted panels with bars.
+    expect(guide).toContain("bg-gradient-to-r from-amber-500 to-orange-600");
+    expect(guide).toContain("bg-gradient-to-r from-emerald-500 to-teal-500");
+    // No standalone calculator page or section anywhere.
+    expect(guide).not.toContain("Premium calculator");
   });
 
   it("carries the full infographic body — steps, spectrum, deductible, claims", () => {
@@ -97,40 +127,5 @@ describe("Health Cover at the Postal Counter — IPPB-resource infographic", () 
     expect(guide).toContain("not a policy document");
     expect(guide).toContain("sells you nothing");
     expect(guide).toContain("orientation");
-  });
-});
-
-describe("Virtual Counter — IPPB queue integration", () => {
-  it("adds IPPB knowledge questions to the counter queue", () => {
-    const all = [...serviceQuestions, ...knowledgeQuestions, ...tariffQuestions()];
-    const prompts = all.map((q) => q.prompt);
-    expect(prompts).toContain("What kind of bank is India Post Payments Bank (IPPB)?");
-    expect(prompts).toContain("IPPB distributes insurance in which capacity?");
-    expect(prompts).toContain("When does a super top-up health plan start paying?");
-    expect(prompts).toContain("What does PMJJBY provide for its yearly premium?");
-    // Every new question still obeys the four-option contract.
-    for (const q of all) {
-      expect(q.options).toHaveLength(4);
-      expect(new Set(q.options).size).toBe(4);
-      expect(q.options[q.answerIndex]).toBeTruthy();
-    }
-  });
-
-  it("states the payments-bank and corporate-agent facts correctly", () => {
-    const ippbBank = knowledgeQuestions.find(
-      (q) => q.prompt === "What kind of bank is India Post Payments Bank (IPPB)?"
-    )!;
-    expect(ippbBank.options[ippbBank.answerIndex]).toBe("Payments bank");
-    expect(ippbBank.explain).toContain("cannot lend or issue credit cards");
-
-    const ippbAgent = knowledgeQuestions.find(
-      (q) => q.prompt === "IPPB distributes insurance in which capacity?"
-    )!;
-    expect(ippbAgent.options[ippbAgent.answerIndex]).toBe("IRDAI-registered corporate agent");
-
-    const pmjjby = knowledgeQuestions.find(
-      (q) => q.prompt === "What does PMJJBY provide for its yearly premium?"
-    )!;
-    expect(pmjjby.options[pmjjby.answerIndex]).toBe("₹2 lakh life cover");
   });
 });

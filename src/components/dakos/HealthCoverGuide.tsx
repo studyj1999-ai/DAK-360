@@ -1,24 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   HeartPulse, ShieldCheck, Landmark, Building2, HandCoins, Stethoscope,
   Zap, Sun, Clock3, Sparkles, Umbrella, ArrowRight, BadgeCheck, AlertTriangle,
   GraduationCap, UserCheck, ReceiptIndianRupee, ExternalLink, Lock, Layers,
-  RefreshCw, FileText, Banknote, Leaf, Video, Ambulance,
+  RefreshCw, FileText, Banknote, Leaf, Video, Ambulance, ChevronDown,
+  Calculator as CalcIcon, CheckCircle2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import StudyExpand from "./StudyExpand";
 
 /* Health Cover at the Postal Counter — our own infographic guide to the
- * IPPB insurance route, rebuilt around the plan shelf IPPB actually
- * offers: the Niva Bupa Super Top-Up (₹15 lakh over a deductible, from
- * ₹899 a year), Tata AIG Medicare with its 100% Restore Benefit, the
- * postal personal-accident covers and the Shramik Suraksha scheme.
- * Facts anchored to IPPB's public material; words, layout and taxonomy
- * are DAK-360's own. Not a copy of any insurer or bank page. */
+ * IPPB insurance route. The shelf IPPB actually offers, arranged as
+ * expandable scheme rows: the name is all you see; a tap unfolds the
+ * whole scheme with its facts and its own inline calculator — no
+ * separate calculator anywhere. Facts anchored to IPPB's public
+ * material; words, layout and taxonomy are DAK-360's own. */
 
 const IPPB_HEALTH_URL = "https://ippbonline.bank.in/web/ippb/health-insurance";
 
@@ -28,45 +31,8 @@ const fade = (i: number) => ({
   transition: { duration: 0.25, delay: i * 0.05 },
 });
 
-/* ── The plan shelf — what IPPB actually offers ── */
-const PLAN_SHELF = [
-  {
-    icon: Zap,
-    title: "Super Top-Up",
-    partner: "Niva Bupa",
-    tag: "₹15 lakh booster",
-    gradient: "from-amber-500 to-orange-600",
-    price: "from ₹899 / yr",
-    line: "A ₹15 lakh umbrella that wakes up after your deductible is crossed — from ₹899 a year, GST included. Premium slabs at ₹899 / ₹1,399 / ₹1,799 move with the deductible you choose; inpatient care, day-care, pre and post-hospitalisation and organ-donor costs ride along.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Medicare",
-    partner: "Tata AIG",
-    tag: "family cover",
-    gradient: "from-emerald-500 to-teal-600",
-    price: "family floater",
-    line: "Family health insurance carrying the 100% Restore Benefit — the sum insured refills itself after it is exhausted. Pre-existing diseases join cover after a 36-month wait, and claim-free years grow the cover through cumulative bonus.",
-  },
-  {
-    icon: Umbrella,
-    title: "Personal Accident",
-    partner: "India Post",
-    tag: "lump-sum guard",
-    gradient: "from-sky-500 to-cyan-600",
-    price: "₹549 / ₹749 / yr",
-    line: "₹10 lakh of accident cover for ₹549 a year, or ₹15 lakh for ₹749 — a lump sum paid on accidental death or disability, bought at the postal counter itself.",
-  },
-  {
-    icon: HandCoins,
-    title: "Shramik Suraksha",
-    partner: "IPPB (ASSY)",
-    tag: "for gig & day workers",
-    gradient: "from-rose-500 to-pink-600",
-    price: "₹289 / ₹499 / yr",
-    line: "Antyodaya Shramik Suraksha Yojana: ₹5 lakh of accident cover for ₹289 a year, ₹10 lakh for ₹499 — built for shramik and gig workers, enrolled through the IPPB network.",
-  },
-];
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+const lakhChip = (n: number) => (n % 100000 === 0 ? `₹${n / 100000} L` : inr(n));
 
 /* ── What the cover pays — the coverage spectrum ── */
 const COVERAGE = [
@@ -104,7 +70,289 @@ const EXAM_FACTS = [
   "Health premiums earn deduction under Section 80D — ₹25,000, or ₹50,000 for senior citizens",
 ];
 
+/* ── The scheme rows — name only, everything unfolds below ── */
+type SchemeId = "super-topup" | "medicare" | "accident" | "shramik";
+
+const SCHEMES: Array<{
+  id: SchemeId;
+  icon: typeof Zap;
+  title: string;
+  partner: string;
+  price: string;
+  gradient: string;
+  oneLiner: string;
+}> = [
+  { id: "super-topup", icon: Zap, title: "Super Top-Up", partner: "Niva Bupa", price: "from ₹899 / yr", gradient: "from-amber-500 to-orange-600", oneLiner: "₹15 lakh booster that wakes up after your deductible is crossed" },
+  { id: "medicare", icon: ShieldCheck, title: "Medicare", partner: "Tata AIG", price: "family floater", gradient: "from-emerald-500 to-teal-600", oneLiner: "Family cover with the 100% Restore Benefit and a 36-month PED wait" },
+  { id: "accident", icon: Umbrella, title: "Personal Accident", partner: "India Post", price: "₹549 / ₹749 / yr", gradient: "from-sky-500 to-cyan-600", oneLiner: "A lump-sum guard bought at the postal counter itself" },
+  { id: "shramik", icon: HandCoins, title: "Shramik Suraksha", partner: "IPPB (ASSY)", price: "₹289 / ₹499 / yr", gradient: "from-rose-500 to-pink-600", oneLiner: "Antyodaya Shramik Suraksha Yojana — built for gig & day workers" },
+];
+
+const DEDUCTIBLE = 200000;
+const TOPUP_COVER = 1500000;
+
+/* ── Calculator 1 — Super Top-Up: what a claim pays ── */
+function SuperTopUpCalc() {
+  const [billInput, setBillInput] = useState("");
+  const bill = Number(billInput);
+  const valid = bill > 0;
+  const deductiblePart = valid ? Math.min(bill, DEDUCTIBLE) : 0;
+  const topUpPart = valid ? Math.max(0, Math.min(bill - DEDUCTIBLE, TOPUP_COVER)) : 0;
+  const beyondPart = valid ? Math.max(0, bill - DEDUCTIBLE - TOPUP_COVER) : 0;
+  const total = DEDUCTIBLE + TOPUP_COVER;
+
+  return (
+    <div className="rounded-xl border border-amber-300/60 bg-amber-50/50 p-2.5 dark:border-amber-900 dark:bg-amber-950/20">
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <CalcIcon className="h-3.5 w-3.5 text-amber-600" />
+        <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Calculate — what a claim pays</span>
+      </div>
+      <Label className="text-[10px]">Hospital bill for the year (₹)</Label>
+      <Input
+        type="number" inputMode="numeric" min="1"
+        value={billInput}
+        onChange={(e) => setBillInput(e.target.value.replace(/[^0-9]/g, ""))}
+        placeholder="e.g. 900000"
+        className="mt-1 h-9 text-xs"
+      />
+      <div className="mt-1.5 flex flex-wrap gap-1">
+        {[300000, 600000, 900000, 1200000].map((chip) => (
+          <button key={chip} type="button" onClick={() => setBillInput(String(chip))}
+            className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+              billInput === String(chip) ? "border-amber-600 bg-amber-600 text-white" : "border-border bg-card text-muted-foreground hover:border-amber-400"
+            }`}>
+            {lakhChip(chip)}
+          </button>
+        ))}
+      </div>
+
+      {valid ? (
+        <div className="mt-2.5 space-y-1.5">
+          <div className="flex h-8 overflow-hidden rounded-lg border border-border text-[8px] font-bold">
+            {deductiblePart > 0 && (
+              <div style={{ width: `${(deductiblePart / Math.max(bill, 1)) * 100}%` }}
+                className="flex items-center justify-center bg-muted-foreground/60 text-foreground/80">₹2 L deductible</div>
+            )}
+            {topUpPart > 0 && (
+              <div style={{ width: `${(topUpPart / Math.max(bill, 1)) * 100}%` }}
+                className="flex items-center justify-center bg-gradient-to-r from-amber-500 to-orange-600 text-white">booster pays {lakhChip(topUpPart)}</div>
+            )}
+            {beyondPart > 0 && (
+              <div style={{ width: `${(beyondPart / Math.max(bill, 1)) * 100}%` }}
+                className="flex items-center justify-center bg-red-500/80 text-white">beyond cover</div>
+            )}
+          </div>
+          <p className="text-[10px] leading-4">
+            A bill of <span className="font-bold">{lakhChip(bill)}</span> splits as: your base plan or pocket
+            carries the first <span className="font-bold">₹2 lakh</span> (the deductible), the super top-up
+            wakes up beyond it{beyondPart > 0 ? `, and ${lakhChip(beyondPart)} rides above even the ₹17 lakh combined line — that part stays with you` : ""}.
+            Total exposure handled by one policy year: <span className="font-bold">{lakhChip(total)}</span>.
+          </p>
+        </div>
+      ) : (
+        <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
+          Enter the bill — the split between the deductible and the booster appears here.
+        </p>
+      )}
+
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        <span className="text-[9px] font-bold text-muted-foreground">Yearly premium slabs (GST included):</span>
+        {["₹899", "₹1,399", "₹1,799"].map((p) => (
+          <span key={p} className="rounded-full border border-amber-400/50 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-bold text-amber-700 dark:text-amber-300">{p}</span>
+        ))}
+        <span className="text-[8px] leading-3 text-muted-foreground">— the slab moves with the deductible choice; the counter confirms the day&apos;s slab.</span>
+      </div>
+    </div>
+  );
+}
+
+/* ── Calculator 2 — Medicare: the restore refill ── */
+function MedicareCalc() {
+  const [si, setSi] = useState(500000);
+  const [claimInput, setClaimInput] = useState("");
+  const claim = Number(claimInput);
+  const valid = claim > 0;
+  const restoreFired = valid && claim >= si;
+  const afterRestore = valid ? (restoreFired ? Math.max(0, 2 * si - claim) : si - claim) : 0;
+
+  return (
+    <div className="rounded-xl border border-emerald-300/60 bg-emerald-50/50 p-2.5 dark:border-emerald-900 dark:bg-emerald-950/20">
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <CalcIcon className="h-3.5 w-3.5 text-emerald-600" />
+        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Calculate — the 100% Restore refill</span>
+      </div>
+      <div className="flex flex-wrap gap-1">
+        {[300000, 500000, 750000, 1000000].map((v) => (
+          <button key={v} type="button" onClick={() => setSi(v)}
+            className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+              si === v ? "border-emerald-600 bg-emerald-600 text-white" : "border-border bg-card text-muted-foreground hover:border-emerald-400"
+            }`}>
+            {lakhChip(v)} sum insured
+          </button>
+        ))}
+      </div>
+      <Label className="mt-2 text-[10px]">One big claim this year (₹)</Label>
+      <Input
+        type="number" inputMode="numeric" min="1"
+        value={claimInput}
+        onChange={(e) => setClaimInput(e.target.value.replace(/[^0-9]/g, ""))}
+        placeholder="e.g. 500000"
+        className="mt-1 h-9 text-xs"
+      />
+
+      {valid ? (
+        <div className="mt-2.5 space-y-1.5">
+          <div className="h-2.5 overflow-hidden rounded-full bg-muted">
+            <div
+              className={`h-full rounded-full ${restoreFired ? "bg-gradient-to-r from-emerald-500 to-teal-500" : "bg-gradient-to-r from-emerald-400 to-emerald-500"}`}
+              style={{ width: `${Math.min(100, (claim / si) * 100)}%` }}
+            />
+          </div>
+          {restoreFired ? (
+            <p className="text-[10px] leading-4">
+              <span className="font-bold text-emerald-700 dark:text-emerald-300">The sum insured was exhausted — 100% Restore Benefit refilled the full {lakhChip(si)} once this policy year. </span>
+              Cover still standing after the refill: <span className="font-bold">{lakhChip(afterRestore)}</span>.
+              A second refill waits for the next policy year — restore is a refill, not a fountain.
+            </p>
+          ) : (
+            <p className="text-[10px] leading-4">
+              The claim eats <span className="font-bold">{lakhChip(Math.min(claim, si))}</span> of the {lakhChip(si)} cover —
+              <span className="font-bold"> {lakhChip(afterRestore)} still stands</span>, and the 100% Restore Benefit stays armed for a bigger blow.
+            </p>
+          )}
+          <p className="text-[9px] leading-3.5 text-muted-foreground">
+            Claim-free years also grow the cover through the cumulative bonus — and pre-existing diseases
+            join after the 36-month wait.
+          </p>
+        </div>
+      ) : (
+        <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
+          Pick a sum insured and enter a claim — watch whether the restore fires.
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ── Calculator 3 — Personal Accident: pick the cover ── */
+function AccidentCalc() {
+  const [cover, setCover] = useState<1000000 | 1500000>(1000000);
+  const premium = cover === 1000000 ? 549 : 749;
+  const perDay = premium / 365;
+
+  return (
+    <div className="rounded-xl border border-sky-300/60 bg-sky-50/50 p-2.5 dark:border-sky-900 dark:bg-sky-950/20">
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <CalcIcon className="h-3.5 w-3.5 text-sky-600" />
+        <span className="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Calculate — pick your lump sum</span>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        {([
+          { v: 1000000 as const, cover: "₹10 lakh", price: "₹549 / yr" },
+          { v: 1500000 as const, cover: "₹15 lakh", price: "₹749 / yr" },
+        ]).map((opt) => (
+          <button key={opt.v} type="button" onClick={() => setCover(opt.v)}
+            className={`rounded-lg border px-2.5 py-2 text-left transition-colors ${
+              cover === opt.v ? "border-sky-600 bg-sky-600/10" : "border-border bg-card hover:border-sky-400"
+            }`}>
+            <div className={`text-xs font-black leading-tight ${cover === opt.v ? "text-sky-700 dark:text-sky-300" : ""}`}>{opt.cover}</div>
+            <div className="text-[9px] leading-3 text-muted-foreground">{opt.price}</div>
+          </button>
+        ))}
+      </div>
+      <div className="mt-2 flex items-end justify-between gap-2 rounded-lg border border-border bg-card p-2">
+        <div>
+          <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">yearly premium</div>
+          <div className="text-xl font-black text-sky-700 dark:text-sky-300 leading-tight">{inr(premium)}</div>
+          <div className="text-[9px] text-muted-foreground">lump sum on accidental death or disability</div>
+        </div>
+        <div className="text-right">
+          <div className="text-[9px] text-muted-foreground">that is</div>
+          <div className="text-sm font-black text-foreground">{perDay < 1 ? `${Math.round(perDay * 100)} paise` : `₹${perDay.toFixed(2)}`} a day</div>
+          <div className="text-[9px] text-muted-foreground">for the guard</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Calculator 4 — Shramik Suraksha: the worker's price ── */
+function ShramikCalc() {
+  const [cover, setCover] = useState<500000 | 1000000>(500000);
+  const premium = cover === 500000 ? 289 : 499;
+  const perDay = premium / 365;
+
+  return (
+    <div className="rounded-xl border border-rose-300/60 bg-rose-50/50 p-2.5 dark:border-rose-900 dark:bg-rose-950/20">
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <CalcIcon className="h-3.5 w-3.5 text-rose-600" />
+        <span className="text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300">Calculate — the worker&apos;s price</span>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        {([
+          { v: 500000 as const, cover: "₹5 lakh", price: "₹289 / yr" },
+          { v: 1000000 as const, cover: "₹10 lakh", price: "₹499 / yr" },
+        ]).map((opt) => (
+          <button key={opt.v} type="button" onClick={() => setCover(opt.v)}
+            className={`rounded-lg border px-2.5 py-2 text-left transition-colors ${
+              cover === opt.v ? "border-rose-600 bg-rose-600/10" : "border-border bg-card hover:border-rose-400"
+            }`}>
+            <div className={`text-xs font-black leading-tight ${cover === opt.v ? "text-rose-700 dark:text-rose-300" : ""}`}>{opt.cover}</div>
+            <div className="text-[9px] leading-3 text-muted-foreground">{opt.price}</div>
+          </button>
+        ))}
+      </div>
+      <div className="mt-2 flex items-end justify-between gap-2 rounded-lg border border-border bg-card p-2">
+        <div>
+          <div className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">yearly premium</div>
+          <div className="text-xl font-black text-rose-700 dark:text-rose-300 leading-tight">{inr(premium)}</div>
+          <div className="text-[9px] text-muted-foreground">accident cover, enrolled through the IPPB network</div>
+        </div>
+        <div className="text-right">
+          <div className="text-[9px] text-muted-foreground">that is</div>
+          <div className="text-sm font-black text-foreground">{perDay < 1 ? `${Math.round(perDay * 100)} paise` : `₹${perDay.toFixed(2)}`} a day</div>
+          <div className="text-[9px] text-muted-foreground">for shramik &amp; gig workers</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── The shared mechanics — expandable topics under the schemes ── */
+function TopicRow({ icon: Icon, title, badge, children }: { icon: typeof Zap; title: string; badge?: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Card className="overflow-hidden p-0">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2 p-2.5 text-left transition-colors hover:bg-muted/40"
+      >
+        <Icon className="h-4 w-4 flex-shrink-0 text-primary" />
+        <span className="min-w-0 flex-1 text-xs font-bold leading-4">{title}</span>
+        {badge && <Badge variant="outline" className="h-4 shrink-0 px-1.5 text-[8px] py-0">{badge}</Badge>}
+        <ChevronDown className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div className="border-t border-border/60 p-2.5">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Card>
+  );
+}
+
 export default function HealthCoverGuide() {
+  const [openScheme, setOpenScheme] = useState<SchemeId | null>(null);
+  const toggleScheme = (id: SchemeId) => setOpenScheme((cur) => (cur === id ? null : id));
+
   return (
     <div className="space-y-2.5">
       {/* ── Hero — the one-line premise ── */}
@@ -121,7 +369,7 @@ export default function HealthCoverGuide() {
               </div>
               <p className="mt-1 text-[11px] leading-4 text-white/90">
                 The post office no longer carries only letters. Through India Post Payments Bank, the same
-                counter sells real health cover — and this guide walks the whole shelf, price tags and all.
+                counter sells real health cover — every scheme below unfolds with its own calculator.
               </p>
             </div>
           </div>
@@ -157,179 +405,216 @@ export default function HealthCoverGuide() {
         </Card>
       </motion.div>
 
-      {/* ── The plan shelf — what IPPB actually offers ── */}
+      {/* ── The schemes — names only; a tap unfolds the whole scheme ── */}
       <motion.div {...fade(3)}>
         <div className="mb-1 flex items-center justify-between">
-          <h3 className="text-xs font-bold uppercase tracking-wider">The plan shelf</h3>
-          <span className="text-[9px] text-muted-foreground">what the counter actually sells</span>
+          <h3 className="text-xs font-bold uppercase tracking-wider">The schemes</h3>
+          <span className="text-[9px] text-muted-foreground">tap a name — it explains itself</span>
         </div>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {PLAN_SHELF.map((p) => (
-            <Card key={p.title} className="dak-lift overflow-hidden p-0">
-              <div className={`h-1 w-full bg-gradient-to-r ${p.gradient}`} />
-              <div className="p-3">
-                <div className="flex items-center gap-2">
-                  <div className={`h-8 w-8 rounded-lg bg-gradient-to-br ${p.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                    <p.icon className="h-4 w-4 text-white" />
+        <div className="space-y-1.5">
+          {SCHEMES.map((s) => {
+            const isOpen = openScheme === s.id;
+            const SchemeIcon = s.icon;
+            return (
+              <div key={s.id} className={`overflow-hidden rounded-xl border transition-colors ${isOpen ? "border-primary/40" : "border-border bg-card"}`}>
+                <button
+                  onClick={() => toggleScheme(s.id)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center gap-2.5 p-2.5 text-left transition-colors hover:bg-muted/40"
+                >
+                  <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${s.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                    <SchemeIcon className="h-4 w-4 text-white" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold leading-tight">{p.title}</div>
-                    <div className="text-[9px] text-muted-foreground">{p.partner}</div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-xs font-bold leading-tight">{s.title}</span>
+                      <span className="text-[9px] text-muted-foreground">· {s.partner}</span>
+                    </div>
+                    <div className="mt-0.5 truncate text-[9px] leading-3 text-muted-foreground">{s.oneLiner}</div>
                   </div>
-                  <Badge variant="outline" className="shrink-0 h-3.5 px-1 text-[8px] py-0 border-primary/30 text-primary">{p.tag}</Badge>
-                </div>
-                <p className="mt-2 text-[10px] leading-4 text-foreground/85">{p.line}</p>
-                <div className="mt-1.5 flex items-center gap-1.5">
-                  <Banknote className="h-3 w-3 flex-shrink-0 text-primary" />
-                  <span className="text-[9px] font-bold text-primary">{p.price}</span>
-                  <span className="text-[8px] text-muted-foreground">— verify today&apos;s slab at the counter</span>
-                </div>
+                  <Badge variant="outline" className="h-4 shrink-0 px-1.5 text-[8px] py-0 border-primary/30 text-primary">{s.price}</Badge>
+                  <ChevronDown className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <div className="space-y-2 border-t border-border/60 p-2.5">
+                        {s.id === "super-topup" && (
+                          <>
+                            <p className="text-[10px] leading-4 text-foreground/85">
+                              A ₹15 lakh umbrella that wakes up after your deductible is crossed — from ₹899 a
+                              year, GST included. Premium slabs at ₹899 / ₹1,399 / ₹1,799 move with the deductible
+                              you choose; inpatient care, day-care, pre and post-hospitalisation and organ-donor
+                              costs ride along. A super top-up counts <span className="font-semibold">every claim in the policy year</span> toward
+                              the deductible — unlike a plain top-up, which measures each hospitalisation separately.
+                            </p>
+                            <SuperTopUpCalc />
+                          </>
+                        )}
+                        {s.id === "medicare" && (
+                          <>
+                            <p className="text-[10px] leading-4 text-foreground/85">
+                              Family health insurance carrying the <span className="font-semibold">100% Restore Benefit</span> — the sum
+                              insured refills itself after it is exhausted. Pre-existing diseases join cover after a{" "}
+                              <span className="font-semibold">36-month wait</span>, and claim-free years grow the cover through the
+                              cumulative bonus. Family floater: one pool of cover shared by the whole family.
+                            </p>
+                            <MedicareCalc />
+                          </>
+                        )}
+                        {s.id === "accident" && (
+                          <>
+                            <p className="text-[10px] leading-4 text-foreground/85">
+                              ₹10 lakh of accident cover for ₹549 a year, or ₹15 lakh for ₹749 — a lump sum paid on
+                              accidental death or disability, bought at the postal counter itself. No medical tests
+                              at these entry covers; the money lands as one lump sum, to spend as the family needs.
+                            </p>
+                            <AccidentCalc />
+                          </>
+                        )}
+                        {s.id === "shramik" && (
+                          <>
+                            <p className="text-[10px] leading-4 text-foreground/85">
+                              Antyodaya Shramik Suraksha Yojana: ₹5 lakh of accident cover for ₹289 a year, ₹10 lakh
+                              for ₹499 — built for shramik and gig workers, enrolled through the IPPB network. The
+                              premium is priced like a daily wage&apos;s rounding error, because the people it protects
+                              earn by the day.
+                            </p>
+                            <ShramikCalc />
+                          </>
+                        )}
+                        <p className="flex items-start gap-1.5 text-[9px] leading-3.5 text-muted-foreground">
+                          <CheckCircle2 className="mt-0.5 h-2.5 w-2.5 shrink-0" />
+                          <span>Price anchors from IPPB&apos;s public material — verify today&apos;s slab at the counter before buying.</span>
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-            </Card>
-          ))}
+            );
+          })}
         </div>
       </motion.div>
 
-      {/* ── How it works — the four steps ── */}
+      {/* ── How the cover works — the shared mechanics, folded away ── */}
       <motion.div {...fade(4)}>
-        <Card className="p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <ArrowRight className="h-3.5 w-3.5 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider">How it works — the four steps</h3>
-          </div>
-          <div className="relative space-y-0">
-            {[
-              { t: "Ask at the counter — or in the app", d: "Tell the counter staff or open the IPPB app. No separate bank visit, no agent hunting." },
-              { t: "Pick a partner-insurer plan together", d: "Staff walk you through the shelf on offer that day — the spectrum below explains what each kind pays." },
-              { t: "Pay the premium from your IPPB account", d: "One account handles the payment — and renewals later — through the postal network itself." },
-              { t: "The insurer issues the policy", d: "Your document, claim process and cashless network all belong to the insurer. IPPB connected you; the insurer protects you." },
-            ].map((step, i) => (
-              <div key={i} className="flex gap-2.5">
-                <div className="flex flex-col items-center">
-                  <div className="grid h-5 w-5 place-items-center rounded-full dak-gradient text-[9px] font-black text-white shadow-sm">{i + 1}</div>
-                  {i < 3 && <div className="my-0.5 w-px flex-1 bg-border" />}
+        <div className="mb-1 flex items-center justify-between">
+          <h3 className="text-xs font-bold uppercase tracking-wider">How the cover works</h3>
+          <span className="text-[9px] text-muted-foreground">shared by every scheme — tap to unfold</span>
+        </div>
+        <div className="space-y-1.5">
+          <TopicRow icon={ArrowRight} title="How it works — the four steps" badge="4 steps">
+            <div className="relative space-y-0">
+              {[
+                { t: "Ask at the counter — or in the app", d: "Tell the counter staff or open the IPPB app. No separate bank visit, no agent hunting." },
+                { t: "Pick a partner-insurer plan together", d: "Staff walk you through the shelf on offer that day — the spectrum below explains what each kind pays." },
+                { t: "Pay the premium from your IPPB account", d: "One account handles the payment — and renewals later — through the postal network itself." },
+                { t: "The insurer issues the policy", d: "Your document, claim process and cashless network all belong to the insurer. IPPB connected you; the insurer protects you." },
+              ].map((step, i) => (
+                <div key={i} className="flex gap-2.5">
+                  <div className="flex flex-col items-center">
+                    <div className="grid h-5 w-5 place-items-center rounded-full dak-gradient text-[9px] font-black text-white shadow-sm">{i + 1}</div>
+                    {i < 3 && <div className="my-0.5 w-px flex-1 bg-border" />}
+                  </div>
+                  <div className="pb-2.5 min-w-0">
+                    <div className="text-[11px] font-bold leading-4">{step.t}</div>
+                    <p className="mt-0.5 text-[10px] leading-3.5 text-muted-foreground">{step.d}</p>
+                  </div>
                 </div>
-                <div className="pb-2.5 min-w-0">
-                  <div className="text-[11px] font-bold leading-4">{step.t}</div>
-                  <p className="mt-0.5 text-[10px] leading-3.5 text-muted-foreground">{step.d}</p>
+              ))}
+            </div>
+          </TopicRow>
+
+          <TopicRow icon={Stethoscope} title="What the cover pays" badge="the coverage spectrum">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+              {COVERAGE.map((c) => (
+                <div key={c.name} className="rounded-lg border border-border bg-card p-2">
+                  <div className={`mx-auto grid h-7 w-7 place-items-center rounded-lg ${c.tint}`}>
+                    <c.icon className="h-3.5 w-3.5" />
+                  </div>
+                  <div className="mt-1.5 text-center text-[9px] font-bold leading-3">{c.name}</div>
+                  <p className="mt-0.5 text-center text-[8px] leading-3 text-muted-foreground">{c.note}</p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      </motion.div>
+              ))}
+            </div>
+            <p className="mt-2 text-[9px] leading-3.5 text-muted-foreground">
+              Exact limits — room-rent caps, ambulance ceilings, the number of covered day-care procedures —
+              live in each policy&apos;s wording. The spectrum is the map; the policy document is the territory.
+            </p>
+          </TopicRow>
 
-      {/* ── What the cover pays — the coverage spectrum ── */}
-      <motion.div {...fade(5)}>
-        <Card className="p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <Stethoscope className="h-3.5 w-3.5 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider">What the cover pays</h3>
-            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0">the coverage spectrum</Badge>
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-            {COVERAGE.map((c) => (
-              <div key={c.name} className="rounded-lg border border-border bg-card p-2">
-                <div className={`mx-auto grid h-7 w-7 place-items-center rounded-lg ${c.tint}`}>
-                  <c.icon className="h-3.5 w-3.5" />
+          <TopicRow icon={Layers} title="The deductible picture" badge="₹2 L → ₹15 L">
+            <div className="flex h-8 overflow-hidden rounded-lg border border-border text-[8px] font-bold text-white">
+              <div className="flex w-[14%] items-center justify-center bg-muted-foreground/60 text-foreground/80">₹2 L</div>
+              <div className="flex flex-1 items-center justify-center bg-gradient-to-r from-amber-500 to-orange-600">₹15 lakh — the booster&apos;s job</div>
+            </div>
+            <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-[8px] leading-3 text-muted-foreground">
+              <div className="rounded bg-muted/40 p-1.5">
+                <span className="font-bold text-foreground">Narrow bar: </span>the deductible — your base plan
+                or your pocket pays the first ₹2 lakh of a claim.
+              </div>
+              <div className="rounded bg-muted/40 p-1.5">
+                <span className="font-bold text-foreground">Wide bar: </span>everything beyond it is the super
+                top-up&apos;s liability — ₹899 a year buys the wide bar, not the narrow one.
+              </div>
+            </div>
+            <p className="mt-1.5 text-[9px] leading-3.5 text-muted-foreground">
+              A super top-up counts every claim in the policy year toward the deductible — unlike a plain
+              top-up, which measures each hospitalisation separately. Serious illness rarely sends one bill.
+            </p>
+          </TopicRow>
+
+          <TopicRow icon={FileText} title="Claims — the two doors" badge="cashless · reimbursement">
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="rounded-lg border border-emerald-300/50 bg-emerald-50/50 p-2 dark:border-emerald-900 dark:bg-emerald-950/20">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">Door 1 — Cashless</span>
                 </div>
-                <div className="mt-1.5 text-center text-[9px] font-bold leading-3">{c.name}</div>
-                <p className="mt-0.5 text-center text-[8px] leading-3 text-muted-foreground">{c.note}</p>
+                <p className="mt-1 text-[9px] leading-3.5">
+                  Walk into a <span className="font-semibold">network hospital</span>, show the insurer&apos;s
+                  e-card, and eligible bills settle directly between hospital and insurer. You sign; you do
+                  not pay.
+                </p>
               </div>
-            ))}
-          </div>
-          <p className="mt-2 text-[9px] leading-3.5 text-muted-foreground">
-            Exact limits — room-rent caps, ambulance ceilings, the number of covered day-care procedures —
-            live in each policy&apos;s wording. The spectrum is the map; the policy document is the territory.
-          </p>
-        </Card>
-      </motion.div>
+              <div className="rounded-lg border border-sky-300/50 bg-sky-50/50 p-2 dark:border-sky-900 dark:bg-sky-950/20">
+                <div className="flex items-center gap-1.5">
+                  <ReceiptIndianRupee className="h-3.5 w-3.5 text-sky-600" />
+                  <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300">Door 2 — Reimbursement</span>
+                </div>
+                <p className="mt-1 text-[9px] leading-3.5">
+                  Pay at any hospital, then submit bills, discharge summary and prescriptions to the insurer
+                  within the claim window — the insurer repays you.
+                </p>
+              </div>
+            </div>
+            <p className="mt-1.5 text-[9px] leading-3.5 text-muted-foreground">
+              Either door, the claim relationship is with the <span className="font-semibold text-foreground">insurer</span> —
+              IPPB connected you; the insurer settles you.
+            </p>
+          </TopicRow>
 
-      {/* ── The deductible picture ── */}
-      <motion.div {...fade(6)}>
-        <Card className="p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <Layers className="h-3.5 w-3.5 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider">The deductible picture</h3>
-          </div>
-          <div className="flex h-8 overflow-hidden rounded-lg border border-border text-[8px] font-bold text-white">
-            <div className="flex w-[14%] items-center justify-center bg-muted-foreground/60 text-foreground/80">₹2 L</div>
-            <div className="flex flex-1 items-center justify-center bg-gradient-to-r from-amber-500 to-orange-600">₹15 lakh — the booster&apos;s job</div>
-          </div>
-          <div className="mt-1.5 grid grid-cols-2 gap-1.5 text-[8px] leading-3 text-muted-foreground">
-            <div className="rounded bg-muted/40 p-1.5">
-              <span className="font-bold text-foreground">Narrow bar: </span>the deductible — your base plan
-              or your pocket pays the first ₹2 lakh of a claim.
+          <TopicRow icon={BadgeCheck} title="Why people buy it at the post office" badge="6 reasons">
+            <div className="space-y-1.5">
+              {WHY_CHIPS.map((c, i) => (
+                <div key={i} className="flex items-start gap-2 rounded-lg bg-muted/40 p-2">
+                  <c.icon className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" />
+                  <p className="text-[10px] leading-4">{c.text}</p>
+                </div>
+              ))}
             </div>
-            <div className="rounded bg-muted/40 p-1.5">
-              <span className="font-bold text-foreground">Wide bar: </span>everything beyond it is the super
-              top-up&apos;s liability — ₹899 a year buys the wide bar, not the narrow one.
-            </div>
-          </div>
-          <p className="mt-1.5 text-[9px] leading-3.5 text-muted-foreground">
-            A super top-up counts every claim in the policy year toward the deductible — unlike a plain
-            top-up, which measures each hospitalisation separately. Serious illness rarely sends one bill.
-          </p>
-        </Card>
-      </motion.div>
-
-      {/* ── Claims — the two doors ── */}
-      <motion.div {...fade(7)}>
-        <Card className="p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <FileText className="h-3.5 w-3.5 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider">Claims — the two doors</h3>
-          </div>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <div className="rounded-lg border border-emerald-300/50 bg-emerald-50/50 p-2 dark:border-emerald-900 dark:bg-emerald-950/20">
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">Door 1 — Cashless</span>
-              </div>
-              <p className="mt-1 text-[9px] leading-3.5">
-                Walk into a <span className="font-semibold">network hospital</span>, show the insurer&apos;s
-                e-card, and eligible bills settle directly between hospital and insurer. You sign; you do
-                not pay.
-              </p>
-            </div>
-            <div className="rounded-lg border border-sky-300/50 bg-sky-50/50 p-2 dark:border-sky-900 dark:bg-sky-950/20">
-              <div className="flex items-center gap-1.5">
-                <ReceiptIndianRupee className="h-3.5 w-3.5 text-sky-600" />
-                <span className="text-[10px] font-bold text-sky-700 dark:text-sky-300">Door 2 — Reimbursement</span>
-              </div>
-              <p className="mt-1 text-[9px] leading-3.5">
-                Pay at any hospital, then submit bills, discharge summary and prescriptions to the insurer
-                within the claim window — the insurer repays you.
-              </p>
-            </div>
-          </div>
-          <p className="mt-1.5 text-[9px] leading-3.5 text-muted-foreground">
-            Either door, the claim relationship is with the <span className="font-semibold text-foreground">insurer</span> —
-            IPPB connected you; the insurer settles you.
-          </p>
-        </Card>
-      </motion.div>
-
-      {/* ── Why the post office route — benefit chips ── */}
-      <motion.div {...fade(8)}>
-        <Card className="p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <BadgeCheck className="h-3.5 w-3.5 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider">Why people buy it at the post office</h3>
-          </div>
-          <div className="space-y-1.5">
-            {WHY_CHIPS.map((c, i) => (
-              <div key={i} className="flex items-start gap-2 rounded-lg bg-muted/40 p-2">
-                <c.icon className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" />
-                <p className="text-[10px] leading-4">{c.text}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
+          </TopicRow>
+        </div>
       </motion.div>
 
       {/* ── Honest corner — our signature ── */}
-      <motion.div {...fade(9)}>
+      <motion.div {...fade(5)}>
         <Card className="border-amber-300/60 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/20">
           <div className="mb-1.5 flex items-center gap-1.5">
             <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
@@ -341,7 +626,7 @@ export default function HealthCoverGuide() {
               "Waiting periods are real — an initial 30-day wait is standard; the Medicare shelf covers pre-existing diseases after 36 months, and IRDAI's 2024 reforms cap PED waits at 3 years industry-wide.",
               "Restore is a refill, not a fountain — the 100% Restore Benefit typically triggers once a policy year, after the sum insured is exhausted.",
               "Premiums are age-linked and revisable — the ₹899 anchor moves with age, deductible choice and insurer revision; renewals reprice too.",
-              "The plan shelf changes — partners, slabs and offers are confirmed at the counter on the day you buy. This guide is our plain-English summary for orientation — not a policy document, and it sells you nothing.",
+              "The scheme shelf changes — partners, slabs and offers are confirmed at the counter on the day you buy. This guide is our plain-English summary for orientation — not a policy document, and it sells you nothing.",
             ].map((h, i) => (
               <li key={i} className="flex gap-1.5 text-[10px] leading-4">
                 <span className="mt-1 h-1 w-1 flex-shrink-0 rounded-full bg-amber-500" />
@@ -353,7 +638,7 @@ export default function HealthCoverGuide() {
       </motion.div>
 
       {/* ── Expanded study — tap to go deeper ── */}
-      <motion.div {...fade(10)}>
+      <motion.div {...fade(6)}>
         <StudyExpand
           accent="rose"
           topics={[
@@ -418,7 +703,7 @@ export default function HealthCoverGuide() {
       </motion.div>
 
       {/* ── Exam corner — rapid-fire facts ── */}
-      <motion.div {...fade(11)}>
+      <motion.div {...fade(7)}>
         <Card className="border-violet-300/60 bg-violet-50/50 p-3 dark:border-violet-900 dark:bg-violet-950/20">
           <div className="mb-2 flex items-center gap-1.5">
             <GraduationCap className="h-3.5 w-3.5 text-violet-600" />
@@ -434,13 +719,13 @@ export default function HealthCoverGuide() {
             ))}
           </div>
           <p className="mt-2 text-[9px] text-muted-foreground">
-            Practice these inside Virtual Counter — IPPB questions are now in the queue.
+            Drill these in the Academy exam practice — IPPB questions are regulars in the postal exams.
           </p>
         </Card>
       </motion.div>
 
       {/* ── Beyond health — one strip for the social-security trio ── */}
-      <motion.div {...fade(12)}>
+      <motion.div {...fade(8)}>
         <Card className="p-3">
           <div className="mb-1.5 flex items-center gap-1.5">
             <Lock className="h-3.5 w-3.5 text-primary" />
@@ -470,7 +755,7 @@ export default function HealthCoverGuide() {
       </motion.div>
 
       {/* ── Footer — verify line ── */}
-      <motion.div {...fade(13)} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-2">
+      <motion.div {...fade(9)} className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-2">
         <p className="min-w-0 text-[9px] leading-3.5 text-muted-foreground">
           Our own summary for orientation — plans, premiums and wordings change, so verify current
           options at an IPPB counter before deciding.

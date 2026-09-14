@@ -60,7 +60,7 @@ describe("Delivery Clock — the 24/48 hour guaranteed Speed Post briefing", () 
   it("stays original — verify line and portal hand-off, no copied-page feel", () => {
     expect(clock).toContain("Our own summary for orientation");
     expect(clock).toContain("indiapost.gov.in");
-    // Points back at the trainer, like every citizen guide.
-    expect(clock).toContain("Virtual Counter");
+    // Points back at the Academy drills, like every citizen guide.
+    expect(clock).toContain("Academy exam practice");
   });
 });

@@ -1,18 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  PackageSearch, CheckCircle2, AlertTriangle, Ban, Send,
+  PackageSearch, CheckCircle2, AlertTriangle, Ban, Send, ChevronDown,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import StudyExpand from "./StudyExpand";
 
-/* Send Checker — "Can I post this?" in one tap. Our own plain-English
- * summary of what the India Post rules prohibit, restrict or welcome,
- * each with the right service and packing note. The browse is the whole
- * interface — no search box, just the verdicts, filterable at a tap. */
+/* Send Checker — "Can I post this?" as an expandable rule book that lives
+ * inside the Article & Booking desk. Every item is a collapsed row showing
+ * only its verdict; a tap unfolds the rule and the right route. Our own
+ * plain-English summary of what the India Post rules prohibit, restrict or
+ * welcome — the browse is the whole interface, no search box. */
 
 type Verdict = "allowed" | "restricted" | "prohibited";
 
@@ -117,26 +118,33 @@ const ITEMS: Sendable[] = [
   },
 ];
 
-const VERDICT_META: Record<Verdict, { icon: typeof CheckCircle2; label: string; cls: string; chip: string }> = {
+const VERDICT_META: Record<Verdict, { icon: typeof CheckCircle2; label: string; cls: string; chip: string; rowOn: string }> = {
   allowed: {
     icon: CheckCircle2, label: "Allowed",
     cls: "border-emerald-500/60 bg-emerald-500/5",
     chip: "bg-emerald-500/10 border-emerald-500/40 text-emerald-700 dark:text-emerald-400",
+    rowOn: "border-emerald-500/60",
   },
   restricted: {
     icon: AlertTriangle, label: "With conditions",
     cls: "border-amber-400/60 bg-amber-50/60 dark:bg-amber-950/20",
     chip: "bg-amber-500/10 border-amber-500/40 text-amber-700 dark:text-amber-300",
+    rowOn: "border-amber-400/60",
   },
   prohibited: {
     icon: Ban, label: "Prohibited",
     cls: "border-red-400/60 bg-red-50/60 dark:bg-red-950/20",
     chip: "bg-red-500/10 border-red-500/40 text-red-700 dark:text-red-400",
+    rowOn: "border-red-400/60",
   },
 };
 
 export default function SendChecker() {
   const [verdictFilter, setVerdictFilter] = useState<Verdict | "all">("all");
+  const [open, setOpen] = useState<string[]>([]);
+
+  const toggle = (item: string) =>
+    setOpen((o) => (o.includes(item) ? o.filter((x) => x !== item) : [...o, item]));
 
   const filtered = useMemo(() => {
     return ITEMS.filter((it) => verdictFilter === "all" || it.verdict === verdictFilter);
@@ -150,19 +158,20 @@ export default function SendChecker() {
 
   return (
     <div className="space-y-2">
-      <Card className="p-4">
-        <div className="flex items-center gap-2 mb-3">
+      <Card className="p-3">
+        <div className="flex items-center gap-2 mb-2">
           <PackageSearch className="h-4 w-4 text-primary" />
-          <h3 className="font-bold text-sm">Send Checker</h3>
+          <h3 className="font-bold text-sm">Send Checker — what can you post?</h3>
           <Badge variant="outline" className="ml-auto text-[8px] py-0">Can I post this?</Badge>
         </div>
-        <p className="text-xs text-muted-foreground mb-3">
-          One tap before you queue at the counter — browse the mail rules at a glance and see
-          whether what you hold is welcome, travels with conditions, or never travels at all.
+        <p className="text-[11px] leading-4 text-muted-foreground mb-2.5">
+          The item list and the prohibited list, right here in Article &amp; Booking —
+          browse the mail rules at a glance and see whether what you hold is welcome,
+          travels with conditions, or never travels at all. Tap any item to unfold its rule.
         </p>
 
         {/* verdict filter chips — the browse controls */}
-        <div className="flex flex-wrap gap-1 mb-1">
+        <div className="flex flex-wrap gap-1">
           {(["all", "allowed", "restricted", "prohibited"] as const).map((v) => {
             const active = verdictFilter === v;
             const label = v === "all" ? `All ${ITEMS.length}` : `${VERDICT_META[v].label} ${counts[v]}`;
@@ -176,23 +185,43 @@ export default function SendChecker() {
         </div>
       </Card>
 
+      {/* the expandable item list — collapsed rows, one tap to unfold */}
       <motion.div layout className="space-y-1.5">
         {filtered.map((it) => {
           const meta = VERDICT_META[it.verdict];
           const Icon = meta.icon;
+          const isOpen = open.includes(it.item);
           return (
             <motion.div key={it.item} layout initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 }}
-              className={`rounded-lg border p-2.5 ${meta.cls}`}>
-              <div className="flex items-center gap-2">
+              className={`overflow-hidden rounded-lg border transition-colors ${isOpen ? meta.rowOn : "border-border bg-card"}`}>
+              <button
+                onClick={() => toggle(it.item)}
+                aria-expanded={isOpen}
+                className={`flex w-full items-center gap-2 p-2.5 text-left transition-colors hover:bg-muted/50 ${isOpen ? meta.cls : ""}`}
+              >
                 <Icon className="h-4 w-4 flex-shrink-0" />
-                <span className="text-xs font-bold flex-1 min-w-0">{it.item}</span>
+                <span className="text-xs font-bold flex-1 min-w-0 text-left">{it.item}</span>
                 <span className={`rounded-full border px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider ${meta.chip}`}>{meta.label}</span>
-              </div>
-              <p className="mt-1.5 text-[10px] leading-4 text-foreground/85">{it.rule}</p>
-              <div className="mt-1.5 flex items-start gap-1.5 rounded bg-card/70 p-1.5">
-                <Send className="mt-0.5 h-3 w-3 flex-shrink-0 text-primary" />
-                <p className="text-[9px] leading-3.5 text-muted-foreground"><span className="font-semibold text-foreground">The route: </span>{it.route}</p>
-              </div>
+                <ChevronDown className={`h-3.5 w-3.5 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div className={`space-y-1.5 border-t border-border/60 p-2.5 ${meta.cls}`}>
+                      <p className="text-[10px] leading-4 text-foreground/85">{it.rule}</p>
+                      <div className="flex items-start gap-1.5 rounded bg-card/70 p-1.5">
+                        <Send className="mt-0.5 h-3 w-3 flex-shrink-0 text-primary" />
+                        <p className="text-[9px] leading-3.5 text-muted-foreground"><span className="font-semibold text-foreground">The route: </span>{it.route}</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           );
         })}
@@ -256,7 +285,7 @@ export default function SendChecker() {
 
       <p className="px-1 text-[9px] leading-3.5 text-muted-foreground">
         Our plain-English summary of the postal prohibitions and restrictions — the counter's rule book
-        decides in any borderline case. These same facts appear in exam questions; practise them in Virtual Counter.
+        decides in any borderline case. These same facts appear in the Academy exam drills.
       </p>
     </div>
   );

@@ -359,7 +359,7 @@ export default function DeliveryClockGuide() {
             ))}
           </div>
           <p className="mt-2 text-[9px] text-muted-foreground">
-            Practice these inside Virtual Counter — 24/48 Speed Post questions are now in the queue.
+            Drill these in the Academy exam practice — 24/48 Speed Post facts are postal-exam regulars.
           </p>
         </Card>
       </motion.div>

@@ -12,22 +12,35 @@ describe("Customs Desk — foreign post, customs and the checklist", () => {
     expect(desk).toContain("Export Extension Counters");
   });
 
-  it("carries the ten-point interactive customs checklist", () => {
+  it("carries the ten-point interactive customs checklist — collapsed until wanted", () => {
     expect(desk).toContain("CHECKLIST");
     expect(desk).toContain("customs checklist");
     expect(desk).toContain("Customs-ready");
     expect(desk).toContain("aria-pressed");
     expect(desk).toContain("progress bar");
+    // Collapsed by default so the desk stays clean — expands on demand.
+    expect(desk).toContain("showChecklist");
+    expect(desk).toContain("useState(false)");
+    expect(desk).toContain("aria-expanded={showChecklist}");
     // The items that matter most on the sticker.
     expect(desk).toContain("return address");
     expect(desk).toContain("declared truthfully");
   });
 
-  it("knows the CN22 / CN23 line and estimates it interactively", () => {
+  it("provides the CN22/CN23 form to fill the items — in expanded format", () => {
     expect(desk).toContain("CN22");
     expect(desk).toContain("CN23");
     expect(desk).toContain("300 SDR");
     expect(desk).toContain("SDR_INR_APPROX");
+    // The fillable form: item rows, add/remove, verdict, copyable lines.
+    expect(desk).toContain("fill your items");
+    expect(desk).toContain("formItems");
+    expect(desk).toContain("Add another item");
+    expect(desk).toContain("Your declaration lines");
+    expect(desk).toContain("navigator.clipboard");
+    // Collapsed by default — the space stays clean until wanted.
+    expect(desk).toContain("showForm");
+    expect(desk).toContain("aria-expanded={showForm}");
     // The rate honesty — the counter converts at the day's rate.
     expect(desk).toContain("the rate floats");
   });
@@ -63,7 +76,7 @@ describe("Customs Desk — foreign post, customs and the checklist", () => {
     expect(desk).toContain("1876");
     expect(desk).toContain("2 kg");
     expect(desk).toContain("20 kg");
-    expect(desk).toContain("Virtual Counter");
+    expect(desk).toContain("Academy exam practice");
     // Prohibited-items page is the official verification boundary.
     expect(desk).toContain("prohibited-items");
   });

@@ -1,16 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ClipboardCheck, Stamp, Globe2, ArrowRight, Ban, Landmark, HandCoins,
   PlaneTakeoff, Ship, CloudSun, AlertTriangle, GraduationCap, ExternalLink,
-  CheckCircle2, Circle, FileWarning,
+  CheckCircle2, Circle, FileWarning, ChevronDown, Plus, Trash2, Copy,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import StudyExpand from "./StudyExpand";
 
 /* The Customs Desk — our own guide to foreign post: how international mail
@@ -99,7 +100,13 @@ const EXAM_FACTS = [
 
 export default function CustomsDeskGuide() {
   const [checked, setChecked] = useState<number[]>([]);
-  const [rupeeValue, setRupeeValue] = useState("");
+  const [showChecklist, setShowChecklist] = useState(false);
+
+  /* ── the CN22/CN23 declaration form — fill the items, collapsed by default ── */
+  const [showForm, setShowForm] = useState(false);
+  const [formItems, setFormItems] = useState<Array<{ id: number; desc: string; qty: string; val: string }>>([
+    { id: 1, desc: "", qty: "1", val: "" },
+  ]);
 
   const toggle = (i: number) =>
     setChecked((c) => (c.includes(i) ? c.filter((x) => x !== i) : [...c, i]));
@@ -107,11 +114,17 @@ export default function CustomsDeskGuide() {
   const ready = checked.length;
   const allReady = ready === CHECKLIST.length;
 
-  const sdr = useMemo(() => {
-    const v = Number(rupeeValue);
-    if (!rupeeValue || Number.isNaN(v) || v <= 0) return null;
-    return { rupees: v, sdr: v / SDR_INR_APPROX };
-  }, [rupeeValue]);
+  const setItem = (id: number, key: "desc" | "qty" | "val", value: string) =>
+    setFormItems((rows) => rows.map((r) => (r.id === id ? { ...r, [key]: value } : r)));
+
+  const decl = useMemo(() => {
+    const lines = formItems.filter((r) => r.desc.trim() !== "" && Number(r.val) > 0);
+    const total = lines.reduce((sum, r) => sum + Number(r.val), 0);
+    const sdr = total > 0 ? total / SDR_INR_APPROX : 0;
+    return { lines, total, sdr, verdict: total <= 0 ? null : sdr < SDR_LINE ? "CN22" : "CN23" };
+  }, [formItems]);
+
+  const declLinesText = decl.lines.map((r) => `${r.qty || 1} × ${r.desc} — ₹${Number(r.val).toLocaleString("en-IN")}`).join("\n");
 
   return (
     <div className="space-y-2.5">
@@ -211,120 +224,256 @@ export default function CustomsDeskGuide() {
         </Card>
       </motion.div>
 
-      {/* ── The interactive customs checklist ── */}
+      {/* ── The interactive customs checklist — collapsed until wanted ── */}
       <motion.div {...fade(4)}>
         <Card className="p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <ClipboardCheck className="h-3.5 w-3.5 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider">The customs checklist — tick before you pack</h3>
-            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0">{ready} / {CHECKLIST.length}</Badge>
-          </div>
-
-          {/* progress bar */}
-          <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-muted">
-            <div
-              className={`h-full rounded-full transition-all ${allReady ? "bg-gradient-to-r from-emerald-500 to-teal-500" : "dak-gradient"}`}
-              style={{ width: `${(ready / CHECKLIST.length) * 100}%` }}
-            />
-          </div>
-
-          <div className="space-y-1">
-            {CHECKLIST.map((c, i) => {
-              const on = checked.includes(i);
-              return (
-                <button
-                  key={i}
-                  onClick={() => toggle(i)}
-                  aria-pressed={on}
-                  className={`w-full text-left rounded-lg border p-2 transition-all ${
-                    on
-                      ? "border-emerald-500/50 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/20"
-                      : "border-border bg-card hover:border-primary/40"
-                  }`}
-                >
-                  <div className="flex items-start gap-2">
-                    {on ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600" />
-                    ) : (
-                      <Circle className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
-                    )}
-                    <div className="min-w-0">
-                      <div className={`text-[10px] font-bold leading-4 ${on ? "text-emerald-800 dark:text-emerald-200" : ""}`}>
-                        {i + 1}. {c.title}
-                      </div>
-                      <p className="mt-0.5 text-[9px] leading-3.5 text-muted-foreground">{c.note}</p>
-                    </div>
+          <button
+            type="button"
+            onClick={() => setShowChecklist((open) => !open)}
+            aria-expanded={showChecklist}
+            className="flex w-full items-center gap-1.5 text-left"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
+            <h3 className="min-w-0 flex-1 text-xs font-bold uppercase tracking-wider">The customs checklist — tick before you pack</h3>
+            <Badge variant="outline" className={`h-4 shrink-0 px-1.5 text-[8px] py-0 ${allReady ? "border-emerald-500/50 text-emerald-700 dark:text-emerald-300" : ""}`}>{ready} / {CHECKLIST.length}</Badge>
+            <ChevronDown className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${showChecklist ? "rotate-180" : ""}`} />
+          </button>
+          <AnimatePresence initial={false}>
+            {showChecklist && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="mt-2">
+                  {/* progress bar */}
+                  <div className="mb-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className={`h-full rounded-full transition-all ${allReady ? "bg-gradient-to-r from-emerald-500 to-teal-500" : "dak-gradient"}`}
+                      style={{ width: `${(ready / CHECKLIST.length) * 100}%` }}
+                    />
                   </div>
-                </button>
-              );
-            })}
-          </div>
 
-          {allReady ? (
-            <div className="mt-2 flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 p-2">
-              <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
-              <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-                Customs-ready. Book it — and keep the receipt.
-              </p>
-            </div>
-          ) : (
-            <p className="mt-2 text-[9px] leading-3.5 text-muted-foreground">
-              Tick each line as you prepare the item — all ten green means the parcel is customs-ready.
-            </p>
-          )}
+                  <div className="space-y-1">
+                    {CHECKLIST.map((c, i) => {
+                      const on = checked.includes(i);
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => toggle(i)}
+                          aria-pressed={on}
+                          className={`w-full text-left rounded-lg border p-2 transition-all ${
+                            on
+                              ? "border-emerald-500/50 bg-emerald-50/60 dark:border-emerald-900 dark:bg-emerald-950/20"
+                              : "border-border bg-card hover:border-primary/40"
+                          }`}
+                        >
+                          <div className="flex items-start gap-2">
+                            {on ? (
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600" />
+                            ) : (
+                              <Circle className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
+                            )}
+                            <div className="min-w-0">
+                              <div className={`text-[10px] font-bold leading-4 ${on ? "text-emerald-800 dark:text-emerald-200" : ""}`}>
+                                {i + 1}. {c.title}
+                              </div>
+                              <p className="mt-0.5 text-[9px] leading-3.5 text-muted-foreground">{c.note}</p>
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {allReady ? (
+                    <div className="mt-2 flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 p-2">
+                      <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
+                      <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                        Customs-ready. Book it — and keep the receipt.
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="mt-2 text-[9px] leading-3.5 text-muted-foreground">
+                      Tick each line as you prepare the item — all ten green means the parcel is customs-ready.
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </Card>
       </motion.div>
 
-      {/* ── CN22 or CN23 — the estimator ── */}
+      {/* ── CN22 or CN23 — the declaration form, collapsed until wanted ── */}
       <motion.div {...fade(5)}>
         <Card className="p-3">
-          <div className="mb-2 flex items-center gap-1.5">
-            <FileWarning className="h-3.5 w-3.5 text-primary" />
-            <h3 className="text-xs font-bold uppercase tracking-wider">CN22 or CN23 — where is your line?</h3>
-          </div>
-          <div className="flex gap-2">
-            <Input
-              type="number"
-              min={0}
-              placeholder="Declared value in ₹ (e.g. 25000)"
-              value={rupeeValue}
-              onChange={(e) => setRupeeValue(e.target.value)}
-              className="flex-1"
-            />
-          </div>
-          {sdr ? (
-            <motion.div initial={{ opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} className="mt-2">
-              {sdr.sdr < SDR_LINE ? (
-                <div className="rounded-lg border border-emerald-500/50 bg-emerald-50/60 p-2 dark:border-emerald-900 dark:bg-emerald-950/20">
-                  <div className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-                    ≈ SDR {sdr.sdr.toFixed(0)} — under the 300 SDR line → CN22
-                  </div>
-                  <p className="mt-0.5 text-[9px] leading-3.5 text-muted-foreground">
-                    The green sticker-form: contents and value in brief, fixed to the outside of the item.
+          <button
+            type="button"
+            onClick={() => setShowForm((open) => !open)}
+            aria-expanded={showForm}
+            className="flex w-full items-center gap-1.5 text-left"
+          >
+            <FileWarning className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
+            <h3 className="min-w-0 flex-1 text-xs font-bold uppercase tracking-wider">CN22 or CN23 — fill your items</h3>
+            <Badge
+              variant="outline"
+              className={`h-4 shrink-0 px-1.5 text-[8px] py-0 ${
+                decl.verdict === "CN22"
+                  ? "border-emerald-500/50 text-emerald-700 dark:text-emerald-300"
+                  : decl.verdict === "CN23"
+                  ? "border-amber-500/60 text-amber-700 dark:text-amber-300"
+                  : ""
+              }`}
+            >
+              {decl.verdict ?? "open to fill"}
+            </Badge>
+            <ChevronDown className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${showForm ? "rotate-180" : ""}`} />
+          </button>
+          <AnimatePresence initial={false}>
+            {showForm && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="mt-2 space-y-2">
+                  <p className="text-[9px] leading-3.5 text-muted-foreground">
+                    Fill what is inside the parcel — one line per item, true description and honest value.
+                    The form works out the total, converts it to SDR and tells you which side of the 300 SDR
+                    line your declaration falls on.
                   </p>
-                </div>
-              ) : (
-                <div className="rounded-lg border border-amber-400/60 bg-amber-50/60 p-2 dark:border-amber-900 dark:bg-amber-950/20">
-                  <div className="text-[10px] font-bold text-amber-700 dark:text-amber-300">
-                    ≈ SDR {sdr.sdr.toFixed(0)} — over the 300 SDR line → CN23
+
+                  {/* the item rows */}
+                  <div className="space-y-1.5">
+                    {formItems.map((row, idx) => (
+                      <div key={row.id} className="rounded-lg border border-border bg-card p-2">
+                        <div className="flex items-center gap-1.5">
+                          <span className="grid h-4 w-4 shrink-0 place-items-center rounded bg-primary/10 text-[8px] font-black text-primary">{idx + 1}</span>
+                          <Label className="text-[9px] font-bold">Item {idx + 1}</Label>
+                          {formItems.length > 1 && (
+                            <button
+                              type="button"
+                              aria-label={`Remove item ${idx + 1}`}
+                              onClick={() => setFormItems((rows) => rows.filter((r) => r.id !== row.id))}
+                              className="ml-auto text-muted-foreground transition-colors hover:text-red-500"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                        <div className="mt-1.5 grid grid-cols-6 gap-1.5">
+                          <div className="col-span-4">
+                            <Label className="text-[9px]">Description</Label>
+                            <Input
+                              value={row.desc}
+                              onChange={(e) => setItem(row.id, "desc", e.target.value)}
+                              placeholder="e.g. Cotton shirts"
+                              className="mt-0.5 h-8 text-[11px]"
+                            />
+                          </div>
+                          <div>
+                            <Label className="text-[9px]">Qty</Label>
+                            <Input
+                              inputMode="numeric"
+                              value={row.qty}
+                              onChange={(e) => setItem(row.id, "qty", e.target.value.replace(/[^0-9]/g, ""))}
+                              className="mt-0.5 h-8 text-[11px]"
+                            />
+                          </div>
+                          <div>
+                            <Label className="text-[9px]">Value ₹</Label>
+                            <Input
+                              inputMode="numeric"
+                              value={row.val}
+                              onChange={(e) => setItem(row.id, "val", e.target.value.replace(/[^0-9]/g, ""))}
+                              placeholder="800"
+                              className="mt-0.5 h-8 text-[11px]"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <p className="mt-0.5 text-[9px] leading-3.5 text-muted-foreground">
-                    The detailed declaration: item-by-item description, value, and the extra fields the
-                    destination customs wants for higher-value goods.
-                  </p>
+
+                  {formItems.length < 5 && (
+                    <button
+                      type="button"
+                      onClick={() => setFormItems((rows) => [...rows, { id: Date.now(), desc: "", qty: "1", val: "" }])}
+                      className="flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-primary/40 bg-primary/[0.03] p-1.5 text-[10px] font-bold text-primary transition-colors hover:bg-primary/10"
+                    >
+                      <Plus className="h-3 w-3" /> Add another item
+                    </button>
+                  )}
+
+                  {/* the verdict */}
+                  {decl.verdict ? (
+                    <div className="space-y-1.5">
+                      {decl.verdict === "CN22" ? (
+                        <div className="rounded-lg border border-emerald-500/50 bg-emerald-50/60 p-2 dark:border-emerald-900 dark:bg-emerald-950/20">
+                          <div className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                            Total ₹{decl.total.toLocaleString("en-IN")} ≈ SDR {decl.sdr.toFixed(0)} — under the 300 SDR line → CN22
+                          </div>
+                          <p className="mt-0.5 text-[9px] leading-3.5 text-muted-foreground">
+                            The green sticker-form: contents and value in brief, fixed to the outside of the item.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="rounded-lg border border-amber-400/60 bg-amber-50/60 p-2 dark:border-amber-900 dark:bg-amber-950/20">
+                          <div className="text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                            Total ₹{decl.total.toLocaleString("en-IN")} ≈ SDR {decl.sdr.toFixed(0)} — over the 300 SDR line → CN23
+                          </div>
+                          <p className="mt-0.5 text-[9px] leading-3.5 text-muted-foreground">
+                            The detailed declaration: item-by-item description, value, and the extra fields the
+                            destination customs wants for higher-value goods.
+                          </p>
+                        </div>
+                      )}
+
+                      {/* the declaration preview — what you would copy onto the form */}
+                      {decl.lines.length > 0 && (
+                        <div className="rounded-lg border border-border bg-muted/30 p-2">
+                          <div className="mb-1 flex items-center justify-between gap-1.5">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Your declaration lines</span>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="h-6 shrink-0 px-1.5 text-[9px]"
+                              onClick={() => navigator.clipboard?.writeText(declLinesText)}
+                            >
+                              <Copy className="mr-1 h-2.5 w-2.5" /> Copy
+                            </Button>
+                          </div>
+                          {decl.lines.map((r) => (
+                            <p key={r.id} className="text-[10px] leading-4 font-mono">
+                              {r.qty || 1} × {r.desc} — ₹{Number(r.val).toLocaleString("en-IN")}
+                            </p>
+                          ))}
+                          <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">
+                            Copy these onto the physical CN22/CN23 at the counter — same words on the form as
+                            on the preview keeps both borders reading one truth.
+                          </p>
+                        </div>
+                      )}
+
+                      <p className="text-[9px] leading-3.5 text-muted-foreground">
+                        Converted at an approximate ₹{SDR_INR_APPROX} per SDR — the rate floats daily, and the counter
+                        converts at the day&apos;s official rate. The 300 SDR line itself never moves.
+                      </p>
+                    </div>
+                  ) : (
+                    <p className="text-[9px] leading-3.5 text-muted-foreground">
+                      Fill at least one item with its value — the SDR 300 verdict appears here. Rule of thumb:
+                      most personal gifts sit comfortably under it.
+                    </p>
+                  )}
                 </div>
-              )}
-              <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">
-                Converted at an approximate ₹{SDR_INR_APPROX} per SDR — the rate floats daily, and the counter
-                converts at the day&apos;s official rate. The 300 SDR line itself never moves.
-              </p>
-            </motion.div>
-          ) : (
-            <p className="mt-2 text-[9px] leading-3.5 text-muted-foreground">
-              Enter the item&apos;s declared value to see which side of the SDR 300 line it falls on.
-              Rule of thumb: most personal gifts sit comfortably under it.
-            </p>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </Card>
       </motion.div>
 
@@ -515,7 +664,7 @@ export default function CustomsDeskGuide() {
             ))}
           </div>
           <p className="mt-2 text-[9px] text-muted-foreground">
-            Practice these inside Virtual Counter — foreign-post questions are now in the queue.
+            Drill these in the Academy exam practice — foreign-post facts are postal-exam regulars.
           </p>
         </Card>
       </motion.div>

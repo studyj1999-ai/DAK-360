@@ -3,23 +3,37 @@ import { describe, expect, it } from "vitest";
 
 const source = readFileSync(new URL("./BookingRateFinder.tsx", import.meta.url), "utf8");
 
-describe("Booking Rate Finder — in-app calculator", () => {
+describe("Article & Booking desk — in-app calculators, one per booking type", () => {
   it("calculates the verified tariff inside the app instead of redirecting to an official calculator", () => {
     expect(source).toContain("quoteBooking");
     expect(source).toContain("the verified current tariff is");
-    expect(source).toContain("no external page needed");
     // The primary action must never be a redirect to the official calculator:
     expect(source).not.toContain("window.open");
     expect(source).not.toContain("calculate-postage");
     expect(source).not.toContain("Check official current rate");
   });
 
-  it("keeps compact article choices with weight chips and the live result card", () => {
-    expect(source).toContain("grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6");
+  it("presents booking types as expandable rows — the rate finder inside each", () => {
+    expect(source).toContain("DESK_ROWS");
+    expect(source).toContain("BookingTypePanel");
+    expect(source).toContain("aria-expanded");
     expect(source).toContain("Weight (grams)");
     expect(source).toContain("weightChips");
     expect(source).toContain("verified tariff");
     expect(source).toContain("indicative payable");
+    // The flat classics carry their price on the spine and in the panel.
+    expect(source).toContain("Letter Card");
+    expect(source).toContain("Post Card");
+    expect(source).toContain("one flat price");
+  });
+
+  it("keeps the item list and prohibited list inside the same section", () => {
+    expect(source).toContain('<SendChecker />');
+    expect(source).toContain("What can you post?");
+    expect(source).toContain("the item list & the prohibited list");
+    // The Send Checker focus jump lives in the desk.
+    expect(source).toContain('focus?: "types" | "items"');
+    expect(source).toContain("scrollIntoView");
   });
 
   it("offers the official destination bands for the parcel family", () => {
@@ -49,7 +63,7 @@ describe("Booking Rate Finder — in-app calculator", () => {
   });
 });
 
-describe("Booking Rate Finder — money transfer, volumetric weight & international 2026", () => {
+describe("Article & Booking desk — money transfer, volumetric weight & international 2026", () => {
   it("prices eMO money transfer in-app with the ₹1-per-₹20 commission", () => {
     expect(source).toContain("quoteEMO");
     expect(source).toContain("eMO rate calculator");

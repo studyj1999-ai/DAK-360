@@ -9,66 +9,62 @@ const clock = readFileSync(new URL("./DeliveryClockGuide.tsx", import.meta.url),
 const desk = readFileSync(new URL("./CustomsDeskGuide.tsx", import.meta.url), "utf8");
 const health = readFileSync(new URL("./HealthCoverGuide.tsx", import.meta.url), "utf8");
 const study = readFileSync(new URL("./StudyExpand.tsx", import.meta.url), "utf8");
+const finder = readFileSync(new URL("./BookingRateFinder.tsx", import.meta.url), "utf8");
 
-describe("Citizen Desk — rewritten from scratch", () => {
-  it("keeps the two flagship experiences mounted", () => {
-    expect(citizen).toContain("Virtual Counter");
-    expect(citizen).toContain('setFeature("counter")');
-    expect(citizen).toContain("<CounterTrainer />");
-    expect(citizen).toContain("Health Cover");
-    expect(citizen).toContain("<HealthCoverGuide />");
-  });
-
-  it("mounts the knowledge tools — barcode scan and send checker", () => {
+describe("Citizen Desk — tools and guides, small cards only", () => {
+  it("mounts the knowledge tools — barcode scan, health cover, guides", () => {
     expect(citizen).toContain("Barcode Scan");
     expect(citizen).toContain("<ArticleDecoder />");
     expect(citizen).toContain('{feature === "decode" && <ArticleDecoder />}');
-    expect(citizen).toContain("Send Checker");
-    expect(citizen).toContain("<SendChecker />");
-    expect(citizen).toContain('{feature === "send" && <SendChecker />}');
-  });
-
-  it("mounts the 24/48 clock and the customs desk — the latest official data tiles", () => {
+    expect(citizen).toContain("Health Cover");
+    expect(citizen).toContain("<HealthCoverGuide />");
+    expect(citizen).toContain('{feature === "health" && <HealthCoverGuide />}');
     expect(citizen).toContain("Delivery Clock");
     expect(citizen).toContain("<DeliveryClockGuide />");
     expect(citizen).toContain("Customs Desk");
     expect(citizen).toContain("<CustomsDeskGuide />");
-    // Routed as real features, listed in the grid and the meta map.
     expect(citizen).toContain('{feature === "clock" && <DeliveryClockGuide />}');
     expect(citizen).toContain('{feature === "customs" && <CustomsDeskGuide />}');
-    expect(citizen).toContain('id: "clock"');
-    expect(citizen).toContain('id: "customs"');
-    // The tiles say what they do — guarantee speed and the abroad checklist.
-    expect(citizen).toContain("24 & 48-hr guaranteed Speed Post");
-    expect(citizen).toContain("Send abroad — full checklist");
   });
 
-  it("organises the desk into working sections with booking inside Citizen", () => {
+  it("the Virtual Counter is gone — removed on request", () => {
+    expect(citizen).not.toContain("Virtual Counter");
+    expect(citizen).not.toContain("CounterTrainer");
+    expect(citizen).not.toContain('setFeature("counter")');
+    expect(citizen).not.toContain('"counter"');
+  });
+
+  it("organises the desk into sections with booking and rules inside Citizen", () => {
     expect(citizen).toContain("Article & Booking");
     expect(citizen).toContain("Know the Post");
     expect(citizen).toContain('id: "booking"');
     expect(citizen).toContain("<BookingRateFinder />");
-    expect(citizen).toContain("Scan barcode / QR — number shows on screen");
+    expect(citizen).toContain('id: "send"');
+    // Send Checker jumps straight into the desk's item list.
+    expect(citizen).toContain('<BookingRateFinder focus="items" />');
+  });
+
+  it("name cards are small — icon and label only, tight grids", () => {
+    expect(citizen).toContain("SmallCard");
+    expect(citizen).toContain("grid grid-cols-4 gap-1.5");
+    expect(citizen).toContain("grid grid-cols-3 gap-1.5");
+    // No description lines on the cards anymore.
+    expect(citizen).not.toContain("desc:");
   });
 
   it("drops the unwanted static tiles — link-farm era is over", () => {
-    // Track (thin link-out) → replaced by the decoder.
     expect(citizen).not.toContain("Track Your Article");
     expect(citizen).not.toContain("TrackArticle");
-    // Service Guide (static one-liners) → covered by the counter + checker.
     expect(citizen).not.toContain("Service Guide");
     expect(citizen).not.toContain("ServiceGuide");
-    // Static FAQ → DAK AI's job now.
     expect(citizen).not.toContain("FaqCenter");
     expect(citizen).not.toContain("FAQ Center");
-    // Static grievance page → removed with its tile.
     expect(citizen).not.toContain("ComplaintAssistant");
     expect(citizen).not.toContain('label: "Grievance"');
   });
 
   it("keeps the live post-office lookup with its official-verification boundary", () => {
     expect(citizen).toContain('{feature === "find" && <PostOfficeLookup />}');
-    expect(citizen).toContain("grid grid-cols-2 gap-2 sm:grid-cols-3");
     expect(citizen).not.toContain("open-meteo");
   });
 
@@ -121,14 +117,25 @@ describe("Barcode Scan — the number shows on screen", () => {
   });
 });
 
-describe("Send Checker — the postal rule book in one tap", () => {
-  it("carries the three-way verdict system with routes", () => {
+describe("Send Checker — the item list & prohibited list, expandable", () => {
+  it("lives inside the Article & Booking desk as an expandable rule book", () => {
+    expect(finder).toContain('<SendChecker />');
+    expect(finder).toContain("What can you post?");
+    expect(finder).toContain("the item list & the prohibited list");
+    // The Send Checker card jumps straight to it.
+    expect(citizen).toContain('<BookingRateFinder focus="items" />');
+  });
+
+  it("carries the three-way verdict system with routes, unfolded on tap", () => {
     expect(sender).toContain('"allowed"');
     expect(sender).toContain('"restricted"');
     expect(sender).toContain('"prohibited"');
     expect(sender).toContain("The route:");
     // The verdict chips stay as the browse control.
     expect(sender).toContain("verdictFilter");
+    // Expandable rows: collapsed by default, aria-expanded, unfold animation.
+    expect(sender).toContain("aria-expanded");
+    expect(sender).toContain("ChevronDown");
   });
 
   it("drops the search box — the browse is the whole interface", () => {
@@ -168,9 +175,9 @@ describe("The guide pair — one anatomy, two desks", () => {
     }
   });
 
-  it("both guides feed the exam queue through the Virtual Counter", () => {
-    expect(clock).toContain("24/48 Speed Post questions are now in the queue");
-    expect(desk).toContain("foreign-post questions are now in the queue");
+  it("both guides point their exam facts at the Academy drills", () => {
+    expect(clock).toContain("Drill these in the Academy exam practice — 24/48 Speed Post facts");
+    expect(desk).toContain("Drill these in the Academy exam practice — foreign-post facts");
   });
 });
 

@@ -2,8 +2,8 @@
  *
  * The UPU S10 standard: 2-letter service prefix + 9 digits (last one a
  * check digit) + 2-letter country code. Everything here is pure logic so
- * the Barcode Scan tool, its tests and the Virtual Counter all share one
- * source of truth. Our own presentation of the official numbering plan. */
+ * the Barcode Scan tool and its tests share one source of truth. Our own
+ * presentation of the official numbering plan. */
 
 export interface ServiceProfile {
   family: string;

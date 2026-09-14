@@ -103,7 +103,7 @@ const WORKSPACES: Array<{
   {
     id: "citizen",
     label: "Citizen",
-    desc: "Track, find offices, FAQ",
+    desc: "Scan, rates, rules & guides",
     icon: Globe,
     gradient: "from-green-500 to-emerald-600",
   },

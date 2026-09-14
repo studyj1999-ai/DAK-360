@@ -8,15 +8,13 @@ const lookup = readFileSync(new URL("./PostOfficeLookup.tsx", import.meta.url), 
 const business = readFileSync(new URL("./BusinessWorkspace.tsx", import.meta.url), "utf8");
 
 describe("Citizen Article & Booking — booking rates live inside Citizen", () => {
-  it("mounts the verified rate finder as a citizen feature — no redirect to Business", () => {
+  it("mounts the verified rate desk as a citizen feature — no redirect to Business", () => {
     // Booking Rates is a real citizen feature in the Article & Booking section.
     expect(citizen).toContain('id: "booking"');
-    expect(citizen).toContain('{feature === "booking" && (');
+    expect(citizen).toContain('{feature === "booking" && <BookingRateFinder />}');
     expect(citizen).toContain("<BookingRateFinder />");
     expect(citizen).toContain("Article & Booking");
     expect(citizen).toContain("Booking Rates");
-    expect(citizen).toContain("Verified tariffs — inside Citizen");
-    expect(citizen).toContain("the tariff counter, inside Citizen");
     // The redirect era is over: no prop, no business deep link from Citizen.
     expect(citizen).not.toContain("onOpenBooking");
     expect(page).toContain("<CitizenWorkspace onNavigate={navigateTo} />");
@@ -26,8 +24,24 @@ describe("Citizen Article & Booking — booking rates live inside Citizen", () =
     expect(finder).toContain("quoteBooking");
   });
 
+  it("booking types are expandable rows with the rate finder right inside each", () => {
+    // The desk: every type unfolds into its own calculator.
+    expect(finder).toContain("DESK_ROWS");
+    expect(finder).toContain("Booking types");
+    expect(finder).toContain("tap a type — its rate finder is inside");
+    expect(finder).toContain("BookingTypePanel");
+    expect(finder).toContain("aria-expanded");
+    expect(finder).toContain("weightChips");
+    // The flat classics sit beside the weighed ones.
+    expect(finder).toContain("Letter Card");
+    expect(finder).toContain("Post Card");
+    // The items & prohibited list lives in the same section.
+    expect(finder).toContain('<SendChecker />');
+  });
+
   it("keeps the citizen home a small-card grid with the office lookup free of weather", () => {
-    expect(citizen).toContain("grid grid-cols-2 gap-2 sm:grid-cols-3");
+    expect(citizen).toContain("grid grid-cols-4 gap-1.5");
+    expect(citizen).toContain("grid grid-cols-3 gap-1.5");
     expect(citizen).not.toContain("fetchWeatherDirect");
     expect(citizen).not.toContain("open-meteo");
     expect(citizen).not.toContain("Current Weather");
