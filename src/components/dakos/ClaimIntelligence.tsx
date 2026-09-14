@@ -3,11 +3,23 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ShieldCheck, FileText, Clock, ClipboardList, CheckCircle2, ChevronRight, Info,
+  ShieldCheck, FileText, Clock, ClipboardList, CheckCircle2, ChevronRight, ChevronDown, Info,
+  Calculator as CalcIcon, CalendarDays, TrendingUp,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { CountUp } from "./infographics/InfographicKit";
+import { schemes as SCHEME_CFG } from "@/data/dakOSData";
+import { getCurrentSchemeRate } from "@/data/currentSchemeRates";
+import {
+  calculateAgeFromDob,
+  calculatePostalProjection,
+  formatTenure,
+  type PostalCalculatorCode,
+} from "@/lib/postalCalculator";
 import {
   claimProductList,
   getClaimsByProduct,
@@ -26,6 +38,252 @@ const PANELS: Array<{ id: Panel; label: string; icon: typeof FileText }> = [
   { id: "steps", label: "Steps", icon: ClipboardList },
   { id: "forms", label: "Forms & notes", icon: Info },
 ];
+
+/* ── The claim-value estimator — amount + dates in, the claim picture out.
+ * Products a savings claim can mature: the six the claim desk actually
+ * settles (SB, RD, TD, MIS, NSC, KVP). Premature routes stay rule-bounded —
+ * we show which door opens, the counter quotes the amount. ── */
+type EstimatorCode = "SB" | "RD" | "TD" | "MIS" | "NSC" | "KVP";
+
+const ESTIMATOR_PRODUCTS: Array<{ code: EstimatorCode; icon: string; label: string }> = [
+  { code: "NSC", icon: "📜", label: "NSC certificate" },
+  { code: "TD", icon: "📆", label: "Time Deposit" },
+  { code: "RD", icon: "📅", label: "RD account" },
+  { code: "KVP", icon: "🌾", label: "KVP patra" },
+  { code: "MIS", icon: "💰", label: "MIS account" },
+  { code: "SB", icon: "🏦", label: "SB balance" },
+];
+
+const PREMATURE_RULES: Record<EstimatorCode, string> = {
+  SB: "Closes any banking day — passbook and closure form; interest paid up to the last month on the rules.",
+  RD: "Completed 3 years: closure at a reduced rate. Before that: each deposit earns the SB rate instead, minus the default fee for missed instalments.",
+  TD: "Breakage is allowed after 6 months — the system quote applies the penalty; before 6 months the deposit stays locked.",
+  MIS: "Locked for 1 year; after that, premature closure pays the deposit back minus a discount — the system quote governs.",
+  NSC: "Premature encashment only in fixed cases — death of the holder, court order or forfeiture. Otherwise the certificate can be pledged for a loan.",
+  KVP: "Encashment opens after 2.5 years (30 months); earlier only in the fixed exceptional cases.",
+};
+
+function ClaimEstimator() {
+  const [code, setCode] = useState<EstimatorCode>("NSC");
+  const [amountStr, setAmountStr] = useState("100000");
+  const [openedOn, setOpenedOn] = useState("");
+  const [dob, setDob] = useState("");
+
+  const isRD = code === "RD";
+  const scheme = SCHEME_CFG.find((s) => s.code === code);
+  const termMonths = scheme?.minTenureMonths ?? 60;
+  const amount = parseInt(amountStr) || 0;
+  const rateInfo = getCurrentSchemeRate(code, termMonths);
+  const appliedRate = rateInfo?.rate ?? scheme?.interestRate ?? 7.5;
+
+  const monthsHeld = useMemo(() => {
+    if (!openedOn) return null;
+    const [y, m, d] = openedOn.split("-").map(Number);
+    const start = new Date(y, m - 1, d);
+    const now = new Date();
+    if (start > now) return null;
+    let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+    if (now.getDate() < d) months -= 1;
+    return Math.max(0, months);
+  }, [openedOn]);
+
+  const age = calculateAgeFromDob(dob);
+
+  const result = useMemo(() => {
+    if (!scheme || amount <= 0) return null;
+    return calculatePostalProjection({
+      code: code as PostalCalculatorCode,
+      interestRate: appliedRate,
+      compounding: scheme.compounding,
+      principal: isRD ? 0 : amount,
+      monthlyDeposit: isRD ? amount : 0,
+      months: termMonths,
+    });
+  }, [scheme, code, appliedRate, amount, isRD, termMonths]);
+
+  const matured = monthsHeld !== null && monthsHeld >= termMonths;
+  const progress = monthsHeld === null ? 0 : Math.min(100, (monthsHeld / termMonths) * 100);
+
+  return (
+    <Card className="p-3">
+      <div className="mb-2 flex items-center gap-1.5">
+        <CalcIcon className="h-4 w-4 text-primary" />
+        <p className="text-xs font-bold">Estimate the claim value</p>
+        <Badge variant="outline" className="ml-auto h-4 px-1.5 py-0 text-[8px]">AMOUNT + DATES</Badge>
+      </div>
+      <p className="mb-2.5 text-[10px] leading-4 text-muted-foreground">
+        Enter what was deposited, when the account opened, and the depositor&apos;s date of birth —
+        the maturity claim, the months still to run and the premature-closure door appear below.
+      </p>
+
+      <div className="grid gap-2.5 md:grid-cols-2">
+        {/* inputs */}
+        <div className="space-y-2">
+          <div>
+            <Label className="text-[10px]">Claim product</Label>
+            <div className="mt-1 flex flex-wrap gap-1">
+              {ESTIMATOR_PRODUCTS.map((p) => (
+                <button key={p.code} type="button" onClick={() => setCode(p.code)}
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                    code === p.code ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40"
+                  }`}>
+                  {p.icon} {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <Label className="text-[10px]">{isRD ? "Monthly deposit (₹)" : "Amount at open (₹)"}</Label>
+            <Input
+              type="number" inputMode="numeric" min="1"
+              value={amountStr}
+              onChange={(e) => setAmountStr(e.target.value.replace(/[^0-9]/g, ""))}
+              className="mt-1 h-9 text-xs"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <Label className="text-[10px]">
+                <CalendarDays className="mr-1 inline h-3 w-3" />
+                Account opened on
+              </Label>
+              <Input type="date" value={openedOn} onChange={(e) => setOpenedOn(e.target.value)} className="mt-1 h-9 text-xs" />
+            </div>
+            <div>
+              <Label className="text-[10px]">
+                <CalendarDays className="mr-1 inline h-3 w-3" />
+                Depositor DOB
+              </Label>
+              <Input type="date" value={dob} onChange={(e) => setDob(e.target.value)} className="mt-1 h-9 text-xs" />
+            </div>
+          </div>
+
+          {age !== null && (
+            <div className="rounded-lg border border-border bg-muted/25 p-2 text-[10px] leading-4">
+              <p className="font-bold">Depositor age {age}</p>
+              <p className="mt-0.5 text-muted-foreground">
+                {age >= 60
+                  ? "Senior citizen — SCSS-class payouts and medical-excuse closure rules sit at the savings desk; nomination still decides the death route."
+                  : age < 18
+                    ? "Minor account — claims pay through the guardian until majority; the operative record governs."
+                    : "Adult holder — nomination on record routes any death claim; no nomination means the succession route."}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* results */}
+        <div className="space-y-2">
+          {result ? (
+            <>
+              <div className="rounded-xl bg-gradient-to-br from-teal-500 to-cyan-600 p-3 text-white shadow-sm">
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/70">
+                  {isRD || code === "SB" ? "Account grows to" : "Maturity claim — full term"}
+                </p>
+                <p className="mt-0.5 text-2xl font-black leading-7 tabular-nums">
+                  <CountUp value={code === "MIS" ? amount : result.maturityValue} prefix="₹" className="tabular-nums" />
+                </p>
+                <p className="mt-0.5 text-[10px] leading-4 text-white/80">
+                  {code === "MIS"
+                    ? `principal returned at claim · ${result.periodicPayout.toLocaleString("en-IN")} monthly income already paid along the way`
+                    : `after ${formatTenure(termMonths)} at ${appliedRate}% — interest ${result.interestEarned.toLocaleString("en-IN")}`}
+                </p>
+              </div>
+
+              {code !== "SB" && (
+                <div className="rounded-lg border border-border bg-card p-2">
+                  <div className="mb-1 flex items-baseline justify-between gap-2 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+                    <span>Time already served</span>
+                    <span className="tabular-nums text-foreground">
+                      {monthsHeld === null ? "enter the open date" : `${monthsHeld} of ${termMonths} months`}
+                    </span>
+                  </div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-muted">
+                    <motion.div
+                      className={`h-full rounded-full ${matured ? "bg-gradient-to-r from-emerald-500 to-teal-500" : "bg-gradient-to-r from-teal-400 to-cyan-500"}`}
+                      initial={{ width: 0 }}
+                      animate={{ width: `${progress}%` }}
+                      transition={{ duration: 0.5 }}
+                    />
+                  </div>
+                  {monthsHeld !== null && (
+                    <p className={`mt-1 text-[10px] font-bold leading-4 ${matured ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}>
+                      {matured
+                        ? "Matured — the maturity claim can be filed now with the documents below."
+                        : `${termMonths - monthsHeld} months still to run — the premature door is the alternative.`}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <div className="rounded-lg border border-amber-300/60 bg-amber-50/50 p-2 dark:border-amber-900 dark:bg-amber-950/20">
+                <p className="mb-0.5 flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                  <TrendingUp className="h-3 w-3" /> The premature door — {code}
+                </p>
+                <p className="text-[10px] leading-4">{PREMATURE_RULES[code]}</p>
+              </div>
+
+              <p className="text-[9px] leading-3.5 text-muted-foreground">
+                Estimate computed from the declared rate — the payable value is confirmed against the official
+                account record at the counter. This screen never quotes a sanctioned amount.
+              </p>
+            </>
+          ) : (
+            <div className="rounded-xl border border-dashed border-border p-4 text-center">
+              <p className="text-[10px] leading-4 text-muted-foreground">
+                Enter the amount — the maturity claim, the months served and the premature door appear here.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/* The estimator ships collapsed — the claim desk stays clean until the
+ * numbers are wanted, then the whole calculator unfolds in place. */
+function ClaimEstimatorWrapper() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-primary/40 shadow-md" : "border-border bg-card hover:border-primary/30"}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-2.5 text-left transition-colors hover:bg-muted/40"
+      >
+        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-sm">
+          <CalcIcon className="h-4 w-4" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold leading-tight">Estimate the claim value</p>
+          <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">
+            amount + account date + DOB — maturity claim, months served, premature door
+          </p>
+        </div>
+        <Badge variant="outline" className="h-4 shrink-0 px-1.5 py-0 text-[8px] border-teal-400/50 text-teal-700 dark:text-teal-300">EXPANDABLE</Badge>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            <div className="border-t border-border/70 p-2.5">
+              <ClaimEstimator />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export default function ClaimIntelligence({ onOpenInsurance }: Props) {
   const [selectedProduct, setSelectedProduct] = useState<ClaimProductCode>("SB");
@@ -72,7 +330,7 @@ export default function ClaimIntelligence({ onOpenInsurance }: Props) {
             <Badge variant="outline" className="text-[10px] py-0">PREPARATION ONLY</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Savings-account and certificate document preparation with documents, steps and forms for every claim route.
+            Savings-account and certificate document preparation with documents, steps and forms for every claim route — plus the amount-and-dates claim-value estimator.
           </p>
         </div>
       </header>
@@ -86,6 +344,9 @@ export default function ClaimIntelligence({ onOpenInsurance }: Props) {
           {onOpenInsurance && <Button type="button" size="sm" className="h-8 shrink-0 text-xs" onClick={onOpenInsurance}>Open Postal Insurance</Button>}
         </div>
       </Card>
+
+      {/* claim-value estimator — amount + dates, expandable */}
+      <ClaimEstimatorWrapper />
 
       {/* product picker */}
       <Card className="p-3">

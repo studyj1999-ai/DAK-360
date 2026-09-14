@@ -36,6 +36,7 @@ import {
   eligibilityVerdicts,
   bestAlternativeFor,
   estimateIndicativePremium,
+  estimateReversionaryBonus,
   maturityLadderRows,
   schemeComparisonRows,
   paymentsPerYear,
@@ -757,6 +758,136 @@ function AgeOptionRow({
   );
 }
 
+// ─── Claim value estimator — DOB + SA + years → what the claim pays ─────────
+
+/** The claims-tab calculator: the DOB entered at the top sets the entry age,
+ * the SA comes from the hero, and the completed-years chips pick the claim
+ * moment. Death pays SA + accrued bonus; maturity adds the terminal bonus
+ * where the term earns it. Same bonus engine as the Plans tab — one set of
+ * numbers across the whole policy. */
+function ClaimValueEstimator({ scheme, entryAge, sa }: { scheme: Scheme; entryAge: number | null; sa: number }) {
+  const [years, setYears] = useState(10);
+  const effectiveSa = Math.max(scheme.saMin, Math.min(scheme.saMax, sa));
+
+  const est = useMemo(
+    () => estimateReversionaryBonus(scheme.family, scheme.policyClass, effectiveSa, years),
+    [scheme.family, scheme.policyClass, effectiveSa, years],
+  );
+
+  const yearChips = [5, 10, 15, 20, 25].filter((y) => y <= (entryAge !== null ? 80 - entryAge : 60));
+  const deathValue = est ? est.yearWise[est.yearWise.length - 1]?.runningValue ?? 0 : 0;
+
+  return (
+    <div className="rounded-xl border p-3" style={{ borderColor: `${scheme.accent}40`, backgroundColor: `${scheme.accent}08` }}>
+      <div className="mb-2 flex flex-wrap items-center gap-1.5">
+        <BarChart3 className="h-4 w-4" style={{ color: scheme.accent }} />
+        <p className="text-[11px] font-black">Claim value estimator</p>
+        <Badge variant="outline" className="ml-auto h-4 px-1.5 py-0 text-[8px]" style={{ borderColor: `${scheme.accent}55`, color: scheme.accent }}>
+          DOB · SA · YEARS
+        </Badge>
+      </div>
+
+      {entryAge === null ? (
+        <div className="rounded-xl border border-dashed border-border p-4 text-center">
+          <p className="text-[10px] leading-4 text-muted-foreground">
+            Enter the date of birth at the top — the claim values below price every year of this policy for that age and SA {formatInr(effectiveSa)}.
+          </p>
+        </div>
+      ) : est ? (
+        <div className="space-y-3">
+          {/* completed-years chips */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[10px] font-semibold text-muted-foreground">Claim lands in policy year</span>
+            {yearChips.map((y) => (
+              <button
+                key={y}
+                type="button"
+                onClick={() => setYears(y)}
+                className={`rounded-md border px-2.5 py-1 text-[10px] font-bold transition-colors ${
+                  years === y ? "text-white" : "border-border bg-card text-muted-foreground hover:border-muted-foreground/40"
+                }`}
+                style={years === y ? { backgroundColor: scheme.accent, borderColor: scheme.accent } : {}}
+              >
+                {y}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {/* left: the two claim numbers */}
+            <div className="space-y-2">
+              <div className="rounded-xl p-3 text-white shadow-sm" style={{ background: `linear-gradient(135deg, ${scheme.accent}, ${scheme.accent}cc)` }}>
+                <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/70">Death claim in year {years} pays</p>
+                <p className="mt-0.5 text-2xl font-black leading-7 tabular-nums">
+                  <CountUp value={deathValue} prefix="₹" className="tabular-nums" />
+                </p>
+                <p className="mt-0.5 text-[10px] leading-4 text-white/80">
+                  SA {formatInr(effectiveSa)} + bonus accrued {formatInr(est.totalBonusAtMaturity)} — paid to the nominee immediately, tax-free.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5">
+                <DataCell label="Bonus per year" value={formatInr(est.annualBonusAmount)} green />
+                <DataCell label={years >= TERMINAL_BONUS_MIN_TERM_YEARS ? "Terminal bonus (earned)" : "Terminal bonus"} value={years >= TERMINAL_BONUS_MIN_TERM_YEARS ? formatInr(est.terminalBonus) : "needs 20-yr term"} />
+                <DataCell label="Claim if held to maturity" value={formatInr(est.maturityEstimate)} green />
+                <DataCell label="Entry age today" value={`${entryAge} → ${entryAge + years}`} />
+              </div>
+
+              <p className="text-[9px] leading-4 text-muted-foreground">
+                Estimate holds today&apos;s declared bonus (₹{est.ratePerThousand}/₹1,000/yr) constant — the Department re-declares
+                it every year. The official quote at the PLI counter governs the final figure.
+              </p>
+            </div>
+
+            {/* right: composition + growth */}
+            <div className="space-y-2">
+              <div className="rounded-xl border border-border bg-card p-2.5">
+                <p className="mb-1.5 text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">
+                  What the year-{years} claim is made of
+                </p>
+                <DonutChart
+                  segments={[
+                    { label: "Sum assured", value: effectiveSa, color: scheme.accent },
+                    { label: "Accrued bonus", value: est.totalBonusAtMaturity, color: "#059669" },
+                    ...(est.terminalBonus > 0 ? [{ label: "Terminal bonus", value: est.terminalBonus, color: "#f59e0b" }] : []),
+                  ]}
+                  size={116}
+                  thickness={15}
+                  centerValue={formatInrCompact(est.maturityEstimate)}
+                  centerValueClass="text-lg"
+                  centerLabel="at maturity"
+                  formatValue={formatInrCompact}
+                />
+              </div>
+
+              {/* claim-value growth bars — every 5th year of the term */}
+              <div className="rounded-xl border border-border bg-card p-2.5">
+                <p className="mb-1.5 text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">
+                  Claim value grows every year
+                </p>
+                <HBarList
+                  items={est.yearWise.filter((r) => r.year % 5 === 0).map((r) => ({
+                    label: `Year ${r.year}`,
+                    value: Math.round(r.runningValue / 1000),
+                    note: `${formatInrCompact(r.runningValue)} if the claim lands here`,
+                    color: scheme.accent,
+                  }))}
+                  unit="k"
+                  barHeight="h-2"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-xl border border-dashed border-border p-4 text-center">
+          <p className="text-[10px] leading-4 text-muted-foreground">Pick a policy year above — the claim values appear here.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ─── Scheme Detail Panel ─────────────────────────────────────────────────────
 
 type DetailTab = "plans" | "features" | "claims";
@@ -999,6 +1130,9 @@ function SchemeDetailPanel({
               );
             })}
           </div>
+
+          {/* Claim value estimator — DOB + SA + years, all inline */}
+          <ClaimValueEstimator scheme={scheme} entryAge={entryAge} sa={effectiveSa} />
 
           {/* Process steps */}
           <ProcessFlow

@@ -108,7 +108,7 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
       </nav>
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
-          {feature === "savings" && <SavingsSchemeIntelligence onOpenCalculators={() => onNavigate?.("calculators")} onOpenInsurance={() => setFeature("insurance")} />}
+          {feature === "savings" && <SavingsSchemeIntelligence onOpenInsurance={() => setFeature("insurance")} />}
           {feature === "insurance" && <PostalInsuranceIntelligence />}
           {feature === "articles" && <BookingRateFinder />}
           {feature === "advisory" && <PostalAdvisoryIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}

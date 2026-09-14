@@ -10,7 +10,9 @@ describe("Business product navigation", () => {
                 expect(businessSource.indexOf('{ id: "insurance", label: "PLI / RPLI Insurance"')).toBeLessThan(
                         businessSource.indexOf('{ id: "savings", label: "Savings & Claims"'),
                 );
-                expect(businessSource).toContain('<SavingsSchemeIntelligence onOpenCalculators={() => onNavigate?.("calculators")} onOpenInsurance={() => setFeature("insurance")} />');
+                // The calculator is inline inside every scheme row now — only the
+                // insurance handoff remains as a cross-feature jump.
+                expect(businessSource).toContain('<SavingsSchemeIntelligence onOpenInsurance={() => setFeature("insurance")} />');
                 expect(businessSource).toContain('<PostalInsuranceIntelligence />');
                 expect(businessSource).toContain('<BookingRateFinder />');
         });

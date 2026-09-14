@@ -1,18 +1,37 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Calculator, CheckCircle2, ExternalLink, GitCompare, Package, ShieldCheck, User, FileText, Info,
+  Package, ChevronDown, CheckCircle2, ExternalLink, User, FileText, Info,
+  Calculator as CalcIcon, CalendarDays, Smartphone, HandCoins, UserCheck, ArrowRight,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { products, type Product } from "@/data/productsData";
-import { CURRENT_SCHEME_RATES, CURRENT_SMALL_SAVINGS_SOURCE, type CurrentSchemeRate } from "@/data/currentSchemeRates";
+import { schemes as SCHEME_CFG, type SchemeConfig } from "@/data/dakOSData";
+import { CURRENT_SCHEME_RATES, CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate, type CurrentSchemeRate } from "@/data/currentSchemeRates";
 import { CurrentRateStatus } from "./CurrentRateStatus";
 import ClaimIntelligence from "./ClaimIntelligence";
+import { CountUp, HBarList } from "./infographics/InfographicKit";
+import {
+  calculateAgeFromDob,
+  calculatePostalProjection,
+  formatTenure,
+  getTenureOptions,
+  type PostalCalculatorCode,
+} from "@/lib/postalCalculator";
 
-interface Props { onOpenCalculators?: () => void; onOpenInsurance?: () => void; }
+/* Savings Schemes — the expandable-first rewrite. Every scheme is a row:
+ * the name and today's rate are all you see; a tap unfolds the whole scheme —
+ * what it is, its rules, and its own inline calculator. Enter the amount
+ * (and a date of birth where age rules apply) and the maturity, income and
+ * claim values appear inside the row. No separate calculator anywhere —
+ * the same projection engine that powers the hub computes here too. */
+
+interface Props { onOpenInsurance?: () => void; }
 
 const SAVINGS_CATEGORIES = ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF"];
 
@@ -26,6 +45,7 @@ const CARD_TONES: Record<string, { tone: string; icon: string }> = {
   KVP: { tone: "from-lime-500 to-green-500", icon: "🌾" },
   SSA: { tone: "from-pink-500 to-rose-500", icon: "👧" },
   PPF: { tone: "from-teal-500 to-cyan-500", icon: "🛡️" },
+  IPPB: { tone: "from-red-500 to-rose-600", icon: "📱" },
 };
 
 /** productsData code → currentSchemeRates code (SSA is stored as SSY in the rate layer). */
@@ -34,26 +54,716 @@ function rateFor(product: Product): CurrentSchemeRate | undefined {
   return CURRENT_SCHEME_RATES[code as CurrentSchemeRate["code"]];
 }
 
-export default function SavingsSchemeIntelligence({ onOpenCalculators, onOpenInsurance }: Props) {
-  const [selectedCode, setSelectedCode] = useState<string>("SB");
-  const [view, setView] = useState<"explore" | "compare" | "claims">("explore");
+const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+
+// ─── shared visual atoms (the digital-data look, small enough for 390 px) ────
+
+function ResultBanner({ label, value, sub, tone }: { label: string; value: number; sub?: string; tone: string }) {
+  return (
+    <div className={`rounded-xl bg-gradient-to-br ${tone} p-3 text-white shadow-sm`}>
+      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/70">{label}</p>
+      <p className="mt-0.5 text-2xl font-black leading-7 tabular-nums">
+        <CountUp value={value} prefix="₹" className="tabular-nums" />
+      </p>
+      {sub && <p className="mt-0.5 text-[10px] leading-4 text-white/80">{sub}</p>}
+    </div>
+  );
+}
+
+function StatTile({ label, value, tone }: { label: string; value: string; tone?: string }) {
+  return (
+    <div className="min-w-0 rounded-lg border border-border bg-card p-2">
+      <p className="text-[8px] uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className={`mt-0.5 truncate text-[11px] font-black tabular-nums ${tone ?? ""}`}>{value}</p>
+    </div>
+  );
+}
+
+function SplitBar({ invested, interest, note }: { invested: number; interest: number; note?: string }) {
+  const total = invested + interest;
+  if (total <= 0) return null;
+  const invPct = Math.round((invested / total) * 100);
+  return (
+    <div>
+      <div className="flex h-3 overflow-hidden rounded-full border border-border bg-muted">
+        <div className="bg-gradient-to-r from-sky-500 to-cyan-500" style={{ width: `${invPct}%` }} title="Money you put in" />
+        <div className="bg-gradient-to-r from-emerald-500 to-teal-500" style={{ width: `${100 - invPct}%` }} title="Interest it earned" />
+      </div>
+      <div className="mt-1 flex flex-wrap justify-between gap-x-3 text-[9px] leading-3.5 text-muted-foreground">
+        <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-sky-500" /> You put in — {inr(invested)}</span>
+        <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-emerald-500" /> Interest — {inr(interest)}</span>
+      </div>
+      {note && <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">{note}</p>}
+    </div>
+  );
+}
+
+/** TickStream — the deposit / payout stream drawn as digital ticks. */
+function TickStream({ count, caption, tone }: { count: number; caption: string; tone: string }) {
+  return (
+    <div className="rounded-lg border border-border bg-muted/25 p-2">
+      <p className="mb-1 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">{caption}</p>
+      <div className="flex flex-wrap gap-[3px]">
+        {Array.from({ length: count }, (_, i) => (
+          <motion.span
+            key={i}
+            className={`h-2.5 w-2.5 rounded-[3px] bg-gradient-to-br ${tone}`}
+            initial={{ opacity: 0, scale: 0.4 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: Math.min(i * 0.012, 0.6), duration: 0.2 }}
+          />
+        ))}
+      </div>
+      <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">{count} instalments — one tick each</p>
+    </div>
+  );
+}
+
+/** GrowthLadder — year-by-year balance bars for the long compounders (PPF / SSA). */
+function GrowthLadder({ points, tone }: { points: { year: number; value: number }[]; tone: string }) {
+  const peak = Math.max(...points.map((p) => p.value), 1);
+  return (
+    <div className="rounded-lg border border-border bg-muted/25 p-2">
+      <p className="mb-1.5 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Balance, year by year</p>
+      <div className="flex items-end gap-[3px] overflow-x-auto dak-scroll pb-0.5" style={{ minWidth: 0 }}>
+        {points.map((p, i) => (
+          <div key={p.year} className="flex min-w-[10px] flex-1 flex-col items-center gap-0.5">
+            <motion.div
+              className={`w-full rounded-t bg-gradient-to-t ${tone}`}
+              initial={{ height: 0 }}
+              whileInView={{ height: `${Math.max(6, (p.value / peak) * 56)}px` }}
+              viewport={{ once: true }}
+              transition={{ delay: Math.min(i * 0.03, 0.7), duration: 0.35 }}
+              title={`Year ${p.year}: ${inr(p.value)}`}
+            />
+            {p.year % 5 === 0 && <span className="text-[7px] font-bold text-muted-foreground tabular-nums">{p.year}y</span>}
+          </div>
+        ))}
+      </div>
+      <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">Final bar: {inr(points[points.length - 1]?.value ?? 0)}</p>
+    </div>
+  );
+}
+
+// ─── DOB gates — the age rules that decide who may open ──────────────────────
+
+function AgeGate({ mode }: { mode: "scss" | "ssy" }) {
+  const [dob, setDob] = useState("");
+  const age = calculateAgeFromDob(dob);
+  const isScss = mode === "scss";
+
+  const verdict = useMemo(() => {
+    if (age === null) return null;
+    if (isScss) {
+      if (age >= 60) return { ok: true as const, text: `Age ${age} — SCSS is open. Quarterly income begins the quarter you deposit.` };
+      if (age >= 55) return { ok: false as const, text: `Age ${age} — civilians open SCSS at 60; defence retirees may enter earlier under retirement rules. Confirm the applicable route at the counter.` };
+      return { ok: false as const, text: `Age ${age} — SCSS opens at 60. The calculator below shows what the income looks like for a depositor who qualifies.` };
+    }
+    if (age < 10) return { ok: true as const, text: `Child is ${age} — under 10, so SSA is open for a girl child. The parent or guardian holds the account.` };
+    return { ok: false as const, text: `Child is ${age} — SSA entry closes at the 10th birthday. The calculator below shows the plan for a child who entered earlier.` };
+  }, [age, isScss]);
+
+  return (
+    <div className={`rounded-lg border p-2 ${verdict?.ok ? "border-emerald-300/60 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/20" : verdict ? "border-amber-300/60 bg-amber-50/50 dark:border-amber-900 dark:bg-amber-950/20" : "border-border bg-muted/25"}`}>
+      <Label className="text-[10px]">
+        <CalendarDays className="mr-1 inline h-3 w-3" />
+        {isScss ? "Depositor's date of birth" : "Girl child's date of birth"}
+      </Label>
+      <Input
+        type="date"
+        value={dob}
+        onChange={(e) => setDob(e.target.value)}
+        className="mt-1 h-9 text-xs"
+      />
+      {verdict && (
+        <p className={`mt-1.5 flex items-start gap-1.5 text-[10px] leading-4 ${verdict.ok ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"}`}>
+          {verdict.ok ? <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0" /> : <Info className="mt-0.5 h-3 w-3 shrink-0" />}
+          {verdict.text}
+        </p>
+      )}
+      {!verdict && (
+        <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">
+          {isScss ? "SCSS is age-gated at 60 — enter the DOB and the verdict appears." : "SSA entry is capped at age 10 — enter the child's DOB and the verdict appears."}
+        </p>
+      )}
+    </div>
+  );
+}
+
+// ─── the inline scheme calculator (amount [+ tenure] [+ DOB]) ────────────────
+
+const AMOUNT_CHIPS: Record<string, number[]> = {
+  SB: [10000, 50000, 100000],
+  RD: [500, 1000, 5000],
+  TD: [10000, 100000, 500000],
+  MIS: [100000, 500000, 900000],
+  SCSS: [100000, 500000, 3000000],
+  NSC: [1000, 10000, 100000],
+  KVP: [1000, 10000, 50000],
+  PPF: [500, 50000, 150000],
+  SSY: [250, 50000, 150000],
+};
+
+const DEFAULT_AMOUNT: Record<string, number> = {
+  SB: 50000, RD: 1000, TD: 100000, MIS: 500000, SCSS: 1000000,
+  NSC: 100000, KVP: 50000, PPF: 150000, SSY: 150000,
+};
+
+function SchemeCalc({ code }: { code: PostalCalculatorCode }) {
+  const scheme = SCHEME_CFG.find((s) => s.code === code) as SchemeConfig;
+  const isRD = code === "RD";
+  const isTD = code === "TD";
+  const isMIS = code === "MIS";
+  const isSCSS = code === "SCSS";
+  const isKVP = code === "KVP";
+  const isSB = code === "SB";
+  const ladderScheme = code === "PPF" || code === "SSY";
+
+  const [amountStr, setAmountStr] = useState(String(DEFAULT_AMOUNT[code] ?? 1000));
+  const [months, setMonths] = useState(scheme?.minTenureMonths > 0 ? scheme.minTenureMonths : 12);
+
+  const amount = parseInt(amountStr) || 0;
+  const rateInfo = getCurrentSchemeRate(code, months);
+  const appliedRate = rateInfo?.rate ?? scheme.interestRate;
+  const overCap = scheme.maxAmount > 0 && amount > scheme.maxAmount;
+
+  const result = useMemo(() => {
+    if (!scheme) return null;
+    if (isRD && amount <= 0) return null;
+    if (!isRD && amount <= 0) return null;
+    return calculatePostalProjection({
+      code,
+      interestRate: appliedRate,
+      compounding: scheme.compounding,
+      principal: isRD ? 0 : amount,
+      monthlyDeposit: isRD ? amount : 0,
+      months,
+    });
+  }, [scheme, code, amount, months, appliedRate, isRD]);
+
+  const ladder = useMemo(() => {
+    if (!ladderScheme || !result || amount <= 0) return null;
+    const years = Math.floor(months / 12);
+    return Array.from({ length: years }, (_, i) => {
+      const y = i + 1;
+      const r = calculatePostalProjection({ code, interestRate: appliedRate, compounding: scheme.compounding, principal: amount, monthlyDeposit: 0, months: y * 12 });
+      return { year: y, value: r?.maturityValue ?? 0 };
+    });
+  }, [ladderScheme, result, amount, months, code, appliedRate, scheme.compounding]);
+
+  if (!scheme) return null;
+
+  const tenureOptions = getTenureOptions(code);
+  const bannerLabel = isMIS || isSCSS
+    ? "Principal stays yours"
+    : isSB
+      ? "Balance after a year"
+      : isKVP
+        ? "Doubles to"
+        : "Maturity value";
+
+  return (
+    <div className="rounded-xl border border-border bg-card p-2.5">
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <CalcIcon className="h-3.5 w-3.5 text-primary" />
+        <span className="text-[10px] font-bold uppercase tracking-wider text-primary">Calculate inside the scheme</span>
+        <Badge variant="outline" className="ml-auto h-4 px-1.5 py-0 text-[8px]">{rateInfo?.label ?? `${scheme.interestRate}% p.a.`}</Badge>
+      </div>
+
+      <div className="grid gap-2.5 md:grid-cols-2">
+        {/* inputs */}
+        <div className="space-y-2">
+          <div>
+            <Label className="text-[10px]">{isRD ? "Monthly deposit (₹)" : isSB ? "Account balance (₹)" : isPPFSSY(code) ? "Yearly deposit (₹)" : "Deposit amount (₹)"}</Label>
+            <Input
+              type="number" inputMode="numeric" min="1"
+              value={amountStr}
+              onChange={(e) => setAmountStr(e.target.value.replace(/[^0-9]/g, ""))}
+              className="mt-1 h-9 text-xs"
+            />
+            <div className="mt-1 flex flex-wrap gap-1">
+              {(AMOUNT_CHIPS[code] ?? []).map((chip) => (
+                <button key={chip} type="button" onClick={() => setAmountStr(String(chip))}
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                    amountStr === String(chip) ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40"
+                  }`}>
+                  {inr(chip)}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">
+              Min {inr(scheme.minAmount)}{scheme.maxAmount > 0 ? ` · cap ${inr(scheme.maxAmount)}${isPPFSSY(code) ? " / yr" : ""}` : " · no upper cap"}{isRD && " · 60 monthly deposits"}
+            </p>
+            {overCap && (
+              <p className="mt-0.5 text-[9px] font-bold leading-3.5 text-amber-700 dark:text-amber-300">
+                Above the {inr(scheme.maxAmount)} cap — the calculator still runs, but the account itself cannot hold more.
+              </p>
+            )}
+          </div>
+
+          {/* TD tenure picker with per-tenure rate */}
+          {tenureOptions && (
+            <div>
+              <Label className="text-[10px]">Tenure</Label>
+              <div className="mt-1 grid grid-cols-4 gap-1">
+                {tenureOptions.map((t) => (
+                  <button key={t} type="button" onClick={() => setMonths(t)}
+                    className={`rounded-lg border px-1 py-1.5 text-[10px] font-bold transition-colors ${
+                      months === t ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40"
+                    }`}>
+                    {t / 12}y
+                  </button>
+                ))}
+              </div>
+              <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">Rate moves with tenure — the badge above shows the {months / 12}-year rate.</p>
+            </div>
+          )}
+
+          {/* DOB gates */}
+          {code === "SCSS" && <AgeGate mode="scss" />}
+          {code === "SSY" && <AgeGate mode="ssy" />}
+
+          <p className="text-[9px] leading-3.5 text-muted-foreground">
+            Computed with the declared {rateInfo?.label ?? `${scheme.interestRate}%`} rate — the same engine the calculator hub uses; the passbook still governs.
+          </p>
+        </div>
+
+        {/* results */}
+        <div className="space-y-2">
+          {result ? (
+            <>
+              <ResultBanner
+                label={bannerLabel}
+                value={result.maturityValue}
+                sub={
+                  isMIS ? `${inr(result.periodicPayout)} income every month for ${months} months — principal returns at the end`
+                  : isSCSS ? `${inr(result.periodicPayout)} income every quarter for ${formatTenure(months)} — principal returns at the end`
+                  : isKVP ? `${inr(amount)} doubles in ${formatTenure(months)} (9 years 7 months)`
+                  : isSB ? `Interest ${inr(result.interestEarned)} for the year on the minimum monthly balance`
+                  : `after ${formatTenure(months)} · interest ${inr(result.interestEarned)}`}
+                tone={CARD_TONES[code === "SSY" ? "SSA" : code]?.tone ?? "from-teal-500 to-cyan-500"}
+              />
+              <div className="grid grid-cols-2 gap-1.5">
+                <StatTile label={isRD ? "Total deposited" : isSB ? "Balance" : "You put in"} value={inr(result.totalInvestment)} />
+                <StatTile label={isMIS ? "Monthly income" : isSCSS ? "Quarterly income" : "Interest earned"} value={inr(isMIS || isSCSS ? result.periodicPayout : result.interestEarned)} tone="text-emerald-700 dark:text-emerald-300" />
+                {scheme.taxBenefit && (code !== "TD" || months === 60) && (
+                  <StatTile label="Tax angle" value="80C deduction" tone="text-violet-700 dark:text-violet-300" />
+                )}
+                {(code === "PPF" || code === "SSY") && (
+                  <StatTile label="Interest tax" value="Fully tax-free" tone="text-emerald-700 dark:text-emerald-300" />
+                )}
+              </div>
+
+              {isSB ? (
+                <div className="rounded-lg border border-sky-300/60 bg-sky-50/50 p-2 dark:border-sky-900 dark:bg-sky-950/20">
+                  <p className="text-[10px] leading-4">
+                    Interest is calculated on the <span className="font-bold">minimum balance between the 10th and the last day of each month</span> —
+                    keep withdrawals before the 10th, deposits before the 10th lands, and every rupee counts.
+                  </p>
+                </div>
+              ) : (
+                <SplitBar
+                  invested={result.totalInvestment}
+                  interest={result.interestEarned}
+                  note={isMIS || isSCSS ? "Income is paid out as it earns — the principal comes home at maturity." : undefined}
+                />
+              )}
+
+              {isRD && <TickStream count={Math.min(months, 60)} caption="Deposit stream — one tick per month" tone="from-orange-400 to-amber-500" />}
+              {isMIS && <TickStream count={Math.min(months, 60)} caption="Income stream — one tick per monthly payout" tone="from-rose-400 to-red-500" />}
+              {isSCSS && <TickStream count={Math.round(months / 3)} caption="Income stream — one tick per quarterly payout" tone="from-violet-400 to-purple-500" />}
+              {isKVP && (
+                <div className="flex items-center gap-2 rounded-lg border border-lime-300/60 bg-lime-50/50 p-2 dark:border-lime-900 dark:bg-lime-950/20">
+                  <div className="flex-1">
+                    <p className="text-[8px] font-bold uppercase text-muted-foreground">today</p>
+                    <p className="text-sm font-black tabular-nums">{inr(amount)}</p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-lime-600" />
+                  <div className="flex-1 text-right">
+                    <p className="text-[8px] font-bold uppercase text-muted-foreground">{formatTenure(months)} later</p>
+                    <p className="text-sm font-black tabular-nums text-lime-700 dark:text-lime-300">{inr(result.maturityValue)}</p>
+                  </div>
+                  <p className="sr-only">Kisan Vikas Patra doubles the deposit</p>
+                </div>
+              )}
+              {ladder && <GrowthLadder points={ladder} tone={code === "PPF" ? "from-teal-400 to-cyan-500" : "from-pink-400 to-rose-500"} />}
+            </>
+          ) : (
+            <div className="rounded-xl border border-dashed border-border p-4 text-center">
+              <p className="text-[10px] leading-4 text-muted-foreground">
+                Enter {isRD ? "a monthly deposit" : "an amount"} above — maturity, income and the split between your money and its earnings appear here.
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function isPPFSSY(code: string) {
+  return code === "PPF" || code === "SSY";
+}
+
+// ─── IPPB calculator — balance, interest and the ₹2 lakh cap ─────────────────
+
+function IppbCalc() {
+  const [balanceStr, setBalanceStr] = useState("50000");
+  const [premium, setPremium] = useState(false);
+  const balance = parseInt(balanceStr) || 0;
+  const rate = premium ? 2.5 : 2.0;
+  const yearly = (balance * rate) / 100;
+  const monthly = yearly / 12;
+  const CAP = 200000;
+  const capPct = Math.min(100, (balance / CAP) * 100);
+
+  return (
+    <div className="rounded-xl border border-border bg-card p-2.5">
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <CalcIcon className="h-3.5 w-3.5 text-primary" />
+        <span className="text-[10px] font-bold uppercase tracking-wider text-primary">Calculate — what the balance earns</span>
+        <Badge variant="outline" className="ml-auto h-4 px-1.5 py-0 text-[8px]">{rate.toFixed(1)}% p.a.</Badge>
+      </div>
+
+      <div className="grid gap-2.5 md:grid-cols-2">
+        <div className="space-y-2">
+          <div>
+            <Label className="text-[10px]">Savings balance (₹)</Label>
+            <Input
+              type="number" inputMode="numeric" min="0"
+              value={balanceStr}
+              onChange={(e) => setBalanceStr(e.target.value.replace(/[^0-9]/g, ""))}
+              className="mt-1 h-9 text-xs"
+            />
+            <div className="mt-1 flex flex-wrap gap-1">
+              {[10000, 50000, 100000, 200000].map((chip) => (
+                <button key={chip} type="button" onClick={() => setBalanceStr(String(chip))}
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                    balanceStr === String(chip) ? "border-red-600 bg-red-600 text-white" : "border-border bg-card text-muted-foreground hover:border-red-400"
+                  }`}>
+                  {inr(chip)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <Label className="text-[10px]">Account type</Label>
+            <div className="mt-1 grid grid-cols-2 gap-1">
+              {[{ v: false, label: "Regular — 2.0%" }, { v: true, label: "Premium — 2.5%" }].map((opt) => (
+                <button key={opt.label} type="button" onClick={() => setPremium(opt.v)}
+                  className={`rounded-lg border px-2 py-1.5 text-[10px] font-bold transition-colors ${
+                    premium === opt.v ? "border-red-600 bg-red-600 text-white" : "border-border bg-card text-muted-foreground hover:border-red-400"
+                  }`}>
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">Rates for Q1 FY27 — the counter confirms the day&apos;s card rate.</p>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          {balance > 0 ? (
+            <>
+              <ResultBanner
+                label="Interest for a full year"
+                value={Math.round(yearly)}
+                sub={`${inr(Math.round(monthly))} a month · ${inr(Math.round(yearly / 365))} a day`}
+                tone="from-red-500 to-rose-600"
+              />
+              <div className="rounded-lg border border-amber-300/60 bg-amber-50/50 p-2 dark:border-amber-900 dark:bg-amber-950/20">
+                <p className="mb-1 text-[9px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                  Payments-bank cap — ₹2 lakh per customer
+                </p>
+                <div className="relative h-3 overflow-hidden rounded-full border border-border bg-muted">
+                  <div
+                    className={`h-full rounded-full ${balance > CAP ? "bg-gradient-to-r from-red-500 to-rose-600" : "bg-gradient-to-r from-amber-400 to-orange-500"}`}
+                    style={{ width: `${capPct}%` }}
+                  />
+                </div>
+                <p className="mt-1 text-[10px] leading-4">
+                  {balance > CAP
+                    ? <span>This balance is above the RBI payments-bank ceiling — the excess cannot sit in IPPB. Sweep the rest into a POSB scheme (rows above) or a regular bank.</span>
+                    : <span>{Math.round(capPct)}% of the cap used — {inr(Math.max(0, CAP - balance))} of headroom left. Beyond ₹2 lakh, POSB takes over.</span>}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                <StatTile label="Doorstep banking" value="₹5–25 / visit" />
+                <StatTile label="Loans from IPPB" value="None — licence" />
+              </div>
+            </>
+          ) : (
+            <div className="rounded-xl border border-dashed border-border p-4 text-center">
+              <p className="text-[10px] leading-4 text-muted-foreground">Enter a balance — yearly and monthly interest plus the cap meter appear here.</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── inner fold — who can open / what to bring ───────────────────────────────
+
+function DetailsFold({ icon, title, children }: { icon: typeof User; title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const Icon = icon;
+  return (
+    <div className="overflow-hidden rounded-lg border border-border bg-card">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+        className="flex w-full items-center gap-2 p-2 text-left transition-colors hover:bg-muted/40">
+        <Icon className="h-3.5 w-3.5 shrink-0 text-primary" />
+        <span className="min-w-0 flex-1 text-[10px] font-bold">{title}</span>
+        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }}>
+            <div className="border-t border-border/70 p-2">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ─── the expandable scheme row — name and rate out front, everything inside ──
+
+function SchemeRow({ product }: { product: Product }) {
+  const [open, setOpen] = useState(false);
+  const calcCode = (product.code === "SSA" ? "SSY" : product.code) as PostalCalculatorCode;
+  const tone = CARD_TONES[product.code] ?? { tone: "from-teal-500 to-cyan-500", icon: "📦" };
+  const rate = rateFor(product);
+
+  return (
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-primary/40 shadow-md" : "border-border bg-card hover:border-primary/30"}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-2.5 text-left transition-colors hover:bg-muted/40"
+      >
+        <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-base shadow-sm ${tone.tone}`}>
+          {tone.icon}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span className="text-xs font-black leading-tight">{product.code === "SSA" ? "SSA" : product.code}</span>
+            <span className="truncate text-[10px] font-semibold text-muted-foreground">· {product.shortName}</span>
+            {product.taxBenefit && (
+              <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-violet-400/50 text-violet-700 dark:text-violet-300">80C</Badge>
+            )}
+          </div>
+          <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">{product.tagline}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="text-sm font-black leading-5 text-primary tabular-nums">{(rate?.rate ?? product.interestRateValue ?? 0).toFixed(1)}%</p>
+          <p className="text-[8px] leading-3 text-muted-foreground">current rate</p>
+        </div>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            <div className="space-y-2.5 border-t border-border/70 p-2.5">
+              {/* what it is */}
+              <p className="text-[10px] leading-4 text-foreground/85">{product.overview.split(". ").slice(0, 2).join(". ")}.</p>
+
+              {/* glance tiles — the digital data strip */}
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                <StatTile label="Rate" value={rate?.label ?? product.interestRate} tone="text-primary" />
+                <StatTile label="Minimum" value={product.minInvestment} />
+                <StatTile label="Maximum" value={product.maxInvestment} />
+                <StatTile label="Term" value={product.tenure} />
+              </div>
+
+              {/* the inline calculator */}
+              <SchemeCalc code={calcCode} />
+
+              {/* folds — the rulebook */}
+              <div className="grid gap-1.5 md:grid-cols-2">
+                <DetailsFold icon={User} title="Who can open">
+                  <ul className="space-y-1">
+                    {product.eligibility.map((line) => (
+                      <li key={line} className="flex items-start gap-1.5 text-[10px] leading-4">
+                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                </DetailsFold>
+                <DetailsFold icon={FileText} title="What to bring">
+                  <ul className="space-y-1">
+                    {product.documents.slice(0, 6).map((doc) => (
+                      <li key={doc.name} className="flex items-start gap-1.5 text-[10px] leading-4">
+                        <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${doc.required ? "bg-primary" : "bg-muted-foreground/40"}`} />
+                        {doc.name}
+                        {!doc.required && <span className="text-[8px] text-muted-foreground">(optional)</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </DetailsFold>
+              </div>
+
+              <a
+                href={rate?.sourceUrl ?? "https://www.indiapost.gov.in/banking-services/savings"}
+                target="_blank"
+                rel="noreferrer"
+                title="Reference only — the facts above are already calculated in-app"
+                className="inline-flex items-center gap-1 text-[9px] text-muted-foreground hover:text-primary hover:underline"
+              >
+                Reference: official scheme page <ExternalLink className="h-2.5 w-2.5" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ─── IPPB row — the payments-bank shelf in the same expanding pattern ────────
+
+function IppbRow({ product }: { product: Product }) {
+  const [open, setOpen] = useState(false);
+  const tone = CARD_TONES.IPPB;
+
+  return (
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-red-500/40 shadow-md" : "border-border bg-card hover:border-red-400/30"}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-2.5 text-left transition-colors hover:bg-muted/40"
+      >
+        <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-base shadow-sm ${tone.tone}`}>
+          {tone.icon}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span className="text-xs font-black leading-tight">IPPB</span>
+            <span className="truncate text-[10px] font-semibold text-muted-foreground">· India Post Payments Bank</span>
+            <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-red-400/50 text-red-700 dark:text-red-300">PAYMENTS BANK</Badge>
+          </div>
+          <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">{product.tagline}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="text-sm font-black leading-5 text-primary tabular-nums">2.0<span className="text-[9px]">–2.5%</span></p>
+          <p className="text-[8px] leading-3 text-muted-foreground">savings rate</p>
+        </div>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            <div className="space-y-2.5 border-t border-border/70 p-2.5">
+              <p className="text-[10px] leading-4 text-foreground/85">
+                IPPB is the Department of Posts&apos; own payments bank — 100% Government of India owned, riding the
+                post-office network and the Dak Sevak fleet to put banking at the door. It takes savings, moves money
+                (NEFT / IMPS / UPI / Digital Rupee), pays bills, delivers DBT, and distributes third-party protection —
+                but it cannot lend or issue credit cards, and balances cap at ₹2 lakh.
+              </p>
+
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                <StatTile label="Minimum" value="₹0 — zero balance" />
+                <StatTile label="Balance cap" value="₹2,00,000 (RBI)" />
+                <StatTile label="Interest" value="2.0% · 2.5% premium" tone="text-primary" />
+                <StatTile label="Doorstep fee" value="₹5–25 / visit" />
+              </div>
+
+              <IppbCalc />
+
+              <div className="grid gap-1.5 md:grid-cols-2">
+                <DetailsFold icon={UserCheck} title="Who can open">
+                  <ul className="space-y-1">
+                    {product.eligibility.map((line) => (
+                      <li key={line} className="flex items-start gap-1.5 text-[10px] leading-4">
+                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                </DetailsFold>
+                <DetailsFold icon={HandCoins} title="Services & the claim route">
+                  <ul className="space-y-1">
+                    {product.claimProcess.map((line) => (
+                      <li key={line} className="flex items-start gap-1.5 text-[10px] leading-4">
+                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5 text-[9px] leading-3.5 text-muted-foreground">
+                    On the holder&apos;s death the nominee claims with the IPPB claim form and death certificate — the
+                    balance moves to the nominee&apos;s bank account within 7 working days.
+                  </p>
+                </DetailsFold>
+              </div>
+
+              <a
+                href="https://ippbonline.bank.in"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[9px] text-muted-foreground hover:text-primary hover:underline"
+              >
+                Reference: official IPPB site <ExternalLink className="h-2.5 w-2.5" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ─── main ────────────────────────────────────────────────────────────────────
+
+const RATE_BAR_COLORS: Record<string, string> = {
+  SCSS: "#8b5cf6", SSY: "#ec4899", NSC: "#6366f1", TD: "#d97706", KVP: "#84cc16",
+  MIS: "#f43f5e", PPF: "#14b8a6", RD: "#f97316", SB: "#0ea5e9",
+};
+
+export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
+  const [view, setView] = useState<"schemes" | "compare" | "claims">("schemes");
 
   const savingsProducts = useMemo(
     () => products.filter((p) => SAVINGS_CATEGORIES.includes(p.category)),
     [],
   );
-  /* Compare rows sorted highest rate first — one glance shows the best current return. */
-  const sortedByRate = useMemo(
-    () => [...savingsProducts].sort((a, b) => (rateFor(b)?.rate ?? 0) - (rateFor(a)?.rate ?? 0)),
+  const ippbProduct = useMemo(() => products.find((p) => p.code === "IPPB"), []);
+  /* Rate board rows sorted highest first — one glance shows today's best return. */
+  const rateBoard = useMemo(
+    () => [...savingsProducts]
+      .sort((a, b) => (rateFor(b)?.rate ?? 0) - (rateFor(a)?.rate ?? 0))
+      .map((p) => ({
+        label: `${p.code === "SSA" ? "SSA" : p.code} · ${p.shortName}`,
+        value: rateFor(p)?.rate ?? p.interestRateValue ?? 0,
+        note: p.code === "TD" ? "rate moves with tenure — 1y 6.9% to 5y 7.5%"
+          : p.code === "KVP" ? "doubles the deposit in 115 months"
+          : p.code === "MIS" ? "paid out monthly, not compounded"
+          : undefined,
+        color: RATE_BAR_COLORS[p.code] ?? "#14b8a6",
+      })),
     [savingsProducts],
   );
+
   const interestPaid = (p: Product): string => {
     const label = rateFor(p)?.label ?? "";
     return label.replace(/^\d+\.\d+(–\d+\.\d+)?% p\.a\. ?· ?/, "").replace(/^\d+\.\d+% p\.a\.$/, "—") || "—";
   };
-  const selected = savingsProducts.find((p) => p.code === selectedCode) ?? savingsProducts[0];
-  const selectedRate = selected ? rateFor(selected) : undefined;
-  const selectedTone = CARD_TONES[selected?.code] ?? { tone: "from-teal-500 to-cyan-500", icon: "📦" };
 
   return (
     <div className="min-w-0 max-w-full space-y-3 overflow-x-hidden">
@@ -69,13 +779,13 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators, onOpenIns
               <Badge variant="outline" className="h-5 border-teal-300 bg-white/70 px-1.5 text-[8px] text-teal-800 dark:bg-background/40 dark:text-teal-200">SAVINGS ONLY</Badge>
             </div>
             <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-              Tap any scheme for its rate, rules, documents and who can open it — current rates, claim procedures and the interest table all live here. PLI/RPLI remain separate in Postal Insurance Intelligence.
+              Tap a scheme — it explains itself: rules, documents and its own calculator unfold in place. Enter the amount (and a date of birth where age rules apply) and the maturity, income and claim values appear inside. PLI/RPLI remain separate in Postal Insurance Intelligence.
             </p>
           </div>
           {/* View switcher — schemes / compare / claims */}
           <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-card p-0.5">
             {([
-              { id: "explore", label: "Schemes" },
+              { id: "schemes", label: "Schemes" },
               { id: "compare", label: "Compare" },
               { id: "claims", label: "Claims" },
             ] as const).map((v) => (
@@ -94,128 +804,38 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators, onOpenIns
         </div>
       </header>
 
-      {view === "explore" ? (
+      {view === "schemes" ? (
         <>
-          {/* 9 scheme cards */}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-            {savingsProducts.map((p) => {
-              const tone = CARD_TONES[p.code] ?? { tone: "from-teal-500 to-cyan-500", icon: "📦" };
-              const rate = rateFor(p);
-              const active = selected?.code === p.code;
-              return (
-                <button
-                  key={p.code}
-                  type="button"
-                  onClick={() => setSelectedCode(p.code)}
-                  className={`min-w-0 rounded-xl border p-2.5 text-left transition-all ${active ? "border-teal-400 bg-teal-50/70 shadow-md dark:border-teal-600 dark:bg-teal-950/20" : "border-border bg-card hover:border-teal-300 hover:shadow-sm"}`}
-                >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className={`grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br text-base shadow-sm ${tone.tone}`}>{tone.icon}</span>
-                    <span className="text-xs font-black text-primary">{(rate?.rate ?? p.interestRateValue ?? 0).toFixed(1)}%</span>
-                  </div>
-                  <p className="mt-1.5 truncate text-[11px] font-bold">{p.code === "SSA" ? "SSA" : p.code} · {p.shortName}</p>
-                  <p className="truncate text-[9px] text-muted-foreground">{p.tenure}</p>
-                </button>
-              );
-            })}
+          {/* rate board — today's rates as one digital bar strip */}
+          <Card className="p-3">
+            <div className="mb-2 flex items-baseline justify-between gap-2">
+              <p className="text-xs font-bold">Today&apos;s rates — highest first</p>
+              <p className="text-[9px] text-muted-foreground">
+                effective {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveFrom).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} – {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} % p.a.
+              </p>
+            </div>
+            <HBarList items={rateBoard} unit="%" barHeight="h-2" />
+            <div className="mt-2 border-t border-border pt-2">
+              <CurrentRateStatus compact />
+            </div>
+          </Card>
+
+          {/* the 9 scheme rows */}
+          <div className="space-y-1.5">
+            {savingsProducts.map((p) => (
+              <SchemeRow key={p.code} product={p} />
+            ))}
           </div>
 
-          {/* selected scheme detail — one clean card */}
-          {selected && (
-            <Card className="overflow-hidden">
-              <div className="border-b border-border bg-gradient-to-r from-teal-50/70 to-cyan-50/40 p-3 dark:from-teal-950/20 dark:to-cyan-950/10">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-xl shadow-sm ${selectedTone.tone}`}>{selectedTone.icon}</span>
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-black leading-tight">{selected.name}</h3>
-                      <p className="text-[10px] text-muted-foreground">{selected.tagline}</p>
-                    </div>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <p className="text-lg font-black text-primary leading-none">{selectedRate?.rate.toFixed(1) ?? "—"}%</p>
-                    <p className="text-[9px] text-muted-foreground">current rate</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-3 p-3 sm:p-4">
-                {/* at a glance */}
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <Glance label="Minimum" value={selected.minInvestment} />
-                  <Glance label="Maximum" value={selected.maxInvestment} />
-                  <Glance label="Term" value={selected.tenure.replace(" years", "y").replace(" months", "mo")} />
-                  <Glance label="Tax benefit" value={selected.taxBenefit ? "80C available" : "No"} />
-                </div>
-
-                {/* overview — plain and short */}
-                <div className="rounded-lg border border-border bg-muted/25 p-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">What it is</p>
-                  <p className="mt-1 text-[11px] leading-5 text-foreground/90">{selected.overview}</p>
-                  <p className="mt-1.5 text-[9px] text-muted-foreground">Interest: {selectedRate?.label ?? selected.interestRate} · {selected.compounding}</p>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                  {/* who can open */}
-                  <div>
-                    <p className="mb-1.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                      <User className="h-3.5 w-3.5" /> Who can open
-                    </p>
-                    <ul className="space-y-1">
-                      {selected.eligibility.map((line) => (
-                        <li key={line} className="flex items-start gap-1.5 text-[11px] leading-4">
-                          <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
-                          {line}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  {/* what to bring */}
-                  <div>
-                    <p className="mb-1.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                      <FileText className="h-3.5 w-3.5" /> What to bring
-                    </p>
-                    <ul className="space-y-1">
-                      {selected.documents.slice(0, 6).map((doc) => (
-                        <li key={doc.name} className="flex items-start gap-1.5 text-[11px] leading-4">
-                          <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${doc.required ? "bg-primary" : "bg-muted-foreground/40"}`} />
-                          {doc.name}
-                          {!doc.required && <span className="text-[8px] text-muted-foreground">(optional)</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* CTAs */}
-                <div className="flex flex-wrap gap-2 border-t border-border pt-3">
-                  {onOpenCalculators && (
-                    <Button type="button" size="sm" className="h-8 text-xs" onClick={onOpenCalculators}>
-                      <Calculator className="mr-1.5 h-3.5 w-3.5" /> Open Postal Calculators
-                    </Button>
-                  )}
-                  <a
-                    href={selectedRate?.sourceUrl ?? "https://www.indiapost.gov.in/banking-services/savings"}
-                    target="_blank"
-                    rel="noreferrer"
-                    title="Reference only — the facts above are already calculated in-app"
-                    className="inline-flex h-8 items-center rounded-md border border-dashed border-input bg-transparent px-3 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent"
-                  >
-                    Reference: official scheme page <ExternalLink className="ml-1.5 h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-            </Card>
-          )}
-
-          {/* compare toggle on small screens */}
-          <button
-            type="button"
-            onClick={() => setView("compare")}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-card py-2 text-[11px] font-bold text-muted-foreground sm:hidden"
-          >
-            <GitCompare className="h-3.5 w-3.5" /> Compare all 9 schemes
-          </button>
+          {/* IPPB — the payments-bank shelf */}
+          <div className="pt-1">
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <Smartphone className="h-3.5 w-3.5 text-red-600" />
+              <h3 className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-700 dark:text-red-300">IPPB — the payments-bank shelf</h3>
+              <span className="text-[9px] text-muted-foreground">savings, doorstep banking, and its own claim route</span>
+            </div>
+            {ippbProduct && <IppbRow product={ippbProduct} />}
+          </div>
         </>
       ) : view === "compare" ? (
         /* ── compare view: one simple table, sorted highest rate first ── */
@@ -237,14 +857,12 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators, onOpenIns
                 </tr>
               </thead>
               <tbody>
-                {sortedByRate.map((p, i) => {
+                {[...savingsProducts].sort((a, b) => (rateFor(b)?.rate ?? 0) - (rateFor(a)?.rate ?? 0)).map((p, i) => {
                   const rate = rateFor(p);
                   return (
                     <tr key={p.code} className={`border-b border-border/50 hover:bg-muted/30 ${i === 0 ? "bg-emerald-50/50 dark:bg-emerald-950/20" : ""}`}>
                       <td className="p-2">
-                        <button type="button" className="font-bold text-primary hover:underline" onClick={() => { setSelectedCode(p.code); setView("explore"); }}>
-                          {CARD_TONES[p.code]?.icon} {p.code === "SSA" ? "SSA" : p.code} · {p.shortName}
-                        </button>
+                        <span className="font-bold text-primary">{CARD_TONES[p.code]?.icon} {p.code === "SSA" ? "SSA" : p.code} · {p.shortName}</span>
                         {i === 0 && <span className="ml-1.5 rounded bg-emerald-100 px-1 py-0.5 text-[8px] font-black text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">BEST RATE</span>}
                       </td>
                       <td className="p-2 font-black text-primary">{(rate?.rate ?? p.interestRateValue ?? 0).toFixed(1)}%</td>
@@ -259,9 +877,13 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators, onOpenIns
             </table>
           </div>
           <div className="border-t border-border p-2.5">
-            <Button type="button" variant="outline" size="sm" className="h-8 text-xs" onClick={() => setView("explore")}>
-              Back to scheme cards
-            </Button>
+            <button
+              type="button"
+              onClick={() => setView("schemes")}
+              className="inline-flex h-8 items-center rounded-md border border-input bg-transparent px-3 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent"
+            >
+              Back to scheme rows
+            </button>
           </div>
         </Card>
       ) : (
@@ -273,26 +895,14 @@ export default function SavingsSchemeIntelligence({ onOpenCalculators, onOpenIns
       <Card className="border-dashed p-3">
         <p className="text-[10px] font-bold">Good to know at the counter</p>
         <ul className="mt-1.5 space-y-1 text-[10px] leading-4 text-muted-foreground">
-          <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> Maturity payment is requested through the closure form and passbook; the exact amount must be confirmed against the official account record.</li>
-          <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> The rules permit premature closure only where the selected scheme provides for it and its conditions are met — any amount is not inferred from the entered date or balance.</li>
+          <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> Every maturity and income figure above is computed in-app from the declared rate — the official account record still confirms the final payable amount at the counter.</li>
+          <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> The rules permit premature closure only where the selected scheme provides for it and its conditions are met — the payable value is never inferred from the entered date or balance.</li>
           <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> Loans and partial withdrawals follow each scheme&apos;s own rules and the official account record.</li>
         </ul>
-        <div className="mt-2 border-t border-border pt-2">
-          <CurrentRateStatus compact />
-        </div>
         <p className="mt-2 text-[9px] leading-4 text-muted-foreground">
-          Scheme facts are for preparation and discussion only — not an account instruction, eligibility decision or sanctioned amount.
+          Scheme facts and calculators are for preparation and discussion only — not an account instruction, eligibility decision or sanctioned amount.
         </p>
       </Card>
-    </div>
-  );
-}
-
-function Glance({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="min-w-0 rounded-lg border border-border bg-card p-2">
-      <p className="text-[8px] uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="mt-0.5 truncate text-[11px] font-bold">{value}</p>
     </div>
   );
 }
