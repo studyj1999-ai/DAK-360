@@ -142,13 +142,56 @@ describe("PLI/RPLI mobile refinement — chooser first, typed DOB, family colour
     expect(source).toContain("h-10 min-w-0 flex-1 rounded-xl border border-white/20");
   });
 
-  it("dresses PLI in orange and RPLI in green across the whole family identity", () => {
-    expect(source).toContain('family === "PLI" ? "#EA580C" : "#15803D"');
+  it("dresses PLI in deep saffron orange and RPLI in green across the whole family identity", () => {
+    expect(source).toContain('family === "PLI" ? "#C2410C" : "#15803D"');
     expect(source).toContain("linear-gradient(135deg, #C2410C 0%, #7C2D12 60%, #431407 100%)");
-    expect(source).toContain("linear-gradient(135deg, #EA580C 0%, #9A3412 100%)");
+    expect(source).toContain("linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)");
     expect(source).toContain("linear-gradient(135deg, #14532D 0%, #065F46 60%, #022C22 100%)");
     expect(source).not.toContain("#B91C1C");
     expect(source).not.toContain("#991B1B");
     expect(source).not.toContain("text-red-900");
+  });
+});
+
+describe("PLI/RPLI DOB reset + readability pass", () => {
+  it("places a reset control right beside the calendar symbol on the DOB box", () => {
+    expect(source).toContain("const resetDob = ()");
+    expect(source).toContain("onClick={resetDob}");
+    expect(source).toContain('aria-label="Reset the date of birth"');
+    expect(source).toContain("<RotateCcw className=\"h-4 w-4\" />");
+    // Reset sits after the calendar/keyboard mode toggle, inside the same DOB row.
+    const modeToggle = source.indexOf("Switch to the calendar");
+    const resetBtn = source.indexOf('aria-label="Reset the date of birth"');
+    expect(modeToggle).toBeGreaterThan(-1);
+    expect(resetBtn).toBeGreaterThan(modeToggle);
+  });
+
+  it("clears everything the DOB engine holds when reset is tapped", () => {
+    expect(source).toContain("setDobText(\"\")");
+    expect(source).toContain("setDob(\"\")");
+    expect(source).toContain("setDobError(false)");
+  });
+
+  it("keeps every hero text readable on the deep family gradient", () => {
+    // No faint ghost text left on the hero (placeholders stay at /55 by design).
+    expect(source).not.toContain("text-white/40");
+    expect(source).not.toContain("text-white/45");
+    expect(source).not.toContain("text-white/50");
+    expect(source).not.toContain("text-white/60");
+    expect(source).toContain(`text-white/80">
+                {meta.originNote}`);
+    expect(source).toContain(`text-white/70">
+                    {dobMode === "type" ? "Type 15071999`);
+    expect(source).not.toContain("text-amber-200");
+    expect(source).toContain("text-amber-100");
+    expect(source).toContain("placeholder:text-white/55");
+  });
+
+  it("renders the heritage stat strip labels in white on the dark hero", () => {
+    const kit = readFileSync(
+      new URL("./infographics/InfographicKit.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(kit).toContain('dark ? "text-white/80" : "text-muted-foreground"');
   });
 });

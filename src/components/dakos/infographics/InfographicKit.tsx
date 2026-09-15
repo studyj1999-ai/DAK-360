@@ -330,7 +330,7 @@ export function MetricBanner({
           transition={{ delay: i * 0.08 }}
           className="flex flex-col gap-1 p-4"
         >
-          <span className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+          <span className={`flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.16em] ${dark ? "text-white/80" : "text-muted-foreground"}`}>
             {m.icon}
             {m.label}
           </span>

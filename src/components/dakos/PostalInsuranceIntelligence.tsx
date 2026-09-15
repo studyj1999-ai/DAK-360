@@ -8,7 +8,7 @@ import {
   IndianRupee, ArrowRight, Clock3, Scale, AlertTriangle,
   Building2, Factory, GraduationCap, Stethoscope, Briefcase,
   HeartHandshake, Tractor, Wheat, MapPin, Users, HelpCircle,
-  ChevronDown, Award, Timer, Mail, Sparkles, Keyboard,
+  ChevronDown, Award, Timer, Mail, Sparkles, Keyboard, RotateCcw,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -182,7 +182,7 @@ const SCHEMES: Scheme[] = [
     name: "Children Policy", fullName: "PLI Children Endowment", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — premiums waived if parent dies",
     pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
-    accent: "#E67E22", textClass: "text-orange-600", bgClass: "bg-orange-50",
+    accent: "#E67E22", textClass: "text-orange-700", bgClass: "bg-orange-50",
     entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000,
     bonusRate: 52,
     maturityNote: "SA + bonus paid at child's maturity age. Parent is policyholder.",
@@ -307,7 +307,7 @@ const SCHEMES: Scheme[] = [
     name: "Bal Jeevan Bima", fullName: "RPLI Children Policy", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — affordable rural child cover",
     pitch: "RPLI policyholders can protect their children from age 5. If the parent passes away, all future premiums are waived — the child's cover stays active.",
-    accent: "#16A34A", textClass: "text-green-600", bgClass: "bg-green-50",
+    accent: "#16A34A", textClass: "text-green-700", bgClass: "bg-green-50",
     entryMin: 5, entryMax: 20, saMin: 10000, saMax: 300000,
     bonusRate: 48,
     maturityNote: "SA + bonus paid at child's maturity age.",
@@ -496,7 +496,7 @@ function verdictFor(scheme: Scheme, verdicts: EligibilityVerdict[]): Eligibility
 
 /** The family accent used by section bands and the switcher. */
 function familyAccent(family: InsuranceFamily): string {
-  return family === "PLI" ? "#EA580C" : "#15803D";
+  return family === "PLI" ? "#C2410C" : "#15803D";
 }
 
 // ─── DOB entry — type the digits or pick from the calendar ──────────────────
@@ -1006,7 +1006,7 @@ function ClaimValueEstimator({ scheme, entryAge, sa }: { scheme: Scheme; entryAg
             {/* left: the two claim numbers */}
             <div className="space-y-2.5">
               <div className="rounded-2xl p-4 text-white shadow-sm" style={{ background: `linear-gradient(135deg, ${scheme.accent}, ${scheme.accent}cc)` }}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/70">Death claim in year {years} pays</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/80">Death claim in year {years} pays</p>
                 <p className="mt-1 text-3xl font-black leading-8 tabular-nums">
                   <CountUp value={deathValue} prefix="₹" className="tabular-nums" />
                 </p>
@@ -1734,11 +1734,11 @@ function HeroRing({ value, max, label, sublabel, from, to }: {
             <p className="text-xl font-black leading-none text-white tabular-nums">
               <CountUp value={value} />
             </p>
-            {sublabel && <p className="text-[8px] font-bold text-white/60">{sublabel}</p>}
+            {sublabel && <p className="text-[8px] font-bold text-white/75">{sublabel}</p>}
           </div>
         </div>
       </div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/70 text-center leading-tight max-w-[6.5rem]">{label}</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/80 text-center leading-tight max-w-[6.5rem]">{label}</p>
     </div>
   );
 }
@@ -2051,6 +2051,14 @@ export default function PostalInsuranceIntelligence() {
     applyDob(iso);
   };
 
+  /** Reset — clears the typed box, the calendar pick and the chosen DOB. */
+  const resetDob = () => {
+    setDobText("");
+    setDob("");
+    setDobError(false);
+    setSelectedId(null);
+  };
+
   const dobMaxDate = useMemo(() => {
     const d = new Date();
     d.setFullYear(d.getFullYear() - 5);
@@ -2086,7 +2094,7 @@ export default function PostalInsuranceIntelligence() {
                     ? "border-border bg-card text-muted-foreground hover:border-orange-300"
                     : "border-border bg-card text-muted-foreground hover:border-emerald-300"
               }`}
-              style={activeFamily ? { background: f === "PLI" ? "linear-gradient(135deg, #EA580C 0%, #9A3412 100%)" : "linear-gradient(135deg, #166534 0%, #065F46 100%)" } : {}}
+              style={activeFamily ? { background: f === "PLI" ? "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)" : "linear-gradient(135deg, #166534 0%, #065F46 100%)" } : {}}
             >
               {activeFamily && (
                 <div
@@ -2105,10 +2113,10 @@ export default function PostalInsuranceIntelligence() {
                       Since {f === "PLI" ? "1884" : "1995"}
                     </Badge>
                   </div>
-                  <p className={`truncate text-[10px] font-bold leading-3.5 ${activeFamily ? "text-white/85" : ""}`}>
+                  <p className={`truncate text-[10px] font-bold leading-3.5 ${activeFamily ? "text-white/90" : ""}`}>
                     {f === "PLI" ? "Postal Life Insurance" : "Rural Postal Life Insurance"}
                   </p>
-                  <p className={`mt-1 text-[8.5px] font-bold leading-3 ${activeFamily ? "text-white/60" : "text-muted-foreground"}`}>
+                  <p className={`mt-1 text-[8.5px] font-bold leading-3 ${activeFamily ? "text-white/75" : "text-muted-foreground"}`}>
                     {familySchemes.length} policies · max SA {fMeta.maxSa} · bonus {fMeta.bonusRange}/₹1k
                   </p>
                 </div>
@@ -2150,12 +2158,12 @@ export default function PostalInsuranceIntelligence() {
                 </h2>
                 <Badge className="border-white/25 bg-white/10 px-2.5 text-[10px] text-white">Since {family === "PLI" ? "1884" : "1995"}</Badge>
               </div>
-              <p className="mt-1 text-[15px] font-bold leading-5 text-white/85">
+              <p className="mt-1 text-[15px] font-bold leading-5 text-white/90">
                 {family === "PLI"
                   ? "Postal Life Insurance — government-backed cover for eligible employees"
                   : "Rural Postal Life Insurance — government-backed cover for rural India"}
               </p>
-              <p className="mt-1.5 max-w-xl text-[11px] leading-4 text-white/55">
+              <p className="mt-1.5 max-w-xl text-[11px] leading-4 text-white/80">
                 {meta.originNote}
               </p>
             </div>
@@ -2172,7 +2180,7 @@ export default function PostalInsuranceIntelligence() {
                 { label: "bonus per ₹1,000 / yr", value: meta.bonusRange, icon: <TrendingUp className="h-3 w-3 text-emerald-300" /> },
               ]}
             />
-            <p className="mt-1.5 text-[8px] text-white/40">
+            <p className="mt-1.5 text-[8px] text-white/75">
               {meta.policiesAsOn} · bonus rates are the declared FY 2026-27 reversionary rates by policy type.
             </p>
           </div>
@@ -2195,7 +2203,7 @@ export default function PostalInsuranceIntelligence() {
                       value={dobText}
                       onChange={(e) => onDobType(e.target.value)}
                       aria-label="Date of birth — type 15071999 and it becomes 15-07-1999"
-                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-3 text-[13px] font-black tabular-nums tracking-[0.04em] text-white placeholder:text-white/40 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
+                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-3 text-[13px] font-black tabular-nums tracking-[0.04em] text-white placeholder:text-white/55 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
                     />
                   ) : (
                     <input
@@ -2212,15 +2220,24 @@ export default function PostalInsuranceIntelligence() {
                     onClick={() => setDobMode((m) => (m === "type" ? "calendar" : "type"))}
                     title={dobMode === "type" ? "Switch to the calendar" : "Switch to typing"}
                     aria-label={dobMode === "type" ? "Choose the date of birth from the calendar" : "Type the date of birth as digits"}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white/85 backdrop-blur transition hover:bg-white/25"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white/90 backdrop-blur transition hover:bg-white/25"
                   >
                     {dobMode === "type" ? <CalendarDays className="h-4 w-4" /> : <Keyboard className="h-4 w-4" />}
                   </button>
+                  <button
+                    type="button"
+                    onClick={resetDob}
+                    title="Reset the date of birth"
+                    aria-label="Reset the date of birth"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white/90 backdrop-blur transition hover:bg-white/25"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
                 </div>
                 {dobError ? (
-                  <p className="mt-1.5 text-[9px] font-bold text-amber-200">Check the date — type it as DD-MM-YYYY, e.g. 15071999.</p>
+                  <p className="mt-1.5 text-[9px] font-bold text-amber-100">Check the date — type it as DD-MM-YYYY, e.g. 15071999.</p>
                 ) : (
-                  <p className="mt-1.5 text-[9px] font-semibold text-white/50">
+                  <p className="mt-1.5 text-[9px] font-semibold text-white/70">
                     {dobMode === "type" ? "Type 15071999 → 15-07-1999" : "Picked from the calendar — or switch back to typing"}
                   </p>
                 )}
@@ -2253,7 +2270,7 @@ export default function PostalInsuranceIntelligence() {
                     placeholder="Custom ₹"
                     value={customSa}
                     onChange={(e) => setCustomSa(e.target.value.replace(/[^0-9]/g, ""))}
-                    className="h-10 w-28 rounded-lg border border-white/20 bg-white/10 px-2.5 text-[11px] font-bold text-white placeholder:text-white/40 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
+                    className="h-10 w-28 rounded-lg border border-white/20 bg-white/10 px-2.5 text-[11px] font-bold text-white placeholder:text-white/55 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
                   />
                 </div>
               </div>
@@ -2282,7 +2299,7 @@ export default function PostalInsuranceIntelligence() {
               </div>
             </div>
 
-            <p className="text-[10px] leading-4 text-white/50">
+            <p className="text-[10px] leading-4 text-white/70">
               Enter a date of birth once — every {family} scheme is checked, ranked and priced for that age: eligibility verdicts, indicative premiums, payout timelines and claim procedures.
             </p>
 
@@ -2294,11 +2311,11 @@ export default function PostalInsuranceIntelligence() {
                 {cheapestPremium !== null && (
                   <div className="flex flex-col items-center gap-1.5">
                     <div className="text-center">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/60">Cheapest cover from</p>
+                      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/75">Cheapest cover from</p>
                       <p className="text-3xl font-black leading-none text-white tabular-nums">
                         ₹<CountUp value={cheapestPremium} />
                       </p>
-                      <p className="text-[8px] font-bold text-white/60">per month · {frequency.toLowerCase()}</p>
+                      <p className="text-[8px] font-bold text-white/75">per month · {frequency.toLowerCase()}</p>
                     </div>
                     <Badge variant="outline" className="border-white/20 bg-white/10 text-[8px] text-white/80">
                       indicative · SA {formatInr(effectiveSa || 500000)}
@@ -2311,9 +2328,9 @@ export default function PostalInsuranceIntelligence() {
                     <span
                       key={v.key}
                       className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
-                        v.eligible === true ? "bg-emerald-400/20 text-emerald-200"
-                        : v.eligible === false ? "bg-amber-400/15 text-amber-200/90"
-                        : "bg-white/10 text-white/60"
+                        v.eligible === true ? "bg-emerald-400/20 text-emerald-100"
+                        : v.eligible === false ? "bg-amber-400/15 text-amber-100"
+                        : "bg-white/10 text-white/75"
                       }`}
                       title={v.reason}
                     >
