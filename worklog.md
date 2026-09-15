@@ -243,3 +243,17 @@ Stage Summary:
 - Deliverable live: the Academy now has a Video classes door — the free 124-class YouTube course of Postoffice Coaching mapped unit by unit onto the official syllabus, every class with a Watch button, an expandable rich-typography class-notes panel (plain-words lead, key rules, one-minute revision) and a deep link into the full Academy lesson; PYQ videos grouped by year and circle; demo classes with their PDF notes; the shared members-only playlist honestly explained.
 - Key decisions: map the channel's free public course instead of the members-only batch (its 65 lessons are not publicly listable) while including the 6 free demo classes + PDFs that playlist's description advertises; notes are composed from the already-verified chapter data rather than re-authored, so video and lesson content can never drift apart.
 - Next in queue: live notifications remain the standing backlog item.
+
+---
+Task ID: 25
+Agent: Super Z (main agent)
+Task: User asked "Push to github" — verify the MTS/PM/MG syllabus + video classes work is fully committed, pushed and live
+
+Work Log:
+- Checked git state: working tree clean, HEAD 7b04bfe identical to origin/main after fetch — both Task 23 (syllabus, ccb8129) and Task 24 (video classes, 7b04bfe) already pushed.
+- Verified the live deployment on dak-360.vercel.app: downloaded the homepage JS chunks and confirmed the syllabus content ("Duties of Letter Box Peon", "Pardanashin", "BODMAS") and the video classes content ("The idea in plain words", "Key rules to remember", "One-minute revision", "Free demo classes") are all served in the live Academy bundle.
+- Ran the full test suite as a final sanity check: 36 files, 267 tests, all passed.
+
+Stage Summary:
+- Nothing was pending: the syllabus enhancement and video classes work was already committed and pushed; the live site serves it. This pass confirmed push state, live content and test health.
+- Next in queue: awaiting the user's mobile review of the enhanced syllabus + video classes; live notifications remain the standing backlog item.
