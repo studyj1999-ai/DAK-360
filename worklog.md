@@ -369,3 +369,54 @@ Stage Summary:
   the calendar kept as the second method; the box matches the other controls.
 - PLI identity is orange, RPLI green, across hero, chooser, cards and chips.
 - Next in queue: awaiting the user's next mobile review round.
+
+---
+Task ID: 30
+Agent: Super Z (main agent)
+Task: User's mobile review round on the PLI/RPLI section — (1) a reset option
+just beside the calendar symbol near the DOB box, (2) colours and texts not
+properly visible, (3) full freedom on the PLI colour choice.
+
+Work Log:
+- Read the current state (Task 29, commit 6cbeef5): dual-mode DOB row (typed +
+  calendar toggle), PLI orange #EA580C family, RPLI green.
+- Added the reset control: a third h-10 w-10 button with RotateCcw icon placed
+  directly after the calendar/keyboard mode toggle inside the DOB row;
+  resetDob() clears dobText, dob, dobError and the open policy in one tap;
+  title/aria-label "Reset the date of birth".
+- Finalized the PLI colour as deep saffron orange: familyAccent #EA580C →
+  #C2410C (orange-700, 4.8:1 with white text), chooser active gradient matched
+  to the hero (#C2410C → #7C2D12), the lightest scheme text classes lifted
+  (orange-600 → orange-700, green-600 → green-700) for AA contrast.
+- Readability pass over both family heroes: every faint ghost text raised
+  (white/40-55 captions → /60-/80, /60 labels → /75, /85 → /90), placeholders
+  at /55, DOB error amber-200 → amber-100, verdict chips emerald-200 and
+  amber-200/90 → /100 tones, HeroRing labels /70-/80, death-claim label /80.
+- InfographicKit MetricBanner: dark-variant labels switched from gray
+  text-muted-foreground to text-white/80 — the heritage stat strip on the deep
+  hero now reads in white (only this section uses variant="dark").
+- Tests: new "DOB reset + readability pass" describe (4 cases: reset placement
+  beside the calendar symbol, full state clear, no faint white/40-60 classes
+  with origin-note and hint locked at /80 and /70, MetricBanner dark white/80)
+  and the family-identity lock updated to the deep saffron anchor. Full suite
+  315/315 green (311 before), tsc clean, eslint clean, production build clean.
+- Runtime verification (production server + agent-browser at 390x844 + VLM on
+  5 screenshots — all PASS): reset button renders beside the calendar toggle at
+  equal h-10 height; typing 15071999 auto-formats to 15-07-1999 and shows the
+  rings; tapping reset clears the box and removes the rings; calendar mode
+  still toggles and resets cleanly; PLI hero reads as deep orange with no ghost
+  text; RPLI green hero, Hindi title and 1995 verified with excellent contrast;
+  zero horizontal overflow (scrollWidth exactly 390), zero console/page errors.
+- Committed fb66259 and pushed to main — Vercel auto-deploys to
+  dak-360.vercel.app.
+
+Stage Summary:
+- The DOB row now has three controls: the box, the calendar/keyboard toggle and
+  a reset button — one tap clears everything DOB-related.
+- PLI colour decision made: deep saffron orange (#C2410C), chosen for clear
+  AA-contrast with white text while staying unmistakably orange next to RPLI's
+  green.
+- Every text on both heroes now sits at /70 opacity or higher (placeholders
+  /55), and the heritage stat strip labels render white on the dark bands.
+- Next in queue: awaiting the user's next mobile review round; live
+  notifications remain the standing backlog item.
