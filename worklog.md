@@ -319,3 +319,53 @@ Stage Summary:
 - Deliverable: the PLI/RPLI section is a next-level product showcase — grand family heroes with official heritage stat strips, an official who-can-buy eligibility panel, a government-trust band, redesigned policy cards with one-tap age/premium ladders, the compare matrix and DOB timeline, a six-step how-to-buy route and an eight-question FAQ, all on larger, cleaner typography — while every number keeps its honest reference/indicative label and the official-quote routing.
 - Key decisions: the display layer was rebuilt around the untouched verified data engine, so all 22 pre-existing journey/handoff locks and the DOB-first architecture survive verbatim; heritage numbers are cited with their as-on dates (31.03.2021 / 31.03.2017) rather than blended into marketing claims; eligibility and FAQ answers are stated from the official India Post sources in simple English.
 - Next in queue: awaiting the user's mobile review of the redesign; live notifications remain the standing backlog item; the PA/SA chapter series remains the big content task when the user wants it authored.
+
+---
+Task ID: 29
+Agent: Super Z (main agent)
+Task: PLI/RPLI mobile refinement round from the user's live review — (1) open the
+section with the PLI/RPLI choosing icons first, (2) make all cards small, (3) fix
+the oversized/misplaced DOB row box, (4) add DOB typing with auto-choice
+(15071999 → 15-07-1999) alongside the calendar, (5) PLI in orange, RPLI in green.
+
+Work Log:
+- Read the full PostalInsuranceIntelligence.tsx (2,377 lines), the Journey /
+  Redesign / Handoff test locks, and ageOnDate (expects ISO yyyy-mm-dd).
+- Moved the family switcher ABOVE the hero as the first thing in the section and
+  rebuilt it as icon-led compact cards (Landmark icon for PLI, Tractor for RPLI,
+  ringed icon tile + Since badge + policies/max-SA/bonus stat line).
+- Built the dual-mode DOB entry: default typing mode (inputMode numeric,
+  formatDobDigits 15071999 → "15-07-1999" progressive dashes, dobTextToIso
+  validates real past dates from 1900 and auto-chooses the DOB into the engine,
+  amber error line for 8-digit invalid dates, hint "Type 15071999 → 15-07-1999"),
+  plus the calendar method behind a CalendarDays/Keyboard mode-toggle button;
+  calendar picks mirror back into the typed box via isoToDobText.
+- Sized the DOB row like the rest of the entry controls: h-10 box + h-10 toggle
+  (was an oversized h-12 full-width input), h-10 SA chips and frequency chips,
+  w-full max-w-[230px] placement, labels aligned on lg:items-end.
+- Compacted every card: policy rows py-2.5 with 18px Hindi names (was 26px/py-4),
+  slimmer type chips and bonus box (rounded-lg, text-base figure), slim w-1
+  accent bar, compact chooser cards, bands p-5 → p-4, category tiles and
+  DataCells tightened, age rows py-2.5, compare panels p-3.5.
+- Re-dressed PLI in orange end-to-end: familyAccent #EA580C, hero gradient
+  #C2410C → #7C2D12 → #431407, chooser gradient #EA580C → #9A3412 with
+  orange borders/shadows/hovers, active SA+frequency chips text-orange-900, and
+  the six PLI scheme accents moved into one orange/amber family (#C2410C, #EA580C,
+  #B45309, #D97706, #9A3412, #E67E22) with the "pays as it grows" chip amber.
+  RPLI stays green: hero gradient untouched, odd cyan/blue accents unified
+  (Gram Priya #2E7D32, Bal Jeevan Bima #16A34A).
+- Updated the lock tests: Redesign suite now asserts compact 18px cards plus a
+  new "mobile refinement" describe (chooser-before-hero ordering, Landmark/Tractor,
+  the three DOB helpers + typed auto-choice, calendar mode behind the toggle,
+  h-10 sizing, PLI-orange/RPLI-green identity, no #B91C1C/#991B1B/text-red-900);
+  Journey hero test renamed to "PLI orange since 1884".
+- npm run build clean; vitest 311/311 green (306 + 5 new locks); committed and
+  pushed (6cbeef5) — Vercel auto-deploys to dak-360.vercel.app.
+
+Stage Summary:
+- The section now opens on the PLI/RPLI icon chooser, then shows the chosen
+  family's DOB hero and compact policy cards exactly as the user described.
+- DOB entry is typed-first with automatic 15071999 → 15-07-1999 selection and
+  the calendar kept as the second method; the box matches the other controls.
+- PLI identity is orange, RPLI green, across hero, chooser, cards and chips.
+- Next in queue: awaiting the user's next mobile review round.
