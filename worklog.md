@@ -579,3 +579,78 @@ Stage Summary:
   smaller cards.
 - Next in queue: await the user's mobile review; live notifications
   remain the standing backlog item.
+
+---
+Task ID: 33
+Agent: Super Z (main agent)
+Task: Feature restructure — remove Citizen completely; move the booking
+related features into a separate file inside Business (article and
+bookings, with customs added in bookings only); create an IPPB file
+inside Business holding all health content; make the Pincode Finder an
+independent feature; make the Barcode Finder independent too (not
+supported on iOS); and make Notifications an independent feature that
+shows actual India Post official notifications from indiapost.gov.in —
+not app-upgrade notices, upload pings or generated data.
+
+Work Log:
+- Citizen removed completely: CitizenWorkspace.tsx deleted along with
+  its three test files (CitizenDeskRewrite, CitizenBookingRouting,
+  CitizenPostOfficeSource); the citizen SectionId, NAV_ITEMS entry,
+  DashboardHome tile, landing quick action, GlobalSearch FAQ door and
+  Settings copy all cleaned (FAQ results now open DAK AI).
+- Business reorganised into separated files: new
+  src/components/dakos/business/BookingsDesk.tsx (Booking Rates,
+  Send Checker straight at the item list, Customs Desk — customs lives
+  in bookings only — and the Delivery Clock, as a small-card desk with
+  its own back road) and business/IppbDesk.tsx (all health content —
+  the HealthCoverGuide IPPB shelf). BusinessWorkspace now routes five
+  tools: insurance, savings, advisory, bookings, ippb; the old flat
+  "articles" mount is gone.
+- Three new independent top-level features, alongside Business and
+  Academy: PincodeFinderPage (PostOfficeLookup with its official-
+  verification boundary), BarcodeFinderPage (ArticleDecoder with an
+  up-front amber note that iOS does not support live camera scanning —
+  typing the number works everywhere), and OfficialNotificationsPage.
+- Notifications are now official-only: the bell is built solely from
+  the live indiapost.gov.in Orders & Notices feed; liveNotifications.ts
+  (study digests, rate alerts, track announcements) and its test are
+  deleted. relativeTimeLabel and a new orderNotificationId helper moved
+  into officialOrders.ts so the bell and the page share one date
+  language and one stable id scheme with the persisted read/dismiss
+  store. The new Notifications page shows up to 40 official documents
+  with All/New filters, mark-all-read, restore-dismissed and an honest
+  offline state; the bell footer opens it directly.
+- Landing page: workspace count corrected to 8, the quick action now
+  reads "Scan or type an article number" and points at the Barcode
+  Finder, hero copy updated to the new structure. DeveloperConsole
+  category renamed. dakOSData comment updated.
+- Tests: new FeatureRestructure.test.ts (12+ locks: citizen gone,
+  three independent sections, iOS note, official-only bell, page
+  filters), new business/BookingsDesk.test.ts (16 locks incl. customs-
+  in-bookings-only and the guide/send-checker/StudyExpand content
+  locks), HealthCoverGuide/DashboardHome/CalculatorNavigation/
+  BusinessProductNavigation/CircularIntelligence tests rewritten for
+  the new structure, officialOrders.test.ts extended with the id +
+  relativeTimeLabel cases. Full suite 316/316 green, tsc clean,
+  eslint clean, production build clean.
+- Runtime verification (production server + agent-browser at 390x844):
+  sidebar reads Dashboard/Academy/Business/Pincode Finder/Barcode
+  Finder/Notifications/Calculators/DAK AI/Settings; the Official
+  Notifications page lists real orders (SB Orders 2026, POSB Orders,
+  Public Notice…) with zero app-generated items; the bell shows only
+  official items plus the new footer link; the Article & Bookings desk
+  opens all four tools; IPPB renders the full health shelf; the iOS
+  note shows on the Barcode Finder; VLM checks on 6 screenshots all
+  PASS; zero horizontal overflow and zero console/page errors.
+- Committed 6467f92 and pushed to main. Live on dak-360.vercel.app:
+  hero copy confirms the new build, the new nav renders, the live
+  notifications page fetches official orders, and a live PIN 110001
+  search returns all 21 post offices.
+
+Stage Summary:
+- The app is restructured as requested: Citizen is gone; Business
+  carries its booking desk and IPPB health content in separate files;
+  Pincode Finder, Barcode Finder (iOS-honest) and Notifications are
+  independent features; notifications show only real India Post
+  orders & notices from indiapost.gov.in.
+- Next in queue: await the user's mobile review of the new structure.
