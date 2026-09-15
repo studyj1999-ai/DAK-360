@@ -18,6 +18,7 @@ import {
   Clock,
   Footprints,
   HardHat,
+  ListVideo,
   NotebookPen,
   PiggyBank,
   PlayCircle,
@@ -44,6 +45,7 @@ export default function AcademyExamHome({
   onBackToExams,
   onOpenSyllabus,
   onOpenPyqBank,
+  onOpenVideoClasses,
   onOpenChapter,
   onResetProgress,
 }: {
@@ -53,6 +55,7 @@ export default function AcademyExamHome({
   onBackToExams: () => void;
   onOpenSyllabus: () => void;
   onOpenPyqBank: () => void;
+  onOpenVideoClasses: () => void;
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
   onResetProgress: () => void;
 }) {
@@ -121,8 +124,17 @@ export default function AcademyExamHome({
                 : examTrack.description}
             </p>
           </div>
-          {/* The two doors: syllabus + PYQ — that is the whole exam home */}
-          <div className="grid grid-cols-2 gap-2 sm:w-72 lg:shrink-0">
+          {/* The three doors: video classes, syllabus + PYQ — that is the whole exam home */}
+          <div className="grid grid-cols-3 gap-2 sm:w-80 lg:shrink-0">
+            <button
+              type="button"
+              onClick={onOpenVideoClasses}
+              className="rounded-2xl border border-white/25 bg-white/15 p-3 text-left backdrop-blur-sm transition hover:bg-white/25"
+            >
+              <ListVideo className="h-4 w-4" aria-hidden />
+              <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">Video classes</p>
+              <p className="text-sm font-black">Watch + notes</p>
+            </button>
             <button
               type="button"
               onClick={onOpenSyllabus}
