@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   CalendarDays, ChevronRight, ShieldCheck, TrendingUp, CheckCircle2,
   FileText, ExternalLink, BadgeCheck, Landmark, WalletCards,
-  HeartPulse, BarChart3, Star, ClipboardCheck,
+  HeartPulse, BarChart3, Star, ClipboardCheck, ReceiptText, Circle,
   IndianRupee, ArrowRight, Clock3, Scale, AlertTriangle,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -366,6 +366,20 @@ function schemeKey(s: Scheme): string {
   return `${s.family}-${s.policyClass}`;
 }
 
+/** Plain-English policy type shown as a chip on every card. */
+function typeLabel(scheme: Scheme): string {
+  switch (scheme.policyClass) {
+    case "WLA": return "Whole Life";
+    case "EA": return "Endowment";
+    case "CWLA": return "Convertible";
+    case "AEA": return "Money Back";
+    case "YS": return "Joint Life";
+    case "CHILD": return "Children";
+    case "PRIYA": return "Money Back";
+    default: return "Insurance";
+  }
+}
+
 function verdictFor(scheme: Scheme, verdicts: EligibilityVerdict[]): EligibilityVerdict | undefined {
   return verdicts.find((v) => v.key === schemeKey(scheme));
 }
@@ -389,16 +403,45 @@ function DataCell({ label, value, green }: { label: string; value: string; green
   );
 }
 
-function DocList({ docs }: { docs: string[] }) {
+/** The documents checklist — tap a row to tick each paper as you collect it. */
+function DocList({ docs, claimType }: { docs: string[]; claimType: ClaimType }) {
+  const [ticked, setTicked] = useState<Record<string, boolean>>({});
+  const keyOf = (i: number) => `${claimType}-${i}`;
+  const tickedCount = docs.filter((_, i) => ticked[keyOf(i)]).length;
+
   return (
-    <ul className="space-y-1.5">
-      {docs.map((d) => (
-        <li key={d} className="flex items-start gap-2 text-[10px] leading-4">
-          <FileText className="mt-0.5 h-3 w-3 shrink-0 text-blue-600" />
-          {d}
-        </li>
-      ))}
-    </ul>
+    <div>
+      <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-3 py-1.5">
+        <p className="text-[9px] font-black uppercase tracking-[0.12em] text-muted-foreground">Tick each document as you collect it</p>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-black tabular-nums ${
+          tickedCount === docs.length && docs.length > 0
+            ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+            : "bg-muted text-muted-foreground"
+        }`}>
+          {tickedCount} of {docs.length} ready
+        </span>
+      </div>
+      <ul className="space-y-1.5">
+        {docs.map((d, i) => {
+          const done = !!ticked[keyOf(i)];
+          return (
+            <li key={d}>
+              <button
+                type="button"
+                onClick={() => setTicked((state) => ({ ...state, [keyOf(i)]: !state[keyOf(i)] }))}
+                aria-pressed={done}
+                className="flex w-full items-start gap-2 rounded-lg p-1 text-left transition hover:bg-muted/40"
+              >
+                {done
+                  ? <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                  : <Circle className="mt-0.5 h-3 w-3 shrink-0 text-muted-foreground/50" />}
+                <span className={`text-[10px] leading-4 ${done ? "text-muted-foreground line-through" : ""}`}>{d}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -1078,6 +1121,17 @@ function SchemeDetailPanel({
               </li>
             ))}
           </ul>
+          {/* Tax benefits — the same rules for every policy */}
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
+            <div className="mb-1 flex items-center gap-1.5">
+              <ReceiptText className="h-3.5 w-3.5 text-emerald-700" />
+              <p className="text-[10px] font-bold text-emerald-900">Tax benefits on every policy</p>
+            </div>
+            <p className="text-[10px] leading-4 text-emerald-900">
+              Premiums paid qualify for deduction under Section 80C of the Income Tax Act (within the overall limit), and the
+              maturity, money-back and death proceeds are tax-free under Section 10(10D), subject to its conditions.
+            </p>
+          </div>
           {/* Surrender & loan rules */}
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
@@ -1148,7 +1202,7 @@ function SchemeDetailPanel({
           {/* Documents */}
           <div>
             <SectionLabel>Documents required for {claimType} claim</SectionLabel>
-            <DocList docs={CLAIM_DOCS[claimType]} />
+            <DocList docs={CLAIM_DOCS[claimType]} claimType={claimType} />
           </div>
 
           {/* SOP link */}
@@ -1224,6 +1278,17 @@ function SchemeCard({
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-base font-black leading-none" style={{ color: scheme.accent }}>{scheme.hindi}</span>
               <span className="text-[11px] font-bold text-foreground/80">{scheme.name}</span>
+              <span
+                className="rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider"
+                style={{ backgroundColor: `${scheme.accent}14`, color: scheme.accent }}
+              >
+                {typeLabel(scheme)}
+              </span>
+              {scheme.moneyBack && (
+                <span className="rounded-full bg-violet-500/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                  pays as it grows
+                </span>
+              )}
               {verdict && (
                 <Badge
                   variant="outline"
@@ -1238,6 +1303,11 @@ function SchemeCard({
               )}
             </div>
             <p className="mt-1 truncate text-[9px] leading-4 text-muted-foreground">{scheme.tagline}</p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[9px] font-semibold text-muted-foreground">
+              <span>Entry {scheme.entryMin}–{scheme.entryMax} yrs{scheme.policyClass === "CHILD" ? " (child)" : ""}</span>
+              <span className="text-muted-foreground/40">·</span>
+              <span>SA {formatInr(scheme.saMin)} – {formatInr(scheme.saMax)}</span>
+            </div>
           </div>
           <div className="shrink-0 text-right">
             <p className="text-[8px] leading-3 text-muted-foreground">bonus/₹1k</p>
@@ -1327,6 +1397,33 @@ function CompareMatrix({
 
   return (
     <div className="space-y-4">
+      {/* Premium comparison bars — what cover costs per scheme */}
+      {eligibleRows.filter((r) => r.startingMonthlyPremium !== null).length > 0 && (
+        <div className="rounded-2xl border border-border bg-card p-4">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <IndianRupee className="h-4 w-4 text-primary" />
+            <p className="text-xs font-black">
+              Starting monthly premium — SA {formatInr(Math.max(...rowsSaClamp(family, sa)))} · entry age {entryAge ?? "—"}
+            </p>
+          </div>
+          <HBarList
+            items={eligibleRows
+              .filter((r) => r.startingMonthlyPremium !== null)
+              .map((r) => ({
+                label: r.label.split(" — ")[0],
+                value: Math.round(r.startingMonthlyPremium ?? 0),
+                note: `${r.startingPremiumIsReference ? "reference table" : "indicative estimate"} · bonus ₹${r.bonusRate}/₹1k`,
+                color: SCHEMES.find((s) => schemeKey(s) === r.key)?.accent ?? "#ea580c",
+              }))}
+            unit=" /mo"
+            barHeight="h-2"
+          />
+          <p className="mt-2 text-[8px] leading-4 text-muted-foreground">
+            Monthly-billed first-year premium for the longest available maturity option at this age and sum assured — compare the cost before you compare the bonus.
+          </p>
+        </div>
+      )}
+
       {/* Bonus-rate comparison bars */}
       {eligibleRows.length > 0 && (
         <div className="rounded-2xl border border-border bg-card p-4">
@@ -1549,7 +1646,11 @@ export default function PostalInsuranceIntelligence() {
       {/* ── HERO BAND ──────────────────────────────────────────────────────── */}
       <div
         className="relative overflow-hidden rounded-2xl"
-        style={{ background: "linear-gradient(135deg, #991B1B 0%, #7C2D12 60%, #1C0A06 100%)" }}
+        style={{
+          background: family === "PLI"
+            ? "linear-gradient(135deg, #991B1B 0%, #7C2D12 60%, #1C0A06 100%)"
+            : "linear-gradient(135deg, #14532D 0%, #065F46 60%, #022C22 100%)",
+        }}
       >
         {/* Dot texture */}
         <div
@@ -1558,7 +1659,7 @@ export default function PostalInsuranceIntelligence() {
         />
         {/* Large background number */}
         <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[120px] font-black text-white/5 select-none leading-none hidden sm:block">
-          1884
+          {family === "PLI" ? "1884" : "1995"}
         </div>
 
         <div className="relative px-5 py-6 sm:px-8">
@@ -1568,12 +1669,16 @@ export default function PostalInsuranceIntelligence() {
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-black text-white">डाक जीवन बीमा</h2>
-                <Badge className="border-white/20 bg-white/10 text-[9px] text-white">Since 1884</Badge>
+                <h2 className="text-lg font-black text-white">{family === "PLI" ? "डाक जीवन बीमा" : "ग्रामीण डाक जीवन बीमा"}</h2>
+                <Badge className="border-white/20 bg-white/10 text-[9px] text-white">Since {family === "PLI" ? "1884" : "1995"}</Badge>
               </div>
-              <p className="text-sm font-bold text-white/75">Postal Life Insurance & Rural Postal Life Insurance</p>
+              <p className="text-sm font-bold text-white/75">
+                {family === "PLI"
+                  ? "Postal Life Insurance — government-backed cover for eligible employees"
+                  : "Rural Postal Life Insurance — government-backed cover for rural India"}
+              </p>
               <p className="mt-1 max-w-lg text-[10px] leading-4 text-white/50">
-                Enter a date of birth once — every PLI/RPLI scheme is checked, ranked and priced for that age: eligibility verdicts, indicative premiums, payout timelines and claim procedures.
+                Enter a date of birth once — every {family === "PLI" ? "PLI" : "RPLI"} scheme is checked, ranked and priced for that age: eligibility verdicts, indicative premiums, payout timelines and claim procedures.
               </p>
             </div>
           </div>
@@ -1689,21 +1794,34 @@ export default function PostalInsuranceIntelligence() {
       </div>
 
       {/* ── FAMILY TOGGLE ──────────────────────────────────────────────────── */}
-      <div className="mt-4 flex gap-2">
-        {(["PLI", "RPLI"] as InsuranceFamily[]).map((f) => (
-          <button
-            key={f}
-            type="button"
-            onClick={() => { setFamily(f); setSelectedId(null); }}
-            className={`flex-1 rounded-xl border py-3 text-sm font-black transition-all ${
-              family === f
-                ? "border-red-700 bg-red-700 text-white shadow-md shadow-red-700/25"
-                : "border-border bg-card text-muted-foreground hover:border-red-200"
-            }`}
-          >
-            {f === "PLI" ? "PLI — Postal Life Insurance" : "RPLI — Rural Postal Life Insurance"}
-          </button>
-        ))}
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        {(["PLI", "RPLI"] as InsuranceFamily[]).map((f) => {
+          const activeFamily = family === f;
+          const familySchemes = SCHEMES.filter((s) => s.family === f);
+          return (
+            <button
+              key={f}
+              type="button"
+              onClick={() => { setFamily(f); setSelectedId(null); }}
+              aria-pressed={activeFamily}
+              className={`rounded-xl border px-3.5 py-3 text-left transition-all ${
+                activeFamily
+                  ? f === "PLI"
+                    ? "border-red-700 bg-red-700 text-white shadow-md shadow-red-700/25"
+                    : "border-emerald-700 bg-emerald-700 text-white shadow-md shadow-emerald-700/25"
+                  : "border-border bg-card text-muted-foreground hover:border-red-200"
+              }`}
+            >
+              <p className="text-sm font-black">{f === "PLI" ? "PLI" : "RPLI"}</p>
+              <p className={`text-[9px] font-bold leading-3 ${activeFamily ? "text-white/75" : ""}`}>
+                {f === "PLI" ? "Postal Life Insurance" : "Rural Postal Life Insurance"}
+              </p>
+              <p className={`mt-1 text-[8px] font-bold leading-3 ${activeFamily ? "text-white/60" : "text-muted-foreground"}`}>
+                {f === "PLI" ? "Since 1884 · up to ₹50 lakh SA" : "Since 1995 · up to ₹10 lakh SA"} · {familySchemes.length} policies
+              </p>
+            </button>
+          );
+        })}
       </div>
 
       {/* Sub-header for family */}

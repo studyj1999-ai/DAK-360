@@ -94,7 +94,7 @@ export default function AcademyExamPicker({
                     )}
                   </div>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                    {available ? track.tagline : "Study materials not added yet — the exam pattern is ready and the dedicated PA/SA series is next in line."}
+                    {available ? track.tagline : "Official 2026 syllabus and notification are in — study materials not added yet; the dedicated PA/SA series is next in line."}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold">
                     <span className="rounded-full border px-2.5 py-1 text-muted-foreground">

@@ -136,16 +136,92 @@ describe("academy library data — built manual by manual", () => {
 
     const paSa = examTracks.find((t) => t.id === "pa-sa");
     expect(paSa?.status).toBe("coming-soon");
-    expect(paSa?.papers).toHaveLength(1); // the single 120-minute paper
+    // The official 2026 pattern: Paper I + the qualifying DEST.
+    expect(paSa?.papers).toHaveLength(2);
     expect(paSa?.papers[0].marks).toContain("100 questions");
-    expect(paSa?.papers[0].groups.map((g) => g.label)).toEqual([
-      "Part A — Postal Knowledge",
-      "Part B — Arithmetic",
-      "Part C — General Awareness",
-    ]);
+    expect(paSa?.papers[0].minutesNumeric).toBe(120);
+    expect(paSa?.papers[0].marksNumeric).toBe(100);
+    expect(paSa?.papers[1].code).toBe("PAPER_III");
+    expect(paSa?.papers[1].title).toContain("Data Entry Skill Test");
+    expect(paSa?.papers[1].marksNumeric).toBe(25);
+    expect(paSa?.papers[1].skillTest).toEqual({ target: 1000, low: 950, high: 1050 });
     // PA/SA study materials are NOT added yet — the track owns no books and
     // never borrows chapters from the MTS/PM/MG shelf.
     expect(paSa?.bookIds).toEqual([]);
+  });
+
+  it("carries the official PA/SA LDCE 2026 notification — exam date, schedule, eligibility, vacancies", () => {
+    const paSa = examTracks.find((t) => t.id === "pa-sa");
+    const n = paSa?.notification;
+    expect(n).toBeDefined();
+    expect(n?.refNo).toBe("R&E/1-12/2026");
+    expect(n?.dated).toBe("11-05-2026");
+    expect(n?.examDate).toBe("21-06-2026");
+    expect(n?.examDay).toBe("Sunday");
+    expect(n?.examTime).toBe("10:00 AM");
+    expect(n?.applyBy).toBe("29-05-2026");
+    // All six schedule milestones of the notification.
+    expect(n?.schedule).toHaveLength(6);
+    expect(n?.schedule[0].date).toContain("11-05-2026");
+    expect(n?.schedule[5].date).toContain("21-06-2026");
+    // Category A and B eligibility, counted as on 01-01-2026.
+    expect(n?.eligibility.map((e) => e.heading)).toEqual(["Category (A)", "Category (B)"]);
+    expect(n?.eligibilityNotes.some((note) => note.includes("01-01-2026"))).toBe(true);
+    // Vacancies: 7 + 198 + 38 = 243 tentative posts.
+    expect(n?.vacancies.map((v) => v.total)).toEqual([7, 198, 38]);
+    expect(n?.vacancies.reduce((sum, v) => sum + v.total, 0)).toBe(243);
+    expect(n?.vacancies.reduce((sum, v) => sum + v.pwbdTotal, 0)).toBe(10);
+    // Qualifying marks for Paper I and the DEST.
+    expect(n?.qualifyingPaper1.find((q) => q.category === "SC / ST")?.marks).toContain("33%");
+    expect(n?.qualifyingDest.find((q) => q.category === "Gen / OBC / EWS")?.marks).toBe("75%");
+    // The language paper removal and the selection rules.
+    expect(n?.paper2Removed).toContain("29-05-2024");
+    expect(n?.selectionNotes.some((s) => s.includes("three times"))).toBe(true);
+    expect(n?.sources.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("lists every official PA/SA LDCE topic word-for-word from the notification", () => {
+    const paSa = examTracks.find((t) => t.id === "pa-sa");
+    const topics = (paSa?.papers ?? []).flatMap((p) => p.groups.flatMap((g) => g.items.map((i) => i.label)));
+    const officialTopics = [
+      "Post Office Guide Part I (except Telegraphic Money Order)",
+      "Post Office Guide Part II (except British and Irish Postal Orders)",
+      "Basic terminologies related to IT",
+      "Modernisation project of Department of Posts",
+      "Products and Services: Mails, Banking & Remittances, Insurance, Stamps and Business (Reference: India Post Website)",
+      "Postal Manual Volume VI – Part I",
+      "Postal Manual Volume VI – Part III (chapter I and II)",
+      "Updated SB Orders issued by Directorate till 31st December of the preceding year in which exam is being conducted",
+      "Postal Manual Volume VII",
+      "Foreign Post Manual",
+      "Indian Geography",
+      "Civics",
+      "General knowledge",
+      "Indian culture & freedom struggle",
+      "Ethics and morale study",
+      "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
+      "Percentage",
+      "Profit and loss",
+      "Simple interest",
+      "Average",
+      "Time and work",
+      "Time and distance",
+      "Unitary method",
+      "Reasoning and Analytical Ability (Non Verbal / Pictorial)",
+      "Computer data entry for 15 minutes — 1000 key depressions",
+    ];
+    for (const topic of officialTopics) {
+      expect(topics, `missing official PA/SA topic: ${topic}`).toContain(topic);
+    }
+    // Question arithmetic: Part A 10+10+10+10+5+5 and Part B 10+20+20 = 100.
+    const paper1 = paSa?.papers[0];
+    expect(paper1?.groups.map((g) => g.questions)).toEqual([10, 10, 10, 10, 5, 5, 10, 20, 20]);
+    expect(paper1?.groups.reduce((sum, g) => sum + (g.questions ?? 0), 0)).toBe(100);
+    expect(paper1?.parts?.map((part) => part.marks)).toEqual([50, 50]);
+    expect(paper1?.parts?.reduce((sum, part) => sum + part.questions, 0)).toBe(100);
+    // The PA/SA track borrows no lessons — topics carry no chapter links.
+    expect(topics.length).toBeGreaterThanOrEqual(25);
+    expect((paSa?.papers ?? []).every((p) => p.groups.every((g) => g.items.every((i) => !i.chapterIds)))).toBe(true);
   });
 
   it("resolves track ids safely, falling back to the first track", () => {

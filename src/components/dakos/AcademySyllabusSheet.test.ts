@@ -250,12 +250,43 @@ describe("Academy syllabus sheet — not a single topic missed", () => {
     }
   });
 
-  it("works for the PA/SA track too — its single paper renders without lessons", () => {
+  it("works for the PA/SA track too — the official 2026 pattern renders with the notification", () => {
     const track = getExamTrack("pa-sa");
     expect(syllabusTopicCount(track.papers)).toBeGreaterThan(0);
     expect(track.papers[0].marksNumeric).toBe(100);
     expect(track.papers[0].minutesNumeric).toBe(120);
     expect(track.papers[0].questionsNumeric).toBe(100);
     expect(paperLabel("PAPER_I")).toBe("Paper I");
+
+    // The DEST paper carries the 1000-key-depression band for PA/SA.
+    const dest = track.papers.find((p) => p.code === "PAPER_III");
+    expect(dest?.skillTest).toEqual({ target: 1000, low: 950, high: 1050 });
+
+    // The sheet renders the notification strip and the full details section.
+    expect(sheetSource).toContain("NotificationDetails");
+    expect(sheetSource).toContain("Official notification");
+    expect(sheetSource).toContain("notification.vacancies.reduce((sum, v) => sum + v.total, 0)");
+    expect(sheetSource).toContain("paper2Removed");
+    expect(sheetSource).toContain("No language paper in 2026 — Paper II removed");
+    expect(sheetSource).toContain("notification.schedule.map");
+    expect(sheetSource).toContain("notification.eligibility.map");
+    expect(sheetSource).toContain("notification.qualifyingPaper1.map");
+    expect(sheetSource).toContain("notification.selectionNotes.map");
+    // The skill meter is data-driven — one meter, two bands (600 MTS / 1000 PA-SA).
+    expect(sheetSource).toContain("paper.skillTest");
+    expect(sheetSource).toContain("KeyDepressionMeter target={paper.skillTest.target}");
+    // Groups expand for both tracks — the button is not coming-soon gated.
+    expect(sheetSource).not.toContain("{!comingSoon && (\n          <button\n            type=\"button\"\n            onClick={() => setAllGroups(!allOpen)}");
+  });
+
+  it("renders the PA/SA exam home notification card and the honest materials panel together", () => {
+    const examHomeSource = readFileSync(new URL("./AcademyExamHome.tsx", import.meta.url), "utf8");
+    expect(examHomeSource).toContain("examTrack.notification ?? null");
+    expect(examHomeSource).toContain("Open syllabus &amp; notification");
+    expect(examHomeSource).toContain("Official notification — {notification.refNo}");
+    // The honest materials story is untouched.
+    expect(examHomeSource).toContain("PA/SA study materials not added yet");
+    expect(examHomeSource).toContain("Nothing is borrowed from another exam");
+    expect(examHomeSource).toContain("Switch to the complete track");
   });
 });

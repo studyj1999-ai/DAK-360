@@ -341,6 +341,18 @@ export interface SyllabusPaper {
   questionsNumeric?: number;
   parts?: SyllabusPart[];
   groups: SyllabusGroup[];
+  /** The data-entry skill-test band, when this paper is a typing test. */
+  skillTest?: SyllabusSkillTest;
+}
+
+/** The key-depression pass zone of a data-entry skill test (DEST). */
+export interface SyllabusSkillTest {
+  /** Target key depressions in the fixed window (e.g. 600 or 1000). */
+  target: number;
+  /** Lowest passing key depressions (target minus 5 percent). */
+  low: number;
+  /** Highest passing key depressions (target plus 5 percent). */
+  high: number;
 }
 
 export const examPapers: SyllabusPaper[] = [
@@ -815,6 +827,7 @@ export const examPapers: SyllabusPaper[] = [
     marks: "25 marks",
     marksNumeric: 25,
     minutesNumeric: 15,
+    skillTest: { target: 600, low: 570, high: 630 },
     groups: [
       {
         label: "Skill test",
@@ -844,12 +857,47 @@ export function syllabusTopicCount(papers: SyllabusPaper[]): number {
  * Every study page in the library belongs to an exam track. The first track
  * (MTS / Postman / Mail Guard) is complete and fully built. The PA/SA track
  * carries NO study materials yet — its bookIds stay empty and nothing from
- * another exam's shelf is shown inside it; the track exists only to show
- * the researched paper pattern and an honest "materials not added yet"
- * state until the dedicated PA/SA series is authored.
+ * another exam's shelf is shown inside it — but it does carry the official
+ * LDCE 2026 notification with the complete word-for-word syllabus, exam
+ * schedule, eligibility and vacancies, shown in its Syllabus sheet.
  */
 
 export type ExamTrackId = "mts-pm-mg" | "pa-sa";
+
+/** One cadre's vacancy row of the official notification. */
+export interface ExamNotificationVacancy {
+  cadre: string;
+  ur: number;
+  sc: number;
+  st: number;
+  total: number;
+  /** Horizontal PwBD vacancies for this cadre. */
+  pwbdTotal: number;
+  pwbdDetail: string;
+}
+
+/** The official recruitment notification attached to an exam track. */
+export interface ExamNotification {
+  refNo: string;
+  dated: string;
+  authority: string;
+  examName: string;
+  examDate: string;
+  examDay: string;
+  examTime: string;
+  centres: string;
+  applyBy: string;
+  schedule: { activity: string; date: string }[];
+  eligibility: { heading: string; rules: string[] }[];
+  eligibilityNotes: string[];
+  vacancies: ExamNotificationVacancy[];
+  vacanciesNote: string;
+  qualifyingPaper1: { category: string; marks: string }[];
+  qualifyingDest: { category: string; marks: string }[];
+  selectionNotes: string[];
+  paper2Removed: string;
+  sources: string[];
+}
 
 export interface ExamTrack {
   id: ExamTrackId;
@@ -864,54 +912,338 @@ export interface ExamTrack {
   papers: SyllabusPaper[];
   /** PYQ exam codes served by this track */
   pyqExamCodes: string[];
+  /** The official recruitment notification, when the track has one. */
+  notification?: ExamNotification;
 }
 
-/** The PA/SA single-paper pattern (2025 circle notifications). */
+/**
+ * The official PA/SA LDCE 2026 notification — Karnataka Circle
+ * R&E/1-12/2026 dated 11-05-2026 (uploaded PDF, verified page by page:
+ * schedule and vacancies from pages 1-2, eligibility from page 2-3,
+ * the pattern and syllabus from Annexure C pages 17-19, the DEST
+ * parameters from the Directorate letter dated 19-12-2022 enclosed at
+ * pages 39-40, and the Paper-II removal from the letter dated 29-05-2024
+ * at page 42).
+ */
+const paSaNotification2026: ExamNotification = {
+  refNo: "R&E/1-12/2026",
+  dated: "11-05-2026",
+  authority: "Office of the Chief Postmaster General, Karnataka Circle, Bengaluru-560 001",
+  examName:
+    "Limited Departmental Competitive Examination (LDCE) for promotion to the posts of Postal Assistant (Circle Office and Regional Offices), Postal Assistant (Post Office) and Sorting Assistant (Railway Mail Service) — vacancy year 2026 (01-01-2026 to 31-12-2026)",
+  examDate: "21-06-2026",
+  examDay: "Sunday",
+  examTime: "10:00 AM",
+  centres: "Bengaluru (HQ) Region, NK Region and Mangaluru (SK Region)",
+  applyBy: "29-05-2026",
+  schedule: [
+    { activity: "Date of Notification", date: "11-05-2026 (Monday)" },
+    { activity: "Last date for receipt of application forms at the Divisional Office / Controlling Unit", date: "29-05-2026 (Friday)" },
+    { activity: "Duly filled application forms reach the Regional Office, duly verified", date: "04-06-2026 (Thursday)" },
+    { activity: "Regional Offices inform the Circle Office of the number of applications received", date: "09-06-2026 (Tuesday)" },
+    { activity: "Issue of Admit Cards by CO / RO / DO to eligible candidates", date: "16-06-2026 (Tuesday)" },
+    { activity: "Date of Examination — starts exactly at 10:00 AM in all centres", date: "21-06-2026 (Sunday)" },
+  ],
+  eligibility: [
+    {
+      heading: "Category (A)",
+      rules: [
+        "Officials holding a post in Level 3 of the Pay Matrix with three years of regular service in that post, or five years of combined regular service in posts in Level 1, Level 2 and Level 3.",
+        "Officials holding a post in Level 2 of the Pay Matrix with five years of regular service in that post, including regular service in posts in Level 1.",
+        "Officials holding a post in Level 1 of the Pay Matrix with five years of regular service in that post.",
+      ],
+    },
+    {
+      heading: "Category (B)",
+      rules: [
+        "Officials holding posts in Level 1, Level 2 and Level 3 of the Pay Matrix with total regular service of eight years, including service rendered regularly as Gramin Dak Sevaks.",
+        "For officials who rendered regular service as Gramin Dak Sevaks on or before 17-06-2022, the total required service including the GDS service is five years.",
+      ],
+    },
+  ],
+  eligibilityNotes: [
+    "The eligibility of service condition must be met as on 01-01-2026.",
+    "Category (B) officials are considered only if sufficient Category (A) officials are not available to fill the notified vacancies.",
+    "Officials of the Postal Accounts Office or Wing are not eligible to appear.",
+    "Eligibility is decided by the post held substantively and its pay level — not by the pay drawn under MACP or cadre review upgradation.",
+    "As per the Department of Posts (PA & SA) Recruitment Rules 2022, GSR 459(E) dated 17-06-2022, amended by GSR 21(E) dated 13-01-2023 and GSR 470(E) dated 01-08-2024.",
+  ],
+  vacancies: [
+    {
+      cadre: "Postal Assistant (Circle Office & Regional Offices)",
+      ur: 4, sc: 3, st: 0, total: 7,
+      pwbdTotal: 2,
+      pwbdDetail: "01 VH + 01 HH (both carried over from 2025)",
+    },
+    {
+      cadre: "Postal Assistant (Post Office)",
+      ur: 185, sc: 12, st: 1, total: 198,
+      pwbdTotal: 7,
+      pwbdDetail: "02 VH + 02 HH + 01 OH + 02 others (01 HH carried over from 2025)",
+    },
+    {
+      cadre: "Sorting Assistant (RMS including Mail Motor Service)",
+      ur: 23, sc: 11, st: 4, total: 38,
+      pwbdTotal: 1,
+      pwbdDetail: "01 others",
+    },
+  ],
+  vacanciesNote:
+    "Tentative cadre-wise vacancies, subject to revision; division-wise vacancies will be notified later. Together: 243 posts (207 vertical + 10 horizontal PwBD + carried-over PwBD).",
+  qualifyingPaper1: [
+    { category: "SC / ST", marks: "33% in each paper" },
+    { category: "OBC", marks: "37% in each paper" },
+    { category: "EWS", marks: "35% in each paper" },
+    { category: "PwBD", marks: "33% in each paper (except DEST)" },
+    { category: "Others", marks: "40% in each paper" },
+  ],
+  qualifyingDest: [
+    { category: "Gen / OBC / EWS", marks: "75%" },
+    { category: "SC / ST / PwBD (if not exempted)", marks: "60%" },
+  ],
+  selectionNotes: [
+    "Merit is drawn only on Paper I marks — the DEST is qualifying, and its marks are never added to the merit list.",
+    "Candidates shortlisted for the DEST: three times the number of notified vacancies.",
+    "Paper I and the DEST must each be qualified separately for final selection.",
+    "The DEST is conducted subsequently after the written examination — not on the same day.",
+  ],
+  paper2Removed:
+    "The local language test (Paper II) has been removed by the Directorate vide letter No. 17-08/2018-SPN-I dated 29-05-2024. The 2026 examination has NO language paper — only Paper I and the DEST.",
+  sources: [
+    "Karnataka Circle notification R&E/1-12/2026 dated 11-05-2026 (LDCE PA/SA 2026)",
+    "Directorate letter 17-08/2018-SPB-I dated 10-05-2019 — Annexure C pattern, as amended",
+    "Directorate letter 17-08/2018-SPN-I dated 19-12-2022 — DEST parameters (1000 key depressions)",
+    "Directorate letter 17-08/2018-SPN-I dated 29-05-2024 — Paper II removed",
+  ],
+};
+
+/**
+ * The official PA/SA LDCE pattern — copied from Annexure C of the Directorate
+ * letter 17-08/2018-SPB-I dated 10-05-2019 as amended, exactly as enclosed
+ * with the 2026 notification: Paper I (100 marks in 2 parts, 120 minutes,
+ * 100 multiple-choice questions) plus the qualifying DEST. Every topic row
+ * is word-for-word from the official table.
+ */
 const paSaPapers: SyllabusPaper[] = [
   {
     code: "PAPER_I",
-    title: "Postal Knowledge, Arithmetic & General Awareness",
-    audience: "PA · SA — single paper",
+    title: "Postal Knowledge, IT, Arithmetic & Reasoning",
+    audience: "PA · SA — the competitive paper (merit)",
     duration: "120 minutes",
-    marks: "100 marks · 100 questions · −0.25 per wrong answer",
+    marks: "100 marks · 100 questions · 2 parts",
     marksNumeric: 100,
     minutesNumeric: 120,
     questionsNumeric: 100,
-    groups: [
+    parts: [
       {
         label: "Part A — Postal Knowledge",
-        count: "50 questions",
+        headline: "50 marks · 50 questions of 1 mark each",
+        plain:
+          "The postal world plus IT: the Post Office Guide Parts I and II, IT basics and the modernisation project, the Products and Services portfolio, Postal Manual Volume VI with the updated SB Orders, and Postal Manual Volume VII with the Foreign Post Manual.",
+        marks: 50,
         questions: 50,
-        source: "Post Office Guide · Manuals V, VI, VII · POSB & PLI",
+      },
+      {
+        label: "Part B — Arithmetic, Awareness & Reasoning",
+        headline: "50 marks · 50 questions of 1 mark each",
+        plain:
+          "10 questions of general awareness, 20 questions of basic arithmetic and 20 questions of reasoning and analytical ability — one mark each, no postal manual teaches these, so they are practised separately.",
+        marks: 50,
+        questions: 50,
+      },
+    ],
+    groups: [
+      {
+        label: "Post Office Guide Part I",
+        count: "10 questions",
+        questions: 10,
+        source: "Post Office Guide Part I",
         items: [
-          { label: "Post Office Guide Part I — all clauses" },
-          { label: "Postal Manual Vol V — definitions" },
-          { label: "Postal Manual Vol VI Part III — delivery & postman duties" },
-          { label: "Postal Manual Vol VII — RMS rules" },
-          { label: "POSB schemes & remittances · PLI / RPLI · Philately" },
-          { label: "IT Modernization 2.0" },
+          {
+            label: "Post Office Guide Part I (except Telegraphic Money Order)",
+            note: "The whole of Guide Part I is asked — everything from organisation and business hours to insurance and parcels; only the Telegraphic Money Order portion is left out.",
+          },
         ],
       },
       {
-        label: "Part B — Arithmetic",
-        count: "25 questions",
-        questions: 25,
-        source: "Syllabus — mathematics",
+        label: "Post Office Guide Part II",
+        count: "10 questions",
+        questions: 10,
+        source: "Post Office Guide Part II",
         items: [
-          { label: "Profit & loss · Simple & compound interest" },
-          { label: "Time & work · Time & distance · Average" },
-          { label: "Percentage · Ratio & proportion · BODMAS" },
+          {
+            label: "Post Office Guide Part II (except British and Irish Postal Orders)",
+            note: "Guide Part II — the foreign post and services side of the Guide; only the British and Irish Postal Orders portion is left out.",
+          },
         ],
       },
       {
-        label: "Part C — General Awareness",
-        count: "25 questions",
-        questions: 25,
+        label: "Basic terminologies related to IT & Modernisation project",
+        count: "10 questions",
+        questions: 10,
+        source: "Information technology — one official row, the two areas share the questions",
+        note: "One official row of the syllabus — the two areas together carry the 10 questions.",
+        items: [
+          {
+            label: "Basic terminologies related to IT",
+            note: "Everyday IT words — hardware, software, network, internet, email and the terms used in post-office computer systems.",
+          },
+          {
+            label: "Modernisation project of Department of Posts",
+            note: "How the Department is modernising — core banking, handheld devices, IT upgrades and the digital initiatives of India Post.",
+          },
+        ],
+      },
+      {
+        label: "Products and Services",
+        count: "10 questions",
+        questions: 10,
+        source: "India Post website",
+        items: [
+          {
+            label: "Products and Services: Mails, Banking & Remittances, Insurance, Stamps and Business (Reference: India Post Website)",
+            note: "The full current India Post portfolio — exactly as published on the official website.",
+          },
+        ],
+      },
+      {
+        label: "Postal Manual Volume VI & updated SB Orders",
+        count: "5 questions",
+        questions: 5,
+        source: "Postal Manual Volume VI · Savings Bank Orders of the Directorate",
+        items: [
+          {
+            label: "Postal Manual Volume VI – Part I",
+            note: "The savings-bank manual's first part — the rules that govern post office savings accounts.",
+          },
+          {
+            label: "Postal Manual Volume VI – Part III (chapter I and II)",
+            note: "Only chapters I and II of Part III are asked — the delivery and postmen side of the savings manual.",
+          },
+          {
+            label: "Updated SB Orders issued by Directorate till 31st December of the preceding year in which exam is being conducted",
+            note: "The Savings Bank Orders issued up to 31-12-2025 for this exam — the newest scheme rules and rate changes.",
+          },
+        ],
+      },
+      {
+        label: "Postal Manual Volume VII & Foreign Post Manual",
+        count: "5 questions",
+        questions: 5,
+        source: "Postal Manual Volume VII · Foreign Post Manual",
+        items: [
+          {
+            label: "Postal Manual Volume VII",
+            note: "The Railway Mail Service manual — sorting, mail guards, bags and the mail network.",
+          },
+          {
+            label: "Foreign Post Manual",
+            note: "How mail leaves India — foreign post rules, exchanges and international services.",
+          },
+        ],
+      },
+      {
+        label: "General Awareness / Knowledge",
+        count: "10 questions",
+        questions: 10,
         source: "Syllabus — general studies",
+        note: "The syllabus specifies two questions from each topic.",
         items: [
-          { label: "Indian Constitution & polity · Freedom struggle" },
-          { label: "Indian geography · General science" },
-          { label: "Current affairs (last 6 months)" },
+          {
+            label: "Indian Geography",
+            note: "States, rivers, mountains and neighbours of India.",
+          },
+          {
+            label: "Civics",
+            note: "The Constitution, the government structure and citizenship.",
+          },
+          {
+            label: "General knowledge",
+            note: "Everyday national and international facts.",
+          },
+          {
+            label: "Indian culture & freedom struggle",
+            note: "Key movements, personalities and cultural milestones of the freedom struggle.",
+          },
+          {
+            label: "Ethics and morale study",
+            note: "Right conduct in public service — honesty, integrity and responsibility.",
+          },
+        ],
+      },
+      {
+        label: "Basic Arithmetic",
+        count: "20 questions",
+        questions: 20,
+        source: "Syllabus — mathematics",
+        note: "The syllabus specifies two to three questions from each topic.",
+        items: [
+          {
+            label: "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
+            note: "The exact order of solving any sum: Brackets first, Orders (powers) next, then Division, Multiplication, Addition and Subtraction.",
+          },
+          {
+            label: "Percentage",
+            note: "Parts per hundred — increase, decrease and comparison.",
+          },
+          {
+            label: "Profit and loss",
+            note: "Cost price, selling price, profit percent and loss percent.",
+          },
+          {
+            label: "Simple interest",
+            note: "Interest = Principal x Rate x Time divided by 100.",
+          },
+          {
+            label: "Average",
+            note: "The equal-share value of a group of numbers.",
+          },
+          {
+            label: "Time and work",
+            note: "How long a job takes when people work together.",
+          },
+          {
+            label: "Time and distance",
+            note: "Speed, distance and time — including trains.",
+          },
+          {
+            label: "Unitary method",
+            note: "Find the value of one unit first, then the value of many.",
+          },
+        ],
+      },
+      {
+        label: "Reasoning and Analytical Ability",
+        count: "20 questions",
+        questions: 20,
+        source: "Syllabus — reasoning",
+        items: [
+          {
+            label: "Reasoning and Analytical Ability (Non Verbal / Pictorial)",
+            note: "Picture-based reasoning — figures, patterns and series solved without words.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    code: "PAPER_III",
+    title: "Data Entry Skill Test (DEST)",
+    audience: "PA · SA — qualifying only",
+    duration: "15 minutes",
+    marks: "25 marks · qualifying",
+    marksNumeric: 25,
+    minutesNumeric: 15,
+    skillTest: { target: 1000, low: 950, high: 1050 },
+    groups: [
+      {
+        label: "Skill test",
+        source: "Directorate letter 17-08/2018-SPN-I dated 19-12-2022",
+        items: [
+          {
+            label: "Computer data entry for 15 minutes — 1000 key depressions",
+            note: "1000 key depressions plus or minus 5 percent — at least 950 and not more than 1050 key depressions in 15 minutes on the computer. Qualifying marks: 75 percent for Gen / OBC / EWS and 60 percent for SC / ST / PwBD.",
+          },
         ],
       },
     ],
@@ -936,12 +1268,13 @@ export const examTracks: ExamTrack[] = [
     shortLabel: "PA · SA",
     title: "Postal Assistant / Sorting Assistant",
     status: "coming-soon",
-    tagline: "Coming next — study materials not added yet",
+    tagline: "Official 2026 syllabus in — study materials not added yet",
     description:
-      "The PA/SA recruitment track: a single 120-minute paper of 100 questions — postal knowledge, arithmetic and general awareness. The dedicated PA/SA chapter series, PYQ sets and typing-test guidance have not been added yet; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track. Study that complete track in the meantime.",
+      "The PA/SA LDCE track for the 2026 vacancy year: one competitive Paper I of 100 questions in 120 minutes (Part A postal knowledge with IT, Part B arithmetic, awareness and reasoning) plus the qualifying data-entry skill test — the local language paper was removed in 2024. The official syllabus, exam date, eligibility and vacancies are in the Syllabus sheet. The dedicated PA/SA chapter series, PYQ sets and typing guidance have not been added yet; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track.",
     bookIds: [],
     papers: paSaPapers,
     pyqExamCodes: ["PA", "SA"],
+    notification: paSaNotification2026,
   },
 ];
 

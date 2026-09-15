@@ -110,3 +110,41 @@ describe("PLI/RPLI expanding policy → age → detail accordion", () => {
     expect(source).not.toContain("flex w-1/3 flex-col items-center text-center sm:w-auto");
   });
 });
+
+describe("PLI/RPLI polish — family-aware hero, premium bars, collection checklist", () => {
+  it("gives each family its own hero: PLI red since 1884, RPLI green since 1995", () => {
+    expect(source).toContain('family === "PLI" ? "1884" : "1995"');
+    expect(source).toContain('Since {family === "PLI" ? "1884" : "1995"}');
+    expect(source).toContain("ग्रामीण डाक जीवन बीमा");
+    expect(source).toContain("linear-gradient(135deg, #14532D 0%, #065F46 60%, #022C22 100%)");
+    expect(source).toContain("Rural Postal Life Insurance — government-backed cover for rural India");
+  });
+
+  it("labels every policy card with its type, entry window and SA range", () => {
+    expect(source).toContain("function typeLabel(");
+    expect(source).toContain('"Money Back"');
+    expect(source).toContain("pays as it grows");
+    expect(source).toContain("Entry {scheme.entryMin}");
+    expect(source).toContain("SA {formatInr(scheme.saMin)}");
+  });
+
+  it("compares starting premiums side by side in the compare matrix", () => {
+    expect(source).toContain("Starting monthly premium");
+    expect(source).toContain('unit=" /mo"');
+    expect(source).toContain("r.startingMonthlyPremium !== null");
+    expect(source).toContain("compare the cost before you compare the bonus");
+  });
+
+  it("turns the claim documents list into a tick-off collection checklist", () => {
+    expect(source).toContain("Tick each document as you collect it");
+    expect(source).toContain("aria-pressed={done}");
+    expect(source).toContain("{tickedCount} of {docs.length} ready");
+    expect(source).toContain("claimType={claimType}");
+  });
+
+  it("explains the tax benefits on every policy", () => {
+    expect(source).toContain("Tax benefits on every policy");
+    expect(source).toContain("Section 80C");
+    expect(source).toContain("Section 10(10D)");
+  });
+});

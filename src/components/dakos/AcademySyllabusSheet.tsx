@@ -17,7 +17,9 @@
 
 import { useState } from "react";
 import {
+  AlertTriangle,
   BookOpen,
+  CalendarDays,
   CheckCircle2,
   ChevronDown,
   ClipboardList,
@@ -25,11 +27,15 @@ import {
   FileText,
   GraduationCap,
   Keyboard,
+  Landmark,
   MapPin,
+  Megaphone,
   MousePointerClick,
   Sparkles,
   Target,
   Timer,
+  Trophy,
+  Users,
 } from "lucide-react";
 import {
   CountUp,
@@ -44,6 +50,7 @@ import {
   findBookOfChapter,
   syllabusTopicCount,
   type AcademyBook,
+  type ExamNotification,
   type ExamTrack,
   type SyllabusGroup,
   type SyllabusPaper,
@@ -53,17 +60,33 @@ import {
 /* Group accent colours — one per official source book of the syllabus. */
 const GROUP_COLORS: Record<string, string> = {
   "Post Office Guide Part I": "#e11d48",
+  "Post Office Guide Part II": "#be123c",
   "Postal Manual Volume V": "#8b5cf6",
   "Postal Manual Volume VI · Part III": "#f97316",
   "Postal Manual Volume VII": "#6366f1",
   "General Awareness": "#f59e0b",
   "Basic Arithmetic": "#10b981",
+  /* PA/SA LDCE syllabus groups */
+  "Basic terminologies related to IT & Modernisation project": "#0ea5e9",
+  "Products and Services": "#14b8a6",
+  "Postal Manual Volume VI & updated SB Orders": "#f97316",
+  "Postal Manual Volume VII & Foreign Post Manual": "#6366f1",
+  "General Awareness / Knowledge": "#f59e0b",
+  "Reasoning and Analytical Ability": "#8b5cf6",
+  "Skill test": "#0f766e",
 };
 
 const PAPER_DONUT_COLORS = ["#e11d48", "#f59e0b", "#10b981", "#6366f1"];
 
 function groupColor(group: SyllabusGroup): string {
   return GROUP_COLORS[group.label] ?? "#e11d48";
+}
+
+/** "21-06-2026" → "21 June 2026" for the notification display. */
+function prettyDate(dmy: string): string {
+  const [d, m, y] = dmy.split("-");
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  return `${Number(d)} ${months[Number(m) - 1] ?? m} ${y}`;
 }
 
 export default function AcademySyllabusSheet({
@@ -75,6 +98,8 @@ export default function AcademySyllabusSheet({
 }) {
   const comingSoon = examTrack.status === "coming-soon";
   const papers = examTrack.papers;
+  const notification = examTrack.notification ?? null;
+  const isPaSa = examTrack.id === "pa-sa";
 
   const totalMarks = papers.reduce((sum, p) => sum + p.marksNumeric, 0);
   const totalMinutes = papers.reduce((sum, p) => sum + p.minutesNumeric, 0);
@@ -106,7 +131,7 @@ export default function AcademySyllabusSheet({
             <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
             <p className="mt-3 text-sm leading-6 text-slate-100/85">
               {comingSoon
-                ? "The planned PA/SA paper pattern — researched and real. The study materials for this track have not been added yet; nothing from another exam's shelf is shown inside it."
+                ? "The official PA/SA syllabus from the 2026 LDCE notification — every paper, part, topic group and single topic copied word-for-word, with the exam schedule, eligibility and vacancies. The study materials for this track have not been added yet; nothing from another exam's shelf is shown inside it."
                 : "The complete official pattern with every paper, part, topic group and single topic — copied word-for-word from the syllabus, then made visual. Tap any group to expand it; topics that have a lesson open it directly."}
             </p>
           </div>
@@ -120,90 +145,123 @@ export default function AcademySyllabusSheet({
         </div>
       </div>
 
+      {/* ── The official notification strip — exam date, apply-by, centres ── */}
+      {notification && (
+        <div className="overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 p-5 text-white shadow-lg sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] backdrop-blur-sm">
+                  <Megaphone className="h-3 w-3" aria-hidden /> Official notification
+                </span>
+                <span className="text-[10px] font-bold text-white/75">{notification.refNo} · dated {notification.dated}</span>
+              </div>
+              <p className="mt-2 text-lg font-black leading-tight">
+                Exam: {notification.examDay}, {prettyDate(notification.examDate)} — {notification.examTime} sharp
+              </p>
+              <p className="mt-1 text-[11px] leading-4 text-white/75">
+                Apply through your Divisional Office by {prettyDate(notification.applyBy)} · Centres: {notification.centres}
+              </p>
+            </div>
+            <div className="grid shrink-0 grid-cols-2 gap-2 sm:w-64">
+              <div className="rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-sm">
+                <p className="text-[9px] font-black uppercase tracking-[0.12em] text-white/70">Vacancies</p>
+                <p className="mt-0.5 text-xl font-black tabular-nums">
+                  <CountUp value={notification.vacancies.reduce((sum, v) => sum + v.total, 0)} />
+                </p>
+                <p className="text-[8px] font-bold text-white/60">tentative posts</p>
+              </div>
+              <div className="rounded-xl border border-white/20 bg-white/10 p-2.5 backdrop-blur-sm">
+                <p className="text-[9px] font-black uppercase tracking-[0.12em] text-white/70">Papers</p>
+                <p className="mt-0.5 text-xl font-black">1 + DEST</p>
+                <p className="text-[8px] font-bold text-white/60">no language paper</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {comingSoon && (
         <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
           <ClipboardList className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <p className="leading-6">
-            <span className="font-black">Study materials not added yet.</span> The pattern below is real and researched, but
-            the PA/SA chapter series, PYQ sets and typing-test guidance have not been written. This track shows no chapters
-            and borrows nothing from the MTS · Postman · Mail Guard shelf — study that complete track from the exam picker
-            until the PA/SA series lands.
+            <span className="font-black">Study materials not added yet.</span> The pattern and syllabus below are real and
+            official — copied from the 2026 LDCE notification — but the PA/SA chapter series, PYQ sets and typing-test
+            guidance have not been written. This track shows no chapters and borrows nothing from the MTS · Postman · Mail
+            Guard shelf — study that complete track from the exam picker until the PA/SA series lands.
           </p>
         </div>
       )}
 
       {/* ── The exam at a glance — infographic strip ─────────────────────── */}
-      {!comingSoon && (
-        <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <StatTile icon={<Target className="h-5 w-5" aria-hidden />} value={totalMarks} suffix=" marks" label="Total marks" from="#e11d48" to="#f59e0b" />
-            <StatTile icon={<Timer className="h-5 w-5" aria-hidden />} value={totalMinutes} suffix=" min" label="Total exam time" from="#6366f1" to="#8b5cf6" />
-            <StatTile icon={<GraduationCap className="h-5 w-5" aria-hidden />} value={totalQuestions} suffix=" MCQs" label="Papers I + II questions" from="#0ea5e9" to="#10b981" />
-            <StatTile icon={<FileText className="h-5 w-5" aria-hidden />} value={totalTopics} suffix=" topics" label="Syllabus topics listed" from="#f59e0b" to="#eab308" />
+      <>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <StatTile icon={<Target className="h-5 w-5" aria-hidden />} value={totalMarks} suffix=" marks" label="Total marks" from="#e11d48" to="#f59e0b" />
+          <StatTile icon={<Timer className="h-5 w-5" aria-hidden />} value={totalMinutes} suffix=" min" label="Total exam time" from="#6366f1" to="#8b5cf6" />
+          <StatTile icon={<GraduationCap className="h-5 w-5" aria-hidden />} value={totalQuestions} suffix=" MCQs" label={isPaSa ? "Paper I questions" : "Papers I + II questions"} from="#0ea5e9" to="#10b981" />
+          <StatTile icon={<FileText className="h-5 w-5" aria-hidden />} value={totalTopics} suffix=" topics" label="Syllabus topics listed" from="#f59e0b" to="#eab308" />
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          {/* Marks split — donut */}
+          <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+            <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
+              <Target className="h-4 w-4 text-rose-500" aria-hidden /> Marks — paper by paper
+            </h2>
+            <div className="mt-4">
+              <DonutChart
+                segments={papers.map((paper, i) => ({
+                  label: paper.code.replace("_", " "),
+                  value: paper.marksNumeric,
+                  color: PAPER_DONUT_COLORS[i % PAPER_DONUT_COLORS.length],
+                }))}
+                centerValue={String(totalMarks)}
+                centerLabel="total marks"
+              />
+            </div>
+            <p className="mt-4 text-xs leading-5 text-muted-foreground">
+              {isPaSa
+                ? `Paper I carries the 100 competitive marks — the merit list is made from Paper I alone. The DEST is qualifying: its ${papers[1]?.marksNumeric ?? 25} marks must be passed but are never added to the merit.`
+                : `MTS writes Paper I and Paper III (${papers[0]?.marksNumeric ?? 0} + ${papers[2]?.marksNumeric ?? 0} marks). Postman and Mail Guard write all ${papers.length} papers (${totalMarks} marks) — Paper II and Paper IV are only for them.`}
+            </p>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-2">
-            {/* Marks split — donut */}
-            <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
-              <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
-                <Target className="h-4 w-4 text-rose-500" aria-hidden /> Marks — paper by paper
-              </h2>
-              <div className="mt-4">
-                <DonutChart
-                  segments={papers.map((paper, i) => ({
-                    label: paper.code.replace("_", " "),
-                    value: paper.marksNumeric,
-                    color: PAPER_DONUT_COLORS[i % PAPER_DONUT_COLORS.length],
-                  }))}
-                  centerValue={String(totalMarks)}
-                  centerLabel="total marks"
-                />
-              </div>
-              <p className="mt-4 text-xs leading-5 text-muted-foreground">
-                MTS writes Paper I and Paper III ({papers[0]?.marksNumeric ?? 0} + {papers[2]?.marksNumeric ?? 0} marks).
-                Postman and Mail Guard write all {papers.length} papers ({totalMarks} marks) — Paper II and Paper IV are
-                only for them.
-              </p>
+          {/* Exam-day journey — process flow */}
+          <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+            <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
+              <MapPin className="h-4 w-4 text-violet-500" aria-hidden /> Your exam day — paper by paper
+            </h2>
+            <div className="mt-4">
+              <ProcessFlow
+                steps={papers.map((paper) => ({
+                  title: `${paper.code.replace("_", " ")} — ${paper.minutesNumeric} min`,
+                  note: `${paper.marksNumeric} marks${paper.questionsNumeric ? ` · ${paper.questionsNumeric} questions` : ""}`,
+                }))}
+                accent="#6366f1"
+              />
             </div>
-
-            {/* Exam-day journey — process flow */}
-            <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
-              <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
-                <MapPin className="h-4 w-4 text-violet-500" aria-hidden /> Your exam day — paper by paper
-              </h2>
-              <div className="mt-4">
-                <ProcessFlow
-                  steps={papers.map((paper) => ({
-                    title: `${paper.code.replace("_", " ")} — ${paper.minutesNumeric} min`,
-                    note: `${paper.marksNumeric} marks${paper.questionsNumeric ? ` · ${paper.questionsNumeric} questions` : ""}`,
-                  }))}
-                  accent="#6366f1"
-                />
-              </div>
-              <p className="mt-4 text-xs leading-5 text-muted-foreground">
-                One after the other: {papers.map((p) => `${p.minutesNumeric} min`).join(" + ")} = {totalMinutes} minutes of
-                examination in a single day, and every paper is qualifying in its own right.
-              </p>
-            </div>
+            <p className="mt-4 text-xs leading-5 text-muted-foreground">
+              {isPaSa
+                ? "Paper I is written on exam day — Sunday, 21 June 2026, starting exactly at 10:00 AM. The DEST is conducted later, separately, for the shortlisted candidates — three times the vacancies."
+                : `One after the other: ${papers.map((p) => `${p.minutesNumeric} min`).join(" + ")} = ${totalMinutes} minutes of examination in a single day, and every paper is qualifying in its own right.`}
+            </p>
           </div>
-        </>
-      )}
+        </div>
+      </>
 
       {/* ── Paper cards — the full official topic list, expandable ───────── */}
       <div className="flex items-center justify-between px-1">
         <h2 className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
           Papers &amp; topics — expandable
         </h2>
-        {!comingSoon && (
-          <button
-            type="button"
-            onClick={() => setAllGroups(!allOpen)}
-            className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider transition hover:bg-muted"
-          >
-            <MousePointerClick className="h-3 w-3" aria-hidden />
-            {allOpen ? "Collapse all groups" : "Expand all groups"}
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => setAllGroups(!allOpen)}
+          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider transition hover:bg-muted"
+        >
+          <MousePointerClick className="h-3 w-3" aria-hidden />
+          {allOpen ? "Collapse all groups" : "Expand all groups"}
+        </button>
       </div>
 
       <div className="grid gap-4">
@@ -220,6 +278,9 @@ export default function AcademySyllabusSheet({
         ))}
       </div>
 
+      {/* ── The notification in full — schedule, eligibility, vacancies ──── */}
+      {notification && <NotificationDetails notification={notification} />}
+
       {/* ── Completeness footer — the honest source line ────────────────── */}
       <div className="rounded-[1.75rem] border border-emerald-500/25 bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-transparent p-5 text-sm leading-6 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-transparent sm:p-6">
         <div className="flex items-center gap-2.5">
@@ -230,12 +291,13 @@ export default function AcademySyllabusSheet({
         </div>
         <p className="mt-3 text-muted-foreground">
           {comingSoon
-            ? "The pattern above lists the official PA/SA paper structure with its three parts and question split."
+            ? "Every topic above is copied word-for-word from the official PA/SA LDCE 2026 notification and its enclosed Directorate pattern — the paper structure, parts, question counts, per-topic question spread, marks, duration and the DEST parameters. Topics honestly say when no lesson exists instead of pretending otherwise."
             : "Every topic above is copied word-for-word from the official syllabus of this recruitment — the paper structure, parts, question counts, per-topic question spread, marks, duration and the North-East and skill-test exceptions. Topics that a manual lesson teaches carry an Open lesson button; general awareness, arithmetic, the language test and the skill test honestly say so instead of pretending to have lessons."}
         </p>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">
-          Official sources: the recruitment syllabus pages (utilities.cept.gov.in) · Post Office Guide Part I · Postal Manual
-          Volume V · Volume VI Part III · Volume VII · the India Post website for Products and Services.
+          {notification
+            ? `Official sources: ${notification.sources.join(" · ")}.`
+            : "Official sources: the recruitment syllabus pages (utilities.cept.gov.in) · Post Office Guide Part I · Postal Manual Volume V · Volume VI Part III · Volume VII · the India Post website for Products and Services."}
         </p>
       </div>
     </div>
@@ -259,7 +321,6 @@ function PaperCard({
   onToggleGroup: (key: string) => void;
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
 }) {
-  const isSkillTest = paper.code === "PAPER_IV";
   const topicCount = paper.groups.reduce((sum, g) => sum + g.items.length, 0);
   const lessonCount = paper.groups.reduce(
     (sum, g) => sum + g.items.filter((item) => (item.chapterIds?.length ?? 0) > 0).length,
@@ -341,8 +402,10 @@ function PaperCard({
           </div>
         )}
 
-        {/* Skill test special (Paper IV) */}
-        {isSkillTest && <KeyDepressionMeter />}
+        {/* Skill test special — the key-depression band meter */}
+        {paper.skillTest && (
+          <KeyDepressionMeter target={paper.skillTest.target} low={paper.skillTest.low} high={paper.skillTest.high} />
+        )}
 
         {/* Topic groups — expandable */}
         <div className="space-y-2.5">
@@ -489,16 +552,14 @@ function TopicRow({
   );
 }
 
-/* ── Paper IV — the 600 key-depression band meter ───────────────────────── */
+/* ── The key-depression band meter (600 for MTS/PM/MG, 1000 for PA/SA) ─── */
 
-function KeyDepressionMeter() {
-  const target = 600;
-  const low = 570;
-  const high = 630;
-  // Band meter: the passing zone is 570-630 on a 0-700 scale.
-  const bandLeft = (low / 700) * 100;
-  const bandWidth = ((high - low) / 700) * 100;
-  const targetLeft = (target / 700) * 100;
+function KeyDepressionMeter({ target = 600, low = 570, high = 630 }: { target?: number; low?: number; high?: number }) {
+  // Band meter: the passing zone on a comfortably larger scale.
+  const scale = Math.ceil((high * 1.15) / 100) * 100;
+  const bandLeft = (low / scale) * 100;
+  const bandWidth = ((high - low) / scale) * 100;
+  const targetLeft = (target / scale) * 100;
   return (
     <div className="rounded-2xl border bg-background/60 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -524,9 +585,9 @@ function KeyDepressionMeter() {
             />
           </div>
           <div className="mt-2 flex justify-between text-[10px] font-black text-muted-foreground">
-            <span>570 low</span>
-            <span className="text-indigo-600 dark:text-indigo-300">600 target</span>
-            <span>630 high</span>
+            <span>{low} low</span>
+            <span className="text-indigo-600 dark:text-indigo-300">{target} target</span>
+            <span>{high} high</span>
           </div>
         </div>
         <div className="shrink-0 text-right">
@@ -537,10 +598,198 @@ function KeyDepressionMeter() {
         </div>
       </div>
       <p className="mt-3 text-xs leading-5 text-muted-foreground">
-        You type on a computer for 15 minutes. The pass zone is 600 key depressions plus or minus 5 percent — at least 570
-        and not more than 630. Slower or faster than the zone both lose marks: aim at the target, not past it.
+        You type on a computer for 15 minutes. The pass zone is {target} key depressions plus or minus 5 percent — at least
+        {" "}{low} and not more than {high}. Slower or faster than the zone both lose marks: aim at the target, not past it.
       </p>
     </div>
+  );
+}
+
+/* ── The official notification in full — schedule, eligibility, vacancies ── */
+
+function NotificationDetails({ notification }: { notification: ExamNotification }) {
+  const totalVacancies = notification.vacancies.reduce((sum, v) => sum + v.total, 0);
+  const totalPwbd = notification.vacancies.reduce((sum, v) => sum + v.pwbdTotal, 0);
+  const totals = notification.vacancies.reduce(
+    (acc, v) => ({ ur: acc.ur + v.ur, sc: acc.sc + v.sc, st: acc.st + v.st }),
+    { ur: 0, sc: 0, st: 0 },
+  );
+
+  return (
+    <section className="space-y-4">
+      <div className="flex items-center gap-2.5 px-1">
+        <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-md">
+          <Megaphone className="h-4 w-4" aria-hidden />
+        </span>
+        <div>
+          <h2 className="text-sm font-black uppercase tracking-[0.1em]">The official notification — in full</h2>
+          <p className="text-[10px] font-semibold text-muted-foreground">
+            {notification.refNo} · dated {notification.dated} · {notification.authority}
+          </p>
+        </div>
+      </div>
+
+      {/* Exam name + centres */}
+      <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+        <p className="text-sm font-bold leading-6">{notification.examName}</p>
+        <div className="mt-3 flex flex-wrap gap-2 text-[10px] font-bold">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-emerald-800 dark:text-emerald-300">
+            <CalendarDays className="h-3 w-3" aria-hidden /> Exam: {notification.examDay}, {prettyDate(notification.examDate)} — {notification.examTime}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 px-2.5 py-1 text-rose-800 dark:text-rose-300">
+            <CalendarDays className="h-3 w-3" aria-hidden /> Apply by {prettyDate(notification.applyBy)}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2.5 py-1 text-sky-800 dark:text-sky-300">
+            <MapPin className="h-3 w-3" aria-hidden /> Centres: {notification.centres}
+          </span>
+        </div>
+      </div>
+
+      {/* Paper II removed — the change candidates must not miss */}
+      <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+        <div>
+          <p className="font-black">No language paper in 2026 — Paper II removed</p>
+          <p className="mt-1 leading-6">{notification.paper2Removed}</p>
+        </div>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        {/* Schedule */}
+        <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+          <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
+            <CalendarDays className="h-4 w-4 text-emerald-600" aria-hidden /> Schedule — every date
+          </h3>
+          <ol className="mt-4 space-y-2">
+            {notification.schedule.map((row, i) => (
+              <li key={row.activity} className="flex items-start gap-2.5 rounded-xl border bg-background/60 p-3">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-600/10 text-[10px] font-black text-emerald-700 dark:text-emerald-300">
+                  {i + 1}
+                </span>
+                <p className="min-w-0 flex-1 text-xs font-semibold leading-5">{row.activity}</p>
+                <span className="shrink-0 rounded-lg bg-emerald-500/10 px-2 py-1 text-[10px] font-black text-emerald-800 tabular-nums dark:text-emerald-300">
+                  {row.date}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Eligibility */}
+        <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+          <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
+            <Landmark className="h-4 w-4 text-indigo-600" aria-hidden /> Who can appear
+          </h3>
+          {notification.eligibility.map((category) => (
+            <div key={category.heading} className="mt-3 rounded-2xl border bg-background/60 p-3.5">
+              <p className="text-xs font-black uppercase tracking-[0.08em] text-indigo-700 dark:text-indigo-300">{category.heading}</p>
+              <ul className="mt-2 space-y-1.5">
+                {category.rules.map((rule) => (
+                  <li key={rule} className="flex items-start gap-2 text-xs leading-5">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden />
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <ul className="mt-3 space-y-1.5">
+            {notification.eligibilityNotes.map((note) => (
+              <li key={note} className="flex items-start gap-2 text-[11px] leading-4 text-muted-foreground">
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-muted-foreground/60" aria-hidden />
+                <span>{note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Vacancies */}
+      <div className="overflow-hidden rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+        <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
+          <Users className="h-4 w-4 text-rose-600" aria-hidden /> Vacancies — vacancy year 2026
+        </h3>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[520px] text-xs">
+            <thead>
+              <tr className="border-b border-border bg-muted/40 text-left">
+                <th className="p-2.5 font-black">Cadre</th>
+                <th className="p-2.5 text-center font-black">UR</th>
+                <th className="p-2.5 text-center font-black">SC</th>
+                <th className="p-2.5 text-center font-black">ST</th>
+                <th className="p-2.5 text-center font-black">Total</th>
+                <th className="p-2.5 text-center font-black">PwBD</th>
+              </tr>
+            </thead>
+            <tbody>
+              {notification.vacancies.map((v) => (
+                <tr key={v.cadre} className="border-b border-border/40">
+                  <td className="p-2.5 font-bold">{v.cadre}</td>
+                  <td className="p-2.5 text-center tabular-nums">{v.ur}</td>
+                  <td className="p-2.5 text-center tabular-nums">{v.sc}</td>
+                  <td className="p-2.5 text-center tabular-nums">{v.st}</td>
+                  <td className="p-2.5 text-center font-black tabular-nums">{v.total}</td>
+                  <td className="p-2.5 text-center">
+                    <span className="font-black tabular-nums">{v.pwbdTotal}</span>
+                    <span className="block text-[9px] font-semibold leading-3 text-muted-foreground">{v.pwbdDetail}</span>
+                  </td>
+                </tr>
+              ))}
+              <tr className="bg-muted/30">
+                <td className="p-2.5 font-black">All cadres together</td>
+                <td className="p-2.5 text-center font-black tabular-nums">{totals.ur}</td>
+                <td className="p-2.5 text-center font-black tabular-nums">{totals.sc}</td>
+                <td className="p-2.5 text-center font-black tabular-nums">{totals.st}</td>
+                <td className="p-2.5 text-center font-black tabular-nums">{totalVacancies}</td>
+                <td className="p-2.5 text-center font-black tabular-nums">{totalPwbd}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-[11px] leading-4 text-muted-foreground">{notification.vacanciesNote}</p>
+      </div>
+
+      {/* Qualifying marks + selection rules */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+          <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
+            <Trophy className="h-4 w-4 text-amber-600" aria-hidden /> Qualifying marks
+          </h3>
+          <p className="mt-2 text-[10px] font-black uppercase tracking-[0.12em] text-muted-foreground">Paper I</p>
+          <ul className="mt-1.5 space-y-1">
+            {notification.qualifyingPaper1.map((row) => (
+              <li key={row.category} className="flex items-center justify-between gap-2 rounded-lg border bg-background/60 px-3 py-1.5 text-xs">
+                <span className="font-semibold">{row.category}</span>
+                <span className="font-black text-emerald-700 dark:text-emerald-300">{row.marks}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[10px] font-black uppercase tracking-[0.12em] text-muted-foreground">DEST (skill test)</p>
+          <ul className="mt-1.5 space-y-1">
+            {notification.qualifyingDest.map((row) => (
+              <li key={row.category} className="flex items-center justify-between gap-2 rounded-lg border bg-background/60 px-3 py-1.5 text-xs">
+                <span className="font-semibold">{row.category}</span>
+                <span className="font-black text-emerald-700 dark:text-emerald-300">{row.marks}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
+          <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
+            <Trophy className="h-4 w-4 text-indigo-600" aria-hidden /> How selection works
+          </h3>
+          <ul className="mt-4 space-y-2">
+            {notification.selectionNotes.map((note) => (
+              <li key={note} className="flex items-start gap-2.5 rounded-xl border bg-background/60 p-3 text-xs font-semibold leading-5">
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" aria-hidden />
+                <span>{note}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
 
