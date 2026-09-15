@@ -1,17 +1,22 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const citizen = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta.url), "utf8");
+const ippb = readFileSync(new URL("./business/IppbDesk.tsx", import.meta.url), "utf8");
 const guide = readFileSync(new URL("./HealthCoverGuide.tsx", import.meta.url), "utf8");
 
+const bookingDesk = readFileSync(new URL("./business/BookingsDesk.tsx", import.meta.url), "utf8");
+
+const business = readFileSync(new URL("./BusinessWorkspace.tsx", import.meta.url), "utf8");
+
 describe("Health Cover at the Postal Counter — IPPB-resource infographic", () => {
-  it("mounts the guide as a citizen feature tile routed to HealthCoverGuide", () => {
-    expect(citizen).toContain("Health Cover");
-    expect(citizen).toContain('feature === "health"');
-    expect(citizen).toContain("<HealthCoverGuide />");
-    // The small-card grid survives with the new tile in it.
-    expect(citizen).toContain("grid grid-cols-3 gap-1.5");
-    expect(citizen).toContain('{feature === "find" && <PostOfficeLookup />}');
+  it("mounts the guide inside the IPPB file in Business — all health content lives there", () => {
+    expect(business).toContain('import IppbDesk from "./business/IppbDesk"');
+    expect(business).toContain('{ id: "ippb", label: "IPPB Health Cover"');
+    expect(business).toContain('{feature === "ippb" && <IppbDesk onBack={() => setFeature("home")} />}');
+    expect(ippb).toContain("<HealthCoverGuide />");
+    expect(ippb).toContain("India Post Payments Bank");
+    // Health content stays out of the booking desk — each file keeps its purpose.
+    expect(bookingDesk).not.toContain("HealthCoverGuide");
   });
 
   it("arranges the schemes as expandable rows — no card grid, each explains itself", () => {

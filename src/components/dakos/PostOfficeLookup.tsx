@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
 /* Find Post Office — live PIN/name lookup with an OSM map, kept as its
- * own module so both the Citizen desk and the Booking Rate Finder can
+ * own module so the Pincode Finder page and the Booking Rate Finder can
  * mount it without circular imports. Results come from a postal-code
  * lookup provider; official verification stays one tap away. */
 

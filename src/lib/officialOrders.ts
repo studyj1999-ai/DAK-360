@@ -167,13 +167,19 @@ export function recentOrdersForBell(orders: OfficialOrder[], limit = 5, now: Dat
     .slice(0, limit);
 }
 
+/** Stable bell/store id for an official order — shared by the bell, the
+ * Notifications page and the persisted read/dismiss state. */
+export function orderNotificationId(order: Pick<OfficialOrder, "id" | "slug">): string {
+  return `n-order-${order.slug || order.id}`;
+}
+
 /** Map an official order to a bell notification with a stable id. */
 export function orderToNotification(order: OfficialOrder, now: Date = new Date()): Notification {
   const ageDays = Math.floor((now.getTime() - new Date(`${order.dateIso}T00:00:00Z`).getTime()) / 86_400_000);
   const freshness = ageDays <= 45 ? "New on the official site" : "Official document";
   const detail = [order.size, order.version].filter(Boolean).join(" · ");
   return {
-    id: `n-order-${order.slug || order.id}`,
+    id: orderNotificationId(order),
     title: order.title,
     body: `${freshness} — ${detail ? `${detail} — ` : ""}tap to open the official PDF on indiapost.gov.in.`,
     category: "department_order",
@@ -183,4 +189,25 @@ export function orderToNotification(order: OfficialOrder, now: Date = new Date()
     source: "indiapost.gov.in — Orders & Notices",
     url: order.pdfUrl,
   };
+}
+
+/** Human relative time for the notification surfaces — "Just now", "2h
+ * ago", "3 days ago". Lives here so the bell and the Notifications page
+ * share one date language; the official feed is the only feed left. */
+export function relativeTimeLabel(publishedAt: string, now: Date = new Date()): string {
+  const published = new Date(publishedAt);
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const publishedTime = published.getTime();
+  const publishedStart = new Date(published.getFullYear(), published.getMonth(), published.getDate()).getTime();
+  const dayDiff = Math.round((todayStart - publishedStart) / 86_400_000);
+  if (dayDiff <= 0) {
+    const hours = Math.floor((now.getTime() - publishedTime) / 3_600_000);
+    if (hours <= 0) return "Just now";
+    if (hours < 24) return `${hours}h ago`;
+    return "Today";
+  }
+  if (dayDiff === 1) return "Yesterday";
+  if (dayDiff < 7) return `${dayDiff} days ago`;
+  if (dayDiff < 30) return `${Math.floor(dayDiff / 7)} week${dayDiff < 14 ? "" : "s"} ago`;
+  return published.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }

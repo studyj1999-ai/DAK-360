@@ -87,8 +87,9 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-sm leading-relaxed text-muted-foreground">
               The official India Post manuals — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and
               VII, and the POSB scheme rules — turned into complete lessons, arranged <strong className="text-foreground">exam by
-              exam, paper by paper</strong>. Around the Academy: postal tools for business, citizens and calculators,
-              plus the DAK AI assistant. Everything opens instantly and your progress stays on your device.
+              exam, paper by paper</strong>. Around the Academy: postal tools for business, pincode and barcode
+              finders, official notifications and calculators, plus the DAK AI assistant. Everything opens instantly
+              and your progress stays on your device.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {[

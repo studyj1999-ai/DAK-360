@@ -4,10 +4,13 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   Bot,
+  Bell,
   Calculator,
   GraduationCap,
-  Globe,
+  HeartPulse,
   Mail,
+  MapPin,
+  ScanBarcode,
   Search,
   Settings,
   ShieldCheck,
@@ -23,13 +26,16 @@ export type BusinessFeatureId =
   | "advisory"
   | "savings"
   | "insurance"
-  | "articles";
+  | "bookings"
+  | "ippb";
 
 type SectionId =
   | "dashboard"
   | "academy"
   | "business"
-  | "citizen"
+  | "pincode"
+  | "barcode"
+  | "notifications"
   | "calculators"
   | "assistant"
   | "settings"
@@ -41,9 +47,11 @@ interface Props {
   onOpenBusinessFeature?: (feature: BusinessFeatureId) => void;
 }
 
-/* The four Business counter tools — small cards right on the home screen,
+/* The five Business counter tools — small cards right on the home screen,
  * one tap from the front door, no sidebar hunting. Claims and current
- * rates live inside Savings & Claims; PLI/RPLI claims inside Insurance. */
+ * rates live inside Savings & Claims; PLI/RPLI claims inside Insurance;
+ * article, bookings and customs inside the Article & Bookings desk;
+ * health content inside IPPB. */
 const BUSINESS_FEATURES: Array<{
   id: BusinessFeatureId;
   label: string;
@@ -77,12 +85,20 @@ const BUSINESS_FEATURES: Array<{
     tint: "border-emerald-200/70",
   },
   {
-    id: "articles",
-    label: "Articles & Booking",
-    desc: "Mail, parcel & Speed Post rates",
+    id: "bookings",
+    label: "Article & Bookings",
+    desc: "Rates, send rules & customs",
     icon: Send,
     gradient: "from-sky-500 to-indigo-500",
     tint: "border-sky-200/70",
+  },
+  {
+    id: "ippb",
+    label: "IPPB Health Cover",
+    desc: "Health plans at the counter",
+    icon: HeartPulse,
+    gradient: "from-rose-500 to-emerald-500",
+    tint: "border-emerald-200/70",
   },
 ];
 
@@ -101,11 +117,25 @@ const WORKSPACES: Array<{
     gradient: "from-orange-400 to-amber-500",
   },
   {
-    id: "citizen",
-    label: "Citizen",
-    desc: "Scan, rates, rules & guides",
-    icon: Globe,
-    gradient: "from-green-500 to-emerald-600",
+    id: "pincode",
+    label: "Pincode Finder",
+    desc: "Find any post office",
+    icon: MapPin,
+    gradient: "from-pink-500 to-rose-500",
+  },
+  {
+    id: "barcode",
+    label: "Barcode Finder",
+    desc: "Scan or type an article no.",
+    icon: ScanBarcode,
+    gradient: "from-sky-500 to-blue-600",
+  },
+  {
+    id: "notifications",
+    label: "Notifications",
+    desc: "Official India Post notices",
+    icon: Bell,
+    gradient: "from-red-500 to-rose-600",
   },
   {
     id: "calculators",
@@ -217,7 +247,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature 
             </button>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {BUSINESS_FEATURES.map((f, i) => {
               const Icon = f.icon;
               return (
@@ -258,9 +288,9 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature 
             className="mb-2.5"
           >
             <h2 className="text-sm font-bold">More workspaces</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">Study, public services, tools and answers.</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">Study, finders, official alerts, tools and answers.</p>
           </motion.div>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
             {WORKSPACES.map((w, i) => {
               const Icon = w.icon;
               return (

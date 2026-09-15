@@ -509,7 +509,7 @@ function KnowledgeUploadPanel() {
 
   const categories = [
     "postal-guides", "manuals", "circulars", "rules", "examinations",
-    "operations", "business", "citizen-services", "analytics", "knowledge-graph",
+    "operations", "business", "finder-tools", "analytics", "knowledge-graph",
   ];
 
   const loadDocs = useCallback(async () => {

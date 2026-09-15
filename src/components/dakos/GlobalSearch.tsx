@@ -166,8 +166,8 @@ export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyD
           type: "faq",
           title: f.q,
           description: f.a,
-          source: "FAQ · Citizen Mode",
-          action: () => { onNavigate("citizen"); onClose(); },
+          source: "FAQ · Ask DAK AI",
+          action: () => { onNavigate("assistant"); onClose(); },
         });
       }
     });

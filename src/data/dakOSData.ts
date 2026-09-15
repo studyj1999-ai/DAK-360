@@ -656,10 +656,10 @@ export interface Notification {
 }
 
 /**
- * The bell's notification feed is now built live by
- * src/lib/liveNotifications.ts — relative-dated alerts, a daily study
- * digest and the current interest rates generated from verified data.
- * Only the Notification type remains here (it is the app-wide shape).
+ * The bell's notification feed is the official Orders & Notices feed
+ * from indiapost.gov.in (src/lib/officialOrders.ts) and nothing else —
+ * no app-generated alerts. Only the Notification type remains here
+ * (it is the app-wide shape).
  */
 
 

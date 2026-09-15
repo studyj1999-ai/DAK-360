@@ -3,9 +3,11 @@ import {
   INDIA_POST_ORDERS_URL,
   INDIA_POST_ORIGIN,
   ddmmyyyyToIso,
+  orderNotificationId,
   orderToNotification,
   parseIndiaPostOrders,
   recentOrdersForBell,
+  relativeTimeLabel,
 } from "./officialOrders";
 
 /**
@@ -136,5 +138,25 @@ describe("officialOrders — the indiapost.gov.in orders feed", () => {
 
   it("points the feed at the official first-party page", () => {
     expect(INDIA_POST_ORDERS_URL).toBe("https://www.indiapost.gov.in/documents/ordersandnotices");
+  });
+
+  it("derives one stable notification id per order — bell and page share it", () => {
+    const orders = parseIndiaPostOrders(escapedPayloadHtml);
+    expect(orderNotificationId(orders[0])).toBe("n-order-sb-orders-2026-20260908");
+    expect(orderNotificationId(orders[0])).toBe(orderToNotification(orders[0]).id);
+    // No slug — falls back to the document id.
+    expect(orderNotificationId({ id: "uuid-1", slug: "" })).toBe("n-order-uuid-1");
+  });
+});
+
+describe("relativeTimeLabel — one date language for the official feed", () => {
+  it("labels dates in human relative time", () => {
+    const now = new Date("2026-09-12T12:00:00");
+    expect(relativeTimeLabel("2026-09-12T11:30:00", now)).toBe("Just now");
+    expect(relativeTimeLabel("2026-09-12T09:00:00", now)).toBe("3h ago");
+    expect(relativeTimeLabel("2026-09-11", now)).toBe("Yesterday");
+    expect(relativeTimeLabel("2026-09-08", now)).toBe("4 days ago");
+    expect(relativeTimeLabel("2026-08-30", now)).toContain("week");
+    expect(relativeTimeLabel("2026-05-11", now)).toMatch(/May|Jun/);
   });
 });

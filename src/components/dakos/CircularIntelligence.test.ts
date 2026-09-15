@@ -50,18 +50,20 @@ describe("CircularIntelligence — the official orders feed goes live", () => {
   });
 });
 
-describe("the notification bell — official orders join the live feed", () => {
-  it("merges the official order notifications into the bell feed, newest first", () => {
+describe("the notification bell — official India Post orders only", () => {
+  it("builds the bell from the official order feed and nothing else", () => {
     expect(pageSource).toContain("useOfficialOrders()");
     expect(pageSource).toContain("recentOrdersForBell");
     expect(pageSource).toContain("orderToNotification");
     expect(pageSource).toContain("bellNotifications");
-    expect(pageSource).toContain("[...liveNotifications, ...officialOrderItems]");
+    // The app-generated live feed is gone for good — official orders only.
+    expect(pageSource).not.toContain("buildLiveNotificationFeed");
+    expect(pageSource).not.toContain("liveNotifications");
   });
 
-  it("opens the official PDF in a new tab for order items, circulars for the rest", () => {
+  it("opens the official PDF in a new tab for order items, the notifications page for the rest", () => {
     expect(pageSource).toContain('window.open(n.url, "_blank", "noopener,noreferrer")');
-    expect(pageSource).toContain('navigateTo("circulars")');
+    expect(pageSource).toContain('navigateTo("notifications")');
     // Order items are flagged with an external-link marker.
     expect(pageSource).toContain('n.url && <ExternalLink');
   });

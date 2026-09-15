@@ -104,18 +104,19 @@ describe("Calculator navigation", () => {
   });
 
   it("keeps official external handoffs truthful instead of simulating tracking or circular ingestion", () => {
-    const citizen = readFileSync(new URL("./CitizenWorkspace.tsx", import.meta.url), "utf8");
+    const barcodePage = readFileSync(new URL("./BarcodeFinderPage.tsx", import.meta.url), "utf8");
     const decoder = readFileSync(new URL("./ArticleDecoder.tsx", import.meta.url), "utf8");
     const articleLib = readFileSync(new URL("../../lib/articleNumber.ts", import.meta.url), "utf8");
     const circulars = readFileSync(new URL("./CircularIntelligence.tsx", import.meta.url), "utf8");
 
     // The tracking handoff lives in the shared article-number library — the
-    // Barcode Scan tool imports it and stays honest: decode, never simulate.
+    // Barcode Finder (an independent feature) imports it and stays honest:
+    // decode, never simulate.
     expect(articleLib).toContain("indiapost.gov.in");
     expect(decoder).toContain("TRACK_URL");
     expect(decoder).toContain("it does not track");
     expect(decoder).not.toContain("Cannot connect to India Post.");
-    expect(citizen).not.toContain("Cannot connect to India Post.");
+    expect(barcodePage).not.toContain("Cannot connect to India Post.");
     expect(circulars).toContain("Manual import is not active yet");
     expect(circulars).not.toContain("Click to simulate PDF upload");
     expect(circulars).not.toContain("Circular processed successfully!");

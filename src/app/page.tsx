@@ -8,7 +8,8 @@ import {
   Search,
   GraduationCap,
   Users,
-  Globe,
+  MapPin,
+  ScanBarcode,
   Settings,
   Mail,
   Calculator,
@@ -24,10 +25,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import {
-  buildLiveNotificationFeed,
+  orderToNotification,
+  recentOrdersForBell,
   relativeTimeLabel,
-} from "@/lib/liveNotifications";
-import { orderToNotification, recentOrdersForBell } from "@/lib/officialOrders";
+} from "@/lib/officialOrders";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
 import { type UserRole } from "@/data/dakOSData";
 import {
@@ -48,7 +49,9 @@ import SettingsPage from "@/components/dakos/SettingsPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
 import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
 import BusinessWorkspace, { type Feature as BusinessFeature } from "@/components/dakos/BusinessWorkspace";
-import CitizenWorkspace from "@/components/dakos/CitizenWorkspace";
+import PincodeFinderPage from "@/components/dakos/PincodeFinderPage";
+import BarcodeFinderPage from "@/components/dakos/BarcodeFinderPage";
+import OfficialNotificationsPage from "@/components/dakos/OfficialNotificationsPage";
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
 import DakOSLanding from "@/components/dakos/DakOSLanding";
@@ -57,7 +60,7 @@ export type SectionId =
   | "dashboard" | "assistant" | "exam" | "learning"
   | "circulars" | "calculators" | "calendar"
   | "settings"
-  | "academy" | "business" | "citizen" | "developer"
+  | "academy" | "business" | "pincode" | "barcode" | "notifications" | "developer"
   | "landing";
 
 export interface NavItem {
@@ -74,7 +77,10 @@ export type AcademyDeepLinkTarget = {
 };
 
 // V2 Sidebar — Mode-driven architecture
-// Dashboard → Academy → Business → Citizen → Calculators → DAK AI → Settings
+// Dashboard → Academy → Business → Pincode Finder → Barcode Finder →
+// Notifications → Calculators → DAK AI → Settings
+// Pincode Finder, Barcode Finder and Notifications are independent
+// features in their own right, alongside Business and Academy.
 // All retained modes are visible to every role.
 // Push to GitHub + Developer Console moved under Settings (Admin Login)
 const ALL_ROLES: UserRole[] = ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"];
@@ -82,7 +88,9 @@ const NAV_ITEMS: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ALL_ROLES },
   { id: "academy", label: "Academy", icon: GraduationCap, roles: ALL_ROLES },
   { id: "business", label: "Business", icon: Users, roles: ALL_ROLES },
-  { id: "citizen", label: "Citizen", icon: Globe, roles: ALL_ROLES },
+  { id: "pincode", label: "Pincode Finder", icon: MapPin, roles: ALL_ROLES },
+  { id: "barcode", label: "Barcode Finder", icon: ScanBarcode, roles: ALL_ROLES },
+  { id: "notifications", label: "Notifications", icon: Bell, roles: ALL_ROLES },
   { id: "calculators", label: "Calculators", icon: Calculator, roles: ALL_ROLES },
   { id: "assistant", label: "DAK AI", icon: Bot, roles: ALL_ROLES },
   { id: "settings", label: "Settings", icon: Settings, roles: ALL_ROLES },
@@ -113,34 +121,16 @@ export default function Home() {
   const { toast } = useToast();
   const notifState = useSyncExternalStore(subscribeNotificationState, loadNotificationState, getServerNotificationState);
 
-  // ── Live notification feed ── rebuilt every minute while the app is
-  // open: relative dates stay current, the daily study digest rotates with
-  // the calendar day, and the interest-rate alert follows the verified
-  // rates data. Ids are stable, so read/dismiss state is never lost.
-  const [feedClock, setFeedClock] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = window.setInterval(() => setFeedClock(Date.now()), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const liveNotifications = useMemo(
-    () => buildLiveNotificationFeed(new Date(feedClock)),
-    [feedClock]
-  );
-
   // ── Official Orders & Notices — live from indiapost.gov.in ── the
-  // freshest departmental orders join the bell as unread items with a
-  // direct PDF link; read/dismiss state persists by their stable ids.
+  // bell is the department's own feed and nothing else: no app-update
+  // notices, no upload pings, no generated digests. The freshest
+  // orders arrive as unread items with a direct PDF link; read/dismiss
+  // state persists by their stable ids and is shared with the
+  // independent Notifications page.
   const officialOrders = useOfficialOrders();
-  const officialOrderItems = useMemo(
+  const bellNotifications = useMemo(
     () => recentOrdersForBell(officialOrders.orders).map((o) => orderToNotification(o)),
     [officialOrders.orders]
-  );
-  const bellNotifications = useMemo(
-    () =>
-      [...liveNotifications, ...officialOrderItems].sort(
-        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-      ),
-    [liveNotifications, officialOrderItems]
   );
 
   useEffect(() => {
@@ -179,7 +169,7 @@ export default function Home() {
       toast({ title: "Access restricted", description: `${navItem.label} requires a different role.`, variant: "destructive" });
       return;
     }
-    // Deep-link a specific Business feature from the home screen / citizen handoff.
+    // Deep-link a specific Business feature from the home screen.
     // Plain sidebar navigation (no explicit feature) always lands on the Business feature list.
     if (resolvedSection === "business") setBusinessInitialFeature(businessFeature);
     // Plain Academy navigation always lands on the library shelf — only
@@ -365,15 +355,15 @@ export default function Home() {
               <span className="hidden sm:inline">Search</span>
               <Badge variant="outline" className="ml-1 text-[8px] py-0 hidden sm:inline-flex">⌘K</Badge>
             </Button>
-            {/* Notifications bell — circulars, exam & order alerts. Read/dismiss
-                state is persisted, so the badge is an honest unread count. */}
+            {/* Notifications bell — official India Post orders & notices only.
+                Read/dismiss state is persisted, so the badge is an honest unread count. */}
             <div className="relative">
               <Button
                 variant="ghost"
                 size="icon"
                 className="relative h-8 w-8 z-30"
                 onClick={() => setNotifOpen((v) => !v)}
-                title="Notifications — circulars, exam & order alerts"
+                title="Notifications — official India Post orders & notices"
                 aria-label={`Notifications — ${unreadNotifications.length} unread`}
               >
                 <Bell className="h-4 w-4" />
@@ -412,7 +402,9 @@ export default function Home() {
                 />
               )}
               {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
-              {activeSection === "citizen" && <CitizenWorkspace onNavigate={navigateTo} />}
+              {activeSection === "pincode" && <PincodeFinderPage />}
+              {activeSection === "barcode" && <BarcodeFinderPage />}
+              {activeSection === "notifications" && <OfficialNotificationsPage />}
               {activeSection === "developer" && <DeveloperConsole />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
@@ -506,7 +498,7 @@ export default function Home() {
                     </button>
                   ))}
                 </div>
-                <span className="hidden sm:block text-[9px] text-muted-foreground">Updates every minute · rates live from app data · official orders from indiapost.gov.in</span>
+                <span className="hidden sm:block text-[9px] text-muted-foreground">Fetched live from indiapost.gov.in — official orders &amp; notices only</span>
               </div>
 
               {/* Scrollable notification list */}
@@ -551,7 +543,7 @@ export default function Home() {
                             // Official order — open the PDF on indiapost.gov.in.
                             window.open(n.url, "_blank", "noopener,noreferrer");
                           } else {
-                            navigateTo("circulars");
+                            navigateTo("notifications");
                           }
                         }}
                       >
@@ -610,11 +602,11 @@ export default function Home() {
                 <button
                   onClick={() => {
                     setNotifOpen(false);
-                    navigateTo("circulars");
+                    navigateTo("notifications");
                   }}
                   className="text-[11px] text-primary hover:underline font-medium"
                 >
-                  View all notifications by category →
+                  Open the full official notifications page →
                 </button>
               </div>
             </motion.div>

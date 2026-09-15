@@ -3,20 +3,22 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Users, Sparkles, ShieldCheck, Send, TrendingUp,
+  Users, Sparkles, ShieldCheck, TrendingUp, Send, HeartPulse,
   ChevronRight, ArrowLeft,
 } from "lucide-react";
 import SavingsSchemeIntelligence from "./SavingsSchemeIntelligence";
 import PostalInsuranceIntelligence from "./PostalInsuranceIntelligence";
-import BookingRateFinder from "./BookingRateFinder";
 import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
+import BookingsDesk from "./business/BookingsDesk";
+import IppbDesk from "./business/IppbDesk";
 
 export type Feature =
   | "home"
   | "advisory"
   | "savings"
   | "insurance"
-  | "articles";
+  | "bookings"
+  | "ippb";
 
 interface Props {
   role: string;
@@ -25,13 +27,16 @@ interface Props {
   initialFeature?: Feature;
 }
 
-/* Four counter tools — the minimum useful set. Claims and current rates
- * live inside Savings; PLI/RPLI claims live inside Insurance. */
+/* Five counter tools — the minimum useful set. Claims and current rates
+ * live inside Savings; PLI/RPLI claims live inside Insurance; article,
+ * bookings and customs live inside the Article & Bookings desk; health
+ * content lives inside IPPB. */
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
   { id: "insurance", label: "PLI / RPLI Insurance", desc: "DOB check, premiums, maturity & claims", icon: ShieldCheck, gradient: "from-rose-500 to-orange-500" },
   { id: "savings", label: "Savings & Claims", desc: "9 schemes, current rates, claim procedures", icon: TrendingUp, gradient: "from-teal-500 to-cyan-500" },
   { id: "advisory", label: "Customer Advisor", desc: "DOB + amount → suitable schemes", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
-  { id: "articles", label: "Articles & Booking", desc: "Mail, parcel & Speed Post rates", icon: Send, gradient: "from-sky-500 to-indigo-500" },
+  { id: "bookings", label: "Article & Bookings", desc: "Mail rates, send rules, customs & delivery", icon: Send, gradient: "from-sky-500 to-indigo-500" },
+  { id: "ippb", label: "IPPB Health Cover", desc: "Health plans at the postal counter", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
 ];
 
 export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialFeature }: Props) {
@@ -51,12 +56,12 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
           </div>
           <div>
             <h1 className="text-base font-bold">Business</h1>
-            <p className="text-[11px] text-muted-foreground">Four counter tools — one tap each</p>
+            <p className="text-[11px] text-muted-foreground">Five counter tools — one tap each</p>
           </div>
         </div>
 
         {/* Small cards — compact tiles, everything visible at once */}
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {FEATURES.map((f, i) => {
             const Icon = f.icon;
             return (
@@ -110,7 +115,8 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "savings" && <SavingsSchemeIntelligence onOpenInsurance={() => setFeature("insurance")} />}
           {feature === "insurance" && <PostalInsuranceIntelligence />}
-          {feature === "articles" && <BookingRateFinder />}
+          {feature === "bookings" && <BookingsDesk onBack={() => setFeature("home")} />}
+          {feature === "ippb" && <IppbDesk onBack={() => setFeature("home")} />}
           {feature === "advisory" && <PostalAdvisoryIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
         </motion.div>
       </AnimatePresence>
