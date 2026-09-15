@@ -524,3 +524,58 @@ Stage Summary:
   circulars archive keeps its dated historical record, as an archive should.
 - Next in queue: await the user's mobile review; live notifications remain
   the standing backlog item.
+
+---
+Task ID: 32
+Agent: Super Z (main agent)
+Task: Mobile compactness pass on the big PLI/RPLI lists and cards, and the
+PA/SA video-door fix (it opened the MTS video section).
+
+Work Log:
+- PostalInsuranceIntelligence.tsx — "Who can buy {family}" rebuilt as a
+  compact accordion: heading-only rows (h-7 icon chip, 12px label,
+  chevron), all collapsed by default, single-open state, AnimatePresence
+  note panel; the header got a "{n} groups · tap to open" counter and the
+  old always-visible originNote line was dropped from the panel.
+- "How to buy {family} — six simple steps" — same compact accordion
+  treatment (h-6.5 number badge, tap to expand the step note).
+- Compaction sweep: FAQ band header (h-8 icon, 13px title, tighter rows),
+  view-switcher buttons, and the Official India Post resources footer
+  card — one uniform small-card rhythm across the section.
+- AcademyVideoClasses.tsx — now exam-track aware. The PA/SA track renders
+  a dedicated PaSaVideoRoute: compact hero ("PA · SA — video classes"),
+  10 syllabus groups as small accordion rows, every topic carrying its
+  note and a Watch chip to its YouTube class (25/25), an explicit
+  "nothing from the MTS course" line, and expand/collapse-all. The MTS
+  route is unchanged in content but compacted: smaller hero, unit
+  headers (h-8 badge, 13px label, p-3), thumbnails 96x54, 13px titles,
+  tighter PYQ/demo set rows.
+- AcademyWorkspace.tsx passes examTrack to AcademyVideoClasses.
+- PostalInsuranceRedesign.test.ts — the two "expanded full-sentence
+  format" locks rewritten for the compact accordion (aria-expanded,
+  single-open null state, tap-to-open counters, note keys kept).
+  AcademyVideoClasses.test.ts — wiring lock updated to the examTrack
+  prop + a new "PA/SA gets its own video route" lock (317 tests total).
+- Full suite 317/317 green, tsc clean, eslint clean, production build
+  clean.
+- Runtime verification (fresh production server + agent-browser at
+  390x844 + VLM on 3 screenshots — all PASS): Who can buy shows 9
+  heading-only rows, tap expands the note; How to buy shows 6 collapsed
+  step rows, tap expands; the PA/SA video door opens the PA/SA route
+  (25 topics, correct YouTube search URL on Watch, zero MTS leakage);
+  the MTS video route still renders its course with compact units; zero
+  horizontal overflow and zero page errors anywhere.
+- Committed 5b5086d and pushed to main — Vercel deployed. Live checks on
+  dak-360.vercel.app confirm both the compact eligibility accordion and
+  the PA/SA video route (pasaRoute true, mtsLeak false).
+
+Stage Summary:
+- The oversized lists are gone: Who can buy and How to buy are now
+  heading-first accordions that fit the mobile screen, with the full
+  note one tap away, and the whole insurance section shares one compact
+  card rhythm.
+- The video door is exam-wise: PA/SA opens its own syllabus-mapped video
+  route and never the MTS course; the MTS route keeps its full course in
+  smaller cards.
+- Next in queue: await the user's mobile review; live notifications
+  remain the standing backlog item.
