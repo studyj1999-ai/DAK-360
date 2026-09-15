@@ -290,13 +290,44 @@ export function searchChapters(query: string, limit = 12): ChapterSearchHit[] {
 }
 
 // ============================================================================
-// EXAM PATTERN — static syllabus sheet (MTS / Postman / Mail Guard)
+// EXAM PATTERN — the complete official syllabus sheet (MTS / Postman / Mail Guard)
 // ============================================================================
+//
+// Every topic below is copied WORD-FOR-WORD from the official syllabus pages
+// (utilities.cept.gov.in, pages 13-15 of 22) so nothing is missed, then each
+// topic is given a plain-English scope note, the official source it comes
+// from, and the Academy chapter lesson(s) that teach it. Topic counts,
+// question allocations and marks follow the official extract exactly.
+
+export interface SyllabusTopic {
+  /** The exact official syllabus wording — kept word-for-word, nothing dropped. */
+  label: string;
+  /** Plain-English scope note: what the examiner asks from this topic. */
+  note?: string;
+  /** Academy chapter lesson(s) that teach this topic. */
+  chapterIds?: string[];
+  /** Marks weight, when the syllabus fixes it at topic level (Paper III skills). */
+  marks?: number;
+}
 
 export interface SyllabusGroup {
   label: string;
   count?: string;
-  items: string[];
+  /** Numeric question allocation (drives the infographic bars). */
+  questions?: number;
+  /** Official source book / volume / area the topics come from. */
+  source?: string;
+  /** Extra syllabus wording attached to the whole group (e.g. per-topic question spread). */
+  note?: string;
+  items: SyllabusTopic[];
+}
+
+export interface SyllabusPart {
+  label: string;
+  headline: string;
+  plain: string;
+  marks: number;
+  questions: number;
 }
 
 export interface SyllabusPaper {
@@ -305,6 +336,10 @@ export interface SyllabusPaper {
   audience: string;
   duration: string;
   marks: string;
+  marksNumeric: number;
+  minutesNumeric: number;
+  questionsNumeric?: number;
+  parts?: SyllabusPart[];
   groups: SyllabusGroup[];
 }
 
@@ -315,36 +350,173 @@ export const examPapers: SyllabusPaper[] = [
     audience: "MTS · Postman · Mail Guard",
     duration: "60 minutes",
     marks: "100 marks · 50 questions",
+    marksNumeric: 100,
+    minutesNumeric: 60,
+    questionsNumeric: 50,
+    parts: [
+      {
+        label: "Part A — Basic Postal Knowledge",
+        headline: "60 marks · 30 questions of 2 marks each",
+        plain:
+          "The postal world: 23 questions from the Post Office Guide Part I and 7 questions from the Postal Manual Volume V definitions.",
+        marks: 60,
+        questions: 30,
+      },
+      {
+        label: "Part B — General Awareness & Basic Arithmetic",
+        headline: "40 marks · 20 questions of 2 marks each",
+        plain:
+          "10 questions of general awareness and 10 questions of basic arithmetic — no postal manual teaches these, so they are practised separately.",
+        marks: 40,
+        questions: 20,
+      },
+    ],
     groups: [
       {
         label: "Post Office Guide Part I",
         count: "23 questions",
+        questions: 23,
+        source: "Post Office Guide Part I",
+        note: "The India Post website is the official reference for the Products and Services topic.",
         items: [
-          "Organisation of the Department & Types of Post Offices",
-          "Business Hours",
-          "Payment of postage, stamps and stationery",
-          "Packing, sealing, posting; affixing postage stamps",
-          "Methods of address; post boxes and post bags",
-          "Duties of Letter Box peon; official postal articles",
-          "Prohibited postal articles",
-          "Products & Services: Mails, Banking & Remittances, Insurance, Stamps, Business",
+          {
+            label: "Organisation of the Department",
+            note: "How India Post is run: the Directorate in New Delhi, the Circles, Regions and Divisions — and who commands each level.",
+            chapterIds: ["ch-01-organization-types-of-offices"],
+          },
+          {
+            label: "Type of Post Offices",
+            note: "Head Office, Sub-Office and Branch Office — the three tiers of a post office family and how money and mail flow between them.",
+            chapterIds: ["ch-01-organization-types-of-offices", "ch-34-definitions-dictionary-vol5"],
+          },
+          {
+            label: "Business Hours",
+            note: "When counters open and close, Sunday and holiday rules, night post offices and mobile post offices.",
+            chapterIds: ["ch-28-business-hours-night-mobile-offices"],
+          },
+          {
+            label: "Payment of postage, stamps and stationery",
+            note: "Postage stamps, postal stationery, franking and impressed stamps — every legal way to pay for a postal article.",
+            chapterIds: ["ch-04-postage-payment-methods"],
+          },
+          {
+            label: "General rules as to packing, sealing and posting, including the manner of affixing postage stamps",
+            note: "How an article must be packed, sealed and posted, and how postage stamps must be affixed — the general rules of posting.",
+            chapterIds: ["ch-05-conditions-for-transmission", "ch-06-posting-and-delivery"],
+          },
+          {
+            label: "Methods of address",
+            note: "Writing addresses correctly, certificates of posting, window delivery and recall of posted articles.",
+            chapterIds: ["ch-29-methods-of-address-certificate-of-posting"],
+          },
+          {
+            label: "Post boxes and Post bags",
+            note: "Rented post boxes and post bags at the office, and window delivery of mail to the box holders.",
+            chapterIds: ["ch-30-post-boxes-post-bags-window-delivery"],
+          },
+          {
+            label: "Duties of Letter Box Peon",
+            note: "The official who clears letter boxes on a fixed schedule and brings the mail inside — his duties and timings.",
+            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+          },
+          {
+            label: "Official postal articles",
+            note: "On-India-Post service: service stamps, official postal articles and how government mail moves.",
+            chapterIds: ["ch-31-official-postal-articles-service-stamps"],
+          },
+          {
+            label: "Prohibited postal articles",
+            note: "What may never be posted, what is injurious, and what happens when a prohibited article is detected.",
+            chapterIds: ["ch-32-prohibited-articles-complete-list"],
+          },
+          {
+            label: "Products and Services: Mails, Banking and Remittances, Insurance, Stamps and Business",
+            note: "The full current India Post portfolio, exactly as published on the official India Post website.",
+            chapterIds: ["ch-33-products-services-india-post"],
+          },
         ],
       },
-      { label: "Postal Manual Volume V", count: "7 questions", items: ["Definitions (Rules 1-57)"] },
+      {
+        label: "Postal Manual Volume V",
+        count: "7 questions",
+        questions: 7,
+        source: "Postal Manual Volume V, Chapter I",
+        items: [
+          {
+            label: "Definitions (Rules 1-57)",
+            note: "The Volume V dictionary — every office, bag, bundle, slip and order of the mail machine, from Head Office to trial card.",
+            chapterIds: ["ch-34-definitions-dictionary-vol5"],
+          },
+        ],
+      },
       {
         label: "General Awareness",
         count: "10 questions",
+        questions: 10,
+        source: "Syllabus — general studies",
+        note: "The syllabus specifies one to three questions from each topic.",
         items: [
-          "Indian Geography · Civics · General knowledge",
-          "Indian culture & freedom struggle · Ethics",
+          {
+            label: "Indian Geography",
+            note: "States, rivers, mountains and neighbours of India.",
+          },
+          {
+            label: "Civics",
+            note: "The Constitution, the government structure and citizenship.",
+          },
+          {
+            label: "General Knowledge",
+            note: "Everyday national and international facts.",
+          },
+          {
+            label: "Indian culture and freedom struggle",
+            note: "Key movements, personalities and cultural milestones of the freedom struggle.",
+          },
+          {
+            label: "Ethics and morale study",
+            note: "Right conduct in public service — honesty, integrity and responsibility.",
+          },
         ],
       },
       {
         label: "Basic Arithmetic",
         count: "10 questions",
+        questions: 10,
+        source: "Syllabus — mathematics",
+        note: "The syllabus specifies one to two questions from each topic.",
         items: [
-          "BODMAS · Percentage · Profit & loss",
-          "Simple interest · Average · Time & work · Time & distance · Unitary method",
+          {
+            label: "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
+            note: "The exact order of solving any sum: Brackets first, Orders (powers) next, then Division, Multiplication, Addition and Subtraction.",
+          },
+          {
+            label: "Percentage",
+            note: "Parts per hundred — increase, decrease and comparison.",
+          },
+          {
+            label: "Profit and loss",
+            note: "Cost price, selling price, profit percent and loss percent.",
+          },
+          {
+            label: "Simple interest",
+            note: "Interest = Principal x Rate x Time divided by 100.",
+          },
+          {
+            label: "Average",
+            note: "The equal-share value of a group of numbers.",
+          },
+          {
+            label: "Time and work",
+            note: "How long a job takes when people work together.",
+          },
+          {
+            label: "Time and distance",
+            note: "Speed, distance and time — including trains.",
+          },
+          {
+            label: "Unitary method",
+            note: "Find the value of one unit first, then the value of many.",
+          },
         ],
       },
     ],
@@ -355,41 +527,222 @@ export const examPapers: SyllabusPaper[] = [
     audience: "Postman · Mail Guard only",
     duration: "30 minutes",
     marks: "50 marks · 25 questions",
+    marksNumeric: 50,
+    minutesNumeric: 30,
+    questionsNumeric: 25,
     groups: [
       {
         label: "Post Office Guide Part I",
         count: "5 questions",
+        questions: 5,
+        source: "Post Office Guide Part I — delivery & notes for public information",
         items: [
-          "Delivery of mails · Refusal of article",
-          "Payment of e-Money Order · Redirection",
-          "Instructions regarding address change",
-          "Articles addressed to deceased persons",
-          "Liability to detention of certain mails",
-          "Facilities provided by postmen in rural areas",
+          {
+            label: "Delivery of mails",
+            note: "When and how articles are delivered — ordinary, registered and special delivery.",
+            chapterIds: ["ch-06-posting-and-delivery"],
+          },
+          {
+            label: "Refusal of article",
+            note: "What the postman does when the addressee refuses the article or the charges due on it.",
+            chapterIds: ["ch-06-posting-and-delivery"],
+          },
+          {
+            label: "Payment of eMoney Order",
+            note: "How an e-Money Order is paid to the payee — identity check, witness and receipt.",
+            chapterIds: ["ch-10-money-order-service", "ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Redirection",
+            note: "Forwarding mail to a new address and the redirection fee rules.",
+            chapterIds: ["ch-07-redirection-and-return"],
+          },
+          {
+            label: "Instructions regarding address change",
+            note: "What a customer must do when they change their address, and what the office then does.",
+            chapterIds: ["ch-07-redirection-and-return", "ch-29-methods-of-address-certificate-of-posting"],
+          },
+          {
+            label: "Articles addressed to a deceased person",
+            note: "Delivery rules when the addressee has died — the nearest-relative rule and the return flow.",
+            chapterIds: ["ch-06-posting-and-delivery", "ch-07-redirection-and-return"],
+          },
+          {
+            label: "Liability to detention of certain mails",
+            note: "Which mails may be legally detained — unpaid postage, prohibited and suspected articles.",
+            chapterIds: ["ch-05-conditions-for-transmission", "ch-32-prohibited-articles-complete-list"],
+          },
+          {
+            label: "Facilities provided by Postman in rural areas",
+            note: "What the village postman carries to the doorstep: mail, stamps, forms, small savings and more.",
+            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+          },
         ],
       },
       {
         label: "Postal Manual Volume VI · Part III",
         count: "10 questions",
+        questions: 10,
+        source: "Postal Manual Volume VI, Part III — Postmen & Letter Box Attendants",
         items: [
-          "Head Postman · Knowledge of Postal Business",
-          "Supply of forms · Sale of stamps",
-          "Postman's Book · Address on postal articles",
-          "Damaged articles · Receipts for delivery",
-          "Instructions for delivery · Realisation of postage",
-          "Delivery to special addressees · Payment of e-Money Orders",
-          "Duties of Village Postman",
+          {
+            label: "Head Postman",
+            note: "The senior postman who leads the delivery staff, allots the beats and checks their work.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Knowledge of Postal Business",
+            note: "The postal knowledge a postman must carry to serve the public correctly on his beat.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Supply of forms to be carried out",
+            note: "The forms a postman carries with him on the beat so the public does not have to visit the office.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Sale of stamps",
+            note: "Selling postage stamps and postal stationery while on the beat.",
+            chapterIds: ["ch-23-postman-duties-delivery"],
+          },
+          {
+            label: "Postman's Book",
+            note: "The postman's daily record of every article issued to him for delivery and how each was disposed of.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Address to be noted on Postal Articles",
+            note: "How the address is noted on articles taken out for delivery.",
+            chapterIds: ["ch-23-postman-duties-delivery", "ch-29-methods-of-address-certificate-of-posting"],
+          },
+          {
+            label: "Damaged articles to be noticed",
+            note: "Noticing and reporting damaged articles before and after delivery, so blame is fixed correctly.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Receipts for articles issued for delivery",
+            note: "Signed receipts for every registered and insured article issued to the postman.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Book of receipts for intimations and notices delivery",
+            note: "The record book of receipts for intimations and notices delivered to addressees.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Instructions for delivery",
+            note: "The official delivery instructions — signatures, timing, route and proof of delivery.",
+            chapterIds: ["ch-23-postman-duties-delivery"],
+          },
+          {
+            label: "Realization of postage before delivery",
+            note: "Collecting unpaid or short-paid postage before the article is handed over.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Receipts of addresses for registered articles",
+            note: "The addressee's signature that proves a registered article was delivered.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Delivery to illiterate addressees and Pardanashin women",
+            note: "Delivery through a witness who signs for an illiterate addressee, and the special care due to Pardanashin women.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Delivery of insured articles addressed to minors",
+            note: "Insured articles for minors are delivered to the guardian, never to the child.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Payment of e-Money Orders",
+            note: "Paying e-Money Orders on the beat — identity checks, witnesses and receipts.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "e-Money Orders addressed to minors",
+            note: "Money orders addressed to minors are paid to the guardian.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Payment of e-MO and delivery of registered letters to lunatics",
+            note: "Payment and registered-delivery rules for addressees of unsound mind — handled with the same special-addressee care.",
+            chapterIds: ["ch-26-head-postman-postman-book"],
+          },
+          {
+            label: "Duties of Village Postman",
+            note: "The village postman's full day — mail, stamps, forms, savings and government services at the village door.",
+            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+          },
         ],
       },
       {
         label: "Postal Manual Volume VII",
         count: "10 questions",
+        questions: 10,
+        source: "Postal Manual Volume VII — Railway Mail Service",
         items: [
-          "Stamps and seals · Portfolio and contents · Stationery",
-          "Daily report · Mail Abstract",
-          "Exchange of mails · Cage TB · Disposal of mails",
-          "Closing transit bags · Mail Guard / Agent duties",
-          "Final duties · A order and B order",
+          {
+            label: "Stamps and Seals",
+            note: "The date stamps and seals a mail office uses — their custody, use and care.",
+            chapterIds: ["ch-24-mail-guard-responsibilities"],
+          },
+          {
+            label: "Portfolio and its contents",
+            note: "The mail guard's portfolio — the wallet of forms, the journal and the documents he carries on the train.",
+            chapterIds: ["ch-24-mail-guard-responsibilities"],
+          },
+          {
+            label: "Stationery",
+            note: "The forms and stationery supplied to a mail office and its sections for daily work.",
+            chapterIds: ["ch-24-mail-guard-responsibilities"],
+          },
+          {
+            label: "Preparation of daily report",
+            note: "The report a mail office or section prepares at the close of the day's work.",
+            chapterIds: ["ch-24-mail-guard-responsibilities"],
+          },
+          {
+            label: "Mail Abstract",
+            note: "The daily summary of bags received and dispatched by a mail office, built from the due-mail and dispatch lists.",
+            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+          },
+          {
+            label: "Exchange of Mails",
+            note: "How bags are handed over and taken over between offices and sections — always against signatures.",
+            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+          },
+          {
+            label: "Cage TB",
+            note: "The locked van compartment that carries many bags past every intermediate section, untouched, to the destination.",
+            chapterIds: ["ch-34-definitions-dictionary-vol5", "ch-25-mail-bags-transit-network"],
+          },
+          {
+            label: "Disposal of Mails addressed to a section or a mail office",
+            note: "How mails addressed to a section or a mail office are disposed of on arrival.",
+            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+          },
+          {
+            label: "Closing of transit bags",
+            note: "Sealing and closing the transit bags that carry several bags together for one destination.",
+            chapterIds: ["ch-25-mail-bags-transit-network"],
+          },
+          {
+            label: "Duties and responsibilities of Mail Guard / Agent",
+            note: "The custodian of the mail in transit — his journal, his custody and his legal responsibility.",
+            chapterIds: ["ch-24-mail-guard-responsibilities"],
+          },
+          {
+            label: "Final duties before quitting Van or office",
+            note: "The final checks before quitting the van or office — bags, seals, journal and handover.",
+            chapterIds: ["ch-24-mail-guard-responsibilities"],
+          },
+          {
+            label: "'A' order and 'B' order",
+            note: "A orders alter sorting lists; B orders guide duties on every other subject — both issued by the Superintendent RMS.",
+            chapterIds: ["ch-34-definitions-dictionary-vol5"],
+          },
         ],
       },
     ],
@@ -400,19 +753,57 @@ export const examPapers: SyllabusPaper[] = [
     audience: "MTS · Postman · Mail Guard",
     duration: "60 minutes",
     marks: "50 marks",
+    marksNumeric: 50,
+    minutesNumeric: 60,
     groups: [
       {
         label: "General circles",
+        source: "Official language-test pattern",
+        note: "Every circle except the North-East exception below follows this pattern.",
         items: [
-          "English to local-language translation — 15 MCQs",
-          "Local-language to English translation — 15 MCQs",
-          "Letter writing in local language (40-50 words)",
-          "Paragraph / short essay in local language",
+          {
+            label: "English to local-language translation — 15 MCQs",
+            note: "Fifteen multiple-choice questions of 1 mark each.",
+            marks: 15,
+          },
+          {
+            label: "Local-language to English translation — 15 MCQs",
+            note: "Fifteen multiple-choice questions of 1 mark each.",
+            marks: 15,
+          },
+          {
+            label: "Letter writing in local language (40-50 words)",
+            note: "One question attempted out of three options.",
+            marks: 10,
+          },
+          {
+            label: "Paragraph / short essay in local language",
+            note: "One question attempted out of three options.",
+            marks: 10,
+          },
         ],
       },
       {
         label: "North-East circle exception",
-        items: ["Arunachal Pradesh, Nagaland, Meghalaya: English comprehension, letter writing and essay"],
+        source: "Official language-test pattern",
+        note: "Applies to postal / RMS divisions covering Arunachal Pradesh, Nagaland and Meghalaya of the North-East Circle.",
+        items: [
+          {
+            label: "English comprehension",
+            note: "Multiple-choice questions — 10 questions of 2 marks each.",
+            marks: 20,
+          },
+          {
+            label: "Letter writing in English",
+            note: "One question attempted out of three options.",
+            marks: 15,
+          },
+          {
+            label: "Paragraph / short essay in local language",
+            note: "One question attempted out of three options.",
+            marks: 15,
+          },
+        ],
       },
     ],
   },
@@ -422,11 +813,28 @@ export const examPapers: SyllabusPaper[] = [
     audience: "Postman · Mail Guard only",
     duration: "15 minutes",
     marks: "25 marks",
+    marksNumeric: 25,
+    minutesNumeric: 15,
     groups: [
-      { label: "Skill test", items: ["Computer data entry for 15 minutes", "600 key depressions (±5%)"] },
+      {
+        label: "Skill test",
+        source: "Official skill-test requirement",
+        items: [
+          {
+            label: "Computer data entry for 15 minutes",
+            note: "600 key depressions, plus or minus 5 percent — that is, at least 570 and not more than 630 key depressions in 15 minutes.",
+          },
+        ],
+      },
     ],
   },
 ];
+
+/** Total topic rows listed across the whole MTS / PM / MG syllabus sheet. */
+export function syllabusTopicCount(papers: SyllabusPaper[]): number {
+  return papers.reduce((sum, paper) => sum + paper.groups.reduce((gsum, g) => gsum + g.items.length, 0), 0);
+}
+
 
 // ============================================================================
 // EXAM TRACKS — study pages arranged exam-wise
@@ -466,35 +874,44 @@ const paSaPapers: SyllabusPaper[] = [
     audience: "PA · SA — single paper",
     duration: "120 minutes",
     marks: "100 marks · 100 questions · −0.25 per wrong answer",
+    marksNumeric: 100,
+    minutesNumeric: 120,
+    questionsNumeric: 100,
     groups: [
       {
         label: "Part A — Postal Knowledge",
         count: "50 questions",
+        questions: 50,
+        source: "Post Office Guide · Manuals V, VI, VII · POSB & PLI",
         items: [
-          "Post Office Guide Part I — all clauses",
-          "Postal Manual Vol V — definitions",
-          "Postal Manual Vol VI Part III — delivery & postman duties",
-          "Postal Manual Vol VII — RMS rules",
-          "POSB schemes & remittances · PLI / RPLI · Philately",
-          "IT Modernization 2.0",
+          { label: "Post Office Guide Part I — all clauses" },
+          { label: "Postal Manual Vol V — definitions" },
+          { label: "Postal Manual Vol VI Part III — delivery & postman duties" },
+          { label: "Postal Manual Vol VII — RMS rules" },
+          { label: "POSB schemes & remittances · PLI / RPLI · Philately" },
+          { label: "IT Modernization 2.0" },
         ],
       },
       {
         label: "Part B — Arithmetic",
         count: "25 questions",
+        questions: 25,
+        source: "Syllabus — mathematics",
         items: [
-          "Profit & loss · Simple & compound interest",
-          "Time & work · Time & distance · Average",
-          "Percentage · Ratio & proportion · BODMAS",
+          { label: "Profit & loss · Simple & compound interest" },
+          { label: "Time & work · Time & distance · Average" },
+          { label: "Percentage · Ratio & proportion · BODMAS" },
         ],
       },
       {
         label: "Part C — General Awareness",
         count: "25 questions",
+        questions: 25,
+        source: "Syllabus — general studies",
         items: [
-          "Indian Constitution & polity · Freedom struggle",
-          "Indian geography · General science",
-          "Current affairs (last 6 months)",
+          { label: "Indian Constitution & polity · Freedom struggle" },
+          { label: "Indian geography · General science" },
+          { label: "Current affairs (last 6 months)" },
         ],
       },
     ],

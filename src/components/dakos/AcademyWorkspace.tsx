@@ -35,6 +35,7 @@ import {
 import AcademyChapterReader from "@/components/dakos/AcademyChapterReader";
 import AcademyExamHome from "@/components/dakos/AcademyExamHome";
 import AcademyExamPicker from "@/components/dakos/AcademyExamPicker";
+import AcademySyllabusSheet from "@/components/dakos/AcademySyllabusSheet";
 
 type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank";
 
@@ -198,105 +199,9 @@ export default function AcademyWorkspace({
         />
       )}
 
-      {view === "syllabus" && <SyllabusSheet examTrack={examTrack} />}
+      {view === "syllabus" && <AcademySyllabusSheet examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "pyqbank" && <PyqBank examTrack={examTrack} onOpenChapter={openChapter} />}
     </section>
-  );
-}
-
-/* ── Exam pattern & syllabus (static sheet, per exam track) ──────────── */
-
-function SyllabusSheet({ examTrack }: { examTrack: ExamTrack }) {
-  const comingSoon = examTrack.status === "coming-soon";
-  return (
-    <div className="space-y-4">
-      <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 p-6 text-white shadow-xl sm:p-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]">
-              <ClipboardList className="h-3.5 w-3.5" /> Official exam pattern
-            </div>
-            <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
-            <p className="mt-3 text-sm leading-6 text-slate-100/85">
-              {comingSoon
-                ? "The planned PA/SA paper pattern — researched and real. The study materials for this track have not been added yet; nothing from another exam's shelf is shown inside it."
-                : "The complete four-paper pattern with marks, duration and topic groups. Every paper topic links back to a chapter in the study materials — study the lessons, and the syllabus takes care of itself."}
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:w-64">
-            <SheetStat label="Papers" value={String(examTrack.papers.length)} />
-            <SheetStat
-              label="Chapters"
-              value={comingSoon ? "Not added" : String(examTrack.bookIds.reduce((sum, id) => sum + (academyBooks.find((b) => b.id === id)?.chapters.length ?? 0), 0))}
-            />
-          </div>
-        </div>
-      </div>
-
-      {comingSoon && (
-        <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
-          <ClipboardList className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          <p className="leading-6">
-            <span className="font-black">Study materials not added yet.</span> The pattern below is real and researched, but
-            the PA/SA chapter series, PYQ sets and typing-test guidance have not been written. This track shows no chapters
-            and borrows nothing from the MTS · Postman · Mail Guard shelf — study that complete track from the exam picker
-            until the PA/SA series lands.
-          </p>
-        </div>
-      )}
-
-      <div className="grid gap-4">
-        {examTrack.papers.map((paper, index) => (
-          <article key={paper.code} className="relative overflow-hidden rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
-            <div className={`absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b ${index % 2 === 0 ? "from-slate-700 to-slate-500" : "from-rose-500 to-orange-400"}`} aria-hidden />
-            <div className="ml-2 space-y-4 sm:ml-3">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em]">{paper.code.replace("_", " ")}</span>
-                    <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">{paper.audience}</span>
-                  </div>
-                  <h2 className="mt-2.5 text-xl font-black">{paper.title}</h2>
-                </div>
-                <div className="flex gap-2 text-[11px] font-bold text-muted-foreground">
-                  <span className="rounded-lg border px-2.5 py-1.5">{paper.duration}</span>
-                  <span className="rounded-lg border px-2.5 py-1.5">{paper.marks}</span>
-                </div>
-              </div>
-              <div className="grid gap-3 md:grid-cols-2">
-                {paper.groups.map((group) => (
-                  <div key={group.label} className="rounded-2xl border bg-background/60 p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-xs font-black uppercase tracking-[0.08em]">{group.label}</h3>
-                      {group.count && (
-                        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">{group.count}</span>
-                      )}
-                    </div>
-                    <ul className="mt-2.5 space-y-1.5">
-                      {group.items.map((item) => (
-                        <li key={item} className="flex gap-2 text-xs leading-5 text-muted-foreground">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SheetStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
-      <p className="text-[10px] font-black uppercase tracking-[0.12em] text-white/75">{label}</p>
-      <p className="mt-1 text-xl font-black">{value}</p>
-    </div>
   );
 }
 

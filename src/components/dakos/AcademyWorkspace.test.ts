@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 const workspaceSource = readFileSync(new URL("./AcademyWorkspace.tsx", import.meta.url), "utf8");
 const pickerSource = readFileSync(new URL("./AcademyExamPicker.tsx", import.meta.url), "utf8");
 const examHomeSource = readFileSync(new URL("./AcademyExamHome.tsx", import.meta.url), "utf8");
+const syllabusSource = readFileSync(new URL("./AcademySyllabusSheet.tsx", import.meta.url), "utf8");
 
 describe("AcademyWorkspace — the exam-first study home", () => {
   it("is fully local: no backend fetch, no Go study backend copy", () => {
@@ -29,8 +30,8 @@ describe("AcademyWorkspace — the exam-first study home", () => {
     expect(workspaceSource).toContain("getExamTrack(examTrackId)");
     expect(workspaceSource).toContain("examTrack={examTrack}");
     expect(workspaceSource).toContain("onSelectExam={selectExam}");
-    // The syllabus sheet renders the selected track's papers.
-    expect(workspaceSource).toContain("examTrack.papers.map");
+    // The syllabus sheet renders the selected track's papers and opens lessons.
+    expect(workspaceSource).toContain('<AcademySyllabusSheet examTrack={examTrack} onOpenChapter={openChapter} />');
   });
 
   it("shows each exam's own PYQ bank — filtered by the track's exam codes", () => {
@@ -130,11 +131,12 @@ describe("Academy PA/SA track — no borrowed study materials", () => {
   });
 
   it("keeps the syllabus sheet honest: pattern real, materials absent", () => {
-    expect(workspaceSource).toContain("Study materials not added yet.");
-    expect(workspaceSource).toContain("borrows nothing from the MTS");
-    expect(workspaceSource).toContain('"Not added"');
-    expect(workspaceSource).not.toContain("already teach most of Part A");
-    expect(workspaceSource).not.toContain("cover a large share of Part A");
+    expect(syllabusSource).toContain("Study materials not added yet.");
+    expect(syllabusSource).toContain("borrows nothing from the MTS");
+    expect(syllabusSource).toContain('label="Chapters"');
+    expect(syllabusSource).toContain('comingSoon ? "Not added"');
+    expect(syllabusSource).not.toContain("already teach most of Part A");
+    expect(syllabusSource).not.toContain("cover a large share of Part A");
   });
 
   it("opens chapters only under the track whose shelf owns their book", () => {

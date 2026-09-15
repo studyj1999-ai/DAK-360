@@ -16,6 +16,7 @@ import {
   paperStudyGroups,
   previousChapter,
   searchChapters,
+  syllabusTopicCount,
 } from "./academyLibrary";
 
 describe("academy library data — built manual by manual", () => {
@@ -214,5 +215,23 @@ describe("academy library data — built manual by manual", () => {
     expect(alsoAskedIn("ch-07-redirection-and-return")).toBe("Paper II");
     expect(alsoAskedIn("ch-10-money-order-service")).toBe("Paper II");
     expect(alsoAskedIn("ch-01-organization-types-of-offices")).toBeNull();
+  });
+
+  it("carries the complete official syllabus sheet with topic-level detail", () => {
+    // 70+ topic rows across the four papers, each with its exact label.
+    expect(syllabusTopicCount(examPapers)).toBeGreaterThanOrEqual(70);
+    // The postal-knowledge groups carry lesson links into the shelf chapters.
+    const guide = examPapers[0].groups[0];
+    expect(guide.items.every((item) => (item.chapterIds?.length ?? 0) > 0)).toBe(true);
+    // General awareness and arithmetic honestly carry no chapter links.
+    const ga = examPapers[0].groups.find((g) => g.label === "General Awareness");
+    const arith = examPapers[0].groups.find((g) => g.label === "Basic Arithmetic");
+    expect(ga?.items.every((item) => item.chapterIds === undefined)).toBe(true);
+    expect(arith?.items.every((item) => item.chapterIds === undefined)).toBe(true);
+    // Paper II groups all teach through manual chapters.
+    const manual6 = examPapers[1].groups.find((g) => g.label === "Postal Manual Volume VI · Part III");
+    const manual7 = examPapers[1].groups.find((g) => g.label === "Postal Manual Volume VII");
+    expect(manual6?.items.every((item) => (item.chapterIds?.length ?? 0) > 0)).toBe(true);
+    expect(manual7?.items.every((item) => (item.chapterIds?.length ?? 0) > 0)).toBe(true);
   });
 });
