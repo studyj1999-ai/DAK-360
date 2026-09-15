@@ -420,3 +420,82 @@ Stage Summary:
   /55), and the heritage stat strip labels render white on the dark bands.
 - Next in queue: awaiting the user's next mobile review round; live
   notifications remain the standing backlog item.
+
+---
+Task ID: 31
+Agent: Super Z (main agent)
+Task: User's review round — (1) remove the government-backed trust band from
+both PLI and RPLI sections, (2) "Who can buy" in expanded format, (3) "How to
+buy — six simple steps" in expanded format, (4) remove the PA/SA exam date
+cards because the exam (21-06-2026) is already over and keep only
+future-helpful things with the syllabus shown clearly, (5) add topic notes
+from the available guides and manuals, (6) add relevant YouTube study
+materials.
+
+Work Log:
+- PLI/RPLI (PostalInsuranceIntelligence.tsx): the TrustBand component and its
+  render block were deleted completely (Why families choose / 99.99% /
+  30 days / 80C strip + Official norms caption); the hero heritage strip
+  keeps MetricBanner dark. EligibilityPanel expanded: roomy one-per-row
+  category cards (13px labels, full-sentence 11px notes, 10px icon tiles)
+  and every ELIGIBILITY_CATEGORIES note rewritten as a complete sentence.
+  HowToBuyBand expanded: the compact ProcessFlow grid replaced by a vertical
+  stepper — six full rows, numbered accent bubbles, complete note sentences;
+  step notes enriched (documents list, medical limits, acceptance wording).
+- PA/SA data (academyLibrary.ts): ExamNotification / ExamNotificationVacancy
+  types and the paSaNotification2026 object deleted (ref R&E/1-12/2026, exam
+  date, apply-by, centres, six-row schedule, Category A/B eligibility, 243
+  vacancies — all gone). New PaSaPatternFacts interface + paSaPatternFacts
+  object keeps only the standing Directorate-letter facts: no-language-paper
+  note (Paper II removed 29-05-2024), Paper I qualifying marks (33/37/35/40%),
+  DEST qualifying (75/60%), selection rules (merit from Paper I alone, 3x
+  shortlisting) and the four standing sources. All 25 topic notes expanded
+  into full study-note paragraphs (rulebook framing, what the examiner asks,
+  how to prepare) and every topic now carries a videoQuery. SyllabusTopic
+  gained the videoQuery field. Track tagline/description/honest copies moved
+  to "being added gradually" with notes + YouTube classes mentioned.
+- AcademyExamHome.tsx: the emerald notification card deleted; the coming-soon
+  hero copy now leads with syllabus + pattern + DEST pass-zone + notes +
+  YouTube classes; the honest materials panel says "being added gradually".
+- AcademySyllabusSheet.tsx: the emerald notification strip and the whole
+  NotificationDetails section (exam name, centres, Paper II card, schedule,
+  eligibility, vacancy table, qualifying/selection tables) removed; new
+  PatternFactsCard renders the standing pattern (amber no-language-paper
+  note, qualifying marks tables, selection rules). TopicRow gained a red
+  "Watch on YouTube" chip (youtube.com/results?search_query=<videoQuery>)
+  for every topic that has one. Exam-day copy de-dated; footer sources now
+  come from pattern.sources; prettyDate helper removed; hero copy explains
+  the sheet stays ready for the next cycle.
+- AcademyExamPicker tagline and AcademyWorkspace library description updated
+  to the gradual-notes story (no 2026/notification mentions).
+- Tests: PostalInsuranceRedesign — trust-band locks flipped to removal locks,
+  eligibility/how-to-buy locks extended to the expanded formats (13px/11px
+  row classes, HOW_TO_BUY_STEPS.map vertical stepper, no ProcessFlow for the
+  purchase route). academyLibrary — notification test replaced by the
+  pattern-facts + no-notification lock; the word-for-word test extended
+  (25 items, every note >= 120 chars, every item has videoQuery).
+  AcademySyllabusSheet — PA/SA cases rewritten (no NotificationDetails /
+  notification / 21 June 2026; PatternFactsCard + pattern.* maps + YouTube
+  chip + search URL locks); exam-home case flipped to removal locks with the
+  gradual copy. AcademyWorkspace — honest strings updated. Full suite 316/316
+  green, tsc clean, eslint clean, production build clean.
+- Runtime verification (production server + agent-browser at 390x844 + VLM on
+  6 screenshots — all PASS): PLI shows no trust band, the expanded Who-can-
+  buy rows with full sentences and the vertical six-step How-to-buy stepper;
+  RPLI same; the PA/SA picker shows the new tagline; the exam home has no
+  notification card and the gradual honest panel; the syllabus sheet renders
+  PatternFactsCard (qualifying marks 75%/37% verified on screen), Expand-all
+  opens every group, 25 YouTube chips with correct search URLs, full study
+  notes under every topic; zero horizontal overflow, zero page errors.
+- Committed 8cf705c and pushed to main — Vercel auto-deploys to
+  dak-360.vercel.app.
+
+Stage Summary:
+- The trust band is gone from both insurance families; Who can buy and How
+  to buy are now expanded, full-sentence formats.
+- The PA/SA section is now cycle-neutral: every date-bound artifact of the
+  passed 2026 LDCE is removed, while the standing pattern facts (no language
+  paper, qualifying marks, merit rules, DEST band) and the word-for-word
+  syllabus remain, each topic carrying a full study note and a YouTube class.
+- Next in queue: await the user's mobile review; live notifications remain
+  the standing backlog item.
