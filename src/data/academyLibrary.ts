@@ -302,12 +302,14 @@ export function searchChapters(query: string, limit = 12): ChapterSearchHit[] {
 export interface SyllabusTopic {
   /** The exact official syllabus wording — kept word-for-word, nothing dropped. */
   label: string;
-  /** Plain-English scope note: what the examiner asks from this topic. */
+  /** Plain-English study note: what the topic means and how to prepare it. */
   note?: string;
   /** Academy chapter lesson(s) that teach this topic. */
   chapterIds?: string[];
   /** Marks weight, when the syllabus fixes it at topic level (Paper III skills). */
   marks?: number;
+  /** YouTube search query — opens a study class for this exact topic. */
+  videoQuery?: string;
 }
 
 export interface SyllabusGroup {
@@ -855,47 +857,32 @@ export function syllabusTopicCount(papers: SyllabusPaper[]): number {
 
 /**
  * Every study page in the library belongs to an exam track. The first track
- * (MTS / Postman / Mail Guard) is complete and fully built. The PA/SA track
- * carries NO study materials yet — its bookIds stay empty and nothing from
- * another exam's shelf is shown inside it — but it does carry the official
- * LDCE 2026 notification with the complete word-for-word syllabus, exam
- * schedule, eligibility and vacancies, shown in its Syllabus sheet.
+ * (MTS / Postman / Mail Guard) is complete and fully built. The PA/SA track's
+ * chapter series is being added gradually — its bookIds stay empty and nothing
+ * from another exam's shelf is shown inside it — while its Syllabus sheet
+ * already carries the standing official LDCE syllabus word-for-word, every
+ * topic with a study note and a YouTube class, plus the standing pattern
+ * facts (no language paper, merit rules, DEST band, qualifying marks).
  */
 
 export type ExamTrackId = "mts-pm-mg" | "pa-sa";
 
-/** One cadre's vacancy row of the official notification. */
-export interface ExamNotificationVacancy {
-  cadre: string;
-  ur: number;
-  sc: number;
-  st: number;
-  total: number;
-  /** Horizontal PwBD vacancies for this cadre. */
-  pwbdTotal: number;
-  pwbdDetail: string;
-}
-
-/** The official recruitment notification attached to an exam track. */
-export interface ExamNotification {
-  refNo: string;
-  dated: string;
-  authority: string;
-  examName: string;
-  examDate: string;
-  examDay: string;
-  examTime: string;
-  centres: string;
-  applyBy: string;
-  schedule: { activity: string; date: string }[];
-  eligibility: { heading: string; rules: string[] }[];
-  eligibilityNotes: string[];
-  vacancies: ExamNotificationVacancy[];
-  vacanciesNote: string;
+/**
+ * The standing pattern facts of the PA/SA LDCE — taken from the Directorate
+ * letters that fix the pattern, not from any single cycle's notification, so
+ * they stay true for the coming cycles: no language paper, merit from Paper I
+ * alone, the qualifying DEST band and the category-wise qualifying marks.
+ */
+export interface PaSaPatternFacts {
+  /** No-language-paper note (Paper II removed in 2024). */
+  noLanguagePaper: string;
+  /** Qualifying marks for Paper I by category. */
   qualifyingPaper1: { category: string; marks: string }[];
+  /** Qualifying marks for the DEST by category. */
   qualifyingDest: { category: string; marks: string }[];
+  /** How selection works. */
   selectionNotes: string[];
-  paper2Removed: string;
+  /** The official sources of the standing syllabus. */
   sources: string[];
 }
 
@@ -912,84 +899,19 @@ export interface ExamTrack {
   papers: SyllabusPaper[];
   /** PYQ exam codes served by this track */
   pyqExamCodes: string[];
-  /** The official recruitment notification, when the track has one. */
-  notification?: ExamNotification;
+  /** The standing pattern facts, when the track has them (PA/SA LDCE). */
+  pattern?: PaSaPatternFacts;
 }
 
 /**
- * The official PA/SA LDCE 2026 notification — Karnataka Circle
- * R&E/1-12/2026 dated 11-05-2026 (uploaded PDF, verified page by page:
- * schedule and vacancies from pages 1-2, eligibility from page 2-3,
- * the pattern and syllabus from Annexure C pages 17-19, the DEST
- * parameters from the Directorate letter dated 19-12-2022 enclosed at
- * pages 39-40, and the Paper-II removal from the letter dated 29-05-2024
- * at page 42).
+ * The standing PA/SA LDCE pattern facts — from the Directorate letters that
+ * fix the pattern (10-05-2019 pattern as amended, 19-12-2022 DEST parameters,
+ * 29-05-2024 Paper II removal), not from any single cycle's notification, so
+ * they stay valid for the coming cycles.
  */
-const paSaNotification2026: ExamNotification = {
-  refNo: "R&E/1-12/2026",
-  dated: "11-05-2026",
-  authority: "Office of the Chief Postmaster General, Karnataka Circle, Bengaluru-560 001",
-  examName:
-    "Limited Departmental Competitive Examination (LDCE) for promotion to the posts of Postal Assistant (Circle Office and Regional Offices), Postal Assistant (Post Office) and Sorting Assistant (Railway Mail Service) — vacancy year 2026 (01-01-2026 to 31-12-2026)",
-  examDate: "21-06-2026",
-  examDay: "Sunday",
-  examTime: "10:00 AM",
-  centres: "Bengaluru (HQ) Region, NK Region and Mangaluru (SK Region)",
-  applyBy: "29-05-2026",
-  schedule: [
-    { activity: "Date of Notification", date: "11-05-2026 (Monday)" },
-    { activity: "Last date for receipt of application forms at the Divisional Office / Controlling Unit", date: "29-05-2026 (Friday)" },
-    { activity: "Duly filled application forms reach the Regional Office, duly verified", date: "04-06-2026 (Thursday)" },
-    { activity: "Regional Offices inform the Circle Office of the number of applications received", date: "09-06-2026 (Tuesday)" },
-    { activity: "Issue of Admit Cards by CO / RO / DO to eligible candidates", date: "16-06-2026 (Tuesday)" },
-    { activity: "Date of Examination — starts exactly at 10:00 AM in all centres", date: "21-06-2026 (Sunday)" },
-  ],
-  eligibility: [
-    {
-      heading: "Category (A)",
-      rules: [
-        "Officials holding a post in Level 3 of the Pay Matrix with three years of regular service in that post, or five years of combined regular service in posts in Level 1, Level 2 and Level 3.",
-        "Officials holding a post in Level 2 of the Pay Matrix with five years of regular service in that post, including regular service in posts in Level 1.",
-        "Officials holding a post in Level 1 of the Pay Matrix with five years of regular service in that post.",
-      ],
-    },
-    {
-      heading: "Category (B)",
-      rules: [
-        "Officials holding posts in Level 1, Level 2 and Level 3 of the Pay Matrix with total regular service of eight years, including service rendered regularly as Gramin Dak Sevaks.",
-        "For officials who rendered regular service as Gramin Dak Sevaks on or before 17-06-2022, the total required service including the GDS service is five years.",
-      ],
-    },
-  ],
-  eligibilityNotes: [
-    "The eligibility of service condition must be met as on 01-01-2026.",
-    "Category (B) officials are considered only if sufficient Category (A) officials are not available to fill the notified vacancies.",
-    "Officials of the Postal Accounts Office or Wing are not eligible to appear.",
-    "Eligibility is decided by the post held substantively and its pay level — not by the pay drawn under MACP or cadre review upgradation.",
-    "As per the Department of Posts (PA & SA) Recruitment Rules 2022, GSR 459(E) dated 17-06-2022, amended by GSR 21(E) dated 13-01-2023 and GSR 470(E) dated 01-08-2024.",
-  ],
-  vacancies: [
-    {
-      cadre: "Postal Assistant (Circle Office & Regional Offices)",
-      ur: 4, sc: 3, st: 0, total: 7,
-      pwbdTotal: 2,
-      pwbdDetail: "01 VH + 01 HH (both carried over from 2025)",
-    },
-    {
-      cadre: "Postal Assistant (Post Office)",
-      ur: 185, sc: 12, st: 1, total: 198,
-      pwbdTotal: 7,
-      pwbdDetail: "02 VH + 02 HH + 01 OH + 02 others (01 HH carried over from 2025)",
-    },
-    {
-      cadre: "Sorting Assistant (RMS including Mail Motor Service)",
-      ur: 23, sc: 11, st: 4, total: 38,
-      pwbdTotal: 1,
-      pwbdDetail: "01 others",
-    },
-  ],
-  vacanciesNote:
-    "Tentative cadre-wise vacancies, subject to revision; division-wise vacancies will be notified later. Together: 243 posts (207 vertical + 10 horizontal PwBD + carried-over PwBD).",
+const paSaPatternFacts: PaSaPatternFacts = {
+  noLanguagePaper:
+    "There is no language paper — Paper II was removed by the Directorate vide letter No. 17-08/2018-SPN-I dated 29-05-2024. Every PA/SA LDCE since then is Paper I plus the qualifying DEST only.",
   qualifyingPaper1: [
     { category: "SC / ST", marks: "33% in each paper" },
     { category: "OBC", marks: "37% in each paper" },
@@ -1007,22 +929,20 @@ const paSaNotification2026: ExamNotification = {
     "Paper I and the DEST must each be qualified separately for final selection.",
     "The DEST is conducted subsequently after the written examination — not on the same day.",
   ],
-  paper2Removed:
-    "The local language test (Paper II) has been removed by the Directorate vide letter No. 17-08/2018-SPN-I dated 29-05-2024. The 2026 examination has NO language paper — only Paper I and the DEST.",
   sources: [
-    "Karnataka Circle notification R&E/1-12/2026 dated 11-05-2026 (LDCE PA/SA 2026)",
-    "Directorate letter 17-08/2018-SPB-I dated 10-05-2019 — Annexure C pattern, as amended",
+    "Directorate letter 17-08/2018-SPB-I dated 10-05-2019 — Annexure C pattern and syllabus, as amended (the standing PA/SA LDCE syllabus)",
     "Directorate letter 17-08/2018-SPN-I dated 19-12-2022 — DEST parameters (1000 key depressions)",
     "Directorate letter 17-08/2018-SPN-I dated 29-05-2024 — Paper II removed",
+    "India Post website — Products and Services (the named reference of the syllabus)",
   ],
 };
 
 /**
  * The official PA/SA LDCE pattern — copied from Annexure C of the Directorate
- * letter 17-08/2018-SPB-I dated 10-05-2019 as amended, exactly as enclosed
- * with the 2026 notification: Paper I (100 marks in 2 parts, 120 minutes,
- * 100 multiple-choice questions) plus the qualifying DEST. Every topic row
- * is word-for-word from the official table.
+ * letter 17-08/2018-SPB-I dated 10-05-2019 as amended: Paper I (100 marks in
+ * 2 parts, 120 minutes, 100 multiple-choice questions) plus the qualifying
+ * DEST. Every topic row is word-for-word from the official table, and each
+ * topic carries a full study note plus a YouTube query for its class.
  */
 const paSaPapers: SyllabusPaper[] = [
   {
@@ -1061,7 +981,8 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Post Office Guide Part I (except Telegraphic Money Order)",
-            note: "The whole of Guide Part I is asked — everything from organisation and business hours to insurance and parcels; only the Telegraphic Money Order portion is left out.",
+            note: "Guide Part I is the rulebook of domestic post: how the Post Office is organised, its hours of business, the conditions of posting, registration, insurance, VPP, parcels and the prepaid and concessional stamping rules. The examiner asks straight rule questions from it — limits, fees, liability and prohibited articles. Study it as the domestic mail constitution; only the Telegraphic Money Order portion is outside the syllabus.",
+            videoQuery: "Post Office Guide Part 1 postal exam class",
           },
         ],
       },
@@ -1073,7 +994,8 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Post Office Guide Part II (except British and Irish Postal Orders)",
-            note: "Guide Part II — the foreign post and services side of the Guide; only the British and Irish Postal Orders portion is left out.",
+            note: "Guide Part II governs the foreign side: international mail arrangements, the categories and rates for letters, postcards, printed papers, small packets and parcels to foreign countries, and the documentation for exchanges. The British and Irish Postal Orders portion alone is excluded. Expect questions on what may go abroad, how it is charged and the restrictions that apply.",
+            videoQuery: "Post Office Guide Part 2 foreign post postal exam",
           },
         ],
       },
@@ -1086,11 +1008,13 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Basic terminologies related to IT",
-            note: "Everyday IT words — hardware, software, network, internet, email and the terms used in post-office computer systems.",
+            note: "The everyday vocabulary of computing — hardware (CPU, memory, input and output devices), software (system and application), operating systems, networks (LAN, WAN), the internet, email, browsers and common file formats. Post offices run on computerised systems such as the Core Banking Solution, so these words appear everywhere in postal work. Learn each term with a one-line meaning and an example.",
+            videoQuery: "basic computer terminology for postal exams",
           },
           {
             label: "Modernisation project of Department of Posts",
-            note: "How the Department is modernising — core banking, handheld devices, IT upgrades and the digital initiatives of India Post.",
+            note: "India Post's IT modernisation — the shift from paper registers to the Core Banking Solution for savings accounts, handheld devices for Gramin Dak Sevaks, e-post and internet banking, and the integrated mail and insurance systems. Know the aims: any-counter service, real-time accounts and doorstep digital payments. Questions check what each project does, not deep technical detail.",
+            videoQuery: "India Post IT modernisation project",
           },
         ],
       },
@@ -1102,7 +1026,8 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Products and Services: Mails, Banking & Remittances, Insurance, Stamps and Business (Reference: India Post Website)",
-            note: "The full current India Post portfolio — exactly as published on the official website.",
+            note: "The full India Post portfolio exactly as the website presents it: mail services (letter, parcel, speed post, business mail), banking (savings schemes, recurring and time deposits, PPF, Sukanya Samriddhi), remittances (money order, IMT, international transfers), insurance (PLI and RPLI), stamps and philately, and business solutions (business parcel, direct post, media post). The official website is the named reference — study its Products and Services pages section by section.",
+            videoQuery: "India Post products and services full list",
           },
         ],
       },
@@ -1114,15 +1039,18 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Postal Manual Volume VI – Part I",
-            note: "The savings-bank manual's first part — the rules that govern post office savings accounts.",
+            note: "Volume VI Part I is the savings-bank rulebook: the kinds of accounts, who may open them, deposits and withdrawals, interest calculation and the transfer of accounts between offices. Every savings-counter question in the exam traces back to these rules, so learn the limits and conditions by heart.",
+            videoQuery: "Postal Manual Volume 6 savings bank postal exam",
           },
           {
             label: "Postal Manual Volume VI – Part III (chapter I and II)",
-            note: "Only chapters I and II of Part III are asked — the delivery and postmen side of the savings manual.",
+            note: "Only chapters I and II of Part III are in the syllabus — the delivery side of savings work: how savings-bank instruments are delivered, the duties of delivering staff and the records they keep. Study the two chapters as a delivery manual; the rest of the volume is not asked.",
+            videoQuery: "Postal Manual Volume 6 Part 3 postal exam",
           },
           {
             label: "Updated SB Orders issued by Directorate till 31st December of the preceding year in which exam is being conducted",
-            note: "The Savings Bank Orders issued up to 31-12-2025 for this exam — the newest scheme rules and rate changes.",
+            note: "SB Orders are the standing instructions that keep the savings-bank rules current — new schemes, rate revisions, KYC changes and operational clarifications. The exam asks for the orders issued up to 31 December of the year before the exam year. Read the newest orders first: they carry the freshest rates and rule changes.",
+            videoQuery: "SB orders India Post savings bank",
           },
         ],
       },
@@ -1134,11 +1062,13 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Postal Manual Volume VII",
-            note: "The Railway Mail Service manual — sorting, mail guards, bags and the mail network.",
+            note: "Volume VII is the Railway Mail Service manual — how mail is sorted, exchanged and carried by train: sorting cases, mail guards, bags and their labels, due mails and the special arrangements of the mail network. Visualise the journey of a letter through the RMS and the rules fall into place.",
+            videoQuery: "Postal Manual Volume 7 RMS railway mail service",
           },
           {
             label: "Foreign Post Manual",
-            note: "How mail leaves India — foreign post rules, exchanges and international services.",
+            note: "The Foreign Post Manual governs international mail inside India — the foreign post offices, exchange offices, customs examination, dispatch and receipt of foreign mails and the accounting with foreign administrations. It explains what happens between a letter posted in India and its flight abroad.",
+            videoQuery: "Foreign Post Manual India Post",
           },
         ],
       },
@@ -1151,23 +1081,28 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Indian Geography",
-            note: "States, rivers, mountains and neighbours of India.",
+            note: "States and capitals, rivers and their basins, mountain ranges, coastal plains, neighbouring countries and important locations — the map of India as every exam expects it. Two questions come from this topic, usually direct facts, so a single well-revised map list covers them.",
+            videoQuery: "Indian geography for competitive exams",
           },
           {
             label: "Civics",
-            note: "The Constitution, the government structure and citizenship.",
+            note: "The Constitution's key features — fundamental rights and duties, the Union and State government structure, Parliament, the judiciary and citizenship. Keep the important Articles and the landmark amendments at your fingertips; two questions test exactly this range.",
+            videoQuery: "Indian civics polity for competitive exams",
           },
           {
             label: "General knowledge",
-            note: "Everyday national and international facts.",
+            note: "Current national and international affairs, important days, awards, sports, books and famous personalities — the everyday facts a well-read candidate absorbs from the news. Two questions with a wide range: steady reading is the only strategy.",
+            videoQuery: "general knowledge for competitive exams",
           },
           {
             label: "Indian culture & freedom struggle",
-            note: "Key movements, personalities and cultural milestones of the freedom struggle.",
+            note: "The major movements — 1857, the moderate and extremist phases, non-cooperation, civil disobedience and Quit India — with their leaders, dates and outcomes, plus India's cultural heritage in dance, music, art and festivals. Two questions reward a clean timeline and a few cultural milestones.",
+            videoQuery: "Indian freedom struggle culture for exams",
           },
           {
             label: "Ethics and morale study",
-            note: "Right conduct in public service — honesty, integrity and responsibility.",
+            note: "Right conduct in public service — honesty, integrity, impartiality, responsibility and respect for the citizen. A postal employee handles money and mail daily, so the questions come as situations: what is the correct, honest action? Judge every option against the citizen's trust.",
+            videoQuery: "ethics integrity public service exam",
           },
         ],
       },
@@ -1180,35 +1115,43 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
-            note: "The exact order of solving any sum: Brackets first, Orders (powers) next, then Division, Multiplication, Addition and Subtraction.",
+            note: "The exact order of solving any sum: Brackets first, Orders (powers and roots) next, then Division, Multiplication, Addition and Subtraction. Every simplification question is BODMAS in disguise; drill mixed-operation sums daily until the order is instinct.",
+            videoQuery: "BODMAS simplification tricks",
           },
           {
             label: "Percentage",
-            note: "Parts per hundred — increase, decrease and comparison.",
+            note: "Parts per hundred — converting fractions and decimals to percentages, increase and decrease, and successive changes. Percentage feeds profit-and-loss, interest and data interpretation, so accuracy here lifts the whole arithmetic section.",
+            videoQuery: "percentage short tricks",
           },
           {
             label: "Profit and loss",
-            note: "Cost price, selling price, profit percent and loss percent.",
+            note: "Cost price, selling price, profit percent and loss percent — the shopkeeper arithmetic of buying and selling, including discounts and marked prices. Learn the two core relations cold: profit or loss percent is always calculated on the cost price.",
+            videoQuery: "profit and loss short tricks",
           },
           {
             label: "Simple interest",
-            note: "Interest = Principal x Rate x Time divided by 100.",
+            note: "Interest = Principal x Rate x Time divided by 100 — the plain interest formula with no compounding. Questions give any three of the four quantities and ask for the fourth, so practise rearranging the formula in every direction.",
+            videoQuery: "simple interest short tricks",
           },
           {
             label: "Average",
-            note: "The equal-share value of a group of numbers.",
+            note: "The equal-share value of a group — total divided by count — including combined groups, missing values and speed averages. Watch the classic traps: averaging averages, and adding a new member that shifts the mean.",
+            videoQuery: "average short tricks",
           },
           {
             label: "Time and work",
-            note: "How long a job takes when people work together.",
+            note: "How long a job takes when people work together — the unit-rate method (one day's work per person) solves every variant, including pipes filling and emptying tanks. If A finishes in a days, A does 1/a of the work per day; add the rates when they work together.",
+            videoQuery: "time and work short tricks",
           },
           {
             label: "Time and distance",
-            note: "Speed, distance and time — including trains.",
+            note: "Speed = Distance / Time — uniform motion, trains crossing poles and platforms, boats with and against the stream, and average speed over a journey. Draw the motion as a simple line and the relation becomes visible.",
+            videoQuery: "time speed distance trains short tricks",
           },
           {
             label: "Unitary method",
-            note: "Find the value of one unit first, then the value of many.",
+            note: "Find the value of one unit first, then scale to many — the method behind direct and inverse proportion questions. It also powers time-and-work and time-and-distance sums, so master it before the shortcuts.",
+            videoQuery: "unitary method short tricks",
           },
         ],
       },
@@ -1220,7 +1163,8 @@ const paSaPapers: SyllabusPaper[] = [
         items: [
           {
             label: "Reasoning and Analytical Ability (Non Verbal / Pictorial)",
-            note: "Picture-based reasoning — figures, patterns and series solved without words.",
+            note: "Picture-based reasoning — series of figures, analogy of shapes, mirror and water images, paper folding and cutting, embedded figures and pattern completion. No words are involved; practise daily with timed sets until the transformations become recognisable at a glance. This single official row carries 20 of the 100 questions — the biggest block in Part B.",
+            videoQuery: "non verbal reasoning pictorial series tricks",
           },
         ],
       },
@@ -1243,6 +1187,7 @@ const paSaPapers: SyllabusPaper[] = [
           {
             label: "Computer data entry for 15 minutes — 1000 key depressions",
             note: "1000 key depressions plus or minus 5 percent — at least 950 and not more than 1050 key depressions in 15 minutes on the computer. Qualifying marks: 75 percent for Gen / OBC / EWS and 60 percent for SC / ST / PwBD.",
+            videoQuery: "data entry typing speed test 15 minutes practice",
           },
         ],
       },
@@ -1268,13 +1213,13 @@ export const examTracks: ExamTrack[] = [
     shortLabel: "PA · SA",
     title: "Postal Assistant / Sorting Assistant",
     status: "coming-soon",
-    tagline: "Official 2026 syllabus in — study materials not added yet",
+    tagline: "Official syllabus with notes and YouTube classes — series being added gradually",
     description:
-      "The PA/SA LDCE track for the 2026 vacancy year: one competitive Paper I of 100 questions in 120 minutes (Part A postal knowledge with IT, Part B arithmetic, awareness and reasoning) plus the qualifying data-entry skill test — the local language paper was removed in 2024. The official syllabus, exam date, eligibility and vacancies are in the Syllabus sheet. The dedicated PA/SA chapter series, PYQ sets and typing guidance have not been added yet; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track.",
+      "The PA/SA LDCE track: one competitive Paper I of 100 questions in 120 minutes (Part A postal knowledge with IT, Part B arithmetic, awareness and reasoning) plus the qualifying data-entry skill test — no language paper since 2024. The complete official syllabus is in the Syllabus sheet, every topic carrying a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track.",
     bookIds: [],
     papers: paSaPapers,
     pyqExamCodes: ["PA", "SA"],
-    notification: paSaNotification2026,
+    pattern: paSaPatternFacts,
   },
 ];
 

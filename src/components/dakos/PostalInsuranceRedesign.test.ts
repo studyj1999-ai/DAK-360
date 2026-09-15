@@ -21,18 +21,27 @@ describe("PLI/RPLI next-level redesign — official heritage and trust band", ()
     expect(source).toContain("30 days");
   });
 
-  it("renders the trust band and heritage stat strip from the shared infographic kit", () => {
+  it("renders the heritage stat strip from the shared infographic kit", () => {
     expect(source).toContain("MetricBanner");
     expect(source).toContain("variant=\"dark\"");
-    expect(source).toContain("Why families choose postal life insurance");
-    expect(source).toContain("online payment success");
-    expect(source).toContain("claim with nomination");
-    expect(source).toContain("80C deduction / yr");
+    expect(source).toContain("years of trust");
+    expect(source).toContain("max sum assured");
+    expect(source).toContain("bonus per ₹1,000 / yr");
+  });
+
+  it("no longer shows the government-backed trust band — removed on request", () => {
+    expect(source).not.toContain("Why families choose postal life insurance");
+    expect(source).not.toContain("Government-backed trust");
+    expect(source).not.toContain("online payment success");
+    expect(source).not.toContain("claim with nomination");
+    expect(source).not.toContain("80C deduction / yr");
+    expect(source).not.toContain("Official norms:");
+    expect(source).not.toContain("function TrustBand");
   });
 });
 
 describe("PLI/RPLI next-level redesign — official eligibility panel", () => {
-  it("presents the official PLI eligibility list", () => {
+  it("presents the official PLI eligibility list in the expanded full-sentence format", () => {
     expect(source).toContain("function EligibilityPanel(");
     expect(source).toContain("Who can buy");
     expect(source).toContain("Central & State Government employees");
@@ -40,14 +49,19 @@ describe("PLI/RPLI next-level redesign — official eligibility panel", () => {
     expect(source).toContain("Professionals");
     expect(source).toContain("Companies with 10%+ Govt / PSU stake");
     expect(source).toContain("Credit co-operative societies");
+    // Expanded format: one roomy row per category with the full note sentence.
+    expect(source).toContain("text-[13px] font-black leading-5\">{c.label}");
+    expect(source).toContain("text-[11px] leading-4 text-muted-foreground\">{c.note}");
+    expect(source).toContain("Every regular Central or State Government employee is eligible");
   });
 
-  it("presents the official RPLI eligibility list", () => {
+  it("presents the official RPLI eligibility list in the expanded format", () => {
     expect(source).toContain("Rural residents");
     expect(source).toContain("Gramin Dak Sevaks (GDS)");
     expect(source).toContain("Gram Panchayat & rural staff");
     expect(source).toContain("Farmers, artisans & self-employed");
     expect(source).toContain("No income proof");
+    expect(source).toContain("Anyone living in a rural area can buy RPLI");
   });
 
   it("links the eligibility panel to the official family page", () => {
@@ -57,7 +71,7 @@ describe("PLI/RPLI next-level redesign — official eligibility panel", () => {
 });
 
 describe("PLI/RPLI next-level redesign — how to buy and FAQ", () => {
-  it("walks the official purchase route with the shared process flow", () => {
+  it("walks the official purchase route as an expanded vertical stepper — six full steps", () => {
     expect(source).toContain("function HowToBuyBand(");
     expect(source).toContain("How to buy {family} — six simple steps");
     expect(source).toContain("HOW_TO_BUY_STEPS");
@@ -65,6 +79,11 @@ describe("PLI/RPLI next-level redesign — how to buy and FAQ", () => {
     expect(source).toContain("Go to the PLI counter");
     expect(source).toContain("Receive the policy bond");
     expect(source).toContain("Open the customer portal");
+    // Expanded format: vertical list, every step row carries its full note.
+    expect(source).toContain("HOW_TO_BUY_STEPS.map((step, i)");
+    expect(source).toContain("text-sm font-black leading-5\">{step.title}");
+    expect(source).toContain("text-xs leading-5 text-muted-foreground\">{step.note}");
+    expect(source).not.toContain("<ProcessFlow accent={accent} steps={HOW_TO_BUY_STEPS} />");
   });
 
   it("answers the essential customer questions with official facts", () => {

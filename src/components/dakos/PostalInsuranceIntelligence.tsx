@@ -8,7 +8,7 @@ import {
   IndianRupee, ArrowRight, Clock3, Scale, AlertTriangle,
   Building2, Factory, GraduationCap, Stethoscope, Briefcase,
   HeartHandshake, Tractor, Wheat, MapPin, Users, HelpCircle,
-  ChevronDown, Award, Timer, Mail, Sparkles, Keyboard, RotateCcw,
+  ChevronDown, Award, Mail, Sparkles, Keyboard, RotateCcw,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -363,35 +363,35 @@ type EligibilityIcon = keyof typeof ELIGIBILITY_ICONS;
 
 const ELIGIBILITY_CATEGORIES: Record<InsuranceFamily, Array<{ icon: EligibilityIcon; label: string; note: string }>> = {
   PLI: [
-    { icon: "Building2", label: "Central & State Government employees", note: "The classic PLI audience since 1884" },
-    { icon: "ShieldCheck", label: "Defence & Para-Military services", note: "Army, Navy, Air Force and CAPFs" },
-    { icon: "Factory", label: "Central & State PSUs", note: "Public sector undertakings" },
-    { icon: "Landmark", label: "Banks & financial institutions", note: "Nationalised banks and FIs" },
-    { icon: "MapPin", label: "Local bodies", note: "Municipalities, boards, corporations" },
-    { icon: "GraduationCap", label: "Aided educational institutions", note: "Government and aided schools, universities" },
-    { icon: "Stethoscope", label: "Professionals", note: "Doctors, engineers, CAs, architects and more" },
-    { icon: "Briefcase", label: "Companies with 10%+ Govt / PSU stake", note: "The official stake rule applies" },
-    { icon: "HeartHandshake", label: "Credit co-operative societies", note: "Co-operative sector employees" },
+    { icon: "Building2", label: "Central & State Government employees", note: "Every regular Central or State Government employee is eligible — the classic PLI audience the scheme has served since 1884." },
+    { icon: "ShieldCheck", label: "Defence & Para-Military services", note: "Army, Navy, Air Force, CAPFs and allied services can buy PLI on the same terms as civil servants." },
+    { icon: "Factory", label: "Central & State PSUs", note: "Employees of public sector undertakings of the Centre or a State are on the official eligibility list." },
+    { icon: "Landmark", label: "Banks & financial institutions", note: "Staff of nationalised banks, regional rural banks and other financial institutions qualify." },
+    { icon: "MapPin", label: "Local bodies", note: "Employees of municipalities, district boards, corporations and other local bodies are covered." },
+    { icon: "GraduationCap", label: "Aided educational institutions", note: "Teaching and non-teaching staff of Government and Government-aided schools, colleges and universities." },
+    { icon: "Stethoscope", label: "Professionals", note: "Doctors, engineers, chartered accountants, architects and other professionals are now expressly eligible." },
+    { icon: "Briefcase", label: "Companies with 10%+ Govt / PSU stake", note: "Any company in which the Government or a PSU holds at least 10% of the shares — the official stake rule." },
+    { icon: "HeartHandshake", label: "Credit co-operative societies", note: "Employees of credit co-operative societies that satisfy the Department's conditions." },
   ],
   RPLI: [
-    { icon: "Tractor", label: "Rural residents", note: "Any occupation — no income proof needed" },
-    { icon: "Mail", label: "Gramin Dak Sevaks (GDS)", note: "Cover continues after retirement" },
-    { icon: "Users", label: "Gram Panchayat & rural staff", note: "Panchayats and rural local bodies" },
-    { icon: "Landmark", label: "Regional rural bank employees", note: "RRB staff serving rural India" },
-    { icon: "Briefcase", label: "Contract postal staff", note: "India Post contingent staff" },
-    { icon: "Wheat", label: "Farmers, artisans & self-employed", note: "The heart of rural RPLI" },
+    { icon: "Tractor", label: "Rural residents", note: "Anyone living in a rural area can buy RPLI — any occupation, and no income proof is needed." },
+    { icon: "Mail", label: "Gramin Dak Sevaks (GDS)", note: "GDS can insure themselves under RPLI, and the cover continues after retirement." },
+    { icon: "Users", label: "Gram Panchayat & rural staff", note: "Sarpanches, panchayat secretaries and staff of rural local bodies." },
+    { icon: "Landmark", label: "Regional rural bank employees", note: "RRB staff who serve rural India are eligible." },
+    { icon: "Briefcase", label: "Contract postal staff", note: "India Post staff on contract, including those engaged in rural offices." },
+    { icon: "Wheat", label: "Farmers, artisans & self-employed", note: "The heart of RPLI — cultivators, craftspeople, shopkeepers and self-employed villagers." },
   ],
 };
 
 // ─── How to buy — the official purchase route in simple steps ────────────────
 
 const HOW_TO_BUY_STEPS = [
-  { title: "Check your eligibility", note: "Enter your date of birth above — this page shows which policies match your age." },
-  { title: "Collect your documents", note: "Age proof, ID, address proof and recent photographs." },
-  { title: "Go to the PLI counter", note: "Nearest Head Post Office — or start online at pli.indiapost.gov.in." },
-  { title: "Fill the proposal form", note: "Sign it and pay the first premium at the counter." },
-  { title: "Medical only if needed", note: "No medical exam up to ₹25 lakh PLI / ₹5 lakh RPLI." },
-  { title: "Receive the policy bond", note: "Cover starts from the date of acceptance." },
+  { title: "Check your eligibility", note: "Enter your date of birth above — this page instantly shows which policies match your age and what they cost." },
+  { title: "Collect your documents", note: "Keep ready an age proof, ID proof, address proof and recent passport photographs of the person being insured." },
+  { title: "Go to the PLI counter", note: "Visit the PLI counter at your nearest Head Post Office, or start online at pli.indiapost.gov.in from home." },
+  { title: "Fill the proposal form", note: "Complete the proposal form, sign it and pay the first premium at the counter — the receipt starts your file." },
+  { title: "Medical only if needed", note: "No medical examination is required up to ₹25 lakh sum assured for PLI and ₹5 lakh for RPLI." },
+  { title: "Receive the policy bond", note: "Once the proposal is accepted, the policy bond is issued and your cover starts from the date of acceptance." },
 ];
 
 // ─── FAQ — official answers in simple English ───────────────────────────────
@@ -1767,7 +1767,8 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Expanded category list — every eligible group spelled out in full */}
+      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
         {categories.map((c, i) => {
           const Icon = ELIGIBILITY_ICONS[c.icon];
           return (
@@ -1776,18 +1777,18 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
               initial={{ opacity: 0, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.04 * i, duration: 0.25 }}
-              className="flex items-start gap-2.5 rounded-xl border border-border bg-background/40 px-3 py-2"
+              transition={{ delay: 0.03 * i, duration: 0.25 }}
+              className="flex items-start gap-3 rounded-xl border border-border bg-background/40 px-3.5 py-3"
             >
               <div
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                style={{ backgroundColor: `${accent}12` }}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+                style={{ backgroundColor: `${accent}14` }}
               >
-                <Icon className="h-4 w-4" style={{ color: accent }} />
+                <Icon className="h-5 w-5" style={{ color: accent }} />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-black leading-4">{c.label}</p>
-                <p className="text-[9px] leading-3 text-muted-foreground">{c.note}</p>
+                <p className="text-[13px] font-black leading-5">{c.label}</p>
+                <p className="mt-1 text-[11px] leading-4 text-muted-foreground">{c.note}</p>
               </div>
             </motion.div>
           );
@@ -1815,46 +1816,6 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
   );
 }
 
-// ─── Trust band — why families trust postal life insurance ──────────────────
-
-function TrustBand({ family }: { family: InsuranceFamily }) {
-  const accent = familyAccent(family);
-  return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="mb-4 flex items-start gap-3">
-        <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-          style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
-        >
-          <Award className="h-5 w-5" style={{ color: accent }} />
-        </div>
-        <div className="min-w-0">
-          <p className="text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground">Government-backed trust</p>
-          <h3 className="text-[15px] font-black leading-tight">Why families choose postal life insurance</h3>
-          <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-            The oldest life insurer in India, run by the Department of Posts — not a private company.
-          </p>
-        </div>
-      </div>
-
-      <MetricBanner
-        metrics={[
-          { label: "oldest life insurer", value: "1 Feb 1884", icon: <ShieldCheck className="h-3 w-3 text-primary" /> },
-          { label: "online payment success", value: "99.99%", icon: <CheckCircle2 className="h-3 w-3 text-emerald-600" /> },
-          { label: "claim with nomination", value: "30 days", icon: <Timer className="h-3 w-3 text-primary" /> },
-          { label: "80C deduction / yr", value: "₹1.5 lakh", icon: <ReceiptText className="h-3 w-3 text-primary" /> },
-        ]}
-      />
-
-      <p className="mt-3 text-[9px] leading-4 text-muted-foreground">
-        Official norms: PLI customer portal success rate 99.99% since July 2021 (India Post brochure); death claims with nomination
-        settled within 30 days; premiums deductible under Section 80C and proceeds tax-free under Section 10(10D), subject to
-        its conditions.
-      </p>
-    </div>
-  );
-}
-
 // ─── How to buy — official route in simple steps ────────────────────────────
 
 function HowToBuyBand({ family }: { family: InsuranceFamily }) {
@@ -1877,7 +1838,30 @@ function HowToBuyBand({ family }: { family: InsuranceFamily }) {
         </div>
       </div>
 
-      <ProcessFlow accent={accent} steps={HOW_TO_BUY_STEPS} />
+      {/* Expanded vertical steps — every step fully spelled out, nothing hidden */}
+      <ol className="relative space-y-2.5">
+        {HOW_TO_BUY_STEPS.map((step, i) => (
+          <motion.li
+            key={step.title}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.05 * i, duration: 0.3 }}
+            className="flex items-start gap-3.5 rounded-2xl border border-border bg-background/40 p-3.5"
+          >
+            <span
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-black text-white shadow-md"
+              style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)` }}
+            >
+              {i + 1}
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-black leading-5">{step.title}</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{step.note}</p>
+            </div>
+          </motion.li>
+        ))}
+      </ol>
 
       <div className="mt-3.5 flex flex-wrap items-center gap-2">
         <Button
@@ -2347,11 +2331,6 @@ export default function PostalInsuranceIntelligence() {
       {/* ── OFFICIAL ELIGIBILITY ──────────────────────────────────────────── */}
       <div className="mt-4">
         <EligibilityPanel family={family} />
-      </div>
-
-      {/* ── TRUST BAND ────────────────────────────────────────────────────── */}
-      <div className="mt-4">
-        <TrustBand family={family} />
       </div>
 
       {/* ── VIEW SWITCHER ─────────────────────────────────────────────────── */}

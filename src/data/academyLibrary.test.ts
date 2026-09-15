@@ -150,34 +150,26 @@ describe("academy library data — built manual by manual", () => {
     expect(paSa?.bookIds).toEqual([]);
   });
 
-  it("carries the official PA/SA LDCE 2026 notification — exam date, schedule, eligibility, vacancies", () => {
+  it("carries the standing PA/SA LDCE pattern facts — and no cycle notification (the 2026 exam has passed)", () => {
     const paSa = examTracks.find((t) => t.id === "pa-sa");
-    const n = paSa?.notification;
-    expect(n).toBeDefined();
-    expect(n?.refNo).toBe("R&E/1-12/2026");
-    expect(n?.dated).toBe("11-05-2026");
-    expect(n?.examDate).toBe("21-06-2026");
-    expect(n?.examDay).toBe("Sunday");
-    expect(n?.examTime).toBe("10:00 AM");
-    expect(n?.applyBy).toBe("29-05-2026");
-    // All six schedule milestones of the notification.
-    expect(n?.schedule).toHaveLength(6);
-    expect(n?.schedule[0].date).toContain("11-05-2026");
-    expect(n?.schedule[5].date).toContain("21-06-2026");
-    // Category A and B eligibility, counted as on 01-01-2026.
-    expect(n?.eligibility.map((e) => e.heading)).toEqual(["Category (A)", "Category (B)"]);
-    expect(n?.eligibilityNotes.some((note) => note.includes("01-01-2026"))).toBe(true);
-    // Vacancies: 7 + 198 + 38 = 243 tentative posts.
-    expect(n?.vacancies.map((v) => v.total)).toEqual([7, 198, 38]);
-    expect(n?.vacancies.reduce((sum, v) => sum + v.total, 0)).toBe(243);
-    expect(n?.vacancies.reduce((sum, v) => sum + v.pwbdTotal, 0)).toBe(10);
+    const p = paSa?.pattern;
+    expect(p).toBeDefined();
+    // The date-bound notification is gone — no exam date, apply-by, schedule,
+    // centres, eligibility or vacancies remain on the track.
+    expect((paSa as unknown as { notification?: unknown }).notification ?? null).toBeNull();
+    // No language paper — the standing Paper II removal.
+    expect(p?.noLanguagePaper).toContain("29-05-2024");
+    expect(p?.noLanguagePaper).toContain("no language paper");
     // Qualifying marks for Paper I and the DEST.
-    expect(n?.qualifyingPaper1.find((q) => q.category === "SC / ST")?.marks).toContain("33%");
-    expect(n?.qualifyingDest.find((q) => q.category === "Gen / OBC / EWS")?.marks).toBe("75%");
-    // The language paper removal and the selection rules.
-    expect(n?.paper2Removed).toContain("29-05-2024");
-    expect(n?.selectionNotes.some((s) => s.includes("three times"))).toBe(true);
-    expect(n?.sources.length).toBeGreaterThanOrEqual(4);
+    expect(p?.qualifyingPaper1.find((q) => q.category === "SC / ST")?.marks).toContain("33%");
+    expect(p?.qualifyingPaper1.find((q) => q.category === "Others")?.marks).toContain("40%");
+    expect(p?.qualifyingDest.find((q) => q.category === "Gen / OBC / EWS")?.marks).toBe("75%");
+    // The selection rules.
+    expect(p?.selectionNotes.some((s) => s.includes("three times"))).toBe(true);
+    expect(p?.selectionNotes.some((s) => s.includes("never added to the merit"))).toBe(true);
+    // The standing Directorate-letter sources.
+    expect(p?.sources.length).toBeGreaterThanOrEqual(4);
+    expect(p?.sources.some((s) => s.includes("17-08/2018-SPB-I"))).toBe(true);
   });
 
   it("lists every official PA/SA LDCE topic word-for-word from the notification", () => {
@@ -222,6 +214,12 @@ describe("academy library data — built manual by manual", () => {
     // The PA/SA track borrows no lessons — topics carry no chapter links.
     expect(topics.length).toBeGreaterThanOrEqual(25);
     expect((paSa?.papers ?? []).every((p) => p.groups.every((g) => g.items.every((i) => !i.chapterIds)))).toBe(true);
+    // Every PA/SA topic carries a full study note and a YouTube class query.
+    const items = (paSa?.papers ?? []).flatMap((p) => p.groups.flatMap((g) => g.items));
+    expect(items.length).toBe(25);
+    expect(items.every((i) => (i.note ?? "").length >= 120)).toBe(true);
+    expect(items.every((i) => (i.videoQuery ?? "").length >= 5)).toBe(true);
+    expect(items.filter((i) => i.videoQuery).length).toBe(25);
   });
 
   it("resolves track ids safely, falling back to the first track", () => {

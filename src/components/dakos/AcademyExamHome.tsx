@@ -12,7 +12,6 @@ import { useMemo } from "react";
 import {
   ArrowLeft,
   BookOpen,
-  CalendarDays,
   CheckCircle2,
   ChevronRight,
   ClipboardList,
@@ -21,14 +20,11 @@ import {
   Footprints,
   HardHat,
   ListVideo,
-  MapPin,
-  Megaphone,
   NotebookPen,
   PiggyBank,
   PlayCircle,
   RotateCcw,
   Train,
-  Users,
 } from "lucide-react";
 import type { AcademyChapter } from "@/data/academyChapters";
 import {
@@ -65,14 +61,6 @@ export default function AcademyExamHome({
   onResetProgress: () => void;
 }) {
   const comingSoon = examTrack.status === "coming-soon";
-  const notification = examTrack.notification ?? null;
-
-  // Pretty display date: "21-06-2026" → "21 June 2026".
-  const prettyNotificationDate = (dmy: string) => {
-    const [d, m, y] = dmy.split("-");
-    const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    return `${Number(d)} ${months[Number(m) - 1] ?? m} ${y}`;
-  };
 
   // The track's books, in shelf order — chapters are grouped by these manuals.
   const trackBooks = useMemo(
@@ -133,7 +121,7 @@ export default function AcademyExamHome({
             <h1 className="mt-3.5 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
             <p className="mt-3 text-sm leading-6 text-white/85">
               {comingSoon
-                ? "The official 2026 syllabus, exam pattern and notification are ready in the Syllabus door — the LDCE exam is on Sunday, 21 June 2026 at 10:00 AM. The study materials have not been added yet — no chapters, PYQ sets or typing guidance from this track. Study the complete MTS · Postman · Mail Guard track in the meantime; this page will open with its dedicated series when it is written."
+                ? "The official syllabus, exam pattern and the DEST pass-zone are ready in the Syllabus door — every topic with a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually. Until then, study the complete MTS · Postman · Mail Guard track beside this one; nothing is borrowed between tracks."
                 : examTrack.description}
             </p>
           </div>
@@ -169,38 +157,6 @@ export default function AcademyExamHome({
           </div>
         </div>
       </div>
-
-      {/* ── The official notification card — exam date, apply-by, vacancies ── */}
-      {notification && (
-        <div className="overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 p-5 text-white shadow-lg sm:p-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.14em] backdrop-blur-sm">
-                  <Megaphone className="h-3 w-3" aria-hidden /> Official notification — {notification.refNo}
-                </span>
-                <span className="text-[10px] font-bold text-white/70">dated {notification.dated}</span>
-              </div>
-              <p className="mt-2 text-base font-black leading-tight sm:text-lg">
-                Exam: {notification.examDay}, {prettyNotificationDate(notification.examDate)} — {notification.examTime} sharp
-              </p>
-              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold leading-4 text-white/80">
-                <span className="inline-flex items-center gap-1"><CalendarDays className="h-3 w-3" aria-hidden /> Apply by {prettyNotificationDate(notification.applyBy)}</span>
-                <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" aria-hidden /> {notification.centres}</span>
-                <span className="inline-flex items-center gap-1"><Users className="h-3 w-3" aria-hidden /> {notification.vacancies.reduce((sum, v) => sum + v.total, 0)} tentative posts</span>
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onOpenSyllabus}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-emerald-900 shadow transition hover:bg-white/90"
-            >
-              <FileText className="h-3.5 w-3.5" aria-hidden /> Open syllabus &amp; notification
-              <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* ── Continue reading — hidden on a track without its own materials ── */}
       {!comingSoon && (lastBook && lastChapter ? (
@@ -274,15 +230,16 @@ export default function AcademyExamHome({
                 <HardHat className="h-4 w-4" aria-hidden />
               </span>
               <div>
-                <p className="text-base font-black">PA/SA study materials not added yet</p>
+                <p className="text-base font-black">PA/SA study materials being added gradually</p>
                 <p className="text-xs font-semibold text-muted-foreground">Nothing is borrowed from another exam&apos;s shelf</p>
               </div>
             </div>
             <p className="text-sm leading-6 text-muted-foreground">
-              The dedicated PA/SA chapter series, PYQ sets and typing-test guidance are not written yet — so this track
-              shows no chapters. The MTS · Postman · Mail Guard track beside it is complete with {academyLibraryStats.chapters} chapters,
-              {" "}{academyLibraryStats.rules} rules and {academyLibraryStats.pyqs} PYQs; study it from the exam picker until the
-              PA/SA series lands here.
+              The syllabus sheet already carries every official PA/SA topic with a study note and a YouTube class. The dedicated
+              chapter series, PYQ sets and typing-test guidance are being written gradually — until they land, this track shows
+              no chapters. The MTS · Postman · Mail Guard track beside it is complete with {academyLibraryStats.chapters} chapters,
+              {" "}{academyLibraryStats.rules} rules and {academyLibraryStats.pyqs} PYQs; study it from the exam picker while the
+              PA/SA series grows here.
             </p>
             <button
               type="button"

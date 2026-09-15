@@ -118,7 +118,7 @@ describe("AcademyExamHome — one exam, three things: materials, syllabus, PYQs"
 describe("Academy PA/SA track — no borrowed study materials", () => {
   it("shows the coming-soon exam home without any MTS/PM/MG chapters", () => {
     // The honest panel replaces the chapter lists on a track without materials.
-    expect(examHomeSource).toContain("PA/SA study materials not added yet");
+    expect(examHomeSource).toContain("PA/SA study materials being added gradually");
     expect(examHomeSource).toContain("Nothing is borrowed from another exam");
     expect(examHomeSource).toContain("Switch to the complete track");
     expect(examHomeSource).toContain('"Study materials not added yet"');
@@ -131,7 +131,7 @@ describe("Academy PA/SA track — no borrowed study materials", () => {
   });
 
   it("keeps the syllabus sheet honest: pattern real, materials absent", () => {
-    expect(syllabusSource).toContain("Study materials not added yet.");
+    expect(syllabusSource).toContain("Study materials being added gradually.");
     expect(syllabusSource).toContain("borrows nothing from the MTS");
     expect(syllabusSource).toContain('label="Chapters"');
     expect(syllabusSource).toContain('comingSoon ? "Not added"');

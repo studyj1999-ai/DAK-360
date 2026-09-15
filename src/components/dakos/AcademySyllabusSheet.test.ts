@@ -250,7 +250,7 @@ describe("Academy syllabus sheet — not a single topic missed", () => {
     }
   });
 
-  it("works for the PA/SA track too — the official 2026 pattern renders with the notification", () => {
+  it("works for the PA/SA track too — the standing pattern renders, cycle dates removed, notes and YouTube classes in", () => {
     const track = getExamTrack("pa-sa");
     expect(syllabusTopicCount(track.papers)).toBeGreaterThan(0);
     expect(track.papers[0].marksNumeric).toBe(100);
@@ -262,16 +262,21 @@ describe("Academy syllabus sheet — not a single topic missed", () => {
     const dest = track.papers.find((p) => p.code === "PAPER_III");
     expect(dest?.skillTest).toEqual({ target: 1000, low: 950, high: 1050 });
 
-    // The sheet renders the notification strip and the full details section.
-    expect(sheetSource).toContain("NotificationDetails");
-    expect(sheetSource).toContain("Official notification");
-    expect(sheetSource).toContain("notification.vacancies.reduce((sum, v) => sum + v.total, 0)");
-    expect(sheetSource).toContain("paper2Removed");
-    expect(sheetSource).toContain("No language paper in 2026 — Paper II removed");
-    expect(sheetSource).toContain("notification.schedule.map");
-    expect(sheetSource).toContain("notification.eligibility.map");
-    expect(sheetSource).toContain("notification.qualifyingPaper1.map");
-    expect(sheetSource).toContain("notification.selectionNotes.map");
+    // The passed cycle's date cards are gone — no notification, no exam-date strip.
+    expect(sheetSource).not.toContain("NotificationDetails");
+    expect(sheetSource).not.toContain("Official notification");
+    expect(sheetSource).not.toContain("examTrack.notification");
+    expect(sheetSource).not.toContain("21 June 2026");
+    // The standing pattern facts card replaces the notification in full.
+    expect(sheetSource).toContain("PatternFactsCard");
+    expect(sheetSource).toContain("How the exam works — the standing pattern");
+    expect(sheetSource).toContain("pattern.qualifyingPaper1.map");
+    expect(sheetSource).toContain("pattern.selectionNotes.map");
+    expect(sheetSource).toContain("No language paper — Paper II removed");
+    // Every topic row offers its YouTube class.
+    expect(sheetSource).toContain("item.videoQuery");
+    expect(sheetSource).toContain("Watch on YouTube");
+    expect(sheetSource).toContain("youtube.com/results?search_query=");
     // The skill meter is data-driven — one meter, two bands (600 MTS / 1000 PA-SA).
     expect(sheetSource).toContain("paper.skillTest");
     expect(sheetSource).toContain("KeyDepressionMeter target={paper.skillTest.target}");
@@ -279,14 +284,16 @@ describe("Academy syllabus sheet — not a single topic missed", () => {
     expect(sheetSource).not.toContain("{!comingSoon && (\n          <button\n            type=\"button\"\n            onClick={() => setAllGroups(!allOpen)}");
   });
 
-  it("renders the PA/SA exam home notification card and the honest materials panel together", () => {
+  it("renders the PA/SA exam home without the passed cycle's date cards, honest materials panel intact", () => {
     const examHomeSource = readFileSync(new URL("./AcademyExamHome.tsx", import.meta.url), "utf8");
-    expect(examHomeSource).toContain("examTrack.notification ?? null");
-    expect(examHomeSource).toContain("Open syllabus &amp; notification");
-    expect(examHomeSource).toContain("Official notification — {notification.refNo}");
-    // The honest materials story is untouched.
-    expect(examHomeSource).toContain("PA/SA study materials not added yet");
+    // The notification card is gone — the exam day has passed.
+    expect(examHomeSource).not.toContain("examTrack.notification");
+    expect(examHomeSource).not.toContain("Official notification");
+    expect(examHomeSource).not.toContain("21 June 2026");
+    // The honest materials story continues, now gradual.
+    expect(examHomeSource).toContain("PA/SA study materials being added gradually");
     expect(examHomeSource).toContain("Nothing is borrowed from another exam");
     expect(examHomeSource).toContain("Switch to the complete track");
+    expect(examHomeSource).toContain("every topic with a study note and a YouTube class");
   });
 });
