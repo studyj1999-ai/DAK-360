@@ -8,7 +8,7 @@ import {
   IndianRupee, ArrowRight, Clock3, Scale, AlertTriangle,
   Building2, Factory, GraduationCap, Stethoscope, Briefcase,
   HeartHandshake, Tractor, Wheat, MapPin, Users, HelpCircle,
-  ChevronDown, Award, Timer, Mail, Sparkles,
+  ChevronDown, Award, Timer, Mail, Sparkles, Keyboard,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -76,7 +76,7 @@ const SCHEMES: Scheme[] = [
     name: "Suraksha", fullName: "Whole Life Assurance", hindi: "सुरक्षा",
     tagline: "Lifelong protection with the highest PLI bonus",
     pitch: "Your family is protected for life — and every year your policy earns ₹76 for every ₹1,000 insured, guaranteed by the Government of India.",
-    accent: "#B91C1C", textClass: "text-red-700", bgClass: "bg-red-50",
+    accent: "#C2410C", textClass: "text-orange-700", bgClass: "bg-orange-50",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Sum assured + full accrued bonus paid at age 80 or on earlier death.",
@@ -97,7 +97,7 @@ const SCHEMES: Scheme[] = [
     name: "Santosh", fullName: "Endowment Assurance", hindi: "संतोष",
     tagline: "Choose your maturity age, receive a guaranteed lump sum",
     pitch: "Pick the age you want your money back — at 35, 40, 45, 50, 55, 58 or 60 — and every year your cover earns ₹52 per ₹1,000 assured. Most popular PLI plan.",
-    accent: "#C2410C", textClass: "text-orange-700", bgClass: "bg-orange-50",
+    accent: "#EA580C", textClass: "text-orange-700", bgClass: "bg-orange-50",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Sum assured + full accrued bonus paid at your chosen maturity age.",
@@ -138,7 +138,7 @@ const SCHEMES: Scheme[] = [
     name: "Sumangal", fullName: "Anticipated Endowment Assurance", hindi: "सुमंगल",
     tagline: "Money back at life milestones — children, education, marriage",
     pitch: "Receive 20% of your sum assured every 5 years. The final instalment with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
-    accent: "#7C3AED", textClass: "text-violet-700", bgClass: "bg-violet-50",
+    accent: "#D97706", textClass: "text-amber-700", bgClass: "bg-amber-50",
     entryMin: 19, entryMax: 40, saMin: 20000, saMax: 5000000,
     bonusRate: 48, terms: [15, 20],
     moneyBack: [
@@ -162,7 +162,7 @@ const SCHEMES: Scheme[] = [
     name: "Yugal Suraksha", fullName: "Joint Life Endowment Assurance", hindi: "युगल सुरक्षा",
     tagline: "One policy protecting both lives in a government-employee family",
     pitch: "Both spouses covered under one policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
-    accent: "#BE185D", textClass: "text-pink-700", bgClass: "bg-pink-50",
+    accent: "#9A3412", textClass: "text-orange-800", bgClass: "bg-orange-50",
     entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Full SA + bonus on first maturity age or on death of either life.",
@@ -182,7 +182,7 @@ const SCHEMES: Scheme[] = [
     name: "Children Policy", fullName: "PLI Children Endowment", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — premiums waived if parent dies",
     pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
-    accent: "#0369A1", textClass: "text-sky-700", bgClass: "bg-sky-50",
+    accent: "#E67E22", textClass: "text-orange-600", bgClass: "bg-orange-50",
     entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000,
     bonusRate: 52,
     maturityNote: "SA + bonus paid at child's maturity age. Parent is policyholder.",
@@ -286,7 +286,7 @@ const SCHEMES: Scheme[] = [
     name: "Gram Priya", fullName: "10-Year Rural Insurance", hindi: "ग्राम प्रिया",
     tagline: "Fastest return in RPLI — money back in just 10 years",
     pitch: "Need returns quickly? Receive 20% at year 4, 20% at year 7, and the final 60% with bonus at year 10. Designed for rural households with a 10-year planning horizon.",
-    accent: "#0E7490", textClass: "text-cyan-700", bgClass: "bg-cyan-50",
+    accent: "#2E7D32", textClass: "text-green-700", bgClass: "bg-green-50",
     entryMin: 18, entryMax: 45, saMin: 10000, saMax: 1000000,
     bonusRate: 45, terms: [10],
     moneyBack: [{ year: 4, pct: 20 }, { year: 7, pct: 20 }, { year: 10, pct: 60 }],
@@ -307,7 +307,7 @@ const SCHEMES: Scheme[] = [
     name: "Bal Jeevan Bima", fullName: "RPLI Children Policy", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — affordable rural child cover",
     pitch: "RPLI policyholders can protect their children from age 5. If the parent passes away, all future premiums are waived — the child's cover stays active.",
-    accent: "#1D4ED8", textClass: "text-blue-700", bgClass: "bg-blue-50",
+    accent: "#16A34A", textClass: "text-green-600", bgClass: "bg-green-50",
     entryMin: 5, entryMax: 20, saMin: 10000, saMax: 300000,
     bonusRate: 48,
     maturityNote: "SA + bonus paid at child's maturity age.",
@@ -496,7 +496,36 @@ function verdictFor(scheme: Scheme, verdicts: EligibilityVerdict[]): Eligibility
 
 /** The family accent used by section bands and the switcher. */
 function familyAccent(family: InsuranceFamily): string {
-  return family === "PLI" ? "#B91C1C" : "#15803D";
+  return family === "PLI" ? "#EA580C" : "#15803D";
+}
+
+// ─── DOB entry — type the digits or pick from the calendar ──────────────────
+
+/** "15071999" → "15-07-1999": progressive DD-MM-YYYY while the user types. */
+function formatDobDigits(raw: string): string {
+  const digits = raw.replace(/\D/g, "").slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+}
+
+/** "15-07-1999" → "1999-07-15" for the engine — null unless a real, past date. */
+function dobTextToIso(text: string): string | null {
+  const digits = text.replace(/\D/g, "");
+  if (digits.length !== 8) return null;
+  const dd = Number(digits.slice(0, 2));
+  const mm = Number(digits.slice(2, 4));
+  const yyyy = Number(digits.slice(4));
+  if (mm < 1 || mm > 12 || dd < 1 || dd > 31 || yyyy < 1900) return null;
+  const d = new Date(yyyy, mm - 1, dd);
+  if (d.getDate() !== dd || d.getMonth() !== mm - 1 || d.getFullYear() !== yyyy) return null;
+  if (d.getTime() > Date.now()) return null;
+  return `${yyyy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+}
+
+/** "1999-07-15" → "15-07-1999": a calendar pick shown inside the typed box. */
+function isoToDobText(iso: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(0, 4)}` : "";
 }
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
@@ -511,7 +540,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
 
 function DataCell({ label, value, green }: { label: string; value: string; green?: boolean }) {
   return (
-    <div className="rounded-xl border border-border bg-card px-3 py-2.5">
+    <div className="rounded-xl border border-border bg-card px-2.5 py-2">
       <p className="text-[9px] leading-3 text-muted-foreground">{label}</p>
       <p className={`mt-1 text-xs font-black leading-4 ${green ? "text-emerald-700" : ""}`}>{value}</p>
     </div>
@@ -656,7 +685,7 @@ function LifeTimeline({
   const x = (age: number) => ((age - from) / (to - from)) * 100;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-4">
       <div className="mb-1.5 flex items-center gap-2.5">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
           <Clock3 className="h-4.5 w-4.5 text-primary" />
@@ -873,7 +902,7 @@ function AgeOptionRow({
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1 px-4 py-3 text-left"
+        className="flex w-full flex-wrap items-center gap-x-2.5 gap-y-1 px-3.5 py-2.5 text-left"
         style={open ? { backgroundColor: `${scheme.accent}12` } : {}}
       >
         <motion.span
@@ -1387,29 +1416,29 @@ function SchemeCard({
         className="relative block w-full text-left disabled:cursor-not-allowed"
         style={{ backgroundColor: `${scheme.accent}0C` }}
       >
-        {/* Thick left accent bar */}
-        <div className="absolute left-0 top-0 h-full w-1.5" style={{ background: `linear-gradient(180deg, ${scheme.accent}, ${scheme.accent}66)` }} />
+        {/* Slim left accent bar */}
+        <div className="absolute left-0 top-0 h-full w-1" style={{ background: `linear-gradient(180deg, ${scheme.accent}, ${scheme.accent}66)` }} />
 
-        <div className="flex items-center gap-3.5 py-4 pl-5 pr-4">
+        <div className="flex items-center gap-3 py-2.5 pl-4 pr-3">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="text-[26px] font-black leading-none tracking-tight" style={{ color: scheme.accent }}>{scheme.hindi}</span>
-              <span className="text-sm font-bold text-foreground/80">{scheme.name}</span>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="text-[18px] font-black leading-none tracking-tight" style={{ color: scheme.accent }}>{scheme.hindi}</span>
+              <span className="text-xs font-bold text-foreground/80">{scheme.name}</span>
               <span
-                className="rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider"
+                className="rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider"
                 style={{ backgroundColor: `${scheme.accent}14`, color: scheme.accent }}
               >
                 {typeLabel(scheme)}
               </span>
               {scheme.moneyBack && (
-                <span className="rounded-full bg-violet-500/10 px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[8px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
                   pays as it grows
                 </span>
               )}
               {verdict && (
                 <Badge
                   variant="outline"
-                  className={`h-5 px-2 text-[9px] ${
+                  className={`h-4.5 px-1.5 text-[8px] ${
                     verdict.eligible === true ? "border-emerald-400 bg-emerald-50 text-emerald-800"
                     : verdict.eligible === false ? "border-amber-400 bg-amber-50 text-amber-800"
                     : "border-border bg-muted text-muted-foreground"
@@ -1419,24 +1448,24 @@ function SchemeCard({
                 </Badge>
               )}
             </div>
-            <p className="mt-1.5 truncate text-[11px] font-semibold leading-4 text-muted-foreground">{scheme.tagline}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-bold text-muted-foreground">
+            <p className="mt-1 truncate text-[10px] font-semibold leading-3.5 text-muted-foreground">{scheme.tagline}</p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[9px] font-bold text-muted-foreground">
               <span>Entry {scheme.entryMin}–{scheme.entryMax} yrs{scheme.policyClass === "CHILD" ? " (child)" : ""}</span>
               <span className="text-muted-foreground/40">·</span>
               <span>SA {formatInr(scheme.saMin)} – {formatInr(scheme.saMax)}</span>
             </div>
           </div>
-          <div className="shrink-0 rounded-xl border border-border bg-card px-3 py-2 text-center">
-            <p className="text-[8px] font-bold uppercase leading-3 text-muted-foreground">bonus/₹1k</p>
-            <p className="text-xl font-black leading-6" style={{ color: scheme.accent }}>₹{scheme.bonusRate}</p>
-            <p className="text-[8px] leading-3 text-muted-foreground">per year</p>
+          <div className="shrink-0 rounded-lg border border-border bg-card px-2.5 py-1.5 text-center">
+            <p className="text-[7.5px] font-bold uppercase leading-2.5 text-muted-foreground">bonus/₹1k</p>
+            <p className="text-base font-black leading-5" style={{ color: scheme.accent }}>₹{scheme.bonusRate}</p>
+            <p className="text-[7.5px] leading-2.5 text-muted-foreground">per year</p>
           </div>
           <motion.span
             className="flex shrink-0 items-center text-muted-foreground"
             animate={{ rotate: selected ? 90 : 0 }}
             transition={{ duration: 0.18 }}
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" />
           </motion.span>
         </div>
       </button>
@@ -1517,7 +1546,7 @@ function CompareMatrix({
     <div className="space-y-4">
       {/* Premium comparison bars — what cover costs per scheme */}
       {eligibleRows.filter((r) => r.startingMonthlyPremium !== null).length > 0 && (
-        <div className="rounded-2xl border border-border bg-card p-4">
+        <div className="rounded-2xl border border-border bg-card p-3.5">
           <div className="mb-3.5 flex flex-wrap items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
               <IndianRupee className="h-4.5 w-4.5 text-primary" />
@@ -1549,7 +1578,7 @@ function CompareMatrix({
 
       {/* Bonus-rate comparison bars */}
       {eligibleRows.length > 0 && (
-        <div className="rounded-2xl border border-border bg-card p-4">
+        <div className="rounded-2xl border border-border bg-card p-3.5">
           <div className="mb-3.5 flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
               <Scale className="h-4.5 w-4.5 text-primary" />
@@ -1723,7 +1752,7 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
   const infoUrl = family === "PLI" ? PLI_INFO_URL : RPLI_INFO_URL;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-4">
       <div className="mb-4 flex items-start gap-3">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -1748,7 +1777,7 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.04 * i, duration: 0.25 }}
-              className="flex items-start gap-2.5 rounded-xl border border-border bg-background/40 px-3 py-2.5"
+              className="flex items-start gap-2.5 rounded-xl border border-border bg-background/40 px-3 py-2"
             >
               <div
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
@@ -1791,7 +1820,7 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
 function TrustBand({ family }: { family: InsuranceFamily }) {
   const accent = familyAccent(family);
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-4">
       <div className="mb-4 flex items-start gap-3">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -1831,7 +1860,7 @@ function TrustBand({ family }: { family: InsuranceFamily }) {
 function HowToBuyBand({ family }: { family: InsuranceFamily }) {
   const accent = familyAccent(family);
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-4">
       <div className="mb-4 flex items-start gap-3">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -1883,7 +1912,7 @@ function FaqBand({ family }: { family: InsuranceFamily }) {
   const accent = familyAccent(family);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-2xl border border-border bg-card p-4">
       <div className="mb-4 flex items-start gap-3">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
@@ -1956,6 +1985,9 @@ type MatrixView = "cards" | "compare" | "timeline";
 
 export default function PostalInsuranceIntelligence() {
   const [dob, setDob] = useState("");
+  const [dobMode, setDobMode] = useState<"type" | "calendar">("type");
+  const [dobText, setDobText] = useState("");
+  const [dobError, setDobError] = useState(false);
   const [family, setFamily] = useState<InsuranceFamily>("PLI");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [sa, setSa] = useState(500000);
@@ -1997,6 +2029,28 @@ export default function PostalInsuranceIntelligence() {
     setSelectedId((prev) => (prev === id ? null : id));
   }, []);
 
+  /** One DOB source of truth: applies an ISO date and resets the open policy. */
+  const applyDob = (iso: string) => {
+    setDob(iso);
+    setSelectedId(null);
+  };
+
+  /** Typed entry — auto-formats 15071999 into 15-07-1999 and auto-chooses the date. */
+  const onDobType = (raw: string) => {
+    const text = formatDobDigits(raw);
+    const iso = dobTextToIso(text);
+    setDobText(text);
+    setDobError(!iso && text.replace(/\D/g, "").length === 8);
+    applyDob(iso ?? "");
+  };
+
+  /** Calendar entry — mirrors the pick into the typed box. */
+  const onDobCalendar = (iso: string) => {
+    setDobText(isoToDobText(iso));
+    setDobError(false);
+    applyDob(iso);
+  };
+
   const dobMaxDate = useMemo(() => {
     const d = new Date();
     d.setFullYear(d.getFullYear() - 5);
@@ -2010,12 +2064,66 @@ export default function PostalInsuranceIntelligence() {
 
   return (
     <div className="space-y-0">
+      {/* ── FAMILY CHOOSER — the PLI / RPLI picking icons come first ─────── */}
+      <div className="grid grid-cols-2 gap-2.5">
+        {(["PLI", "RPLI"] as InsuranceFamily[]).map((f) => {
+          const activeFamily = family === f;
+          const familySchemes = SCHEMES.filter((s) => s.family === f);
+          const fMeta = FAMILY_META[f];
+          const Icon = f === "PLI" ? Landmark : Tractor;
+          return (
+            <button
+              key={f}
+              type="button"
+              onClick={() => { setFamily(f); setSelectedId(null); }}
+              aria-pressed={activeFamily}
+              className={`relative overflow-hidden rounded-2xl border px-3.5 py-3 text-left transition-all ${
+                activeFamily
+                  ? f === "PLI"
+                    ? "border-orange-800 text-white shadow-lg shadow-orange-900/25"
+                    : "border-emerald-800 text-white shadow-lg shadow-emerald-900/25"
+                  : f === "PLI"
+                    ? "border-border bg-card text-muted-foreground hover:border-orange-300"
+                    : "border-border bg-card text-muted-foreground hover:border-emerald-300"
+              }`}
+              style={activeFamily ? { background: f === "PLI" ? "linear-gradient(135deg, #EA580C 0%, #9A3412 100%)" : "linear-gradient(135deg, #166534 0%, #065F46 100%)" } : {}}
+            >
+              {activeFamily && (
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-[0.07]"
+                  style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "16px 16px" }}
+                />
+              )}
+              <div className="relative flex items-center gap-2.5">
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${activeFamily ? "bg-white/15 text-white ring-1 ring-white/25" : "bg-muted text-muted-foreground"}`}>
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-base font-black tracking-tight">{f}</p>
+                    <Badge className={`h-4 px-1.5 text-[8px] ${activeFamily ? "border-white/25 bg-white/10 text-white" : "border-border bg-muted text-muted-foreground"}`}>
+                      Since {f === "PLI" ? "1884" : "1995"}
+                    </Badge>
+                  </div>
+                  <p className={`truncate text-[10px] font-bold leading-3.5 ${activeFamily ? "text-white/85" : ""}`}>
+                    {f === "PLI" ? "Postal Life Insurance" : "Rural Postal Life Insurance"}
+                  </p>
+                  <p className={`mt-1 text-[8.5px] font-bold leading-3 ${activeFamily ? "text-white/60" : "text-muted-foreground"}`}>
+                    {familySchemes.length} policies · max SA {fMeta.maxSa} · bonus {fMeta.bonusRange}/₹1k
+                  </p>
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
       {/* ── HERO BAND ──────────────────────────────────────────────────────── */}
       <div
-        className="relative overflow-hidden rounded-3xl"
+        className="relative mt-3 overflow-hidden rounded-3xl"
         style={{
           background: family === "PLI"
-            ? "linear-gradient(135deg, #991B1B 0%, #7C2D12 60%, #1C0A06 100%)"
+            ? "linear-gradient(135deg, #C2410C 0%, #7C2D12 60%, #431407 100%)"
             : "linear-gradient(135deg, #14532D 0%, #065F46 60%, #022C22 100%)",
         }}
       >
@@ -2072,18 +2180,50 @@ export default function PostalInsuranceIntelligence() {
           {/* DOB + SA + frequency entry */}
           <div className="mt-6 space-y-3.5">
             <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end">
-              <div className="flex-1 max-w-xs">
+              <div className="w-full max-w-[230px]">
                 <label className="mb-2 block text-[10px] font-bold text-white/70">
                   <CalendarDays className="mr-1 inline h-3 w-3" />
                   Date of Birth
                 </label>
-                <input
-                  type="date"
-                  value={dob}
-                  max={dobMaxDate}
-                  onChange={(e) => { setDob(e.target.value); setSelectedId(null); }}
-                  className="h-12 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 text-sm font-bold text-white placeholder:text-white/40 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30 [color-scheme:dark]"
-                />
+                <div className="flex items-stretch gap-1.5">
+                  {dobMode === "type" ? (
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      placeholder="DD-MM-YYYY"
+                      value={dobText}
+                      onChange={(e) => onDobType(e.target.value)}
+                      aria-label="Date of birth — type 15071999 and it becomes 15-07-1999"
+                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-3 text-[13px] font-black tabular-nums tracking-[0.04em] text-white placeholder:text-white/40 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
+                    />
+                  ) : (
+                    <input
+                      type="date"
+                      value={dob}
+                      max={dobMaxDate}
+                      onChange={(e) => onDobCalendar(e.target.value)}
+                      aria-label="Date of birth — pick from the calendar"
+                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-3 text-[13px] font-bold text-white backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30 [color-scheme:dark]"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setDobMode((m) => (m === "type" ? "calendar" : "type"))}
+                    title={dobMode === "type" ? "Switch to the calendar" : "Switch to typing"}
+                    aria-label={dobMode === "type" ? "Choose the date of birth from the calendar" : "Type the date of birth as digits"}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white/85 backdrop-blur transition hover:bg-white/25"
+                  >
+                    {dobMode === "type" ? <CalendarDays className="h-4 w-4" /> : <Keyboard className="h-4 w-4" />}
+                  </button>
+                </div>
+                {dobError ? (
+                  <p className="mt-1.5 text-[9px] font-bold text-amber-200">Check the date — type it as DD-MM-YYYY, e.g. 15071999.</p>
+                ) : (
+                  <p className="mt-1.5 text-[9px] font-semibold text-white/50">
+                    {dobMode === "type" ? "Type 15071999 → 15-07-1999" : "Picked from the calendar — or switch back to typing"}
+                  </p>
+                )}
               </div>
               <div>
                 <label className="mb-2 block text-[10px] font-bold text-white/70">
@@ -2096,9 +2236,11 @@ export default function PostalInsuranceIntelligence() {
                       key={s}
                       type="button"
                       onClick={() => { setSa(s); setCustomSa(""); }}
-                      className={`h-9 rounded-lg px-3 text-[11px] font-bold transition-all ${
+                      className={`h-10 rounded-lg px-3 text-[11px] font-bold transition-all ${
                         customSa === "" && sa === s
-                          ? "bg-white text-red-900 shadow"
+                          ? family === "PLI"
+                            ? "bg-white text-orange-900 shadow"
+                            : "bg-white text-emerald-900 shadow"
                           : "border border-white/20 bg-white/10 text-white/80 backdrop-blur hover:bg-white/20"
                       }`}
                     >
@@ -2111,7 +2253,7 @@ export default function PostalInsuranceIntelligence() {
                     placeholder="Custom ₹"
                     value={customSa}
                     onChange={(e) => setCustomSa(e.target.value.replace(/[^0-9]/g, ""))}
-                    className="h-9 w-28 rounded-lg border border-white/20 bg-white/10 px-2.5 text-[11px] font-bold text-white placeholder:text-white/40 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
+                    className="h-10 w-28 rounded-lg border border-white/20 bg-white/10 px-2.5 text-[11px] font-bold text-white placeholder:text-white/40 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
                   />
                 </div>
               </div>
@@ -2125,9 +2267,11 @@ export default function PostalInsuranceIntelligence() {
                       key={f}
                       type="button"
                       onClick={() => setFrequency(f)}
-                      className={`h-9 rounded-lg px-2.5 text-[10px] font-bold transition-all ${
+                      className={`h-10 rounded-lg px-2.5 text-[10px] font-bold transition-all ${
                         frequency === f
-                          ? "bg-white text-red-900 shadow"
+                          ? family === "PLI"
+                            ? "bg-white text-orange-900 shadow"
+                            : "bg-white text-emerald-900 shadow"
                           : "border border-white/20 bg-white/10 text-white/80 backdrop-blur hover:bg-white/20"
                       }`}
                     >
@@ -2181,52 +2325,6 @@ export default function PostalInsuranceIntelligence() {
             )}
           </div>
         </div>
-      </div>
-
-      {/* ── FAMILY SWITCHER ────────────────────────────────────────────────── */}
-      <div className="mt-4 grid grid-cols-2 gap-2.5">
-        {(["PLI", "RPLI"] as InsuranceFamily[]).map((f) => {
-          const activeFamily = family === f;
-          const familySchemes = SCHEMES.filter((s) => s.family === f);
-          const fMeta = FAMILY_META[f];
-          return (
-            <button
-              key={f}
-              type="button"
-              onClick={() => { setFamily(f); setSelectedId(null); }}
-              aria-pressed={activeFamily}
-              className={`relative overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all ${
-                activeFamily
-                  ? f === "PLI"
-                    ? "border-red-800 text-white shadow-lg shadow-red-900/25"
-                    : "border-emerald-800 text-white shadow-lg shadow-emerald-900/25"
-                  : "border-border bg-card text-muted-foreground hover:border-red-200"
-              }`}
-              style={activeFamily ? { background: f === "PLI" ? "linear-gradient(135deg, #B91C1C 0%, #7C2D12 100%)" : "linear-gradient(135deg, #166534 0%, #065F46 100%)" } : {}}
-            >
-              {activeFamily && (
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-[0.07]"
-                  style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "16px 16px" }}
-                />
-              )}
-              <div className="relative">
-                <div className="flex items-center gap-2">
-                  <p className="text-lg font-black tracking-tight">{f === "PLI" ? "PLI" : "RPLI"}</p>
-                  <Badge className={`h-4 px-1.5 text-[8px] ${activeFamily ? "border-white/25 bg-white/10 text-white" : "border-border bg-muted text-muted-foreground"}`}>
-                    Since {f === "PLI" ? "1884" : "1995"}
-                  </Badge>
-                </div>
-                <p className={`mt-0.5 text-[11px] font-bold leading-4 ${activeFamily ? "text-white/80" : ""}`}>
-                  {f === "PLI" ? "Postal Life Insurance" : "Rural Postal Life Insurance"}
-                </p>
-                <p className={`mt-1.5 text-[9px] font-bold leading-3.5 ${activeFamily ? "text-white/60" : "text-muted-foreground"}`}>
-                  {familySchemes.length} policies · max SA {fMeta.maxSa} · bonus {fMeta.bonusRange}/₹1k
-                </p>
-              </div>
-            </button>
-          );
-        })}
       </div>
 
       {/* ── OFFICIAL ELIGIBILITY ──────────────────────────────────────────── */}
@@ -2342,7 +2440,7 @@ export default function PostalInsuranceIntelligence() {
       </div>
 
       {/* ── FOOTER LINKS ───────────────────────────────────────────────────── */}
-      <div className="mt-4 rounded-2xl border border-border bg-card p-5">
+      <div className="mt-4 rounded-2xl border border-border bg-card p-4">
         <div className="mb-3 flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
             <Landmark className="h-4.5 w-4.5 text-primary" />

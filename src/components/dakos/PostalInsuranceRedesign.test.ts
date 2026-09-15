@@ -89,8 +89,8 @@ describe("PLI/RPLI next-level redesign — presentation upgrades", () => {
     expect(source).toContain("bonus per ₹1,000 / yr");
   });
 
-  it("enlarges the policy cards: big Hindi name, boxed bonus, richer stats", () => {
-    expect(source).toContain("text-[26px] font-black leading-none tracking-tight");
+  it("keeps the policy cards compact: small Hindi name, boxed bonus, slim rows", () => {
+    expect(source).toContain("text-[18px] font-black leading-none tracking-tight");
     expect(source).toContain("bonus/₹1k");
     expect(source).toContain("linear-gradient(180deg, ${scheme.accent}, ${scheme.accent}66)");
   });
@@ -105,5 +105,50 @@ describe("PLI/RPLI next-level redesign — presentation upgrades", () => {
     expect(source).toContain("INDICATIVE estimates");
     expect(source).toContain("the official quote always governs");
     expect(source).toContain("future bonuses are re-declared every year");
+  });
+});
+
+describe("PLI/RPLI mobile refinement — chooser first, typed DOB, family colours", () => {
+  it("opens the section with the PLI/RPLI choosing icons, then the family hero and policies", () => {
+    const chooser = source.indexOf("FAMILY CHOOSER");
+    const hero = source.indexOf("HERO BAND");
+    expect(chooser).toBeGreaterThan(-1);
+    expect(hero).toBeGreaterThan(chooser);
+    expect(source).toContain('f === "PLI" ? Landmark : Tractor');
+    expect(source).toContain("aria-pressed={activeFamily}");
+    expect(source).toContain("policies · max SA");
+  });
+
+  it("auto-chooses the DOB as the customer types — 15071999 becomes 15-07-1999", () => {
+    expect(source).toContain("function formatDobDigits(");
+    expect(source).toContain("function dobTextToIso(");
+    expect(source).toContain("function isoToDobText(");
+    expect(source).toContain('inputMode="numeric"');
+    expect(source).toContain('placeholder="DD-MM-YYYY"');
+    expect(source).toContain("Type 15071999 → 15-07-1999");
+    expect(source).toContain("onDobType");
+    expect(source).toContain("onDobCalendar");
+  });
+
+  it("keeps the calendar as the second entry method behind a mode toggle", () => {
+    expect(source).toContain('type="date"');
+    expect(source).toContain("dobMaxDate");
+    expect(source).toContain("setDobMode");
+    expect(source).toContain("<Keyboard");
+  });
+
+  it("sizes the DOB row like the rest of the entry controls — no oversized box", () => {
+    expect(source).not.toContain("h-12 w-full rounded-xl border border-white/20");
+    expect(source).toContain("h-10 min-w-0 flex-1 rounded-xl border border-white/20");
+  });
+
+  it("dresses PLI in orange and RPLI in green across the whole family identity", () => {
+    expect(source).toContain('family === "PLI" ? "#EA580C" : "#15803D"');
+    expect(source).toContain("linear-gradient(135deg, #C2410C 0%, #7C2D12 60%, #431407 100%)");
+    expect(source).toContain("linear-gradient(135deg, #EA580C 0%, #9A3412 100%)");
+    expect(source).toContain("linear-gradient(135deg, #14532D 0%, #065F46 60%, #022C22 100%)");
+    expect(source).not.toContain("#B91C1C");
+    expect(source).not.toContain("#991B1B");
+    expect(source).not.toContain("text-red-900");
   });
 });

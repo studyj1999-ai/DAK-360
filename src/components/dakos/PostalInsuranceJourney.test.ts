@@ -112,7 +112,7 @@ describe("PLI/RPLI expanding policy → age → detail accordion", () => {
 });
 
 describe("PLI/RPLI polish — family-aware hero, premium bars, collection checklist", () => {
-  it("gives each family its own hero: PLI red since 1884, RPLI green since 1995", () => {
+  it("gives each family its own hero: PLI orange since 1884, RPLI green since 1995", () => {
     expect(source).toContain('family === "PLI" ? "1884" : "1995"');
     expect(source).toContain('Since {family === "PLI" ? "1884" : "1995"}');
     expect(source).toContain("ग्रामीण डाक जीवन बीमा");
