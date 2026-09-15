@@ -18,6 +18,7 @@ import {
   Check,
   CheckCheck,
   ChevronRight,
+  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +27,8 @@ import {
   buildLiveNotificationFeed,
   relativeTimeLabel,
 } from "@/lib/liveNotifications";
+import { orderToNotification, recentOrdersForBell } from "@/lib/officialOrders";
+import { useOfficialOrders } from "@/lib/useOfficialOrders";
 import { type UserRole } from "@/data/dakOSData";
 import {
   dismissNotification,
@@ -124,6 +127,22 @@ export default function Home() {
     [feedClock]
   );
 
+  // ── Official Orders & Notices — live from indiapost.gov.in ── the
+  // freshest departmental orders join the bell as unread items with a
+  // direct PDF link; read/dismiss state persists by their stable ids.
+  const officialOrders = useOfficialOrders();
+  const officialOrderItems = useMemo(
+    () => recentOrdersForBell(officialOrders.orders).map((o) => orderToNotification(o)),
+    [officialOrders.orders]
+  );
+  const bellNotifications = useMemo(
+    () =>
+      [...liveNotifications, ...officialOrderItems].sort(
+        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+      ),
+    [liveNotifications, officialOrderItems]
+  );
+
   useEffect(() => {
     queueMicrotask(() => {
       setRole(loadRole());
@@ -187,8 +206,8 @@ export default function Home() {
 
   // ── Notification feed state (read / dismissed, persisted on this device) ──
   const visibleNotifications = useMemo(
-    () => liveNotifications.filter((n) => !notifState.dismissed.includes(n.id)),
-    [liveNotifications, notifState.dismissed]
+    () => bellNotifications.filter((n) => !notifState.dismissed.includes(n.id)),
+    [bellNotifications, notifState.dismissed]
   );
   const unreadNotifications = useMemo(
     () => visibleNotifications.filter((n) => !notifState.read.includes(n.id)),
@@ -487,7 +506,7 @@ export default function Home() {
                     </button>
                   ))}
                 </div>
-                <span className="hidden sm:block text-[9px] text-muted-foreground">Updates every minute · interest rates live from app data</span>
+                <span className="hidden sm:block text-[9px] text-muted-foreground">Updates every minute · rates live from app data · official orders from indiapost.gov.in</span>
               </div>
 
               {/* Scrollable notification list */}
@@ -528,7 +547,12 @@ export default function Home() {
                         onClick={() => {
                           markNotificationRead(n.id);
                           setNotifOpen(false);
-                          navigateTo("circulars");
+                          if (n.url) {
+                            // Official order — open the PDF on indiapost.gov.in.
+                            window.open(n.url, "_blank", "noopener,noreferrer");
+                          } else {
+                            navigateTo("circulars");
+                          }
                         }}
                       >
                         <div className="flex items-start gap-2 pr-6">
@@ -553,7 +577,10 @@ export default function Home() {
                               {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 border-red-500/40">Critical</Badge>}
                               {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 border-orange-500/40">High</Badge>}
                             </div>
-                            <div className="font-semibold text-xs">{n.title}</div>
+                            <div className="font-semibold text-xs flex items-center gap-1">
+                            {n.title}
+                            {n.url && <ExternalLink className="h-3 w-3 text-muted-foreground shrink-0" aria-label="Opens the official PDF" />}
+                          </div>
                             <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
                             <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
                               <span>{relativeTimeLabel(n.publishedAt)}</span>

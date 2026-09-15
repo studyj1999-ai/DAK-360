@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FileStack,
@@ -15,11 +15,15 @@ import {
   FileText,
   ArrowRight,
   Zap,
+  Radio,
+  ExternalLink,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { circulars, rules, manuals } from "@/data/dakOSData";
+import { INDIA_POST_ORDERS_URL } from "@/lib/officialOrders";
+import { useOfficialOrders } from "@/lib/useOfficialOrders";
 
 interface Props {
   onXpEarn: (amount: number, reason?: string) => void;
@@ -31,6 +35,8 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
   const [view, setView] = useState<View>("library");
   const [filter, setFilter] = useState<string>("All");
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [ordersOpen, setOrdersOpen] = useState(false);
+  const official = useOfficialOrders();
 
   const categories = ["All", "SB Order", "PLI", "Establishment", "IT", "Mail Operations", "Parcel", "Recruitment", "Training"];
   const filtered = filter === "All" ? circulars : circulars.filter((c) => c.category === filter);
@@ -47,7 +53,7 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
             <Badge variant="outline" className="text-[10px] py-0">SYSTEM 5</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Reference library with source boundaries · live official-feed and file ingestion are not connected yet
+            Reference library · official orders feed live from indiapost.gov.in · file ingestion not active yet
           </p>
         </div>
       </header>
@@ -85,6 +91,81 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
         >
           {view === "library" && (
             <div className="space-y-3">
+              {/* Official live feed — every order straight from indiapost.gov.in */}
+              <Card className="overflow-hidden border-emerald-500/30">
+                <button
+                  onClick={() => setOrdersOpen((v) => !v)}
+                  className="w-full text-left p-4 hover:bg-muted/30 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2 mb-1.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                        <Radio className="h-3 w-3" /> Live official feed
+                      </span>
+                      <Badge variant="outline" className="text-[10px] py-0">indiapost.gov.in</Badge>
+                      {official.status === "live" && (
+                        <Badge variant="outline" className="text-[10px] py-0 text-emerald-600">{official.orders.length} documents</Badge>
+                      )}
+                    </div>
+                    <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform flex-shrink-0 ${ordersOpen ? "rotate-180" : ""}`} />
+                  </div>
+                  <h3 className="font-bold text-sm mb-1">Orders &amp; Notices — straight from the source</h3>
+                  <p className="text-xs text-muted-foreground">
+                    {official.status === "loading" && "Connecting to the official India Post page…"}
+                    {official.status === "live" &&
+                      `Fetched ${new Date(official.fetchedAt ?? Date.now()).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} — newest first, tap a document to open its official PDF.`}
+                    {official.status === "offline" && "The official feed is unreachable right now — use the source link below and verify there."}
+                  </p>
+                </button>
+                <AnimatePresence>
+                  {ordersOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-4 pb-4 pt-1 border-t border-border space-y-2">
+                        {official.status === "loading" && (
+                          <p className="text-xs text-muted-foreground py-2">Loading the official list…</p>
+                        )}
+                        {official.status === "offline" && (
+                          <div className="p-3 rounded-md bg-amber-50/50 dark:bg-amber-950/10 border border-amber-200 dark:border-amber-900 text-xs">
+                            <p className="font-semibold">Official feed unreachable</p>
+                            <p className="mt-1 text-muted-foreground">{official.note}</p>
+                          </div>
+                        )}
+                        {official.status === "live" && official.orders.map((o) => (
+                          <div key={o.id} className="flex items-center gap-2 p-2 rounded-lg border border-border/60 hover:border-emerald-500/40 transition-colors">
+                            <Badge variant="secondary" className="text-[10px] py-0 font-mono shrink-0">{o.displayDate}</Badge>
+                            <div className="flex-1 min-w-0">
+                              <div className="text-xs font-semibold truncate">{o.title}</div>
+                              <div className="text-[10px] text-muted-foreground">{[o.size, o.version].filter(Boolean).join(" · ")}</div>
+                            </div>
+                            <a
+                              href={o.pdfUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 transition shrink-0"
+                            >
+                              <FileText className="h-3 w-3" /> PDF
+                            </a>
+                          </div>
+                        ))}
+                        <a
+                          href={INDIA_POST_ORDERS_URL}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-xs text-primary hover:underline pt-1"
+                        >
+                          Open the official Orders and Notices page <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </Card>
+
               <div className="flex items-center gap-2 flex-wrap">
                 <Filter className="h-3.5 w-3.5 text-muted-foreground" />
                 {categories.map((c) => (
