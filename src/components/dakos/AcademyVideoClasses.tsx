@@ -1,16 +1,21 @@
 "use client";
 
 /**
- * Academy Video Classes — the YouTube study route.
+ * Academy Video Classes — the YouTube study route, exam-wise.
  *
- * The free public classes of the Postoffice Coaching channel, mapped unit
- * by unit onto the official MTS / Postman / Mail Guard syllabus, so every
- * topic has a video to watch AND an in-app lesson whose notes you can
- * read. Classes carry an expandable notes panel (what it teaches, key
+ * MTS / Postman / Mail Guard: the free public classes of the Postoffice
+ * Coaching channel, mapped unit by unit onto the official syllabus, so
+ * every topic has a video to watch AND an in-app lesson whose notes you
+ * can read. Classes carry an expandable notes panel (what it teaches, key
  * rules, one-minute revision) set in clean, rich typography, a Watch
  * button straight to YouTube, and PDF links where the class ships them.
  *
- * All data is local and static (src/data/academyVideoClasses.ts).
+ * PA / SA: its own compact video route — every official LDCE syllabus
+ * topic as a small accordion row with a YouTube class to watch. Nothing
+ * of the MTS course is shown inside the PA/SA track (and vice versa).
+ *
+ * All data is local and static (src/data/academyVideoClasses.ts and
+ * src/data/academyLibrary.ts).
  */
 
 import { useMemo, useState } from "react";
@@ -33,7 +38,12 @@ import {
 } from "lucide-react";
 import { CountUp, StatTile } from "@/components/dakos/infographics/InfographicKit";
 import type { AcademyChapter } from "@/data/academyChapters";
-import { findBookOfChapter, type AcademyBook } from "@/data/academyLibrary";
+import {
+  findBookOfChapter,
+  type AcademyBook,
+  type ExamTrack,
+  type SyllabusGroup,
+} from "@/data/academyLibrary";
 import {
   demoVideoSets,
   durationMinutes,
@@ -48,6 +58,207 @@ import {
 } from "@/data/academyVideoClasses";
 
 export default function AcademyVideoClasses({
+  examTrack,
+  onOpenChapter,
+}: {
+  examTrack: ExamTrack;
+  onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
+}) {
+  // The PA/SA track gets its own video route — its syllabus topics each
+  // carry a YouTube class; no MTS course content inside it.
+  if (examTrack.id === "pa-sa") {
+    return <PaSaVideoRoute examTrack={examTrack} />;
+  }
+  return <MtsVideoRoute onOpenChapter={onOpenChapter} />;
+}
+
+/* ── The PA/SA video route — every syllabus topic with its class ─────────── */
+
+function PaSaVideoRoute({ examTrack }: { examTrack: ExamTrack }) {
+  // Expandable state — every group starts collapsed, one tap opens it.
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const toggleGroup = (key: string) =>
+    setOpenGroups((state) => ({ ...state, [key]: !state[key] }));
+
+  const papers = examTrack.papers;
+  const groups = papers.flatMap((paper) =>
+    paper.groups.map((group) => ({ paper, group, key: `${paper.code}::${group.label}` }))
+  );
+  const topics = groups.flatMap((entry) => entry.group.items);
+  const watchable = topics.filter((item) => item.videoQuery);
+
+  const allOpen = groups.length > 0 && groups.every((g) => openGroups[g.key]);
+
+  return (
+    <div className="space-y-4">
+      {/* ── Compact hero — the PA/SA video route ─────────────────────── */}
+      <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 p-5 text-white shadow-xl">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]">
+              <Youtube className="h-3.5 w-3.5" /> Video classes — this exam&apos;s syllabus
+            </div>
+            <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">{examTrack.shortLabel} — video classes</h1>
+            <p className="mt-2 max-w-2xl text-[13px] leading-6 text-white/85">
+              Every official topic of this exam&apos;s syllabus, one small row at a time — tap a group, then tap a topic to read
+              its note and watch its YouTube class. The dedicated PA/SA video series is being added gradually; until it lands,
+              each topic links to a class for exactly that topic. Nothing from the MTS · Postman · Mail Guard course is shown
+              inside this track.
+            </p>
+          </div>
+          <div className="grid shrink-0 grid-cols-2 gap-2 sm:w-64">
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
+              <p className="text-[10px] font-black uppercase tracking-[0.12em] text-white/75">Topics</p>
+              <p className="mt-1 text-xl font-black">{topics.length}</p>
+            </div>
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
+              <p className="text-[10px] font-black uppercase tracking-[0.12em] text-white/75">With a class</p>
+              <p className="mt-1 text-xl font-black">{watchable.length}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── The watch route — groups expand into topic rows ──────────── */}
+      <div className="flex items-center justify-between px-1">
+        <h2 className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
+          Watch the syllabus — {groups.length} topic groups
+        </h2>
+        <button
+          type="button"
+          onClick={() => setOpenGroups(Object.fromEntries(groups.map((g) => [g.key, !allOpen])))}
+          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider transition hover:bg-muted"
+        >
+          <MousePointerClick className="h-3 w-3" aria-hidden />
+          {allOpen ? "Collapse all groups" : "Expand all groups"}
+        </button>
+      </div>
+
+      <div className="grid gap-2.5">
+        {groups.map(({ paper, group, key }) => (
+          <PaSaGroupCard
+            key={key}
+            paperCode={paper.code.replace("_", " ")}
+            group={group}
+            open={!!openGroups[key]}
+            onToggle={() => toggleGroup(key)}
+          />
+        ))}
+      </div>
+
+      {/* ── How to study with this route ────────────────────────── */}
+      <div className="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-transparent p-4 text-sm leading-6 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-transparent">
+        <div className="flex items-center gap-2.5">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md">
+            <CheckCircle2 className="h-4 w-4" aria-hidden />
+          </span>
+          <p className="text-sm font-black">How to study with this route</p>
+        </div>
+        <ol className="mt-2.5 space-y-1.5 text-muted-foreground">
+          <li className="flex gap-2.5">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-emerald-500/15 text-[10px] font-black text-emerald-700 dark:text-emerald-300">1</span>
+            Open a group and tap <span className="font-bold text-foreground">Watch</span> — the class plays on YouTube, exactly on that syllabus topic.
+          </li>
+          <li className="flex gap-2.5">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-emerald-500/15 text-[10px] font-black text-emerald-700 dark:text-emerald-300">2</span>
+            Read the topic note under the same tap — the clear intent and the best explanation, in simple English.
+          </li>
+          <li className="flex gap-2.5">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-emerald-500/15 text-[10px] font-black text-emerald-700 dark:text-emerald-300">3</span>
+            Open the Syllabus door for the full official pattern — question counts, marks and the DEST pass zone.
+          </li>
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+/* ── One PA/SA topic group: compact accordion of topic rows ───────────── */
+
+function PaSaGroupCard({
+  paperCode,
+  group,
+  open,
+  onToggle,
+}: {
+  paperCode: string;
+  group: SyllabusGroup;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const watchable = group.items.filter((item) => item.videoQuery).length;
+  return (
+    <article className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-3 text-left transition hover:bg-muted/40"
+      >
+        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-muted text-[10px] font-black text-muted-foreground">
+          {group.items.length}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="text-[13px] font-black">{group.label}</span>
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">
+              {paperCode}
+            </span>
+            {group.count && (
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">
+                {group.count}
+              </span>
+            )}
+          </span>
+          {group.source && (
+            <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{group.source}</span>
+          )}
+        </span>
+        <span className="shrink-0 rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-red-700 dark:text-red-300">
+          {watchable} classes
+        </span>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+      </button>
+      {open && (
+        <div className="space-y-1.5 border-t bg-background/60 px-3 py-2.5">
+          {group.note && (
+            <p className="rounded-xl bg-muted/40 px-3 py-2 text-[11px] font-semibold leading-5 text-muted-foreground">
+              {group.note}
+            </p>
+          )}
+          {group.items.map((item) => (
+            <div key={item.label} className="rounded-xl border border-transparent bg-card p-2.5 transition hover:border-border hover:shadow-sm">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-red-500/10 text-red-600 dark:text-red-400">
+                  <Play className="h-3 w-3 translate-x-[1px]" fill="currentColor" aria-hidden />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[12.5px] font-bold leading-5">{item.label}</p>
+                  {item.note && <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{item.note}</p>}
+                  {item.videoQuery && (
+                    <a
+                      href={`https://www.youtube.com/results?search_query=${encodeURIComponent(item.videoQuery)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-1 text-[10px] font-black text-white transition hover:bg-red-700"
+                      aria-label={`Watch a YouTube class for ${item.label}`}
+                    >
+                      <Youtube className="h-3 w-3" aria-hidden /> Watch
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+/* ── The MTS / Postman / Mail Guard video route ────────────────────────── */
+
+function MtsVideoRoute({
   onOpenChapter,
 }: {
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
@@ -83,25 +294,25 @@ export default function AcademyVideoClasses({
   return (
     <div className="space-y-5">
       {/* ── Hero — the channel and the route ────────────────────────────── */}
-      <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-rose-700 via-red-600 to-orange-500 p-6 text-white shadow-xl sm:p-8">
+      <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-rose-700 via-red-600 to-orange-500 p-5 text-white shadow-xl sm:p-6">
         <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-amber-400/25 blur-3xl" aria-hidden />
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
               <Youtube className="h-3.5 w-3.5" /> Video classes — mapped to the syllabus
             </div>
-            <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Watch the syllabus, read the notes</h1>
-            <p className="mt-3 text-sm leading-6 text-white/85">
+            <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Watch the syllabus, read the notes</h1>
+            <p className="mt-2 text-[13px] leading-6 text-white/85">
               The free YouTube classes of {videoChannel.name} ({videoChannel.handle}), arranged unit by unit along the
               official MTS · Postman · Mail Guard syllabus. Every class opens the video on YouTube, and every postal
               class also carries its readable notes right here — key rules and a one-minute revision under the same tap.
             </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <a
                 href={videoChannel.courseUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-rose-700 transition hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-black text-rose-700 transition hover:opacity-90"
               >
                 <ListVideo className="h-3.5 w-3.5" /> Open the free course on YouTube
               </a>
@@ -109,13 +320,13 @@ export default function AcademyVideoClasses({
                 href={videoChannel.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-black backdrop-blur-sm transition hover:bg-white/20"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-white/10 px-3.5 py-2 text-xs font-black backdrop-blur-sm transition hover:bg-white/20"
               >
                 <ArrowUpRight className="h-3.5 w-3.5" /> Visit the channel
               </a>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:w-72">
+          <div className="grid grid-cols-2 gap-2 sm:w-64">
             <HeroStat label="Free classes" value={String(stats.totalVideos)} />
             <HeroStat label="Units on the route" value={String(videoUnits.length)} />
           </div>
@@ -131,12 +342,12 @@ export default function AcademyVideoClasses({
       </div>
 
       {/* ── The honest members-playlist note ────────────────────────────── */}
-      <div className="flex flex-col gap-3 rounded-[1.75rem] border border-amber-500/30 bg-gradient-to-br from-amber-50/70 via-orange-50/40 to-transparent p-5 text-sm leading-6 dark:from-amber-950/20 dark:via-orange-950/10 dark:to-transparent sm:p-6">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-50/70 via-orange-50/40 to-transparent p-4 text-sm leading-6 dark:from-amber-950/20 dark:via-orange-950/10 dark:to-transparent sm:p-5">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
             <Lock className="h-4 w-4" aria-hidden />
           </span>
-          <p className="text-base font-black">About the playlist you shared</p>
+          <p className="text-sm font-black">About the playlist you shared</p>
         </div>
         <p className="text-muted-foreground">
           The playlist you shared — <span className="font-bold">GDS TO MTS BATCH 02 For Year 2024</span> — is a
@@ -199,14 +410,14 @@ export default function AcademyVideoClasses({
                 type="button"
                 onClick={() => toggle(setOpenPyq, key)}
                 aria-expanded={open}
-                className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-muted/40"
+                className="flex w-full items-center gap-2.5 p-3 text-left transition hover:bg-muted/40"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-600 to-teal-500 text-sm font-black text-white shadow-sm">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-600 to-teal-500 text-xs font-black text-white shadow-sm">
                   {String(set.year).slice(2)}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-black">{set.label}</span>
+                    <span className="text-[13px] font-black">{set.label}</span>
                     <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">
                       {set.videos.length} videos · {minutes} min
                     </span>
@@ -218,7 +429,7 @@ export default function AcademyVideoClasses({
                 <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
               </button>
               {open && (
-                <ul className="space-y-2 border-t bg-background/60 px-4 py-3.5">
+                <ul className="space-y-2 border-t bg-background/60 px-3.5 py-3">
                   {set.videos.map((vc) => (
                     <VideoRow
                       key={vc.videoId}
@@ -248,13 +459,13 @@ export default function AcademyVideoClasses({
                 type="button"
                 onClick={() => toggle(setOpenDemo, key)}
                 aria-expanded={open}
-                className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-muted/40"
+                className="flex w-full items-center gap-2.5 p-3 text-left transition hover:bg-muted/40"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-500 text-white shadow-sm">
-                  <Play className="h-4 w-4" aria-hidden />
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-violet-600 to-fuchsia-500 text-white shadow-sm">
+                  <Play className="h-3.5 w-3.5" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-black">{set.label}</span>
+                  <span className="block truncate text-[13px] font-black">{set.label}</span>
                   <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{set.note}</span>
                 </span>
                 <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">
@@ -263,7 +474,7 @@ export default function AcademyVideoClasses({
                 <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
               </button>
               {open && (
-                <ul className="space-y-2 border-t bg-background/60 px-4 py-3.5">
+                <ul className="space-y-2 border-t bg-background/60 px-3.5 py-3">
                   {set.videos.map((vc) => (
                     <VideoRow
                       key={vc.videoId}
@@ -280,12 +491,12 @@ export default function AcademyVideoClasses({
       </div>
 
       {/* ── How to study with this route ────────────────────────────────── */}
-      <div className="rounded-[1.75rem] border border-emerald-500/25 bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-transparent p-5 text-sm leading-6 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-transparent sm:p-6">
+      <div className="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-transparent p-4 text-sm leading-6 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-transparent sm:p-5">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md">
             <CheckCircle2 className="h-4 w-4" aria-hidden />
           </span>
-          <p className="text-base font-black">How to study with this route</p>
+          <p className="text-sm font-black">How to study with this route</p>
         </div>
         <ol className="mt-3 space-y-2 text-muted-foreground">
           <li className="flex gap-2.5">
@@ -341,23 +552,23 @@ function UnitCard({
   const withNotes = classes.filter((vc) => chapterOf.has(vc.videoId)).length;
 
   return (
-    <article className="relative overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+    <article className="relative overflow-hidden rounded-2xl border bg-card shadow-sm">
       <span className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${unit.accent}, ${unit.accent}88)` }} aria-hidden />
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full items-center gap-3.5 p-5 text-left transition hover:bg-muted/40 sm:p-6"
+        className="flex w-full items-center gap-2.5 p-3 text-left transition hover:bg-muted/40 sm:p-3.5"
       >
         <span
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-sm font-black text-white shadow-md"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-xs font-black text-white shadow-sm"
           style={{ background: `linear-gradient(135deg, ${unit.accent}, ${unit.accent}bb)` }}
         >
           {classes.length}
         </span>
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
-            <span className="text-base font-black tracking-tight">{unit.label}</span>
+            <span className="text-[13px] font-black tracking-tight">{unit.label}</span>
             <span className="rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider" style={{ background: `${unit.accent}1a`, color: unit.accent }}>
               {classes.length} classes · {minutes} min
             </span>
@@ -365,10 +576,10 @@ function UnitCard({
           <span className="mt-1 block text-[11px] font-semibold text-muted-foreground">{unit.source}</span>
           <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{unit.note}</span>
         </span>
-        <ChevronDown className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
       {open && (
-        <div className="space-y-3 border-t bg-background/60 px-4 py-4 sm:px-5">
+        <div className="space-y-3 border-t bg-background/60 px-3.5 py-3">
           <div className="flex flex-wrap gap-1.5">
             {unit.syllabusTopics.map((topic) => (
               <span key={topic} className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
@@ -422,14 +633,14 @@ function VideoRow({
   const hasNotes = Boolean(chapter);
 
   return (
-    <div className="rounded-2xl border border-transparent bg-card p-3 transition hover:border-border hover:shadow-sm">
-      <div className="flex items-start gap-3">
+    <div className="rounded-2xl border border-transparent bg-card p-2.5 transition hover:border-border hover:shadow-sm">
+      <div className="flex items-start gap-2.5">
         {/* Thumbnail with play overlay */}
         <a
           href={youtubeWatchUrl(vc.videoId)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative block h-[68px] w-[120px] shrink-0 overflow-hidden rounded-xl bg-muted shadow-sm"
+          className="group relative block h-[54px] w-[96px] shrink-0 overflow-hidden rounded-lg bg-muted shadow-sm"
           aria-label={`Watch ${vc.title} on YouTube`}
         >
           <img
@@ -439,8 +650,8 @@ function VideoRow({
             className="h-full w-full object-cover transition group-hover:scale-105"
           />
           <span className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-red-600 text-white shadow-lg">
-              <Play className="h-4 w-4 translate-x-[1px]" fill="currentColor" aria-hidden />
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-red-600 text-white shadow-lg">
+              <Play className="h-3 w-3 translate-x-[1px]" fill="currentColor" aria-hidden />
             </span>
           </span>
           {vc.duration && (
@@ -461,7 +672,7 @@ function VideoRow({
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm font-bold leading-6">{vc.title}</p>
+          <p className="mt-1 text-[13px] font-bold leading-5">{vc.title}</p>
           {!compact && (
             <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{vc.topics.join(" · ")}</p>
           )}

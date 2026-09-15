@@ -1746,56 +1746,88 @@ function HeroRing({ value, max, label, sublabel, from, to }: {
 // ─── Official eligibility panel — who can buy ────────────────────────────────
 
 function EligibilityPanel({ family }: { family: InsuranceFamily }) {
-  const meta = FAMILY_META[family];
   const categories = ELIGIBILITY_CATEGORIES[family];
   const accent = familyAccent(family);
   const infoUrl = family === "PLI" ? PLI_INFO_URL : RPLI_INFO_URL;
+  // Compact accordion — every row starts collapsed, one tap opens the note.
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="mb-4 flex items-start gap-3">
+    <div className="rounded-2xl border border-border bg-card p-3.5">
+      <div className="mb-3 flex items-center gap-2.5">
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
           style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
         >
-          <Users className="h-5 w-5" style={{ color: accent }} />
+          <Users className="h-4 w-4" style={{ color: accent }} />
         </div>
-        <div className="min-w-0">
-          <p className="text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground">Official eligibility</p>
-          <h3 className="text-[15px] font-black leading-tight">Who can buy {family}</h3>
-          <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{meta.originNote}</p>
+        <div className="min-w-0 flex-1">
+          <p className="text-[8.5px] font-black uppercase tracking-[0.16em] text-muted-foreground">Official eligibility</p>
+          <h3 className="text-[13px] font-black leading-tight">Who can buy {family}</h3>
         </div>
+        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">
+          {categories.length} groups · tap to open
+        </span>
       </div>
 
-      {/* Expanded category list — every eligible group spelled out in full */}
-      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+      {/* Compact accordion — heading-only rows; the note is one tap away */}
+      <div className="space-y-1.5">
         {categories.map((c, i) => {
+          const isOpen = open === i;
           const Icon = ELIGIBILITY_ICONS[c.icon];
           return (
-            <motion.div
+            <div
               key={c.label}
-              initial={{ opacity: 0, y: 6 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.03 * i, duration: 0.25 }}
-              className="flex items-start gap-3 rounded-xl border border-border bg-background/40 px-3.5 py-3"
+              className={`overflow-hidden rounded-xl border transition-colors ${isOpen ? "shadow-sm" : "border-border bg-background/40"}`}
+              style={isOpen ? { borderColor: `${accent}55` } : {}}
             >
-              <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-                style={{ backgroundColor: `${accent}14` }}
+              <button
+                type="button"
+                onClick={() => setOpen((prev) => (prev === i ? null : i))}
+                aria-expanded={isOpen}
+                className="flex w-full items-center gap-2.5 px-2.5 py-2 text-left"
+                style={isOpen ? { backgroundColor: `${accent}0C` } : {}}
               >
-                <Icon className="h-5 w-5" style={{ color: accent }} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-[13px] font-black leading-5">{c.label}</p>
-                <p className="mt-1 text-[11px] leading-4 text-muted-foreground">{c.note}</p>
-              </div>
-            </motion.div>
+                <span
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-lg"
+                  style={{ backgroundColor: `${accent}14` }}
+                >
+                  <Icon className="h-3.5 w-3.5" style={{ color: accent }} />
+                </span>
+                <span className={`min-w-0 flex-1 text-[12px] font-bold leading-4 ${isOpen ? "" : "text-foreground/85"}`}>
+                  {c.label}
+                </span>
+                <motion.span
+                  className="flex shrink-0 items-center"
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={{ duration: 0.18 }}
+                  style={{ color: isOpen ? accent : "var(--muted-foreground)" }}
+                >
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key={`elig-note-${c.label}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="border-t border-border/60 px-2.5 py-2 text-[11px] leading-4 text-muted-foreground">
+                      {c.note}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           );
         })}
       </div>
 
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-border bg-muted/30 px-3.5 py-2.5">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-border bg-muted/30 px-3 py-2">
         <p className="text-[10px] leading-4 text-muted-foreground">
           {family === "PLI"
             ? "Not sure if your employer counts? The PLI counter at a Head Post Office confirms eligibility in minutes."
@@ -1820,54 +1852,88 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
 
 function HowToBuyBand({ family }: { family: InsuranceFamily }) {
   const accent = familyAccent(family);
+  // Compact accordion — every step starts collapsed, one tap opens the note.
+  const [open, setOpen] = useState<number | null>(null);
+
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="mb-4 flex items-start gap-3">
+    <div className="rounded-2xl border border-border bg-card p-3.5">
+      <div className="mb-3 flex items-center gap-2.5">
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
           style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
         >
-          <Sparkles className="h-5 w-5" style={{ color: accent }} />
+          <Sparkles className="h-4 w-4" style={{ color: accent }} />
         </div>
-        <div className="min-w-0">
-          <p className="text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground">Getting started</p>
-          <h3 className="text-[15px] font-black leading-tight">How to buy {family} — six simple steps</h3>
-          <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-            From this page to your policy bond — the official purchase route.
-          </p>
+        <div className="min-w-0 flex-1">
+          <p className="text-[8.5px] font-black uppercase tracking-[0.16em] text-muted-foreground">Getting started</p>
+          <h3 className="text-[13px] font-black leading-tight">How to buy {family} — six simple steps</h3>
         </div>
+        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">
+          6 steps · tap to open
+        </span>
       </div>
 
-      {/* Expanded vertical steps — every step fully spelled out, nothing hidden */}
-      <ol className="relative space-y-2.5">
-        {HOW_TO_BUY_STEPS.map((step, i) => (
-          <motion.li
-            key={step.title}
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.05 * i, duration: 0.3 }}
-            className="flex items-start gap-3.5 rounded-2xl border border-border bg-background/40 p-3.5"
-          >
-            <span
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-black text-white shadow-md"
-              style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)` }}
+      {/* Compact accordion — heading-only step rows; the note is one tap away */}
+      <div className="space-y-1.5">
+        {HOW_TO_BUY_STEPS.map((step, i) => {
+          const isOpen = open === i;
+          return (
+            <div
+              key={step.title}
+              className={`overflow-hidden rounded-xl border transition-colors ${isOpen ? "shadow-sm" : "border-border bg-background/40"}`}
+              style={isOpen ? { borderColor: `${accent}55` } : {}}
             >
-              {i + 1}
-            </span>
-            <div className="min-w-0">
-              <p className="text-sm font-black leading-5">{step.title}</p>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">{step.note}</p>
+              <button
+                type="button"
+                onClick={() => setOpen((prev) => (prev === i ? null : i))}
+                aria-expanded={isOpen}
+                className="flex w-full items-center gap-2.5 px-2.5 py-2 text-left"
+                style={isOpen ? { backgroundColor: `${accent}0C` } : {}}
+              >
+                <span
+                  className="grid h-6.5 w-6.5 shrink-0 place-items-center rounded-lg text-[11px] font-black text-white"
+                  style={{ background: `linear-gradient(135deg, ${accent}, ${accent}cc)` }}
+                >
+                  {i + 1}
+                </span>
+                <span className={`min-w-0 flex-1 text-[12px] font-bold leading-4 ${isOpen ? "" : "text-foreground/85"}`}>
+                  {step.title}
+                </span>
+                <motion.span
+                  className="flex shrink-0 items-center"
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={{ duration: 0.18 }}
+                  style={{ color: isOpen ? accent : "var(--muted-foreground)" }}
+                >
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key={`step-note-${step.title}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="border-t border-border/60 px-2.5 py-2 text-[11px] leading-4 text-muted-foreground">
+                      {step.note}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </motion.li>
-        ))}
-      </ol>
+          );
+        })}
+      </div>
 
-      <div className="mt-3.5 flex flex-wrap items-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button
           type="button"
           size="sm"
-          className="h-9 text-[11px] text-white"
+          className="h-8 text-[11px] text-white"
           style={{ backgroundColor: accent }}
           onClick={() => window.open(PLI_PORTAL_URL, "_blank", "noopener,noreferrer")}
         >
@@ -1878,7 +1944,7 @@ function HowToBuyBand({ family }: { family: InsuranceFamily }) {
           type="button"
           size="sm"
           variant="outline"
-          className="h-9 text-[11px]"
+          className="h-8 text-[11px]"
           onClick={() => window.open(PLI_QUOTE_URL, "_blank", "noopener,noreferrer")}
         >
           Get an official quote
@@ -1896,19 +1962,19 @@ function FaqBand({ family }: { family: InsuranceFamily }) {
   const accent = familyAccent(family);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="mb-4 flex items-start gap-3">
+    <div className="rounded-2xl border border-border bg-card p-3.5">
+      <div className="mb-3 flex items-center gap-2.5">
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
           style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
         >
-          <HelpCircle className="h-5 w-5" style={{ color: accent }} />
+          <HelpCircle className="h-4 w-4" style={{ color: accent }} />
         </div>
-        <div className="min-w-0">
-          <p className="text-[9px] font-black uppercase tracking-[0.18em] text-muted-foreground">Questions &amp; answers</p>
-          <h3 className="text-[15px] font-black leading-tight">{family} — frequently asked questions</h3>
-          <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">Tap a question to read the official answer.</p>
+        <div className="min-w-0 flex-1">
+          <p className="text-[8.5px] font-black uppercase tracking-[0.16em] text-muted-foreground">Questions &amp; answers</p>
+          <h3 className="text-[13px] font-black leading-tight">{family} — frequently asked questions</h3>
         </div>
+        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">tap to open</span>
       </div>
 
       <div className="space-y-2">
@@ -1924,10 +1990,10 @@ function FaqBand({ family }: { family: InsuranceFamily }) {
                 type="button"
                 onClick={() => setOpen((prev) => (prev === i ? null : i))}
                 aria-expanded={isOpen}
-                className="flex w-full items-center gap-2.5 px-3.5 py-3 text-left"
+                className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left"
                 style={isOpen ? { backgroundColor: `${accent}0C` } : {}}
               >
-                <span className={`text-xs font-black leading-4 ${isOpen ? "" : "text-foreground/85"}`} style={isOpen ? { color: accent } : {}}>
+                <span className={`text-[11.5px] font-black leading-4 ${isOpen ? "" : "text-foreground/85"}`} style={isOpen ? { color: accent } : {}}>
                   {f.q}
                 </span>
                 <motion.span
@@ -1949,7 +2015,7 @@ function FaqBand({ family }: { family: InsuranceFamily }) {
                     transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="border-t border-border/60 px-3.5 py-3 text-[11px] leading-5 text-muted-foreground">
+                    <p className="border-t border-border/60 px-3 py-2.5 text-[11px] leading-4 text-muted-foreground">
                       {f.a}
                     </p>
                   </motion.div>
@@ -2346,7 +2412,7 @@ export default function PostalInsuranceIntelligence() {
               key={v.id}
               type="button"
               onClick={() => setView(v.id)}
-              className={`flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition-all ${
+              className={`flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all ${
                 view === v.id
                   ? "border-transparent text-white shadow-md"
                   : "border-border bg-card text-muted-foreground hover:border-primary/40"
@@ -2436,13 +2502,13 @@ export default function PostalInsuranceIntelligence() {
       </div>
 
       {/* ── FOOTER LINKS ───────────────────────────────────────────────────── */}
-      <div className="mt-4 rounded-2xl border border-border bg-card p-4">
-        <div className="mb-3 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10">
-            <Landmark className="h-4.5 w-4.5 text-primary" />
+      <div className="mt-4 rounded-2xl border border-border bg-card p-3.5">
+        <div className="mb-2.5 flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
+            <Landmark className="h-4 w-4 text-primary" />
           </div>
           <div>
-            <p className="text-sm font-black">Official India Post resources</p>
+            <p className="text-[13px] font-black">Official India Post resources</p>
             <p className="text-[10px] text-muted-foreground">Always confirm figures on the official portal before you commit.</p>
           </div>
         </div>

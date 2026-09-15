@@ -203,7 +203,7 @@ export default function AcademyWorkspace({
 
       {view === "syllabus" && <AcademySyllabusSheet examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "pyqbank" && <PyqBank examTrack={examTrack} onOpenChapter={openChapter} />}
-      {view === "videoclasses" && <AcademyVideoClasses onOpenChapter={openChapter} />}
+      {view === "videoclasses" && <AcademyVideoClasses examTrack={examTrack} onOpenChapter={openChapter} />}
     </section>
   );
 }

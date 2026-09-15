@@ -41,7 +41,7 @@ describe("PLI/RPLI next-level redesign — official heritage and trust band", ()
 });
 
 describe("PLI/RPLI next-level redesign — official eligibility panel", () => {
-  it("presents the official PLI eligibility list in the expanded full-sentence format", () => {
+  it("presents the official PLI eligibility list as a compact accordion — headings first, tap to expand", () => {
     expect(source).toContain("function EligibilityPanel(");
     expect(source).toContain("Who can buy");
     expect(source).toContain("Central & State Government employees");
@@ -49,9 +49,14 @@ describe("PLI/RPLI next-level redesign — official eligibility panel", () => {
     expect(source).toContain("Professionals");
     expect(source).toContain("Companies with 10%+ Govt / PSU stake");
     expect(source).toContain("Credit co-operative societies");
-    // Expanded format: one roomy row per category with the full note sentence.
-    expect(source).toContain("text-[13px] font-black leading-5\">{c.label}");
-    expect(source).toContain("text-[11px] leading-4 text-muted-foreground\">{c.note}");
+    // Compact accordion: heading-only rows, every row starts collapsed,
+    // one tap expands the full note sentence (mobile-first fit).
+    expect(source).toContain("const [open, setOpen] = useState<number | null>(null);");
+    expect(source).toContain("aria-expanded={isOpen}");
+    expect(source).toContain("{categories.length} groups · tap to open");
+    expect(source).toContain("text-[12px] font-bold leading-4");
+    expect(source).toContain("key={`elig-note-${c.label}`}");
+    expect(source).toContain("{c.note}");
     expect(source).toContain("Every regular Central or State Government employee is eligible");
   });
 
@@ -71,7 +76,7 @@ describe("PLI/RPLI next-level redesign — official eligibility panel", () => {
 });
 
 describe("PLI/RPLI next-level redesign — how to buy and FAQ", () => {
-  it("walks the official purchase route as an expanded vertical stepper — six full steps", () => {
+  it("walks the official purchase route as a compact accordion — six steps, tap to expand", () => {
     expect(source).toContain("function HowToBuyBand(");
     expect(source).toContain("How to buy {family} — six simple steps");
     expect(source).toContain("HOW_TO_BUY_STEPS");
@@ -79,10 +84,12 @@ describe("PLI/RPLI next-level redesign — how to buy and FAQ", () => {
     expect(source).toContain("Go to the PLI counter");
     expect(source).toContain("Receive the policy bond");
     expect(source).toContain("Open the customer portal");
-    // Expanded format: vertical list, every step row carries its full note.
+    // Compact accordion: heading-only step rows, every step starts collapsed,
+    // one tap expands the full note (mobile-first fit).
     expect(source).toContain("HOW_TO_BUY_STEPS.map((step, i)");
-    expect(source).toContain("text-sm font-black leading-5\">{step.title}");
-    expect(source).toContain("text-xs leading-5 text-muted-foreground\">{step.note}");
+    expect(source).toContain("6 steps · tap to open");
+    expect(source).toContain("key={`step-note-${step.title}`}");
+    expect(source).toContain("{step.note}");
     expect(source).not.toContain("<ProcessFlow accent={accent} steps={HOW_TO_BUY_STEPS} />");
   });
 

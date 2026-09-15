@@ -174,9 +174,9 @@ describe("AcademyVideoClasses page — watch + readable notes", () => {
 });
 
 describe("Academy wiring — the video classes door", () => {
-  it("opens the video classes view from the exam home door", () => {
+  it("opens the video classes view from the exam home door, carrying the exam track", () => {
     expect(workspaceSource).toContain('"videoclasses"');
-    expect(workspaceSource).toContain('<AcademyVideoClasses onOpenChapter={openChapter} />');
+    expect(workspaceSource).toContain('<AcademyVideoClasses examTrack={examTrack} onOpenChapter={openChapter} />');
     expect(workspaceSource).toContain('onOpenVideoClasses={() => setView("videoclasses")}');
     expect(examHomeSource).toContain("Video classes");
     expect(examHomeSource).toContain("onOpenVideoClasses");
@@ -186,5 +186,21 @@ describe("Academy wiring — the video classes door", () => {
   it("supports the videoclasses deep-link view", () => {
     expect(workspaceSource).toContain('"syllabus" | "pyqbank" | "videoclasses"');
     expect(workspaceSource).toContain('|| view === "videoclasses") setView("exam")');
+  });
+
+  it("gives PA/SA its own video route — the MTS course never opens inside it", () => {
+    // The route is exam-wise: the PA/SA track renders its own syllabus topics.
+    expect(pageSource).toContain("examTrack: ExamTrack;");
+    expect(pageSource).toContain('examTrack.id === "pa-sa"');
+    expect(pageSource).toContain("function PaSaVideoRoute(");
+    expect(pageSource).toContain("function PaSaGroupCard(");
+    expect(pageSource).toContain("{examTrack.shortLabel} — video classes");
+    expect(pageSource).toContain("Nothing from the MTS · Postman · Mail Guard course is shown");
+    // Every PA/SA topic row links straight to its YouTube class.
+    expect(pageSource).toContain("encodeURIComponent(item.videoQuery)");
+    expect(pageSource).toContain('aria-label={`Watch a YouTube class for ${item.label}`}');
+    // The MTS route stays separate and complete.
+    expect(pageSource).toContain("function MtsVideoRoute(");
+    expect(pageSource).toContain("Watch the syllabus, read the notes");
   });
 });
