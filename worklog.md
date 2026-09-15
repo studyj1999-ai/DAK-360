@@ -499,3 +499,28 @@ Stage Summary:
   syllabus remain, each topic carrying a full study note and a YouTube class.
 - Next in queue: await the user's mobile review; live notifications remain
   the standing backlog item.
+
+---
+Task ID: 31-a
+Agent: Super Z (main agent)
+Task: Follow-up to Task 31 — sweep the last passed-cycle exam-date artifact.
+
+Work Log:
+- Searched the live bundle for leftover 2026-cycle strings; found the
+  postal calendar's "LDCE PASA 2026 Exam" entry (21-06-2026, Karnataka) in
+  postalCalendarData.ts and removed it — the holiday list is untouched. The
+  cir-6 LDCE circular record stays in the Circulars desk: it is a dated
+  archive document (issued 11-05-2026), and archives keep past records by
+  design.
+- 316/316 tests green, tsc clean, production build clean; committed 1a4e802
+  and pushed.
+- Live verification on dak-360.vercel.app: exam calendar entry gone, trust
+  band gone, PatternFactsCard present, YouTube chips present, expanded
+  eligibility/how-to-buy notes present, expanded topic notes present.
+
+Stage Summary:
+- The PA/SA section is now fully cycle-neutral everywhere a candidate looks:
+  Academy exam home, syllabus sheet and the postal calendar. Only the
+  circulars archive keeps its dated historical record, as an archive should.
+- Next in queue: await the user's mobile review; live notifications remain
+  the standing backlog item.
