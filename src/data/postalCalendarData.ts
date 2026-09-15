@@ -36,7 +36,6 @@ export const postalCalendar2026: HolidayEntry[] = [
   { date: "2026-05-01", day: "Friday", name: "Labour Day / Maharashtra Day", type: "Restricted" },
   { date: "2026-05-09", day: "Saturday", name: "Birthday of Rabindranath Tagore", type: "Restricted" },
   { date: "2026-05-21", day: "Thursday", name: "Buddha Purnima", type: "Restricted" },
-  { date: "2026-06-21", day: "Sunday", name: "LDCE PASA 2026 Exam", type: "Exam Date", circle: "Karnataka", notes: "LDCE for PA/SA promotion — Notification RE/1-12/2026" },
   { date: "2026-07-06", day: "Monday", name: "Eid al-Adha (Bakrid)", type: "Gazetted" },
   { date: "2026-07-07", day: "Tuesday", name: "Muharram", type: "Restricted" },
   { date: "2026-08-15", day: "Saturday", name: "Independence Day", type: "Gazetted" },
