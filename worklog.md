@@ -654,3 +654,59 @@ Stage Summary:
   independent features; notifications show only real India Post
   orders & notices from indiapost.gov.in.
 - Next in queue: await the user's mobile review of the new structure.
+
+---
+Task ID: 34
+Agent: Super Z (main agent)
+Task: PLI page rearrangement — when the DOB is entered, the policies and
+other related things must show just below it; the "Who can buy" feature,
+"How to buy — six simple steps" and "frequently asked questions" move to
+the bottom as expanding-format sections: headings only, points appear when
+the heading is clicked, and the points themselves are also in expanding
+format.
+
+Work Log:
+- Reordered the PostalInsuranceIntelligence page: the OFFICIAL ELIGIBILITY
+  panel no longer sits between the DOB hero and the policies. The DOB hero
+  now flows straight into the view switcher (Policies / Compare Matrix /
+  DOB Timeline) and the policy cards — policies and related pricing appear
+  immediately below the DOB entry.
+- Built a shared CollapseBand section wrapper: a rounded card that renders
+  only its heading row (icon + kicker + title + item-count chip + chevron);
+  one tap expands the section body with the same smooth height animation
+  used elsewhere.
+- EligibilityPanel, HowToBuyBand and FaqBand were rebuilt on top of
+  CollapseBand and parked together at the bottom of the page under a
+  BOTTOM INFO BANDS block (after the views, before the official-resources
+  footer). Inside each band the existing heading-only item rows are kept,
+  giving the requested nested expanding format: tap a section heading to
+  reveal its item headings, tap an item heading to reveal its note.
+- FaqBand no longer pre-opens its first answer — every FAQ starts
+  collapsed like the other two bands.
+- PostalInsuranceRedesign.test.ts updated: the How-to-buy title lock moved
+  to the template-literal form; new locks for the FAQ-fully-collapsed
+  state, the DOB-hero → view-switcher → bottom-bands → footer source
+  order, the three bands parked together at the bottom, the removal of the
+  old top eligibility placement, and the CollapseBand collapsed-by-default
+  + aria-expanded wiring. Suite now 320/320 green; tsc clean, eslint
+  clean, production build clean.
+- Runtime verification (fresh production server + agent-browser at
+  390x844, plus VLM on the key screenshots): DOB (15071999 → 15-07-1999)
+  shows the rings (age 27, 5 of 6 schemes open) and the policy cards right
+  below; the three bottom bands show headings only with zero content
+  leakage in fresh state; tapping "Who can buy PLI" reveals the 9 group
+  headings and a further tap opens the note; "How to buy" reveals the 6
+  step rows with the portal buttons; the FAQ band opens with every answer
+  collapsed and expands on tap; RPLI family mirrors the same layout; zero
+  horizontal overflow and zero page errors.
+- Committed d16d8fd and pushed to main. Live on dak-360.vercel.app
+  (verified in-browser): DOB flows straight into the policies, the three
+  bands sit collapsed at the bottom, and tapping a band heading reveals
+  its item rows on the live build.
+
+Stage Summary:
+- The PLI page is now DOB-first: enter a date of birth and the policies
+  with ages and premiums appear immediately below, with the eligibility,
+  how-to-buy and FAQ reference parked at the bottom as heading-only bands
+  that expand on demand, item by item.
+- Next in queue: await the user's mobile review of the new arrangement.
