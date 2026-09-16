@@ -14,15 +14,16 @@ describe("restored Advisor and current-rate journey", () => {
     expect(advisor).toContain("buildAdvisorSchemeComparisons");
   });
 
-  it("keeps the Booking post-office search secondary to the rate calculator and calculates rates in-app", () => {
-    expect(booking.indexOf("Find post office")).toBeGreaterThan(0);
-    // The lookup now sits AFTER the rate card and counter steps — the booking
-    // flow (article → weight → destination → rate) leads, the office finder
-    // only tells you where to go once you have the rate.
-    expect(booking.indexOf("Find post office")).toBeGreaterThan(booking.indexOf("BOOKING_SERVICES_META.map"));
-    expect(booking).toContain("Search a PIN or place after checking the rate");
+  it("keeps the Booking post-office search off the rate page and calculates rates in-app", () => {
+    // The rate page is a pure calculator now — the post-office lookup moved
+    // to the Send Desk, so pricing leads and the office finder only tells
+    // you where to go once the item is cleared to post.
+    expect(booking).not.toContain("PostOfficeLookup");
     expect(booking).toContain("quoteBooking");
     expect(booking).toContain("the rate appears here instantly");
+    const sendDesk = readFileSync(new URL("./business/SendDesk.tsx", import.meta.url), "utf8");
+    expect(sendDesk.indexOf("Find post office")).toBeGreaterThan(sendDesk.indexOf("<SendChecker />"));
+    expect(sendDesk).toContain("Cleared to send? Find your post office");
   });
 
   it("records the current rate window and explicit next-period start", () => {

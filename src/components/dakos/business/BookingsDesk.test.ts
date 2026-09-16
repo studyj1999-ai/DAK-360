@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const desk = readFileSync(new URL("./BookingsDesk.tsx", import.meta.url), "utf8");
+const sendDesk = readFileSync(new URL("./SendDesk.tsx", import.meta.url), "utf8");
 const ippb = readFileSync(new URL("./IppbDesk.tsx", import.meta.url), "utf8");
 const business = readFileSync(new URL("../BusinessWorkspace.tsx", import.meta.url), "utf8");
 const finder = readFileSync(new URL("../BookingRateFinder.tsx", import.meta.url), "utf8");
@@ -21,11 +22,16 @@ describe("Business · Article & Bookings — a separate file inside Business", (
     expect(business).not.toContain("{feature === \"articles\" && <BookingRateFinder />}");
   });
 
-  it("mounts the working tools — booking rates and the send checker", () => {
+  it("mounts the working tools — booking rates and the send checker as separate pages", () => {
+    expect(desk).toContain('import SendDesk from "./SendDesk"');
     expect(desk).toContain('<BookingRateFinder />');
-    expect(desk).toContain('<BookingRateFinder focus="items" />');
+    expect(desk).toContain('<SendDesk />');
     expect(desk).toContain('id: "rates"');
     expect(desk).toContain('id: "items"');
+    // The two tools are no longer the same screen: the rates page prices, the
+    // send desk carries the rules. No focus-prop scroll trick remains.
+    expect(desk).not.toContain('focus="items"');
+    expect(desk).not.toContain('<BookingRateFinder focus');
     // The engine itself is untouched.
     expect(finder).toContain("quoteBooking");
     expect(finder).toContain("DESK_ROWS");
@@ -34,7 +40,28 @@ describe("Business · Article & Bookings — a separate file inside Business", (
     expect(finder).toContain("weightChips");
     expect(finder).toContain("Letter Card");
     expect(finder).toContain("Post Card");
-    expect(finder).toContain('<SendChecker />');
+    // The send rules moved to their own file.
+    expect(sendDesk).toContain('<SendChecker />');
+  });
+
+  it("splits the services: rates page prices only, send desk rules only", () => {
+    // The rates page answers the price question and nothing else.
+    expect(finder).toContain("Booking Rates — what does it cost?");
+    expect(finder).not.toContain('<SendChecker />');
+    expect(finder).not.toContain('PostOfficeLookup');
+    expect(finder).not.toContain('INTL_LIVE_SERVICES');
+    expect(finder).not.toContain("Sending abroad");
+    // The send desk answers the rules question: item list, prohibited list,
+    // international 2026 change and the counter finder.
+    expect(sendDesk).toContain("Send Checker — can I post it, and how?");
+    expect(sendDesk).toContain("SEND RULES · NOT PRICES");
+    expect(sendDesk).toContain('<SendChecker />');
+    expect(sendDesk).toContain("INTL_LIVE_SERVICES");
+    expect(sendDesk).toContain("INTL_DISCONTINUED_SERVICES");
+    expect(sendDesk).toContain("PostOfficeLookup");
+    expect(sendDesk).toContain("Find post office");
+    expect(sendDesk).not.toContain("quoteBooking");
+    expect(sendDesk).not.toContain("DESK_ROWS");
   });
 
   it("customs lives in the bookings desk only — nowhere else in Business", () => {
@@ -70,10 +97,11 @@ describe("Business · Article & Bookings — a separate file inside Business", (
 });
 
 describe("Send Checker — the item list & prohibited list, expandable", () => {
-  it("lives inside the booking desk as an expandable rule book", () => {
-    expect(finder).toContain("What can you post?");
-    expect(finder).toContain("the item list & the prohibited list");
-    expect(desk).toContain('<BookingRateFinder focus="items" />');
+  it("lives on its own send desk page, not inside the rate finder", () => {
+    expect(sendDesk).toContain("The rules side of the desk");
+    expect(sendDesk).toContain("Prices live in Booking Rates — rules live here");
+    expect(sendDesk).toContain("<SendChecker />");
+    expect(finder).not.toContain("<SendChecker />");
   });
 
   it("carries the three-way verdict system with routes, unfolded on tap", () => {

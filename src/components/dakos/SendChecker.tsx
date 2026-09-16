@@ -161,11 +161,11 @@ export default function SendChecker() {
       <Card className="p-3">
         <div className="flex items-center gap-2 mb-2">
           <PackageSearch className="h-4 w-4 text-primary" />
-          <h3 className="font-bold text-sm">Send Checker — what can you post?</h3>
+          <h3 className="font-bold text-sm">The item list &amp; the prohibited list</h3>
           <Badge variant="outline" className="ml-auto text-[8px] py-0">Can I post this?</Badge>
         </div>
         <p className="text-[11px] leading-4 text-muted-foreground mb-2.5">
-          The item list and the prohibited list, right here in Article &amp; Booking —
+          The rules heart of the Send Checker —
           browse the mail rules at a glance and see whether what you hold is welcome,
           travels with conditions, or never travels at all. Tap any item to unfold its rule.
         </p>

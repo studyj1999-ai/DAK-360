@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const source = readFileSync(new URL("./BookingRateFinder.tsx", import.meta.url), "utf8");
+const sendDesk = readFileSync(new URL("./business/SendDesk.tsx", import.meta.url), "utf8");
 
 describe("Article & Booking desk — in-app calculators, one per booking type", () => {
   it("calculates the verified tariff inside the app instead of redirecting to an official calculator", () => {
@@ -27,13 +28,20 @@ describe("Article & Booking desk — in-app calculators, one per booking type", 
     expect(source).toContain("one flat price");
   });
 
-  it("keeps the item list and prohibited list inside the same section", () => {
-    expect(source).toContain('<SendChecker />');
-    expect(source).toContain("What can you post?");
-    expect(source).toContain("the item list & the prohibited list");
-    // The Send Checker focus jump lives in the desk.
-    expect(source).toContain('focus?: "types" | "items"');
-    expect(source).toContain("scrollIntoView");
+  it("is the pricing page only — the send rules moved to their own Send Desk", () => {
+    // The old design rendered the same page twice (focus prop scrolled to
+    // the item list). Now the rate finder prices and nothing else.
+    expect(source).toContain("Booking Rates — what does it cost?");
+    expect(source).not.toContain('focus?: "types" | "items"');
+    expect(source).not.toContain("scrollIntoView");
+    expect(source).not.toContain("<SendChecker />");
+    expect(source).not.toContain("PostOfficeLookup");
+    expect(source).not.toContain("INTL_LIVE_SERVICES");
+    // The item list, the prohibited list, the international 2026 change and
+    // the post-office finder all live in the send desk now.
+    expect(sendDesk).toContain("<SendChecker />");
+    expect(sendDesk).toContain("INTL_LIVE_SERVICES");
+    expect(sendDesk).toContain("Find post office");
   });
 
   it("offers the official destination bands for the parcel family", () => {
@@ -56,10 +64,12 @@ describe("Article & Booking desk — in-app calculators, one per booking type", 
     expect(source).toContain("text-primary hover:underline");
   });
 
-  it("offers the detailed PIN or place lookup without using it to infer a tariff", () => {
-    expect(source).toContain("PostOfficeLookup");
-    expect(source).toContain("Find post office");
-    expect(source).toContain("does not set a tariff zone or rate");
+  it("keeps the detailed PIN or place lookup on the send desk, away from the prices", () => {
+    expect(sendDesk).toContain("PostOfficeLookup");
+    expect(sendDesk).toContain("Find post office");
+    expect(sendDesk).toContain("does not set a tariff zone or rate");
+    // The rates page stays a calculator — no lookup mixed into the pricing.
+    expect(source).not.toContain("PostOfficeLookup");
   });
 });
 
@@ -92,13 +102,13 @@ describe("Article & Booking desk — money transfer, volumetric weight & interna
     expect(source).toContain("higher");
   });
 
-  it("shows the 1 January 2026 international rationalization with live vs withdrawn services", () => {
-    expect(source).toContain("Sending abroad");
-    expect(source).toContain("INTL_LIVE_SERVICES");
-    expect(source).toContain("INTL_DISCONTINUED_SERVICES");
-    expect(source).toContain("International EMS / Speed Post");
-    expect(source).toContain("Registered Small Packets");
-    expect(source).toContain("Rationalization of International Letter Mail Services");
-    expect(source).toContain("international-services");
+  it("shows the 1 January 2026 international rationalization on the send desk", () => {
+    expect(sendDesk).toContain("Sending abroad");
+    expect(sendDesk).toContain("INTL_LIVE_SERVICES");
+    expect(sendDesk).toContain("INTL_DISCONTINUED_SERVICES");
+    expect(sendDesk).toContain("International EMS / Speed Post");
+    expect(sendDesk).toContain("Registered Small Packets");
+    expect(sendDesk).toContain("Rationalization of International Letter Mail Services");
+    expect(sendDesk).toContain("international-services");
   });
 });

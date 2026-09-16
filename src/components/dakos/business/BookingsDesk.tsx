@@ -6,17 +6,22 @@ import {
   Calculator, ClipboardCheck, PackageSearch, Timer, Send, ArrowLeft,
 } from "lucide-react";
 import BookingRateFinder from "../BookingRateFinder";
+import SendDesk from "./SendDesk";
 import CustomsDeskGuide from "../CustomsDeskGuide";
 import DeliveryClockGuide from "../DeliveryClockGuide";
 
 /* ─────────────────────────────────────────────────────────────────────
  * Business · Article & Bookings — the counter's booking desk, kept as
- * its own file inside Business. One desk, four working tools:
- *   · Booking Rates — every booking type with its own rate finder
- *   · Send Checker  — the same desk, straight at the item list and the
- *                     prohibited list
- *   · Customs Desk  — the foreign-post rules that decide what crosses
- *                     the border (customs lives here, in bookings only)
+ * its own file inside Business. One desk, four tools with four clearly
+ * different services — no two tools show the same screen:
+ *   · Booking Rates — the pricing page: every booking type with its
+ *                     own in-app rate calculator
+ *   · Send Checker  — the rules page: what may be posted (item list &
+ *                     prohibited list), sending abroad in 2026, and
+ *                     the post-office finder
+ *   · Customs Desk  — the foreign-post paperwork that decides what
+ *                     crosses the border (customs lives here, in
+ *                     bookings only)
  *   · Delivery Clock — when a booked article should arrive
  * Small name cards only — every tile below does real work.
  * ───────────────────────────────────────────────────────────────────── */
@@ -64,7 +69,7 @@ export default function BookingsDesk({ onBack }: Props) {
           </div>
           <div>
             <h1 className="text-base font-bold">Article &amp; Bookings</h1>
-            <p className="text-[11px] text-muted-foreground">Rates, send rules, customs &amp; delivery — one desk</p>
+            <p className="text-[11px] text-muted-foreground">Prices, send rules, customs &amp; delivery — four separate tools</p>
           </div>
         </div>
 
@@ -108,7 +113,7 @@ export default function BookingsDesk({ onBack }: Props) {
       <AnimatePresence mode="wait">
         <motion.div key={tool} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {tool === "rates" && <BookingRateFinder />}
-          {tool === "items" && <BookingRateFinder focus="items" />}
+          {tool === "items" && <SendDesk />}
           {tool === "customs" && <CustomsDeskGuide />}
           {tool === "clock" && <DeliveryClockGuide />}
         </motion.div>
