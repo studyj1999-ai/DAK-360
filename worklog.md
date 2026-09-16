@@ -894,3 +894,58 @@ Stage Summary:
   results appearing right inside it.
 - Next in queue: await user's mobile review; older pending ideas
   (article/bookings service split) remain parked.
+
+---
+Task ID: 37
+Agent: Super Z (main)
+Task: "Provide for each thing proper back option" — every tool and hidden
+section gets a proper, always-reachable back control.
+
+Work Log:
+- Audit found two classes of trouble: (1) Bookings / Business / Academy /
+  Calculators had back breadcrumbs only at the TOP of the page — they
+  scrolled out of sight on long tool pages (PLI alone scrolls ~3000px);
+  (2) the hidden sections (Circular Intelligence, Postal Calendar,
+  Developer Console) had NO back at all — they are not in the sidebar.
+- New shared component BackBar.tsx: a sticky full-bleed back row. It pins
+  flush under the app header using negative top/margin offsets that cancel
+  the scroll container's p-4/lg:p-6 padding (-top-4 lg:-top-6 -mx-4
+  lg:-mx-6 — same proven pattern as the Academy chapter reader's sticky
+  bar), translucent bg + backdrop-blur, back button with aria-label, room
+  for the current tool's icon + name.
+- Applied: BookingsDesk tools ("All booking tools" + tool icon/name),
+  BusinessWorkspace tools ("All tools" + tool icon/name), CalculatorsHub
+  active calculator ("Back to all calculators" + calc name), Academy
+  non-picker views ("All exams" / "Exam home" — vague fallback "Exam"
+  renamed; chapter lessons excluded because the reader keeps its own
+  sticky reading bar, so no double bar), CircularIntelligence +
+  PostalCalendar ("Dashboard" via new onBack prop), DeveloperConsole
+  ("Settings" via its onClose prop, on BOTH the login gate and the
+  post-login body).
+- page.tsx wires the hidden-section back roads:
+  DeveloperConsole onClose -> settings, CircularIntelligence onBack ->
+  dashboard, PostalCalendar onBack -> dashboard.
+- IppbDesk's redundant static back row retired (the workspace BackBar
+  provides the same road) and its onBack prop removed.
+- Tests: new BackNavigation.test.ts (9 locks) covering the flush-pin
+  class pattern, all four tool-list bars, the academy view logic, the
+  hidden-section wiring and both dev-console bars; BusinessProductNavigation
+  and HealthCoverGuide locks updated for <IppbDesk />. 341/341 green,
+  tsc clean, eslint clean, production build clean.
+- Runtime verified at 390x844 (local prod + live): PLI deep-scrolled ->
+  bar flush at the header edge (48px) and full 390px wide; back click
+  returns to the tool list; Booking Rates, RD Calculator, syllabus sheet,
+  Calendar card and Dev Console login all show the pinned back road;
+  chapter view shows exactly ONE sticky bar (the reader's); zero
+  console/page errors; VLM confirms clean rendering on both Business and
+  Calendar screenshots.
+- Committed 55414a5 and pushed to main. LIVE on dak-360.vercel.app
+  verified: the PLI tool deep-scrolled shows the pinned "All tools" bar,
+  click returns to the Business list, no errors.
+
+Stage Summary:
+- Every "thing" in the app now has a proper back option that never
+  scrolls away: tools return to their lists, hidden sections return to
+  Dashboard/Settings, and chapters keep their dedicated reading bar.
+- Next in queue: await user's mobile review of the pinned back bars;
+  parked: article/bookings service split idea.
