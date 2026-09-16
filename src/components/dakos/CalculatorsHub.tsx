@@ -10,9 +10,9 @@ import {
   Info,
   PiggyBank,
           Heart,
-          ArrowLeft,
           Sparkles,
 } from "lucide-react";
+import BackBar from "./BackBar";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -77,7 +77,11 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
         </div>
               </header>
 
-                        {active && <button type="button" onClick={() => setActive(null)} className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Back to all calculators</button>}
+                        {active && (
+              <BackBar onBack={() => { setActive(null); if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" }); }} label="Back to all calculators">
+                <span className="truncate text-xs font-bold">{CALCULATORS.find((c) => c.code === active)?.name}</span>
+              </BackBar>
+            )}
 
       {/* Calculator grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2">

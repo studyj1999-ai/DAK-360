@@ -18,7 +18,7 @@ describe("Business product navigation", () => {
                 // The bookings desk is rendered from the app shell, not Business;
                 // health content still lives in IPPB's own file.
                 expect(businessSource).not.toContain('BookingsDesk');
-                expect(businessSource).toContain('<IppbDesk onBack={() => setFeature("home")} />');
+                expect(businessSource).toContain('<IppbDesk />');
                 expect(bookingsDeskSource).toContain("<BookingRateFinder />");
                 expect(ippbDeskSource).toContain("<HealthCoverGuide />");
         });

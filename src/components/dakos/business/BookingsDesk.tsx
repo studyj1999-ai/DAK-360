@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Calculator, ClipboardCheck, PackageSearch, Timer, Send, ArrowLeft, ChevronRight,
+  Calculator, ClipboardCheck, PackageSearch, Timer, Send, ChevronRight,
 } from "lucide-react";
 import BookingRateFinder from "../BookingRateFinder";
 import SendDesk from "./SendDesk";
 import CustomsDeskGuide from "../CustomsDeskGuide";
 import DeliveryClockGuide from "../DeliveryClockGuide";
+import BackBar from "../BackBar";
 
 /* ─────────────────────────────────────────────────────────────────────
  * Bookings — a top-level section under its everyday name. Posting a
@@ -122,18 +123,19 @@ export default function BookingsDesk() {
 
   return (
     <div className="min-w-0 max-w-full space-y-2">
-      <div className="flex items-center gap-2">
-        <button onClick={() => openTool("home")}
-          className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted/50">
-          <ArrowLeft className="h-3.5 w-3.5" /> All booking tools
-        </button>
+      {/* Sticky back row — pinned to the top of the scroll area, so the
+          way back to the tool list stays one tap away anywhere in a long
+          tool page (the old static breadcrumb scrolled out of sight). */}
+      <BackBar onBack={() => openTool("home")} label="All booking tools">
         {Icon && (
-          <div className={`h-6 w-6 rounded bg-gradient-to-br ${meta.gradient} flex items-center justify-center`}>
-            <Icon className="h-3 w-3 text-white" />
-          </div>
+          <>
+            <div className={`h-6 w-6 rounded bg-gradient-to-br ${meta.gradient} flex items-center justify-center`}>
+              <Icon className="h-3 w-3 text-white" />
+            </div>
+            <span className="truncate text-xs font-bold">{meta?.label}</span>
+          </>
         )}
-        <span className="text-sm font-bold">{meta?.label}</span>
-      </div>
+      </BackBar>
 
       <AnimatePresence mode="wait">
         <motion.div key={tool} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>

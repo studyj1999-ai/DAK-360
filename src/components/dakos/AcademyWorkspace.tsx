@@ -12,6 +12,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ClipboardList, NotebookPen, RotateCcw } from "lucide-react";
+import BackBar from "./BackBar";
 import type { AcademyChapter } from "@/data/academyChapters";
 import {
   academyBooks,
@@ -144,21 +145,19 @@ export default function AcademyWorkspace({
   };
 
   const backLabel =
-    view === "chapter" ? (chapter ? `${examTrack.shortLabel} materials` : "Exam") : view === "exam" ? "All exams" : "Exam";
+    view === "chapter" ? (chapter ? `${examTrack.shortLabel} materials` : "Exam") : view === "exam" ? "All exams" : "Exam home";
 
   return (
-    <section className="mx-auto max-w-6xl space-y-5 pb-8">
-      {view !== "exams" && (
-        <button
-          type="button"
-          onClick={back}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          {backLabel}
-        </button>
+    <div className="min-w-0 max-w-full">
+      {/* Sticky back row — pinned to the top of the scroll area so the way
+          back (to the exam home, or to all exams) stays one tap away even
+          deep inside a long sheet. Chapter lessons are excluded: the reader
+          carries its own sticky reading bar with the same back road. */}
+      {view !== "exams" && view !== "chapter" && (
+        <BackBar onBack={back} label={backLabel} />
       )}
 
+      <section className="mx-auto max-w-6xl space-y-5 pb-8">
       {view === "exams" && (
         <AcademyExamPicker
           examTracks={examTracks}
@@ -204,7 +203,8 @@ export default function AcademyWorkspace({
       {view === "syllabus" && <AcademySyllabusSheet examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "pyqbank" && <PyqBank examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "videoclasses" && <AcademyVideoClasses examTrack={examTrack} onOpenChapter={openChapter} />}
-    </section>
+      </section>
+    </div>
   );
 }
 

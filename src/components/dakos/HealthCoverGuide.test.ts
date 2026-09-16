@@ -12,7 +12,7 @@ describe("Health Cover at the Postal Counter — IPPB-resource infographic", () 
   it("mounts the guide inside the IPPB file in Business — all health content lives there", () => {
     expect(business).toContain('import IppbDesk from "./business/IppbDesk"');
     expect(business).toContain('{ id: "ippb", label: "IPPB Health Cover"');
-    expect(business).toContain('{feature === "ippb" && <IppbDesk onBack={() => setFeature("home")} />}');
+    expect(business).toContain('{feature === "ippb" && <IppbDesk />}');
     expect(ippb).toContain("<HealthCoverGuide />");
     expect(ippb).toContain("India Post Payments Bank");
     // Health content stays out of the booking desk — each file keeps its purpose.

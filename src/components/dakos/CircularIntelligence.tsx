@@ -24,14 +24,17 @@ import { Button } from "@/components/ui/button";
 import { circulars, rules, manuals } from "@/data/dakOSData";
 import { INDIA_POST_ORDERS_URL } from "@/lib/officialOrders";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
+import BackBar from "./BackBar";
 
 interface Props {
   onXpEarn: (amount: number, reason?: string) => void;
+  /** Back to the app home — this section has no sidebar entry of its own. */
+  onBack?: () => void;
 }
 
 type View = "library" | "upload";
 
-export default function CircularIntelligence({ onXpEarn }: Props) {
+export default function CircularIntelligence({ onXpEarn, onBack }: Props) {
   const [view, setView] = useState<View>("library");
   const [filter, setFilter] = useState<string>("All");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -43,6 +46,10 @@ export default function CircularIntelligence({ onXpEarn }: Props) {
 
   return (
     <div className="space-y-4">
+      {/* Sticky back row — this section hides from the sidebar, so the way
+          back to the Dashboard stays pinned and always one tap away. */}
+      {onBack && <BackBar onBack={onBack} label="Dashboard" />}
+
       <header className="flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <FileStack className="h-6 w-6 text-white" />

@@ -27,6 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import BackBar from "./BackBar";
 
 type DevTab =
   | "github"
@@ -168,7 +169,12 @@ export default function DeveloperConsole({ onClose }: Props) {
 
   if (!authed) {
     return (
-      <div className="max-w-md mx-auto mt-12">
+      <div className="space-y-3">
+        {/* Sticky back row — the console hides from the sidebar (opened from
+            Settings), so the way back stays pinned and one tap away. */}
+        {onClose && <BackBar onBack={onClose} label="Settings" />}
+
+        <div className="max-w-md mx-auto mt-6">
         <Card className="p-3">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-10 w-10 rounded-lg dak-gradient flex items-center justify-center shadow-md">
@@ -312,6 +318,7 @@ export default function DeveloperConsole({ onClose }: Props) {
             )}
           </div>
         </Card>
+        </div>
       </div>
     );
   }
@@ -340,6 +347,10 @@ function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: ()
 
   return (
     <div className="space-y-3">
+      {/* Sticky back row — pinned so the way back to Settings stays one tap
+          away anywhere in the console (the header below scrolls away). */}
+      {onClose && <BackBar onBack={onClose} label="Settings" />}
+
       {/* Header */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">

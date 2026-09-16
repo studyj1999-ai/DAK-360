@@ -411,11 +411,11 @@ export default function Home() {
               {activeSection === "pincode" && <PincodeFinderPage />}
               {activeSection === "barcode" && <BarcodeFinderPage />}
               {activeSection === "notifications" && <OfficialNotificationsPage />}
-              {activeSection === "developer" && <DeveloperConsole />}
+              {activeSection === "developer" && <DeveloperConsole onClose={() => navigateTo("settings")} />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
-              {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} />}
+              {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} onBack={() => navigateTo("dashboard")} />}
               {activeSection === "calculators" && <CalculatorsHub onNavigate={(s) => navigateTo(s as SectionId)} />}
-              {activeSection === "calendar" && <PostalCalendar />}
+              {activeSection === "calendar" && <PostalCalendar onBack={() => navigateTo("dashboard")} />}
               {activeSection === "settings" && <SettingsPage onNavigate={navigateTo} />}
             </motion.div>
           </AnimatePresence>

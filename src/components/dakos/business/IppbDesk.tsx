@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, HeartPulse } from "lucide-react";
+import { HeartPulse } from "lucide-react";
 import HealthCoverGuide from "../HealthCoverGuide";
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -12,17 +12,11 @@ import HealthCoverGuide from "../HealthCoverGuide";
  * promise — IPPB distributes, it never writes insurance.
  * ───────────────────────────────────────────────────────────────────── */
 
-interface Props {
-  onBack: () => void;
-}
-
-export default function IppbDesk({ onBack }: Props) {
+export default function IppbDesk() {
   return (
     <div className="min-w-0 max-w-full space-y-2">
-      <button onClick={onBack}
-        className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted/50">
-        <ArrowLeft className="h-3.5 w-3.5" /> All business tools
-      </button>
+      {/* Back lives in the workspace's sticky BackBar above — no duplicate
+          static back row here (it used to scroll out of sight anyway). */}
 
       <div className="flex items-center gap-2.5">
         <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-rose-500 to-emerald-500 flex items-center justify-center shadow-md dak-glow">

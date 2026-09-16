@@ -4,12 +4,13 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users, Sparkles, ShieldCheck, TrendingUp, HeartPulse,
-  ChevronRight, ArrowLeft,
+  ChevronRight,
 } from "lucide-react";
 import SavingsSchemeIntelligence from "./SavingsSchemeIntelligence";
 import PostalInsuranceIntelligence from "./PostalInsuranceIntelligence";
 import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
 import IppbDesk from "./business/IppbDesk";
+import BackBar from "./BackBar";
 
 export type Feature =
   | "home"
@@ -93,26 +94,22 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
 
   return (
     <div className="min-w-0 max-w-full space-y-2">
-      {/* Static breadcrumb — part of the page flow, scrolls away with the
-          content. No sticky overlay: the heading must never float over the
-          scrolled page. Each tool's own colorful header card below carries
-          the page identity. */}
-      <nav aria-label="Business tools" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-xs">
-        <button onClick={() => setFeature("home")}
-          className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-md hover:bg-muted/50">
-          <ArrowLeft className="h-3.5 w-3.5" /> All tools
-        </button>
-        <ChevronRight className="h-3 w-3 text-muted-foreground/60" aria-hidden />
+      {/* Sticky back row — pinned to the top of the scroll area, so the
+          way back to the tool list stays one tap away anywhere in a long
+          tool page (the old static breadcrumb scrolled out of sight).
+          Each tool's own colorful header card below carries the page
+          identity. */}
+      <BackBar onBack={() => setFeature("home")} label="All tools">
         <span className={`h-5 w-5 rounded bg-gradient-to-br ${current.gradient} inline-flex items-center justify-center`}>
           <Icon className="h-3 w-3 text-white" />
         </span>
-        <span className="font-bold">{current.label}</span>
-      </nav>
+        <span className="truncate text-xs font-bold">{current.label}</span>
+      </BackBar>
       <AnimatePresence mode="wait">
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "savings" && <SavingsSchemeIntelligence onOpenInsurance={() => setFeature("insurance")} />}
           {feature === "insurance" && <PostalInsuranceIntelligence />}
-          {feature === "ippb" && <IppbDesk onBack={() => setFeature("home")} />}
+          {feature === "ippb" && <IppbDesk />}
           {feature === "advisory" && <PostalAdvisoryIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
         </motion.div>
       </AnimatePresence>

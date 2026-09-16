@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { postalCalendar2026, calendarStats, type HolidayEntry } from "@/data/postalCalendarData";
+import BackBar from "./BackBar";
 
 const typeColors: Record<HolidayEntry["type"], string> = {
   Gazetted: "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300 border-red-300 dark:border-red-900",
@@ -18,7 +19,7 @@ const typeColors: Record<HolidayEntry["type"], string> = {
 
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-export default function PostalCalendar() {
+export default function PostalCalendar({ onBack }: { onBack?: () => void }) {
   const [filter, setFilter] = useState<string>("All");
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
 
@@ -49,6 +50,10 @@ export default function PostalCalendar() {
 
   return (
     <div className="space-y-3">
+      {/* Sticky back row — this section hides from the sidebar, so the way
+          back to the Dashboard stays pinned and always one tap away. */}
+      {onBack && <BackBar onBack={onBack} label="Dashboard" />}
+
       <header className="flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-md">
           <Calendar className="h-6 w-6 text-white" />
