@@ -845,3 +845,52 @@ Stage Summary:
   of full-width named rows.
 - Next in queue: await the user's mobile review of the new names and
   lists.
+
+---
+Task ID: 36
+Agent: Super Z (main)
+Task: PLI page — move the DOB / sum-assured / frequency checker out of the dark
+hero band into its own separate card, built from small cards (user request).
+
+Work Log:
+- PostalInsuranceIntelligence.tsx: the dark gradient HERO BAND now keeps only
+  the family identity block (Hindi title, since-year, origin note) and the
+  heritage MetricBanner — zero inputs live on the dark surface anymore.
+- New "DOB CHECK CARD" sits directly below the hero: one light
+  rounded-3xl bg-card with a ClipboardCheck header ("Check premiums for your
+  age") and THREE small bordered cards (rounded-2xl bg-muted/50): Date of
+  Birth (typed DD-MM-YYYY entry + calendar toggle + reset), Sum assured to
+  price (1L/2L/5L/10L/20L + custom ₹), Premium frequency
+  (Monthly/Quarterly/Half-yr/Annual). Stacked on mobile, 3-column on lg.
+- Active SA/frequency chips are now driven by the family accent via inline
+  backgroundColor (saffron #C2410C for PLI, green #15803D for RPLI) with
+  white text; inactive chips are quiet light buttons. All controls restyled
+  from white-on-dark to light theme (bg-background inputs, muted hints,
+  amber-700 error, placeholder:text-muted-foreground).
+- Result block moved WITH the inputs: HeroRing renamed CheckRing and
+  re-toned for light (track rgba(0,0,0,0.08), muted-foreground labels,
+  deeper ring gradients #f59e0b->#d97706 / #10b981->#059669); cheapest
+  premium block + verdict chips re-toned (emerald-700 / amber-700).
+- Tests: PostalInsuranceRedesign gains a 4-lock "DOB check card" describe
+  (hero->check->switcher order, exactly 3 small cards, light controls +
+  accent chips + helper sentence, results inside the same card) and updated
+  hero-readability/DOB-sizing locks (now prove text-white/70 and
+  white-on-white controls are fully gone); journey suite re-locks the
+  frequency label and CheckRing. 332/332 green, tsc clean, eslint clean,
+  production build clean.
+- Runtime verification (prod server + agent-browser 390x844 + VLM): hero
+  shows identity+stats only; check card renders 3 small cards; typing
+  15071999 formats to 15-07-1999 and lights the rings (age 27, 5 of 6
+  schemes, ₹871/month, 5 green + 1 amber verdict chip) INSIDE the check
+  card; RPLI toggle flips chips to green; zero horizontal overflow, zero
+  console/page errors; VLM confirms clean layout and contrast.
+- Committed 9cf18eb, pushed to main. LIVE on dak-360.vercel.app verified:
+  check card present with 3 small cards, hero intact, live DOB typing
+  works end-to-end with rings + verdicts and no errors.
+
+Stage Summary:
+- The PLI checker is now a standalone, obvious card: dark hero = identity,
+  light check card = DOB + sum assured + frequency as small cards with
+  results appearing right inside it.
+- Next in queue: await user's mobile review; older pending ideas
+  (article/bookings service split) remain parked.
