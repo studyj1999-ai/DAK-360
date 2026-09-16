@@ -33,7 +33,9 @@ describe("Postal Insurance DOB-driven scheme checking system", () => {
   it("offers the full customer profile: DOB, sum assured, premium frequency and family toggle", () => {
     expect(source).toContain("Date of Birth");
     expect(source).toContain("Sum assured to price");
-    expect(source).toContain('text-[10px] font-bold text-white/70">\n                  Premium frequency');
+    expect(source).toContain(`text-[10px] font-bold text-muted-foreground">
+              <WalletCards className="mr-1 inline h-3 w-3" />
+              Premium frequency`);
     expect(source).toContain('"PLI", "RPLI"');
     expect(source).toContain('"Monthly", "Quarterly", "Half-yearly", "Annual"');
     expect(source).toContain("paymentsPerYear(localFrequency)");
@@ -46,7 +48,7 @@ describe("Postal Insurance DOB-driven scheme checking system", () => {
     expect(source).toContain("PayoutFlow");
     expect(source).toContain("DonutChart");
     expect(source).toContain("HBarList");
-    expect(source).toContain("HeroRing");
+    expect(source).toContain("CheckRing");
     expect(source).toContain("Cheapest cover from");
   });
 

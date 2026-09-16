@@ -1698,9 +1698,9 @@ function rowsSaClamp(family: InsuranceFamily, sa: number): number[] {
   return [Math.max(min, Math.min(max, sa))];
 }
 
-// ─── Hero ring (dark-gradient friendly) ──────────────────────────────────────
+// ─── Check rings — light result rings inside the DOB check card ─────────────
 
-function HeroRing({ value, max, label, sublabel, from, to }: {
+function CheckRing({ value, max, label, sublabel, from, to }: {
   value: number; max: number; label: string; sublabel?: string; from: string; to: string;
 }) {
   const pct = max > 0 ? Math.min(1, value / max) : 0;
@@ -1708,7 +1708,7 @@ function HeroRing({ value, max, label, sublabel, from, to }: {
   const thickness = 9;
   const r = (size - thickness) / 2;
   const c = 2 * Math.PI * r;
-  const gradId = `hero-${label.replace(/[^a-zA-Z0-9]/g, "")}`;
+  const gradId = `check-${label.replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <div className="flex flex-col items-center gap-1.5">
       <div className="relative" style={{ width: size, height: size }}>
@@ -1719,7 +1719,7 @@ function HeroRing({ value, max, label, sublabel, from, to }: {
               <stop offset="100%" stopColor={to} />
             </linearGradient>
           </defs>
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth={thickness} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(0,0,0,0.08)" strokeWidth={thickness} />
           <motion.circle
             cx={size / 2} cy={size / 2} r={r} fill="none"
             stroke={`url(#${gradId})`}
@@ -1731,14 +1731,14 @@ function HeroRing({ value, max, label, sublabel, from, to }: {
         </svg>
         <div className="absolute inset-0 grid place-items-center text-center">
           <div>
-            <p className="text-xl font-black leading-none text-white tabular-nums">
+            <p className="text-xl font-black leading-none tabular-nums">
               <CountUp value={value} />
             </p>
-            {sublabel && <p className="text-[8px] font-bold text-white/75">{sublabel}</p>}
+            {sublabel && <p className="text-[8px] font-bold text-muted-foreground">{sublabel}</p>}
           </div>
         </div>
       </div>
-      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/80 text-center leading-tight max-w-[6.5rem]">{label}</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground text-center leading-tight max-w-[6.5rem]">{label}</p>
     </div>
   );
 }
@@ -2275,163 +2275,182 @@ export default function PostalInsuranceIntelligence() {
             </p>
           </div>
 
-          {/* DOB + SA + frequency entry */}
-          <div className="mt-6 space-y-3.5">
-            <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end">
-              <div className="w-full max-w-[230px]">
-                <label className="mb-2 block text-[10px] font-bold text-white/70">
-                  <CalendarDays className="mr-1 inline h-3 w-3" />
-                  Date of Birth
-                </label>
-                <div className="flex items-stretch gap-1.5">
-                  {dobMode === "type" ? (
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      placeholder="DD-MM-YYYY"
-                      value={dobText}
-                      onChange={(e) => onDobType(e.target.value)}
-                      aria-label="Date of birth — type 15071999 and it becomes 15-07-1999"
-                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-3 text-[13px] font-black tabular-nums tracking-[0.04em] text-white placeholder:text-white/55 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
-                    />
-                  ) : (
-                    <input
-                      type="date"
-                      value={dob}
-                      max={dobMaxDate}
-                      onChange={(e) => onDobCalendar(e.target.value)}
-                      aria-label="Date of birth — pick from the calendar"
-                      className="h-10 min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-3 text-[13px] font-bold text-white backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30 [color-scheme:dark]"
-                    />
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setDobMode((m) => (m === "type" ? "calendar" : "type"))}
-                    title={dobMode === "type" ? "Switch to the calendar" : "Switch to typing"}
-                    aria-label={dobMode === "type" ? "Choose the date of birth from the calendar" : "Type the date of birth as digits"}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white/90 backdrop-blur transition hover:bg-white/25"
-                  >
-                    {dobMode === "type" ? <CalendarDays className="h-4 w-4" /> : <Keyboard className="h-4 w-4" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={resetDob}
-                    title="Reset the date of birth"
-                    aria-label="Reset the date of birth"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white/90 backdrop-blur transition hover:bg-white/25"
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                  </button>
-                </div>
-                {dobError ? (
-                  <p className="mt-1.5 text-[9px] font-bold text-amber-100">Check the date — type it as DD-MM-YYYY, e.g. 15071999.</p>
-                ) : (
-                  <p className="mt-1.5 text-[9px] font-semibold text-white/70">
-                    {dobMode === "type" ? "Type 15071999 → 15-07-1999" : "Picked from the calendar — or switch back to typing"}
-                  </p>
-                )}
-              </div>
-              <div>
-                <label className="mb-2 block text-[10px] font-bold text-white/70">
-                  <IndianRupee className="mr-0.5 inline h-3 w-3" />
-                  Sum assured to price
-                </label>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {SA_OPTIONS.map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => { setSa(s); setCustomSa(""); }}
-                      className={`h-10 rounded-lg px-3 text-[11px] font-bold transition-all ${
-                        customSa === "" && sa === s
-                          ? family === "PLI"
-                            ? "bg-white text-orange-900 shadow"
-                            : "bg-white text-emerald-900 shadow"
-                          : "border border-white/20 bg-white/10 text-white/80 backdrop-blur hover:bg-white/20"
-                      }`}
-                    >
-                      {s >= 100000 ? `${s / 100000}L` : `${s / 1000}k`}
-                    </button>
-                  ))}
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    placeholder="Custom ₹"
-                    value={customSa}
-                    onChange={(e) => setCustomSa(e.target.value.replace(/[^0-9]/g, ""))}
-                    className="h-10 w-28 rounded-lg border border-white/20 bg-white/10 px-2.5 text-[11px] font-bold text-white placeholder:text-white/55 backdrop-blur focus:outline-none focus:ring-2 focus:ring-white/30"
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="mb-2 block text-[10px] font-bold text-white/70">
-                  Premium frequency
-                </label>
-                <div className="flex gap-1.5">
-                  {FREQUENCIES.map((f) => (
-                    <button
-                      key={f}
-                      type="button"
-                      onClick={() => setFrequency(f)}
-                      className={`h-10 rounded-lg px-2.5 text-[10px] font-bold transition-all ${
-                        frequency === f
-                          ? family === "PLI"
-                            ? "bg-white text-orange-900 shadow"
-                            : "bg-white text-emerald-900 shadow"
-                          : "border border-white/20 bg-white/10 text-white/80 backdrop-blur hover:bg-white/20"
-                      }`}
-                    >
-                      {f === "Half-yearly" ? "Half-yr" : f}
-                    </button>
-                  ))}
-                </div>
-              </div>
+        </div>
+      </div>
+
+      {/* ── DOB CHECK CARD — a separate card to check, built from small cards ── */}
+      <div className="mt-3 rounded-3xl border bg-card px-4 py-4 shadow-sm sm:px-5">
+        {/* Card header */}
+        <div className="flex items-center gap-2.5">
+          <span
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white shadow-sm"
+            style={{ backgroundColor: familyAccent(family) }}
+          >
+            <ClipboardCheck className="h-5 w-5" />
+          </span>
+          <h3 className="text-[15px] font-black leading-tight tracking-tight">
+            Check premiums for your age
+          </h3>
+        </div>
+
+        {/* Small cards — DOB · sum assured · premium frequency */}
+        <div className="mt-3.5 grid gap-2.5 lg:grid-cols-[250px_1fr_auto]">
+          {/* Small card: Date of Birth */}
+          <div className="rounded-2xl border bg-muted/50 p-3">
+            <label className="mb-2 block text-[10px] font-bold text-muted-foreground">
+              <CalendarDays className="mr-1 inline h-3 w-3" />
+              Date of Birth
+            </label>
+            <div className="flex items-stretch gap-1.5">
+              {dobMode === "type" ? (
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="DD-MM-YYYY"
+                  value={dobText}
+                  onChange={(e) => onDobType(e.target.value)}
+                  aria-label="Date of birth — type 15071999 and it becomes 15-07-1999"
+                  className="h-10 min-w-0 flex-1 rounded-xl border bg-background px-3 text-[13px] font-black tabular-nums tracking-[0.04em] focus:outline-none focus:ring-2 focus:ring-primary/40"
+                />
+              ) : (
+                <input
+                  type="date"
+                  value={dob}
+                  max={dobMaxDate}
+                  onChange={(e) => onDobCalendar(e.target.value)}
+                  aria-label="Date of birth — pick from the calendar"
+                  className="h-10 min-w-0 flex-1 rounded-xl border bg-background px-3 text-[13px] font-bold focus:outline-none focus:ring-2 focus:ring-primary/40"
+                />
+              )}
+              <button
+                type="button"
+                onClick={() => setDobMode((m) => (m === "type" ? "calendar" : "type"))}
+                title={dobMode === "type" ? "Switch to the calendar" : "Switch to typing"}
+                aria-label={dobMode === "type" ? "Choose the date of birth from the calendar" : "Type the date of birth as digits"}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-background text-muted-foreground transition hover:bg-muted hover:text-foreground"
+              >
+                {dobMode === "type" ? <CalendarDays className="h-4 w-4" /> : <Keyboard className="h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={resetDob}
+                title="Reset the date of birth"
+                aria-label="Reset the date of birth"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-background text-muted-foreground transition hover:bg-muted hover:text-foreground"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
             </div>
-
-            <p className="text-[10px] leading-4 text-white/70">
-              Enter a date of birth once — every {family} scheme is checked, ranked and priced for that age: eligibility verdicts, indicative premiums, payout timelines and claim procedures.
-            </p>
-
-            {/* Result rings */}
-            {entryAge !== null && (
-              <div className="flex flex-wrap items-center gap-6 rounded-2xl border border-white/15 bg-white/8 px-5 py-4 backdrop-blur">
-                <HeroRing value={entryAge} max={55} label="Age today" sublabel="years" from="#fbbf24" to="#f59e0b" />
-                <HeroRing value={eligibleCount} max={schemes.length} label={`${family} schemes open`} sublabel={`of ${schemes.length}`} from="#34d399" to="#10b981" />
-                {cheapestPremium !== null && (
-                  <div className="flex flex-col items-center gap-1.5">
-                    <div className="text-center">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/75">Cheapest cover from</p>
-                      <p className="text-3xl font-black leading-none text-white tabular-nums">
-                        ₹<CountUp value={cheapestPremium} />
-                      </p>
-                      <p className="text-[8px] font-bold text-white/75">per month · {frequency.toLowerCase()}</p>
-                    </div>
-                    <Badge variant="outline" className="border-white/20 bg-white/10 text-[8px] text-white/80">
-                      indicative · SA {formatInr(effectiveSa || 500000)}
-                    </Badge>
-                  </div>
-                )}
-                {/* Verdict summary chips */}
-                <div className="flex min-w-[180px] flex-1 flex-wrap content-center gap-1.5">
-                  {verdicts.map((v) => (
-                    <span
-                      key={v.key}
-                      className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
-                        v.eligible === true ? "bg-emerald-400/20 text-emerald-100"
-                        : v.eligible === false ? "bg-amber-400/15 text-amber-100"
-                        : "bg-white/10 text-white/75"
-                      }`}
-                      title={v.reason}
-                    >
-                      {v.label.split(" — ")[0]} · {v.chip}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            {dobError ? (
+              <p className="mt-1.5 text-[9px] font-bold text-amber-700">Check the date — type it as DD-MM-YYYY, e.g. 15071999.</p>
+            ) : (
+              <p className="mt-1.5 text-[9px] font-semibold text-muted-foreground">
+                {dobMode === "type" ? "Type 15071999 → 15-07-1999" : "Picked from the calendar — or switch back to typing"}
+              </p>
             )}
           </div>
+
+          {/* Small card: Sum assured to price */}
+          <div className="rounded-2xl border bg-muted/50 p-3">
+            <label className="mb-2 block text-[10px] font-bold text-muted-foreground">
+              <IndianRupee className="mr-0.5 inline h-3 w-3" />
+              Sum assured to price
+            </label>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {SA_OPTIONS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => { setSa(s); setCustomSa(""); }}
+                  className={`h-10 rounded-lg px-3 text-[11px] font-bold transition-all ${
+                    customSa === "" && sa === s
+                      ? "text-white shadow"
+                      : "border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  }`}
+                  style={customSa === "" && sa === s ? { backgroundColor: familyAccent(family) } : {}}
+                >
+                  {s >= 100000 ? `${s / 100000}L` : `${s / 1000}k`}
+                </button>
+              ))}
+              <input
+                type="number"
+                inputMode="numeric"
+                placeholder="Custom ₹"
+                value={customSa}
+                onChange={(e) => setCustomSa(e.target.value.replace(/[^0-9]/g, ""))}
+                className="h-10 w-28 rounded-lg border bg-background px-2.5 text-[11px] font-bold tabular-nums placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+              />
+            </div>
+          </div>
+
+          {/* Small card: Premium frequency */}
+          <div className="rounded-2xl border bg-muted/50 p-3">
+            <label className="mb-2 block text-[10px] font-bold text-muted-foreground">
+              <WalletCards className="mr-1 inline h-3 w-3" />
+              Premium frequency
+            </label>
+            <div className="flex flex-wrap gap-1.5">
+              {FREQUENCIES.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFrequency(f)}
+                  className={`h-10 rounded-lg px-2.5 text-[10px] font-bold transition-all ${
+                    frequency === f
+                      ? "text-white shadow"
+                      : "border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  }`}
+                  style={frequency === f ? { backgroundColor: familyAccent(family) } : {}}
+                >
+                  {f === "Half-yearly" ? "Half-yr" : f}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
+
+        <p className="mt-3 text-[10px] leading-4 text-muted-foreground">
+          Enter a date of birth once — every {family} scheme is checked, ranked and priced for that age: eligibility verdicts, indicative premiums, payout timelines and claim procedures.
+        </p>
+
+        {/* Check results — light rings appear inside this card once a DOB is set */}
+        {entryAge !== null && (
+          <div className="mt-3 flex flex-wrap items-center gap-6 rounded-2xl border bg-muted/40 px-5 py-4">
+            <CheckRing value={entryAge} max={55} label="Age today" sublabel="years" from="#f59e0b" to="#d97706" />
+            <CheckRing value={eligibleCount} max={schemes.length} label={`${family} schemes open`} sublabel={`of ${schemes.length}`} from="#10b981" to="#059669" />
+            {cheapestPremium !== null && (
+              <div className="flex flex-col items-center gap-1.5">
+                <div className="text-center">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Cheapest cover from</p>
+                  <p className="text-3xl font-black leading-none tabular-nums">
+                    ₹<CountUp value={cheapestPremium} />
+                  </p>
+                  <p className="text-[8px] font-bold text-muted-foreground">per month · {frequency.toLowerCase()}</p>
+                </div>
+                <Badge variant="outline" className="text-[8px] text-muted-foreground">
+                  indicative · SA {formatInr(effectiveSa || 500000)}
+                </Badge>
+              </div>
+            )}
+            {/* Verdict summary chips */}
+            <div className="flex min-w-[180px] flex-1 flex-wrap content-center gap-1.5">
+              {verdicts.map((v) => (
+                <span
+                  key={v.key}
+                  className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
+                    v.eligible === true ? "bg-emerald-500/15 text-emerald-700"
+                    : v.eligible === false ? "bg-amber-500/15 text-amber-700"
+                    : "bg-muted text-muted-foreground"
+                  }`}
+                  title={v.reason}
+                >
+                  {v.label.split(" — ")[0]} · {v.chip}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ── VIEW SWITCHER — the DOB flows straight into the policies ─────── */}

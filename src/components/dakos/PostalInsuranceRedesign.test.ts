@@ -113,14 +113,16 @@ describe("PLI/RPLI next-level redesign — how to buy and FAQ", () => {
   });
 });
 
-describe("PLI/RPLI DOB-first layout — policies right below the DOB, info bands collapsed at the bottom", () => {
-  it("flows the DOB hero straight into the policies — Who can buy no longer sits between them", () => {
+describe("PLI/RPLI DOB-first layout — check card below the hero, info bands collapsed at the bottom", () => {
+  it("flows the hero into the separate DOB check card, then straight into the policies", () => {
     const hero = source.indexOf("HERO BAND");
+    const check = source.indexOf("DOB CHECK CARD");
     const switcher = source.indexOf("VIEW SWITCHER");
     const bottom = source.indexOf("BOTTOM INFO BANDS");
     const footer = source.indexOf("FOOTER LINKS");
     expect(hero).toBeGreaterThan(-1);
-    expect(switcher).toBeGreaterThan(hero);
+    expect(check).toBeGreaterThan(hero);
+    expect(switcher).toBeGreaterThan(check);
     expect(bottom).toBeGreaterThan(switcher);
     expect(footer).toBeGreaterThan(bottom);
     // The old top placement between the hero and the policies is gone.
@@ -206,7 +208,7 @@ describe("PLI/RPLI mobile refinement — chooser first, typed DOB, family colour
 
   it("sizes the DOB row like the rest of the entry controls — no oversized box", () => {
     expect(source).not.toContain("h-12 w-full rounded-xl border border-white/20");
-    expect(source).toContain("h-10 min-w-0 flex-1 rounded-xl border border-white/20");
+    expect(source).toContain("h-10 min-w-0 flex-1 rounded-xl border bg-background");
   });
 
   it("dresses PLI in deep saffron orange and RPLI in green across the whole family identity", () => {
@@ -240,18 +242,18 @@ describe("PLI/RPLI DOB reset + readability pass", () => {
   });
 
   it("keeps every hero text readable on the deep family gradient", () => {
-    // No faint ghost text left on the hero (placeholders stay at /55 by design).
+    // No faint ghost text on the hero — and the DOB block has left the dark
+    // gradient entirely, so none of its white-on-white controls remain.
     expect(source).not.toContain("text-white/40");
     expect(source).not.toContain("text-white/45");
     expect(source).not.toContain("text-white/50");
     expect(source).not.toContain("text-white/60");
+    expect(source).not.toContain("text-white/70");
     expect(source).toContain(`text-white/80">
                 {meta.originNote}`);
-    expect(source).toContain(`text-white/70">
-                    {dobMode === "type" ? "Type 15071999`);
     expect(source).not.toContain("text-amber-200");
-    expect(source).toContain("text-amber-100");
-    expect(source).toContain("placeholder:text-white/55");
+    expect(source).not.toContain("text-amber-100");
+    expect(source).not.toContain("placeholder:text-white/55");
   });
 
   it("renders the heritage stat strip labels in white on the dark hero", () => {
@@ -260,5 +262,44 @@ describe("PLI/RPLI DOB reset + readability pass", () => {
       "utf8",
     );
     expect(kit).toContain('dark ? "text-white/80" : "text-muted-foreground"');
+  });
+});
+
+describe("PLI/RPLI DOB check card — a separate card to check, built from small cards", () => {
+  it("moves the DOB · sum assured · frequency picks out of the dark hero into their own card", () => {
+    const hero = source.indexOf("HERO BAND");
+    const check = source.indexOf("DOB CHECK CARD");
+    expect(hero).toBeGreaterThan(-1);
+    expect(check).toBeGreaterThan(hero);
+    // The dark hero keeps only its identity block and heritage stats.
+    expect(source).not.toContain("border-white/20 bg-white/10");
+    expect(source).toContain("rounded-3xl border bg-card px-4 py-4 shadow-sm");
+    expect(source).toContain("Check premiums for your age");
+  });
+
+  it("builds the check card from three small cards — DOB, sum assured, premium frequency", () => {
+    expect(source).toContain("mt-3.5 grid gap-2.5 lg:grid-cols-[250px_1fr_auto]");
+    expect(source.match(/rounded-2xl border bg-muted\/50 p-3/g)?.length).toBe(3);
+    expect(source).toContain("{/* Small card: Date of Birth */}");
+    expect(source).toContain("{/* Small card: Sum assured to price */}");
+    expect(source).toContain("{/* Small card: Premium frequency */}");
+  });
+
+  it("keeps every control of the check card in light theme with the family accent on active chips", () => {
+    expect(source).toContain("h-10 min-w-0 flex-1 rounded-xl border bg-background");
+    expect(source).toContain("placeholder:text-muted-foreground");
+    expect(source).toContain("text-amber-700");
+    expect(source).toContain('style={customSa === "" && sa === s ? { backgroundColor: familyAccent(family) } : {}}');
+    expect(source).toContain("style={frequency === f ? { backgroundColor: familyAccent(family) } : {}}");
+    // The helper sentence stays, right under the small cards.
+    expect(source).toContain("Enter a date of birth once — every {family} scheme is checked, ranked and priced for that age");
+  });
+
+  it("shows the check results inside the same card — light rings, cheapest premium, verdict chips", () => {
+    expect(source).toContain("function CheckRing(");
+    expect(source).toContain('stroke="rgba(0,0,0,0.08)"');
+    expect(source).toContain("Cheapest cover from");
+    expect(source).toContain("bg-emerald-500/15 text-emerald-700");
+    expect(source).toContain("bg-amber-500/15 text-amber-700");
   });
 });
