@@ -772,3 +772,76 @@ Stage Summary:
   Customs Desk paperwork and the Delivery Clock — no two tools share a
   screen anymore.
 - Next in queue: await the user's mobile review of the split.
+
+---
+Task ID: 36
+Agent: Super Z (main agent)
+Task: User reported (1) Find post office not working and (2) the rate
+finder buried too deep — wanted features named the way everyone knows
+them ("Bookings" and such) and the tool cards shown as a vertical list
+(column format), not a card grid.
+
+Work Log:
+- Diagnosed the Find-post-office failure: PostOfficeLookup fetched
+  /api/v1/external/pincode + /geocode, which vercel.json rewrote to the
+  Go backend on Render's free tier. That backend sleeps after 15 idle
+  minutes, so cold starts hung the fetch and the feature showed
+  "failed to fetch". The upstream providers themselves were fine.
+- NEW native routes src/app/api/pincode/route.ts + /api/geocode/route.ts
+  (nodejs runtime): thin wrappers over the existing shared lib
+  (lookupPincode / lookupPostOfficeByName / geocode -> api.postalpincode.in
+  + Nominatim, server-side UA + 24 h/1 h caches). Response shapes match
+  what the client always consumed; geocode misses answer a soft
+  "not_found" so only the map is skipped.
+- PostOfficeLookup rewired to /api/pincode + /api/geocode with friendlier
+  failure copy ("tap Search again"); vercel.json's Render rewrite removed
+  (nothing else used /api/v1); DeveloperConsole API list now advertises
+  the native routes.
+- Bookings promoted to a TOP-LEVEL section: page.tsx gains the "bookings"
+  SectionId + nav item (icon Send) and renders business/BookingsDesk
+  directly; the desk dropped its onBack prop ("All booking tools" is its
+  own back road). Booking Rates is now sidebar -> Bookings -> rates — one
+  list tap instead of Business -> desk -> tool.
+- Everyday names: sidebar "Pincode Finder" -> "Find Post Office" (page
+  header too), the desk titled simply "Bookings — Post a letter or
+  parcel". Business keeps its four money-side tools (insurance, savings,
+  advisory, ippb) — bookings removed from its FEATURES and from the
+  dashboard's business rows.
+- List format everywhere tools are chosen: BookingsDesk home, Business
+  home and both DashboardHome sections rebuilt from multi-column card
+  grids into single-column full-width rows (gradient icon left, bold
+  name + one-line plain-English description, chevron right).
+- Landing: quick actions now lead with "Check postage rates" (-> bookings)
+  and "Find a post office" (-> pincode); hero copy names Bookings and
+  Find Post Office; workspace count stat 8 -> 9.
+- Tests: new PostOfficeApi.test.ts (6 locks — native routes exist, wrap
+  the lib, lookup calls /api/pincode + /api/geocode with no /api/v1, no
+  Render rewrite in vercel.json, console advertises native routes);
+  FeatureRestructure / BookingsDesk / BusinessProductNavigation /
+  DashboardHome locks updated for the top-level bookings section, the
+  rename and the list format. 328/328 green, tsc clean, eslint clean,
+  production build clean (new routes visible in the route table).
+- Runtime verification (production server + agent-browser at 390x844 +
+  VLM): native route 110001 -> 21 offices (name search "Connaught" also
+  works), geocode returns coordinates, OSM map renders on select; live
+  search 560001 in the Send Desk finder -> 10 offices; sidebar reads
+  Dashboard/Academy/Bookings/Business/Find Post Office/Barcode Finder/
+  Notifications/Calculators/DAK AI/Settings; Booking Rates opens with
+  the Letter calculator live (100 g -> Rs 25); dashboard + business +
+  bookings all render as clean vertical rows; landing chips navigate
+  correctly; zero horizontal overflow, zero console/page errors; VLM
+  confirms all screenshots clean.
+- Committed 7c7a985 and pushed to main. LIVE on dak-360.vercel.app:
+  /api/pincode?q=411001 returns 8 offices (Pune), the "Check postage
+  rates" chip lands on the Bookings list, and the live Find Post Office
+  search returns all 21 offices for 110001 with no errors.
+
+Stage Summary:
+- Find Post Office works again — and permanently: the lookup now runs
+  inside the app on Vercel's own serverless runtime, so there is no
+  sleeping backend in the path anymore.
+- Bookings is a first-class section under its everyday name; its rate
+  finder is one tap off the sidebar; every tool menu is a vertical list
+  of full-width named rows.
+- Next in queue: await the user's mobile review of the new names and
+  lists.
