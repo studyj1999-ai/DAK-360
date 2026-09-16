@@ -710,3 +710,65 @@ Stage Summary:
   how-to-buy and FAQ reference parked at the bottom as heading-only bands
   that expand on demand, item by item.
 - Next in queue: await the user's mobile review of the new arrangement.
+
+---
+Task ID: 35
+Agent: Super Z (main agent)
+Task: Article & Bookings redesign — Booking Rates and Send Checker showed
+the same features (the Send Checker tool just rendered the rate finder
+scrolled to its item list). Rewrite them as separate features with
+specific, different services.
+
+Work Log:
+- Diagnosed the duplication: the desk's "items" tool mounted
+  <BookingRateFinder focus="items" /> — the exact same page as "rates",
+  auto-scrolled to the Send Checker section. Both tools therefore showed
+  booking types, the item list, the international 2026 card and the
+  post-office finder.
+- BookingRateFinder.tsx rewritten as the pure pricing page: header now
+  reads "Booking Rates — what does it cost?" with a pricing-only
+  description that points send questions to the Send Checker. The
+  SendChecker embed, the international 2026 card, the post-office
+  finder and the focus-prop scroll logic are all removed; the page now
+  carries only the booking types with their in-app rate calculators and
+  the rate reference sources.
+- New business/SendDesk.tsx — the Send Checker's own page with its own
+  services: a rules-focused header ("Send Checker — can I post it, and
+  how?", SEND RULES · NOT PRICES badge), the SendChecker item list and
+  prohibited list, the international "what's live in 2026" card (moved
+  from the rates page), and the post-office finder reworded to "Cleared
+  to send? Find your post office". No calculators live here.
+- SendChecker.tsx: internal card header de-duplicated — it now reads
+  "The item list & the prohibited list" instead of repeating the page
+  title.
+- BookingsDesk.tsx: the items tool now mounts <SendDesk />; the header
+  comment and subtitle describe four tools with four clearly different
+  services; no focus prop remains anywhere.
+- Tests updated and extended: BookingsDesk.test.ts gained a
+  "splits the services" lock (rates page has no SendChecker /
+  PostOfficeLookup / INTL constants; send desk has no quoteBooking /
+  DESK_ROWS) plus separation locks in BookingRateFinder.test.ts and
+  AdvisorJourneyRestore.test.ts (the office finder now sits in the send
+  desk after the item rules). Full suite 321/321 green, tsc clean,
+  eslint clean, production build clean.
+- Runtime verification (production server + agent-browser at 390x844 +
+  VLM on both pages): Booking Rates shows only booking types with
+  working calculators (Letter opens, weight entry and instant rate
+  confirmed); Send Checker shows only the rules — verdict chips, item
+  expansion (Cash route note opens), international 2026 card (live and
+  withdrawn services, PIB source), and the office finder opens its
+  lookup. Customs Desk and Delivery Clock untouched and working. Zero
+  horizontal overflow, zero console/page errors. VLM confirms the two
+  pages read as clearly different services.
+- Committed 91d4a61 and pushed to main. Live on dak-360.vercel.app:
+  both pages verified in-browser — rates page has Letter Card / eMO and
+  no rule lists or office finder; send page has the rules and no
+  calculators.
+
+Stage Summary:
+- Article & Bookings now has four genuinely separate tools: Booking
+  Rates prices (booking types + calculators), Send Checker rules (item
+  list, prohibited list, sending abroad 2026, post-office finder),
+  Customs Desk paperwork and the Delivery Clock — no two tools share a
+  screen anymore.
+- Next in queue: await the user's mobile review of the split.
