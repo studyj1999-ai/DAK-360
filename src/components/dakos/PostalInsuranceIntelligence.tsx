@@ -1743,6 +1743,70 @@ function HeroRing({ value, max, label, sublabel, from, to }: {
   );
 }
 
+// ─── Collapse band — a section that shows only its heading until tapped ─────
+
+function CollapseBand({
+  icon, kicker, title, meta, accent, children,
+}: {
+  icon: ReactNode;
+  kicker: string;
+  title: string;
+  meta: string;
+  accent: string;
+  children: ReactNode;
+}) {
+  // Heading-only band — collapsed until the customer taps the heading; the
+  // rows inside are themselves heading-only and expand on their own tap.
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="rounded-2xl border border-border bg-card">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-3 text-left"
+      >
+        <div
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+          style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
+        >
+          {icon}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-[8.5px] font-black uppercase tracking-[0.16em] text-muted-foreground">{kicker}</p>
+          <h3 className="text-[13px] font-black leading-tight">{title}</h3>
+        </div>
+        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">
+          {meta}
+        </span>
+        <motion.span
+          className="flex shrink-0 items-center"
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.18 }}
+          style={{ color: open ? accent : "var(--muted-foreground)" }}
+        >
+          <ChevronDown className="h-4 w-4" />
+        </motion.span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="collapse-band-body"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="border-t border-border/60 px-3.5 pb-3.5 pt-3">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 // ─── Official eligibility panel — who can buy ────────────────────────────────
 
 function EligibilityPanel({ family }: { family: InsuranceFamily }) {
@@ -1753,22 +1817,13 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-3.5">
-      <div className="mb-3 flex items-center gap-2.5">
-        <div
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
-        >
-          <Users className="h-4 w-4" style={{ color: accent }} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-[8.5px] font-black uppercase tracking-[0.16em] text-muted-foreground">Official eligibility</p>
-          <h3 className="text-[13px] font-black leading-tight">Who can buy {family}</h3>
-        </div>
-        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">
-          {categories.length} groups · tap to open
-        </span>
-      </div>
+    <CollapseBand
+      accent={accent}
+      icon={<Users className="h-4 w-4" style={{ color: accent }} />}
+      kicker="Official eligibility"
+      title={`Who can buy ${family}`}
+      meta={`${categories.length} groups · tap to open`}
+    >
 
       {/* Compact accordion — heading-only rows; the note is one tap away */}
       <div className="space-y-1.5">
@@ -1844,7 +1899,7 @@ function EligibilityPanel({ family }: { family: InsuranceFamily }) {
           <ExternalLink className="h-3 w-3" />
         </a>
       </div>
-    </div>
+    </CollapseBand>
   );
 }
 
@@ -1856,22 +1911,13 @@ function HowToBuyBand({ family }: { family: InsuranceFamily }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-3.5">
-      <div className="mb-3 flex items-center gap-2.5">
-        <div
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
-        >
-          <Sparkles className="h-4 w-4" style={{ color: accent }} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-[8.5px] font-black uppercase tracking-[0.16em] text-muted-foreground">Getting started</p>
-          <h3 className="text-[13px] font-black leading-tight">How to buy {family} — six simple steps</h3>
-        </div>
-        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">
-          6 steps · tap to open
-        </span>
-      </div>
+    <CollapseBand
+      accent={accent}
+      icon={<Sparkles className="h-4 w-4" style={{ color: accent }} />}
+      kicker="Getting started"
+      title={`How to buy ${family} — six simple steps`}
+      meta="6 steps · tap to open"
+    >
 
       {/* Compact accordion — heading-only step rows; the note is one tap away */}
       <div className="space-y-1.5">
@@ -1951,31 +1997,25 @@ function HowToBuyBand({ family }: { family: InsuranceFamily }) {
           <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
         </Button>
       </div>
-    </div>
+    </CollapseBand>
   );
 }
 
 // ─── FAQ — official answers, one tap to expand ───────────────────────────────
 
 function FaqBand({ family }: { family: InsuranceFamily }) {
-  const [open, setOpen] = useState<number | null>(0);
+  // Every answer starts collapsed — nothing is pre-expanded.
+  const [open, setOpen] = useState<number | null>(null);
   const accent = familyAccent(family);
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-3.5">
-      <div className="mb-3 flex items-center gap-2.5">
-        <div
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
-        >
-          <HelpCircle className="h-4 w-4" style={{ color: accent }} />
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-[8.5px] font-black uppercase tracking-[0.16em] text-muted-foreground">Questions &amp; answers</p>
-          <h3 className="text-[13px] font-black leading-tight">{family} — frequently asked questions</h3>
-        </div>
-        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black text-muted-foreground">tap to open</span>
-      </div>
+    <CollapseBand
+      accent={accent}
+      icon={<HelpCircle className="h-4 w-4" style={{ color: accent }} />}
+      kicker={"Questions & answers"}
+      title={`${family} — frequently asked questions`}
+      meta="tap to open"
+    >
 
       <div className="space-y-2">
         {PLI_RPLI_FAQS.map((f, i) => {
@@ -2025,7 +2065,7 @@ function FaqBand({ family }: { family: InsuranceFamily }) {
           );
         })}
       </div>
-    </div>
+    </CollapseBand>
   );
 }
 
@@ -2394,12 +2434,7 @@ export default function PostalInsuranceIntelligence() {
         </div>
       </div>
 
-      {/* ── OFFICIAL ELIGIBILITY ──────────────────────────────────────────── */}
-      <div className="mt-4">
-        <EligibilityPanel family={family} />
-      </div>
-
-      {/* ── VIEW SWITCHER ─────────────────────────────────────────────────── */}
+      {/* ── VIEW SWITCHER — the DOB flows straight into the policies ─────── */}
       <div className="mt-4 flex gap-1.5 overflow-x-auto">
         {([
           { id: "cards", label: "Policies", icon: ShieldCheck },
@@ -2491,13 +2526,12 @@ export default function PostalInsuranceIntelligence() {
         </motion.div>
       </AnimatePresence>
 
-      {/* ── HOW TO BUY ────────────────────────────────────────────────────── */}
-      <div className="mt-4">
+      {/* ── BOTTOM INFO BANDS — Who can buy · How to buy · FAQ ────────────── */}
+      {/* Heading-only bands parked at the bottom: one tap on a heading reveals
+          its rows, and each row itself stays collapsed until tapped again. */}
+      <div className="mt-5 space-y-3">
+        <EligibilityPanel family={family} />
         <HowToBuyBand family={family} />
-      </div>
-
-      {/* ─── FAQ ───────────────────────────────────────────────────────────── */}
-      <div className="mt-4">
         <FaqBand family={family} />
       </div>
 

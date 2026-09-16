@@ -78,7 +78,7 @@ describe("PLI/RPLI next-level redesign — official eligibility panel", () => {
 describe("PLI/RPLI next-level redesign — how to buy and FAQ", () => {
   it("walks the official purchase route as a compact accordion — six steps, tap to expand", () => {
     expect(source).toContain("function HowToBuyBand(");
-    expect(source).toContain("How to buy {family} — six simple steps");
+    expect(source).toContain("How to buy ${family} — six simple steps");
     expect(source).toContain("HOW_TO_BUY_STEPS");
     expect(source).toContain("Check your eligibility");
     expect(source).toContain("Go to the PLI counter");
@@ -103,6 +103,47 @@ describe("PLI/RPLI next-level redesign — how to buy and FAQ", () => {
     expect(source).toContain("revived within 5 years");
     expect(source).toContain("How fast is a claim paid?");
     expect(source).toContain("Where do I get the exact premium?");
+  });
+  it("starts every FAQ answer collapsed too — nothing pre-expanded", () => {
+    // FaqBand previously opened its first answer; now it starts collapsed.
+    const faqFn = source.indexOf("function FaqBand(");
+    const collapsedLine = source.indexOf("useState<number | null>(null);", faqFn);
+    expect(collapsedLine).toBeGreaterThan(faqFn);
+    expect(source).not.toContain("useState<number | null>(0);");
+  });
+});
+
+describe("PLI/RPLI DOB-first layout — policies right below the DOB, info bands collapsed at the bottom", () => {
+  it("flows the DOB hero straight into the policies — Who can buy no longer sits between them", () => {
+    const hero = source.indexOf("HERO BAND");
+    const switcher = source.indexOf("VIEW SWITCHER");
+    const bottom = source.indexOf("BOTTOM INFO BANDS");
+    const footer = source.indexOf("FOOTER LINKS");
+    expect(hero).toBeGreaterThan(-1);
+    expect(switcher).toBeGreaterThan(hero);
+    expect(bottom).toBeGreaterThan(switcher);
+    expect(footer).toBeGreaterThan(bottom);
+    // The old top placement between the hero and the policies is gone.
+    expect(source).not.toContain("{/* ── OFFICIAL ELIGIBILITY ─");
+  });
+
+  it("parks Who can buy · How to buy · FAQ together at the bottom", () => {
+    const bottom = source.indexOf("BOTTOM INFO BANDS");
+    const elig = source.indexOf("<EligibilityPanel family={family} />", bottom);
+    const how = source.indexOf("<HowToBuyBand family={family} />", bottom);
+    const faq = source.indexOf("<FaqBand family={family} />", bottom);
+    expect(elig).toBeGreaterThan(bottom);
+    expect(how).toBeGreaterThan(elig);
+    expect(faq).toBeGreaterThan(how);
+  });
+
+  it("collapses each info band to its heading — one tap reveals the item rows", () => {
+    expect(source).toContain("function CollapseBand(");
+    expect(source).toContain("const [open, setOpen] = useState(false);");
+    expect(source).toContain("aria-expanded={open}");
+    // The rows inside stay collapsed until tapped (nested expand format).
+    expect(source).toContain("const [open, setOpen] = useState<number | null>(null);");
+    expect(source).toContain("aria-expanded={isOpen}");
   });
 });
 
