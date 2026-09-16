@@ -949,3 +949,44 @@ Stage Summary:
   Dashboard/Settings, and chapters keep their dedicated reading bar.
 - Next in queue: await user's mobile review of the pinned back bars;
   parked: article/bookings service split idea.
+
+---
+Task ID: 38
+Agent: Super Z (main)
+Task: Savings Schemes — the "SAVINGS ONLY" intro text stacked as a narrow
+vertical column on phones; make it a full-width horizontal paragraph on every
+screen, and apply best reading typography to the study material.
+
+Work Log:
+- Diagnosis: the header was one flex row (icon + text block + the
+  Schemes/Compare/Claims switcher with shrink-0, ~212px wide). On a 390px
+  phone the intro paragraph was squeezed into a ~130px column beside it, so
+  it read as a tall 1-3-words-per-line stack.
+- Fix: header row is now flex flex-wrap (icon + title + badge, then the
+  switcher drops to its own left-aligned row on phones via sm:ml-auto), and
+  the "Tap a scheme" intro moved BELOW the row as a full-width paragraph on
+  every screen — 332px wide on a 390px phone, 91px tall (~5 lines).
+- Study-reading typography across the savings rulebook: reading text moved
+  from 10px/16px to 11px with relaxed leading — 1.65 for paragraphs (intro,
+  scheme overviews, IPPB overview, SB interest note) and 1.6 for list lines
+  (who-can-open / what-to-bring / claim-route folds, DOB verdicts, IPPB cap
+  note, counter FAQ) with stronger ink (foreground/85 paragraphs, /75 FAQ
+  instead of muted). Fine print (9px hints, captions, empty states) kept.
+- Tests: 2 new locks in SavingsSchemeIntelligence.test.ts (full-width
+  paragraph pattern + study typography counts 4x leading-[1.65] / 6x
+  leading-[1.6]). 343/343 green, tsc clean, eslint clean, prod build clean.
+- Runtime verified at 390x844 local prod: header order = title row ->
+  switcher row -> full-width paragraph (geometry measured); SCSS row
+  expanded — readable text, no overlap/overflow (VLM confirmed both);
+  Compare view renders 10-row table; desktop 1280px keeps the switcher
+  inline right with a 950px paragraph; zero console/page errors.
+- Committed e8cea33 and pushed to main. LIVE on dak-360.vercel.app
+  verified in-browser: intro paragraph measures 332px wide, 11px /
+  18.15px line-height, foreground/80 ink.
+
+Stage Summary:
+- The Savings intro now reads as a proper horizontal paragraph on phones,
+  and all study text on the page (overviews, rule folds, verdicts, FAQ)
+  uses the relaxed 11px reading style.
+- Next in queue: await user's mobile review; parked: article/bookings
+  service split idea.
