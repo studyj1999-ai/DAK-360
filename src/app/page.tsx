@@ -10,6 +10,7 @@ import {
   Users,
   MapPin,
   ScanBarcode,
+  Send,
   Settings,
   Mail,
   Calculator,
@@ -49,6 +50,7 @@ import SettingsPage from "@/components/dakos/SettingsPage";
 import PostalCalendar from "@/components/dakos/PostalCalendar";
 import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
 import BusinessWorkspace, { type Feature as BusinessFeature } from "@/components/dakos/BusinessWorkspace";
+import BookingsDesk from "@/components/dakos/business/BookingsDesk";
 import PincodeFinderPage from "@/components/dakos/PincodeFinderPage";
 import BarcodeFinderPage from "@/components/dakos/BarcodeFinderPage";
 import OfficialNotificationsPage from "@/components/dakos/OfficialNotificationsPage";
@@ -60,7 +62,7 @@ export type SectionId =
   | "dashboard" | "assistant" | "exam" | "learning"
   | "circulars" | "calculators" | "calendar"
   | "settings"
-  | "academy" | "business" | "pincode" | "barcode" | "notifications" | "developer"
+  | "academy" | "bookings" | "business" | "pincode" | "barcode" | "notifications" | "developer"
   | "landing";
 
 export interface NavItem {
@@ -77,18 +79,21 @@ export type AcademyDeepLinkTarget = {
 };
 
 // V2 Sidebar — Mode-driven architecture
-// Dashboard → Academy → Business → Pincode Finder → Barcode Finder →
-// Notifications → Calculators → DAK AI → Settings
-// Pincode Finder, Barcode Finder and Notifications are independent
-// features in their own right, alongside Business and Academy.
+// Dashboard → Academy → Bookings → Business → Find Post Office →
+// Barcode Finder → Notifications → Calculators → DAK AI → Settings
+// Bookings is a top-level section under its everyday name — posting a
+// letter or parcel: rates, send rules, customs and delivery sit one tap
+// off the sidebar, not buried inside Business. Find Post Office,
+// Barcode Finder and Notifications stay independent features.
 // All retained modes are visible to every role.
 // Push to GitHub + Developer Console moved under Settings (Admin Login)
 const ALL_ROLES: UserRole[] = ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"];
 const NAV_ITEMS: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ALL_ROLES },
   { id: "academy", label: "Academy", icon: GraduationCap, roles: ALL_ROLES },
+  { id: "bookings", label: "Bookings", icon: Send, roles: ALL_ROLES },
   { id: "business", label: "Business", icon: Users, roles: ALL_ROLES },
-  { id: "pincode", label: "Pincode Finder", icon: MapPin, roles: ALL_ROLES },
+  { id: "pincode", label: "Find Post Office", icon: MapPin, roles: ALL_ROLES },
   { id: "barcode", label: "Barcode Finder", icon: ScanBarcode, roles: ALL_ROLES },
   { id: "notifications", label: "Notifications", icon: Bell, roles: ALL_ROLES },
   { id: "calculators", label: "Calculators", icon: Calculator, roles: ALL_ROLES },
@@ -401,6 +406,7 @@ export default function Home() {
                   initialView={academyDeepLink?.view}
                 />
               )}
+              {activeSection === "bookings" && <BookingsDesk />}
               {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
               {activeSection === "pincode" && <PincodeFinderPage />}
               {activeSection === "barcode" && <BarcodeFinderPage />}

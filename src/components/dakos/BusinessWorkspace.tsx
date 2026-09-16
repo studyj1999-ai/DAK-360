@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Users, Sparkles, ShieldCheck, TrendingUp, Send, HeartPulse,
+  Users, Sparkles, ShieldCheck, TrendingUp, HeartPulse,
   ChevronRight, ArrowLeft,
 } from "lucide-react";
 import SavingsSchemeIntelligence from "./SavingsSchemeIntelligence";
 import PostalInsuranceIntelligence from "./PostalInsuranceIntelligence";
 import PostalAdvisoryIntelligence from "./PostalAdvisoryIntelligence";
-import BookingsDesk from "./business/BookingsDesk";
 import IppbDesk from "./business/IppbDesk";
 
 export type Feature =
@@ -17,7 +16,6 @@ export type Feature =
   | "advisory"
   | "savings"
   | "insurance"
-  | "bookings"
   | "ippb";
 
 interface Props {
@@ -27,15 +25,14 @@ interface Props {
   initialFeature?: Feature;
 }
 
-/* Five counter tools — the minimum useful set. Claims and current rates
- * live inside Savings; PLI/RPLI claims live inside Insurance; article,
- * bookings and customs live inside the Article & Bookings desk; health
- * content lives inside IPPB. */
+/* Four counter tools — the money side of the counter. Bookings (rates,
+ * send rules, customs, delivery) is its own top-level section now, so
+ * Business keeps what it owns: PLI/RPLI insurance, the savings schemes
+ * with their claims, the customer advisor and the IPPB health shelf. */
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
   { id: "insurance", label: "PLI / RPLI Insurance", desc: "DOB check, premiums, maturity & claims", icon: ShieldCheck, gradient: "from-rose-500 to-orange-500" },
   { id: "savings", label: "Savings & Claims", desc: "9 schemes, current rates, claim procedures", icon: TrendingUp, gradient: "from-teal-500 to-cyan-500" },
   { id: "advisory", label: "Customer Advisor", desc: "DOB + amount → suitable schemes", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
-  { id: "bookings", label: "Article & Bookings", desc: "Mail rates, send rules, customs & delivery", icon: Send, gradient: "from-sky-500 to-indigo-500" },
   { id: "ippb", label: "IPPB Health Cover", desc: "Health plans at the postal counter", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
 ];
 
@@ -56,12 +53,13 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
           </div>
           <div>
             <h1 className="text-base font-bold">Business</h1>
-            <p className="text-[11px] text-muted-foreground">Five counter tools — one tap each</p>
+            <p className="text-[11px] text-muted-foreground">Four counter tools — one tap each</p>
           </div>
         </div>
 
-        {/* Small cards — compact tiles, everything visible at once */}
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        {/* Tool list — full-width rows in a single column, every tool
+            named and explained on its own line. */}
+        <div className="dak-stagger space-y-2">
           {FEATURES.map((f, i) => {
             const Icon = f.icon;
             return (
@@ -70,19 +68,18 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.04 * i, duration: 0.25 }}
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.97 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => openFeature(f.id)}
-                className="dak-lift group flex min-w-0 flex-col gap-2 rounded-xl border border-border bg-card p-2.5 text-left transition-all hover:border-primary/40"
+                className="dak-lift group flex w-full min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 text-left transition-all hover:border-primary/40"
               >
-                <div className={`h-8 w-8 rounded-lg bg-gradient-to-br ${f.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                  <Icon className="h-4 w-4 text-white" />
+                <div className={`h-9 w-9 rounded-lg bg-gradient-to-br ${f.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                  <Icon className="h-4.5 w-4.5 h-[18px] w-[18px] text-white" />
                 </div>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold leading-tight">{f.label}</div>
-                  <div className="mt-0.5 text-[10px] leading-3 text-muted-foreground line-clamp-2">{f.desc}</div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-bold leading-tight">{f.label}</div>
+                  <div className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{f.desc}</div>
                 </div>
-                <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
               </motion.button>
             );
           })}
@@ -115,7 +112,6 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
         <motion.div key={feature} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.15 }}>
           {feature === "savings" && <SavingsSchemeIntelligence onOpenInsurance={() => setFeature("insurance")} />}
           {feature === "insurance" && <PostalInsuranceIntelligence />}
-          {feature === "bookings" && <BookingsDesk onBack={() => setFeature("home")} />}
           {feature === "ippb" && <IppbDesk onBack={() => setFeature("home")} />}
           {feature === "advisory" && <PostalAdvisoryIntelligence onOpenCalculators={() => onNavigate?.("calculators")} />}
         </motion.div>

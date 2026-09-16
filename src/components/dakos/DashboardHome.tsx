@@ -26,12 +26,12 @@ export type BusinessFeatureId =
   | "advisory"
   | "savings"
   | "insurance"
-  | "bookings"
   | "ippb";
 
 type SectionId =
   | "dashboard"
   | "academy"
+  | "bookings"
   | "business"
   | "pincode"
   | "barcode"
@@ -47,11 +47,11 @@ interface Props {
   onOpenBusinessFeature?: (feature: BusinessFeatureId) => void;
 }
 
-/* The five Business counter tools — small cards right on the home screen,
- * one tap from the front door, no sidebar hunting. Claims and current
- * rates live inside Savings & Claims; PLI/RPLI claims inside Insurance;
- * article, bookings and customs inside the Article & Bookings desk;
- * health content inside IPPB. */
+/* The four Business counter tools — full-width rows in a single list
+ * right on the home screen, one tap from the front door, no sidebar
+ * hunting. Bookings is its own top-level section now (see WORKSPACES);
+ * claims and current rates live inside Savings & Claims; PLI/RPLI
+ * claims inside Insurance; health content inside IPPB. */
 const BUSINESS_FEATURES: Array<{
   id: BusinessFeatureId;
   label: string;
@@ -85,14 +85,6 @@ const BUSINESS_FEATURES: Array<{
     tint: "border-emerald-200/70",
   },
   {
-    id: "bookings",
-    label: "Article & Bookings",
-    desc: "Rates, send rules & customs",
-    icon: Send,
-    gradient: "from-sky-500 to-indigo-500",
-    tint: "border-sky-200/70",
-  },
-  {
     id: "ippb",
     label: "IPPB Health Cover",
     desc: "Health plans at the counter",
@@ -117,9 +109,16 @@ const WORKSPACES: Array<{
     gradient: "from-orange-400 to-amber-500",
   },
   {
+    id: "bookings",
+    label: "Bookings",
+    desc: "Post a letter or parcel — rates & rules",
+    icon: Send,
+    gradient: "from-sky-500 to-indigo-500",
+  },
+  {
     id: "pincode",
-    label: "Pincode Finder",
-    desc: "Find any post office",
+    label: "Find Post Office",
+    desc: "Any post office — by PIN or name",
     icon: MapPin,
     gradient: "from-pink-500 to-rose-500",
   },
@@ -247,32 +246,33 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature 
             </button>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {/* Tool list — full-width rows in a single column, each named
+              and explained on its own line. */}
+          <div className="dak-stagger space-y-2">
             {BUSINESS_FEATURES.map((f, i) => {
               const Icon = f.icon;
               return (
                 <motion.button
                   key={f.id}
                   {...cardAnim(i)}
-                  whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() =>
                     onOpenBusinessFeature
                       ? onOpenBusinessFeature(f.id)
                       : onNavigate("business")
                   }
-                  className={`group flex min-w-0 flex-col gap-2 rounded-xl border bg-card p-2.5 text-left shadow-sm transition-shadow hover:shadow-lg ${f.tint}`}
+                  className={`group flex w-full min-w-0 items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg ${f.tint}`}
                 >
                   <span
-                    className={`grid h-8 w-8 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-md ${f.gradient}`}
+                    className={`grid h-9 w-9 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-md ${f.gradient}`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-4.5 w-4.5 h-[18px] w-[18px]" />
                   </span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-xs font-bold">{f.label}</span>
-                    <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">{f.desc}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold">{f.label}</span>
+                    <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{f.desc}</span>
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+                  <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                 </motion.button>
               );
             })}
@@ -290,27 +290,29 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature 
             <h2 className="text-sm font-bold">More workspaces</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">Study, finders, official alerts, tools and answers.</p>
           </motion.div>
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+          {/* Tool list — full-width rows in a single column, each named
+              and explained on its own line. */}
+          <div className="dak-stagger space-y-2">
             {WORKSPACES.map((w, i) => {
               const Icon = w.icon;
               return (
                 <motion.button
                   key={w.id}
-                  {...cardAnim(i + 6)}
-                  whileHover={{ y: -3 }}
+                  {...cardAnim(i + 5)}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => onNavigate(w.id)}
-                  className="group flex min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg"
+                  className="group flex w-full min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg"
                 >
                   <span
-                    className={`grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br text-white shadow-sm ${w.gradient}`}
+                    className={`grid h-9 w-9 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-sm ${w.gradient}`}
                   >
                     <Icon className="h-4.5 w-4.5 h-[18px] w-[18px]" />
                   </span>
-                  <span>
+                  <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold">{w.label}</span>
                     <span className="block truncate text-[11px] text-muted-foreground">{w.desc}</span>
                   </span>
+                  <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                 </motion.button>
               );
             })}

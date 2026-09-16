@@ -4,9 +4,9 @@ import { MapPin } from "lucide-react";
 import { PostOfficeLookup } from "./PostOfficeLookup";
 
 /* ─────────────────────────────────────────────────────────────────────
- * Independent feature — Pincode Finder.
- * A top-level tool in its own right, alongside Business and Academy:
- * find any post office in India by PIN code or by name, with the
+ * Independent feature — Find Post Office.
+ * A top-level tool in its own right under its everyday name, alongside
+ * Business and Academy: find any post office in India by PIN code or by name, with the
  * location map shown inline. Official verification stays one tap away.
  * ───────────────────────────────────────────────────────────────────── */
 
@@ -18,7 +18,7 @@ export default function PincodeFinderPage() {
           <MapPin className="h-5 w-5 text-white" />
         </div>
         <div>
-          <h1 className="text-base font-bold">Pincode Finder</h1>
+          <h1 className="text-base font-bold">Find Post Office</h1>
           <p className="text-[11px] text-muted-foreground">Any post office in India — by PIN code or by name</p>
         </div>
       </div>

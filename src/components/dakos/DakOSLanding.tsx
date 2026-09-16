@@ -5,6 +5,8 @@ import { motion, useInView } from "framer-motion";
 import {
   Mail,
   ArrowRight,
+  Calculator,
+  MapPin,
   ShieldCheck,
   Sparkles,
   BookOpen,
@@ -38,7 +40,7 @@ const GOLD = "#F5C542";
 
 const HERO_STATS = [
   { value: 155000, suffix: "+", label: "Post Offices across India" },
-  { value: 8, suffix: "", label: "Integrated workspaces" },
+  { value: 9, suffix: "", label: "Integrated workspaces" },
   { value: 11, suffix: "", label: "Postal calculators" },
   { value: 12, suffix: "", label: "PLI/RPLI schemes DOB-checked" },
 ];
@@ -273,10 +275,12 @@ const HEADLINE_LINES = [
 
 function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: string) => void }) {
   const quickActions = [
+    { label: "Check postage rates", section: "bookings", icon: Calculator, color: "#C4B5FD" },
     { label: "Check PLI by date of birth", section: "business", icon: ShieldCheck, color: GOLD },
+    { label: "Find a post office", section: "pincode", icon: MapPin, color: "#F9A8D4" },
     { label: "Scan or type an article number", section: "barcode", icon: Search, color: "#7DD3FC" },
     { label: "Study postal exams", section: "academy", icon: BookOpen, color: SAFFRON },
-    { label: "Ask DAK AI", section: "assistant", icon: Sparkles, color: "#C4B5FD" },
+    { label: "Ask DAK AI", section: "assistant", icon: Sparkles, color: "#A5B4FC" },
   ];
 
   let wordIndex = 0;
@@ -377,8 +381,9 @@ function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: s
             transition={{ duration: 0.6, delay: 1.05 }}
             className="mt-6 max-w-lg text-base sm:text-lg text-white/75 leading-[1.75]"
           >
-            Academy for exam preparation, Business for PLI/RPLI, savings and the
-            bookings desk, Pincode and Barcode finders, official Notifications from
+            Academy for exam preparation, Business for PLI/RPLI, savings and
+            advisories, Bookings for postage rates and send rules, Find Post
+            Office and Barcode finders, official Notifications from
             indiapost.gov.in, calculators and one honest AI assistant — every rate,
             rule and fact carries its source and date.
           </motion.p>

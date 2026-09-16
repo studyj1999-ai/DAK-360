@@ -8,9 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
 /* Find Post Office — live PIN/name lookup with an OSM map, kept as its
- * own module so the Pincode Finder page and the Booking Rate Finder can
- * mount it without circular imports. Results come from a postal-code
- * lookup provider; official verification stays one tap away. */
+ * own module so the Find Post Office page and the Send Desk can mount
+ * it without circular imports. The lookup runs through the app's own
+ * /api/pincode + /api/geocode routes (native Next.js, always awake);
+ * official verification stays one tap away. */
 
 export function PostOfficeLookup() {
   const [query, setQuery] = useState("");
@@ -32,7 +33,7 @@ export function PostOfficeLookup() {
     setGeo(null);
 
     try {
-      const res = await fetch(`/api/v1/external/pincode?q=${encodeURIComponent(q)}`);
+      const res = await fetch(`/api/pincode?q=${encodeURIComponent(q)}`);
       const data = await res.json();
       if (data.status === "success" && data.postOffices?.length > 0) {
         setPostOffices(data.postOffices);
@@ -40,7 +41,7 @@ export function PostOfficeLookup() {
         setErrorMsg(data.message || "No post offices found. Try a different PIN code or name.");
       }
     } catch (e) {
-      setErrorMsg("Failed to fetch post office data. Check your internet connection.");
+      setErrorMsg("The lookup could not be reached just now — check your connection and tap Search again.");
     } finally {
       setLoading(false);
     }
@@ -56,7 +57,7 @@ export function PostOfficeLookup() {
 
     try {
       // Geocode the post office to get coordinates for the map
-      const geoRes = await fetch(`/api/v1/external/geocode?q=${encodeURIComponent(placeQuery)}`);
+      const geoRes = await fetch(`/api/geocode?q=${encodeURIComponent(placeQuery)}`);
       const geoData = await geoRes.json();
       if (geoData.status === "success" && geoData.location) {
         setGeo(geoData.location);

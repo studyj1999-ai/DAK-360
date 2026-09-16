@@ -5,6 +5,7 @@ const desk = readFileSync(new URL("./BookingsDesk.tsx", import.meta.url), "utf8"
 const sendDesk = readFileSync(new URL("./SendDesk.tsx", import.meta.url), "utf8");
 const ippb = readFileSync(new URL("./IppbDesk.tsx", import.meta.url), "utf8");
 const business = readFileSync(new URL("../BusinessWorkspace.tsx", import.meta.url), "utf8");
+const page = readFileSync(new URL("../../../app/page.tsx", import.meta.url), "utf8");
 const finder = readFileSync(new URL("../BookingRateFinder.tsx", import.meta.url), "utf8");
 const sender = readFileSync(new URL("../SendChecker.tsx", import.meta.url), "utf8");
 const customs = readFileSync(new URL("../CustomsDeskGuide.tsx", import.meta.url), "utf8");
@@ -12,14 +13,16 @@ const clock = readFileSync(new URL("../DeliveryClockGuide.tsx", import.meta.url)
 const study = readFileSync(new URL("../StudyExpand.tsx", import.meta.url), "utf8");
 const decoder = readFileSync(new URL("../ArticleDecoder.tsx", import.meta.url), "utf8");
 
-describe("Business · Article & Bookings — a separate file inside Business", () => {
-  it("Business routes the bookings feature to its own desk file", () => {
-    expect(business).toContain('import BookingsDesk from "./business/BookingsDesk"');
-    expect(business).toContain('{ id: "bookings", label: "Article & Bookings"');
-    expect(business).toContain('{feature === "bookings" && <BookingsDesk onBack={() => setFeature("home")} />}');
-    // The old flat articles mount is gone — the desk owns the tools now.
-    expect(business).not.toContain('id: "articles"');
-    expect(business).not.toContain("{feature === \"articles\" && <BookingRateFinder />}");
+describe("Bookings — a top-level section in its own file", () => {
+  it("the app shell routes the Bookings section straight to the desk — no Business detour", () => {
+    expect(page).toContain('import BookingsDesk from "@/components/dakos/business/BookingsDesk"');
+    expect(page).toContain('{ id: "bookings", label: "Bookings", icon: Send');
+    expect(page).toContain('{activeSection === "bookings" && <BookingsDesk />}');
+    // Bookings is no longer nested inside Business — the rate finder was
+    // three taps deep; now it is one tap off the sidebar.
+    expect(business).not.toContain('import BookingsDesk');
+    expect(business).not.toContain('id: "bookings"');
+    expect(business).not.toContain("Article & Bookings");
   });
 
   it("mounts the working tools — booking rates and the send checker as separate pages", () => {
@@ -81,18 +84,22 @@ describe("Business · Article & Bookings — a separate file inside Business", (
     expect(clock).toContain("money-back");
   });
 
-  it("the desk home is a small-card grid — icon and label only", () => {
-    expect(desk).toContain("grid grid-cols-4 gap-1.5");
-    expect(desk).toContain("h-8 w-8 rounded-lg");
-    expect(desk).toContain("text-[9px] font-bold");
-    expect(desk).not.toContain("desc:");
+  it("the desk home is a vertical list of full-width rows — every tool named and explained", () => {
+    expect(desk).toContain("dak-stagger space-y-2");
+    expect(desk).toContain("flex w-full min-w-0 items-center gap-3");
+    expect(desk).toContain("desc:");
+    expect(desk).toContain("What it costs to post — rate calculator for every booking type");
+    expect(desk).toContain("Can I post it? Item rules, prohibited list & sending abroad");
+    // The cramped 4-column icon grid is gone.
+    expect(desk).not.toContain("grid grid-cols-4");
+    expect(desk).not.toContain("text-[9px] font-bold");
   });
 
-  it("the desk carries its own back road to the Business tool list", () => {
-    expect(desk).toContain("onBack: () => void");
-    expect(desk).toContain("<button onClick={onBack}");
-    expect(desk).toContain("All business tools");
+  it("the desk is a top-level section — its back road stays inside the desk", () => {
+    expect(desk).not.toContain("onBack: () => void");
+    expect(desk).not.toContain("All business tools");
     expect(desk).toContain('openTool("home")');
+    expect(desk).toContain("All booking tools");
   });
 });
 

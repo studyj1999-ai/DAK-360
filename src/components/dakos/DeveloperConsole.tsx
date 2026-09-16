@@ -946,7 +946,9 @@ function APIConfigPanel() {
     { method: "POST", path: "/api/github-push", desc: "Push codebase to GitHub" },
     { method: "POST", path: "/api/admin/auth", desc: "Admin 2FA login (password + OTP)" },
     { method: "GET", path: "/api/admin/verify", desc: "Admin token verification" },
-    { method: "GET", path: "/api/v1/external/*", desc: "Go backend — pincode & geocode lookups" },
+    { method: "GET", path: "/api/official-orders", desc: "Live India Post Orders & Notices feed (30-min cache)" },
+    { method: "GET", path: "/api/pincode", desc: "Post-office lookup by PIN or name (native, 24-h cache)" },
+    { method: "GET", path: "/api/geocode", desc: "Place → coordinates for the post-office map (Nominatim)" },
   ];
 
   return (

@@ -32,11 +32,13 @@ describe("Citizen is completely removed", () => {
   });
 });
 
-describe("Pincode Finder — an independent feature", () => {
+describe("Find Post Office — an independent feature under its everyday name", () => {
   it("is a top-level section alongside Business and Academy", () => {
-    expect(page).toContain('{ id: "pincode", label: "Pincode Finder", icon: MapPin');
+    expect(page).toContain('{ id: "pincode", label: "Find Post Office", icon: MapPin');
     expect(page).toContain('{activeSection === "pincode" && <PincodeFinderPage />}');
     expect(dashboard).toContain('id: "pincode"');
+    expect(dashboard).toContain('label: "Find Post Office"');
+    expect(pincodePage).toContain(">Find Post Office</h1>");
   });
 
   it("mounts the live post-office lookup with its official-verification boundary", () => {
@@ -127,17 +129,26 @@ describe("Landing — the doors match the new structure", () => {
   it("quick actions point at real sections and the workspace count is honest", () => {
     expect(landing).toContain('section: "barcode"');
     expect(landing).not.toContain('section: "citizen"');
-    expect(landing).toContain("{ value: 8, suffix: \"\", label: \"Integrated workspaces\" }");
-    expect(landing).toContain("Pincode and Barcode finders, official Notifications");
+    expect(landing).toContain('section: "bookings"');
+    expect(landing).toContain("Check postage rates");
+    expect(landing).toContain("Find a post office");
+    expect(landing).toContain("{ value: 9, suffix: \"\", label: \"Integrated workspaces\" }");
+    expect(landing).toContain("Bookings for postage rates and send rules");
   });
 });
 
-describe("Business — five counter tools in separated files", () => {
-  it("offers insurance, savings, advisory, the bookings desk and IPPB health", () => {
+describe("Business — four money-side counter tools in separated files", () => {
+  it("offers insurance, savings, advisory and IPPB health — Bookings is its own top-level section now", () => {
     const ids = [...business.matchAll(/\{ id: "(\w+)", label:/g)].map((m) => m[1]);
-    expect(ids).toEqual(["insurance", "savings", "advisory", "bookings", "ippb"]);
-    // The bookings and IPPB mounts live in their own files inside business/.
-    expect(business).toContain('import BookingsDesk from "./business/BookingsDesk"');
+    expect(ids).toEqual(["insurance", "savings", "advisory", "ippb"]);
+    // The bookings desk is no longer a Business feature — it is a
+    // top-level section rendered straight from the app shell.
+    expect(business).not.toContain('import BookingsDesk');
+    expect(business).not.toContain('id: "bookings"');
+    expect(page).toContain('import BookingsDesk from "@/components/dakos/business/BookingsDesk"');
+    expect(page).toContain('{ id: "bookings", label: "Bookings", icon: Send');
+    expect(page).toContain('{activeSection === "bookings" && <BookingsDesk />}');
+    // The IPPB mount still lives in its own file inside business/.
     expect(business).toContain('import IppbDesk from "./business/IppbDesk"');
   });
 
