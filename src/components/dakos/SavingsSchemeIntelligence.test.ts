@@ -12,6 +12,23 @@ describe("Savings Scheme Intelligence", () => {
     expect(savings).not.toContain('code: "RPLI"');
   });
 
+  it("reads as a full-width horizontal paragraph on phones — never a squeezed column", () => {
+    // the header row wraps (icon + title + switcher take their own lines when
+    // tight) and the intro paragraph sits below it at full header width
+    expect(savings).toContain('flex flex-wrap items-center gap-x-3 gap-y-2');
+    expect(savings).toContain('intro — a full-width reading paragraph, horizontal on every screen');
+    expect(savings).toContain('leading-[1.65]');
+  });
+
+  it("sets study-reading typography across the rulebook text — 11px, relaxed leading, stronger ink", () => {
+    // reading paragraphs (intro, scheme/IPPB overviews, SB note)
+    expect((savings.match(/text-\[11px\] leading-\[1\.65\]/g) ?? []).length).toBeGreaterThanOrEqual(4);
+    // reading list lines (who can open / what to bring / claim route / verdicts / FAQ / cap note)
+    expect((savings.match(/text-\[11px\] leading-\[1\.6\]/g) ?? []).length).toBeGreaterThanOrEqual(6);
+    expect(savings).toContain('text-[11px] leading-[1.65] text-foreground/85');
+    expect(savings).toContain('leading-[1.6] text-foreground/75');
+  });
+
   it("computes projections INLINE inside every scheme row — no separate calculator redirect", () => {
     expect(savings).toContain('CURRENT_SCHEME_RATES');
     expect(savings).toContain('CURRENT_SMALL_SAVINGS_SOURCE');

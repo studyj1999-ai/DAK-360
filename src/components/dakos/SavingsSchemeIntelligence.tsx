@@ -177,7 +177,7 @@ function AgeGate({ mode }: { mode: "scss" | "ssy" }) {
         className="mt-1 h-9 text-xs"
       />
       {verdict && (
-        <p className={`mt-1.5 flex items-start gap-1.5 text-[10px] leading-4 ${verdict.ok ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"}`}>
+        <p className={`mt-1.5 flex items-start gap-1.5 text-[11px] leading-[1.6] ${verdict.ok ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"}`}>
           {verdict.ok ? <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0" /> : <Info className="mt-0.5 h-3 w-3 shrink-0" />}
           {verdict.text}
         </p>
@@ -357,7 +357,7 @@ function SchemeCalc({ code }: { code: PostalCalculatorCode }) {
 
               {isSB ? (
                 <div className="rounded-lg border border-sky-300/60 bg-sky-50/50 p-2 dark:border-sky-900 dark:bg-sky-950/20">
-                  <p className="text-[10px] leading-4">
+                  <p className="text-[11px] leading-[1.65]">
                     Interest is calculated on the <span className="font-bold">minimum balance between the 10th and the last day of each month</span> —
                     keep withdrawals before the 10th, deposits before the 10th lands, and every rupee counts.
                   </p>
@@ -482,7 +482,7 @@ function IppbCalc() {
                     style={{ width: `${capPct}%` }}
                   />
                 </div>
-                <p className="mt-1 text-[10px] leading-4">
+                <p className="mt-1 text-[11px] leading-[1.6]">
                   {balance > CAP
                     ? <span>This balance is above the RBI payments-bank ceiling — the excess cannot sit in IPPB. Sweep the rest into a POSB scheme (rows above) or a regular bank.</span>
                     : <span>{Math.round(capPct)}% of the cap used — {inr(Math.max(0, CAP - balance))} of headroom left. Beyond ₹2 lakh, POSB takes over.</span>}
@@ -574,7 +574,7 @@ function SchemeRow({ product }: { product: Product }) {
           >
             <div className="space-y-2.5 border-t border-border/70 p-2.5">
               {/* what it is */}
-              <p className="text-[10px] leading-4 text-foreground/85">{product.overview.split(". ").slice(0, 2).join(". ")}.</p>
+              <p className="text-[11px] leading-[1.65] text-foreground/85">{product.overview.split(". ").slice(0, 2).join(". ")}.</p>
 
               {/* glance tiles — the digital data strip */}
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
@@ -592,7 +592,7 @@ function SchemeRow({ product }: { product: Product }) {
                 <DetailsFold icon={User} title="Who can open">
                   <ul className="space-y-1">
                     {product.eligibility.map((line) => (
-                      <li key={line} className="flex items-start gap-1.5 text-[10px] leading-4">
+                      <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
                         <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
                         {line}
                       </li>
@@ -602,7 +602,7 @@ function SchemeRow({ product }: { product: Product }) {
                 <DetailsFold icon={FileText} title="What to bring">
                   <ul className="space-y-1">
                     {product.documents.slice(0, 6).map((doc) => (
-                      <li key={doc.name} className="flex items-start gap-1.5 text-[10px] leading-4">
+                      <li key={doc.name} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
                         <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${doc.required ? "bg-primary" : "bg-muted-foreground/40"}`} />
                         {doc.name}
                         {!doc.required && <span className="text-[8px] text-muted-foreground">(optional)</span>}
@@ -670,7 +670,7 @@ function IppbRow({ product }: { product: Product }) {
             transition={{ duration: 0.22 }}
           >
             <div className="space-y-2.5 border-t border-border/70 p-2.5">
-              <p className="text-[10px] leading-4 text-foreground/85">
+              <p className="text-[11px] leading-[1.65] text-foreground/85">
                 IPPB is the Department of Posts&apos; own payments bank — 100% Government of India owned, riding the
                 post-office network and the Dak Sevak fleet to put banking at the door. It takes savings, moves money
                 (NEFT / IMPS / UPI / Digital Rupee), pays bills, delivers DBT, and distributes third-party protection —
@@ -690,7 +690,7 @@ function IppbRow({ product }: { product: Product }) {
                 <DetailsFold icon={UserCheck} title="Who can open">
                   <ul className="space-y-1">
                     {product.eligibility.map((line) => (
-                      <li key={line} className="flex items-start gap-1.5 text-[10px] leading-4">
+                      <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
                         <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
                         {line}
                       </li>
@@ -700,7 +700,7 @@ function IppbRow({ product }: { product: Product }) {
                 <DetailsFold icon={HandCoins} title="Services & the claim route">
                   <ul className="space-y-1">
                     {product.claimProcess.map((line) => (
-                      <li key={line} className="flex items-start gap-1.5 text-[10px] leading-4">
+                      <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
                         <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
                         {line}
                       </li>
@@ -769,21 +769,16 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
     <div className="min-w-0 max-w-full space-y-3 overflow-x-hidden">
       {/* header */}
       <header className="rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50 via-cyan-50 to-sky-50 p-3 dark:border-teal-900/70 dark:from-teal-950/30 dark:via-cyan-950/20 dark:to-sky-950/15">
-        <div className="flex items-start gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 text-white shadow-md">
             <Package className="h-[18px] w-[18px]" />
           </div>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <h2 className="text-sm font-black">Savings Schemes</h2>
-              <Badge variant="outline" className="h-5 border-teal-300 bg-white/70 px-1.5 text-[8px] text-teal-800 dark:bg-background/40 dark:text-teal-200">SAVINGS ONLY</Badge>
-            </div>
-            <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-              Tap a scheme — it explains itself: rules, documents and its own calculator unfold in place. Enter the amount (and a date of birth where age rules apply) and the maturity, income and claim values appear inside. PLI/RPLI remain separate in Postal Insurance Intelligence.
-            </p>
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+            <h2 className="text-sm font-black">Savings Schemes</h2>
+            <Badge variant="outline" className="h-5 border-teal-300 bg-white/70 px-1.5 text-[8px] text-teal-800 dark:bg-background/40 dark:text-teal-200">SAVINGS ONLY</Badge>
           </div>
-          {/* View switcher — schemes / compare / claims */}
-          <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-card p-0.5">
+          {/* View switcher — schemes / compare / claims; wraps to its own row on phones */}
+          <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-card p-0.5 sm:ml-auto">
             {([
               { id: "schemes", label: "Schemes" },
               { id: "compare", label: "Compare" },
@@ -802,6 +797,10 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
             ))}
           </div>
         </div>
+        {/* intro — a full-width reading paragraph, horizontal on every screen */}
+        <p className="mt-2 text-[11px] leading-[1.65] text-foreground/80">
+          Tap a scheme — it explains itself: rules, documents and its own calculator unfold in place. Enter the amount (and a date of birth where age rules apply) and the maturity, income and claim values appear inside. PLI/RPLI remain separate in Postal Insurance Intelligence.
+        </p>
       </header>
 
       {view === "schemes" ? (
@@ -894,7 +893,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
       {/* boundary + counter FAQ */}
       <Card className="border-dashed p-3">
         <p className="text-[10px] font-bold">Good to know at the counter</p>
-        <ul className="mt-1.5 space-y-1 text-[10px] leading-4 text-muted-foreground">
+        <ul className="mt-1.5 space-y-1 text-[11px] leading-[1.6] text-foreground/75">
           <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> Every maturity and income figure above is computed in-app from the declared rate — the official account record still confirms the final payable amount at the counter.</li>
           <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> The rules permit premature closure only where the selected scheme provides for it and its conditions are met — the payable value is never inferred from the entered date or balance.</li>
           <li className="flex items-start gap-1.5"><Info className="mt-0.5 h-3 w-3 shrink-0 text-primary" /> Loans and partial withdrawals follow each scheme&apos;s own rules and the official account record.</li>
