@@ -518,11 +518,8 @@ function GovtFooter() {
             <div>
               <div className="text-[10px] uppercase tracking-[0.18em] text-white/40 font-bold mb-3">Project</div>
               <div className="space-y-2">
-                <a href="https://github.com/studyj1999-ai/DAK-360" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs text-white/70 hover:text-white transition-colors">
-                  GitHub repository
-                  <ExternalLink className="h-2.5 w-2.5" />
-                </a>
                 <div className="text-xs text-white/70">Built by Shankar Jadhav</div>
+                <div className="text-xs text-white/50">An independent educational project — not affiliated with the Department of Posts</div>
               </div>
             </div>
           </div>

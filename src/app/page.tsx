@@ -145,6 +145,13 @@ export default function Home() {
     });
   }, []);
 
+  // Settings can switch the workspace role while the app is open — apply it live.
+  useEffect(() => {
+    const onRoleChange = (e: Event) => setRole((e as CustomEvent<UserRole>).detail);
+    window.addEventListener("dakos-role-change", onRoleChange);
+    return () => window.removeEventListener("dakos-role-change", onRoleChange);
+  }, []);
+
   // Global search keyboard shortcut (Ctrl+K / Cmd+K)
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {

@@ -2,10 +2,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const source = readFileSync(new URL("./PostalInsuranceIntelligence.tsx", import.meta.url), "utf8");
+const dobField = readFileSync(new URL("./DobInput.tsx", import.meta.url), "utf8");
 
 describe("Postal Insurance DOB-driven scheme checking system", () => {
   it("keeps the DOB-first architecture: one DOB entry drives every verdict, premium and ladder", () => {
-    expect(source).toContain('type="date"');
+    expect(source).toContain("<DobInput");
+    expect(dobField).toContain('type="date"');
+    expect(dobField).toContain("formatDobDigits");
     expect(source).toContain("ageOnDate(dob)");
     expect(source).toContain("eligibilityVerdicts(family, entryAge)");
     expect(source).toContain("maturityLadderRows(");

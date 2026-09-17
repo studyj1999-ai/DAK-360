@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const source = readFileSync(new URL("./PostalInsuranceIntelligence.tsx", import.meta.url), "utf8");
+const dobField = readFileSync(new URL("./DobInput.tsx", import.meta.url), "utf8");
 
 describe("PLI/RPLI next-level redesign — official heritage and trust band", () => {
   it("carries the official heritage facts for both families", () => {
@@ -189,26 +190,30 @@ describe("PLI/RPLI mobile refinement — chooser first, typed DOB, family colour
   });
 
   it("auto-chooses the DOB as the customer types — 15071999 becomes 15-07-1999", () => {
-    expect(source).toContain("function formatDobDigits(");
-    expect(source).toContain("function dobTextToIso(");
-    expect(source).toContain("function isoToDobText(");
-    expect(source).toContain('inputMode="numeric"');
-    expect(source).toContain('placeholder="DD-MM-YYYY"');
-    expect(source).toContain("Type 15071999 → 15-07-1999");
-    expect(source).toContain("onDobType");
-    expect(source).toContain("onDobCalendar");
+    // The formatting helpers and typed entry moved into the shared DobInput.
+    expect(dobField).toContain("export function formatDobDigits(");
+    expect(dobField).toContain("export function dobTextToIso(");
+    expect(dobField).toContain("export function isoToDobText(");
+    expect(dobField).toContain('inputMode="numeric"');
+    expect(dobField).toContain('placeholder="DD-MM-YYYY"');
+    expect(dobField).toContain("Type 15071999 → 15-07-1999");
+    expect(source).toContain("onIsoChange={applyDob}");
   });
 
   it("keeps the calendar as the second entry method behind a mode toggle", () => {
-    expect(source).toContain('type="date"');
-    expect(source).toContain("dobMaxDate");
-    expect(source).toContain("setDobMode");
-    expect(source).toContain("<Keyboard");
+    // The DOB field is the shared DobInput — typing + calendar + reset live there.
+    expect(source).toContain("<DobInput");
+    expect(source).toContain("maxDate={dobMaxDate}");
+    expect(dobField).toContain('type="date"');
+    expect(dobField).toContain('type="text"');
+    expect(dobField).toContain("setMode");
+    expect(dobField).toContain("<Keyboard");
+    expect(dobField).toContain("<RotateCcw");
   });
 
   it("sizes the DOB row like the rest of the entry controls — no oversized box", () => {
     expect(source).not.toContain("h-12 w-full rounded-xl border border-white/20");
-    expect(source).toContain("h-10 min-w-0 flex-1 rounded-xl border bg-background");
+    expect(dobField).toContain("h-10 min-w-0 flex-1 rounded-xl border bg-background");
   });
 
   it("dresses PLI in deep saffron orange and RPLI in green across the whole family identity", () => {
@@ -224,21 +229,24 @@ describe("PLI/RPLI mobile refinement — chooser first, typed DOB, family colour
 
 describe("PLI/RPLI DOB reset + readability pass", () => {
   it("places a reset control right beside the calendar symbol on the DOB box", () => {
-    expect(source).toContain("const resetDob = ()");
-    expect(source).toContain("onClick={resetDob}");
-    expect(source).toContain('aria-label="Reset the date of birth"');
-    expect(source).toContain("<RotateCcw className=\"h-4 w-4\" />");
+    // Reset lives in the shared DobInput now — same row, same order.
+    expect(dobField).toContain("const reset = ()");
+    expect(dobField).toContain("onClick={reset}");
+    expect(dobField).toContain("aria-label={`Reset the ${label.toLowerCase()}`}");
+    expect(dobField).toContain("<RotateCcw className=\"h-4 w-4\" />");
     // Reset sits after the calendar/keyboard mode toggle, inside the same DOB row.
-    const modeToggle = source.indexOf("Switch to the calendar");
-    const resetBtn = source.indexOf('aria-label="Reset the date of birth"');
+    const modeToggle = dobField.indexOf("Switch to the calendar");
+    const resetBtn = dobField.indexOf("onClick={reset}");
     expect(modeToggle).toBeGreaterThan(-1);
     expect(resetBtn).toBeGreaterThan(modeToggle);
   });
 
   it("clears everything the DOB engine holds when reset is tapped", () => {
-    expect(source).toContain("setDobText(\"\")");
-    expect(source).toContain("setDob(\"\")");
-    expect(source).toContain("setDobError(false)");
+    expect(dobField).toContain("setText(\"\")");
+    expect(dobField).toContain("onIsoChange(\"\")");
+    expect(dobField).toContain("setError(false)");
+    // The PLI side treats an empty ISO as "no date chosen" and closes the open policy.
+    expect(source).toContain("const applyDob = (iso: string)");
   });
 
   it("keeps every hero text readable on the deep family gradient", () => {
@@ -280,15 +288,15 @@ describe("PLI/RPLI DOB check card — a separate card to check, built from small
   it("builds the check card from three small cards — DOB, sum assured, premium frequency", () => {
     expect(source).toContain("mt-3.5 grid gap-2.5 lg:grid-cols-[250px_1fr_auto]");
     expect(source.match(/rounded-2xl border bg-muted\/50 p-3/g)?.length).toBe(3);
-    expect(source).toContain("{/* Small card: Date of Birth */}");
+    expect(source).toContain("{/* Small card: Date of Birth — the shared field: type, calendar or reset */}");
     expect(source).toContain("{/* Small card: Sum assured to price */}");
     expect(source).toContain("{/* Small card: Premium frequency */}");
   });
 
   it("keeps every control of the check card in light theme with the family accent on active chips", () => {
-    expect(source).toContain("h-10 min-w-0 flex-1 rounded-xl border bg-background");
+    expect(dobField).toContain("h-10 min-w-0 flex-1 rounded-xl border bg-background");
     expect(source).toContain("placeholder:text-muted-foreground");
-    expect(source).toContain("text-amber-700");
+    expect(dobField).toContain("text-amber-700");
     expect(source).toContain('style={customSa === "" && sa === s ? { backgroundColor: familyAccent(family) } : {}}');
     expect(source).toContain("style={frequency === f ? { backgroundColor: familyAccent(family) } : {}}");
     // The helper sentence stays, right under the small cards.

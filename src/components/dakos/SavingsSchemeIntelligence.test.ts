@@ -29,6 +29,35 @@ describe("Savings Scheme Intelligence", () => {
     expect(savings).toContain('leading-[1.6] text-foreground/75');
   });
 
+  it("runs an Explore view — one amount + one DOB answered by every scheme", () => {
+    expect(savings).toContain('{ id: "explore", label: "Explore" }');
+    expect(savings).toContain("Try your amount across every scheme");
+    expect(savings).toContain("Maturity for {inr(amount)} — highest first");
+    expect(savings).toContain("Income while it runs — per month");
+    expect(savings).toContain("ageGateVerdict");
+    // the DOB field is the shared one
+    expect(savings).toContain('<DobInput');
+    expect(savings).toContain('label="Your date of birth — the age rules check"');
+    // every scheme answers with the same projection engine
+    expect(savings).toContain("function ExploreView(");
+    expect(savings).toContain("function ExploreRow(");
+  });
+
+  it("unfolds futuristic benefits when a scheme is selected — explore rows and pairings", () => {
+    // the tinted gradient + dot-grid benefit panels
+    expect((savings.match(/radial-gradient\(circle, \$\{color\}55 1px, transparent 1px\)/g) ?? []).length).toBeGreaterThanOrEqual(2);
+    expect(savings).toContain("Tap a scheme — its benefits unfold");
+    // every scheme row suggests related schemes, each one expandable
+    expect(savings).toContain("Pairs well with");
+    expect(savings).toContain("const RELATED: Record<string, { code: string; why: string }[]>");
+    expect(savings).toContain("function RelatedFold(");
+    expect(savings).toContain('rel.code === "SSA" ? "SSA" : rel.code');
+    // pairing coverage: every savings code has at least one related scheme
+    for (const code of ["SB:", "RD:", "TD:", "MIS:", "SCSS:", "NSC:", "KVP:", "SSA:", "PPF:"]) {
+      expect(savings).toContain(`  ${code} [`);
+    }
+  });
+
   it("computes projections INLINE inside every scheme row — no separate calculator redirect", () => {
     expect(savings).toContain('CURRENT_SCHEME_RATES');
     expect(savings).toContain('CURRENT_SMALL_SAVINGS_SOURCE');

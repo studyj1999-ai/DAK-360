@@ -8,11 +8,12 @@ import {
   IndianRupee, ArrowRight, Clock3, Scale, AlertTriangle,
   Building2, Factory, GraduationCap, Stethoscope, Briefcase,
   HeartHandshake, Tractor, Wheat, MapPin, Users, HelpCircle,
-  ChevronDown, Award, Mail, Sparkles, Keyboard, RotateCcw,
+  ChevronDown, Award, Mail, Sparkles,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CountUp, DonutChart, HBarList, ProcessFlow, MetricBanner } from "./infographics/InfographicKit";
+import DobInput from "./DobInput";
 import {
   ageOnDate,
   eaPlanOptionsForEntryAge,
@@ -499,34 +500,10 @@ function familyAccent(family: InsuranceFamily): string {
   return family === "PLI" ? "#C2410C" : "#15803D";
 }
 
-// ─── DOB entry — type the digits or pick from the calendar ──────────────────
-
-/** "15071999" → "15-07-1999": progressive DD-MM-YYYY while the user types. */
-function formatDobDigits(raw: string): string {
-  const digits = raw.replace(/\D/g, "").slice(0, 8);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 4) return `${digits.slice(0, 2)}-${digits.slice(2)}`;
-  return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
-}
-
-/** "15-07-1999" → "1999-07-15" for the engine — null unless a real, past date. */
-function dobTextToIso(text: string): string | null {
-  const digits = text.replace(/\D/g, "");
-  if (digits.length !== 8) return null;
-  const dd = Number(digits.slice(0, 2));
-  const mm = Number(digits.slice(2, 4));
-  const yyyy = Number(digits.slice(4));
-  if (mm < 1 || mm > 12 || dd < 1 || dd > 31 || yyyy < 1900) return null;
-  const d = new Date(yyyy, mm - 1, dd);
-  if (d.getDate() !== dd || d.getMonth() !== mm - 1 || d.getFullYear() !== yyyy) return null;
-  if (d.getTime() > Date.now()) return null;
-  return `${yyyy}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
-}
-
-/** "1999-07-15" → "15-07-1999": a calendar pick shown inside the typed box. */
-function isoToDobText(iso: string): string {
-  return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso.slice(8, 10)}-${iso.slice(5, 7)}-${iso.slice(0, 4)}` : "";
-}
+// ─── DOB entry — the shared DobInput field ──────────────────────────────────
+// The digits typing (15071999 → 15-07-1999), the calendar pick and the reset
+// all live in the shared DobInput component now — the exact same field serves
+// the savings SCSS/SSA age gates and the claim estimator.
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
@@ -2075,9 +2052,6 @@ type MatrixView = "cards" | "compare" | "timeline";
 
 export default function PostalInsuranceIntelligence() {
   const [dob, setDob] = useState("");
-  const [dobMode, setDobMode] = useState<"type" | "calendar">("type");
-  const [dobText, setDobText] = useState("");
-  const [dobError, setDobError] = useState(false);
   const [family, setFamily] = useState<InsuranceFamily>("PLI");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [sa, setSa] = useState(500000);
@@ -2122,30 +2096,6 @@ export default function PostalInsuranceIntelligence() {
   /** One DOB source of truth: applies an ISO date and resets the open policy. */
   const applyDob = (iso: string) => {
     setDob(iso);
-    setSelectedId(null);
-  };
-
-  /** Typed entry — auto-formats 15071999 into 15-07-1999 and auto-chooses the date. */
-  const onDobType = (raw: string) => {
-    const text = formatDobDigits(raw);
-    const iso = dobTextToIso(text);
-    setDobText(text);
-    setDobError(!iso && text.replace(/\D/g, "").length === 8);
-    applyDob(iso ?? "");
-  };
-
-  /** Calendar entry — mirrors the pick into the typed box. */
-  const onDobCalendar = (iso: string) => {
-    setDobText(isoToDobText(iso));
-    setDobError(false);
-    applyDob(iso);
-  };
-
-  /** Reset — clears the typed box, the calendar pick and the chosen DOB. */
-  const resetDob = () => {
-    setDobText("");
-    setDob("");
-    setDobError(false);
     setSelectedId(null);
   };
 
@@ -2295,60 +2245,14 @@ export default function PostalInsuranceIntelligence() {
 
         {/* Small cards — DOB · sum assured · premium frequency */}
         <div className="mt-3.5 grid gap-2.5 lg:grid-cols-[250px_1fr_auto]">
-          {/* Small card: Date of Birth */}
+          {/* Small card: Date of Birth — the shared field: type, calendar or reset */}
           <div className="rounded-2xl border bg-muted/50 p-3">
-            <label className="mb-2 block text-[10px] font-bold text-muted-foreground">
-              <CalendarDays className="mr-1 inline h-3 w-3" />
-              Date of Birth
-            </label>
-            <div className="flex items-stretch gap-1.5">
-              {dobMode === "type" ? (
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  placeholder="DD-MM-YYYY"
-                  value={dobText}
-                  onChange={(e) => onDobType(e.target.value)}
-                  aria-label="Date of birth — type 15071999 and it becomes 15-07-1999"
-                  className="h-10 min-w-0 flex-1 rounded-xl border bg-background px-3 text-[13px] font-black tabular-nums tracking-[0.04em] focus:outline-none focus:ring-2 focus:ring-primary/40"
-                />
-              ) : (
-                <input
-                  type="date"
-                  value={dob}
-                  max={dobMaxDate}
-                  onChange={(e) => onDobCalendar(e.target.value)}
-                  aria-label="Date of birth — pick from the calendar"
-                  className="h-10 min-w-0 flex-1 rounded-xl border bg-background px-3 text-[13px] font-bold focus:outline-none focus:ring-2 focus:ring-primary/40"
-                />
-              )}
-              <button
-                type="button"
-                onClick={() => setDobMode((m) => (m === "type" ? "calendar" : "type"))}
-                title={dobMode === "type" ? "Switch to the calendar" : "Switch to typing"}
-                aria-label={dobMode === "type" ? "Choose the date of birth from the calendar" : "Type the date of birth as digits"}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-background text-muted-foreground transition hover:bg-muted hover:text-foreground"
-              >
-                {dobMode === "type" ? <CalendarDays className="h-4 w-4" /> : <Keyboard className="h-4 w-4" />}
-              </button>
-              <button
-                type="button"
-                onClick={resetDob}
-                title="Reset the date of birth"
-                aria-label="Reset the date of birth"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-background text-muted-foreground transition hover:bg-muted hover:text-foreground"
-              >
-                <RotateCcw className="h-4 w-4" />
-              </button>
-            </div>
-            {dobError ? (
-              <p className="mt-1.5 text-[9px] font-bold text-amber-700">Check the date — type it as DD-MM-YYYY, e.g. 15071999.</p>
-            ) : (
-              <p className="mt-1.5 text-[9px] font-semibold text-muted-foreground">
-                {dobMode === "type" ? "Type 15071999 → 15-07-1999" : "Picked from the calendar — or switch back to typing"}
-              </p>
-            )}
+            <DobInput
+              label="Date of Birth"
+              iso={dob}
+              onIsoChange={applyDob}
+              maxDate={dobMaxDate}
+            />
           </div>
 
           {/* Small card: Sum assured to price */}

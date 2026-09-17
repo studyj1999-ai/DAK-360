@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CountUp } from "./infographics/InfographicKit";
+import DobInput from "./DobInput";
 import { schemes as SCHEME_CFG } from "@/data/dakOSData";
 import { getCurrentSchemeRate } from "@/data/currentSchemeRates";
 import {
@@ -151,14 +152,14 @@ function ClaimEstimator() {
               </Label>
               <Input type="date" value={openedOn} onChange={(e) => setOpenedOn(e.target.value)} className="mt-1 h-9 text-xs" />
             </div>
-            <div>
-              <Label className="text-[10px]">
-                <CalendarDays className="mr-1 inline h-3 w-3" />
-                Depositor DOB
-              </Label>
-              <Input type="date" value={dob} onChange={(e) => setDob(e.target.value)} className="mt-1 h-9 text-xs" />
-            </div>
           </div>
+
+          {/* Depositor DOB — the shared field: type 15071999, pick from the calendar, or reset */}
+          <DobInput
+            label="Depositor DOB"
+            iso={dob}
+            onIsoChange={setDob}
+          />
 
           {age !== null && (
             <div className="rounded-lg border border-border bg-muted/25 p-2 text-[10px] leading-4">

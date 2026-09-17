@@ -9,10 +9,20 @@ import { useEffect } from "react";
  */
 export default function ServiceWorkerRegister() {
   useEffect(() => {
-    if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+    if (typeof window === "undefined") return;
+
+    // Stash the PWA install prompt so the Settings page can offer "Install"
+    // whenever the user gets there — the event only fires once per page load.
+    const onInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      (window as unknown as { __dakInstallPrompt?: Event }).__dakInstallPrompt = e;
+    };
+    window.addEventListener("beforeinstallprompt", onInstallPrompt);
+
+    if (!("serviceWorker" in navigator)) return () => window.removeEventListener("beforeinstallprompt", onInstallPrompt);
 
     // Service workers require a secure context (https or localhost).
-    if (window.location.protocol !== "https:" && window.location.hostname !== "localhost") return;
+    if (window.location.protocol !== "https:" && window.location.hostname !== "localhost") return () => window.removeEventListener("beforeinstallprompt", onInstallPrompt);
 
     const register = () => {
       navigator.serviceWorker.register("/sw.js").catch(() => {
@@ -25,6 +35,8 @@ export default function ServiceWorkerRegister() {
     } else {
       window.addEventListener("load", register, { once: true });
     }
+
+    return () => window.removeEventListener("beforeinstallprompt", onInstallPrompt);
   }, []);
   return null;
 }

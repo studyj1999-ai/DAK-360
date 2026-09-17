@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Package, ChevronDown, CheckCircle2, ExternalLink, User, FileText, Info,
   Calculator as CalcIcon, CalendarDays, Smartphone, HandCoins, UserCheck, ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -15,6 +16,7 @@ import { schemes as SCHEME_CFG, type SchemeConfig } from "@/data/dakOSData";
 import { CURRENT_SCHEME_RATES, CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate, type CurrentSchemeRate } from "@/data/currentSchemeRates";
 import { CurrentRateStatus } from "./CurrentRateStatus";
 import ClaimIntelligence from "./ClaimIntelligence";
+import DobInput from "./DobInput";
 import { CountUp, HBarList } from "./infographics/InfographicKit";
 import {
   calculateAgeFromDob,
@@ -166,15 +168,11 @@ function AgeGate({ mode }: { mode: "scss" | "ssy" }) {
 
   return (
     <div className={`rounded-lg border p-2 ${verdict?.ok ? "border-emerald-300/60 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/20" : verdict ? "border-amber-300/60 bg-amber-50/50 dark:border-amber-900 dark:bg-amber-950/20" : "border-border bg-muted/25"}`}>
-      <Label className="text-[10px]">
-        <CalendarDays className="mr-1 inline h-3 w-3" />
-        {isScss ? "Depositor's date of birth" : "Girl child's date of birth"}
-      </Label>
-      <Input
-        type="date"
-        value={dob}
-        onChange={(e) => setDob(e.target.value)}
-        className="mt-1 h-9 text-xs"
+      {/* the shared field — type 15071999, pick from the calendar, or reset */}
+      <DobInput
+        label={isScss ? "Depositor's date of birth" : "Girl child's date of birth"}
+        iso={dob}
+        onIsoChange={setDob}
       />
       {verdict && (
         <p className={`mt-1.5 flex items-start gap-1.5 text-[11px] leading-[1.6] ${verdict.ok ? "text-emerald-700 dark:text-emerald-300" : "text-amber-700 dark:text-amber-300"}`}>
@@ -612,6 +610,18 @@ function SchemeRow({ product }: { product: Product }) {
                 </DetailsFold>
               </div>
 
+              {/* related schemes — select one and its digital benefits unfold */}
+              {(RELATED[product.code] ?? []).length > 0 && (
+                <div>
+                  <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Pairs well with</p>
+                  <div className="space-y-1.5">
+                    {(RELATED[product.code] ?? []).map((rel) => (
+                      <RelatedFold key={rel.code} rel={rel} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <a
                 href={rate?.sourceUrl ?? "https://www.indiapost.gov.in/banking-services/savings"}
                 target="_blank"
@@ -729,6 +739,420 @@ function IppbRow({ product }: { product: Product }) {
   );
 }
 
+// ─── related schemes — "pairs well with", each one unfoldable ──────────────
+
+/** The pairing map — what to consider next when a scheme is open. */
+const RELATED: Record<string, { code: string; why: string }[]> = {
+  SB: [
+    { code: "RD", why: "Turn a standing balance into a monthly habit — ₹100 a month starts an RD." },
+    { code: "PPF", why: "Park money you will not touch — 15 years of tax-free compounding." },
+    { code: "TD", why: "Lock a lump for a fixed term at a higher rate than savings." },
+  ],
+  RD: [
+    { code: "TD", why: "Have a lump instead of monthly? TD pays a similar rate from day one." },
+    { code: "SB", why: "Salaries and payouts land here while the RD keeps its discipline." },
+  ],
+  TD: [
+    { code: "SCSS", why: "Age 60+? SCSS pays quarterly income at a higher rate." },
+    { code: "NSC", why: "Another 5-year 80C option, compounded half-yearly." },
+    { code: "MIS", why: "Want income instead of growth? MIS pays every month." },
+  ],
+  MIS: [
+    { code: "SCSS", why: "Age 60+ earns a higher rate, paid quarterly." },
+    { code: "TD", why: "Prefer growth? TD compounds everything to maturity." },
+  ],
+  SCSS: [
+    { code: "TD", why: "Park the amount above the ₹30 lakh SCSS cap." },
+    { code: "MIS", why: "Compare monthly versus quarterly income side by side." },
+    { code: "SB", why: "The quarterly income usually lands in a savings account." },
+  ],
+  NSC: [
+    { code: "KVP", why: "KVP doubles in 115 months — faster, but no 80C." },
+    { code: "PPF", why: "80C too, with 15 years of tax-free compounding." },
+  ],
+  KVP: [
+    { code: "NSC", why: "A 5-year 80C alternative with a fixed certificate." },
+    { code: "TD", why: "Choose your own term from 1 to 5 years." },
+  ],
+  SSA: [
+    { code: "PPF", why: "The parent’s own 80C + tax-free companion account." },
+    { code: "SB", why: "Small amounts can wait in savings until the year’s deposit." },
+  ],
+  PPF: [
+    { code: "SSA", why: "A girl child earns the highest small-savings rate, also tax-free." },
+    { code: "NSC", why: "A shorter 5-year 80C option." },
+  ],
+};
+
+/** One related scheme — a collapsed chip; select it and its digital benefits unfold. */
+function RelatedFold({ rel }: { rel: { code: string; why: string } }) {
+  const [open, setOpen] = useState(false);
+  const p = products.find((x) => x.code === rel.code) as Product | undefined;
+  const calcCode = (rel.code === "SSA" ? "SSY" : rel.code) as PostalCalculatorCode;
+  const scheme = SCHEME_CFG.find((x) => x.code === calcCode) as SchemeConfig;
+  if (!p || !scheme) return null;
+
+  const months = scheme.minTenureMonths > 0 ? scheme.minTenureMonths : 12;
+  const rateInfo = getCurrentSchemeRate(calcCode, months);
+  const appliedRate = rateInfo?.rate ?? scheme.interestRate;
+  const tone = CARD_TONES[rel.code] ?? { tone: "from-teal-500 to-cyan-500", icon: "📦" };
+  const color = RATE_BAR_COLORS[rel.code === "SSA" ? "SSY" : rel.code] ?? "#14b8a6";
+  const isRD = calcCode === "RD";
+  const benchAmount = isRD ? 5000 : 100000;
+  const bench = calculatePostalProjection({
+    code: calcCode, interestRate: appliedRate, compounding: scheme.compounding,
+    principal: isRD ? 0 : benchAmount, monthlyDeposit: isRD ? benchAmount : 0, months,
+  });
+
+  return (
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "shadow-md" : "border-border bg-card hover:border-primary/30"}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2 p-2 text-left transition-colors hover:bg-muted/40"
+      >
+        <div className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-xs shadow-sm ${tone.tone}`}>
+          {tone.icon}
+        </div>
+        <span className="min-w-0 flex-1 truncate text-[10px] font-bold">{rel.code === "SSA" ? "SSA" : rel.code} · {p.shortName}</span>
+        <span className="shrink-0 text-[11px] font-black tabular-nums text-primary">{appliedRate.toFixed(1)}%</span>
+        <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }}>
+            {/* the futuristic benefit panel — scheme-tinted gradient + dot grid */}
+            <div className="relative overflow-hidden border-t border-border/60 p-2" style={{ background: `linear-gradient(135deg, ${color}1f 0%, ${color}0d 100%)` }}>
+              <div
+                className="pointer-events-none absolute inset-0 opacity-40"
+                style={{ backgroundImage: `radial-gradient(circle, ${color}55 1px, transparent 1px)`, backgroundSize: "14px 14px" }}
+                aria-hidden
+              />
+              <div className="relative space-y-2">
+                <p className="text-[10px] leading-[1.6] text-foreground/85">{rel.why}</p>
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+                    {isRD ? `₹${benchAmount.toLocaleString("en-IN")}/mo for ${formatTenure(months)}` : `₹${benchAmount.toLocaleString("en-IN")} for ${formatTenure(months)}`}
+                  </p>
+                  <p className="text-sm font-black tabular-nums" style={{ color }}>
+                    <CountUp value={bench?.maturityValue ?? 0} prefix="₹" className="tabular-nums" />
+                  </p>
+                </div>
+                {/* the rate bar — this scheme against the best savings rate */}
+                <div>
+                  <div className="h-2 overflow-hidden rounded-full border border-border bg-background/60">
+                    <div className="h-full rounded-full" style={{ width: `${Math.min(100, (appliedRate / 8.2) * 100)}%`, background: `linear-gradient(90deg, ${color}90, ${color})` }} />
+                  </div>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[9px] leading-3.5 text-muted-foreground">
+                    <span className="font-bold tabular-nums">{appliedRate.toFixed(1)}% p.a.</span>
+                    <span>min {p.minInvestment}</span>
+                    <span>{p.tenure}</span>
+                    {p.taxBenefit && <span className="font-bold text-violet-700 dark:text-violet-300">80C</span>}
+                    {(calcCode === "PPF" || calcCode === "SSY") && <span className="font-bold text-emerald-700 dark:text-emerald-300">tax-free interest</span>}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ─── Explore — one amount + one DOB, every scheme answers ───────────────────
+
+const EXPLORE_CHIPS = [5000, 50000, 100000, 500000];
+
+/** Age rules decide two of the nine — the verdict line under the DOB. */
+function ageGateVerdict(code: string, age: number | null): { open: boolean; note: string } | null {
+  if (code === "SCSS") {
+    if (age === null) return { open: true, note: "age 60+ scheme — enter a DOB to check" };
+    return age >= 60
+      ? { open: true, note: `age ${age} — open for you` }
+      : { open: false, note: `opens at 60 — shown for reference` };
+  }
+  if (code === "SSY") {
+    if (age === null) return { open: true, note: "girl child under 10 — enter her DOB to check" };
+    return age < 10
+      ? { open: true, note: `child is ${age} — open` }
+      : { open: false, note: `entry closed after the 10th birthday — shown for reference` };
+  }
+  return null;
+}
+
+function ExploreView({ products: all }: { products: Product[] }) {
+  const [amountStr, setAmountStr] = useState("100000");
+  const [dob, setDob] = useState("");
+  const amount = parseInt(amountStr) || 0;
+  const age = calculateAgeFromDob(dob);
+
+  const rows = useMemo(() => all.map((p) => {
+    const code = (p.code === "SSA" ? "SSY" : p.code) as PostalCalculatorCode;
+    const scheme = SCHEME_CFG.find((x) => x.code === code) as SchemeConfig;
+    const months = scheme.minTenureMonths > 0 ? scheme.minTenureMonths : 12;
+    const rateInfo = getCurrentSchemeRate(code, months);
+    const appliedRate = rateInfo?.rate ?? scheme.interestRate;
+    const result = amount > 0
+      ? calculatePostalProjection({
+          code, interestRate: appliedRate, compounding: scheme.compounding,
+          principal: code === "RD" ? 0 : amount, monthlyDeposit: code === "RD" ? amount : 0, months,
+        })
+      : null;
+    return {
+      p, code, scheme, months, rateInfo, appliedRate, result,
+      gate: ageGateVerdict(code, age),
+      overCap: scheme.maxAmount > 0 && amount > scheme.maxAmount,
+    };
+  }), [all, amount, age]);
+
+  const maturityItems = [...rows]
+    .sort((a, b) => (b.result?.maturityValue ?? 0) - (a.result?.maturityValue ?? 0))
+    .map((r, i) => {
+      const color = RATE_BAR_COLORS[r.p.code === "SSA" ? "SSY" : r.p.code] ?? "#14b8a6";
+      const notes: string[] = [];
+      if (i === 0 && amount > 0) notes.push("best value");
+      if (r.gate) notes.push(r.gate.note);
+      if (r.overCap) notes.push(`above the ${inr(r.scheme.maxAmount)} cap`);
+      if (r.code === "MIS" && r.result) notes.push(`${inr(r.result.periodicPayout)}/mo income`);
+      if (r.code === "SCSS" && r.result) notes.push(`${inr(r.result.periodicPayout)}/qtr income`);
+      if (r.code === "KVP") notes.push("doubles the deposit");
+      if (r.code === "RD") notes.push(`${inr(amount)}/mo deposits`);
+      return {
+        label: `${CARD_TONES[r.p.code]?.icon ?? ""} ${r.p.code === "SSA" ? "SSA" : r.p.code} · ${r.p.shortName}`,
+        value: r.result?.maturityValue ?? 0,
+        note: notes.length > 0 ? notes.join(" · ") : `${r.appliedRate.toFixed(1)}% · ${formatTenure(r.months)}`,
+        color,
+      };
+    });
+
+  const incomeItems = rows
+    .filter((r) => ["SB", "MIS", "SCSS"].includes(r.code) && r.result)
+    .map((r) => ({
+      label: `${CARD_TONES[r.p.code]?.icon ?? ""} ${r.p.code} · ${r.p.shortName}`,
+      value: Math.round(r.code === "SB" ? (r.result?.interestEarned ?? 0) / 12 : (r.result?.periodicPayout ?? 0) / (r.code === "MIS" ? 1 : 3)),
+      note: r.code === "SB" ? "interest paid yearly — averaged per month"
+        : r.code === "MIS" ? "paid every month · principal returns at the end"
+        : "paid every quarter — shown per month",
+      color: RATE_BAR_COLORS[r.p.code] ?? "#14b8a6",
+    }))
+    .sort((a, b) => b.value - a.value);
+
+  return (
+    <Card className="p-3">
+      <div className="mb-1.5 flex items-center gap-1.5">
+        <Sparkles className="h-4 w-4 text-primary" />
+        <p className="text-xs font-bold">Try your amount across every scheme</p>
+        <Badge variant="outline" className="ml-auto h-4 px-1.5 py-0 text-[8px]">ALL 9 + AGE RULES</Badge>
+      </div>
+      <p className="mb-2.5 text-[11px] leading-[1.65] text-foreground/80">
+        Enter an amount and a date of birth once — every scheme answers: what the amount becomes,
+        what it pays along the way, and whether the age rules let you in. Tap any scheme below to unfold its benefits.
+      </p>
+
+      <div className="grid gap-2.5 md:grid-cols-2">
+        <div>
+          <Label className="text-[10px]">Amount to try (₹) — monthly deposit for RD</Label>
+          <Input
+            type="number" inputMode="numeric" min="1"
+            value={amountStr}
+            onChange={(e) => setAmountStr(e.target.value.replace(/[^0-9]/g, ""))}
+            className="mt-1 h-9 text-xs"
+          />
+          <div className="mt-1 flex flex-wrap gap-1">
+            {EXPLORE_CHIPS.map((chip) => (
+              <button key={chip} type="button" onClick={() => setAmountStr(String(chip))}
+                className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
+                  amountStr === String(chip) ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40"
+                }`}>
+                {inr(chip)}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">
+            Same engine as the scheme rows — each scheme runs at its own standard term and today’s declared rate.
+          </p>
+        </div>
+        <DobInput
+          label="Your date of birth — the age rules check"
+          iso={dob}
+          onIsoChange={setDob}
+        />
+      </div>
+
+      {amount <= 0 ? (
+        <div className="mt-2.5 rounded-xl border border-dashed border-border p-4 text-center">
+          <p className="text-[10px] leading-4 text-muted-foreground">Enter an amount above — the maturity board, the income board and every scheme’s benefits appear here.</p>
+        </div>
+      ) : (
+        <div className="mt-2.5 space-y-2.5">
+          {/* the age verdict — one line, decided by the DOB */}
+          {age !== null && (
+            <div className={`flex items-start gap-1.5 rounded-lg border p-2 text-[11px] leading-[1.6] ${
+              age >= 60
+                ? "border-violet-300/60 bg-violet-50/50 dark:border-violet-900 dark:bg-violet-950/20"
+                : "border-sky-300/60 bg-sky-50/50 dark:border-sky-900 dark:bg-sky-950/20"
+            }`}>
+              <UserCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+              <span>
+                <strong>Age {age}</strong> — SCSS {age >= 60 ? "is open for you" : "opens at 60"} · SSA {age < 10 ? "is open for a girl child" : "entry closed after the 10th birthday"}.
+                Every other scheme below is open to any age.
+              </span>
+            </div>
+          )}
+
+          <div>
+            <p className="mb-1 text-[10px] font-bold">Maturity for {inr(amount)} — highest first</p>
+            <HBarList items={maturityItems} unit="" barHeight="h-2" />
+          </div>
+
+          {incomeItems.length > 0 && (
+            <div>
+              <p className="mb-1 text-[10px] font-bold">Income while it runs — per month</p>
+              <HBarList items={incomeItems} unit="/mo" barHeight="h-2" />
+            </div>
+          )}
+
+          {/* select a scheme — its futuristic benefits unfold */}
+          <div>
+            <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Tap a scheme — its benefits unfold</p>
+            <div className="space-y-1.5">
+              {[...rows]
+                .sort((a, b) => (b.result?.maturityValue ?? 0) - (a.result?.maturityValue ?? 0))
+                .map((r) => <ExploreRow key={r.p.code} row={r} amount={amount} />)}
+            </div>
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+/** One scheme in the explore list — collapsed it is a name and a rate; selected, its benefits unfold. */
+function ExploreRow({ row, amount }: { row: {
+  p: Product; code: PostalCalculatorCode; scheme: SchemeConfig; months: number;
+  rateInfo: CurrentSchemeRate | undefined; appliedRate: number;
+  result: ReturnType<typeof calculatePostalProjection> | null;
+  gate: { open: boolean; note: string } | null; overCap: boolean;
+}; amount: number }) {
+  const [open, setOpen] = useState(false);
+  const tone = CARD_TONES[row.p.code] ?? { tone: "from-teal-500 to-cyan-500", icon: "📦" };
+  const color = RATE_BAR_COLORS[row.p.code === "SSA" ? "SSY" : row.p.code] ?? "#14b8a6";
+  const isRD = row.code === "RD";
+
+  const BENEFIT: Record<string, string> = {
+    SB: "Interest on the minimum monthly balance — keep deposits before the 10th and every rupee counts.",
+    RD: "Sixty monthly deposits compound quarterly into a disciplined fund — a missed month can be recovered.",
+    TD: "Locked growth at a term you choose; the 5-year TD also earns the 80C deduction.",
+    MIS: "A fixed income every month with the whole principal returned at the end.",
+    SCSS: "Quarterly income for seniors from the quarter you deposit — 80C on the deposit itself.",
+    NSC: "Half-yearly compounding on certificates of ₹1,000 — 80C with one clean maturity payout.",
+    KVP: "The deposit simply doubles in 115 months — no 80C, no income along the way.",
+    PPF: "Fifteen years of compounding with the interest fully tax-free — extendable in 5-year blocks.",
+    SSY: "The highest small-savings rate, for a girl child under 10 — deposits for 15 years, tax-free throughout.",
+  };
+
+  return (
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "shadow-md" : "border-border bg-card hover:border-primary/30"}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-2.5 text-left transition-colors hover:bg-muted/40"
+      >
+        <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-sm shadow-sm ${tone.tone}`}>
+          {tone.icon}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-1.5">
+            <span className="text-[11px] font-black leading-tight">{row.p.code === "SSA" ? "SSA" : row.p.code}</span>
+            <span className="truncate text-[9px] font-semibold text-muted-foreground">· {row.p.shortName}</span>
+          </div>
+          <p className="mt-0.5 text-[9px] leading-3.5 text-muted-foreground">
+            {row.result ? <CountUp value={row.result.maturityValue} prefix="₹ " className="tabular-nums font-bold text-foreground/70" /> : "enter an amount"}{row.gate ? ` · ${row.gate.note}` : ""}
+          </p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="text-xs font-black leading-5 text-primary tabular-nums">{row.appliedRate.toFixed(1)}%</p>
+          <p className="text-[8px] leading-3 text-muted-foreground">{formatTenure(row.months)}</p>
+        </div>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
+            {/* the futuristic benefit panel — scheme-tinted gradient + dot grid */}
+            <div className="relative overflow-hidden border-t border-border/60 p-2.5" style={{ background: `linear-gradient(135deg, ${color}1f 0%, ${color}0d 100%)` }}>
+              <div
+                className="pointer-events-none absolute inset-0 opacity-40"
+                style={{ backgroundImage: `radial-gradient(circle, ${color}55 1px, transparent 1px)`, backgroundSize: "14px 14px" }}
+                aria-hidden
+              />
+              <div className="relative space-y-2">
+                <p className="text-[11px] leading-[1.65] text-foreground/85">{BENEFIT[row.code] ?? "A declared-rate small savings scheme."}</p>
+
+                {row.result && (
+                  <div className="flex items-baseline justify-between gap-2 rounded-lg border border-border/60 bg-background/50 px-2.5 py-2">
+                    <p className="text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+                      {isRD ? `${inr(amount)}/mo becomes` : `${inr(amount)} becomes`}
+                    </p>
+                    <p className="text-base font-black tabular-nums" style={{ color }}>
+                      <CountUp value={row.result.maturityValue} prefix="₹" className="tabular-nums" />
+                    </p>
+                  </div>
+                )}
+
+                {row.result && (row.code === "MIS" || row.code === "SCSS" || row.code === "SB") && (
+                  <p className="text-[10px] leading-[1.6] text-muted-foreground">
+                    {row.code === "MIS" ? `${inr(row.result.periodicPayout)} lands every month for ${formatTenure(row.months)}.`
+                      : row.code === "SCSS" ? `${inr(row.result.periodicPayout)} lands every quarter for ${formatTenure(row.months)}.`
+                      : `${inr(row.result.interestEarned)} of interest for the year on the minimum monthly balance.`}
+                  </p>
+                )}
+
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                  <StatTile label="Rate" value={row.rateInfo?.label ?? `${row.appliedRate.toFixed(1)}% p.a.`} tone="text-primary" />
+                  <StatTile label="Term" value={formatTenure(row.months)} />
+                  <StatTile label="Minimum" value={row.p.minInvestment} />
+                  <StatTile label="Cap" value={row.scheme.maxAmount > 0 ? inr(row.scheme.maxAmount) : "No cap"} />
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {row.p.taxBenefit && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-violet-300/60 bg-violet-50 px-2 py-0.5 text-[9px] font-bold text-violet-700 dark:border-violet-900 dark:bg-violet-950/30 dark:text-violet-300">80C deduction</span>
+                  )}
+                  {(row.code === "PPF" || row.code === "SSY") && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/60 bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300">Interest fully tax-free</span>
+                  )}
+                  {row.gate && (
+                    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-bold ${
+                      row.gate.open
+                        ? "border-emerald-300/60 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300"
+                        : "border-amber-300/60 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300"
+                    }`}>{row.gate.note}</span>
+                  )}
+                  {row.overCap && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-red-300/60 bg-red-50 px-2 py-0.5 text-[9px] font-bold text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">above the {inr(row.scheme.maxAmount)} cap</span>
+                  )}
+                </div>
+
+                {/* the rate bar — against the best savings rate */}
+                <div>
+                  <div className="h-2 overflow-hidden rounded-full border border-border bg-background/60">
+                    <div className="h-full rounded-full" style={{ width: `${Math.min(100, (row.appliedRate / 8.2) * 100)}%`, background: `linear-gradient(90deg, ${color}90, ${color})` }} />
+                  </div>
+                  <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">{row.appliedRate.toFixed(1)}% p.a. · bar scaled against 8.2% — today’s highest declared rate</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 // ─── main ────────────────────────────────────────────────────────────────────
 
 const RATE_BAR_COLORS: Record<string, string> = {
@@ -737,7 +1161,7 @@ const RATE_BAR_COLORS: Record<string, string> = {
 };
 
 export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
-  const [view, setView] = useState<"schemes" | "compare" | "claims">("schemes");
+  const [view, setView] = useState<"schemes" | "explore" | "compare" | "claims">("schemes");
 
   const savingsProducts = useMemo(
     () => products.filter((p) => SAVINGS_CATEGORIES.includes(p.category)),
@@ -781,6 +1205,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
           <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-card p-0.5 sm:ml-auto">
             {([
               { id: "schemes", label: "Schemes" },
+              { id: "explore", label: "Explore" },
               { id: "compare", label: "Compare" },
               { id: "claims", label: "Claims" },
             ] as const).map((v) => (
@@ -836,6 +1261,8 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
             {ippbProduct && <IppbRow product={ippbProduct} />}
           </div>
         </>
+      ) : view === "explore" ? (
+        <ExploreView products={savingsProducts} />
       ) : view === "compare" ? (
         /* ── compare view: one simple table, sorted highest rate first ── */
         <Card className="p-0">
