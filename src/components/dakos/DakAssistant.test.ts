@@ -32,7 +32,9 @@ describe("unified DAK AI workspace", () => {
                 const route = readSource("../../app/api/study-assistant/route.ts");
                 const fallback = readSource("../../lib/ai-fallback.ts");
 
-                expect(assistant).toContain("Sources used");
+                expect(assistant).not.toContain("Sources used");
+                expect(assistant).not.toContain("memorySources");
+                expect(assistant).not.toContain("sourceModes");
     expect(route).toContain('sourceModes: sourceModes.length > 0 ? sourceModes : ["No retrieved source"]');
                 expect(route).toContain("Treat current rates, tariffs, eligibility, terms and notifications as time-sensitive");
                 expect(route).toContain("Do not invent or estimate a premium, bonus, maturity payout, surrender payout, loan amount or death benefit");

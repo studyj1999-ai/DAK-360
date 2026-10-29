@@ -252,31 +252,33 @@ export default function Home() {
   return (
     <div className="flex h-screen bg-background overflow-hidden">
       {/* LEFT SIDEBAR — fixed, like Claude */}
-      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-card/80 backdrop-blur-xl border-r border-border flex flex-col transition-transform duration-300 ${
+      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 overflow-hidden border-r border-[#16337A]/70 bg-[linear-gradient(168deg,#0A1F44_0%,#0D2450_45%,#0B2A5B_100%)] text-slate-200 shadow-xl shadow-[#0A1F44]/40 flex flex-col transition-transform duration-300 ${
         mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
       }`}>
+        {/* Landing-matching navy glow + postal red ember */}
+        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 65% 45% at 80% 0%, rgba(22,51,122,0.65) 0%, transparent 60%), radial-gradient(ellipse 45% 35% at 0% 100%, rgba(200,16,46,0.18) 0%, transparent 65%)" }} />
         {/* Logo */}
-        <div className="p-4 border-b border-border flex items-center justify-between">
+        <div className="relative p-4 border-b border-white/10 flex items-center justify-between">
           <button onClick={() => navigateTo("dashboard")} className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-lg dak-gradient flex items-center justify-center shadow-md">
+            <div className="h-9 w-9 rounded-lg dak-gradient flex items-center justify-center shadow-md shadow-black/40 ring-1 ring-white/20">
               <Mail className="h-4 w-4 text-white" />
             </div>
             <div className="text-left">
-              <div className="text-sm font-extrabold tracking-tight">
-                DAK <span className="text-primary">360</span>
+              <div className="text-sm font-extrabold tracking-tight text-white">
+                DAK <span className="text-[#F5C542]">360</span>
               </div>
-              <div className="text-[8px] uppercase tracking-widest text-muted-foreground">
+              <div className="text-[8px] uppercase tracking-widest text-slate-400">
                 Postal Knowledge & Learning
               </div>
             </div>
           </button>
-          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7" onClick={() => setMobileNavOpen(false)}>
+          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7 text-slate-300 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(false)}>
             <X className="h-4 w-4" />
           </Button>
         </div>
 
         {/* Nav items — Settings pushed to bottom via flex layout */}
-        <nav className="flex-1 overflow-y-auto dak-scroll p-2 space-y-0.5">
+        <nav className="relative flex-1 overflow-y-auto dak-scroll p-2 space-y-0.5">
           {visibleNav.filter((item) => item.id !== "settings").map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
@@ -286,15 +288,15 @@ export default function Home() {
                 onClick={() => navigateTo(item.id)}
                 className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
                   isActive
-                    ? "bg-primary/10 text-primary shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "bg-white/10 text-white shadow-sm"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {/* Active left border accent */}
                 {isActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-[#F5C542]" />
                 )}
-                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
+                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110 text-[#F5C542]" : "text-slate-400 group-hover:scale-105 group-hover:text-slate-100"}`} />
                 <span className="truncate">{item.label}</span>
                 {/* Active arrow indicator */}
                 {isActive && (
@@ -306,7 +308,7 @@ export default function Home() {
         </nav>
 
         {/* Settings + Developer Access pinned at bottom of sidebar */}
-        <div className="p-2 border-t border-border space-y-1">
+        <div className="relative p-2 border-t border-white/10 space-y-1">
           {/* Developer Access — premium locked gate. Visible to everyone:
               users see the restricted entrance (it feels developer-only),
               but entry requires the admin password + OTP 2FA, which only
@@ -315,14 +317,14 @@ export default function Home() {
             onClick={() => navigateTo("developer")}
             className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-semibold text-left relative overflow-hidden shadow-md transition-all ring-1 ${
               activeSection === "developer"
-                ? "bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 text-white ring-slate-400/40"
-                : "bg-gradient-to-r from-slate-800/90 to-slate-900/90 text-slate-200 ring-slate-700/60 hover:text-white hover:ring-slate-500/60"
+                ? "bg-[linear-gradient(90deg,#C8102E_0%,#8E1230_100%)] text-white ring-[#F5C542]/50"
+                : "bg-black/40 text-slate-200 ring-white/15 hover:text-white hover:ring-[#F5C542]/45"
             }`}
             title="Developer Console — restricted admin access (password + OTP)"
           >
-            <Lock className="h-[18px] w-[18px] flex-shrink-0 text-amber-400 transition-transform group-hover:scale-105" />
+            <Lock className="h-[18px] w-[18px] flex-shrink-0 text-[#F5C542] transition-transform group-hover:scale-105" />
             <span className="truncate">Developer</span>
-            <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-600 bg-slate-950/80 px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider text-slate-300 group-hover:text-slate-100">
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/50 px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider text-slate-300 group-hover:text-white">
               <Lock className="h-2 w-2" aria-hidden /> Locked
             </span>
           </button>
@@ -336,23 +338,23 @@ export default function Home() {
                 onClick={() => navigateTo("settings")}
                 className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
                   isActive
-                    ? "bg-primary/10 text-primary shadow-sm"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    ? "bg-white/10 text-white shadow-sm"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {isActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-[#F5C542]" />
                 )}
-                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110" : "group-hover:scale-105"}`} />
+                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110 text-[#F5C542]" : "text-slate-400 group-hover:scale-105 group-hover:text-slate-100"}`} />
                 <span className="truncate">{settingsItem.label}</span>
-                {isActive && <ChevronRight className="ml-auto h-4 w-4 text-primary flex-shrink-0" />}
+                {isActive && <ChevronRight className="ml-auto h-4 w-4 text-[#F5C542] flex-shrink-0" />}
               </button>
             );
           })()}
           {/* Version watermark below Settings */}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
-            <div className="text-[9px] text-muted-foreground uppercase tracking-widest">v1.0.0</div>
-            <div className="text-[9px] text-muted-foreground">DAK 360</div>
+            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.0.0</div>
+            <div className="text-[9px] text-slate-400">DAK 360</div>
           </div>
         </div>
       </aside>
