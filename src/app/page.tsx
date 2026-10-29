@@ -58,7 +58,6 @@ import OfficialNotificationsPage from "@/components/dakos/OfficialNotificationsP
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
 import DakOSLanding from "@/components/dakos/DakOSLanding";
-import WorldGateway from "@/components/dakos/WorldGateway";
 
 export type SectionId =
   | "dashboard" | "assistant" | "exam" | "learning"
@@ -125,9 +124,6 @@ export default function Home() {
   const [businessInitialFeature, setBusinessInitialFeature] = useState<BusinessFeature | undefined>();
   const [academyDeepLink, setAcademyDeepLink] = useState<(AcademyDeepLinkTarget & { nonce: number }) | null>(null);
   const deepLinkNonce = useRef(0);
-  // World Gateway — the Enter moment. Nonce: every Enter remounts the
-  // gateway fresh (timelines never double-run); 0 means idle.
-  const [gateway, setGateway] = useState(0);
   const { toast } = useToast();
   const notifState = useSyncExternalStore(subscribeNotificationState, loadNotificationState, getServerNotificationState);
 
@@ -235,7 +231,8 @@ export default function Home() {
 
   // ── Full-page sections render without the sidebar/header chrome ──
   const isFullScreen = activeSection === "landing";
-  const shell = isFullScreen ? (
+  if (isFullScreen) {
+    return (
       <div className="h-screen overflow-y-auto dak-scroll">
         <AnimatePresence mode="wait">
           <motion.div
@@ -245,20 +242,14 @@ export default function Home() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
           >
-            {activeSection === "landing" && (
-              <DakOSLanding
-                onNavigate={(s) => {
-                  // The Enter button opens the world gateway — the doors
-                  // part into the dashboard. Other sections pass straight through.
-                  if (s === "dashboard") setGateway(Date.now());
-                  else navigateTo(s as SectionId);
-                }}
-              />
-            )}
+            {activeSection === "landing" && <DakOSLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
           </motion.div>
         </AnimatePresence>
       </div>
-  ) : (
+    );
+  }
+
+  return (
     <div className="flex h-screen bg-background overflow-hidden">
       {/* LEFT SIDEBAR — fixed, like Claude */}
       <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 overflow-hidden border-r border-[#16337A]/70 bg-[linear-gradient(168deg,#0A1F44_0%,#0D2450_45%,#0B2A5B_100%)] text-slate-200 shadow-xl shadow-[#0A1F44]/40 flex flex-col transition-transform duration-300 ${
@@ -669,21 +660,5 @@ export default function Home() {
         onOpenAcademyDeepLink={openAcademyDeepLink}
       />
     </div>
-  );
-
-  return (
-    <>
-      {shell}
-      {/* World Gateway — the Enter moment. The same navy sky closes as
-          two doors, a gold postal seal unlocks on a tricolor thread, and
-          the doors part into the lighter new world (the dashboard).
-          Rendered above both shells so it survives the world switch. */}
-      <WorldGateway
-        key={gateway}
-        active={gateway > 0}
-        onReveal={() => navigateTo("dashboard")}
-        onDone={() => setGateway(0)}
-      />
-    </>
   );
 }
