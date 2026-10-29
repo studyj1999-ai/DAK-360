@@ -133,81 +133,133 @@ export function getAdminPasswordHash(): string | null {
 }
 
 // ============================================================================
-// OTP (ONE-TIME PASSWORD) FOR 2FA
+// OTP (ONE-TIME PASSWORD) FOR 2FA — stateless, serverless-safe
 // ============================================================================
+//
+// Vercel serverless requests may be served by DIFFERENT instances, so an
+// OTP stored in module memory randomly vanishes between the send step and
+// the verify step (the old in-memory Map). Instead the server issues a
+// short-lived SIGNED CHALLENGE that carries only:
+//   - sha256(salt + code + salt)   — the OTP code itself is never in it
+//   - expiry timestamp
+//   - attempt counter (bumped and re-signed on every wrong try)
+// The challenge is returned to the client (never the code) and must be sent
+// back with the verify request. Any instance can then verify it statelessly.
 
-interface OTPRecord {
-  code: string;
+export interface OTPChallengePayload {
+  codeHash: string;
   exp: number;
+  nonce: string;
   attempts: number;
   maxAttempts: number;
 }
 
-// In-memory OTP store (resets on server restart — secure for dev)
-const otpStore = new Map<string, OTPRecord>();
+export type OTPGeneration = { code: string; challenge: string };
+
+function hashOTPCode(code: string): string {
+  const salt = getAuthSecret();
+  if (!salt) throw new Error("Admin authentication is not configured with a strong secret.");
+  return createHash("sha256").update(salt + code + salt).digest("hex");
+}
+
+function signChallengePayload(payloadStr: string): string {
+  const secret = getAuthSecret();
+  if (!secret) throw new Error("Admin authentication is not configured with a strong secret.");
+  const signature = createHmac("sha256", secret).update(payloadStr).digest("base64url");
+  return `${payloadStr}.${signature}`;
+}
+
+function parseChallenge(challenge: string): OTPChallengePayload | null {
+  if (!challenge || !challenge.includes(".")) return null;
+  const secret = getAuthSecret();
+  if (!secret) return null;
+  const [payloadStr, signature] = challenge.split(".");
+  if (!payloadStr || !signature) return null;
+
+  // Verify signature (constant-time via length + XOR compare like verifyPassword)
+  const expected = createHmac("sha256", secret).update(payloadStr).digest("base64url");
+  if (expected.length !== signature.length) return null;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) {
+    diff |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
+  }
+  if (diff !== 0) return null;
+
+  try {
+    const payload = JSON.parse(Buffer.from(payloadStr, "base64url").toString()) as OTPChallengePayload;
+    if (
+      typeof payload.exp !== "number" ||
+      typeof payload.attempts !== "number" ||
+      typeof payload.maxAttempts !== "number" ||
+      typeof payload.codeHash !== "string" ||
+      typeof payload.nonce !== "string"
+    ) {
+      return null;
+    }
+    return payload;
+  } catch {
+    return null;
+  }
+}
 
 /**
- * Generate a 6-digit OTP and store it with expiry.
- * Returns the OTP code (to be sent via SMS/Email).
+ * Generate a 6-digit OTP plus its signed challenge.
+ * The code is delivered out-of-band (email/SMS by the caller);
+ * the challenge is returned to the client and must accompany the verify request.
  */
-export function generateOTP(): string {
+export function generateOTP(): OTPGeneration {
   const code = randomInt(100000, 1000000).toString();
   const expiryMinutes = parseInt(process.env.DAKOS_OTP_EXPIRY_MINUTES || "5");
   const maxAttempts = parseInt(process.env.DAKOS_OTP_MAX_ATTEMPTS || "3");
 
-  otpStore.set("admin-otp", {
-    code,
+  const payload: OTPChallengePayload = {
+    codeHash: hashOTPCode(code),
     exp: Date.now() + expiryMinutes * 60 * 1000,
+    nonce: randomBytes(12).toString("hex"),
     attempts: 0,
     maxAttempts,
-  });
+  };
 
-  return code;
+  const challenge = signChallengePayload(Buffer.from(JSON.stringify(payload)).toString("base64url"));
+  return { code, challenge };
 }
 
+export type OTPVerifyResult = { valid: boolean; reason?: string; nextChallenge?: string };
+
 /**
- * Verify an OTP code.
- * Returns true if valid, false if invalid/expired/max attempts reached.
+ * Verify an OTP code against its signed challenge (stateless — works on any
+ * serverless instance). On a wrong code with attempts remaining, returns
+ * nextChallenge; the client must send that updated challenge on the next try
+ * so the attempt cap is enforced without server-side state.
  */
-export function verifyOTP(inputCode: string): { valid: boolean; reason?: string } {
-  const record = otpStore.get("admin-otp");
-  if (!record) {
-    return { valid: false, reason: "No OTP generated. Request a new code." };
+export function verifyOTP(inputCode: string, challenge: string): OTPVerifyResult {
+  const payload = parseChallenge(challenge);
+  if (!payload) {
+    return { valid: false, reason: "OTP session missing or invalid. Request a new code." };
   }
-  if (Date.now() > record.exp) {
-    otpStore.delete("admin-otp");
+  if (Date.now() > payload.exp) {
     return { valid: false, reason: "OTP expired. Request a new code." };
   }
-  if (record.attempts >= record.maxAttempts) {
-    otpStore.delete("admin-otp");
+  if (payload.attempts >= payload.maxAttempts) {
     return { valid: false, reason: "Too many attempts. Request a new code." };
   }
 
-  record.attempts++;
-
-  if (record.code !== inputCode) {
-    const remaining = record.maxAttempts - record.attempts;
+  if (hashOTPCode(inputCode) !== payload.codeHash) {
+    const attempts = payload.attempts + 1;
+    if (attempts >= payload.maxAttempts) {
+      return { valid: false, reason: "Invalid OTP. No attempts remaining — request a new code." };
+    }
+    const updated: OTPChallengePayload = { ...payload, attempts };
+    const remaining = payload.maxAttempts - attempts;
     return {
       valid: false,
       reason: `Invalid OTP. ${remaining} attempt${remaining !== 1 ? "s" : ""} remaining.`,
+      nextChallenge: signChallengePayload(Buffer.from(JSON.stringify(updated)).toString("base64url")),
     };
   }
 
-  // Valid — clear OTP so it can't be reused
-  otpStore.delete("admin-otp");
+  // Valid — the challenge is single-purpose; a new one requires the password step again.
   return { valid: true };
-}
-
-/**
- * Check if an OTP is currently pending (for UI state).
- */
-export function isOTPPending(): boolean {
-  const record = otpStore.get("admin-otp");
-  return !!record && Date.now() <= record.exp;
-}
-
-export function clearOTP(): void {
-  otpStore.delete("admin-otp");
 }
 
 /**
@@ -217,12 +269,12 @@ export function getAdminContact(): { mobile: string; email: string; mobileMasked
   const mobile = process.env.DAKOS_ADMIN_MOBILE || "";
   const email = process.env.DAKOS_ADMIN_EMAIL || "";
 
-  // Mask mobile: 8431812140 → 84******40
+  // Mask mobile: 9876543210 → 98******10
   const mobileMasked = mobile
     ? `${mobile.slice(0, 2)}${"*".repeat(mobile.length - 4)}${mobile.slice(-2)}`
     : "";
 
-  // Mask email: banjarasj18@gmail.com → b*********@gmail.com
+  // Mask email: admin@gmail.com → a****@gmail.com
   const emailMasked = email
     ? `${email[0]}${"*".repeat(Math.min(email.indexOf("@") - 1, 8))}@${email.split("@")[1]}`
     : "";

@@ -98,6 +98,7 @@ export async function sendOTPSMS(otp: string, mobile: string): Promise<{ success
         "authkey": msg91Key,
         "Content-Type": "application/json",
       },
+      signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         template_id: process.env.MSG91_TEMPLATE_ID || "dakos_otp",
         sender: "DAKOS",

@@ -43,6 +43,16 @@ export type ChatResult = {
 const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL?.trim() || "openrouter/free";
 
 /**
+ * Hard timeout for a single AI chat request. Without this, one slow or hung
+ * provider stalls the whole fallback chain until the platform (Vercel) cuts
+ * the request off — the chat appears frozen for the full maxDuration.
+ */
+const AI_CHAT_TIMEOUT_MS = 25_000;
+
+/** Live web search is auxiliary context — fail fast and continue without it. */
+const WEB_SEARCH_TIMEOUT_MS = 15_000;
+
+/**
  * Default Z.ai public API endpoint (Open Platform / PAAS keys). Override
  * with ZAI_BASE_URL env. Per Z.ai docs: https://docs.z.ai/guides/overview/quick-start
  */
@@ -233,6 +243,7 @@ async function zaiChatRequest(
         "Content-Type": "application/json",
         "X-Z-AI-From": "Z",
       },
+      signal: AbortSignal.timeout(AI_CHAT_TIMEOUT_MS),
       body: JSON.stringify(body),
     });
 
@@ -495,6 +506,7 @@ async function openAiCompatibleChat(
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
+      signal: AbortSignal.timeout(AI_CHAT_TIMEOUT_MS),
       body: JSON.stringify({
         model,
         messages,
@@ -608,6 +620,7 @@ export async function liveWebSearch(
           "Content-Type": "application/json",
           "X-Z-AI-From": "Z",
         },
+        signal: AbortSignal.timeout(WEB_SEARCH_TIMEOUT_MS),
         body: JSON.stringify({
           function_name: "web_search",
           arguments: { query, num: maxResults },
@@ -738,6 +751,7 @@ export async function callOpenRouter(
         "HTTP-Referer": "https://dak-360.vercel.app",
         "X-Title": "DAK 360",
       },
+      signal: AbortSignal.timeout(AI_CHAT_TIMEOUT_MS),
       body: JSON.stringify({
         model: OPENROUTER_MODEL,
         messages,

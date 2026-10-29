@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Shield,
   Lock,
-  Github,
   Upload,
   Database,
   Activity,
@@ -30,7 +29,6 @@ import { Label } from "@/components/ui/label";
 import BackBar from "./BackBar";
 
 type DevTab =
-  | "github"
   | "knowledge"
   | "vector"
   | "providers"
@@ -69,6 +67,9 @@ export default function DeveloperConsole({ onClose }: Props) {
   // 2FA state
   const [authStep, setAuthStep] = useState<"password" | "otp">("password");
   const [otp, setOtp] = useState("");
+  // Signed OTP challenge issued by the server (stateless OTP — see src/lib/auth.ts).
+  // Must be sent back with the OTP; updated on each wrong attempt.
+  const [otpChallenge, setOtpChallenge] = useState("");
   const [contactInfo, setContactInfo] = useState<{ mobile: string; email: string; emailSent?: boolean; smsSent?: boolean; gatewayWarning?: string } | null>(null);
   const [deliveryStatus, setDeliveryStatus] = useState<{ emailSent: boolean; smsSent: boolean; warning?: string } | null>(null);
   const [resendCooldown, setResendCooldown] = useState(0);
@@ -97,6 +98,7 @@ export default function DeveloperConsole({ onClose }: Props) {
       const data = await res.json();
       if (data.status === "success" && data.step === "otp") {
         setAuthStep("otp");
+        setOtpChallenge(data.otpChallenge || "");
         setContactInfo(data.contact);
         setDeliveryStatus({
           emailSent: data.delivery?.emailSent || false,
@@ -124,12 +126,13 @@ export default function DeveloperConsole({ onClose }: Props) {
       const res = await fetch("/api/admin/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ step: "otp", otp }),
+        body: JSON.stringify({ step: "otp", otp, challenge: otpChallenge }),
       });
       const data = await res.json();
       if (data.status === "success" && data.token) {
         setAuthToken(data.token);
         setOtp("");
+        setOtpChallenge("");
         setAuthStep("password");
         setContactInfo(null); setDeliveryStatus(null);
         
@@ -137,6 +140,15 @@ export default function DeveloperConsole({ onClose }: Props) {
           sessionStorage.setItem("dakos-admin-token", data.token);
         } catch {}
       } else {
+        if (data.nextChallenge) {
+          // Wrong code but attempts remain — swap in the re-signed challenge
+          setOtpChallenge(data.nextChallenge);
+        } else {
+          // Challenge dead (expired / max attempts / missing) — restart at password
+          setAuthStep("password");
+          setContactInfo(null); setDeliveryStatus(null);
+          setOtpChallenge("");
+        }
         setError(data.error || "OTP verification failed.");
         setOtp("");
       }
@@ -156,6 +168,7 @@ export default function DeveloperConsole({ onClose }: Props) {
       // Need to re-enter password to resend
       setAuthStep("password");
       setOtp("");
+      setOtpChallenge("");
       setContactInfo(null); setDeliveryStatus(null);
       
     } finally {
@@ -339,10 +352,9 @@ export default function DeveloperConsole({ onClose }: Props) {
 // ============================================================================
 
 function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLogout: () => void; onClose?: () => void }) {
-  const [tab, setTab] = useState<DevTab>("github");
+  const [tab, setTab] = useState<DevTab>("knowledge");
 
   const TABS: Array<{ id: DevTab; label: string; icon: any }> = [
-    { id: "github", label: "GitHub Sync", icon: Github },
     { id: "knowledge", label: "Knowledge Upload", icon: Upload },
     { id: "vector", label: "Vector DB Status", icon: Database },
     { id: "providers", label: "Provider Health", icon: Activity },
@@ -368,7 +380,7 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           <div>
             <h1 className="text-lg font-bold tracking-tight">Developer Console</h1>
             <p className="text-[10px] text-muted-foreground">
-              Admin-only · GitHub sync · Knowledge ingestion · System health · Feature builder
+              Admin-only · Knowledge ingestion · System health · Feature builder
             </p>
           </div>
         </div>
@@ -415,7 +427,6 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.15 }}
         >
-          {tab === "github" && <GitHubSyncPanel />}
           {tab === "knowledge" && <KnowledgeUploadPanel />}
           {tab === "vector" && <VectorDBPanel />}
           {tab === "providers" && <ProviderHealthPanel />}
@@ -428,92 +439,6 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
       </AnimatePresence>
       </AdminTokenContext.Provider>
     </div>
-  );
-}
-
-// ============================================================================
-// PANEL: GitHub Sync
-// ============================================================================
-
-function GitHubSyncPanel() {
-  const adminToken = useContext(AdminTokenContext);
-  const [token, setToken] = useState("");
-  const [username, setUsername] = useState("studyj1999-ai");
-  const [repo, setRepo] = useState("POSTAL-AI");
-  const [status, setStatus] = useState<string>("");
-  const [loading, setLoading] = useState(false);
-
-  const push = async () => {
-    if (!token || !username || !repo) {
-      setStatus("Please enter token, username, and repo name.");
-      return;
-    }
-    setLoading(true);
-    setStatus("Pushing to GitHub...");
-    try {
-      const res = await fetch("/api/github-push", {
-        method: "POST",
-        headers: adminHeaders(adminToken, true),
-        body: JSON.stringify({ token, username, repoName: repo, visibility: "private" }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setStatus(`Successfully pushed to https://github.com/${username}/${repo}`);
-        setToken(""); // Clear token immediately
-      } else {
-        setStatus(`Error: ${data.error || "Push failed"}`);
-      }
-    } catch (err: unknown) {
-      setStatus(`Error: ${err instanceof Error ? err.message : "Push failed"}`);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <Github className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">Push to GitHub</h3>
-      </div>
-      <p className="text-xs text-muted-foreground mb-3">
-        Push the current DAK 360 codebase to your GitHub repository. Token is used once and immediately cleared.
-      </p>
-      <div className="space-y-3">
-        <div>
-          <Label className="text-xs">GitHub Username</Label>
-          <Input value={username} onChange={(e) => setUsername(e.target.value)} className="mt-1" />
-        </div>
-        <div>
-          <Label className="text-xs">Repository Name</Label>
-          <Input value={repo} onChange={(e) => setRepo(e.target.value)} className="mt-1" />
-        </div>
-        <div>
-          <Label className="text-xs">Personal Access Token (PAT)</Label>
-          <Input
-            type="password"
-            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-            className="mt-1"
-          />
-          <p className="text-[10px] text-muted-foreground mt-1">
-            Create at github.com/settings/tokens/new with "repo" scope
-          </p>
-        </div>
-        <Button className="w-full" onClick={push} disabled={loading}>
-          {loading ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Pushing...</> : <><Github className="h-4 w-4 mr-1.5" /> Push to GitHub</>}
-        </Button>
-        {status && (
-          <div className={`p-2 rounded-md text-xs border ${status.startsWith("Error") ? "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300" : "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900 text-green-700 dark:text-green-300"}`}>
-            {status}
-          </div>
-        )}
-        <div className="text-[10px] text-muted-foreground p-2 rounded-md bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900">
-          <strong>Security:</strong> After pushing, go to GitHub Settings → Developer settings → Personal access tokens and DELETE the token. It's no longer needed.
-        </div>
-      </div>
-    </Card>
   );
 }
 
@@ -968,7 +893,6 @@ function APIConfigPanel() {
     { method: "POST", path: "/api/advisory/recommend", desc: "Scheme recommendation AI explanation" },
     { method: "POST", path: "/api/knowledge/ingest", desc: "PDF ingestion + chunking + embeddings" },
     { method: "POST", path: "/api/knowledge/query", desc: "Knowledge layer semantic search" },
-    { method: "POST", path: "/api/github-push", desc: "Push codebase to GitHub" },
     { method: "POST", path: "/api/admin/auth", desc: "Admin 2FA login (password + OTP)" },
     { method: "GET", path: "/api/admin/verify", desc: "Admin token verification" },
     { method: "GET", path: "/api/official-orders", desc: "Live India Post Orders & Notices feed (30-min cache)" },

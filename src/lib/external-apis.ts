@@ -12,6 +12,9 @@
  * - OpenStreetMap tiles: https://{s}.tile.openstreetmap.org (free, no key)
  */
 
+/** All lookups here are auxiliary — never let a hung one stall the AI chat route. */
+const EXTERNAL_API_TIMEOUT_MS = 8_000;
+
 /* ─────────────────────────────────────────────────────────────────────
  * PINCODE LOOKUP — External postal-code provider (not verified as an official India Post API)
  * https://api.postalpincode.in/pincode/{pincode}      → by PIN
@@ -53,6 +56,7 @@ export async function lookupPincode(pincode: string): Promise<PincodeResult> {
     const res = await fetch(`https://api.postalpincode.in/pincode/${cleanPin}`, {
       headers: { "User-Agent": "DAK 360/1.0 (postal intelligence app)" },
       next: { revalidate: 86400 }, // cache 24h — post offices rarely change
+      signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS),
     });
     if (!res.ok) {
       return { message: `Postal-code provider returned HTTP ${res.status}`, status: "error", postOffices: [] };
@@ -98,7 +102,7 @@ export async function lookupPostOfficeByName(name: string): Promise<PincodeResul
   try {
     const res = await fetch(
       `https://api.postalpincode.in/postoffice/${encodeURIComponent(name.trim())}`,
-      { headers: { "User-Agent": "DAK 360/1.0" }, next: { revalidate: 86400 } }
+      { headers: { "User-Agent": "DAK 360/1.0" }, next: { revalidate: 86400 }, signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS) }
     );
     if (!res.ok) {
       return { message: `Postal-code provider returned HTTP ${res.status}`, status: "error", postOffices: [] };
@@ -200,6 +204,7 @@ export async function getWeather(lat: number, lon: number): Promise<WeatherData 
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,uv_index&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto`;
     const res = await fetch(url, {
       next: { revalidate: 600 }, // cache 10 min
+      signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS),
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -275,6 +280,7 @@ export async function geocode(query: string, limit = 1): Promise<GeocodeResult |
     const res = await fetch(url, {
       headers: { "User-Agent": "DAK 360/1.0 (postal intelligence app)" },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS),
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -303,6 +309,7 @@ export async function reverseGeocode(lat: number, lon: number): Promise<GeocodeR
     const res = await fetch(url, {
       headers: { "User-Agent": "DAK 360/1.0" },
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS),
     });
     if (!res.ok) return null;
     const r = await res.json();
@@ -345,6 +352,7 @@ export async function getIndianHolidays(year?: number): Promise<Holiday[]> {
   try {
     const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${y}/IN`, {
       next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS),
     });
     if (!res.ok) return [];
     const data = await res.json();
@@ -397,7 +405,7 @@ export async function lookupIFSC(ifsc: string): Promise<BankDetails | null> {
   const clean = ifsc.trim().toUpperCase();
   if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(clean)) return null;
   try {
-    const res = await fetch(`https://ifsc.razorpay.com/${clean}`, { next: { revalidate: 86400 } });
+    const res = await fetch(`https://ifsc.razorpay.com/${clean}`, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS) });
     if (!res.ok) return null;
     const data = await res.json();
     return {
@@ -438,6 +446,7 @@ export async function getForexRate(base = "USD", target = "INR"): Promise<ForexR
   try {
     const res = await fetch(`https://api.frankfurter.app/latest?from=${base}&to=${target}`, {
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(EXTERNAL_API_TIMEOUT_MS),
     });
     if (!res.ok) return null;
     const data = await res.json();

@@ -21,6 +21,7 @@ import {
   type PYQItem,
   type StudyNote,
 } from "@/data/examKnowledgeBank";
+import { searchKnowledge } from "@/lib/knowledgeSearch";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -61,28 +62,22 @@ export async function POST(req: NextRequest) {
     }
 
     // ─── RAG Layer 0: Search Knowledge Layer (uploaded PDF text files) ───
-    // This searches the extracted text from all uploaded PDFs (manuals, guides, circulars, PYQs)
-    // Fast word-matching on text files — no PDF parsing needed at query time
+    // In-process call to the shared search library. The old self-HTTP round
+    // trip (`${origin}/api/knowledge/query`) was slow and fragile on
+    // serverless — double the cold starts and breaks under host rewrites.
     let knowledgeLayerContext = "";
     const knowledgeLayerSources: string[] = [];
     try {
-      const klResponse = await fetch(`${req.nextUrl.origin}/api/knowledge/query`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: message, maxResults: 5 }),
-      });
-      if (klResponse.ok) {
-        const klData = await klResponse.json();
-        if (klData.status === "success" && klData.data && klData.data.length > 0) {
-          knowledgeLayerContext = "\n\n=== KNOWLEDGE LAYER — EXTRACTED FROM UPLOADED PDFs ===\n";
-          klData.data.forEach((result: any, i: number) => {
-            knowledgeLayerContext += `\n[Source ${i + 1}: ${result.category}/${result.filename} (chunk ${result.chunkId}, relevance: ${(result.score * 100).toFixed(1)}%)]\n`;
-            knowledgeLayerContext += `${result.text}\n`;
-            knowledgeLayerSources.push(`${result.category}/${result.filename}`);
-          });
-          knowledgeLayerContext += "\n=== END KNOWLEDGE LAYER ===\n";
-          knowledgeLayerContext += "\nIMPORTANT: The above text was extracted from official India Post PDFs uploaded to DAK 360. Use this as primary source material. Cite the category and filename when answering.";
-        }
+      const klResults = await searchKnowledge(message, 5);
+      if (klResults.length > 0) {
+        knowledgeLayerContext = "\n\n=== KNOWLEDGE LAYER — EXTRACTED FROM UPLOADED PDFs ===\n";
+        klResults.forEach((result, i) => {
+          knowledgeLayerContext += `\n[Source ${i + 1}: ${result.category}/${result.filename} (chunk ${result.chunkId}, relevance: ${(result.score * 100).toFixed(1)}%)]\n`;
+          knowledgeLayerContext += `${result.text}\n`;
+          knowledgeLayerSources.push(`${result.category}/${result.filename}`);
+        });
+        knowledgeLayerContext += "\n=== END KNOWLEDGE LAYER ===\n";
+        knowledgeLayerContext += "\nIMPORTANT: The above text was extracted from official India Post PDFs uploaded to DAK 360. Use this as primary source material. Cite the category and filename when answering.";
       }
     } catch (e) {
       // Knowledge layer unavailable — continue without it

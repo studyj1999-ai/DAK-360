@@ -4,7 +4,7 @@ import {
   getAdminPasswordHash,
   generateToken,
   generateOTP,
-  clearOTP,
+  verifyOTP,
   getAdminContact,
 } from "@/lib/auth";
 import { deliverOTP } from "@/lib/otp-delivery";
@@ -20,12 +20,13 @@ export const maxDuration = 30;
  * Step 1: Password verification
  *   Body: { step: "password", password: string }
  *   → Verifies password server-side (SHA-256)
- *   → Generates 6-digit OTP
+ *   → Generates 6-digit OTP + signed challenge (stateless — safe across
+ *     serverless instances; the OTP code itself is never returned)
  *   → Sends OTP via REAL Email (Nodemailer/Gmail SMTP) + REAL SMS (MSG91)
- *   → Returns masked contact info (NOT the OTP)
+ *   → Returns masked contact info + otpChallenge (NOT the OTP)
  *
  * Step 2: OTP verification
- *   Body: { step: "otp", otp: string }
+ *   Body: { step: "otp", otp: string, challenge: string }
  *   → Verifies OTP (6-digit, 5-min expiry, max 3 attempts)
  *   → Returns signed JWT token (1-hour expiry)
  */
@@ -61,14 +62,14 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // Password valid → generate OTP
-      const otp = generateOTP();
+      // Password valid → generate OTP (stateless signed challenge)
+      const { code, challenge } = generateOTP();
       const contact = getAdminContact();
 
-      // Send OTP via REAL Email + SMS
-      const delivery = await deliverOTP(otp);
+      // Send the OTP code via REAL Email + SMS
+      const delivery = await deliverOTP(code);
       if (!delivery.email && !delivery.sms) {
-        clearOTP();
+        // No challenge is issued — there is nothing to clear.
         return NextResponse.json(
           { status: "error", error: "OTP delivery is not configured. Contact the administrator." },
           { status: 503 },
@@ -79,6 +80,7 @@ export async function POST(req: NextRequest) {
       const response: any = {
         status: "success",
         step: "otp",
+        otpChallenge: challenge,
         message: "",
         contact: {
           mobile: contact.mobileMasked,
@@ -104,7 +106,7 @@ export async function POST(req: NextRequest) {
 
     // ─── STEP 2: OTP → Token ───
     if (step === "otp") {
-      const { otp } = body;
+      const { otp, challenge } = body as { otp?: string; challenge?: string };
 
       if (typeof otp !== "string" || otp.length !== 6) {
         return NextResponse.json(
@@ -112,14 +114,23 @@ export async function POST(req: NextRequest) {
           { status: 400 }
         );
       }
+      if (typeof challenge !== "string" || !challenge) {
+        return NextResponse.json(
+          { status: "error", error: "OTP session missing. Request a new code." },
+          { status: 400 }
+        );
+      }
 
-      const { verifyOTP } = await import("@/lib/auth");
-      const result = verifyOTP(otp);
+      const result = verifyOTP(otp, challenge);
 
       if (!result.valid) {
         await new Promise((resolve) => setTimeout(resolve, 300));
         return NextResponse.json(
-          { status: "error", error: result.reason || "OTP verification failed." },
+          {
+            status: "error",
+            error: result.reason || "OTP verification failed.",
+            ...(result.nextChallenge ? { nextChallenge: result.nextChallenge } : {}),
+          },
           { status: 401 }
         );
       }

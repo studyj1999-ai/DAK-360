@@ -87,11 +87,11 @@ type ChatOptions struct {
 func (s *AIService) callZAI(messages []ChatMessage, opts *ChatOptions) string {
         baseURL := s.cfg.ZAIBaseURL
         if baseURL == "" {
-                baseURL = "https://api.z.ai/api/paas/v1"
+                baseURL = "https://api.z.ai/api/paas/v4"
         }
         model := s.cfg.ZAIModel
         if model == "" {
-                model = "glm-4.5"
+                model = "glm-4.6"
         }
 
         reqBody := map[string]interface{}{
@@ -218,7 +218,7 @@ func (s *AIService) LiveWebSearch(query string, maxResults int) []WebSearchResul
 
         baseURL := s.cfg.ZAIBaseURL
         if baseURL == "" {
-                baseURL = "https://api.z.ai/api/paas/v1"
+                baseURL = "https://api.z.ai/api/paas/v4"
         }
 
         reqBody := map[string]interface{}{
