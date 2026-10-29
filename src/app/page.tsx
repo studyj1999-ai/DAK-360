@@ -439,7 +439,7 @@ export default function Home() {
               {activeSection === "barcode" && <BarcodeFinderPage />}
               {activeSection === "notifications" && <OfficialNotificationsPage />}
               {activeSection === "developer" && <DeveloperConsole onClose={() => navigateTo("settings")} />}
-              {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} />}
+              {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} onClose={() => navigateTo("dashboard")} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} onBack={() => navigateTo("dashboard")} />}
               {activeSection === "calculators" && <CalculatorsHub onNavigate={(s) => navigateTo(s as SectionId)} />}
               {activeSection === "calendar" && <PostalCalendar onBack={() => navigateTo("dashboard")} />}
