@@ -18,7 +18,7 @@ import {
  *   OPENROUTER_API_KEY (https://openrouter.ai/keys) — no credit card.
  *
  * GET /api/ai-status?ping=true
- *   Runs a live 1-token test against EVERY configured provider:
+ *   Runs a live micro-test against EVERY configured provider:
  *   GLM (Z.ai), Gemini, Groq and OpenRouter. ping.ok is true when ANY
  *   one answers, and each provider shows its own attempts / error, so a
  *   failure shows the exact upstream reason (expired key / zero balance /
@@ -118,7 +118,7 @@ export async function GET(req: NextRequest) {
   // ── GLM (Z.ai) ──
   if (zai.configured) {
     const start = Date.now();
-    const reply = await callZaiDirect(PING_MESSAGES, { max_tokens: 8, temperature: 0, force: true });
+    const reply = await callZaiDirect(PING_MESSAGES, { max_tokens: 64, temperature: 0, force: true });
     const diag = getLastZaiDiagnostic();
 
     const attempts = (diag?.tried || []).map((t) => ({
@@ -156,7 +156,7 @@ export async function GET(req: NextRequest) {
   for (const fp of freeProviders) {
     if (!fp.configured) continue;
     const start = Date.now();
-    const reply = await callFreeProvider(fp.id, PING_MESSAGES, { max_tokens: 8, temperature: 0, force: true });
+    const reply = await callFreeProvider(fp.id, PING_MESSAGES, { max_tokens: 64, temperature: 0, force: true });
     const diag = getLastFreeProviderDiagnostic(fp.id);
     const err = diag?.tried?.[0]?.error || null;
     const hitQuota = (diag?.tried || []).some((t) =>
@@ -187,7 +187,7 @@ export async function GET(req: NextRequest) {
   // ── OpenRouter ──
   if (openrouterConfigured) {
     const start = Date.now();
-    const reply = await callOpenRouter(PING_MESSAGES, { max_tokens: 8, temperature: 0 });
+    const reply = await callOpenRouter(PING_MESSAGES, { max_tokens: 64, temperature: 0 });
     pings.openrouter = {
       attempted: true,
       ok: Boolean(reply),
