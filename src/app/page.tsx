@@ -366,13 +366,15 @@ export default function Home() {
 
       {/* MAIN CONTENT AREA */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        {/* Top bar — minimal, clean */}
-        <header className="h-12 border-b border-border bg-card/80 backdrop-blur flex items-center justify-between px-4 flex-shrink-0">
+        {/* Top bar — same navy world as the sidebar, gold + tricolor inheritance */}
+        <header className="relative h-12 border-b border-[#16337A]/70 bg-[linear-gradient(90deg,#0A1F44_0%,#0D2450_55%,#0B2A5B_100%)] flex items-center justify-between px-4 flex-shrink-0 shadow-sm shadow-[#0A1F44]/30">
+          {/* Static tricolor hairline — India Post identity, no animation */}
+          <div aria-hidden className="absolute bottom-0 left-0 right-0 h-[2px]" style={{ background: "linear-gradient(90deg, #FF9933 0%, #FF9933 30%, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.9) 65%, #138808 65%, #138808 100%)", opacity: 0.8 }} />
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8" onClick={() => setMobileNavOpen(true)}>
+            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
-            <span className="text-sm font-semibold">{currentTitle}</span>
+            <span className="text-sm font-bold tracking-tight text-white">{currentTitle}</span>
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -380,14 +382,14 @@ export default function Home() {
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 text-xs text-muted-foreground"
+              className="h-8 text-xs text-slate-300 hover:bg-white/10 hover:text-white"
               onClick={() => setSearchOpen(true)}
               title="Search everything — chapters, PYQs, products, FAQs (Ctrl+K)"
               aria-label="Search everything (Ctrl+K)"
             >
               <Search className="h-3.5 w-3.5 mr-1" />
               <span className="hidden sm:inline">Search</span>
-              <Badge variant="outline" className="ml-1 text-[8px] py-0 hidden sm:inline-flex">⌘K</Badge>
+              <Badge variant="outline" className="ml-1 hidden py-0 text-[8px] border-white/30 bg-white/5 text-slate-200 sm:inline-flex">⌘K</Badge>
             </Button>
             {/* Notifications bell — official India Post orders & notices only.
                 Read/dismiss state is persisted, so the badge is an honest unread count. */}
@@ -395,7 +397,7 @@ export default function Home() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="relative h-8 w-8 z-30"
+                className="relative h-8 w-8 z-30 text-slate-200 hover:bg-white/10 hover:text-white"
                 onClick={() => setNotifOpen((v) => !v)}
                 title="Notifications — official India Post orders & notices"
                 aria-label={`Notifications — ${unreadNotifications.length} unread`}
@@ -412,7 +414,7 @@ export default function Home() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora">
+        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora bg-[linear-gradient(180deg,#EDF3FE_0%,#F5F8FF_55%,#FCFDFF_100%)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSection}
