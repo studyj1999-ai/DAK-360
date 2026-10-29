@@ -24,6 +24,7 @@ import {
   Compass,
   GraduationCap,
   Lightbulb,
+  ListChecks,
   ListOrdered,
   MapPin,
   NotebookPen,
@@ -193,6 +194,21 @@ export default function AcademyChapterReader({
           </div>
           <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-4xl">{chapter.syllabusTopic}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">{chapter.subject} · arranged as a complete lesson with rules, exam focus and practice.</p>
+          {/* Infographic syllabus position — exactly where this chapter sits
+              in the official exam syllabus: track → paper → manual → topic. */}
+          <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em]">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">
+              <GraduationCap className="h-3 w-3" /> {examTrack.shortLabel}
+            </span>
+            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
+            <span className="inline-flex items-center rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">{paperTag}</span>
+            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
+            <span className="inline-flex items-center rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">{book.shortTitle}</span>
+            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
+            <span className="inline-flex items-center gap-1 rounded-lg border border-white/40 bg-white/25 px-2 py-1 text-white backdrop-blur-sm">
+              <ListChecks className="h-3 w-3" /> Syllabus topic
+            </span>
+          </div>
           <div className="mt-5 flex flex-wrap gap-2 text-[11px] font-bold">
             <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/15 px-2.5 py-1.5 backdrop-blur-sm">
               <Clock3 className="h-3.5 w-3.5" /> {minutes} min read

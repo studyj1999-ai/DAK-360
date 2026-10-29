@@ -38,7 +38,7 @@ describe("Why DAK-360 — the honest difference infographic", () => {
 
   it("shows only verified real numbers — counts traced to the app's data files", () => {
     expect(source).toContain("chapters: 34");
-    expect(source).toContain("pyqs: 250");
+    expect(source).toContain("pyqs: 245");
     expect(source).toContain("schemes: 9");
     expect(source).toContain("calculators: 11");
     expect(source).toContain("workspaces: 6");

@@ -38,14 +38,14 @@ const INDIA_GREEN = "#138808";
 const GOLD = "#F5C542";
 
 /* Real counts, verified from the app's own data files:
- *   academyChapters.ts → 34 chapters, 106 embedded PYQs
+ *   academyChapters.ts → 34 chapters, 101 embedded PYQs
  *   examKnowledgeBank.ts → 95 PYQs + 34 study notes
  *   examTutorData.ts → 49 PYQs + 12 study topics
  *   currentSchemeRates.ts → 9 savings schemes, Q2 FY 2026-27
  *   bookingRates.ts → 8 article services + eMO + volumetric */
 const REAL_NUMBERS = {
   chapters: 34,
-  pyqs: 250, // 106 + 95 + 49 across the three banks
+  pyqs: 245, // 101 + 95 + 49 across the three banks
   schemes: 9,
   studyNotes: 34,
   calculators: 11,

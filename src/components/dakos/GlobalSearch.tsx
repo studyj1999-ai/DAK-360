@@ -127,7 +127,9 @@ export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyD
             title: r.text.slice(0, 80) + "...",
             description: r.text.slice(80, 200) + "...",
             source: `Knowledge · ${r.category}/${r.filename}`,
-            action: () => { onNavigate("business"); onClose(); },
+            // Knowledge-layer hits are study material — they open the
+            // Academy (not Business, which has no knowledge surface).
+            action: () => { onNavigate("academy"); onClose(); },
           });
         });
       }

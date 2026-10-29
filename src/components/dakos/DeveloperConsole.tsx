@@ -18,8 +18,10 @@ import {
   Loader2,
   Trash2,
   Search,
+  Zap,
   Eye,
   EyeOff,
+  Copy,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -31,9 +33,12 @@ import BackBar from "./BackBar";
 type DevTab =
   | "knowledge"
   | "vector"
+  | "search"
   | "providers"
+  | "ping"
   | "api"
   | "diagnostics"
+  | "security"
   | "feature"
   | "ai-discussion"
   | "reindex";
@@ -75,6 +80,27 @@ export default function DeveloperConsole({ onClose }: Props) {
   const [resendCooldown, setResendCooldown] = useState(0);
 
   const authed = !!authToken;
+
+  // Validate a restored session token against the server on mount — a
+  // stale (expired) sessionStorage token is logged out instead of being
+  // trusted until the first 401.
+  useEffect(() => {
+    const token = sessionStorage.getItem("dakos-admin-token");
+    if (!token) return;
+    let mounted = true;
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/verify", { headers: adminHeaders(token) });
+        if (mounted && !res.ok) {
+          sessionStorage.removeItem("dakos-admin-token");
+          setAuthToken(null);
+        }
+      } catch {
+        // Network hiccup — keep the session; the next API call decides.
+      }
+    })();
+    return () => { mounted = false; };
+  }, []);
 
   // Start cooldown timer for OTP resend
   useEffect(() => {
@@ -393,9 +419,12 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
   const TABS: Array<{ id: DevTab; label: string; icon: any }> = [
     { id: "knowledge", label: "Knowledge Upload", icon: Upload },
     { id: "vector", label: "Vector DB Status", icon: Database },
+    { id: "search", label: "Search Tester", icon: Search },
     { id: "providers", label: "Provider Health", icon: Activity },
+    { id: "ping", label: "Live AI Ping", icon: Zap },
     { id: "api", label: "API Configuration", icon: SettingsIcon },
     { id: "diagnostics", label: "System Diagnostics", icon: Wrench },
+    { id: "security", label: "Session & Security", icon: Shield },
     { id: "feature", label: "Feature Builder", icon: Sparkles },
     { id: "ai-discussion", label: "AI Discussion", icon: Bot },
     { id: "reindex", label: "Knowledge Reindexing", icon: Database },
@@ -465,9 +494,12 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
         >
           {tab === "knowledge" && <KnowledgeUploadPanel />}
           {tab === "vector" && <VectorDBPanel />}
+          {tab === "search" && <KnowledgeSearchPanel />}
           {tab === "providers" && <ProviderHealthPanel />}
+          {tab === "ping" && <LivePingPanel />}
           {tab === "api" && <APIConfigPanel />}
           {tab === "diagnostics" && <DiagnosticsPanel />}
+          {tab === "security" && <SessionSecurityPanel />}
           {tab === "feature" && <FeatureBuilderPanel />}
           {tab === "ai-discussion" && <AIDiscussionPanel />}
           {tab === "reindex" && <ReindexPanel />}
@@ -493,7 +525,7 @@ function KnowledgeUploadPanel() {
 
   const categories = [
     "postal-guides", "manuals", "circulars", "rules", "examinations",
-    "operations", "business", "finder-tools", "analytics", "knowledge-graph",
+    "operations", "business", "citizen-services", "analytics", "knowledge-graph",
   ];
 
   const loadDocs = useCallback(async () => {
@@ -585,6 +617,25 @@ function KnowledgeUploadPanel() {
     }
   };
 
+  const deleteDoc = async (docId: string, filename: string) => {
+    if (!window.confirm(`Remove "${filename}" from the knowledge index?`)) return;
+    setLoading(true);
+    try {
+      const res = await fetch("/api/knowledge/ingest", {
+        method: "POST",
+        headers: adminHeaders(adminToken, true),
+        body: JSON.stringify({ action: "delete", docId }),
+      });
+      const data = await res.json();
+      setStatus(data.status === "success" ? `Removed ${filename} from the index.` : `Error: ${data.error}`);
+      if (data.status === "success") loadDocs();
+    } catch (err: unknown) {
+      setStatus(`Error: ${err instanceof Error ? err.message : "delete failed"}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-3">
       <Card className="p-4">
@@ -662,9 +713,22 @@ function KnowledgeUploadPanel() {
                       {doc.category} · {doc.chunkCount} chunks · {(doc.size / 1024).toFixed(1)} KB
                     </div>
                   </div>
-                  <Badge variant="outline" className="text-[9px] py-0 flex-shrink-0">
-                    {new Date(doc.uploadedAt).toLocaleDateString()}
-                  </Badge>
+                  <div className="flex items-center gap-1.5 flex-shrink-0">
+                    <Badge variant="outline" className="text-[9px] py-0">
+                      {new Date(doc.uploadedAt).toLocaleDateString()}
+                    </Badge>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-6 w-6 p-0 text-muted-foreground hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20"
+                      onClick={() => deleteDoc(doc.id, doc.filename)}
+                      disabled={loading}
+                      title="Remove from knowledge index"
+                      aria-label={`Delete ${doc.filename}`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -761,6 +825,361 @@ function VectorDBPanel() {
         Last updated: {new Date(stats.lastUpdated).toLocaleString()}
       </div>
     </Card>
+  );
+}
+
+// ============================================================================
+// PANEL: Knowledge Search Tester
+// ============================================================================
+
+function KnowledgeSearchPanel() {
+  const [query, setQuery] = useState("");
+  const [maxResults, setMaxResults] = useState(3);
+  const [results, setResults] = useState<any[] | null>(null);
+  const [meta, setMeta] = useState<string>("");
+  const [loading, setLoading] = useState(false);
+
+  const runSearch = async () => {
+    if (!query.trim()) return;
+    setLoading(true);
+    setResults(null);
+    try {
+      const res = await fetch("/api/knowledge/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: query.trim(), maxResults }),
+      });
+      const data = await res.json();
+      const list: any[] = Array.isArray(data?.results) ? data.results : [];
+      setResults(list);
+      setMeta(
+        list.length > 0
+          ? `${list.length} result(s) · source: ${data.source || "knowledge layer"} · ${(data.tookMs ?? 0)}ms`
+          : data?.note || "No matches — the knowledge layer may be empty (upload docs in Knowledge Upload)."
+      );
+    } catch (err: unknown) {
+      setMeta(`Error: ${err instanceof Error ? err.message : "search failed"}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Card className="p-4">
+      <div className="flex items-center gap-2 mb-3">
+        <Search className="h-4 w-4 text-primary" />
+        <h3 className="font-bold text-sm">Knowledge Search Tester</h3>
+      </div>
+      <p className="text-xs text-muted-foreground mb-3">
+        Test exactly what DAK AI retrieves from the knowledge layer for a question — the same
+        search the chat uses under the hood. Verify uploads are findable before relying on them.
+      </p>
+      <div className="space-y-3">
+        <div className="flex gap-2">
+          <Input
+            placeholder="e.g. business hours of post offices"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && !loading && runSearch()}
+            className="flex-1"
+            disabled={loading}
+          />
+          <select
+            value={maxResults}
+            onChange={(e) => setMaxResults(Number(e.target.value))}
+            className="px-2 rounded-md border border-border bg-background text-xs"
+            aria-label="Max results"
+          >
+            {[1, 3, 5, 10].map((n) => (
+              <option key={n} value={n}>top {n}</option>
+            ))}
+          </select>
+          <Button onClick={runSearch} disabled={loading || !query.trim()}>
+            {loading ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Searching...</> : <><Search className="h-4 w-4 mr-1.5" /> Search</>}
+          </Button>
+        </div>
+        {meta && <div className="text-[10px] text-muted-foreground">{meta}</div>}
+        {results && results.length > 0 && (
+          <div className="space-y-1.5 max-h-72 overflow-y-auto dak-scroll">
+            {results.map((r, i) => (
+              <div key={i} className="p-2 rounded-md border border-border text-xs">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-semibold truncate">{r.title || r.filename || `Result ${i + 1}`}</span>
+                  {typeof r.score === "number" && (
+                    <Badge variant="outline" className="text-[9px] py-0 flex-shrink-0">
+                      score {(r.score * 100).toFixed(0)}%
+                    </Badge>
+                  )}
+                </div>
+                <p className="text-[10px] text-muted-foreground leading-relaxed line-clamp-4">{r.content || r.text || ""}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+// ============================================================================
+// PANEL: Live AI Ping
+// ============================================================================
+
+function LivePingPanel() {
+  const [ping, setPing] = useState<any>(null);
+  const [providers, setProviders] = useState<any[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [note, setNote] = useState("");
+
+  const runPing = async () => {
+    setLoading(true);
+    setNote("");
+    try {
+      const res = await fetch("/api/ai-status?ping=true");
+      const data = await res.json();
+      setPing(data.ping || null);
+      setProviders(Array.isArray(data.providers) ? data.providers : []);
+      if (data.ping && !data.ping.attempted) setNote(data.ping.reason || "Throttled — wait and retry.");
+    } catch (err: unknown) {
+      setNote(`Error: ${err instanceof Error ? err.message : "ping failed"}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const pings = ping?.pings ? Object.entries<any>(ping.pings) : [];
+
+  return (
+    <Card className="p-4">
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2">
+          <Zap className="h-4 w-4 text-primary" />
+          <h3 className="font-bold text-sm">Live AI Ping</h3>
+        </div>
+        <Button size="sm" onClick={runPing} disabled={loading}>
+          {loading ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" /> Pinging...</> : <><Zap className="h-3 w-3 mr-1" /> Run live test</>}
+        </Button>
+      </div>
+      <p className="text-xs text-muted-foreground mb-3">
+        Sends one tiny request to every configured AI provider and shows who actually answers,
+        with latency and the exact upstream error for anyone who fails. Throttled server-side to
+        one run per 30 seconds.
+      </p>
+
+      {/* Configured provider keys + previews */}
+      <div className="space-y-1.5 mb-3">
+        {providers.map((p) => (
+          <div key={p.id} className="flex items-center justify-between gap-2 p-2 rounded-md border border-border text-xs">
+            <div className="min-w-0">
+              <span className="font-semibold">{p.name}</span>
+              <span className="text-[10px] text-muted-foreground"> · {p.model}</span>
+            </div>
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              {p.keyPreview && <code className="text-[9px] text-muted-foreground">{p.keyPreview}</code>}
+              <Badge variant="outline" className={`text-[9px] py-0 ${p.configured ? "border-green-400 text-green-600" : "border-slate-400 text-slate-500"}`}>
+                {p.configured ? "key set" : "no key"}
+              </Badge>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {ping && ping.attempted && (
+        <div className="space-y-2">
+          <div className={`p-2 rounded-md text-xs border ${ping.ok ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900 text-green-700 dark:text-green-300" : "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300"}`}>
+            <strong>{ping.ok ? "Live engines: " : "No engine answered. "}</strong>
+            {ping.ok ? (ping.liveEngines || []).join(", ") : ""} — {ping.reason}
+          </div>
+          {pings.map(([id, p]) => (
+            <div key={id} className="p-2 rounded-md border border-border">
+              <div className="flex items-center justify-between gap-2 mb-0.5">
+                <span className="font-semibold text-xs">{id}</span>
+                <div className="flex items-center gap-1.5">
+                  {typeof p.latencyMs === "number" && <Badge variant="outline" className="text-[9px] py-0">{p.latencyMs}ms</Badge>}
+                  <Badge variant="outline" className={`text-[9px] py-0 ${p.ok ? "border-green-400 text-green-600" : "border-red-400 text-red-600"}`}>
+                    {p.ok ? <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> : <AlertCircle className="h-2.5 w-2.5 mr-0.5" />} {p.ok ? "alive" : "failed"}
+                  </Badge>
+                </div>
+              </div>
+              <div className="text-[10px] text-muted-foreground">{p.reason}</div>
+              {p.sample && <div className="mt-1 text-[10px] font-mono text-muted-foreground">reply: “{p.sample}”</div>}
+            </div>
+          ))}
+        </div>
+      )}
+      {note && <div className="mt-2 p-2 rounded-md text-xs border bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-300">{note}</div>}
+    </Card>
+  );
+}
+
+// ============================================================================
+// PANEL: Session & Security
+// ============================================================================
+
+// Status row used by the Session & Security panel (module level — never
+// re-created during render).
+function SecurityRow({ label, ok, okText, badText }: { label: string; ok: boolean; okText: string; badText: string }) {
+  return (
+    <div className="flex items-center justify-between gap-2 p-2 rounded-md border border-border text-xs">
+      <span className="font-semibold">{label}</span>
+      <Badge variant="outline" className={`text-[9px] py-0 ${ok ? "border-green-400 text-green-600" : "border-amber-400 text-amber-600"}`}>
+        {ok ? <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> : <AlertCircle className="h-2.5 w-2.5 mr-0.5" />} {ok ? okText : badText}
+      </Badge>
+    </div>
+  );
+}
+
+function SessionSecurityPanel() {
+  const adminToken = useContext(AdminTokenContext);
+  const [diag, setDiag] = useState<any>(null);
+  const [session, setSession] = useState<{ role: string; minutes: number } | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [verifyRes, diagRes] = await Promise.all([
+        fetch("/api/admin/verify", { headers: adminHeaders(adminToken) }),
+        fetch("/api/admin/diagnostics", { headers: adminHeaders(adminToken) }),
+      ]);
+      const verifyData = await verifyRes.json().catch(() => null);
+      if (verifyRes.ok && verifyData?.status === "success") {
+        setSession({ role: verifyData.role, minutes: verifyData.expiresMinutes });
+      }
+      const diagData = await diagRes.json().catch(() => null);
+      if (diagRes.ok && diagData?.status === "success") setDiag(diagData);
+    } catch {
+      // surfaced by the empty state below
+    }
+    setLoading(false);
+  }, [adminToken]);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const [verifyRes, diagRes] = await Promise.all([
+          fetch("/api/admin/verify", { headers: adminHeaders(adminToken) }),
+          fetch("/api/admin/diagnostics", { headers: adminHeaders(adminToken) }),
+        ]);
+        const verifyData = await verifyRes.json().catch(() => null);
+        if (mounted && verifyRes.ok && verifyData?.status === "success") {
+          setSession({ role: verifyData.role, minutes: verifyData.expiresMinutes });
+        }
+        const diagData = await diagRes.json().catch(() => null);
+        if (mounted && diagRes.ok && diagData?.status === "success") setDiag(diagData);
+      } catch {}
+      if (mounted) setLoading(false);
+    })();
+    return () => { mounted = false; };
+  }, [adminToken]);
+
+  if (loading) return <div className="p-6 text-center text-xs text-muted-foreground">Loading session & security status...</div>;
+
+  const sec = diag?.security;
+  const runtime = diag?.runtime;
+
+  return (
+    <div className="space-y-3">
+      <Card className="p-4">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <Shield className="h-4 w-4 text-primary" />
+            <h3 className="font-bold text-sm">Session & Security</h3>
+          </div>
+          <Button size="sm" variant="ghost" onClick={load}>
+            <RefreshCw className="h-3 w-3 mr-1" /> Refresh
+          </Button>
+        </div>
+        <div className="grid grid-cols-3 gap-2 mb-3">
+          <div className="p-2 rounded-md bg-muted/30 text-center">
+            <div className="text-lg font-bold">{session?.role || "—"}</div>
+            <div className="text-[9px] uppercase text-muted-foreground">Role</div>
+          </div>
+          <div className="p-2 rounded-md bg-muted/30 text-center">
+            <div className="text-lg font-bold">{session ? `${session.minutes}m` : "—"}</div>
+            <div className="text-[9px] uppercase text-muted-foreground">Session left</div>
+          </div>
+          <div className="p-2 rounded-md bg-muted/30 text-center">
+            <div className="text-lg font-bold">{sec ? `${sec.otpExpiryMinutes}m / ${sec.otpMaxAttempts}` : "—"}</div>
+            <div className="text-[9px] uppercase text-muted-foreground">OTP life / tries</div>
+          </div>
+        </div>
+        <div className="space-y-1.5">
+          <SecurityRow label="Auth vault (salt + password)" ok={!!sec?.vaultArmed} okText="armed" badText="not configured" />
+          <SecurityRow
+            label={`OTP email road → ${sec?.contact?.emailMasked || "no email"}`}
+            ok={!!sec?.emailRoad?.configured}
+            okText="configured"
+            badText={`missing: ${(sec?.emailRoad?.missing || []).join(", ")}`}
+          />
+          <SecurityRow
+            label={`OTP SMS road → ${sec?.contact?.mobileMasked || "no mobile"}`}
+            ok={!!sec?.smsRoad?.configured}
+            okText="configured"
+            badText={`missing: ${(sec?.smsRoad?.missing || []).join(", ")}`}
+          />
+        </div>
+        <p className="mt-2 text-[10px] text-muted-foreground">
+          Secrets never leave the server — this view shows only configured booleans and masked contacts.
+        </p>
+      </Card>
+
+      {/* AI provider configuration + last known diagnostics */}
+      <Card className="p-4">
+        <div className="flex items-center gap-2 mb-3">
+          <Activity className="h-4 w-4 text-primary" />
+          <h3 className="font-bold text-sm">AI Engines (server view)</h3>
+        </div>
+        <div className="space-y-1.5">
+          {(diag?.ai?.providers || []).map((p: any) => (
+            <div key={p.id} className="p-2 rounded-md border border-border text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold">{p.name}</span>
+                <Badge variant="outline" className={`text-[9px] py-0 ${p.configured ? "border-green-400 text-green-600" : "border-slate-400 text-slate-500"}`}>
+                  {p.configured ? "key set" : "no key"}
+                </Badge>
+              </div>
+              <div className="text-[10px] text-muted-foreground mt-0.5">models: {p.model}</div>
+              {p.lastDiagnostic && (
+                <div className={`text-[10px] mt-0.5 ${p.lastDiagnostic.ok ? "text-green-600" : "text-red-600"}`}>
+                  last call: {p.lastDiagnostic.ok ? `ok via ${p.lastDiagnostic.usedModel}` : `failed after ${p.lastDiagnostic.tried} attempt(s)${p.lastDiagnostic.lastError ? ` — ${p.lastDiagnostic.lastError}` : ""}`}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {/* Runtime health */}
+      <Card className="p-4">
+        <div className="flex items-center gap-2 mb-3">
+          <Wrench className="h-4 w-4 text-primary" />
+          <h3 className="font-bold text-sm">Runtime Health (this instance)</h3>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          <div className="p-2 rounded-md bg-muted/30 text-center">
+            <div className="text-sm font-bold">{runtime ? `${Math.floor(runtime.uptimeSeconds / 60)}m ${runtime.uptimeSeconds % 60}s` : "—"}</div>
+            <div className="text-[9px] uppercase text-muted-foreground">Uptime</div>
+          </div>
+          <div className="p-2 rounded-md bg-muted/30 text-center">
+            <div className="text-sm font-bold">{runtime ? `${runtime.memoryRssMb} MB` : "—"}</div>
+            <div className="text-[9px] uppercase text-muted-foreground">Memory (RSS)</div>
+          </div>
+          <div className="p-2 rounded-md bg-muted/30 text-center">
+            <div className="text-sm font-bold">{runtime ? `${runtime.heapUsedMb} MB` : "—"}</div>
+            <div className="text-[9px] uppercase text-muted-foreground">Heap used</div>
+          </div>
+          <div className="p-2 rounded-md bg-muted/30 text-center">
+            <div className="text-sm font-bold">{runtime?.nodeVersion || "—"}</div>
+            <div className="text-[9px] uppercase text-muted-foreground">Node · {runtime?.platform || "—"}</div>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] text-muted-foreground">
+          Serverless instances recycle — uptime resets are normal. Checked {runtime ? new Date(runtime.checkedAt).toLocaleTimeString() : "—"}.
+        </p>
+      </Card>
+    </div>
   );
 }
 
@@ -1090,6 +1509,18 @@ function FeatureBuilderPanel() {
   const [prompt, setPrompt] = useState("");
   const [response, setResponse] = useState("");
   const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const copySpec = async () => {
+    if (!response) return;
+    try {
+      await navigator.clipboard.writeText(response);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // clipboard blocked — selection fallback below stays available
+    }
+  };
 
   const generate = async () => {
     if (!prompt.trim()) return;
@@ -1134,6 +1565,12 @@ function FeatureBuilderPanel() {
         </Button>
         {response && (
           <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Feature specification</span>
+              <Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={copySpec}>
+                {copied ? <><CheckCircle2 className="h-3 w-3 mr-1 text-green-600" /> Copied</> : <><Copy className="h-3 w-3 mr-1" /> Copy spec</>}
+              </Button>
+            </div>
             <pre className="text-xs whitespace-pre-wrap font-sans">{response}</pre>
           </div>
         )}
@@ -1158,11 +1595,18 @@ function AIDiscussionPanel() {
     setInput("");
     setLoading(true);
     try {
+      // Send the recent conversation as history so the discussion keeps
+      // context across turns (same contract as the public DAK AI chat).
+      const history = messages.slice(-8).map((m) => ({
+        role: m.role === "user" ? "user" : "assistant",
+        content: m.content,
+      }));
       const res = await fetch("/api/study-assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: `Developer console discussion: ${userMsg}`,
+          history,
           role: "ADMINISTRATOR",
         }),
       });

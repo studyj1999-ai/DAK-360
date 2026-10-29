@@ -11,7 +11,7 @@
  */
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, ClipboardList, NotebookPen, RotateCcw } from "lucide-react";
+import { ArrowLeft, NotebookPen, RotateCcw } from "lucide-react";
 import BackBar from "./BackBar";
 import type { AcademyChapter } from "@/data/academyChapters";
 import {
