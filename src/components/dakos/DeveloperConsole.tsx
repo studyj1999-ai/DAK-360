@@ -195,20 +195,56 @@ export default function DeveloperConsole({ onClose }: Props) {
             Settings), so the way back stays pinned and one tap away. */}
         {onClose && <BackBar onBack={onClose} label="Settings" />}
 
-        <div className="max-w-md mx-auto mt-6">
+        <div className="max-w-md mx-auto mt-6 space-y-3">
+        {/* ── Restricted-access gate — visible to every visitor; only the
+            account owner passes. It sets the premium tone: a sealed entrance
+            that answers "Access denied" to anything but the real 2FA. ── */}
+        <div className="relative overflow-hidden rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 p-5 text-white shadow-xl">
+          <div className="absolute -right-10 -top-12 h-36 w-36 rounded-full bg-amber-500/10 blur-2xl" aria-hidden />
+          <div className="absolute -left-14 -bottom-16 h-32 w-32 rounded-full bg-red-500/10 blur-2xl" aria-hidden />
+          <div className="relative flex items-start gap-4">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 shadow-lg">
+              <Shield className="h-6 w-6 text-amber-400" aria-hidden />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-base font-black tracking-tight">DEVELOPER CONSOLE</h2>
+                <span className="inline-flex items-center gap-1 rounded-full border border-red-400/40 bg-red-500/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-red-300">
+                  Restricted
+                </span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                Authorized developer access only. Entry is sealed by 2FA — the
+                administrator password plus a one-time code sent to the registered
+                mobile &amp; email. Every attempt is verified server-side.
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {["SHA-256 verified", "2FA · OTP", "Session expires in 1h"].map((t) => (
+                  <span
+                    key={t}
+                    className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[9px] font-semibold text-slate-300"
+                  >
+                    <Lock className="h-2.5 w-2.5 text-amber-400/90" aria-hidden /> {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
         <Card className="p-3">
           <div className="flex items-center gap-3 mb-4">
-            <div className="h-10 w-10 rounded-lg dak-gradient flex items-center justify-center shadow-md">
-              <Lock className="h-5 w-5 text-white" />
+            <div className="h-10 w-10 rounded-lg bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center shadow-md ring-1 ring-slate-600/60">
+              <Lock className="h-5 w-5 text-amber-400" />
             </div>
             <div>
               <h2 className="font-bold text-base">
-                {authStep === "password" ? "Admin Login" : "2FA Verification"}
+                {authStep === "password" ? "Identity Check" : "2FA Verification"}
               </h2>
               <p className="text-[10px] text-muted-foreground">
                 {authStep === "password"
-                  ? "Step 1 of 2: Enter your password"
-                  : "Step 2 of 2: Enter the OTP sent to your mobile & email"}
+                  ? "Step 1 of 2: Enter the administrator password"
+                  : "Step 2 of 2: Enter the one-time code sent to the admin mobile & email"}
               </p>
             </div>
           </div>

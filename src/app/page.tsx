@@ -21,6 +21,7 @@ import {
   CheckCheck,
   ChevronRight,
   ExternalLink,
+  Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -304,8 +305,27 @@ export default function Home() {
           })}
         </nav>
 
-        {/* Settings pinned at bottom of sidebar */}
-        <div className="p-2 border-t border-border">
+        {/* Settings + Developer Access pinned at bottom of sidebar */}
+        <div className="p-2 border-t border-border space-y-1">
+          {/* Developer Access — premium locked gate. Visible to everyone:
+              users see the restricted entrance (it feels developer-only),
+              but entry requires the admin password + OTP 2FA, which only
+              the account owner passes. Wrong password → plain rejection. */}
+          <button
+            onClick={() => navigateTo("developer")}
+            className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-semibold text-left relative overflow-hidden shadow-md transition-all ring-1 ${
+              activeSection === "developer"
+                ? "bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 text-white ring-slate-400/40"
+                : "bg-gradient-to-r from-slate-800/90 to-slate-900/90 text-slate-200 ring-slate-700/60 hover:text-white hover:ring-slate-500/60"
+            }`}
+            title="Developer Console — restricted admin access (password + OTP)"
+          >
+            <Lock className="h-[18px] w-[18px] flex-shrink-0 text-amber-400 transition-transform group-hover:scale-105" />
+            <span className="truncate">Developer</span>
+            <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-600 bg-slate-950/80 px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider text-slate-300 group-hover:text-slate-100">
+              <Lock className="h-2 w-2" aria-hidden /> Locked
+            </span>
+          </button>
           {(() => {
             const settingsItem = visibleNav.find((n) => n.id === "settings");
             if (!settingsItem) return null;
