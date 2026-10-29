@@ -62,6 +62,23 @@ describe("AcademyChapterReader — the complete colorful study lesson page", () 
     expect(readerSource).toContain("onBackToMaterials");
   });
 
+  it("renders the chapter as a colorful infographic lesson", () => {
+    // Animated at-a-glance stat row right under the hero.
+    expect(readerSource).toContain('from "@/components/dakos/infographics/InfographicKit"');
+    expect(readerSource).toContain("StatTile");
+    expect(readerSource).toContain('aria-label="Chapter at a glance"');
+    // Numbered medallions on every rule card.
+    expect(readerSource).toContain("const STEP_TINTS = [");
+    expect(readerSource).toContain("{tint.badge}");
+    // Sticky-note pinboard for memory tricks — pin, tilt and pastel tints.
+    expect(readerSource).toContain("const TRICK_TINTS = [");
+    expect(readerSource).toContain("hover:rotate-0");
+    expect(readerSource).toContain("pt-6");
+    // Numbered exam-focus targets and Q-numbered PYQ chips.
+    expect(readerSource).toContain("from-red-500 to-rose-500");
+    expect(readerSource).toContain("Q{i + 1}");
+  });
+
   it("stays fully local — no backend dependency", () => {
     expect(readerSource).not.toContain("/api/v1");
     expect(readerSource).not.toMatch(/academyApi/);
