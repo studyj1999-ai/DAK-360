@@ -9,7 +9,12 @@
  * 5. Password hash lives in environment variable, not in source code
  */
 
-import { createHash, createHmac, randomBytes } from "crypto";
+import { createHash, createHmac, randomBytes, randomInt } from "crypto";
+
+function getAuthSecret(): string | null {
+  const secret = process.env.DAKOS_AUTH_SALT;
+  return secret && secret.length >= 32 ? secret : null;
+}
 
 // ============================================================================
 // PASSWORD HASHING (SHA-256 with salt)
@@ -21,7 +26,8 @@ import { createHash, createHmac, randomBytes } from "crypto";
  * This is one-way — the original password cannot be recovered from the hash.
  */
 export function hashPassword(password: string): string {
-  const salt = process.env.DAKOS_AUTH_SALT || "dak-os-fixed-salt-2026-change-in-production";
+  const salt = getAuthSecret();
+  if (!salt) throw new Error("Admin authentication is not configured with a strong secret.");
   const hash = createHash("sha256")
     .update(salt + password + salt)
     .digest("hex");
@@ -33,13 +39,17 @@ export function hashPassword(password: string): string {
  * Constant-time comparison to prevent timing attacks.
  */
 export function verifyPassword(password: string, storedHash: string): boolean {
-  const computedHash = hashPassword(password);
-  if (computedHash.length !== storedHash.length) return false;
-  let result = 0;
-  for (let i = 0; i < computedHash.length; i++) {
-    result |= computedHash.charCodeAt(i) ^ storedHash.charCodeAt(i);
+  try {
+    const computedHash = hashPassword(password);
+    if (computedHash.length !== storedHash.length) return false;
+    let result = 0;
+    for (let i = 0; i < computedHash.length; i++) {
+      result |= computedHash.charCodeAt(i) ^ storedHash.charCodeAt(i);
+    }
+    return result === 0;
+  } catch {
+    return false;
   }
-  return result === 0;
 }
 
 // ============================================================================
@@ -59,7 +69,8 @@ interface TokenPayload {
  * Signed with HMAC-SHA256 using a server secret.
  */
 export function generateToken(): string {
-  const secret = process.env.DAKOS_AUTH_SALT || "dak-os-fixed-salt-2026-change-in-production";
+  const secret = getAuthSecret();
+  if (!secret) throw new Error("Admin authentication is not configured with a strong secret.");
   const now = Date.now();
   const payload: TokenPayload = {
     role: "admin",
@@ -78,7 +89,8 @@ export function generateToken(): string {
  */
 export function verifyToken(token: string): TokenPayload | null {
   if (!token || !token.includes(".")) return null;
-  const secret = process.env.DAKOS_AUTH_SALT || "dak-os-fixed-salt-2026-change-in-production";
+  const secret = getAuthSecret();
+  if (!secret) return null;
   const [payloadStr, signature] = token.split(".");
   if (!payloadStr || !signature) return null;
 
@@ -107,6 +119,7 @@ export function verifyToken(token: string): TokenPayload | null {
  * If not set, falls back to hashing DAKOS_ADMIN_PASSWORD at runtime.
  */
 export function getAdminPasswordHash(): string | null {
+  if (!getAuthSecret()) return null;
   // Priority 1: Pre-computed hash (most secure — password never in env at runtime)
   if (process.env.DAKOS_ADMIN_PASSWORD_HASH) {
     return process.env.DAKOS_ADMIN_PASSWORD_HASH;
@@ -115,10 +128,8 @@ export function getAdminPasswordHash(): string | null {
   if (process.env.DAKOS_ADMIN_PASSWORD) {
     return hashPassword(process.env.DAKOS_ADMIN_PASSWORD);
   }
-  // Priority 3: Built-in fallback hash (for when .env is reset by dev script)
-  // This ensures admin login always works even if .env is overwritten
-  // Hash of "dakos-admin-2026" with default salt
-  return "f88a6f66801b8f2370dbe42110ba51b586b06ce4f9e079e74c2be358e2ebc9fc";
+  // Fail closed: no built-in password or signing-key fallback.
+  return null;
 }
 
 // ============================================================================
@@ -140,7 +151,7 @@ const otpStore = new Map<string, OTPRecord>();
  * Returns the OTP code (to be sent via SMS/Email).
  */
 export function generateOTP(): string {
-  const code = Math.floor(100000 + Math.random() * 900000).toString();
+  const code = randomInt(100000, 1000000).toString();
   const expiryMinutes = parseInt(process.env.DAKOS_OTP_EXPIRY_MINUTES || "5");
   const maxAttempts = parseInt(process.env.DAKOS_OTP_MAX_ATTEMPTS || "3");
 
@@ -195,13 +206,16 @@ export function isOTPPending(): boolean {
   return !!record && Date.now() <= record.exp;
 }
 
+export function clearOTP(): void {
+  otpStore.delete("admin-otp");
+}
+
 /**
  * Get admin contact info (masked for display).
  */
 export function getAdminContact(): { mobile: string; email: string; mobileMasked: string; emailMasked: string } {
-  // Fallback to built-in admin contact if env not set
-  const mobile = process.env.DAKOS_ADMIN_MOBILE || "8431812140";
-  const email = process.env.DAKOS_ADMIN_EMAIL || "banjarasj18@gmail.com";
+  const mobile = process.env.DAKOS_ADMIN_MOBILE || "";
+  const email = process.env.DAKOS_ADMIN_EMAIL || "";
 
   // Mask mobile: 8431812140 → 84******40
   const mobileMasked = mobile

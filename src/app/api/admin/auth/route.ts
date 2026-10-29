@@ -4,6 +4,7 @@ import {
   getAdminPasswordHash,
   generateToken,
   generateOTP,
+  clearOTP,
   getAdminContact,
 } from "@/lib/auth";
 import { deliverOTP } from "@/lib/otp-delivery";
@@ -66,6 +67,13 @@ export async function POST(req: NextRequest) {
 
       // Send OTP via REAL Email + SMS
       const delivery = await deliverOTP(otp);
+      if (!delivery.email && !delivery.sms) {
+        clearOTP();
+        return NextResponse.json(
+          { status: "error", error: "OTP delivery is not configured. Contact the administrator." },
+          { status: 503 },
+        );
+      }
 
       // Build response — NEVER include the OTP code itself
       const response: any = {
@@ -89,10 +97,6 @@ export async function POST(req: NextRequest) {
         response.message = "OTP sent to your email. (SMS gateway not configured — check server logs.)";
       } else if (delivery.sms) {
         response.message = "OTP sent to your mobile. (Email gateway not configured — check server logs.)";
-      } else {
-        // Both failed — but OTP is logged to server console
-        response.message = "OTP generated. Check server console or configure EMAIL_APP_PASSWORD and MSG91_AUTH_KEY in .env for real delivery.";
-        response.gatewayWarning = "SMS and Email gateways not configured. Add credentials to .env for real OTP delivery.";
       }
 
       return NextResponse.json(response);

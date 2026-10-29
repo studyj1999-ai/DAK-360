@@ -105,7 +105,7 @@ function loadRole(): UserRole {
   if (typeof window === "undefined") return "ASPIRANT";
   try {
     const saved = localStorage.getItem("dakos-role");
-    if (saved) return saved as UserRole;
+    if (saved && ALL_ROLES.includes(saved as UserRole)) return saved as UserRole;
     return "ASPIRANT";
   } catch {
     return "ASPIRANT";
@@ -393,7 +393,7 @@ export default function Home() {
         <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeSection + role}
+              key={activeSection}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}

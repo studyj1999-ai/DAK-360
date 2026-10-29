@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Shield,
@@ -39,6 +39,14 @@ type DevTab =
   | "feature"
   | "ai-discussion"
   | "reindex";
+
+const AdminTokenContext = createContext("");
+
+function adminHeaders(token: string, json = false): Record<string, string> {
+  return json
+    ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }
+    : { Authorization: `Bearer ${token}` };
+}
 
 interface Props {
   onClose?: () => void;
@@ -323,14 +331,14 @@ export default function DeveloperConsole({ onClose }: Props) {
     );
   }
 
-  return <ConsoleBody onLogout={logout} onClose={onClose} />;
+  return <ConsoleBody authToken={authToken ?? ""} onLogout={logout} onClose={onClose} />;
 }
 
 // ============================================================================
 // CONSOLE BODY — shown after admin login
 // ============================================================================
 
-function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: () => void }) {
+function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLogout: () => void; onClose?: () => void }) {
   const [tab, setTab] = useState<DevTab>("github");
 
   const TABS: Array<{ id: DevTab; label: string; icon: any }> = [
@@ -398,6 +406,7 @@ function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: ()
         })}
       </div>
 
+      <AdminTokenContext.Provider value={authToken}>
       <AnimatePresence mode="wait">
         <motion.div
           key={tab}
@@ -417,6 +426,7 @@ function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: ()
           {tab === "reindex" && <ReindexPanel />}
         </motion.div>
       </AnimatePresence>
+      </AdminTokenContext.Provider>
     </div>
   );
 }
@@ -426,6 +436,7 @@ function ConsoleBody({ onLogout, onClose }: { onLogout: () => void; onClose?: ()
 // ============================================================================
 
 function GitHubSyncPanel() {
+  const adminToken = useContext(AdminTokenContext);
   const [token, setToken] = useState("");
   const [username, setUsername] = useState("studyj1999-ai");
   const [repo, setRepo] = useState("POSTAL-AI");
@@ -442,7 +453,7 @@ function GitHubSyncPanel() {
     try {
       const res = await fetch("/api/github-push", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: adminHeaders(adminToken, true),
         body: JSON.stringify({ token, username, repoName: repo, visibility: "private" }),
       });
       const data = await res.json();
@@ -511,6 +522,7 @@ function GitHubSyncPanel() {
 // ============================================================================
 
 function KnowledgeUploadPanel() {
+  const adminToken = useContext(AdminTokenContext);
   const [category, setCategory] = useState("manuals");
   const [extractedText, setExtractedText] = useState("");
   const [filename, setFilename] = useState("");
@@ -525,24 +537,24 @@ function KnowledgeUploadPanel() {
 
   const loadDocs = useCallback(async () => {
     try {
-      const res = await fetch("/api/knowledge/ingest?action=list");
+      const res = await fetch("/api/knowledge/ingest?action=list", { headers: adminHeaders(adminToken) });
       const data = await res.json();
       if (data.status === "success") setDocs(data.data);
     } catch {}
-  }, []);
+  }, [adminToken]);
 
   // Load docs on mount (async IIFE to avoid setState-in-effect warning)
   useEffect(() => {
     let mounted = true;
     (async () => {
       try {
-        const res = await fetch("/api/knowledge/ingest?action=list");
+        const res = await fetch("/api/knowledge/ingest?action=list", { headers: adminHeaders(adminToken) });
         const data = await res.json();
         if (mounted && data.status === "success") setDocs(data.data);
       } catch {}
     })();
     return () => { mounted = false; };
-  }, []);
+  }, [adminToken]);
 
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -587,7 +599,7 @@ function KnowledgeUploadPanel() {
     try {
       const res = await fetch("/api/knowledge/ingest", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: adminHeaders(adminToken, true),
         body: JSON.stringify({
           action: "upload",
           category,
@@ -707,25 +719,26 @@ function KnowledgeUploadPanel() {
 // ============================================================================
 
 function VectorDBPanel() {
+  const adminToken = useContext(AdminTokenContext);
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/knowledge/ingest?action=status");
+      const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
       const data = await res.json();
       if (data.status === "success") setStats(data.data);
     } catch {}
     setLoading(false);
-  }, []);
+  }, [adminToken]);
 
   // Use async IIFE to avoid setState-in-effect warning
   useEffect(() => {
     let mounted = true;
     (async () => {
       try {
-        const res = await fetch("/api/knowledge/ingest?action=status");
+        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
         const data = await res.json();
         if (mounted && data.status === "success") {
           setStats(data.data);
@@ -736,7 +749,7 @@ function VectorDBPanel() {
       }
     })();
     return () => { mounted = false; };
-  }, []);
+  }, [adminToken]);
 
   if (loading) return <div className="p-6 text-center text-xs text-muted-foreground">Loading vector DB status...</div>;
   if (!stats) return <div className="p-6 text-center text-xs text-muted-foreground">Failed to load</div>;
@@ -795,6 +808,7 @@ function VectorDBPanel() {
 // ============================================================================
 
 function ProviderHealthPanel() {
+  const adminToken = useContext(AdminTokenContext);
   const [providers, setProviders] = useState<{ name: string; status: string; desc: string; latency: string }[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -857,7 +871,7 @@ function ProviderHealthPanel() {
       // Check Knowledge Layer
       try {
         const start = Date.now();
-        const res = await fetch("/api/knowledge/ingest?action=status");
+        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
         const latency = `${Date.now() - start}ms`;
         results.push({ name: "Knowledge Layer (local)", status: res.ok ? "active" : "error", desc: "Vector search", latency });
       } catch {
@@ -902,7 +916,7 @@ function ProviderHealthPanel() {
       }
     })();
     return () => { mounted = false; };
-  }, []);
+  }, [adminToken]);
 
   return (
     <Card className="p-4">
@@ -997,6 +1011,7 @@ function APIConfigPanel() {
 // ============================================================================
 
 function DiagnosticsPanel() {
+  const adminToken = useContext(AdminTokenContext);
   const [checks, setChecks] = useState<{ name: string; status: string; detail: string }[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -1007,7 +1022,7 @@ function DiagnosticsPanel() {
 
       // Check 1: Server responding
       try {
-        const res = await fetch("/api/knowledge/ingest?action=status");
+        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
         results.push({ name: "Server", status: res.ok ? "pass" : "fail", detail: res.ok ? `HTTP ${res.status}` : `HTTP ${res.status}` });
       } catch {
         results.push({ name: "Server", status: "fail", detail: "Not responding" });
@@ -1015,7 +1030,7 @@ function DiagnosticsPanel() {
 
       // Check 2: Knowledge layer
       try {
-        const res = await fetch("/api/knowledge/ingest?action=status");
+        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
         const data = await res.json();
         results.push({ name: "Knowledge Layer", status: "pass", detail: `${data.data?.totalDocuments || 0} docs, ${data.data?.totalChunks || 0} chunks` });
       } catch {
@@ -1081,7 +1096,7 @@ function DiagnosticsPanel() {
       }
     })();
     return () => { mounted = false; };
-  }, []);
+  }, [adminToken]);
 
   return (
     <Card className="p-4">
@@ -1245,6 +1260,7 @@ function AIDiscussionPanel() {
 // ============================================================================
 
 function ReindexPanel() {
+  const adminToken = useContext(AdminTokenContext);
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -1254,7 +1270,7 @@ function ReindexPanel() {
     try {
       const res = await fetch("/api/knowledge/ingest", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: adminHeaders(adminToken, true),
         body: JSON.stringify({ action: "reindex" }),
       });
       const data = await res.json();

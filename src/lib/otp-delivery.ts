@@ -2,14 +2,14 @@
  * DAK 360 — Real OTP Delivery Gateways
  *
  * Sends actual OTP via:
- * 1. Email — via Nodemailer (SMTP) to banjarasj18@gmail.com
- * 2. SMS — via MSG91 API to 8431812140
+ * 1. Email — via Nodemailer (SMTP) to the configured admin email
+ * 2. SMS — via MSG91 API to the configured admin mobile
  *
  * Both require API keys/credentials in .env:
  * - EMAIL_USER + EMAIL_APP_PASSWORD (Gmail app password)
  * - MSG91_AUTH_KEY (free signup at msg91.com)
  *
- * If credentials are missing, OTP is logged to server console only.
+ * Missing delivery configuration is reported to the caller; OTPs and contact details are never logged.
  */
 
 import nodemailer from "nodemailer";
@@ -123,34 +123,26 @@ export async function sendOTPSMS(otp: string, mobile: string): Promise<{ success
  * Returns delivery status for each channel
  */
 export async function deliverOTP(otp: string): Promise<DeliveryResult> {
-  const mobile = process.env.DAKOS_ADMIN_MOBILE || "8431812140";
-  const email = process.env.DAKOS_ADMIN_EMAIL || "banjarasj18@gmail.com";
+  const mobile = process.env.DAKOS_ADMIN_MOBILE || "";
+  const email = process.env.DAKOS_ADMIN_EMAIL || "";
 
   const errors: string[] = [];
 
   // Send email
-  const emailResult = await sendOTPEmail(otp, email);
+  const emailResult = email
+    ? await sendOTPEmail(otp, email)
+    : { success: false, error: "DAKOS_ADMIN_EMAIL is not configured" };
   if (!emailResult.success) {
     errors.push(`Email: ${emailResult.error}`);
   }
 
   // Send SMS
-  const smsResult = await sendOTPSMS(otp, mobile);
+  const smsResult = mobile
+    ? await sendOTPSMS(otp, mobile)
+    : { success: false, error: "DAKOS_ADMIN_MOBILE is not configured" };
   if (!smsResult.success) {
     errors.push(`SMS: ${smsResult.error}`);
   }
-
-  // Log to server console as backup
-  console.log(`\n========== DAK 360 2FA OTP ==========`);
-  console.log(`OTP: ${otp}`);
-  console.log(`Mobile: ${mobile}`);
-  console.log(`Email: ${email}`);
-  console.log(`Email sent: ${emailResult.success}`);
-  console.log(`SMS sent: ${smsResult.success}`);
-  if (errors.length > 0) {
-    console.log(`Errors: ${errors.join(", ")}`);
-  }
-  console.log(`===================================\n`);
 
   return {
     email: emailResult.success,

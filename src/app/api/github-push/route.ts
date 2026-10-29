@@ -1,212 +1,124 @@
 import { NextRequest, NextResponse } from "next/server";
-import { execSync } from "child_process";
-import fs from "fs";
-import path from "path";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { verifyToken } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
 
-/**
- * POST /api/github-push
- * Pushes the entire project to GitHub using the user's personal access token.
- * Token is used once and immediately discarded — never stored.
- *
- * Request body:
- * { token: "ghp_xxx", username: "xxx", repoName: "dak-os", visibility: "private" | "public" }
- */
+function run(command: string, args: string[], cwd: string, env?: Record<string, string | undefined>): string {
+  return execFileSync(command, args, {
+    cwd,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, ...env },
+    timeout: 120_000,
+  });
+}
+
 export async function POST(req: NextRequest) {
+  const authHeader = req.headers.get("authorization");
+  const adminToken = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : "";
+  if (!verifyToken(adminToken)) {
+    return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+  }
+
   try {
-    const { token, username, repoName, visibility } = await req.json();
+    const body = await req.json();
+    const token = body?.token;
+    const username = body?.username;
+    const repoName = body?.repoName;
+    const visibility = body?.visibility;
 
-    if (!token || !username || !repoName) {
-      return NextResponse.json({
-        success: false,
-        message: "Missing required fields: token, username, repoName",
-      }, { status: 400 });
+    if (typeof token !== "string" || !/^[A-Za-z0-9_]{20,255}$/.test(token)) {
+      return NextResponse.json({ success: false, message: "Invalid GitHub token format." }, { status: 400 });
+    }
+    if (typeof username !== "string" || !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(username)) {
+      return NextResponse.json({ success: false, message: "Invalid GitHub username." }, { status: 400 });
+    }
+    if (typeof repoName !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/.test(repoName) || repoName === "." || repoName === "..") {
+      return NextResponse.json({ success: false, message: "Invalid repository name." }, { status: 400 });
+    }
+    if (visibility !== "private" && visibility !== "public") {
+      return NextResponse.json({ success: false, message: "Visibility must be private or public." }, { status: 400 });
     }
 
-    const projectDir = "/home/z/my-project";
-    const repoUrl = `https://${username}:${token}@github.com/${username}/${repoName}.git`;
-    const publicRepoUrl = `https://github.com/${username}/${repoName}`;
-
-    // Step 1: Configure git
-    try {
-      execSync(`git config user.name "${username}"`, { cwd: projectDir });
-      execSync(`git config user.email "${username}@users.noreply.github.com"`, { cwd: projectDir });
-    } catch (e) {
-      // ignore
-    }
-
-    // Step 2: Ensure .gitignore is correct
-    const gitignoreContent = `# Dependencies
-node_modules/
-.pnp
-.pnp.js
-
-# Next.js
-.next/
-out/
-build/
-
-# Production
-dist/
-
-# Environment
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Database
-*.db
-*.db-journal
-db/
-
-# Logs
-*.log
-dev.log
-server.log
-
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# System files
-.DS_Store
-Thumbs.db
-
-# Sandbox/specific
-.zscripts/
-upload/
-scripts/*.json
-scripts/*.png
-tool-results/
-`;
-
-    fs.writeFileSync(path.join(projectDir, ".gitignore"), gitignoreContent);
-
-    // Step 3: Add all files
-    try {
-      execSync("git add -A", { cwd: projectDir, timeout: 30000 });
-    } catch (e) {
-      // some files might be locked, continue
-    }
-
-    // Step 4: Commit
-    try {
-      execSync(
-        `git commit -m "DAK 360 v1.0 — Postal Knowledge, Services & Learning by Shankar Jadhav" --allow-empty`,
-        { cwd: projectDir, timeout: 30000 }
+    const projectDir = process.env.DAK360_REPO_PATH || process.cwd();
+    if (!existsSync(path.join(projectDir, ".git"))) {
+      return NextResponse.json(
+        { success: false, message: "GitHub sync requires a trusted checkout with a .git directory; it is unavailable in this deployment." },
+        { status: 503 },
       );
-    } catch (e) {
-      // maybe nothing to commit, continue
     }
 
-    // Step 5: Create repo on GitHub using gh CLI
-    const visibilityFlag = visibility === "public" ? "--public" : "--private";
-    try {
-      // First authenticate
-      execSync(`echo "${token}" | gh auth login --with-token`, { timeout: 15000 });
+    const repoSlug = `${username}/${repoName}`;
+    const repoUrl = `https://github.com/${repoSlug}.git`;
+    const ghEnv = { GH_TOKEN: token };
+    const askpassDir = mkdtempSync(path.join(os.tmpdir(), "dak360-git-"));
+    const askpassPath = path.join(askpassDir, "askpass.sh");
+    let originalOrigin: string | null = null;
 
-      // Create repo
-      execSync(
-        `gh repo create ${repoName} ${visibilityFlag} --description "DAK 360 — Postal Knowledge, Services & Learning. Postal Knowledge, Services & Learning."`,
-        { timeout: 30000 }
-      );
-    } catch (e: any) {
-      // Repo might already exist — that's ok, continue to push
-      const errStr = e.stderr?.toString() || e.message || "";
-      if (!errStr.includes("already exists") && !errStr.includes("exists")) {
-        // If it's a different error (like invalid token), return error
-        if (errStr.includes("Bad credentials") || errStr.includes("authentication")) {
-          return NextResponse.json({
-            success: false,
-            message: "Invalid token. Please check your Personal Access Token and try again.",
-          }, { status: 401 });
-        }
-        // For other errors, try pushing anyway
-      }
-    }
+    writeFileSync(
+      askpassPath,
+      '#!/bin/sh\ncase "$1" in\n  *Username*) printf "%s\\n" "x-access-token" ;;\n  *Password*) printf "%s" "$DAK_GITHUB_TOKEN" ;;\n  *) exit 1 ;;\nesac\n',
+      { mode: 0o700 },
+    );
 
-    // Step 6: Set remote and push
-    try {
-      // Remove existing remote if any
-      execSync("git remote remove origin 2>/dev/null || true", { cwd: projectDir });
-    } catch {
-      // ignore
-    }
+    const gitEnv = {
+      GIT_ASKPASS: askpassPath,
+      GIT_TERMINAL_PROMPT: "0",
+      DAK_GITHUB_TOKEN: token,
+    };
 
     try {
-      execSync(`git remote add origin ${repoUrl}`, { cwd: projectDir });
-    } catch {
-      // ignore
-    }
-
-    // Push
-    try {
-      execSync("git branch -M main", { cwd: projectDir });
-      execSync("git push -u origin main --force", { cwd: projectDir, timeout: 120000 });
-    } catch (e: any) {
-      const errStr = e.stderr?.toString() || e.message || "";
-
-      // Clean up token from remote URL
       try {
-        execSync("git remote remove origin", { cwd: projectDir });
-      } catch {}
-
-      if (errStr.includes("Bad credentials") || errStr.includes("Authentication failed")) {
-        return NextResponse.json({
-          success: false,
-          message: "Authentication failed. Check your token has 'repo' scope and is not expired.",
-        }, { status: 401 });
+        originalOrigin = run("git", ["remote", "get-url", "origin"], projectDir).trim() || null;
+      } catch {
+        originalOrigin = null;
       }
 
-      if (errStr.includes("Could not resolve host") || errStr.includes("Network is unreachable")) {
-        return NextResponse.json({
-          success: false,
-          message: "Network error. The sandbox may not have direct access to GitHub. Try creating the repo manually on GitHub first, then push again.",
-        }, { status: 503 });
+      try {
+        run("gh", ["repo", "view", repoSlug], projectDir, ghEnv);
+      } catch {
+        run(
+          "gh",
+          ["repo", "create", repoSlug, visibility === "public" ? "--public" : "--private", "--description", "DAK 360 — Postal Knowledge, Services & Learning"],
+          projectDir,
+          ghEnv,
+        );
       }
+
+      run("git", ["config", "user.name", username], projectDir);
+      run("git", ["config", "user.email", `${username}@users.noreply.github.com`], projectDir);
+      run("git", ["add", "-A"], projectDir);
+      run("git", ["commit", "-m", "DAK 360 update", "--allow-empty"], projectDir);
+
+      const branch = run("git", ["rev-parse", "--abbrev-ref", "HEAD"], projectDir).trim();
+      if (!branch || branch === "HEAD") {
+        throw new Error("A named Git branch is required.");
+      }
+      if (originalOrigin) run("git", ["remote", "set-url", "origin", repoUrl], projectDir);
+      else run("git", ["remote", "add", "origin", repoUrl], projectDir);
+      run("git", ["push", "-u", "origin", `${branch}:${branch}`], projectDir, gitEnv);
 
       return NextResponse.json({
-        success: false,
-        message: `Push failed: ${errStr.slice(0, 200)}`,
-      }, { status: 500 });
+        success: true,
+        message: `Successfully pushed DAK 360 to ${visibility} repository ${repoSlug}.`,
+        repoUrl: `https://github.com/${repoSlug}`,
+      });
+    } finally {
+      try {
+        if (originalOrigin) run("git", ["remote", "set-url", "origin", originalOrigin], projectDir);
+        else run("git", ["remote", "remove", "origin"], projectDir);
+      } catch {}
+      rmSync(askpassDir, { recursive: true, force: true });
     }
-
-    // Step 7: Clean up — remove token from remote URL, logout
-    try {
-      execSync("git remote remove origin", { cwd: projectDir });
-      execSync("gh auth logout 2>/dev/null || true", { timeout: 5000 });
-    } catch {
-      // ignore
-    }
-
-    // Step 8: Add clean remote (without token)
-    try {
-      execSync(`git remote add origin ${publicRepoUrl}`, { cwd: projectDir });
-    } catch {
-      // ignore
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: `Successfully pushed DAK 360 to GitHub! Repository created as ${visibility} repo: ${username}/${repoName}`,
-      repoUrl: publicRepoUrl,
-    });
-  } catch (error: any) {
-    console.error("[GitHub Push API] Error:", error);
-    return NextResponse.json({
-      success: false,
-      message: `Unexpected error: ${error.message?.slice(0, 200) || "Unknown error"}`,
-    }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { success: false, message: "GitHub sync failed. Verify the token scope, repository permissions, and trusted checkout configuration." },
+      { status: 500 },
+    );
   }
 }

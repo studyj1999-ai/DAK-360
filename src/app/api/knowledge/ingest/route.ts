@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { writeFile, readFile, mkdir, readdir, stat } from "fs/promises";
 import { existsSync } from "fs";
 import path from "path";
+import { verifyToken } from "@/lib/auth";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -60,6 +61,12 @@ async function saveIndex(index: KnowledgeIndex) {
   await writeFile(INDEX_PATH, JSON.stringify(index, null, 2), "utf-8");
 }
 
+function isAdminRequest(req: NextRequest): boolean {
+  const header = req.headers.get("authorization");
+  if (!header?.startsWith("Bearer ")) return false;
+  return verifyToken(header.slice(7)) !== null;
+}
+
 /**
  * POST /api/knowledge/ingest
  *   { action: "upload", category, filename, content, source? }
@@ -71,6 +78,9 @@ async function saveIndex(index: KnowledgeIndex) {
  *   ?action=list
  */
 export async function POST(req: NextRequest) {
+  if (!isAdminRequest(req)) {
+    return NextResponse.json({ status: "error", error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const body = await req.json();
     const { action } = body;
@@ -242,6 +252,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  if (!isAdminRequest(req)) {
+    return NextResponse.json({ status: "error", error: "Unauthorized" }, { status: 401 });
+  }
   const { searchParams } = new URL(req.url);
   const action = searchParams.get("action") || "status";
 

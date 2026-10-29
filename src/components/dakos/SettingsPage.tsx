@@ -107,8 +107,10 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
     queueMicrotask(() => {
       setTheme(readTheme());
       try {
-        const savedRole = localStorage.getItem(ROLE_KEY) as UserRole | null;
-        if (savedRole) setRole(savedRole);
+        const savedRole = localStorage.getItem(ROLE_KEY);
+        if (savedRole && Object.prototype.hasOwnProperty.call(ROLE_META, savedRole)) {
+          setRole(savedRole as UserRole);
+        }
       } catch { /* private mode */ }
       setInstalled(
         window.matchMedia("(display-mode: standalone)").matches ||
