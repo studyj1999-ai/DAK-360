@@ -25,12 +25,14 @@ func TestBusinessHoursUsesCompleteGuideClausesAfterNightPostOfficeMovesToOrganis
 	if !strings.Contains(business.ExtractSourceReference, "Clauses 4–8") {
 		t.Fatal("expected the Business Hours source reference to identify its retained Guide range")
 	}
-	for _, unexpected := range []string{business.ExplanationHinglish, business.LearningObjective, business.KeyDefinitions, business.ExampleText, business.ExamFocus, business.QuickRevision, business.TeachingAidText} {
-		if unexpected != "" {
-			t.Fatal("expected Business Hours to use only complete official Guide text")
-		}
+	// Current policy: the complete-manual materials carry a curated
+	// teaching layer beside the official text. Hinglish stays banned.
+	if business.ExplanationHinglish != "" || business.ExplanationHI != "" {
+		t.Fatal("expected Business Hours to stay English-only with no Hinglish")
 	}
-	if business.ExplanationEN != "" {
-		t.Fatal("expected no assistant explanation in the Business Hours chapter")
+	for _, required := range []string{business.LearningObjective, business.KeyDefinitions, business.ExampleText, business.ExamFocus, business.QuickRevision, business.TeachingAidText} {
+		if required == "" {
+			t.Fatal("expected Business Hours to carry its complete teaching layer")
+		}
 	}
 }

@@ -79,8 +79,10 @@ func TestManualSyllabusRangesRemainCompleteAndOfficialOnly(t *testing.T) {
 		if !ok {
 			t.Fatalf("missing material for %s", test.topicID)
 		}
-		if material.ExplanationEN != "" || material.ExplanationHinglish != "" {
-			t.Fatalf("expected no assistant-authored explanation for %s", test.topicID)
+		// Current policy: complete-manual texts may carry a curated teaching
+		// layer beside the official text; Hinglish stays banned everywhere.
+		if material.ExplanationHinglish != "" {
+			t.Fatalf("expected English-only material for %s", test.topicID)
 		}
 		if len(material.OfficialExtract) < test.minimum {
 			t.Fatalf("expected complete text for %s to be at least %d bytes, got %d", test.topicID, test.minimum, len(material.OfficialExtract))

@@ -21,9 +21,10 @@ COPY . ./
 # Resolve all dependencies
 RUN go mod tidy && go mod download
 
-# Build the binary
+# Build the binary. -p=2 caps parallel package compilation so peak memory
+# stays well inside Render's free-tier builder (512MB).
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
-    go build -v -ldflags="-s -w" -trimpath \
+    go build -v -p=2 -ldflags="-s -w" -trimpath \
     -o /dakos-server \
     ./cmd/server/
 

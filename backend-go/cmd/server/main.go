@@ -19,7 +19,6 @@ import (
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/knowledge"
 	"github.com/studyj1999-ai/dak-os/backend-go/internal/routes"
 
-	"github.com/jmoiron/sqlx"
 	"go.uber.org/zap"
 )
 
@@ -66,43 +65,47 @@ func main() {
 		zap.String("db_host", cfg.DBHost),
 	)
 
-	// ─── Initialize Database (with retry) ────────────────────────────
-	var db *sqlx.DB
-	maxRetries := 5
-	for i := 0; i < maxRetries; i++ {
-		db, err = database.ConnectPostgres(cfg)
-		if err == nil {
-			break
-		}
-		logger.Warn("PostgreSQL connection attempt failed, retrying...",
-			zap.Int("attempt", i+1),
-			zap.Int("max", maxRetries),
-			zap.String("db_host", cfg.DBHost),
-			zap.Error(err),
-		)
-		time.Sleep(5 * time.Second)
-	}
+	// ─── Open PostgreSQL (lazy handle) ────────────────────────────────
+	// The server must boot even when the database is unreachable (paused
+	// Supabase project, dashboard env vars not set yet, transient DNS).
+	// The old code retried 5 times and exited — the container died, the
+	// health check never answered, and Render marked every deploy failed.
+	// Now the server starts immediately, /api/v1/health reports
+	// "degraded", and the background loop below connects + migrates +
+	// seeds as soon as the database comes back.
+	db, err := database.OpenPostgres(cfg)
 	if err != nil {
-		logger.Fatal("Failed to connect to PostgreSQL after retries",
-			zap.String("db_host", cfg.DBHost),
-			zap.String("hint", "Check: 1) DB_HOST is correct 2) DB_PASSWORD is correct 3) Supabase project is active (not paused) 4) IPv4/IPv6 issue — Render free tier doesn't support IPv6"),
-			zap.Error(err),
-		)
+		logger.Fatal("Failed to open PostgreSQL handle", zap.Error(err))
 	}
 	defer db.Close()
-	logger.Info("PostgreSQL connected successfully",
-		zap.String("host", cfg.DBHost),
-		zap.String("database", cfg.DBName),
-	)
 
-	// Run migrations
-	if err := database.RunMigrations(db, logger); err != nil {
-		logger.Fatal("Failed to run migrations", zap.Error(err))
-	}
-	if err := academy.Seed(db); err != nil {
-		logger.Fatal("Failed to seed Academy syllabus", zap.Error(err))
-	}
-	logger.Info("Database migrations completed")
+	go func() {
+		for attempt := 1; ; attempt++ {
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			pingErr := db.PingContext(ctx)
+			cancel()
+			if pingErr == nil {
+				if migErr := database.RunMigrations(db, logger); migErr != nil {
+					logger.Warn("Database migrations failed — retrying in background", zap.Error(migErr))
+				} else if seedErr := academy.Seed(db); seedErr != nil {
+					logger.Warn("Academy seed failed — retrying in background", zap.Error(seedErr))
+				} else {
+					logger.Info("Database ready — migrations and academy seed complete",
+						zap.String("host", cfg.DBHost),
+						zap.String("database", cfg.DBName))
+					return
+				}
+			} else if attempt <= 3 || attempt%20 == 0 {
+				// First attempts, then a heartbeat roughly every five minutes.
+				logger.Warn("PostgreSQL unreachable — serving in degraded mode (knowledge endpoints stay live); retrying in background",
+					zap.Int("attempt", attempt),
+					zap.String("db_host", cfg.DBHost),
+					zap.String("hint", "Check Render dashboard env vars (DB_HOST / DB_USER / DB_PASSWORD / DB_NAME) and that the Supabase project is unpaused"),
+					zap.Error(pingErr))
+			}
+			time.Sleep(15 * time.Second)
+		}
+	}()
 
 	// ─── Initialize Redis (optional, for caching) ────────────────────
 	var redisClient *database.RedisClient

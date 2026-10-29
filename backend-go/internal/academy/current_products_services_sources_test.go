@@ -37,7 +37,7 @@ func TestCurrentProductsAndServicesSourceBatchIsFirstPartyAndSourceOnly(t *testi
 	if material.OfficialExtract != currentProductsAndServicesSources {
 		t.Fatal("expected Products and Services material to bind the source-preserving current source batch unchanged")
 	}
-	if material.VerificationStatus != "current_source_verified" || material.ContentVersion != 3 {
+	if material.VerificationStatus != "current_source_verified" || material.ContentVersion < 4 {
 		t.Fatalf("expected versioned current-source verification, got status=%q version=%d", material.VerificationStatus, material.ContentVersion)
 	}
 	for _, sourceURL := range []string{
@@ -56,8 +56,15 @@ func TestCurrentProductsAndServicesSourceBatchIsFirstPartyAndSourceOnly(t *testi
 			t.Fatalf("expected first-party source URL %q", sourceURL)
 		}
 	}
-	if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.LearningObjective != "" || material.KeyDefinitions != "" || material.ExampleText != "" || material.ExamFocus != "" || material.QuickRevision != "" || material.TeachingAidText != "" {
-		t.Fatal("expected current Products and Services material to carry source text only, with no assistant explanation or duplicate teaching block")
+	// Current policy: the current-source batch carries a curated teaching
+	// layer beside the unchanged official text. Hinglish stays banned.
+	if material.ExplanationHinglish != "" || material.ExplanationHI != "" {
+		t.Fatal("expected current Products and Services material to stay English-only")
+	}
+	for _, teachingField := range []string{material.ExplanationEN, material.LearningObjective, material.KeyDefinitions, material.ExampleText, material.ExamFocus, material.QuickRevision, material.TeachingAidText} {
+		if teachingField == "" {
+			t.Fatal("expected current Products and Services material to carry its complete teaching layer")
+		}
 	}
 }
 

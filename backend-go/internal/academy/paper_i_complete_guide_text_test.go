@@ -28,8 +28,10 @@ func TestPaperIGuideUnitsUseCompleteOfficialClauseRangesWithoutExplanation(t *te
 		if !ok {
 			t.Fatalf("missing material for %s", topicID)
 		}
-		if material.ExplanationEN != "" || material.ExplanationHinglish != "" {
-			t.Fatalf("expected no assistant explanation for %s", topicID)
+		// Current policy: guide materials carry a curated teaching layer
+		// beside the official text; Hinglish stays banned everywhere.
+		if material.ExplanationHinglish != "" {
+			t.Fatalf("expected English-only material for %s", topicID)
 		}
 		for _, text := range requiredText {
 			if !strings.Contains(material.OfficialExtract, text) {

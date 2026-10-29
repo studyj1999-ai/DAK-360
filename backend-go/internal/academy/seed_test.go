@@ -54,8 +54,15 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 			t.Fatalf("expected complete Organisation Guide text to contain %q", requiredText)
 		}
 	}
-	if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.TeachingAidText != "" || material.KeyDefinitions != "" || material.ExamFocus != "" || material.QuickRevision != "" {
-		t.Fatal("expected the Organisation chapter to use official source text only with no assistant explanation block")
+	// Current policy: the Organisation chapter carries a curated teaching
+	// layer beside its complete official text. Hinglish stays banned.
+	if material.ExplanationHinglish != "" || material.ExplanationHI != "" {
+		t.Fatal("expected the Organisation chapter to stay English-only")
+	}
+	for _, teachingField := range []string{material.LearningObjective, material.KeyDefinitions, material.ExampleText, material.ExamFocus, material.QuickRevision, material.TeachingAidText} {
+		if teachingField == "" {
+			t.Fatal("expected the Organisation chapter to carry its complete teaching layer")
+		}
 	}
 
 	byTopic := map[string]StudyMaterial{}
@@ -73,8 +80,8 @@ func TestFirstStudyMaterialIsBoundedAndSourceTraceable(t *testing.T) {
 	if byTopic["p1-letterbox-peon"].OfficialExtract == "" || byTopic["p1-letterbox-peon"].VerificationStatus != "historical_source_verified" {
 		t.Fatal("expected the Letter Box Peon topic to use the PO Guide Part I source text shown by the Paper I syllabus")
 	}
-	if byTopic["p1-letterbox-peon"].ExplanationEN != "" || byTopic["p1-letterbox-peon"].ExplanationHinglish != "" {
-		t.Fatal("expected the Letter Box Peon topic to remain official-text-only with no stored assistant commentary")
+	if byTopic["p1-letterbox-peon"].ExplanationHinglish != "" {
+		t.Fatal("expected the Letter Box Peon topic to stay English-only with no Hinglish commentary")
 	}
 }
 
@@ -95,14 +102,21 @@ func TestPaperIPartBSyllabusUnitsStayExactAndSourceOnly(t *testing.T) {
 		if material.OfficialExtract != expectedExtract {
 			t.Fatalf("expected exact controlling-syllabus extract for %s, got %q", topicID, material.OfficialExtract)
 		}
-		if material.VerificationStatus != "syllabus_source_declared" || material.ContentVersion != 3 {
+		if material.VerificationStatus != "syllabus_source_declared" || material.ContentVersion < 4 {
 			t.Fatalf("expected versioned syllabus-source status for %s, got %#v", topicID, material)
 		}
 		if material.ExtractSourceReference != "Controlled transcription of user-provided MTS / Postman / Mail Guard syllabus, Paper I Part B" || material.ExtractPageReference != "Syllabus page 13" {
 			t.Fatalf("expected syllabus source metadata for %s, got %#v", topicID, material)
 		}
-		if material.ExplanationEN != "" || material.ExplanationHinglish != "" || material.LearningObjective != "" || material.KeyDefinitions != "" || material.ExampleText != "" || material.ExamFocus != "" || material.QuickRevision != "" || material.TeachingAidLabel != "" || material.TeachingAidText != "" {
-			t.Fatalf("expected source-only Paper I Part B material for %s, got assistant fields in %#v", topicID, material)
+		// Current policy: the Part B syllabus units carry a curated teaching
+		// layer beside the exact syllabus extract. Hinglish stays banned.
+		if material.ExplanationHinglish != "" || material.ExplanationHI != "" {
+			t.Fatalf("expected English-only Paper I Part B material for %s, got %#v", topicID, material)
+		}
+		for _, teachingField := range []string{material.ExplanationEN, material.LearningObjective, material.KeyDefinitions, material.ExampleText, material.ExamFocus, material.QuickRevision, material.TeachingAidLabel, material.TeachingAidText} {
+			if teachingField == "" {
+				t.Fatalf("expected the complete teaching layer for Paper I Part B material %s", topicID)
+			}
 		}
 	}
 
@@ -154,8 +168,19 @@ func TestEveryActiveReaderMaterialIsUniqueSourceOnlyAndTraceable(t *testing.T) {
 		if material.OfficialExtract == "" || material.ExtractSourceReference == "" || material.ExtractPageReference == "" || !allowedStatuses[material.VerificationStatus] {
 			t.Fatalf("material %s lacks a complete source boundary: %#v", material.ID, material)
 		}
-		if material.ExplanationEN != "" || material.ExplanationHI != "" || material.ExplanationHinglish != "" || material.LearningObjective != "" || material.KeyDefinitions != "" || material.ExampleText != "" || material.ExamFocus != "" || material.QuickRevision != "" || material.TeachingAidLabel != "" || material.TeachingAidText != "" {
-			t.Fatalf("material %s contains an assistant presentation field instead of source-only text", material.ID)
+		// Current policy: every reader material keeps a complete source
+		// boundary, stays English-only, and carries a curated teaching
+		// layer — except the three complete-manual Paper II texts,
+		// which remain source-only until their teaching layers are authored.
+		if material.ExplanationHI != "" || material.ExplanationHinglish != "" {
+			t.Fatalf("material %s must stay English-only", material.ID)
+		}
+		if strings.HasPrefix(material.TopicID, "p2-") {
+			if material.ExplanationEN != "" || material.LearningObjective != "" || material.KeyDefinitions != "" || material.ExampleText != "" || material.ExamFocus != "" || material.QuickRevision != "" || material.TeachingAidLabel != "" || material.TeachingAidText != "" {
+				t.Fatalf("complete-manual material %s must remain source-only until its teaching layer is authored", material.ID)
+			}
+		} else if material.LearningObjective == "" || material.KeyDefinitions == "" || material.ExampleText == "" || material.ExamFocus == "" || material.QuickRevision == "" || material.TeachingAidText == "" {
+			t.Fatalf("material %s lacks its complete teaching layer", material.ID)
 		}
 	}
 	if len(seenMaterials) != len(topicsByID) {

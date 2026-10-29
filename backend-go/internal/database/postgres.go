@@ -3,6 +3,7 @@ package database
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"strings"
 	"time"
@@ -14,6 +15,31 @@ import (
 	"github.com/redis/go-redis/v9"
 	"go.uber.org/zap"
 )
+
+// OpenPostgres opens a LAZY PostgreSQL handle without connecting. The
+// returned *sqlx.DB is safe to hand to handlers immediately: pings and
+// queries keep retrying the connection underneath, and every call simply
+// returns an error while the database is unreachable. The server can
+// therefore boot — and /api/v1/health can answer "degraded" — even when
+// Supabase is paused or the dashboard env vars are not set yet, so a
+// database outage can never fail a Render deploy again.
+func OpenPostgres(cfg *config.Config) (*sqlx.DB, error) {
+	dbPort := cfg.DBPort
+	if strings.Contains(cfg.DBHost, "supabase.co") && dbPort == "5432" {
+		dbPort = "6543"
+	}
+
+	connStr := fmt.Sprintf(
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s connect_timeout=10",
+		cfg.DBHost, dbPort, cfg.DBUser, cfg.DBPassword, cfg.DBName, cfg.DBSSLMode,
+	)
+
+	sqlDB, err := sql.Open("postgres", connStr)
+	if err != nil {
+		return nil, fmt.Errorf("failed to open postgres handle: %w", err)
+	}
+	return setupPool(sqlx.NewDb(sqlDB, "postgres")), nil
+}
 
 // ConnectPostgres establishes a connection to PostgreSQL with connection pooling.
 func ConnectPostgres(cfg *config.Config) (*sqlx.DB, error) {
@@ -134,70 +160,70 @@ func RunMigrations(db *sqlx.DB, logger *zap.Logger) error {
 		`CREATE INDEX IF NOT EXISTS idx_api_logs_created ON api_logs (created_at)`,
 		`CREATE INDEX IF NOT EXISTS idx_api_logs_path ON api_logs (path, method)`,
 		`CREATE TABLE IF NOT EXISTS academy_source_documents (
-			id VARCHAR(120) PRIMARY KEY,
-			title VARCHAR(500) NOT NULL,
-			authority VARCHAR(255) NOT NULL,
-			source_kind VARCHAR(80) NOT NULL,
-			source_url TEXT,
-			source_file_name VARCHAR(500),
-			publication_note TEXT,
-			verification_status VARCHAR(40) NOT NULL,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-		)`,
+                        id VARCHAR(120) PRIMARY KEY,
+                        title VARCHAR(500) NOT NULL,
+                        authority VARCHAR(255) NOT NULL,
+                        source_kind VARCHAR(80) NOT NULL,
+                        source_url TEXT,
+                        source_file_name VARCHAR(500),
+                        publication_note TEXT,
+                        verification_status VARCHAR(40) NOT NULL,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )`,
 		`CREATE TABLE IF NOT EXISTS academy_exams (
-			id VARCHAR(120) PRIMARY KEY,
-			code VARCHAR(80) UNIQUE NOT NULL,
-			title VARCHAR(255) NOT NULL,
-			subtitle TEXT,
-			status VARCHAR(40) NOT NULL,
-			sort_order INTEGER NOT NULL DEFAULT 0,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-		)`,
+                        id VARCHAR(120) PRIMARY KEY,
+                        code VARCHAR(80) UNIQUE NOT NULL,
+                        title VARCHAR(255) NOT NULL,
+                        subtitle TEXT,
+                        status VARCHAR(40) NOT NULL,
+                        sort_order INTEGER NOT NULL DEFAULT 0,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )`,
 		`CREATE TABLE IF NOT EXISTS academy_papers (
-			id VARCHAR(120) PRIMARY KEY,
-			exam_id VARCHAR(120) NOT NULL REFERENCES academy_exams(id) ON DELETE CASCADE,
-			code VARCHAR(80) NOT NULL,
-			title VARCHAR(500) NOT NULL,
-			duration_minutes INTEGER,
-			maximum_marks INTEGER,
-			question_count INTEGER,
-			eligibility_note TEXT,
-			content_status VARCHAR(40) NOT NULL,
-			sort_order INTEGER NOT NULL DEFAULT 0,
-			UNIQUE(exam_id, code)
-		)`,
+                        id VARCHAR(120) PRIMARY KEY,
+                        exam_id VARCHAR(120) NOT NULL REFERENCES academy_exams(id) ON DELETE CASCADE,
+                        code VARCHAR(80) NOT NULL,
+                        title VARCHAR(500) NOT NULL,
+                        duration_minutes INTEGER,
+                        maximum_marks INTEGER,
+                        question_count INTEGER,
+                        eligibility_note TEXT,
+                        content_status VARCHAR(40) NOT NULL,
+                        sort_order INTEGER NOT NULL DEFAULT 0,
+                        UNIQUE(exam_id, code)
+                )`,
 		`CREATE TABLE IF NOT EXISTS academy_syllabus_topics (
-			id VARCHAR(160) PRIMARY KEY,
-			paper_id VARCHAR(120) NOT NULL REFERENCES academy_papers(id) ON DELETE CASCADE,
-			section_label VARCHAR(255),
-			source_document_id VARCHAR(120) REFERENCES academy_source_documents(id),
-			source_label VARCHAR(500) NOT NULL,
-			source_section VARCHAR(500),
-			source_page_reference VARCHAR(255),
-			title VARCHAR(500) NOT NULL,
-			syllabus_text TEXT NOT NULL,
-			question_allocation VARCHAR(120),
-			content_status VARCHAR(40) NOT NULL,
-			sort_order INTEGER NOT NULL DEFAULT 0,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-		)`,
+                        id VARCHAR(160) PRIMARY KEY,
+                        paper_id VARCHAR(120) NOT NULL REFERENCES academy_papers(id) ON DELETE CASCADE,
+                        section_label VARCHAR(255),
+                        source_document_id VARCHAR(120) REFERENCES academy_source_documents(id),
+                        source_label VARCHAR(500) NOT NULL,
+                        source_section VARCHAR(500),
+                        source_page_reference VARCHAR(255),
+                        title VARCHAR(500) NOT NULL,
+                        syllabus_text TEXT NOT NULL,
+                        question_allocation VARCHAR(120),
+                        content_status VARCHAR(40) NOT NULL,
+                        sort_order INTEGER NOT NULL DEFAULT 0,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )`,
 		`CREATE INDEX IF NOT EXISTS idx_academy_topics_paper ON academy_syllabus_topics(paper_id, sort_order)`,
 		`CREATE TABLE IF NOT EXISTS academy_study_materials (
-				id VARCHAR(160) PRIMARY KEY,
-			topic_id VARCHAR(160) UNIQUE NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
-			official_extract TEXT,
-			extract_source_reference TEXT,
-			extract_page_reference VARCHAR(255),
-			explanation_en TEXT,
-			explanation_hi TEXT,
-			verification_status VARCHAR(40) NOT NULL,
-			content_version INTEGER NOT NULL DEFAULT 1,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-				updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-			)`,
+                                id VARCHAR(160) PRIMARY KEY,
+                        topic_id VARCHAR(160) UNIQUE NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
+                        official_extract TEXT,
+                        extract_source_reference TEXT,
+                        extract_page_reference VARCHAR(255),
+                        explanation_en TEXT,
+                        explanation_hi TEXT,
+                        verification_status VARCHAR(40) NOT NULL,
+                        content_version INTEGER NOT NULL DEFAULT 1,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                        )`,
 		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS explanation_hinglish TEXT`,
 		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS learning_objective TEXT`,
 		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS key_definitions TEXT`,
@@ -207,71 +233,71 @@ func RunMigrations(db *sqlx.DB, logger *zap.Logger) error {
 		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS teaching_aid_label VARCHAR(255)`,
 		`ALTER TABLE academy_study_materials ADD COLUMN IF NOT EXISTS teaching_aid_text TEXT`,
 		`CREATE TABLE IF NOT EXISTS academy_chapter_notes (
-			id VARCHAR(180) PRIMARY KEY,
-			topic_id VARCHAR(160) NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
-			source_document_id VARCHAR(120) NOT NULL REFERENCES academy_source_documents(id),
-			note_kind VARCHAR(60) NOT NULL,
-			title VARCHAR(500) NOT NULL,
-			body TEXT NOT NULL,
-			source_reference TEXT,
-			source_url TEXT,
-			verification_status VARCHAR(40) NOT NULL,
-			current_facts_allowed BOOLEAN NOT NULL DEFAULT FALSE,
-			effective_date DATE,
-			reviewed_at TIMESTAMP,
-			content_version INTEGER NOT NULL DEFAULT 1,
-			sort_order INTEGER NOT NULL DEFAULT 0,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			UNIQUE(topic_id, sort_order)
-		)`,
+                        id VARCHAR(180) PRIMARY KEY,
+                        topic_id VARCHAR(160) NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
+                        source_document_id VARCHAR(120) NOT NULL REFERENCES academy_source_documents(id),
+                        note_kind VARCHAR(60) NOT NULL,
+                        title VARCHAR(500) NOT NULL,
+                        body TEXT NOT NULL,
+                        source_reference TEXT,
+                        source_url TEXT,
+                        verification_status VARCHAR(40) NOT NULL,
+                        current_facts_allowed BOOLEAN NOT NULL DEFAULT FALSE,
+                        effective_date DATE,
+                        reviewed_at TIMESTAMP,
+                        content_version INTEGER NOT NULL DEFAULT 1,
+                        sort_order INTEGER NOT NULL DEFAULT 0,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        UNIQUE(topic_id, sort_order)
+                )`,
 		`CREATE INDEX IF NOT EXISTS idx_academy_chapter_notes_topic ON academy_chapter_notes(topic_id, sort_order)`,
 		`CREATE TABLE IF NOT EXISTS academy_knowledge_units (
-			id VARCHAR(180) PRIMARY KEY,
-			source_document_id VARCHAR(120) NOT NULL REFERENCES academy_source_documents(id) ON DELETE CASCADE,
-			parent_unit_id VARCHAR(180) REFERENCES academy_knowledge_units(id) ON DELETE CASCADE,
-			unit_kind VARCHAR(60) NOT NULL,
-			title VARCHAR(500) NOT NULL,
-			section_reference VARCHAR(500),
-			page_reference VARCHAR(255),
-			bounded_text TEXT,
-			content_summary TEXT,
-			verification_status VARCHAR(40) NOT NULL,
-			current_facts_allowed BOOLEAN NOT NULL DEFAULT FALSE,
-			effective_date DATE,
-			reviewed_at TIMESTAMP,
-			content_version INTEGER NOT NULL DEFAULT 1,
-			sort_order INTEGER NOT NULL DEFAULT 0,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-		)`,
+                        id VARCHAR(180) PRIMARY KEY,
+                        source_document_id VARCHAR(120) NOT NULL REFERENCES academy_source_documents(id) ON DELETE CASCADE,
+                        parent_unit_id VARCHAR(180) REFERENCES academy_knowledge_units(id) ON DELETE CASCADE,
+                        unit_kind VARCHAR(60) NOT NULL,
+                        title VARCHAR(500) NOT NULL,
+                        section_reference VARCHAR(500),
+                        page_reference VARCHAR(255),
+                        bounded_text TEXT,
+                        content_summary TEXT,
+                        verification_status VARCHAR(40) NOT NULL,
+                        current_facts_allowed BOOLEAN NOT NULL DEFAULT FALSE,
+                        effective_date DATE,
+                        reviewed_at TIMESTAMP,
+                        content_version INTEGER NOT NULL DEFAULT 1,
+                        sort_order INTEGER NOT NULL DEFAULT 0,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )`,
 		`CREATE INDEX IF NOT EXISTS idx_academy_knowledge_units_source ON academy_knowledge_units(source_document_id, sort_order)`,
 		`CREATE TABLE IF NOT EXISTS academy_topic_visual_blueprints (
-			id VARCHAR(180) PRIMARY KEY,
-			topic_id VARCHAR(160) NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
-			source_document_id VARCHAR(120) REFERENCES academy_source_documents(id),
-			visual_kind VARCHAR(60) NOT NULL,
-			title VARCHAR(500) NOT NULL,
-			visual_data JSONB NOT NULL,
-			source_basis TEXT,
-			verification_status VARCHAR(40) NOT NULL,
-			sort_order INTEGER NOT NULL DEFAULT 0,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-			updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-		)`,
+                        id VARCHAR(180) PRIMARY KEY,
+                        topic_id VARCHAR(160) NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
+                        source_document_id VARCHAR(120) REFERENCES academy_source_documents(id),
+                        visual_kind VARCHAR(60) NOT NULL,
+                        title VARCHAR(500) NOT NULL,
+                        visual_data JSONB NOT NULL,
+                        source_basis TEXT,
+                        verification_status VARCHAR(40) NOT NULL,
+                        sort_order INTEGER NOT NULL DEFAULT 0,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )`,
 		`CREATE INDEX IF NOT EXISTS idx_academy_visual_blueprints_topic ON academy_topic_visual_blueprints(topic_id, sort_order)`,
 		`CREATE TABLE IF NOT EXISTS academy_questions (
-			id VARCHAR(160) PRIMARY KEY,
-			topic_id VARCHAR(160) NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
-			question_kind VARCHAR(40) NOT NULL,
-			question_text TEXT NOT NULL,
-			options JSONB,
-			correct_answer TEXT,
-			explanation TEXT,
-			source_reference TEXT,
-			verification_status VARCHAR(40) NOT NULL,
-			created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-		)`,
+                        id VARCHAR(160) PRIMARY KEY,
+                        topic_id VARCHAR(160) NOT NULL REFERENCES academy_syllabus_topics(id) ON DELETE CASCADE,
+                        question_kind VARCHAR(40) NOT NULL,
+                        question_text TEXT NOT NULL,
+                        options JSONB,
+                        correct_answer TEXT,
+                        explanation TEXT,
+                        source_reference TEXT,
+                        verification_status VARCHAR(40) NOT NULL,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )`,
 		`CREATE INDEX IF NOT EXISTS idx_academy_questions_topic ON academy_questions(topic_id, question_kind)`,
 	}
 
