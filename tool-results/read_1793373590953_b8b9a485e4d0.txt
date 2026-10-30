@@ -1,0 +1,665 @@
+     1→"use client";
+     2→
+     3→import { useState, useEffect, useCallback, useMemo, useRef, useSyncExternalStore } from "react";
+     4→import { motion, AnimatePresence } from "framer-motion";
+     5→import {
+     6→  LayoutDashboard,
+     7→  Bot,
+     8→  Search,
+     9→  GraduationCap,
+    10→  Users,
+    11→  MapPin,
+    12→  ScanBarcode,
+    13→  Send,
+    14→  Settings,
+    15→  Mail,
+    16→  Calculator,
+    17→  Menu,
+    18→  X,
+    19→  Bell,
+    20→  Check,
+    21→  CheckCheck,
+    22→  ChevronRight,
+    23→  ExternalLink,
+    24→  Lock,
+    25→} from "lucide-react";
+    26→import { Button } from "@/components/ui/button";
+    27→import { Badge } from "@/components/ui/badge";
+    28→import { useToast } from "@/hooks/use-toast";
+    29→import {
+    30→  orderToNotification,
+    31→  recentOrdersForBell,
+    32→  relativeTimeLabel,
+    33→} from "@/lib/officialOrders";
+    34→import { useOfficialOrders } from "@/lib/useOfficialOrders";
+    35→import { type UserRole } from "@/data/dakOSData";
+    36→import {
+    37→  dismissNotification,
+    38→  getServerNotificationState,
+    39→  loadNotificationState,
+    40→  markAllNotificationsRead,
+    41→  markNotificationRead,
+    42→  resetNotificationState,
+    43→  subscribeNotificationState,
+    44→} from "@/lib/notificationStore";
+    45→
+    46→import DashboardHome from "@/components/dakos/DashboardHome";
+    47→import DakAssistant from "@/components/dakos/DakAssistant";
+    48→import CircularIntelligence from "@/components/dakos/CircularIntelligence";
+    49→import CalculatorsHub from "@/components/dakos/CalculatorsHub";
+    50→import SettingsPage from "@/components/dakos/SettingsPage";
+    51→import PostalCalendar from "@/components/dakos/PostalCalendar";
+    52→import AcademyWorkspace from "@/components/dakos/AcademyWorkspace";
+    53→import BusinessWorkspace, { type Feature as BusinessFeature } from "@/components/dakos/BusinessWorkspace";
+    54→import BookingsDesk from "@/components/dakos/business/BookingsDesk";
+    55→import PincodeFinderPage from "@/components/dakos/PincodeFinderPage";
+    56→import BarcodeFinderPage from "@/components/dakos/BarcodeFinderPage";
+    57→import OfficialNotificationsPage from "@/components/dakos/OfficialNotificationsPage";
+    58→import DeveloperConsole from "@/components/dakos/DeveloperConsole";
+    59→import GlobalSearch from "@/components/dakos/GlobalSearch";
+    60→import DakOSLanding from "@/components/dakos/DakOSLanding";
+    61→
+    62→export type SectionId =
+    63→  | "dashboard" | "assistant" | "exam" | "learning"
+    64→  | "circulars" | "calculators" | "calendar"
+    65→  | "settings"
+    66→  | "academy" | "bookings" | "business" | "pincode" | "barcode" | "notifications" | "developer"
+    67→  | "landing";
+    68→
+    69→export interface NavItem {
+    70→  id: SectionId;
+    71→  label: string;
+    72→  icon: React.ElementType;
+    73→  roles: UserRole[];
+    74→}
+    75→
+    76→/** Deep link into the Academy — a specific chapter or a named view. */
+    77→export type AcademyDeepLinkTarget = {
+    78→  chapterId?: string;
+    79→  view?: "syllabus" | "pyqbank";
+    80→};
+    81→
+    82→// V2 Sidebar — Mode-driven architecture
+    83→// Dashboard → Academy → Bookings → Business → Find Post Office →
+    84→// Barcode Finder → Notifications → Calculators → DAK AI → Settings
+    85→// Bookings is a top-level section under its everyday name — posting a
+    86→// letter or parcel: rates, send rules, customs and delivery sit one tap
+    87→// off the sidebar, not buried inside Business. Find Post Office,
+    88→// Barcode Finder and Notifications stay independent features.
+    89→// All retained modes are visible to every role.
+    90→// Push to GitHub + Developer Console moved under Settings (Admin Login)
+    91→const ALL_ROLES: UserRole[] = ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"];
+    92→const NAV_ITEMS: NavItem[] = [
+    93→  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ALL_ROLES },
+    94→  { id: "academy", label: "Academy", icon: GraduationCap, roles: ALL_ROLES },
+    95→  { id: "bookings", label: "Bookings", icon: Send, roles: ALL_ROLES },
+    96→  { id: "business", label: "Business", icon: Users, roles: ALL_ROLES },
+    97→  { id: "pincode", label: "Find Post Office", icon: MapPin, roles: ALL_ROLES },
+    98→  { id: "barcode", label: "Barcode Finder", icon: ScanBarcode, roles: ALL_ROLES },
+    99→  { id: "notifications", label: "Notifications", icon: Bell, roles: ALL_ROLES },
+   100→  { id: "calculators", label: "Calculators", icon: Calculator, roles: ALL_ROLES },
+   101→  { id: "assistant", label: "DAK AI", icon: Bot, roles: ALL_ROLES },
+   102→  { id: "settings", label: "Settings", icon: Settings, roles: ALL_ROLES },
+   103→];
+   104→
+   105→function loadRole(): UserRole {
+   106→  if (typeof window === "undefined") return "ASPIRANT";
+   107→  try {
+   108→    const saved = localStorage.getItem("dakos-role");
+   109→    if (saved && ALL_ROLES.includes(saved as UserRole)) return saved as UserRole;
+   110→    return "ASPIRANT";
+   111→  } catch {
+   112→    return "ASPIRANT";
+   113→  }
+   114→}
+   115→
+   116→export default function Home() {
+   117→  const [activeSection, setActiveSection] = useState<SectionId>("landing");
+   118→  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+   119→  const [notifOpen, setNotifOpen] = useState(false);
+   120→  const [notifFilter, setNotifFilter] = useState<"all" | "new">("all");
+   121→  const [role, setRole] = useState<UserRole>("ASPIRANT");
+   122→  const [hydrated, setHydrated] = useState(false);
+   123→          const [searchOpen, setSearchOpen] = useState(false);
+   124→  const [businessInitialFeature, setBusinessInitialFeature] = useState<BusinessFeature | undefined>();
+   125→  const [academyDeepLink, setAcademyDeepLink] = useState<(AcademyDeepLinkTarget & { nonce: number }) | null>(null);
+   126→  const deepLinkNonce = useRef(0);
+   127→  const { toast } = useToast();
+   128→  const notifState = useSyncExternalStore(subscribeNotificationState, loadNotificationState, getServerNotificationState);
+   129→
+   130→  // ── Official Orders & Notices — live from indiapost.gov.in ── the
+   131→  // bell is the department's own feed and nothing else: no app-update
+   132→  // notices, no upload pings, no generated digests. The freshest
+   133→  // orders arrive as unread items with a direct PDF link; read/dismiss
+   134→  // state persists by their stable ids and is shared with the
+   135→  // independent Notifications page.
+   136→  const officialOrders = useOfficialOrders();
+   137→  const bellNotifications = useMemo(
+   138→    () => recentOrdersForBell(officialOrders.orders).map((o) => orderToNotification(o)),
+   139→    [officialOrders.orders]
+   140→  );
+   141→
+   142→  useEffect(() => {
+   143→    queueMicrotask(() => {
+   144→      setRole(loadRole());
+   145→      setHydrated(true);
+   146→    });
+   147→  }, []);
+   148→
+   149→  // Settings can switch the workspace role while the app is open — apply it live.
+   150→  useEffect(() => {
+   151→    const onRoleChange = (e: Event) => setRole((e as CustomEvent<UserRole>).detail);
+   152→    window.addEventListener("dakos-role-change", onRoleChange);
+   153→    return () => window.removeEventListener("dakos-role-change", onRoleChange);
+   154→  }, []);
+   155→
+   156→  // Global search keyboard shortcut (Ctrl+K / Cmd+K)
+   157→  useEffect(() => {
+   158→    const handler = (e: KeyboardEvent) => {
+   159→      if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+   160→        e.preventDefault();
+   161→        setSearchOpen((v) => !v);
+   162→      }
+   163→    };
+   164→    window.addEventListener("keydown", handler);
+   165→    return () => window.removeEventListener("keydown", handler);
+   166→  }, []);
+   167→
+   168→
+   169→  const addXp = useCallback(
+   170→    (_amount: number, _reason?: string) => {
+   171→      // XP reward popup removed — no-op
+   172→    },
+   173→    []
+   174→  );
+   175→
+   176→  const navigateTo = (section: SectionId, businessFeature?: BusinessFeature) => {
+   177→    const resolvedSection = section === "exam" || section === "learning" ? "academy" : section;
+   178→    // Hidden sections (circulars, calendar, developer) are reachable via
+   179→    // notifications, dashboard cards and Settings even though they're not in the sidebar
+   180→    const navItem = NAV_ITEMS.find((n) => n.id === resolvedSection);
+   181→    if (navItem && !navItem.roles.includes(role)) {
+   182→      toast({ title: "Access restricted", description: `${navItem.label} requires a different role.`, variant: "destructive" });
+   183→      return;
+   184→    }
+   185→    // Deep-link a specific Business feature from the home screen.
+   186→    // Plain sidebar navigation (no explicit feature) always lands on the Business feature list.
+   187→    if (resolvedSection === "business") setBusinessInitialFeature(businessFeature);
+   188→    // Plain Academy navigation always lands on the library shelf — only
+   189→    // explicit deep links (GlobalSearch) open a chapter or the PYQ bank.
+   190→    if (resolvedSection === "academy") setAcademyDeepLink(null);
+   191→    setActiveSection(resolvedSection);
+   192→    setMobileNavOpen(false);
+   193→    if (typeof window !== "undefined") {
+   194→      window.scrollTo({ top: 0, behavior: "smooth" });
+   195→    }
+   196→  };
+   197→
+   198→  /** Open a specific Academy chapter / view straight from GlobalSearch results. */
+   199→  const openAcademyDeepLink = (target: AcademyDeepLinkTarget) => {
+   200→    deepLinkNonce.current += 1;
+   201→    setAcademyDeepLink({ ...target, nonce: deepLinkNonce.current });
+   202→    setActiveSection("academy");
+   203→    setMobileNavOpen(false);
+   204→    setSearchOpen(false);
+   205→    if (typeof window !== "undefined") {
+   206→      window.scrollTo({ top: 0, behavior: "smooth" });
+   207→    }
+   208→  };
+   209→
+   210→  // ── Notification feed state (read / dismissed, persisted on this device) ──
+   211→  const visibleNotifications = useMemo(
+   212→    () => bellNotifications.filter((n) => !notifState.dismissed.includes(n.id)),
+   213→    [bellNotifications, notifState.dismissed]
+   214→  );
+   215→  const unreadNotifications = useMemo(
+   216→    () => visibleNotifications.filter((n) => !notifState.read.includes(n.id)),
+   217→    [visibleNotifications, notifState.read]
+   218→  );
+   219→  const shownNotifications = notifFilter === "new" ? unreadNotifications : visibleNotifications;
+   220→
+   221→  const visibleNav = useMemo(() => NAV_ITEMS.filter((n) => n.roles.includes(role)), [role]);
+   222→  const currentNav = NAV_ITEMS.find((n) => n.id === activeSection);
+   223→
+   224→  // Friendly title for hidden sections (not in sidebar but accessible via dashboard/notifications/settings)
+   225→  const HIDDEN_TITLES: Partial<Record<SectionId, string>> = {
+   226→    circulars: "Circular Intelligence",
+   227→    calendar: "Postal Calendar",
+   228→    developer: "Developer Console",
+   229→  };
+   230→  const currentTitle = currentNav?.label || HIDDEN_TITLES[activeSection] || "DAK 360";
+   231→
+   232→  // ── Full-page sections render without the sidebar/header chrome ──
+   233→  const isFullScreen = activeSection === "landing";
+   234→  if (isFullScreen) {
+   235→    return (
+   236→      <div className="h-screen overflow-y-auto dak-scroll">
+   237→        <AnimatePresence mode="wait">
+   238→          <motion.div
+   239→            key={activeSection}
+   240→            initial={{ opacity: 0 }}
+   241→            animate={{ opacity: 1 }}
+   242→            exit={{ opacity: 0 }}
+   243→            transition={{ duration: 0.3 }}
+   244→          >
+   245→            {activeSection === "landing" && <DakOSLanding onNavigate={(s) => navigateTo(s as SectionId)} />}
+   246→          </motion.div>
+   247→        </AnimatePresence>
+   248→      </div>
+   249→    );
+   250→  }
+   251→
+   252→  return (
+   253→    <div className="flex h-screen bg-background overflow-hidden">
+   254→      {/* LEFT SIDEBAR — fixed, like Claude */}
+   255→      <aside className={`fixed lg:static inset-y-0 left-0 z-50 w-64 overflow-hidden border-r border-[#16337A]/70 bg-[linear-gradient(168deg,#0A1F44_0%,#0D2450_45%,#0B2A5B_100%)] text-slate-200 shadow-xl shadow-[#0A1F44]/40 flex flex-col transition-transform duration-300 ${
+   256→        mobileNavOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+   257→      }`}>
+   258→        {/* Landing-matching navy glow + postal red ember */}
+   259→        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 65% 45% at 80% 0%, rgba(22,51,122,0.65) 0%, transparent 60%), radial-gradient(ellipse 45% 35% at 0% 100%, rgba(200,16,46,0.18) 0%, transparent 65%)" }} />
+   260→        {/* Logo */}
+   261→        <div className="relative p-4 border-b border-white/10 flex items-center justify-between">
+   262→          <button onClick={() => navigateTo("dashboard")} className="flex items-center gap-2.5">
+   263→            <div className="h-9 w-9 rounded-lg dak-gradient flex items-center justify-center shadow-md shadow-black/40 ring-1 ring-white/20">
+   264→              <Mail className="h-4 w-4 text-white" />
+   265→            </div>
+   266→            <div className="text-left">
+   267→              <div className="text-sm font-extrabold tracking-tight text-white">
+   268→                DAK <span className="text-[#F5C542]">360</span>
+   269→              </div>
+   270→              <div className="text-[8px] uppercase tracking-widest text-slate-400">
+   271→                Postal Knowledge & Learning
+   272→              </div>
+   273→            </div>
+   274→          </button>
+   275→          <Button variant="ghost" size="icon" className="lg:hidden h-7 w-7 text-slate-300 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(false)}>
+   276→            <X className="h-4 w-4" />
+   277→          </Button>
+   278→        </div>
+   279→
+   280→        {/* Nav items — Settings pushed to bottom via flex layout */}
+   281→        <nav className="relative flex-1 overflow-y-auto dak-scroll p-2 space-y-0.5">
+   282→          {visibleNav.filter((item) => item.id !== "settings").map((item) => {
+   283→            const Icon = item.icon;
+   284→            const isActive = activeSection === item.id;
+   285→            return (
+   286→              <button
+   287→                key={item.id}
+   288→                onClick={() => navigateTo(item.id)}
+   289→                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
+   290→                  isActive
+   291→                    ? "bg-white/10 text-white shadow-sm"
+   292→                    : "text-slate-300 hover:bg-white/10 hover:text-white"
+   293→                }`}
+   294→              >
+   295→                {/* Active left border accent */}
+   296→                {isActive && (
+   297→                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-[#F5C542]" />
+   298→                )}
+   299→                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110 text-[#F5C542]" : "text-slate-400 group-hover:scale-105 group-hover:text-slate-100"}`} />
+   300→                <span className="truncate">{item.label}</span>
+   301→                {/* Active arrow indicator */}
+   302→                {isActive && (
+   303→                  <ChevronRight className="ml-auto h-4 w-4 text-primary flex-shrink-0" />
+   304→                )}
+   305→              </button>
+   306→            );
+   307→          })}
+   308→        </nav>
+   309→
+   310→        {/* Settings + Developer Access pinned at bottom of sidebar */}
+   311→        <div className="relative p-2 border-t border-white/10 space-y-1">
+   312→          {/* Developer Access — premium locked gate. Visible to everyone:
+   313→              users see the restricted entrance (it feels developer-only),
+   314→              but entry requires the admin password + OTP 2FA, which only
+   315→              the account owner passes. Wrong password → plain rejection. */}
+   316→          <button
+   317→            onClick={() => navigateTo("developer")}
+   318→            className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-semibold text-left relative overflow-hidden shadow-md transition-all ring-1 ${
+   319→              activeSection === "developer"
+   320→                ? "bg-[linear-gradient(90deg,#C8102E_0%,#8E1230_100%)] text-white ring-[#F5C542]/50"
+   321→                : "bg-black/40 text-slate-200 ring-white/15 hover:text-white hover:ring-[#F5C542]/45"
+   322→            }`}
+   323→            title="Developer Console — restricted admin access (password + OTP)"
+   324→          >
+   325→            <Lock className="h-[18px] w-[18px] flex-shrink-0 text-[#F5C542] transition-transform group-hover:scale-105" />
+   326→            <span className="truncate">Developer</span>
+   327→            <span className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/50 px-1.5 py-0.5 text-[8px] font-black uppercase tracking-wider text-slate-300 group-hover:text-white">
+   328→              <Lock className="h-2 w-2" aria-hidden /> Locked
+   329→            </span>
+   330→          </button>
+   331→          {(() => {
+   332→            const settingsItem = visibleNav.find((n) => n.id === "settings");
+   333→            if (!settingsItem) return null;
+   334→            const Icon = settingsItem.icon;
+   335→            const isActive = activeSection === "settings";
+   336→            return (
+   337→              <button
+   338→                onClick={() => navigateTo("settings")}
+   339→                className={`group w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[15px] font-medium transition-all text-left relative ${
+   340→                  isActive
+   341→                    ? "bg-white/10 text-white shadow-sm"
+   342→                    : "text-slate-300 hover:bg-white/10 hover:text-white"
+   343→                }`}
+   344→              >
+   345→                {isActive && (
+   346→                  <span className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-[#F5C542]" />
+   347→                )}
+   348→                <Icon className={`h-[18px] w-[18px] flex-shrink-0 transition-transform ${isActive ? "scale-110 text-[#F5C542]" : "text-slate-400 group-hover:scale-105 group-hover:text-slate-100"}`} />
+   349→                <span className="truncate">{settingsItem.label}</span>
+   350→                {isActive && <ChevronRight className="ml-auto h-4 w-4 text-[#F5C542] flex-shrink-0" />}
+   351→              </button>
+   352→            );
+   353→          })()}
+   354→          {/* Version watermark below Settings */}
+   355→          <div className="flex items-center justify-between gap-2 px-2 mt-1">
+   356→            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.0.0</div>
+   357→            <div className="text-[9px] text-slate-400">DAK 360</div>
+   358→          </div>
+   359→        </div>
+   360→      </aside>
+   361→
+   362→      {/* Mobile overlay */}
+   363→      {mobileNavOpen && (
+   364→        <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden" onClick={() => setMobileNavOpen(false)} />
+   365→      )}
+   366→
+   367→      {/* MAIN CONTENT AREA */}
+   368→      <div className="flex-1 flex flex-col overflow-hidden">
+   369→        {/* Top bar — same navy world as the sidebar, gold + tricolor inheritance */}
+   370→        <header className="relative h-12 border-b border-[#16337A]/70 bg-[linear-gradient(90deg,#0A1F44_0%,#0D2450_55%,#0B2A5B_100%)] flex items-center justify-between px-4 flex-shrink-0 shadow-sm shadow-[#0A1F44]/30">
+   371→          {/* Static tricolor hairline — India Post identity, no animation */}
+   372→          <div aria-hidden className="absolute bottom-0 left-0 right-0 h-[2px]" style={{ background: "linear-gradient(90deg, #FF9933 0%, #FF9933 30%, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.9) 65%, #138808 65%, #138808 100%)", opacity: 0.8 }} />
+   373→          <div className="flex items-center gap-2">
+   374→            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(true)}>
+   375→              <Menu className="h-4 w-4" />
+   376→            </Button>
+   377→            <span className="text-sm font-bold tracking-tight text-white">{currentTitle}</span>
+   378→          </div>
+   379→
+   380→          <div className="flex items-center gap-1.5">
+   381→            {/* Global Search button — Ctrl+K / Cmd+K shortcut */}
+   382→            <Button
+   383→              variant="ghost"
+   384→              size="sm"
+   385→              className="h-8 text-xs text-slate-300 hover:bg-white/10 hover:text-white"
+   386→              onClick={() => setSearchOpen(true)}
+   387→              title="Search everything — chapters, PYQs, products, FAQs (Ctrl+K)"
+   388→              aria-label="Search everything (Ctrl+K)"
+   389→            >
+   390→              <Search className="h-3.5 w-3.5 mr-1" />
+   391→              <span className="hidden sm:inline">Search</span>
+   392→              <Badge variant="outline" className="ml-1 hidden py-0 text-[8px] border-white/30 bg-white/5 text-slate-200 sm:inline-flex">⌘K</Badge>
+   393→            </Button>
+   394→            {/* Notifications bell — official India Post orders & notices only.
+   395→                Read/dismiss state is persisted, so the badge is an honest unread count. */}
+   396→            <div className="relative">
+   397→              <Button
+   398→                variant="ghost"
+   399→                size="icon"
+   400→                className="relative h-8 w-8 z-30 text-slate-200 hover:bg-white/10 hover:text-white"
+   401→                onClick={() => setNotifOpen((v) => !v)}
+   402→                title="Notifications — official India Post orders & notices"
+   403→                aria-label={`Notifications — ${unreadNotifications.length} unread`}
+   404→              >
+   405→                <Bell className="h-4 w-4" />
+   406→                {unreadNotifications.length > 0 && (
+   407→                  <span className="absolute -top-1 -right-1 grid h-4 min-w-4 place-items-center rounded-full bg-red-500 px-1 text-[9px] font-black leading-none text-white ring-2 ring-card">
+   408→                    {unreadNotifications.length > 9 ? "9+" : unreadNotifications.length}
+   409→                  </span>
+   410→                )}
+   411→              </Button>
+   412→            </div>
+   413→          </div>
+   414→        </header>
+   415→
+   416→        {/* Content */}
+   417→        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora bg-[linear-gradient(180deg,#EDF3FE_0%,#F5F8FF_55%,#FCFDFF_100%)]">
+   418→          <AnimatePresence mode="wait">
+   419→            <motion.div
+   420→              key={activeSection}
+   421→              initial={{ opacity: 0, y: 6 }}
+   422→              animate={{ opacity: 1, y: 0 }}
+   423→              exit={{ opacity: 0, y: -6 }}
+   424→              transition={{ duration: 0.2 }}
+   425→            >
+   426→              {activeSection === "dashboard" && (
+   427→                <DashboardHome
+   428→                  role={role}
+   429→                  onNavigate={navigateTo}
+   430→                  onOpenBusinessFeature={(f) => navigateTo("business", f)}
+   431→                />
+   432→              )}
+   433→              {activeSection === "academy" && (
+   434→                <AcademyWorkspace
+   435→                  key={academyDeepLink ? `academy-deep-${academyDeepLink.nonce}` : "academy"}
+   436→                  initialChapterId={academyDeepLink?.chapterId}
+   437→                  initialView={academyDeepLink?.view}
+   438→                />
+   439→              )}
+   440→              {activeSection === "bookings" && <BookingsDesk />}
+   441→              {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
+   442→              {activeSection === "pincode" && <PincodeFinderPage />}
+   443→              {activeSection === "barcode" && <BarcodeFinderPage />}
+   444→              {activeSection === "notifications" && <OfficialNotificationsPage />}
+   445→              {activeSection === "developer" && <DeveloperConsole onClose={() => navigateTo("settings")} />}
+   446→              {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} onClose={() => navigateTo("dashboard")} />}
+   447→              {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} onBack={() => navigateTo("dashboard")} />}
+   448→              {activeSection === "calculators" && <CalculatorsHub onNavigate={(s) => navigateTo(s as SectionId)} />}
+   449→              {activeSection === "calendar" && <PostalCalendar onBack={() => navigateTo("dashboard")} />}
+   450→              {activeSection === "settings" && <SettingsPage onNavigate={navigateTo} />}
+   451→            </motion.div>
+   452→          </AnimatePresence>
+   453→        </main>
+   454→      </div>
+   455→
+   456→      {/* NOTIFICATION PANEL — rendered at root level (outside header's backdrop-filter
+   457→          containing block) so fixed positioning works relative to viewport, not header.
+   458→          Full-screen backdrop blocks all interaction until closed. */}
+   459→      <AnimatePresence>
+   460→        {notifOpen && (
+   461→          <>
+   462→            {/* Full-screen backdrop — blocks all interaction, closes on click */}
+   463→            <motion.div
+   464→              initial={{ opacity: 0 }}
+   465→              animate={{ opacity: 1 }}
+   466→              exit={{ opacity: 0 }}
+   467→              transition={{ duration: 0.15 }}
+   468→              className="fixed inset-0 z-[200] bg-black/20 backdrop-blur-[2px]"
+   469→              onClick={() => setNotifOpen(false)}
+   470→            />
+   471→            {/* Notification panel — top-right dropdown, properly positioned relative to viewport */}
+   472→            <motion.div
+   473→              initial={{ opacity: 0, y: -8, scale: 0.97 }}
+   474→              animate={{ opacity: 1, y: 0, scale: 1 }}
+   475→              exit={{ opacity: 0, y: -8, scale: 0.97 }}
+   476→              transition={{ duration: 0.2, ease: "easeOut" }}
+   477→              className="fixed right-3 left-3 top-14 md:left-auto md:right-4 md:top-14 md:w-96 max-w-[calc(100vw-1.5rem)] bg-card border border-border rounded-xl shadow-2xl z-[201] overflow-hidden"
+   478→              style={{
+   479→                maxHeight: "calc(100vh - 4rem)",
+   480→                display: "flex",
+   481→                flexDirection: "column",
+   482→              }}
+   483→              onClick={(e) => e.stopPropagation()}
+   484→            >
+   485→              {/* Header bar */}
+   486→              <div className="p-3 border-b border-border flex items-center justify-between gap-2 flex-shrink-0">
+   487→                <div className="flex items-center gap-2 min-w-0">
+   488→                  <Bell className="h-4 w-4 text-primary shrink-0" />
+   489→                  <span className="font-bold text-sm truncate">Notifications</span>
+   490→                  <Badge variant="secondary" className="text-xs shrink-0">
+   491→                    {unreadNotifications.length > 0 ? `${unreadNotifications.length} new` : "all read"}
+   492→                  </Badge>
+   493→                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+   494→                    <span className="relative flex h-1.5 w-1.5">
+   495→                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+   496→                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+   497→                    </span>
+   498→                    Live
+   499→                  </span>
+   500→                </div>
+   501→                <div className="flex items-center gap-1.5 shrink-0">
+   502→                  {unreadNotifications.length > 0 && (
+   503→                    <button
+   504→                      onClick={() => markAllNotificationsRead(visibleNotifications.map((n) => n.id))}
+   505→                      className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+   506→                      title="Mark every notification as read"
+   507→                    >
+   508→                      <CheckCheck className="h-3 w-3" /> Mark all read
+   509→                    </button>
+   510→                  )}
+   511→                  <button
+   512→                    onClick={() => setNotifOpen(false)}
+   513→                    className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded hover:bg-muted"
+   514→                    aria-label="Close notifications"
+   515→                  >
+   516→                    <X className="h-3.5 w-3.5" />
+   517→                  </button>
+   518→                </div>
+   519→              </div>
+   520→
+   521→              {/* Filter chips — what the bell is for, in plain words */}
+   522→              <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2 flex-shrink-0">
+   523→                <div className="flex items-center gap-1.5">
+   524→                  {(["all", "new"] as const).map((f) => (
+   525→                    <button
+   526→                      key={f}
+   527→                      onClick={() => setNotifFilter(f)}
+   528→                      className={`rounded-full px-2.5 py-1 text-[10px] font-black transition ${
+   529→                        notifFilter === f
+   530→                          ? "bg-foreground text-background"
+   531→                          : "border text-muted-foreground hover:border-primary/40 hover:text-foreground"
+   532→                      }`}
+   533→                    >
+   534→                      {f === "all" ? `All · ${visibleNotifications.length}` : `New · ${unreadNotifications.length}`}
+   535→                    </button>
+   536→                  ))}
+   537→                </div>
+   538→                <span className="hidden sm:block text-[9px] text-muted-foreground">Fetched live from indiapost.gov.in — official orders &amp; notices only</span>
+   539→              </div>
+   540→
+   541→              {/* Scrollable notification list */}
+   542→              <div className="overflow-y-auto dak-scroll flex-1">
+   543→                {shownNotifications.length === 0 ? (
+   544→                  <div className="p-8 text-center text-sm text-muted-foreground">
+   545→                    <CheckCheck className="h-8 w-8 mx-auto mb-2 text-emerald-500" />
+   546→                    <p className="font-semibold text-foreground">All caught up</p>
+   547→                    {visibleNotifications.length === 0 ? (
+   548→                      <>
+   549→                        <p className="mt-1 text-xs">You dismissed every notification.</p>
+   550→                        <button
+   551→                          onClick={resetNotificationState}
+   552→                          className="mt-3 inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[10px] font-bold transition hover:bg-muted"
+   553→                        >
+   554→                          <Check className="h-3 w-3" /> Restore dismissed alerts
+   555→                        </button>
+   556→                      </>
+   557→                    ) : (
+   558→                      <p className="mt-1 text-xs">Nothing new — switch to All to revisit read alerts.</p>
+   559→                    )}
+   560→                  </div>
+   561→                ) : (
+   562→                  shownNotifications.map((n) => {
+   563→                    const unread = !notifState.read.includes(n.id);
+   564→                    return (
+   565→                      <div
+   566→                        key={n.id}
+   567→                        className={`group/item relative p-3 border-b border-border/50 hover:bg-muted/40 cursor-pointer transition-colors ${
+   568→                          unread
+   569→                            ? n.priority === "critical"
+   570→                              ? "bg-red-50/50 dark:bg-red-950/20"
+   571→                              : n.priority === "high"
+   572→                                ? "bg-orange-50/50 dark:bg-orange-950/20"
+   573→                                : ""
+   574→                            : "opacity-60"
+   575→                        }`}
+   576→                        onClick={() => {
+   577→                          markNotificationRead(n.id);
+   578→                          setNotifOpen(false);
+   579→                          if (n.url) {
+   580→                            // Official order — open the PDF on indiapost.gov.in.
+   581→                            window.open(n.url, "_blank", "noopener,noreferrer");
+   582→                          } else {
+   583→                            navigateTo("notifications");
+   584→                          }
+   585→                        }}
+   586→                      >
+   587→                        <div className="flex items-start gap-2 pr-6">
+   588→                          <div
+   589→                            className={`h-2 w-2 rounded-full mt-1.5 flex-shrink-0 ${
+   590→                              unread
+   591→                                ? n.priority === "critical"
+   592→                                  ? "bg-red-500"
+   593→                                  : n.priority === "high"
+   594→                                    ? "bg-orange-500"
+   595→                                    : "bg-blue-500"
+   596→                                : "bg-border"
+   597→                            }`}
+   598→                          />
+   599→                          <div className="flex-1 min-w-0">
+   600→                            <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+   601→                              <Badge variant="outline" className="text-[8px] py-0 uppercase">{n.category.replace("_", " ")}</Badge>
+   602→                              {unread && (
+   603→                                <Badge variant="outline" className="text-[8px] py-0 font-black text-primary border-primary/40">NEW</Badge>
+   604→                              )}
+   605→                              {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
+   606→                              {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 border-red-500/40">Critical</Badge>}
+   607→                              {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 border-orange-500/40">High</Badge>}
+   608→                            </div>
+   609→                            <div className="font-semibold text-xs flex items-center gap-1">
+   610→                            {n.title}
+   611→                            {n.url && <ExternalLink className="h-3 w-3 text-muted-foreground shrink-0" aria-label="Opens the official PDF" />}
+   612→                          </div>
+   613→                            <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>
+   614→                            <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+   615→                              <span>{relativeTimeLabel(n.publishedAt)}</span>
+   616→                              {n.source && <span>· {n.source}</span>}
+   617→                            </div>
+   618→                          </div>
+   619→                        </div>
+   620→                        <button
+   621→                          onClick={(e) => {
+   622→                            e.stopPropagation();
+   623→                            dismissNotification(n.id);
+   624→                          }}
+   625→                          className="absolute right-2 top-2 rounded p-1 text-muted-foreground/60 opacity-0 transition hover:bg-muted hover:text-foreground focus-visible:opacity-100 group-hover/item:opacity-100"
+   626→                          aria-label={`Dismiss: ${n.title}`}
+   627→                          title="Dismiss this notification"
+   628→                        >
+   629→                          <X className="h-3 w-3" />
+   630→                        </button>
+   631→                      </div>
+   632→                    );
+   633→                  })
+   634→                )}
+   635→              </div>
+   636→
+   637→              {/* Footer — view all */}
+   638→              <div className="p-2 text-center bg-muted/30 flex-shrink-0 border-t border-border">
+   639→                <button
+   640→                  onClick={() => {
+   641→                    setNotifOpen(false);
+   642→                    navigateTo("notifications");
+   643→                  }}
+   644→                  className="text-[11px] text-primary hover:underline font-medium"
+   645→                >
+   646→                  Open the full official notifications page →
+   647→                </button>
+   648→              </div>
+   649→            </motion.div>
+   650→          </>
+   651→        )}
+   652→      </AnimatePresence>
+   653→
+   654→      {/* GLOBAL SEARCH OVERLAY — Ctrl+K / Cmd+K. Chapter results deep-link
+   655→          straight into the Academy reader; PYQ results open the PYQ bank. */}
+   656→      <GlobalSearch
+   657→        open={searchOpen}
+   658→        onClose={() => setSearchOpen(false)}
+   659→        onNavigate={navigateTo}
+   660→        onOpenAcademyDeepLink={openAcademyDeepLink}
+   661→      />
+   662→    </div>
+   663→  );
+   664→}
+   665→
