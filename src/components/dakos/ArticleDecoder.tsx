@@ -45,6 +45,10 @@ export default function ArticleDecoder() {
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number>(0);
   const detectorRef = useRef<any>(null);
+  /* True between "Start scanning" and stop — survives across the async
+   * permission prompt so a stream that resolves after Stop is still
+   * released instead of leaving the camera light on. */
+  const scanningRef = useRef(false);
 
   const result = useMemo(() => decodeArticleNumber(value), [value]);
   const cls = useMemo(() => classifyScannedText(value), [value]);
@@ -53,6 +57,7 @@ export default function ArticleDecoder() {
 
   /* ── camera lifecycle ── */
   const stopScan = useCallback(() => {
+    scanningRef.current = false;
     cancelAnimationFrame(rafRef.current);
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
@@ -79,20 +84,44 @@ export default function ArticleDecoder() {
 
   const startScan = async () => {
     setScanError("");
+    const BD = (window as any).BarcodeDetector;
+    if (!BD || !navigator.mediaDevices?.getUserMedia) {
+      setScanError("This browser cannot scan live — Chrome on Android supports it. Type the number below instead; every other part works the same.");
+      return;
+    }
+    // Build the detector before asking for the camera — if it cannot be
+    // constructed, the user never sees a permission prompt for a scan
+    // that can never run. Some Android builds reject an explicit format
+    // list, so fall back to the detector's own defaults.
     try {
-      const BD = (window as any).BarcodeDetector;
-      if (!BD || !navigator.mediaDevices?.getUserMedia) {
-        setScanError("This browser cannot scan live — Chrome on Android supports it. Type the number below instead; every other part works the same.");
-        return;
-      }
       let formats: string[] | undefined;
       try { formats = await BD.getSupportedFormats?.(); } catch { /* detector decides */ }
-      detectorRef.current = formats?.length ? new BD({ formats }) : new BD();
-
+      try {
+        detectorRef.current = formats?.length ? new BD({ formats }) : new BD();
+      } catch {
+        detectorRef.current = new BD();
+      }
+    } catch {
+      setScanError("This browser cannot scan live — Chrome on Android supports it. Type the number below instead; every other part works the same.");
+      return;
+    }
+    // Show the camera zone BEFORE the stream exists. The <video> element is
+    // mounted by scanning=true — the stream needs it in the DOM to attach to.
+    // (The old order attached to a ref that was still null: black box, no
+    // preview, no detection on real phones.)
+    scanningRef.current = true;
+    setScanning(true);
+    try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
         audio: false,
       });
+      if (!scanningRef.current) {
+        // Stop was pressed while the permission prompt was open — release
+        // the camera instead of leaking it.
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       streamRef.current = stream;
 
       const track = stream.getVideoTracks()[0];
@@ -101,21 +130,26 @@ export default function ArticleDecoder() {
         setTorchAvailable(Boolean(caps?.torch));
       } catch { /* no torch support */ }
 
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
-      setScanning(true);
-
+      // Self-healing scan loop: on every frame it (re)attaches the stream
+      // to the video if needed, waits for real picture data, then runs the
+      // on-device detector. Nothing here can wedge: a missing element or an
+      // unready frame simply waits one frame and tries again.
       const tick = async () => {
-        if (!streamRef.current || !videoRef.current) return;
-        try {
-          const codes = await detectorRef.current?.detect(videoRef.current);
-          if (codes?.length && codes[0]?.rawValue) {
-            onCode(String(codes[0].rawValue));
-            return;
-          }
-        } catch { /* frame not ready yet — keep scanning */ }
+        if (!streamRef.current) return; // scan stopped
+        const video = videoRef.current;
+        if (video && video.srcObject !== streamRef.current) {
+          video.srcObject = streamRef.current;
+          video.play().catch(() => { /* retried on the next frame */ });
+        }
+        if (video && video.readyState >= 2) {
+          try {
+            const codes = await detectorRef.current?.detect(video);
+            if (codes?.length && codes[0]?.rawValue) {
+              onCode(String(codes[0].rawValue));
+              return;
+            }
+          } catch { /* frame not ready yet — keep scanning */ }
+        }
         rafRef.current = requestAnimationFrame(tick);
       };
       rafRef.current = requestAnimationFrame(tick);
