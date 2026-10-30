@@ -299,7 +299,7 @@ export async function POST(req: NextRequest) {
         else if (liveWebSources.length > 0) sourceModes.push("Live web source");
         if (externalApiContext) sourceModes.push("Lookup API");
 
-    const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused with PYQ examples and mnemonics, EMPLOYEE needs operational with rule numbers, TRAINER needs pedagogical with teaching approaches, ADMINISTRATOR needs governance-focused, KNOWLEDGE_MANAGER needs curatorial focus.`;
+    const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ASPIRANT needs exam-focused answers with PYQ examples and mnemonics, EMPLOYEE needs operational answers with rule numbers.`;
 
     const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
       (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK 360 Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +

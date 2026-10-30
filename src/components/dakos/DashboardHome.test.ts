@@ -31,6 +31,13 @@ describe("Dashboard/Home hierarchy", () => {
                 expect(page).toContain('initialFeature={businessInitialFeature}');
         });
 
+        it("greets with the selected role — personal as well as time-aware", () => {
+                // The greeting follows the clock and rides with the chosen role.
+                expect(dashboard).toContain("Good morning");
+                expect(dashboard).toContain("profile.label");
+                expect(dashboard).toContain("getHours()");
+        });
+
         it("keeps the other workspaces and calculator access one tap away", () => {
                 expect(dashboard).toContain('id: "academy"');
                 expect(dashboard).toContain('id: "bookings"');

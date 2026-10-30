@@ -58,11 +58,7 @@ const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
 
 const ROLE_META: Record<UserRole, { label: string; desc: string; icon: typeof GraduationCap }> = {
   ASPIRANT: { label: "Aspirant", desc: "Exam candidate — MTS, Postman, Mail Guard study path", icon: GraduationCap },
-  EMPLOYEE: { label: "Employee", desc: "Working postal staff — PA, SA, Postman, IPO", icon: BookOpen },
-  TRAINER: { label: "Trainer", desc: "Content creator — faculty and assessor", icon: NotebookPen },
-  ADMINISTRATOR: { label: "Administrator", desc: "Governance console access", icon: UserCog },
-  KNOWLEDGE_MANAGER: { label: "Knowledge Manager", desc: "Source review and knowledge governance", icon: NotebookPen },
-  SUPER_ADMIN: { label: "Super Admin", desc: "Full platform governance", icon: UserCog },
+  EMPLOYEE: { label: "Employee", desc: "Working postal staff — counter rules and operations", icon: BookOpen },
 };
 
 const THEME_KEY = "dakos-theme";
@@ -300,7 +296,7 @@ function WorkspaceTab({ role, onChoose }: { role: UserRole; onChoose: (r: UserRo
           <UserCog className="h-4 w-4 text-primary" /> Workspace role
         </h2>
         <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
-          Choose how you use DAK 360. The role is saved on this device, applied immediately on the dashboard, and every workspace stays available to everyone.
+          Choose how you use DAK 360. The role is saved on this device, appears in the home greeting, and DAK AI tailors its answers to it — every workspace stays open to everyone.
         </p>
       </div>
       <div className="space-y-2 p-5">
@@ -332,7 +328,7 @@ function WorkspaceTab({ role, onChoose }: { role: UserRole; onChoose: (r: UserRo
       </div>
       <div className="border-t border-border bg-muted/20 px-5 py-3">
         <p className="text-[10px] leading-4 text-muted-foreground">
-          Current role: <strong className="text-foreground">{ROLE_META[role].label}</strong>. Switching changes the dashboard emphasis — it never locks a tool away.
+          Current role: <strong className="text-foreground">{ROLE_META[role].label}</strong>. Switching changes the greeting and how DAK AI answers — it never locks a tool away.
         </p>
       </div>
     </section>

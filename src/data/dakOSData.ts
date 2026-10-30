@@ -8,7 +8,11 @@
 // USER ROLES
 // ============================================================================
 
-export type UserRole = "ASPIRANT" | "EMPLOYEE" | "TRAINER" | "ADMINISTRATOR" | "KNOWLEDGE_MANAGER" | "SUPER_ADMIN";
+// Two roles that match what the app actually does: Aspirant (the Academy,
+// exams, PYQs) and Employee (counter rules, business tools). DAK AI tailors
+// its answers to the selected role, and the home greeting shows it. The
+// governance roles were retired — they changed one word and nothing else.
+export type UserRole = "ASPIRANT" | "EMPLOYEE";
 
 export interface RoleProfile {
   id: UserRole;
@@ -41,36 +45,6 @@ export const roleProfiles: RoleProfile[] = [
     capabilities: ["Search rules", "View circulars", "Use calculators", "SOP guidance", "Knowledge search"],
     primarySystems: ["knowledge", "circulars", "products", "assistant"],
     accentColor: "#ea580c",
-  },
-  {
-    id: "TRAINER",
-    label: "Trainer",
-    icon: "",
-    tagline: "Content & Assessment",
-    description: "Training academy staff managing exam content, assessments, and learner analytics",
-    capabilities: ["Create mock tests", "View learning analytics", "Manage training content", "Track learner progress"],
-    primarySystems: ["exam-intelligence", "learning", "analytics"],
-    accentColor: "#d97706",
-  },
-  {
-    id: "ADMINISTRATOR",
-    label: "Administrator",
-    icon: "",
-    tagline: "System Governance",
-    description: "Platform administrator overseeing users, content governance, audit logs, and analytics",
-    capabilities: ["User management", "Content governance", "Audit logs", "Analytics oversight", "AI configuration"],
-    primarySystems: ["admin", "analytics", "circulars", "knowledge"],
-    accentColor: "#b91c1c",
-  },
-  {
-    id: "KNOWLEDGE_MANAGER",
-    label: "Knowledge Manager",
-    icon: "",
-    tagline: "Content Curation",
-    description: "Curator responsible for manuals, circulars, and institutional knowledge graph maintenance",
-    capabilities: ["Upload circulars", "Manage manuals", "Build knowledge graph", "Link related content"],
-    primarySystems: ["circulars", "knowledge", "graph"],
-    accentColor: "#7c2d12",
   },
 ];
 

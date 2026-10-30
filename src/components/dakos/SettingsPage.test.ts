@@ -23,7 +23,10 @@ describe("Settings — five tabs of controls that actually do something", () => 
     expect(source).toContain("dakos-role");
     expect(source).toContain("dakos-role-change");
     expect(source).toContain("Aspirant");
-    expect(source).toContain("Knowledge Manager");
+    // Two roles that match what the app does — the governance roles are retired.
+    expect(source).toContain("Employee");
+    expect(source).not.toContain("Knowledge Manager");
+    expect(source).not.toContain("Super Admin");
     // The app shell listens and applies the switch immediately.
     expect(appPage).toContain("dakos-role-change");
   });

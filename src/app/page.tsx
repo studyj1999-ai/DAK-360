@@ -88,7 +88,7 @@ export type AcademyDeepLinkTarget = {
 // Barcode Finder and Notifications stay independent features.
 // All retained modes are visible to every role.
 // Push to GitHub + Developer Console moved under Settings (Admin Login)
-const ALL_ROLES: UserRole[] = ["ASPIRANT", "EMPLOYEE", "TRAINER", "ADMINISTRATOR", "KNOWLEDGE_MANAGER", "SUPER_ADMIN"];
+const ALL_ROLES: UserRole[] = ["ASPIRANT", "EMPLOYEE"];
 const NAV_ITEMS: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ALL_ROLES },
   { id: "academy", label: "Academy", icon: GraduationCap, roles: ALL_ROLES },
