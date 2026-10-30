@@ -165,8 +165,8 @@ func (h *AuthHandler) VerifyOTP(c *gin.Context) {
 	}
 
 	var otpRecord struct {
-		OTP      string    `db:"otp"`
-		Attempts int       `db:"attempts"`
+		OTP       string    `db:"otp"`
+		Attempts  int       `db:"attempts"`
 		ExpiresAt time.Time `db:"expires_at"`
 	}
 	err := h.db.Get(&otpRecord,

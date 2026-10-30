@@ -79,8 +79,8 @@ func AuthRequired(cfg *config.Config) gin.HandlerFunc {
 		claims, err := utils.VerifyJWT(tokenString, cfg.JWTSecret)
 		if err != nil {
 			c.JSON(http.StatusUnauthorized, gin.H{
-				"status": "error",
-				"error":  "Invalid or expired token",
+				"status":  "error",
+				"error":   "Invalid or expired token",
 				"details": err.Error(),
 			})
 			c.Abort()
@@ -118,8 +118,8 @@ func RoleRequired(roles ...string) gin.HandlerFunc {
 		roleStr := fmt.Sprintf("%v", userRole)
 		if !roleSet[roleStr] && !roleSet["SUPER_ADMIN"] {
 			c.JSON(http.StatusForbidden, gin.H{
-				"status": "error",
-				"error":  "Insufficient permissions",
+				"status":         "error",
+				"error":          "Insufficient permissions",
 				"required_roles": roles,
 			})
 			c.Abort()
@@ -181,8 +181,8 @@ func Logger(logger *zap.Logger) gin.HandlerFunc {
 
 // rateLimitEntry tracks request count and reset time for a client.
 type rateLimitEntry struct {
-	count    int
-	resetAt  time.Time
+	count   int
+	resetAt time.Time
 }
 
 // RateLimit returns a middleware that limits requests per IP.

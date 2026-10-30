@@ -179,23 +179,23 @@ func (s *ExternalAPIService) GetWeather(lat, lon float64) (*models.WeatherData, 
 		Longitude float64 `json:"longitude"`
 		Timezone  string  `json:"timezone"`
 		Current   struct {
-			Temperature     float64 `json:"temperature_2m"`
-			Humidity        float64 `json:"relative_humidity_2m"`
-			ApparentTemp    float64 `json:"apparent_temperature"`
-			IsDay           int     `json:"is_day"`
-			Precipitation   float64 `json:"precipitation"`
-			WeatherCode     int     `json:"weather_code"`
-			CloudCover      float64 `json:"cloud_cover"`
-			Pressure        float64 `json:"pressure_msl"`
-			WindSpeed       float64 `json:"wind_speed_10m"`
-			WindDirection   float64 `json:"wind_direction_10m"`
-			UVIndex         float64 `json:"uv_index"`
+			Temperature   float64 `json:"temperature_2m"`
+			Humidity      float64 `json:"relative_humidity_2m"`
+			ApparentTemp  float64 `json:"apparent_temperature"`
+			IsDay         int     `json:"is_day"`
+			Precipitation float64 `json:"precipitation"`
+			WeatherCode   int     `json:"weather_code"`
+			CloudCover    float64 `json:"cloud_cover"`
+			Pressure      float64 `json:"pressure_msl"`
+			WindSpeed     float64 `json:"wind_speed_10m"`
+			WindDirection float64 `json:"wind_direction_10m"`
+			UVIndex       float64 `json:"uv_index"`
 		} `json:"current"`
 		Daily struct {
-			MaxTemp  []float64 `json:"temperature_2m_max"`
-			MinTemp  []float64 `json:"temperature_2m_min"`
-			Sunrise  []string  `json:"sunrise"`
-			Sunset   []string  `json:"sunset"`
+			MaxTemp []float64 `json:"temperature_2m_max"`
+			MinTemp []float64 `json:"temperature_2m_min"`
+			Sunrise []string  `json:"sunrise"`
+			Sunset  []string  `json:"sunset"`
 		} `json:"daily"`
 	}
 
@@ -256,12 +256,12 @@ func (s *ExternalAPIService) Geocode(query string) (*models.GeocodeResult, error
 	}
 
 	var results []struct {
-		Lat          string  `json:"lat"`
-		Lon          string  `json:"lon"`
-		DisplayName  string  `json:"display_name"`
-		Type         string  `json:"type"`
-		Importance   float64 `json:"importance"`
-		Address      struct {
+		Lat         string  `json:"lat"`
+		Lon         string  `json:"lon"`
+		DisplayName string  `json:"display_name"`
+		Type        string  `json:"type"`
+		Importance  float64 `json:"importance"`
+		Address     struct {
 			City     string `json:"city"`
 			Town     string `json:"town"`
 			Village  string `json:"village"`

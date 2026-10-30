@@ -1,0 +1,124 @@
+# ═══════════════════════════════════════════════════════════════════
+# DAK 360 Go Backend — GitHub Actions CI
+# ═══════════════════════════════════════════════════════════════════
+# NOTE: this file MUST live at the repository root (.github/workflows/).
+# The previous copy at backend-go/.github/workflows/ was never executed
+# because GitHub Actions only reads workflows from the repo root.
+#
+# HOW TO ACTIVATE (one-time, 30 seconds):
+#   1. Open https://github.com/Studyj1999-ai/DAK-360/new/main
+#   2. Filename: .github/workflows/go-ci.yml
+#   3. Paste the contents of docs/ci/go-ci.yml from this repo
+#   4. Commit — CI starts running on the next backend-go push
+# (A git token with the "workflow" scope can also push this file directly.)
+#
+# Pipeline stages (all verified to pass locally before each push):
+#   1. Check — gofmt formatting + go vet static analysis
+#   2. Test  — unit tests with race detection (pure unit tests, no DB needed)
+#   3. Build — compile the release binary exactly like the Dockerfile does
+#
+# Deployment: Render auto-deploys the Docker image from backend-go/
+# on every push to main — no deploy step is needed here.
+#   Health check: https://dak-os-backend.onrender.com/api/v1/health
+# ═══════════════════════════════════════════════════════════════════
+
+name: Go Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend-go/**"
+      - ".github/workflows/go-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "backend-go/**"
+      - ".github/workflows/go-ci.yml"
+
+env:
+  GO_VERSION: "1.22"
+
+jobs:
+  # ─── Stage 1: Format + Vet ────────────────────────────────────────
+  check:
+    name: 📝 Format & Vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Check gofmt
+        working-directory: backend-go
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "❌ These files are not gofmt-clean:"
+            echo "$unformatted"
+            echo "Fix locally with: cd backend-go && gofmt -w ."
+            exit 1
+          fi
+          echo "✅ All Go files are gofmt-clean"
+
+      - name: Run go vet
+        working-directory: backend-go
+        run: go vet ./...
+
+  # ─── Stage 2: Unit tests ──────────────────────────────────────────
+  test:
+    name: 🧪 Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Download dependencies
+        working-directory: backend-go
+        run: go mod download
+
+      - name: Run tests with race detection
+        working-directory: backend-go
+        run: go test -race -count=1 ./...
+
+  # ─── Stage 3: Release build ───────────────────────────────────────
+  build:
+    name: 🔨 Build
+    runs-on: ubuntu-latest
+    needs: [check, test]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Build release binary (same flags as Dockerfile)
+        working-directory: backend-go
+        run: |
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
+          go build -p=2 -ldflags="-s -w" -trimpath -o dakos-server ./cmd/server/
+          echo "✅ dakos-server built successfully"
+
+  # ─── Deploy: Render auto-deploys on push to main ─────────────────
+  deploy-notice:
+    name: 🚀 Render Auto-Deploy
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Deployment info
+        run: |
+          echo "🚀 Render auto-deploys on push to main — no manual step needed."
+          echo "  1. Pulls the latest code from GitHub"
+          echo "  2. Builds the Docker image from backend-go/Dockerfile"
+          echo "  3. Deploys the new container"
+          echo "  4. Health checks /api/v1/health"
+          echo ""
+          echo "Backend URL: https://dak-os-backend.onrender.com"
+          echo "Architecture: GitHub → Render (Go) → Supabase (PostgreSQL) ← Vercel (Next.js)"

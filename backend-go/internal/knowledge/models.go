@@ -6,20 +6,20 @@ package knowledge
 // ── Syllabus Structure (served at /academy/syllabus) ────────────────────
 
 type SyllabusConfig struct {
-	Title            string  `json:"title"`
-	Description      string  `json:"description"`
-	DurationMinutes  int     `json:"durationMinutes"`
-	TotalQuestions   int     `json:"totalQuestions"`
-	TotalMarks       int     `json:"totalMarks"`
-	NegativeMarking  string  `json:"negativeMarking"`
-	Papers           []Paper `json:"papers"`
+	Title           string  `json:"title"`
+	Description     string  `json:"description"`
+	DurationMinutes int     `json:"durationMinutes"`
+	TotalQuestions  int     `json:"totalQuestions"`
+	TotalMarks      int     `json:"totalMarks"`
+	NegativeMarking string  `json:"negativeMarking"`
+	Papers          []Paper `json:"papers"`
 }
 
 type Paper struct {
-	Code     string   `json:"code"`
-	Name     string   `json:"name"`
-	Duration int      `json:"duration"`
-	Marks    int      `json:"marks"`
+	Code     string    `json:"code"`
+	Name     string    `json:"name"`
+	Duration int       `json:"duration"`
+	Marks    int       `json:"marks"`
 	Sections []Section `json:"sections"`
 }
 
@@ -33,29 +33,29 @@ type Section struct {
 // ── Chapter Content (served at /academy/chapters/:id) ───────────────────
 
 type Chapter struct {
-	ID                  string           `json:"id"`
-	ExamCode            string           `json:"examCode"`
-	Paper               string           `json:"paper"`
-	Subject             string           `json:"subject"`
-	SyllabusTopic       string           `json:"syllabusTopic"`
-	ChapterNumber       int              `json:"chapterNumber"`
-	BeginnerExplanation string           `json:"beginnerExplanation"`
-	WhyThisTopicExists  string           `json:"whyThisTopicExists"`
-	RealPostalExample   string           `json:"realPostalExample"`
-	VisualWorkflow      []string         `json:"visualWorkflow"`
-	DetailedExplanation string           `json:"detailedExplanation"`
-	ImportantRules      []ImportantRule  `json:"importantRules"`
-	ExamFocus           []string         `json:"examFocus"`
-	PYQs                []PYQ            `json:"pyqs"`
-	MemoryTricks        []string         `json:"memoryTricks"`
-	OneMinuteRevision   string           `json:"oneMinuteRevision"`
+	ID                  string          `json:"id"`
+	ExamCode            string          `json:"examCode"`
+	Paper               string          `json:"paper"`
+	Subject             string          `json:"subject"`
+	SyllabusTopic       string          `json:"syllabusTopic"`
+	ChapterNumber       int             `json:"chapterNumber"`
+	BeginnerExplanation string          `json:"beginnerExplanation"`
+	WhyThisTopicExists  string          `json:"whyThisTopicExists"`
+	RealPostalExample   string          `json:"realPostalExample"`
+	VisualWorkflow      []string        `json:"visualWorkflow"`
+	DetailedExplanation string          `json:"detailedExplanation"`
+	ImportantRules      []ImportantRule `json:"importantRules"`
+	ExamFocus           []string        `json:"examFocus"`
+	PYQs                []PYQ           `json:"pyqs"`
+	MemoryTricks        []string        `json:"memoryTricks"`
+	OneMinuteRevision   string          `json:"oneMinuteRevision"`
 }
 
 type ImportantRule struct {
-	RuleNumber      string `json:"ruleNumber"`
-	RuleText        string `json:"ruleText"`
+	RuleNumber       string `json:"ruleNumber"`
+	RuleText         string `json:"ruleText"`
 	PlainExplanation string `json:"plainExplanation"`
-	Source          string `json:"source"`
+	Source           string `json:"source"`
 }
 
 type PYQ struct {
@@ -95,12 +95,12 @@ type MockTestRequest struct {
 }
 
 type MockTestResponse struct {
-	TestID     string       `json:"testId"`
-	Title      string       `json:"title"`
-	Duration   int          `json:"duration"`
-	TotalQs    int          `json:"totalQuestions"`
-	MaxMarks   int          `json:"maxMarks"`
-	Sections   []TestSection `json:"sections"`
+	TestID   string        `json:"testId"`
+	Title    string        `json:"title"`
+	Duration int           `json:"duration"`
+	TotalQs  int           `json:"totalQuestions"`
+	MaxMarks int           `json:"maxMarks"`
+	Sections []TestSection `json:"sections"`
 }
 
 type TestSection struct {
@@ -114,24 +114,24 @@ type MockTestSubmit struct {
 }
 
 type MockTestResult struct {
-	TestID      string          `json:"testId"`
-	TotalQs     int             `json:"totalQuestions"`
-	Attempted   int             `json:"attempted"`
-	Correct     int             `json:"correct"`
-	Wrong       int             `json:"wrong"`
-	Score       int             `json:"score"`
-	MaxMarks    int             `json:"maxMarks"`
-	Percentage  float64         `json:"percentage"`
-	SectionWise []SectionScore  `json:"sectionWise"`
-	Answers     []AnswerDetail  `json:"answers"`
+	TestID      string         `json:"testId"`
+	TotalQs     int            `json:"totalQuestions"`
+	Attempted   int            `json:"attempted"`
+	Correct     int            `json:"correct"`
+	Wrong       int            `json:"wrong"`
+	Score       int            `json:"score"`
+	MaxMarks    int            `json:"maxMarks"`
+	Percentage  float64        `json:"percentage"`
+	SectionWise []SectionScore `json:"sectionWise"`
+	Answers     []AnswerDetail `json:"answers"`
 }
 
 type SectionScore struct {
-	Name     string  `json:"name"`
-	Total    int     `json:"total"`
-	Correct  int     `json:"correct"`
-	Score    int     `json:"score"`
-	MaxMarks int     `json:"maxMarks"`
+	Name     string `json:"name"`
+	Total    int    `json:"total"`
+	Correct  int    `json:"correct"`
+	Score    int    `json:"score"`
+	MaxMarks int    `json:"maxMarks"`
 }
 
 type AnswerDetail struct {

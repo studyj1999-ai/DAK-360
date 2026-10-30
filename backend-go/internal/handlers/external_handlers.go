@@ -395,8 +395,8 @@ func (h *KnowledgeHandler) Ingest(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"status":  "success",
-		"message": fmt.Sprintf("File '%s' received (%d bytes). PDF text extraction and chunking will be implemented in the next iteration.", header.Filename, header.Size),
+		"status":   "success",
+		"message":  fmt.Sprintf("File '%s' received (%d bytes). PDF text extraction and chunking will be implemented in the next iteration.", header.Filename, header.Size),
 		"filename": header.Filename,
 		"size":     header.Size,
 	})

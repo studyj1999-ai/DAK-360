@@ -24,7 +24,7 @@ func NewAcademyHandler() *AcademyHandler {
 func (h *AcademyHandler) GetSyllabus(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"status": "success",
-		"data":  h.store.Syllabus,
+		"data":   h.store.Syllabus,
 	})
 }
 
@@ -42,7 +42,7 @@ func (h *AcademyHandler) GetChapter(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"status": "success",
-		"data":  ch,
+		"data":   ch,
 	})
 }
 
@@ -61,7 +61,7 @@ func (h *AcademyHandler) ListChapters(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"status": "success",
-		"data":  list,
+		"data":   list,
 	})
 }
 
@@ -72,7 +72,7 @@ func (h *AcademyHandler) GetQuestions(c *gin.Context) {
 	if topic == "" {
 		c.JSON(http.StatusOK, gin.H{
 			"status": "success",
-		"data":  h.store.Questions,
+			"data":   h.store.Questions,
 		})
 		return
 	}
@@ -86,7 +86,7 @@ func (h *AcademyHandler) GetQuestions(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"status": "success",
-		"data":  filtered,
+		"data":   filtered,
 	})
 }
 
@@ -101,7 +101,7 @@ func (h *AcademyHandler) StartMockTest(c *gin.Context) {
 	test := h.generateMockTest(req.PaperCode)
 	c.JSON(http.StatusOK, gin.H{
 		"status": "success",
-		"data":  test,
+		"data":   test,
 	})
 }
 
@@ -116,7 +116,7 @@ func (h *AcademyHandler) SubmitMockTest(c *gin.Context) {
 	result := h.scoreMockTest(req)
 	c.JSON(http.StatusOK, gin.H{
 		"status": "success",
-		"data":  result,
+		"data":   result,
 	})
 }
 
@@ -148,7 +148,7 @@ func (h *AcademyHandler) SearchKnowledge(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"status": "success",
-		"data": gin.H{"query": query, "results": results, "count": len(results)},
+		"data":   gin.H{"query": query, "results": results, "count": len(results)},
 	})
 }
 
@@ -199,13 +199,13 @@ func (h *AcademyHandler) generateMockTest(paperCode string) MockTestResponse {
 		Duration: 60,
 		TotalQs:  limit,
 		MaxMarks: limit * 2,
-		Sections:  []TestSection{{Name: paperCode, Questions: pool[:limit]}},
+		Sections: []TestSection{{Name: paperCode, Questions: pool[:limit]}},
 	}
 }
 
 func (h *AcademyHandler) scoreMockTest(req MockTestSubmit) MockTestResult {
 	result := MockTestResult{
-		TestID: req.TestID,
+		TestID:  req.TestID,
 		Answers: make([]AnswerDetail, 0),
 	}
 
