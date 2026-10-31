@@ -8,11 +8,13 @@
 // USER ROLES
 // ============================================================================
 
-// Two roles that match what the app actually does: Aspirant (the Academy,
-// exams, PYQs) and Employee (counter rules, business tools). DAK AI tailors
-// its answers to the selected role, and the home greeting shows it. The
-// governance roles were retired — they changed one word and nothing else.
-export type UserRole = "ASPIRANT" | "EMPLOYEE";
+// Four roles that match what the app actually does: Aspirant (the Academy,
+// exams, PYQs), Employee (counter rules, business tools), Customer (the
+// citizen using postal services — tracking, rates, schemes, complaints) and
+// Admin (office administration — orders, audit, system health). DAK AI
+// tailors its answers to the selected role, and the home greeting shows it.
+// Every workspace stays open to everyone — the role is a lens, not a lock.
+export type UserRole = "ASPIRANT" | "EMPLOYEE" | "CUSTOMER" | "ADMIN";
 
 export interface RoleProfile {
   id: UserRole;
@@ -45,6 +47,26 @@ export const roleProfiles: RoleProfile[] = [
     capabilities: ["Search rules", "View circulars", "Use calculators", "SOP guidance", "Knowledge search"],
     primarySystems: ["knowledge", "circulars", "products", "assistant"],
     accentColor: "#ea580c",
+  },
+  {
+    id: "CUSTOMER",
+    label: "Customer",
+    icon: "",
+    tagline: "Postal Services",
+    description: "Member of the public using India Post services — tracking articles, checking postage, comparing savings schemes and getting complaints resolved",
+    capabilities: ["Track articles", "Check postage rates", "Compare savings schemes", "Find post offices", "Escalate complaints"],
+    primarySystems: ["tracking", "products", "calculators", "assistant"],
+    accentColor: "#0891b2",
+  },
+  {
+    id: "ADMIN",
+    label: "Admin",
+    icon: "",
+    tagline: "Office Administration",
+    description: "Postal office administrator running supervision, audit and establishment work — orders, circulars and system health at a glance",
+    capabilities: ["Review official orders", "Search rules & acts", "Run diagnostics", "Monitor system health"],
+    primarySystems: ["knowledge", "orders", "console", "assistant"],
+    accentColor: "#7c3aed",
   },
 ];
 

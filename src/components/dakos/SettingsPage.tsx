@@ -17,10 +17,12 @@ import {
   Monitor,
   Moon,
   NotebookPen,
+  PackageCheck,
   Palette,
   RotateCcw,
   Settings as SettingsIcon,
   Smartphone,
+  ShieldCheck,
   Sparkles,
   Sun,
   UserCog,
@@ -59,6 +61,8 @@ const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
 const ROLE_META: Record<UserRole, { label: string; desc: string; icon: typeof GraduationCap }> = {
   ASPIRANT: { label: "Aspirant", desc: "Exam candidate — MTS, Postman, Mail Guard study path", icon: GraduationCap },
   EMPLOYEE: { label: "Employee", desc: "Working postal staff — counter rules and operations", icon: BookOpen },
+  CUSTOMER: { label: "Customer", desc: "Postal service user — tracking, rates, schemes and complaints in plain language", icon: PackageCheck },
+  ADMIN: { label: "Admin", desc: "Office administrator — orders, audit and system health", icon: ShieldCheck },
 };
 
 const THEME_KEY = "dakos-theme";

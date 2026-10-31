@@ -23,10 +23,15 @@ describe("Settings — five tabs of controls that actually do something", () => 
     expect(source).toContain("dakos-role");
     expect(source).toContain("dakos-role-change");
     expect(source).toContain("Aspirant");
-    // Two roles that match what the app does — the governance roles are retired.
+    // Four roles that match what the app does — each one changes the
+    // greeting and how DAK AI answers.
     expect(source).toContain("Employee");
+    expect(source).toContain("Customer");
+    expect(source).toContain("Admin");
+    // The old decorative governance titles stay retired.
     expect(source).not.toContain("Knowledge Manager");
     expect(source).not.toContain("Super Admin");
+    expect(source).not.toContain("Administrator");
     // The app shell listens and applies the switch immediately.
     expect(appPage).toContain("dakos-role-change");
   });
