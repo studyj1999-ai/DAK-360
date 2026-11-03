@@ -1,10 +1,13 @@
 /* ═══════════════════════════════════════════════════════════════════
- * DAK 360 — Products & Services catalogue (verified Nov 2026)
+ * DAK 360 — KNOWLEDGE BRAIN · products & services catalogue (backend)
  * Categories: Mail & Parcels · International · Business · Financial ·
- * Citizen & Other services.
+ * Citizen & Other services. Verified Nov 2026. New products added:
+ * 24/48 Speed Post, MSSC (closed), Logistics Post.
  * ═══════════════════════════════════════════════════════════════════ */
 
-export type ProductCategory = 'mail' | 'international' | 'business' | 'financial' | 'citizen'
+import type { Product, ProductCategory } from './types'
+
+export type { ProductCategory }
 
 export const CATEGORY_META: Record<ProductCategory, { label: string; blurb: string; tile: string }> = {
   mail: { label: 'Mail & Parcels', blurb: 'Everyday domestic products — letters, postcards, parcels and the new tariff lines', tile: 'from-[#C8102E] to-[#E4572E]' },
@@ -12,19 +15,6 @@ export const CATEGORY_META: Record<ProductCategory, { label: string; blurb: stri
   business: { label: 'Business & Bulk', blurb: 'Bulk acceptance, e-commerce logistics and export facilitation', tile: 'from-[#7C3AED] to-[#A855F7]' },
   financial: { label: 'Banking & Insurance', blurb: 'POSB schemes, IPPB accounts, PLI/RPLI and social security', tile: 'from-[#15803D] to-[#4ADE80]' },
   citizen: { label: 'Citizen & Other Services', blurb: 'Aadhaar, passport, railways, Gangajal, philately and DIGIPIN', tile: 'from-[#B8860B] to-[#F5C542]' },
-}
-
-export interface Product {
-  id: string
-  name: string
-  category: ProductCategory
-  tagline: string
-  what: string
-  features: string[]
-  rates?: string[]
-  ratesNote?: string
-  rules?: string[]
-  link?: { label: string; href: string }
 }
 
 export const PRODUCTS: Product[] = [
@@ -159,16 +149,29 @@ export const PRODUCTS: Product[] = [
     id: '24-48-speed-post',
     name: '24/48 Speed Post',
     category: 'mail',
-    tagline: 'Premium guaranteed next-day / 48-hour delivery.',
-    what: 'The premium Speed Post tier: next-day delivery on the dedicated high-speed network (24), or within 48 hours (48), with a money-back guarantee for delayed deliveries.',
+    tagline: 'Premium time-definite delivery — 24-hour or 48-hour promise, money-back on delay.',
+    what: 'Notified with effect from 1 August 2026: 24 Speed Post promises delivery within 24 hours and 48 Speed Post within 48 hours, currently across six cities — Delhi, Mumbai, Chennai, Kolkata, Bengaluru and Hyderabad. Retail Speed Post document rates are unchanged; this is an additional premium tier.',
     features: [
-      'Next-day delivery via dedicated network',
-      'OTP-based secure delivery',
+      'Next-day delivery promise (24 Speed Post) via dedicated high-speed network',
+      'OTP-based secure delivery — SMS OTP verifies the recipient before handover',
       '7-days-a-week delivery, including Sundays',
-      'Money-back guarantee on delay',
+      'Money-back guarantee for delayed deliveries',
       'Priority handling and priority air transmission',
-      'Real-time tracking',
+      'Real-time tracking across the delivery journey',
     ],
+    rates: [
+      '24 Speed Post (retail): ≤50 g — ₹38 local / ₹94 across India; 51–250 g — ₹118–154; 251–500 g — ₹140–186',
+      '24 Speed Post (contractual): ₹38 – ₹100 per item',
+      '48 Speed Post (retail): ₹61 – ₹121 per item',
+      '48 Speed Post (contractual): ₹48 – ₹72 per item',
+      'GST extra',
+    ],
+    ratesNote: 'Notified ranges by weight and distance (notification of July 2026, effective 1 August 2026).',
+    rules: [
+      'Available only in Delhi, Mumbai, Chennai, Kolkata, Bengaluru and Hyderabad at present',
+      'Documents only — items with resale value move under the parcel category',
+    ],
+    link: { label: 'Official 24/48 Speed Post page', href: 'https://www.indiapost.gov.in/speedpost/homepage' },
   },
   {
     id: 'ipp',
@@ -321,13 +324,31 @@ export const PRODUCTS: Product[] = [
     id: 'posb',
     name: 'Post Office Savings Bank (POSB)',
     category: 'financial',
-    tagline: '9 small savings schemes — SB to Sukanya Samriddhi.',
-    what: 'The 160-year-old savings bank of India Post: Savings Account, RD, TD, NSC, KVP, MIS, SCSS, PPF and SSA — with rates notified quarterly (unchanged since April 2021).',
+    tagline: 'Small savings shelf — SB to Sukanya Samriddhi (plus MSSC for existing holders).',
+    what: 'The 160-year-old savings bank of India Post: Savings Account, RD, TD, NSC, KVP, MIS, SCSS, PPF and SSA — with rates notified quarterly (unchanged since April 2021). The tenth certificate, MSSC, closed for fresh accounts on 31 March 2025.',
     features: [
       'Savings 4.0% · TD up to 7.5% (5-yr) · NSC 7.7% · KVP 7.5% (115 months)',
       'MIS 7.4% monthly · SCSS 8.2% · PPF 7.1% · SSA 8.2% (Oct–Dec 2026)',
       '§80C on 5-yr TD, NSC, SCSS, PPF, SSA',
       'eBanking and IPPB linkage',
+    ],
+  },
+  {
+    id: 'mssc-product',
+    name: 'Mahila Samman Savings Certificate (MSSC)',
+    category: 'financial',
+    tagline: 'Women-only 2-year certificate at 7.5% — CLOSED for fresh accounts since 31 March 2025.',
+    what: 'A special two-year certificate for women and girl children announced in Budget 2023-24, framed under the GSP Act 1873. Accounts could be opened from 1 April 2023 to 31 March 2025; existing certificates run to maturity (last maturities by 31 March 2027).',
+    features: [
+      '7.5% p.a. compounded quarterly — ₹1,000 grows to about ₹1,160 in 2 years',
+      'Deposit window was ₹1,000 to ₹2 lakh (aggregate)',
+      'Partial withdrawal up to 40% of the balance once, after 1 year',
+      'Premature closure after 6 months at SB rate; compassionate closure keeps full interest',
+      'No §80C benefit; interest taxable as per slab',
+    ],
+    rules: [
+      'CLOSED for fresh accounts since 31 March 2025 — do not accept new MSSC deposits at counters',
+      'Existing certificates continue to maturity with full benefits',
     ],
   },
   {

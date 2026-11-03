@@ -22,8 +22,9 @@ import {
 } from 'lucide-react'
 import { AppShell } from '@/components/dak/AppShell'
 import { Card, Kicker, Pill, ViewHeader, fadeUp } from '@/components/dak/ui/bits'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
 import type { Navigate } from '@/components/dak/types'
-import { CHAPTER_COUNT, SUBJECTS, TRACKS, chaptersBySubject } from '@/data/study'
+import { chapterCount, chaptersBySubject } from '@/lib/knowledge'
 import type { ProgressApi } from '@/hooks/useProgress'
 
 type IconType = ComponentType<{ className?: string }>
@@ -51,11 +52,17 @@ export default function AcademyView({
   initialSubject?: string
   progress: ProgressApi
 }) {
-  const [subjectId, setSubjectId] = useState(initialSubject ?? SUBJECTS[0].id)
-  const [trackId, setTrackId] = useState(TRACKS[0].id)
+  const { kb } = useKnowledge()
+  const TRACKS = kb?.study.tracks ?? []
+  const SUBJECTS = kb?.study.subjects ?? []
+  const allChapters = kb?.study.chapters ?? []
+  const CHAPTER_COUNT = chapterCount(allChapters)
+
+  const [subjectId, setSubjectId] = useState(initialSubject ?? SUBJECTS[0]?.id ?? 'products')
+  const [trackId, setTrackId] = useState(TRACKS[0]?.id ?? 'mts')
 
   const selected = SUBJECTS.find((s) => s.id === subjectId) ?? SUBJECTS[0]
-  const chapters = chaptersBySubject(selected.id)
+  const chapters = chaptersBySubject(allChapters, selected.id)
   const readInSubject = chapters.filter((c) => progress.readSet.has(c.id)).length
   const totalMinutes = chapters.reduce((sum, c) => sum + c.minutes, 0)
   const resume = progress.resumeChapter
@@ -163,8 +170,8 @@ export default function AcademyView({
           <Kicker icon={Layers}>Subjects</Kicker>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             {SUBJECTS.map((s) => {
-              const total = chaptersBySubject(s.id).length
-              const done = chaptersBySubject(s.id).filter((c) => progress.readSet.has(c.id)).length
+              const total = chaptersBySubject(allChapters, s.id).length
+              const done = chaptersBySubject(allChapters, s.id).filter((c) => progress.readSet.has(c.id)).length
               const Icon = SUBJECT_ICONS[s.icon] ?? BookOpen
               const active = s.id === subjectId
               return (

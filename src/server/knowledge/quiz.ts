@@ -1,13 +1,11 @@
-/* DAK 360 — Practice question bank (PYQ-style MCQs, Nov 2026 rates) */
+/* ═══════════════════════════════════════════════════════════════════
+ * DAK 360 — KNOWLEDGE BRAIN · practice question bank (backend)
+ * PYQ-style MCQs on the verified Nov 2026 rate book. New questions
+ * q51–q60 cover 24/48 Speed Post, the document definition, MSSC,
+ * deceased claims, walk-in discounts and compensation rules.
+ * ═══════════════════════════════════════════════════════════════════ */
 
-export interface QuizQuestion {
-  id: string
-  subjectId: string
-  q: string
-  options: string[]
-  answer: number
-  explain: string
-}
+import type { QuizQuestion } from './types'
 
 export const QUIZ_BANK: QuizQuestion[] = [
   // Products & rates
@@ -325,7 +323,7 @@ export const QUIZ_BANK: QuizQuestion[] = [
     q: 'The Indian Post Office Act 1898 was replaced by:',
     options: ['Post Office Act 2023', 'India Post Act 2020', 'Postal Corporation Act 2019', 'It still applies'],
     answer: 0,
-    explain: 'The Post Office Act 2023 came into force on 18 October 2024; the Post Office Regulations 2024 carry the operational rules and tariff schedules.',
+    explain: 'The Post Office Act 2023 came into force on 18 June 2024 (S.O. 2352(E) dated 17.06.2024); the Post Office Regulations 2024 carry the operational rules and tariff schedules.',
   },
   {
     id: 'q40',
@@ -417,17 +415,95 @@ export const QUIZ_BANK: QuizQuestion[] = [
     answer: 2,
     explain: 'APS shipments move via 1 CBPO/2 CBPO and always bill under “Other States”.',
   },
+  {
+    id: 'q51',
+    subjectId: 'products',
+    q: 'Under 24 Speed Post (retail), a document up to 50 g costs:',
+    options: ['₹19 local / ₹47 across India', '₹38 local / ₹94 across India', '₹61 for all destinations', '₹25 flat'],
+    answer: 1,
+    explain: '24 Speed Post: up to 50 g costs ₹38 local and ₹94 for delivery across India (GST extra) — double the regular Speed Post document rate, for the 24-hour delivery promise.',
+  },
+  {
+    id: 'q52',
+    subjectId: 'products',
+    q: 'The 24/48 Speed Post services are currently available in:',
+    options: ['All district headquarters', 'Six cities — Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad', 'Only the four metros', 'State capitals only'],
+    answer: 1,
+    explain: 'The time-definite 24/48 Speed Post tier is currently available in six cities: Delhi, Mumbai, Chennai, Kolkata, Bengaluru and Hyderabad.',
+  },
+  {
+    id: 'q53',
+    subjectId: 'products',
+    q: 'The first-ever notified definition of a “document” (July 2026) includes:',
+    options: [
+      'Only personal letters',
+      'Any item up to 2 kg',
+      'Letters and printed/complimentary items without resale value (banking kits, PAN/Aadhaar cards, greeting items up to 500 g)',
+      'Everything booked at a counter',
+    ],
+    answer: 2,
+    explain: 'A document = a letter and any printed or complimentary items without resale value — banking/financial/insurance items, government documents (PAN, Aadhaar, EPIC, passport, DL) and Rakhi/greeting items up to 500 g. The rest is parcel category.',
+  },
+  {
+    id: 'q54',
+    subjectId: 'banking',
+    q: 'The Mahila Samman Savings Certificate (MSSC):',
+    options: [
+      'Is open to all customers at 7.5% for 5 years',
+      'Paid 7.5% compounded quarterly for 2 years and closed for fresh accounts on 31 March 2025',
+      'Is a §80C scheme for women',
+      'Matures in 115 months like KVP',
+    ],
+    answer: 1,
+    explain: 'MSSC: 7.5% p.a. compounded quarterly, 2-year tenure, ₹1,000–₹2 lakh for women/girl children. The fresh-account window closed on 31 March 2025; existing certificates mature by 31 March 2027. Not §80C eligible.',
+  },
+  {
+    id: 'q55',
+    subjectId: 'banking',
+    q: 'A POSB depositor dies without nomination; the balance is ₹4.5 lakh. The claim can be settled without a succession certificate:',
+    options: ['False — a court certificate is always needed', 'True — up to ₹5 lakh via the indemnity-bond route', 'Only up to ₹1 lakh', 'Only with a joint holder'],
+    answer: 1,
+    explain: 'Without nomination, claims up to ₹5 lakh are settled on an indemnity bond and affidavit without a succession certificate; above ₹5 lakh legal evidence is required.',
+  },
+  {
+    id: 'q56',
+    subjectId: 'organisation',
+    q: 'The Post Office Act, 2023 came into force on:',
+    options: ['24 August 2023', '18 June 2024', '18 October 2024', '1 April 2025'],
+    answer: 1,
+    explain: 'The Post Office Act 2023 (assent 24 Aug 2023) was brought into force w.e.f. 18 June 2024 vide Notification S.O. 2352(E) dated 17.06.2024, repealing the Indian Post Office Act 1898.',
+  },
+  {
+    id: 'q57',
+    subjectId: 'organisation',
+    q: 'Under the Post Office Act 2023, the Post Office has the exclusive privilege of:',
+    options: ['Conveying all letters in India', 'Issuing postage stamps', 'Running parcel services', 'Operating payments banks'],
+    answer: 1,
+    explain: 'The 2023 Act retained the exclusive privilege only for ISSUING POSTAGE STAMPS — the 1898 Act’s letter-conveyance monopoly is gone.',
+  },
+  {
+    id: 'q58',
+    subjectId: 'operations',
+    q: 'A walk-in customer books Speed Post documents worth ₹1,20,000 in a day from the same sender address. The daily-revenue discount is:',
+    options: ['5%', '10%', '15%', 'No discount'],
+    answer: 1,
+    explain: 'Speed Post walk-in discount: 5% for daily revenue of ₹2,000–₹1,00,000 and 10% above ₹1,00,000 — same sender address, irrespective of the number of bookings in the day.',
+  },
+  {
+    id: 'q59',
+    subjectId: 'operations',
+    q: 'A Speed Post article is lost in transmission. Compensation payable:',
+    options: ['Only the postage', 'Double the Speed Post charges or ₹1,000, whichever is less', 'The declared value always', '₹5,000 flat'],
+    answer: 1,
+    explain: 'Loss, pilferage or damage of a Speed Post article: double the Speed Post charges or ₹1,000, whichever is less. Delay: refund of Speed Post charges.',
+  },
+  {
+    id: 'q60',
+    subjectId: 'banking',
+    q: 'A silent (dormant) POSB account is one with no operation for:',
+    options: ['1 financial year', '2 complete financial years', '3 complete financial years', '5 years'],
+    answer: 2,
+    explain: 'An account not operated for 3 complete financial years becomes silent; revive with fresh KYC and one transaction.',
+  },
 ]
 
-export function dailyDrill(n = 5, seed = new Date().toISOString().slice(0, 10)): QuizQuestion[] {
-  // Deterministic shuffle by date-seed so "today's drill" is stable all day
-  let h = 0
-  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
-  const arr = [...QUIZ_BANK]
-  for (let i = arr.length - 1; i > 0; i--) {
-    h = (h * 1103515245 + 12345) >>> 0
-    const j = h % (i + 1)
-    ;[arr[i], arr[j]] = [arr[j], arr[i]]
-  }
-  return arr.slice(0, n)
-}

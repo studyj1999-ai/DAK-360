@@ -1,13 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════════
- * DAK 360 — Postal Life Insurance (PLI) & Rural Postal Life Insurance
- * (RPLI) data — verified 3 Nov 2026.
- *
- * Bonus rates: FY 2026-27 (effective 1 April 2026) — PLI Gazette
- * notification (WLA ₹76, EA ₹52, AEA ₹48 per ₹1,000 SA; terminal bonus
- * ₹20 per ₹10,000 capped at ₹1,000 for 20-year+ WLA/EA policies).
- * RPLI: latest declared reversionary bonus (WLA ₹60, EA ₹48, AEA ₹45).
- * Eligibility expansion: from 14 Aug 2026 an operative savings account
- * (POSB or any scheduled bank) is an additional RPLI eligibility route.
+ * DAK 360 — KNOWLEDGE BRAIN · PLI & RPLI (backend)
+ * Bonus rates: FY 2026-27 (effective 1 April 2026) — PLI WLA ₹76,
+ * EA ₹52, AEA ₹48 per ₹1,000 SA; terminal bonus ₹20 per ₹10,000
+ * capped ₹1,000 (20-year+ WLA/EA). RPLI latest declaration: WLA ₹60,
+ * EA ₹48, AEA ₹45. Eligibility expansion: from 14 Aug 2026 an
+ * operative savings account (POSB or any scheduled bank) is an
+ * additional RPLI eligibility route. Verified 3 Nov 2026.
  * ═══════════════════════════════════════════════════════════════════ */
 
 export const PLI_INTRO = {
@@ -19,18 +17,8 @@ export const PLI_INTRO = {
     'Both funds are administered by the Directorate of Postal Life Insurance, Department of Posts. Policies are traditional participating plans — they earn simple reversionary bonuses declared annually.',
 }
 
-export interface InsurancePolicy {
-  id: string
-  name: string
-  hindiName: string
-  plan: string
-  family: 'PLI' | 'RPLI'
-  entryAge: string
-  maxSa: string
-  term: string
-  bonus: string
-  features: string[]
-}
+import type { InsurancePolicy } from './types'
+
 
 export const PLI_POLICIES: InsurancePolicy[] = [
   {

@@ -1,19 +1,19 @@
 /* ═══════════════════════════════════════════════════════════════════
- * DAK 360 — Post Office Savings Bank (small savings) data
- * Interest rates: Q3 FY 2026-27 (1 Oct – 31 Dec 2026), unchanged since
- * Q1 CY 2021 per Ministry of Finance quarterly notifications.
+ * DAK 360 — KNOWLEDGE BRAIN · Post Office Savings Bank schemes
+ *
+ * Interest rates: Q3 FY 2026-27 (1 Oct – 31 Dec 2026), notified by the
+ * Ministry of Finance — verified 3 Nov 2026, unchanged since Q1 CY 2021.
  * Scheme rules: National Savings Schemes as amended (2023-2026).
+ * MSSC status: fresh accounts closed since 31 March 2025 (Budget 2025-26
+ * did not extend the window) — kept for study/exam use; the last
+ * certificates mature by 31 March 2027.
  * ═══════════════════════════════════════════════════════════════════ */
+
+import type { PosbRateRow, PosbScheme } from './types'
 
 export const POSB_RATES_QUARTER = '1 October – 31 December 2026'
 export const POSB_RATES_NOTE =
   'Rates are notified quarterly by the Ministry of Finance and have remained unchanged since 1 April 2021. The table below is the current (Q3 FY 2026-27) notification.'
-
-export interface PosbRateRow {
-  scheme: string
-  rate: string
-  freq: string
-}
 
 export const POSB_RATE_TABLE: PosbRateRow[] = [
   { scheme: 'Savings Deposit (SB)', rate: '4.0% p.a.', freq: 'Annual, on minimum balance between the 10th and the last day of each month' },
@@ -28,30 +28,15 @@ export const POSB_RATE_TABLE: PosbRateRow[] = [
   { scheme: 'Senior Citizen Savings Scheme (SCSS) — 5 years', rate: '8.2% p.a.', freq: 'Quarterly payout · §80C' },
   { scheme: 'Public Provident Fund (PPF) — 15 years', rate: '7.1% p.a.', freq: 'Compounded annually · §80C' },
   { scheme: 'Sukanya Samriddhi Account (SSA)', rate: '8.2% p.a.', freq: 'Compounded annually · §80C' },
+  { scheme: 'Mahila Samman Savings Certificate (MSSC)', rate: '7.5% p.a. (quarterly compounding)', freq: 'Closed for fresh accounts since 31 March 2025 · existing certificates mature by 31 March 2027' },
 ]
-
-export interface PosbScheme {
-  id: string
-  name: string
-  short: string
-  headline: string
-  rate: string
-  minOpen: string
-  maxDeposit: string
-  tenure: string
-  who: string
-  interest: string
-  tax: string
-  features: string[]
-  rules: string[]
-  goodToKnow: string
-}
 
 export const POSB_SCHEMES: PosbScheme[] = [
   {
     id: 'sb',
     name: 'Savings Account',
     short: 'SB',
+    status: 'open',
     headline: 'The gateway account — every postal customer starts here.',
     rate: '4.0% p.a.',
     minOpen: '₹500 (₹500 minimum balance; ₹1,000 for cheque facility)',
@@ -78,6 +63,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'rd',
     name: 'National Savings Recurring Deposit',
     short: 'RD',
+    status: 'open',
     headline: 'Small monthly habits, compounded quarterly.',
     rate: '6.7% p.a. (compounded quarterly)',
     minOpen: '₹100 per month (multiples of ₹10)',
@@ -104,6 +90,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'td',
     name: 'National Savings Time Deposit',
     short: 'TD',
+    status: 'open',
     headline: 'Four tenures, annual interest, 5-year variant saves tax.',
     rate: '1 yr 6.9% · 2 yr 7.0% · 3 yr 7.1% · 5 yr 7.5% p.a.',
     minOpen: '₹1,000 (multiples of ₹100)',
@@ -127,6 +114,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'nsc',
     name: 'National Savings Certificate (VIII issue)',
     short: 'NSC',
+    status: 'open',
     headline: '₹1,000 grows to about ₹1,449 in 5 years at 7.7%.',
     rate: '7.7% p.a. (compounded annually)',
     minOpen: '₹1,000 (multiples of ₹100)',
@@ -151,6 +139,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'kvp',
     name: 'Kisan Vikas Patra',
     short: 'KVP',
+    status: 'open',
     headline: 'Money doubles in 115 months.',
     rate: '7.5% p.a.',
     minOpen: '₹1,000 (multiples of ₹100)',
@@ -175,6 +164,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'mis',
     name: 'Senior/Monthly Income Account (POMIS)',
     short: 'MIS',
+    status: 'open',
     headline: 'Fixed monthly income for 5 years.',
     rate: '7.4% p.a. (paid monthly)',
     minOpen: '₹1,000 (multiples of ₹100)',
@@ -199,6 +189,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'scss',
     name: 'Senior Citizen Savings Scheme',
     short: 'SCSS',
+    status: 'open',
     headline: 'The highest-return post office scheme for 60+.',
     rate: '8.2% p.a. (paid quarterly)',
     minOpen: '₹1,000 (multiples of ₹1,000)',
@@ -223,6 +214,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'ppf',
     name: 'Public Provident Fund',
     short: 'PPF',
+    status: 'open',
     headline: 'The sovereign savings staple — EEE tax status.',
     rate: '7.1% p.a. (compounded annually)',
     minOpen: '₹500 per year',
@@ -247,6 +239,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     id: 'ssa',
     name: 'Sukanya Samriddhi Account',
     short: 'SSA',
+    status: 'open',
     headline: 'For the girl child — highest small-savings rate.',
     rate: '8.2% p.a. (compounded annually)',
     minOpen: '₹250 per year',
@@ -257,7 +250,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     tax: 'EEE under §80C — deposit, interest and maturity all tax-free',
     features: [
       'Deposits needed for only 15 years; the account keeps earning for 21',
-      'Withdrawal of 50% of the balance allowed for the girl’s education/m marriage after she turns 18',
+      'Withdrawal of 50% of the balance allowed for the girl’s education/marriage after she turns 18',
       'Account can operate from anywhere in India — transferable',
       'After the girl turns 18, she becomes the operator of the account',
     ],
@@ -267,9 +260,50 @@ export const POSB_SCHEMES: PosbScheme[] = [
     ],
     goodToKnow: 'SSA facts examiners test: min age 10, two-account cap, 50% education withdrawal at 18, deposits stop after 15 years, maturity 21 years.',
   },
+  {
+    id: 'mssc',
+    name: 'Mahila Samman Savings Certificate',
+    short: 'MSSC',
+    status: 'closed',
+    headline: 'Two-year women-only certificate at 7.5% — window closed 31 March 2025.',
+    rate: '7.5% p.a. (compounded quarterly)',
+    minOpen: '₹1,000 (multiples of ₹100)',
+    maxDeposit: '₹2 lakh in aggregate (all MSSC accounts combined)',
+    tenure: '2 years from the date of opening',
+    who: 'Any woman for herself, or a guardian for a girl child (minor girl)',
+    interest: '7.5% p.a. compounded quarterly, payable at maturity — ₹1,000 grows to about ₹1,160 in 2 years',
+    tax: 'Interest taxable as per slab; no §80C benefit',
+    features: [
+      'Announced in Union Budget 2023-24; accounts could be opened from 1 April 2023 to 31 March 2025 under the Mahila Samman Savings Certificate Scheme, 2023 (GSP Act 1873)',
+      'Partial withdrawal up to 40% of the balance allowed once, after 1 year from opening',
+      'Premature closure after 6 months allowed with interest at the SB rate; full interest preserved in compassionate cases (death, life-threatening disease, medical treatment)',
+      'Existing certificates continue to maturity — the last maturities fall due by 31 March 2027',
+    ],
+    rules: [
+      'The window for FRESH accounts closed on 31 March 2025 — Budget 2025-26 did not extend it. Counter staff must not accept new deposits under MSSC.',
+      'No joint accounts — single woman or guardian for a minor girl only',
+      'Transferable between post offices like other certificate schemes',
+    ],
+    goodToKnow:
+      'Exam favourite: MSSC = 7.5% quarterly compounding, 2 years, ₹1,000–₹2 lakh, women/girls only, 40% partial withdrawal after 1 year. The classic trap: it is NOT §80C eligible and it is now CLOSED for fresh accounts.',
+  },
+]
+
+/** Common POSB / small-savings rules (apply across schemes). */
+export const POSB_COMMON_RULES = [
+  'Small savings are governed by the Government Savings Promotion Act, 1873 (as amended) — the PPF remains under its own Public Provident Fund Act, 1968.',
+  'KYC under PMLA rules is mandatory at opening: Aadhaar-based eKYC or passport/voter card/driving licence/NREGA card with address proof.',
+  'Single accounts: one per adult; joint accounts: up to 3 adults, one per combination; minors 10+ may open and operate accounts themselves.',
+  'Nomination is available under Section 57 of the GSP Act 1873 — register it at opening (or later); it can be changed any time during the account’s currency.',
+  'An account not operated in 3 complete financial years becomes silent; revive it with a fresh KYC and one transaction.',
+  'Deceased claims: with a valid nomination, the nominee is paid on simple ID proof; without nomination, claims up to ₹5 lakh can be settled without a succession certificate (indemnity bond and affidavit route); above that, legal evidence is required.',
+  'Accounts are transferable between any two post offices in India on request; cheque facility requires a ₹1,000 minimum balance (SB).',
+  'Interest is taxable as per slab unless the scheme is exempt (PPF/SSA interest); the Department does not deduct TDS on most POSB interest — TDS rules apply to SCSS above the threshold.',
+  'Deposits above ₹10 lakh in a financial year require quoting of PAN; cash transactions above ₹50,000 in a single day require PAN.',
+  'Premature-closure, extension and default-revival rules differ from scheme to scheme — the scheme cards in this section carry the exact current rule for each.',
 ]
 
 export const POSB_SOURCE = {
   rates: 'Ministry of Finance quarterly small savings notification for 1 Oct – 31 Dec 2026 (Q3 FY 2026-27) — all rates unchanged',
-  rules: 'National Small Savings Rules and scheme-specific rules as amended (SCSS cap ₹30 lakh from 1 Apr 2023; SSA min ₹250; KVP 115 months)',
+  rules: 'National Small Savings Rules and scheme-specific rules as amended (SCSS cap ₹30 lakh from 1 Apr 2023; SSA min ₹250; KVP 115 months; MSSC window closed 31 Mar 2025)',
 }

@@ -19,9 +19,9 @@ import { AppShell } from '@/components/dak/AppShell'
 import { Card, Kicker, Pill, StatTile, ViewHeader, fadeUp } from '@/components/dak/ui/bits'
 import { Progress } from '@/components/ui/progress'
 import type { Navigate } from '@/components/dak/types'
-import { SUBJECTS } from '@/data/study'
-import { QUIZ_BANK, dailyDrill } from '@/data/quiz'
-import type { QuizQuestion } from '@/data/quiz'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
+import { dailyDrill } from '@/lib/knowledge'
+import type { QuizQuestion } from '@/lib/knowledge'
 import type { ProgressApi } from '@/hooks/useProgress'
 
 type Phase = 'setup' | 'active' | 'done'
@@ -36,6 +36,10 @@ export default function QuizView({
   initialSubject?: string
   progress: ProgressApi
 }) {
+  const { kb } = useKnowledge()
+  const QUIZ_BANK = kb?.quiz.bank ?? []
+  const SUBJECTS = kb?.study.subjects ?? []
+
   const [filter, setFilter] = useState<string>(initialSubject ?? 'all')
   const [phase, setPhase] = useState<Phase>('setup')
   const [questions, setQuestions] = useState<QuizQuestion[]>([])
@@ -45,7 +49,7 @@ export default function QuizView({
 
   const pool = useMemo(
     () => (filter === 'all' ? QUIZ_BANK : QUIZ_BANK.filter((q) => q.subjectId === filter)),
-    [filter],
+    [filter, QUIZ_BANK],
   )
 
   const accuracy =
@@ -185,7 +189,7 @@ export default function QuizView({
                 </button>
                 <button
                   type="button"
-                  onClick={() => start(dailyDrill(5))}
+                  onClick={() => start(dailyDrill(QUIZ_BANK, 5))}
                   className="flex min-h-[120px] flex-col justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-left transition-all hover:border-[#F5C542]/40 hover:bg-white/[0.07]"
                 >
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#C8102E]/20">

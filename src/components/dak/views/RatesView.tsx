@@ -38,25 +38,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import {
-  DOMESTIC_TARIFF,
-  INTERNATIONAL,
-  LAST_MILE,
-  PARCEL_DISCOUNTS,
-  PARCEL_RULES,
-  PARCEL_TABLES,
-  PARCEL_ZONE_LABELS,
-  PARCEL_ZONES,
-  RATE_SOURCES,
-  RATES_UPDATED,
-  REMITTANCE,
-  SPEED_DOC_ZONES,
-  SPEED_POST_DOCS,
-  SPEED_POST_FACTS,
-  VAS_DOMESTIC,
-  type ParcelZone,
-  type SpeedZone,
-} from '@/data/rates'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
+import type { ParcelZone, SpeedZone } from '@/lib/knowledge'
 import {
   bookPostage,
   codFee,
@@ -120,6 +103,9 @@ const DOMESTIC_ICONS: Record<string, ComponentType<{ className?: string }>> = {
 /* ═══ 1. DOMESTIC — first-class mail & printed matter ═══ */
 
 function DomesticTab() {
+  const { kb } = useKnowledge()
+  if (!kb) return null
+  const DOMESTIC_TARIFF = kb.rates.domesticTariff
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       {DOMESTIC_TARIFF.map((t, i) => {
@@ -141,6 +127,12 @@ function DomesticTab() {
 /* ═══ 2. SPEED POST — documents (effective 1 Oct 2025) ═══ */
 
 function SpeedTab() {
+  const { kb } = useKnowledge()
+  if (!kb) return null
+  const SPEED_POST_DOCS = kb.rates.speedPostDocs
+  const SPEED_DOC_ZONES = kb.rates.speedDocZones
+  const SPEED_POST_FACTS = kb.rates.speedPostFacts
+  const SPEED_2448 = kb.rates.speed2448
   return (
     <div className="space-y-4">
       <motion.div {...fadeUp}>
@@ -193,8 +185,29 @@ function SpeedTab() {
                     {d}
                   </li>
                 ))}
+                {SPEED_POST_FACTS.walkInDiscounts.map((w) => (
+                  <li
+                    key={w.daily}
+                    className="flex items-center gap-2.5 rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-3.5 py-2.5 text-[12px] font-bold text-emerald-300"
+                  >
+                    <BadgePercent className="h-4 w-4 shrink-0" />
+                    {w.daily} → {w.discount}
+                  </li>
+                ))}
               </ul>
             </div>
+          </div>
+
+          <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+            <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">Compensation</p>
+            <ul className="mt-2 space-y-1.5">
+              {SPEED_POST_FACTS.compensation.map((c) => (
+                <li key={c} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-200">
+                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  {c}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <RateTable
@@ -205,6 +218,49 @@ function SpeedTab() {
           />
         </Card>
       </motion.div>
+
+      {/* ── 24/48 Speed Post (from 1 Aug 2026) ── */}
+      <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.07 }}>
+        <Card className="border-[#38BDF8]/25">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Kicker icon={Zap}>24/48 Speed Post — time-definite premium tier</Kicker>
+            <Pill tone="teal">effective {SPEED_2448.effective}</Pill>
+          </div>
+          <p className="mt-2.5 text-[12.5px] leading-relaxed text-slate-300">
+            Next-day (24) or 48-hour delivery with a money-back guarantee — currently in{' '}
+            <span className="font-bold text-white">{SPEED_2448.cities.join(', ')}</span>. Regular retail Speed Post
+            document rates above are unchanged; this is an additional premium tier.
+          </p>
+          <RateTable
+            head={['Service', 'Customer', 'Notified rates (GST extra)']}
+            rows={SPEED_2448.products.map((p) => [
+              p.name,
+              'Retail',
+              `${p.retail} — ${p.retailSlabs.join('; ')}`,
+            ])}
+            caption="Notified ranges by weight and destination"
+            dense
+          />
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Contractual</p>
+          <ul className="mt-1.5 space-y-1.5">
+            {SPEED_2448.products.map((p) => (
+              <li key={p.id} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-200">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                {p.name} (contractual): {p.contractual}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[11px] font-black uppercase tracking-wider text-slate-400">Document definition (first-ever notified)</p>
+          <ul className="mt-1.5 space-y-1.5">
+            {SPEED_2448.documentDefinition.map((d) => (
+              <li key={d} className="flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-300">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                {d}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </motion.div>
     </div>
   )
 }
@@ -212,7 +268,18 @@ function SpeedTab() {
 /* ═══ 3. PARCEL — zonal tariff (effective 1 Aug 2026) ═══ */
 
 function ParcelTab() {
-  const [tableId, setTableId] = useState(PARCEL_TABLES[0].id)
+  const { kb } = useKnowledge()
+
+  const [tableId, setTableId] = useState('ipp-retail')
+
+  if (!kb) return null
+  const PARCEL_TABLES = kb.rates.parcelTables
+  const PARCEL_ZONES = kb.rates.parcelZones
+  const PARCEL_ZONE_LABELS = kb.rates.parcelZoneLabels
+  const LAST_MILE = kb.rates.lastMile
+  const PARCEL_DISCOUNTS = kb.rates.parcelDiscounts
+  const PARCEL_RULES = kb.rates.parcelRules
+  const PARCEL_REGULATIONS = kb.rates.parcelRegulations
   const table = PARCEL_TABLES.find((t) => t.id === tableId) ?? PARCEL_TABLES[0]
 
   return (
@@ -308,6 +375,18 @@ function ParcelTab() {
               </li>
             ))}
           </ul>
+
+          <p className="mt-5 text-[11px] font-black uppercase tracking-wider text-slate-400">
+            Parcel regulations — Post Office Regulations, 2024
+          </p>
+          <ul className="mt-2 space-y-2">
+            {PARCEL_REGULATIONS.map((r) => (
+              <li key={r} className="flex items-start gap-2.5 text-[12px] leading-relaxed text-slate-300">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                {r}
+              </li>
+            ))}
+          </ul>
         </Card>
       </motion.div>
     </div>
@@ -317,6 +396,10 @@ function ParcelTab() {
 /* ═══ 4. VAS & remittance ═══ */
 
 function VasTab() {
+  const { kb } = useKnowledge()
+  if (!kb) return null
+  const VAS_DOMESTIC = kb.rates.vasDomestic
+  const REMITTANCE = kb.rates.remittance
   return (
     <div className="space-y-4">
       <motion.div {...fadeUp}>
@@ -357,6 +440,9 @@ function VasTab() {
 /* ═══ 5. INTERNATIONAL ═══ */
 
 function IntlTab() {
+  const { kb } = useKnowledge()
+  if (!kb) return null
+  const INTERNATIONAL = kb.rates.international
   return (
     <div className="space-y-4">
       <motion.div {...fadeUp}>
@@ -459,19 +545,25 @@ function WarnBox({ text }: { text: string }) {
 }
 
 function CalculatorsTab({ navigate }: { navigate: Navigate }) {
+  const { kb } = useKnowledge()
   /* postage: letter / book post / speed post document */
   const [productId, setProductId] = useState<PostageProductId>('letter')
   const [weightG, setWeightG] = useState('100')
   const [speedZone, setSpeedZone] = useState<SpeedZone>('upto200')
 
   /* parcel */
-  const [parcelTableId, setParcelTableId] = useState(PARCEL_TABLES[0].id)
+  const [parcelTableId, setParcelTableId] = useState('ipp-retail')
   const [parcelZone, setParcelZone] = useState<ParcelZone>('withinState')
   const [parcelWeightG, setParcelWeightG] = useState('1000')
 
   /* VAS fees */
   const [insuredValue, setInsuredValue] = useState('1000')
   const [codAmount, setCodAmount] = useState('1500')
+
+  const SPEED_DOC_ZONES = kb?.rates.speedDocZones ?? []
+  const SPEED_POST_DOCS = kb?.rates.speedPostDocs ?? []
+  const PARCEL_TABLES = kb?.rates.parcelTables ?? []
+  const PARCEL_ZONE_LABELS = kb?.rates.parcelZoneLabels ?? ({} as Record<ParcelZone, string>)
 
   const weight = Number(weightG) || 0
   const productLabel = POSTAGE_PRODUCTS.find((p) => p.id === productId)?.label ?? 'Letter'
@@ -480,11 +572,11 @@ function CalculatorsTab({ navigate }: { navigate: Navigate }) {
       ? letterPostage(weight)
       : productId === 'book'
         ? bookPostage(weight)
-        : speedPostDoc(weight, speedZone)
+        : speedPostDoc(SPEED_POST_DOCS, weight, speedZone)
   const postageOverLimit = weight > 0 && postage < 0
 
   const parcelWeight = Number(parcelWeightG) || 0
-  const parcelTotal = parcelRate(parcelTableId, parcelWeight, parcelZone)
+  const parcelTotal = parcelRate(PARCEL_TABLES, parcelTableId, parcelWeight, parcelZone)
   const parcelOverLimit = parcelWeight > 0 && parcelTotal < 0
 
   const insured = Number(insuredValue) || 0
@@ -700,6 +792,8 @@ function CalculatorsTab({ navigate }: { navigate: Navigate }) {
 /* ═══ view ═══ */
 
 export default function RatesView({ navigate, initialTab }: { navigate: Navigate; initialTab?: string }) {
+  const { kb } = useKnowledge()
+
   const [tab, setTab] = useState<RateTab>(
     RATE_TABS.includes(initialTab as RateTab) ? (initialTab as RateTab) : 'domestic',
   )
@@ -714,7 +808,7 @@ export default function RatesView({ navigate, initialTab }: { navigate: Navigate
       <ViewHeader
         kicker="Rate book"
         title="Every current rate, one place"
-        sub={`Verified from official sources — India Post tariff page, Gazette notifications and the PIB. Updated ${RATES_UPDATED}.`}
+        sub={`Verified from official sources — India Post tariff page, Gazette notifications and the PIB. Updated ${kb?.rates.updatedAt ?? 'latest check'}.`}
       />
 
       <Tabs value={tab} onValueChange={(t) => setTab(t as RateTab)} className="mt-5">
@@ -754,11 +848,11 @@ export default function RatesView({ navigate, initialTab }: { navigate: Navigate
 
       <div className="mt-8 border-t border-white/8 pt-4">
         <p className="mb-2.5 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
-          Sources — verified {RATES_UPDATED}
+          Sources — verified {kb?.rates.updatedAt ?? ''}
         </p>
         <div className="flex flex-wrap gap-2">
-          {RATE_SOURCES.map((s) => (
-            <SourceLink key={s.href} label={s.label} href={s.href} />
+          {(kb?.rates.sources ?? []).map((src) => (
+            <SourceLink key={src.href} label={src.label} href={src.href} />
           ))}
         </div>
       </div>

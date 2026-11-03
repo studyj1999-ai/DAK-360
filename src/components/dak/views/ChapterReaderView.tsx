@@ -9,8 +9,9 @@ import { AppShell } from '@/components/dak/AppShell'
 import { Card, Note, Pill, RateTable, fadeUp } from '@/components/dak/ui/bits'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import type { Navigate } from '@/components/dak/types'
-import { CHAPTERS, CHAPTER_COUNT, SUBJECTS, chapterIndex, getChapter } from '@/data/study'
-import type { Block } from '@/data/study'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
+import { chapterCount, chapterIndex, getChapter } from '@/lib/knowledge'
+import type { Block } from '@/lib/knowledge'
 import type { ProgressApi } from '@/hooks/useProgress'
 
 /* ── collapsible Q&A card ── */
@@ -79,7 +80,12 @@ export default function ChapterReaderView({
   navigate: Navigate
   progress: ProgressApi
 }) {
-  const chapter = getChapter(chapterId)
+  const { kb } = useKnowledge()
+  const CHAPTERS = kb?.study.chapters ?? []
+  const CHAPTER_COUNT = chapterCount(CHAPTERS)
+  const SUBJECTS = kb?.study.subjects ?? []
+
+  const chapter = getChapter(CHAPTERS, chapterId)
 
   /* graceful not-found state */
   if (!chapter) {
@@ -111,7 +117,7 @@ export default function ChapterReaderView({
     )
   }
 
-  const idx = chapterIndex(chapter.id)
+  const idx = chapterIndex(CHAPTERS, chapter.id)
   const subject = SUBJECTS.find((s) => s.id === chapter.subjectId)
   const read = progress.readSet.has(chapter.id)
   const prev = idx > 0 ? CHAPTERS[idx - 1] : undefined

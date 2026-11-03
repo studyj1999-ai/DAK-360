@@ -68,13 +68,10 @@ import {
   fadeUp,
 } from '@/components/dak/ui/bits'
 import type { Navigate } from '@/components/dak/types'
-import {
-  CATEGORY_META,
-  PRODUCTS,
-  PRODUCT_SEARCH_HINTS,
-  type Product,
-  type ProductCategory,
-} from '@/data/products'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
+import type { Product, ProductCategory } from '@/lib/knowledge'
+
+const PRODUCT_SEARCH_HINTS = 'Try: speed post, parcel, 24/48, gyan post, ippb, mssc, scss, aadhaar, digipin…'
 
 /* ── icon mapping per product id (explicit, typed) ── */
 const PRODUCT_ICONS: Record<string, LucideIcon> = {
@@ -104,6 +101,7 @@ const PRODUCT_ICONS: Record<string, LucideIcon> = {
   dnk: Globe2,
   'cod-vpp': HandCoins,
   posb: Landmark,
+  'mssc-product': BadgeIndianRupee,
   'ippb-product': Wallet,
   'pli-product': ShieldCheck,
   'social-security': Users,
@@ -155,7 +153,10 @@ function SectionLabel({ children }: { children: string }) {
 
 /* ── product detail panel (rendered inside the Sheet) ── */
 function ProductDetail({ product, onClose }: { product: Product; onClose: () => void }) {
+  const { kb } = useKnowledge()
+  const CATEGORY_META = kb?.products.categories
   const Icon = PRODUCT_ICONS[product.id] ?? Package
+  if (!CATEGORY_META) return null
   const meta = CATEGORY_META[product.category]
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -259,21 +260,24 @@ export default function ProductsView({
   navigate: Navigate
   initialCategory?: string
 }) {
+  const { kb } = useKnowledge()
+
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<ProductCategory | 'all'>(asCategory(initialCategory))
   const [selected, setSelected] = useState<Product | null>(null)
 
+  const allProducts = useMemo(() => kb?.products.items ?? [], [kb])
   const counts = useMemo(() => {
     const map = new Map<ProductCategory | 'all', number>()
-    map.set('all', PRODUCTS.length)
+    map.set('all', allProducts.length)
     for (const key of CATEGORY_KEYS) map.set(key, 0)
-    for (const p of PRODUCTS) map.set(p.category, (map.get(p.category) ?? 0) + 1)
+    for (const p of allProducts) map.set(p.category, (map.get(p.category) ?? 0) + 1)
     return map
-  }, [])
+  }, [allProducts])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return PRODUCTS.filter((p) => {
+    return allProducts.filter((p) => {
       if (category !== 'all' && p.category !== category) return false
       if (!q) return true
       return (
@@ -282,7 +286,13 @@ export default function ProductsView({
         p.what.toLowerCase().includes(q)
       )
     })
-  }, [query, category])
+  }, [allProducts, query, category])
+
+  /* the app shell only renders workspaces once the knowledge brain is ready */
+  if (!kb) return null
+
+  const CATEGORY_META = kb.products.categories
+  const PRODUCTS = allProducts
 
   const resetFilters = () => {
     setQuery('')

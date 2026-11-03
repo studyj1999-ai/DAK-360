@@ -6,8 +6,10 @@ import { motion } from 'framer-motion'
 import { Calendar } from 'lucide-react'
 import { AppShell } from '@/components/dak/AppShell'
 import { Card, Pill, SourceLink, ViewHeader, fadeUp } from '@/components/dak/ui/bits'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
 import type { Navigate } from '@/components/dak/types'
-import { FEED_SORTED, type FeedItem } from '@/data/feed'
+import { feedSorted } from '@/lib/knowledge'
+import type { FeedItem } from '@/lib/knowledge'
 
 const TAG_TONE: Record<FeedItem['tag'], 'gold' | 'red' | 'green' | 'teal' | 'violet'> = {
   Tariff: 'red',
@@ -18,6 +20,9 @@ const TAG_TONE: Record<FeedItem['tag'], 'gold' | 'red' | 'green' | 'teal' | 'vio
 }
 
 export default function FeedView({ navigate }: { navigate: Navigate }) {
+  const { kb } = useKnowledge()
+  const items = feedSorted(kb?.feed.items ?? [])
+
   return (
     <AppShell
       title="Notifications"
@@ -30,11 +35,11 @@ export default function FeedView({ navigate }: { navigate: Navigate }) {
           kicker="Official feed"
           title="What changed, and when"
           sub="Tariff revisions, bonus declarations and product launches — each item traced to its official source."
-          right={<Pill tone="green">{FEED_SORTED.length} sourced updates</Pill>}
+          right={<Pill tone="green">{items.length} sourced updates</Pill>}
         />
 
         <div className="flex flex-col gap-4">
-          {FEED_SORTED.map((item, i) => (
+          {items.map((item, i) => (
             <motion.article
               key={item.id}
               {...fadeUp}

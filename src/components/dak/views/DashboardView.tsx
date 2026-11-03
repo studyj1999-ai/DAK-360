@@ -22,10 +22,8 @@ import {
   Users,
 } from 'lucide-react'
 import { BAND_ORDER, GREETING_BANDS, useGreeting, type BandId } from '../../dak-preview/greeting'
-import { FEED_SORTED } from '@/data/feed'
-import { CHAPTERS } from '@/data/study'
-import { QUIZ_BANK } from '@/data/quiz'
-import { RATES_UPDATED } from '@/data/rates'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
+import { feedSorted } from '@/lib/knowledge'
 import type { Navigate } from '../types'
 import type { ProgressApi } from '@/hooks/useProgress'
 
@@ -36,6 +34,12 @@ const fadeUp = {
 }
 
 export default function DashboardView({ navigate, progress }: { navigate: Navigate; progress: ProgressApi }) {
+  const { kb } = useKnowledge()
+  const chapters = kb?.study.chapters ?? []
+  const quizCount = kb?.quiz.bank.length ?? 0
+  const feedItems = feedSorted(kb?.feed.items ?? [])
+  const ratesUpdated = kb?.meta.updatedAt ?? ''
+
   const [role] = useState('Aspirant')
   const greeting = useGreeting(role)
   const [previewBand, setPreviewBand] = useState<BandId | null>(null)
@@ -49,17 +53,17 @@ export default function DashboardView({ navigate, progress }: { navigate: Naviga
   const QUICK_ACTIONS = [
     { icon: Send, label: 'Rate book', note: 'Nov 2026 tariffs', tile: 'from-[#C8102E] to-[#E4572E]', go: () => navigate({ name: 'rates' }) },
     { icon: ShieldCheck, label: 'PLI / RPLI', note: 'Bonus FY 2026-27', tile: 'from-[#15803D] to-[#4ADE80]', go: () => navigate({ name: 'pli' }) },
-    { icon: Landmark, label: 'Small savings', note: '9 schemes + calc', tile: 'from-[#B8860B] to-[#F5C542]', go: () => navigate({ name: 'savings' }) },
+    { icon: Landmark, label: 'Small savings', note: 'Schemes + calc', tile: 'from-[#B8860B] to-[#F5C542]', go: () => navigate({ name: 'savings' }) },
     { icon: Bot, label: 'IPPB guide', note: 'Complete module', tile: 'from-[#0D9488] to-[#2DD4BF]', go: () => navigate({ name: 'ippb' }) },
   ]
 
   const WORKSPACES = [
-    { icon: GraduationCap, label: 'Academy', note: `${CHAPTERS.length} manuals · 3 exam tracks`, tile: 'from-[#7C3AED] to-[#A855F7]', go: () => navigate({ name: 'academy' }) },
+    { icon: GraduationCap, label: 'Academy', note: `${chapters.length} manuals · 3 exam tracks`, tile: 'from-[#7C3AED] to-[#A855F7]', go: () => navigate({ name: 'academy' }) },
     { icon: Send, label: 'Rates & Bookings', note: 'Tariffs + 6 calculators', tile: 'from-[#C8102E] to-[#F43F5E]', go: () => navigate({ name: 'rates' }) },
     { icon: Package, label: 'Products', note: 'The full India Post shelf', tile: 'from-[#0D9488] to-[#38BDF8]', go: () => navigate({ name: 'products' }) },
     { icon: Users, label: 'Business & IPPB', note: 'Serve customers end-to-end', tile: 'from-[#15803D] to-[#34D399]', go: () => navigate({ name: 'ippb' }) },
     { icon: Bell, label: 'Notifications', note: 'Verified official feed', tile: 'from-[#B45309] to-[#FBBF24]', go: () => navigate({ name: 'feed' }) },
-    { icon: Target, label: 'Practice', note: `${QUIZ_BANK.length} PYQ-style drills`, tile: 'from-[#BE185D] to-[#F472B6]', go: () => navigate({ name: 'quiz' }) },
+    { icon: Target, label: 'Practice', note: `${quizCount} PYQ-style drills`, tile: 'from-[#BE185D] to-[#F472B6]', go: () => navigate({ name: 'quiz' }) },
   ]
 
   return (
@@ -85,12 +89,12 @@ export default function DashboardView({ navigate, progress }: { navigate: Naviga
             <button
               type="button"
               onClick={() => navigate({ name: 'feed' })}
-              aria-label={`Notifications, ${FEED_SORTED.length} updates`}
+              aria-label={`Notifications, ${feedItems.length} updates`}
               className="relative grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               <Bell className="h-4 w-4" />
               <span className="absolute -right-0.5 -top-0.5 grid h-4 w-4 place-items-center rounded-full bg-[#C8102E] text-[8px] font-black">
-                {FEED_SORTED.length}
+                {feedItems.length}
               </span>
             </button>
             <button
@@ -189,7 +193,7 @@ export default function DashboardView({ navigate, progress }: { navigate: Naviga
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[15px] font-bold">{progress.resumeChapter.title}</p>
                 <p className="mt-0.5 truncate text-[12px] text-slate-300">
-                  Chapter {CHAPTERS.findIndex((c) => c.id === progress.resumeChapter.id) + 1} of {CHAPTERS.length} · ~{progress.resumeChapter.minutes} min
+                  Chapter {chapters.findIndex((c) => c.id === progress.resumeChapter.id) + 1} of {chapters.length} · ~{progress.resumeChapter.minutes} min
                 </p>
                 <div className="mt-3 flex items-center gap-3">
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
@@ -201,7 +205,7 @@ export default function DashboardView({ navigate, progress }: { navigate: Naviga
                   <p className="shrink-0 text-[11px] font-bold text-[#F5C542]">{progress.pct}%</p>
                 </div>
                 <p className="mt-1.5 text-[10.5px] text-slate-400">
-                  {progress.progress.read.length} of {CHAPTERS.length} manuals complete · {progress.streak.days}-day streak
+                  {progress.progress.read.length} of {chapters.length} manuals complete · {progress.streak.days}-day streak
                 </p>
               </div>
               <button
@@ -309,11 +313,11 @@ export default function DashboardView({ navigate, progress }: { navigate: Naviga
               <FileText className="h-4 w-4 text-[#F5C542]" />
               <h2 className="text-[14px] font-black tracking-tight">Official feed</h2>
               <span className="ml-auto rounded-full bg-[#C8102E]/20 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-[#FDA4AF]">
-                Verified · updated {RATES_UPDATED}
+                Verified · updated {ratesUpdated}
               </span>
             </div>
             <div className="mt-3.5 space-y-2">
-              {FEED_SORTED.slice(0, 3).map((f, i) => (
+              {feedItems.slice(0, 3).map((f, i) => (
                 <button
                   key={f.id}
                   type="button"
@@ -341,7 +345,7 @@ export default function DashboardView({ navigate, progress }: { navigate: Naviga
               onClick={() => navigate({ name: 'feed' })}
               className="mt-3 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] text-[12.5px] font-bold text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
             >
-              View all {FEED_SORTED.length} updates <ArrowRight className="h-3.5 w-3.5" />
+              View all {feedItems.length} updates <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </motion.div>
 
@@ -401,7 +405,7 @@ export default function DashboardView({ navigate, progress }: { navigate: Naviga
       <footer className="mt-auto border-t border-white/8 bg-[#050D20]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-3.5 text-center sm:px-6">
           <p className="text-[10.5px] font-semibold text-slate-500">
-            DAK 360 · rates verified {RATES_UPDATED} · independent study companion — not affiliated with India Post
+            DAK 360 · rates verified {ratesUpdated} · independent study companion — not affiliated with India Post
           </p>
           <button
             type="button"

@@ -23,16 +23,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
-import {
-  PLI_BONUS_TABLE,
-  PLI_CLAIMS,
-  PLI_ELIGIBILITY,
-  PLI_EXAM_FACTS,
-  PLI_INTRO,
-  PLI_OPERATIONS,
-  PLI_POLICIES,
-  RPLI_POLICIES,
-} from '@/data/pli'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
 import { inr, pliEstimate } from '@/lib/calcs'
 import { AppShell } from '../AppShell'
 import type { Navigate } from '../types'
@@ -66,14 +57,28 @@ const INPUT_CLS =
 /* ═══ view ═══ */
 
 export default function PliView({ navigate }: { navigate: Navigate }) {
+  const { kb } = useKnowledge()
+
   const [family, setFamily] = useState<'PLI' | 'RPLI'>('PLI')
-  const policies = family === 'PLI' ? PLI_POLICIES : RPLI_POLICIES
 
   /* maturity estimator */
   const [sumAssured, setSumAssured] = useState('500000')
   const [bonusRate, setBonusRate] = useState('52')
   const [years, setYears] = useState('20')
   const [terminal, setTerminal] = useState(false)
+
+  /* the app shell only renders workspaces once the knowledge brain is ready */
+  if (!kb) return null
+
+  const PLI_INTRO = kb.pli.intro
+  const PLI_BONUS_TABLE = kb.pli.bonus
+  const PLI_ELIGIBILITY = kb.pli.eligibility
+  const PLI_CLAIMS = kb.pli.claims
+  const PLI_OPERATIONS = kb.pli.operations
+  const PLI_EXAM_FACTS = kb.pli.examFacts
+  const PLI_POLICIES = kb.pli.policies.filter((p) => p.family === 'PLI')
+  const RPLI_POLICIES = kb.pli.policies.filter((p) => p.family === 'RPLI')
+  const policies = family === 'PLI' ? PLI_POLICIES : RPLI_POLICIES
 
   const sa = Number(sumAssured) || 0
   const rate = Number(bonusRate) || 0

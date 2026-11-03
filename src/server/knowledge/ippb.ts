@@ -1,8 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════
- * DAK 360 — India Post Payments Bank (IPPB) complete module
- * Verified 3 Nov 2026 from ippbonline.bank.in (charges, products,
- * services) and PIB Release ID 2305689 (9th Foundation Day, 01.09.2026,
- * milestones as on 31.03.2026).
+ * DAK 360 — KNOWLEDGE BRAIN · India Post Payments Bank (backend)
+ * Verified 3 Nov 2026 from ippbonline.bank.in (Rates & Charges page:
+ * 2.00% p.a. up to ₹1 lakh, 2.25% ₹1–2 lakh, quarterly payout) and
+ * PIB Release ID 2305689 (9th Foundation Day, 01.09.2026, milestones
+ * as on 31.03.2026).
  * ═══════════════════════════════════════════════════════════════════ */
 
 export const IPPB_ABOUT = {
@@ -32,19 +33,8 @@ export const IPPB_MILESTONES = {
     'On its 9th Foundation Day (1 September 2026), IPPB launched the DakPay Sound Box for merchants, a Digital Insurance Technology Platform and a Digital Mutual Fund Platform — expanding from everyday banking into protection and investment.',
 }
 
-export interface IppbAccount {
-  id: string
-  name: string
-  tag: 'core' | 'premium' | 'special'
-  headline: string
-  eligibility: string
-  opening: string
-  renewal: string
-  minBalance: string
-  maxEod: string
-  interest: string
-  highlights: string[]
-}
+import type { IppbAccount } from './types'
+
 
 export const IPPB_ACCOUNTS: IppbAccount[] = [
   {

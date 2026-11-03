@@ -3,7 +3,8 @@
 /* DAK 360 — localStorage-backed study progress (chapters, quizzes, streaks) */
 
 import { useCallback, useState } from 'react'
-import { CHAPTERS, chapterIndex } from '@/data/study'
+import { chapterIndex as indexOf, getChapter } from '@/lib/knowledge'
+import type { Chapter } from '@/lib/knowledge'
 
 const KEY = 'dak360:progress:v1'
 const STREAK_KEY = 'dak360:streak:v1'
@@ -49,8 +50,9 @@ const today = () => new Date().toISOString().slice(0, 10)
  * Lazy localStorage hydration is safe here: the initial server/hydration
  * render always shows the landing view (which renders no progress UI), so
  * stored values never leak into the first paint — no hydration mismatch.
+ * Chapters arrive from the backend knowledge base via the caller.
  */
-export function useProgress() {
+export function useProgress(chapters: Chapter[] = []) {
   const [progress, setProgress] = useState<ProgressState>(() => load<ProgressState>(KEY, { read: [] }))
   const [streak, setStreak] = useState<StreakState>(() => load<StreakState>(STREAK_KEY, { last: '', days: 0 }))
   const [stats, setStats] = useState<StatsState>(() => load<StatsState>(STATS_KEY, { quizAnswered: 0, quizCorrect: 0 }))
@@ -101,15 +103,15 @@ export function useProgress() {
   )
 
   const readSet = new Set(progress.read)
-  const pct = Math.round((progress.read.length / CHAPTERS.length) * 100)
+  const pct = chapters.length ? Math.round((progress.read.length / chapters.length) * 100) : 0
 
   const nextChapter = progress.lastChapter
-    ? CHAPTERS[(chapterIndex(progress.lastChapter) + 1) % CHAPTERS.length]
-    : CHAPTERS[0]
+    ? chapters[(indexOf(chapters, progress.lastChapter) + 1) % chapters.length]
+    : chapters[0]
 
   const resumeChapter = progress.lastChapter
-    ? CHAPTERS[chapterIndex(progress.lastChapter)]
-    : CHAPTERS[0]
+    ? getChapter(chapters, progress.lastChapter) ?? chapters[0]
+    : chapters[0]
 
   return { ready: true, progress, readSet, pct, streak, stats, markRead, unmarkRead, recordQuiz, nextChapter, resumeChapter }
 }

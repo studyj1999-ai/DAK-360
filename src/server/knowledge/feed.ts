@@ -1,14 +1,10 @@
-/* DAK 360 — Official feed (sourced updates, Nov 2026) */
+/* ═══════════════════════════════════════════════════════════════════
+ * DAK 360 — KNOWLEDGE BRAIN · official updates feed (backend)
+ * Sourced updates, Nov 2026. New items: 24/48 Speed Post launch,
+ * the notified document definition, Q3 FY 2026-27 rate continuation.
+ * ═══════════════════════════════════════════════════════════════════ */
 
-export interface FeedItem {
-  id: string
-  tag: 'Tariff' | 'Banking' | 'Insurance' | 'Product' | 'Notification'
-  title: string
-  date: string
-  sortDate: string
-  summary: string
-  link?: { label: string; href: string }
-}
+import type { FeedItem } from './types'
 
 export const FEED: FeedItem[] = [
   {
@@ -77,6 +73,23 @@ export const FEED: FeedItem[] = [
     summary:
       'Gyan Post carries syllabus books, government correspondence-course material, socially/culturally significant literature and competitive-exam textbooks from 300 g to 5 kg — always trackable, address-specific, surface mode. ₹20 up to 300 g and ₹25 for 301–500 g (GST extra).',
   },
+  {
+    id: 'f-2448',
+    tag: 'Product',
+    title: '24/48 Speed Post launched — time-definite delivery in six cities',
+    date: '27 July 2026',
+    sortDate: '2026-07-27',
+    summary:
+      'Alongside the parcel reform effective 01.08.2026, the Department notified 24 Speed Post (24-hour delivery) and 48 Speed Post (48-hour) — retail ₹38–₹186 (24) and ₹61–₹121 (48), contractual ₹38–₹100 and ₹48–₹72, GST extra. Features: money-back guarantee, OTP secure delivery, Sunday delivery. Regular retail Speed Post document rates are unchanged. The same notification defined “document” for the first time — everything without resale value beyond letters (banking kits, PAN/Aadhaar, greeting items ≤500 g) stays in the cheaper document category.',
+    link: { label: 'Official 24/48 Speed Post page', href: 'https://www.indiapost.gov.in/speedpost/homepage' },
+  },
+  {
+    id: 'f-rates-q3',
+    tag: 'Notification',
+    title: 'Small savings rates unchanged for October–December 2026',
+    date: '30 September 2026',
+    sortDate: '2026-09-30',
+    summary:
+      'The Ministry of Finance kept all small savings rates unchanged for Q3 FY 2026-27 — the run of stable rates continues since 1 April 2021: SB 4.0%, TD 6.9–7.5%, RD 6.7%, NSC 7.7%, KVP 7.5% (115 months), MIS 7.4%, SCSS 8.2%, PPF 7.1%, SSA 8.2%.',
+  },
 ]
-
-export const FEED_SORTED = [...FEED].sort((a, b) => b.sortDate.localeCompare(a.sortDate))

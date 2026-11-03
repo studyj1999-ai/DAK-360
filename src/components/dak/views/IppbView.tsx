@@ -40,17 +40,8 @@ import {
   fadeUp,
 } from '@/components/dak/ui/bits'
 import type { Navigate } from '@/components/dak/types'
-import {
-  IPPB_ABOUT,
-  IPPB_ACCOUNTS,
-  IPPB_APP,
-  IPPB_CHARGES_NOTE,
-  IPPB_DOORSTEP,
-  IPPB_EXAM_FACTS,
-  IPPB_MILESTONES,
-  IPPB_SERVICES,
-  type IppbAccount,
-} from '@/data/ippb'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
+import type { IppbAccount } from '@/lib/knowledge'
 
 /* ── service icon mapping (by data `icon` key) ── */
 const SERVICE_ICONS: Record<string, LucideIcon> = {
@@ -141,6 +132,19 @@ function AccountCard({ account }: { account: IppbAccount }) {
 }
 
 export default function IppbView({ navigate }: { navigate: Navigate }) {
+  const { kb } = useKnowledge()
+
+  /* the app shell only renders workspaces once the knowledge brain is ready */
+  if (!kb) return null
+
+  const IPPB_ABOUT = kb.ippb.about
+  const IPPB_ACCOUNTS = kb.ippb.accounts
+  const IPPB_APP = kb.ippb.apps
+  const IPPB_CHARGES_NOTE = kb.ippb.chargesNote
+  const IPPB_DOORSTEP = kb.ippb.doorstep
+  const IPPB_EXAM_FACTS = kb.ippb.examFacts
+  const IPPB_MILESTONES = kb.ippb.milestones
+  const IPPB_SERVICES = kb.ippb.services
   return (
     <AppShell
       title="IPPB"

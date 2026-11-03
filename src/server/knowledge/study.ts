@@ -1,42 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════════
- * DAK 360 — Study material (Academy)
+ * DAK 360 — KNOWLEDGE BRAIN · study material (Academy) — backend
  * Tracks: MTS · Postman/Mail Guard · PA/SA & GDS
  * All rates quoted are the verified current rates (Nov 2026) matching
- * the rest of the app — see src/data/rates.ts, posb.ts, ippb.ts, pli.ts
+ * the other knowledge modules (mail, parcels, savings, ippb, pli).
+ * Corrections applied 3 Nov 2026: Post Office Act 2023 in force from
+ * 18 June 2024 (S.O. 2352(E)); + new chapters on 24/48 Speed Post &
+ * the document definition, MSSC, and the official rules compendium.
  * ═══════════════════════════════════════════════════════════════════ */
 
-export type Block =
-  | { type: 'p'; text: string }
-  | { type: 'h'; text: string }
-  | { type: 'list'; items: string[] }
-  | { type: 'table'; caption?: string; head: string[]; rows: string[][] }
-  | { type: 'note'; tone: 'info' | 'warn' | 'exam' | 'trick'; text: string }
-  | { type: 'qa'; q: string; a: string }
-
-export interface Chapter {
-  id: string
-  subjectId: string
-  title: string
-  minutes: number
-  summary: string
-  blocks: Block[]
-}
-
-export interface Subject {
-  id: string
-  name: string
-  icon: string
-  blurb: string
-}
-
-export interface Track {
-  id: string
-  name: string
-  full: string
-  pattern: string
-  eligibility: string
-  accent: string
-}
+import type { Chapter, Subject, Track } from './types'
 
 export const TRACKS: Track[] = [
   {
@@ -235,6 +207,68 @@ export const CHAPTERS: Chapter[] = [
       { type: 'qa', q: 'When was the Speed Post document tariff last revised before 2025?', a: 'October 2012 — the 2025 revision (effective 1 October 2025) was the first in 13 years.' },
       { type: 'qa', q: 'A 300 g Speed Post document is sent Delhi → Chennai (>2000 km). Postage?', a: '₹86 + GST (251–500 g slab, above 2000 km column).' },
       { type: 'qa', q: 'Which service delivers on Sundays with a money-back guarantee?', a: '24/48 Speed Post — premium tier with OTP secure delivery.' },
+    ],
+  },
+  {
+    id: 'ch-2448-speedpost',
+    subjectId: 'products',
+    title: '24/48 Speed Post & the Document–Parcel Definition',
+    minutes: 11,
+    summary: 'The time-definite premium tier launched with effect from 1 August 2026, and the first-ever notified definition of a “document” — the new gateway rule that decides document rates vs parcel rates.',
+    blocks: [
+      { type: 'h', text: 'What 24/48 Speed Post is' },
+      {
+        type: 'p',
+        text: 'Alongside the parcel tariff reform of 01.08.2026, the Department notified two time-definite premium services: 24 Speed Post (delivery within 24 hours) and 48 Speed Post (delivery within 48 hours). They are currently available in six cities — Delhi, Mumbai, Chennai, Kolkata, Bengaluru and Hyderabad.',
+      },
+      {
+        type: 'list',
+        items: [
+          'Next-day delivery promise (24 Speed Post) via a dedicated high-speed network',
+          'OTP-based secure delivery — an SMS OTP verifies the recipient before handover',
+          '7-days-a-week delivery, including Sundays',
+          'Money-back guarantee for delayed deliveries',
+          'Priority handling from booking to final delivery, with priority air transmission',
+          'Real-time tracking across the delivery journey',
+        ],
+      },
+      {
+        type: 'table',
+        caption: '24/48 Speed Post — notified rates (GST extra, effective 1 August 2026)',
+        head: ['Service', 'Customer', 'Notified range'],
+        rows: [
+          ['24 Speed Post', 'Retail', '₹38 – ₹186 per item (≤50 g: ₹38 local · ₹94 across India; 51–250 g: ₹118–154; 251–500 g: ₹140–186)'],
+          ['24 Speed Post', 'Contractual bulk', '₹38 – ₹100 per item'],
+          ['48 Speed Post', 'Retail', '₹61 – ₹121 per item'],
+          ['48 Speed Post', 'Contractual bulk', '₹48 – ₹72 per item'],
+        ],
+      },
+      {
+        type: 'note',
+        tone: 'info',
+        text: 'For retail customers the REGULAR Speed Post document tariff of 01.10.2025 (₹19 local / ₹47 beyond, up to 50 g) is unchanged — 24/48 Speed Post is an additional premium tier on top, not a replacement.',
+      },
+      { type: 'h', text: 'The first-ever definition of a “document”' },
+      {
+        type: 'p',
+        text: 'For the first time, the Department of Posts has notified what counts as a DOCUMENT: a letter and any printed or complimentary items without resale value. Documents attract the lower document-category rates; all other items fall under the parcel category.',
+      },
+      {
+        type: 'list',
+        items: [
+          'Banking, financial services and insurance items: welcome kits or letters, passbooks, cheque books, bank statements, plastic cards, debit cards, credit cards',
+          'Government documents: PAN cards, Aadhaar cards, Electoral Photo Identity cards, passports, driving licences',
+          'Items up to 500 g like Rakhi envelopes or packages, and greeting cards or packages — except merchandise or commercial items',
+          'Everything else is dealt with under the parcel category',
+        ],
+      },
+      {
+        type: 'note',
+        tone: 'exam',
+        text: 'EXAM ANGLE — the July 2026 notification pairs two ideas: (1) document vs parcel classification, and (2) time-definite 24/48 premium services in six metros. Remember “documents = no resale value” and the six city names.',
+      },
+      { type: 'qa', q: 'A merchant wants next-day delivery of a 40 g contract to Bengaluru with Sunday delivery. What fits?', a: '24 Speed Post — ≤50 g at ₹94 across India (retail), OTP-verified, Sunday delivery, money-back on delay.' },
+      { type: 'qa', q: 'A parcel contains a PAN card and a T-shirt. How is it classified?', a: 'The PAN card is a document, but the T-shirt has resale value — the item is merchandise and moves under the parcel category.' },
     ],
   },
   {
@@ -534,6 +568,57 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
+    id: 'ch-mssc',
+    subjectId: 'banking',
+    title: 'Mahila Samman Savings Certificate — the Closed Scheme You Must Still Know',
+    minutes: 10,
+    summary: 'MSSC complete rules — 7.5% quarterly compounding, 2 years, women and girl children only — and the critical status rule: fresh accounts closed since 31 March 2025.',
+    blocks: [
+      { type: 'h', text: 'The scheme in one minute' },
+      {
+        type: 'p',
+        text: 'The Mahila Samman Savings Certificate (MSSC) was announced in the Union Budget 2023-24 as a special two-year window for women and girl children. Accounts could be opened from 1 April 2023 to 31 March 2025 under the Mahila Samman Savings Certificate Scheme, 2023, framed under the Government Savings Promotion Act, 1873.',
+      },
+      {
+        type: 'table',
+        caption: 'MSSC — complete facts',
+        head: ['Feature', 'Rule'],
+        rows: [
+          ['Interest', '7.5% p.a., compounded quarterly, paid at maturity'],
+          ['Maturity value', '₹1,000 grows to about ₹1,160 in 2 years'],
+          ['Minimum deposit', '₹1,000 (multiples of ₹100)'],
+          ['Maximum deposit', '₹2 lakh in aggregate across all MSSC accounts'],
+          ['Tenure', '2 years from the date of opening'],
+          ['Who', 'Any woman for herself; guardian for a minor girl'],
+          ['Partial withdrawal', 'Up to 40% of the balance, once, after 1 year from opening'],
+          ['Tax', 'Interest taxable as per slab; no §80C benefit'],
+          ['Status', 'CLOSED for fresh accounts since 31 March 2025'],
+        ],
+      },
+      { type: 'h', text: 'Premature closure' },
+      {
+        type: 'list',
+        items: [
+          'After 6 months from opening: allowed, with interest at the (SB) savings rate for the period run',
+          'Compassionate closure (death of the account holder, life-threatening disease, medical treatment of the holder/dependent): full interest preserved',
+          'On death of the guardian in a minor’s account: the new guardian may close or continue',
+        ],
+      },
+      {
+        type: 'note',
+        tone: 'warn',
+        text: 'COUNTER RULE — the window for FRESH MSSC accounts closed on 31 March 2025 (Budget 2025-26 did not extend it). Do not accept new MSSC deposits. Existing certificates run their full course — the last maturities fall due by 31 March 2027.',
+      },
+      {
+        type: 'note',
+        tone: 'exam',
+        text: 'EXAM TRAPS — (1) MSSC is NOT §80C eligible; (2) interest compounds QUARTERLY (most other POSB certificates compound annually); (3) partial withdrawal is 40% after ONE year, not 50% after 18 (that is SSA); (4) the scheme is closed — a question asking “can a customer open MSSC today?” is testing that you know it cannot be opened.',
+      },
+      { type: 'qa', q: 'A woman deposited ₹2 lakh in MSSC in March 2024. When does it mature and at what value?', a: 'March 2026 — ₹2 lakh compounded at 7.5% p.a. quarterly for 2 years ≈ ₹2.32 lakh.' },
+      { type: 'qa', q: 'Can a customer open a fresh MSSC account today?', a: 'No — the window closed on 31 March 2025. Only existing certificates continue to maturity.' },
+    ],
+  },
+  {
     id: 'ch-ippb',
     subjectId: 'banking',
     title: 'IPPB — India Post Payments Bank (Complete Module)',
@@ -786,8 +871,8 @@ export const CHAPTERS: Chapter[] = [
       {
         type: 'list',
         items: [
-          'Indian Post Office Act, 1898 → replaced by the Post Office Act, 2023 (in force from 18 October 2024).',
-          'The 2023 Act: simplifies the legislative framework, enables modern services by notification, retains the exclusive privilege of India Post on letter mail (stamps), and provides for standards, consumer protection and penalties by rule.',
+          'Indian Post Office Act, 1898 → replaced by the Post Office Act, 2023 (in force from 18 June 2024 vide Notification S.O. 2352(E) dated 17.06.2024).',
+          'The 2023 Act: simplifies the legislative framework (just 16 sections), enables modern and citizen-centric services by notification, gives the Post Office the exclusive privilege of ISSUING POSTAGE STAMPS (the 1898 letter-conveyance monopoly is gone), and keeps a single penal provision — a fine up to ₹50,000 for a postal officer opening an article in the course of transmission.',
           'Post Office Regulations, 2024 (S.O. 2694(E) dated 16.10.2024): the operational rulebook — Schedules carry the tariff tables (Schedule I Table I = domestic postage). The 2025-26 tariff changes (Speed Post documents, parcels, Gyan Post) amend these schedules by Gazette notification.',
           'India Post is a “Department” under the Government of India — not a company; IPPB is its payments-bank subsidiary established under the Companies Act with RBI licence.',
         ],
@@ -795,10 +880,62 @@ export const CHAPTERS: Chapter[] = [
       {
         type: 'note',
         tone: 'exam',
-        text: 'PYQ PATTERN — (1) PIN launched 15 Aug 1972; (2) first digit = region; 9 = APS; (3) 1898 Act replaced by the Post Office Act 2023 (effective 18 Oct 2024); (4) Schedule I Table I of Regulations 2024 = domestic tariff; (5) DIGIPIN = digital address code by India Post.',
+        text: 'PYQ PATTERN — (1) PIN launched 15 Aug 1972; (2) first digit = region; 9 = APS; (3) 1898 Act replaced by the Post Office Act 2023 (effective 18 June 2024, S.O. 2352(E)); (4) Schedule I Table I of Regulations 2024 = domestic tariff; (5) DIGIPIN = digital address code by India Post.',
       },
       { type: 'qa', q: 'What does the first digit of a PIN represent?', a: 'The PIN region — India has 8 PIN regions (1–8); the 9-series is reserved for the Army Postal Service.' },
       { type: 'qa', q: 'Which Schedule of the Post Office Regulations, 2024 contains the domestic tariff?', a: 'Schedule I (Table I) — the domestic rate tables cited on the India Post tariff page.' },
+    ],
+  },
+  {
+    id: 'ch-rules-compendium',
+    subjectId: 'organisation',
+    title: 'Acts, Regulations, Claims & the Official Reference Library',
+    minutes: 12,
+    summary: 'The rulebook behind the counter: GSP Act 1873, PPF Act 1968, the 2023 Act and 2024 Regulations, deceased-claim settlement, compensation rules, grievance channels — and exactly where the official books live.',
+    blocks: [
+      { type: 'h', text: 'The two laws every counter hand must know' },
+      {
+        type: 'list',
+        items: [
+          'Government Savings Promotion Act, 1873 (as amended) — the parent law for SB, TD, RD, NSC, KVP, MIS, SCSS (2019 Rules), SSA (2016 Rules) and MSSC (2023 Scheme).',
+          'Public Provident Fund Act, 1968 — PPF runs under its own Act and the PPF Scheme framed under it.',
+          'Post Office Act, 2023 — in force from 18 June 2024 (S.O. 2352(E) dated 17.06.2024); repeals the Indian Post Office Act, 1898.',
+          'Post Office Regulations, 2024 — the operational rulebook; Schedule I carries the tariff tables.',
+        ],
+      },
+      { type: 'h', text: 'Accounts, nomination and claims' },
+      {
+        type: 'list',
+        items: [
+          'Nomination is provided under Section 57 of the GSP Act 1873 — register it at opening (or later); it can be changed any time.',
+          'Accounts become SILENT after 3 complete financial years without operation; revive with fresh KYC plus one transaction.',
+          'Deceased claims: with valid nomination the nominee is paid on simple ID proof; without nomination, claims up to ₹5 lakh settle without a succession certificate (indemnity-bond route); above that, legal evidence is needed.',
+          'Interest is taxable as per slab except PPF/SSA (EEE class); TDS applies to SCSS interest above the threshold.',
+          'PAN must be quoted for deposits above ₹10 lakh in a financial year and cash transactions above ₹50,000 in a day.',
+        ],
+      },
+      { type: 'h', text: 'Compensation & grievances' },
+      {
+        type: 'list',
+        items: [
+          'Speed Post: delay → refund of Speed Post charges; loss/pilferage/damage → double the Speed Post charges or ₹1,000, whichever is less.',
+          'Insured articles: compensation is the lower of actual value or insured value.',
+          'International registered items: contents value or 30 SDR whichever is less, plus postage; M bags 150 SDR (1 SDR = ₹115.206 for 2026).',
+          'Complaints: helpline 1924, all-India call centre 1800-266-66868 (8 AM–8 PM), online via CPGRAMS or the India Post website; escalate post office → division → region → circle → Chief Postmaster General → the Department.',
+        ],
+      },
+      { type: 'h', text: 'Where the official books live' },
+      {
+        type: 'p',
+        text: 'Every rule in this app traces to a publication you can read yourself on the official portals. The Documents section of indiapost.gov.in carries Publications, e-Books, Handbooks, Forms, Gazette Notifications, Orders & Notices, Recruitment Rules, Annual Reports and Acts & Policies. IPPB’s complete charge schedule sits at ippbonline.bank.in → Rates & Charges; PLI/RPLI portals and notifications live at pli.indiapost.gov.in; the Ministry of Finance notifies small savings rates quarterly (also carried by PIB).',
+      },
+      {
+        type: 'note',
+        tone: 'trick',
+        text: 'MEMORY TRICK — “1873 savings, 1968 PPF, 2023 post, 2024 rules”: GSP Act 1873 · PPF Act 1968 · Post Office Act 2023 · Post Office Regulations 2024.',
+      },
+      { type: 'qa', q: 'Under which Act was the Mahila Samman Savings Certificate Scheme, 2023 framed?', a: 'The Government Savings Promotion Act, 1873 — like the other small savings schemes.' },
+      { type: 'qa', q: 'A depositor dies without nomination and the balance is ₹4.8 lakh. What is the settlement route?', a: 'Under ₹5 lakh — settle without a succession certificate using the indemnity-bond and affidavit route.' },
     ],
   },
 

@@ -10,13 +10,7 @@ import { Calculator, CalendarClock, Check, ListChecks, Percent, ScrollText } fro
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import {
-  POSB_RATES_NOTE,
-  POSB_RATES_QUARTER,
-  POSB_RATE_TABLE,
-  POSB_SCHEMES,
-  POSB_SOURCE,
-} from '@/data/posb'
+import { useKnowledge } from '@/components/dak/KnowledgeProvider'
 import {
   KVP_MONTHS,
   inr,
@@ -221,8 +215,16 @@ function SchemeCalc({ schemeId }: { schemeId: string }) {
 /* ═══ view ═══ */
 
 export default function SavingsView({ navigate, initialSchemeId }: { navigate: Navigate; initialSchemeId?: string }) {
+  const { kb } = useKnowledge()
+  const savings = kb?.savings
+  const POSB_SCHEMES = savings?.schemes ?? []
+  const POSB_RATE_TABLE = savings?.rateTable ?? []
+  const POSB_RATES_NOTE = savings?.note ?? ''
+  const POSB_RATES_QUARTER = savings?.quarter ?? ''
+  const POSB_SOURCE = savings?.source ?? { rates: '', rules: '' }
+
   const initial = POSB_SCHEMES.find((s) => s.id === initialSchemeId) ?? POSB_SCHEMES[0]
-  const [selectedId, setSelectedId] = useState(initial.id)
+  const [selectedId, setSelectedId] = useState(initial?.id ?? 'sb')
   const selected = POSB_SCHEMES.find((s) => s.id === selectedId) ?? POSB_SCHEMES[0]
 
   return (
@@ -232,7 +234,7 @@ export default function SavingsView({ navigate, initialSchemeId }: { navigate: N
       onBack={() => navigate({ name: 'dashboard' })}
       navigate={navigate}
     >
-      <ViewHeader kicker="Post Office Savings Bank" title="Nine schemes, sovereign returns" sub={POSB_RATES_NOTE} />
+      <ViewHeader kicker="Post Office Savings Bank" title="Ten schemes, sovereign returns" sub={POSB_RATES_NOTE} />
 
       {/* ── full rate card ── */}
       <motion.div {...fadeUp} className="mt-4">
@@ -271,10 +273,14 @@ export default function SavingsView({ navigate, initialSchemeId }: { navigate: N
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <Pill tone={isSelected ? 'gold' : 'teal'}>{s.short}</Pill>
-                  {isSelected && (
+                  <Pill tone={isSelected ? 'gold' : s.status === 'closed' ? 'red' : 'teal'}>{s.short}</Pill>
+                  {s.status === 'closed' ? (
+                    <span className="rounded-full bg-[#C8102E]/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-[#FDA4AF]">
+                      Closed 31·03·2025
+                    </span>
+                  ) : isSelected ? (
                     <span className="text-[9px] font-black uppercase tracking-wider text-[#F5C542]">Selected</span>
-                  )}
+                  ) : null}
                 </div>
                 <p className="mt-2.5 text-[14px] font-black leading-tight text-white">{s.name}</p>
                 <p className="mt-1 text-[11.5px] leading-relaxed text-slate-400">{s.headline}</p>
@@ -351,6 +357,26 @@ export default function SavingsView({ navigate, initialSchemeId }: { navigate: N
           </Card>
         </motion.div>
       </section>
+
+      {/* ── common POSB rules (from the official rulebook) ── */}
+      {savings?.commonRules?.length ? (
+        <motion.section {...fadeUp} className="mt-8">
+          <div className="mb-3 flex items-center gap-2">
+            <ScrollText className="h-4 w-4 text-[#F5C542]" aria-hidden="true" />
+            <h2 className="text-[15px] font-black tracking-tight text-white">Rules common to every POSB scheme</h2>
+          </div>
+          <Card>
+            <ul className="grid gap-2.5 sm:grid-cols-2">
+              {savings.commonRules.map((r) => (
+                <li key={r} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-slate-300">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </motion.section>
+      ) : null}
 
       <div className="mt-8 border-t border-white/8 pt-4">
         <p className="text-[11px] leading-relaxed text-slate-500">
