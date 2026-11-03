@@ -1,0 +1,1335 @@
+     1→/**
+     2→ * DAK 360 — Academy Library data layer
+     3→ *
+     4→ * Organizes the educational chapters (src/data/academyChapters.ts) into
+     5→ * four study books — one per source manual — with a colorful identity,
+     6→ * derived study stats, the static exam pattern sheet, and helpers used
+     7→ * by the shelf, book index, reader and PYQ bank.
+     8→ *
+     9→ * Everything here is local, static and instant: no backend fetches.
+    10→ */
+    11→
+    12→import { academyChapters, type AcademyChapter } from "./academyChapters";
+    13→
+    14→// ============================================================================
+    15→// BOOK (MANUAL) TYPES
+    16→// ============================================================================
+    17→
+    18→export interface BookPalette {
+    19→  /** Main cover gradient (hero banners, chapter hero) */
+    20→  gradient: string;
+    21→  /** Softer banner variant for light backgrounds */
+    22→  softBanner: string;
+    23→  /** Small accent chip (text + bg) */
+    24→  chip: string;
+    25→  /** Left border accent for rows */
+    26→  edge: string;
+    27→  /** Ring / number badge tint */
+    28→  badge: string;
+    29→}
+    30→
+    31→export interface AcademyBook {
+    32→  id: string;
+    33→  title: string;
+    34→  shortTitle: string;
+    35→  tagline: string;
+    36→  description: string;
+    37→  edition: string;
+    38→  /** Lucide icon key resolved by the components */
+    39→  icon: "guide" | "savings" | "rail" | "postman";
+    40→  palette: BookPalette;
+    41→  /** Exam papers this book prepares (display only) */
+    42→  examPapers: string[];
+    43→  /** Ordered chapters of this book */
+    44→  chapters: AcademyChapter[];
+    45→}
+    46→
+    47→// ============================================================================
+    48→// BOOKS — built manual by manual
+    49→// ============================================================================
+    50→
+    51→const byId = (id: string): AcademyChapter => {
+    52→  const chapter = academyChapters.find((c) => c.id === id);
+    53→  if (!chapter) throw new Error(`Academy chapter missing: ${id}`);
+    54→  return chapter;
+    55→};
+    56→
+    57→export const academyBooks: AcademyBook[] = [
+    58→  {
+    59→    id: "book-po-guide-part-i",
+    60→    title: "Post Office Guide Part I",
+    61→    shortTitle: "PO Guide I",
+    62→    tagline: "The Mail Manual — how a letter lives its life",
+    63→    description:
+    64→      "The complete inland mail story: how the Department is organised, business hours and night post offices, addressing, post boxes and bags, postage, prohibited articles, official mail, and how registration, insurance, parcels and money orders protect what you send — closing with the current Products & Services portfolio from the official website. Sixteen chapters from the first posting to the last delivery.",
+    65→    edition: "Classic clauses 1-273 · current website data",
+    66→    icon: "guide",
+    67→    palette: {
+    68→      gradient: "from-rose-600 via-red-500 to-orange-400",
+    69→      softBanner: "from-rose-50 via-orange-50 to-amber-50 dark:from-rose-950/40 dark:via-orange-950/30 dark:to-amber-950/20",
+    70→      chip: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    71→      edge: "border-l-rose-500",
+    72→      badge: "bg-rose-500/10 text-rose-600 dark:text-rose-300",
+    73→    },
+    74→    examPapers: ["Paper I · Part A — POG topics", "Paper II — delivery & refusal topics"],
+    75→    chapters: [
+    76→      byId("ch-01-organization-types-of-offices"),
+    77→      byId("ch-02-postal-articles-definition-types"),
+    78→      byId("ch-03-registration-of-articles"),
+    79→      byId("ch-04-postage-payment-methods"),
+    80→      byId("ch-05-conditions-for-transmission"),
+    81→      byId("ch-06-posting-and-delivery"),
+    82→      byId("ch-07-redirection-and-return"),
+    83→      byId("ch-08-insurance-of-articles"),
+    84→      byId("ch-09-parcel-post-inland"),
+    85→      byId("ch-10-money-order-service"),
+    86→      byId("ch-28-business-hours-night-mobile-offices"),
+    87→      byId("ch-29-methods-of-address-certificate-of-posting"),
+    88→      byId("ch-30-post-boxes-post-bags-window-delivery"),
+    89→      byId("ch-31-official-postal-articles-service-stamps"),
+    90→      byId("ch-32-prohibited-articles-complete-list"),
+    91→      byId("ch-33-products-services-india-post"),
+    92→    ],
+    93→  },
+    94→  {
+    95→    id: "book-posb-savings",
+    96→    title: "POSB Manual — Savings Bank & Schemes",
+    97→    shortTitle: "POSB Schemes",
+    98→    tagline: "The Green Book — every rupee's journey",
+    99→    description:
+   100→      "All ten Small Savings instruments in one book: Savings Bank, Recurring and Time Deposits, MIS, SCSS, NSC, KVP, Sukanya Samriddhi and PPF — eligibility, limits, interest logic, closure and the rules that decide exam questions.",
+   101→    edition: "Current scheme rules · 10 instruments",
+   102→    icon: "savings",
+   103→    palette: {
+   104→      gradient: "from-emerald-600 via-teal-500 to-green-400",
+   105→      softBanner: "from-emerald-50 via-teal-50 to-lime-50 dark:from-emerald-950/40 dark:via-teal-950/30 dark:to-lime-950/20",
+   106→      chip: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+   107→      edge: "border-l-emerald-500",
+   108→      badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+   109→    },
+   110→    examPapers: ["Paper I · Products & Services — Banking & Remittances"],
+   111→    chapters: [
+   112→      byId("ch-11-sb-account-opening"),
+   113→      byId("ch-12-sb-operations-closure"),
+   114→      byId("ch-13-recurring-deposit-rd"),
+   115→      byId("ch-14-time-deposit-td"),
+   116→      byId("ch-15-monthly-income-scheme-mis"),
+   117→      byId("ch-16-senior-citizen-scss"),
+   118→      byId("ch-17-national-savings-certificate-nsc"),
+   119→      byId("ch-18-kisan-vikas-patra-kvp"),
+   120→      byId("ch-19-sukanya-samriddhi-ssy"),
+   121→      byId("ch-20-public-provident-fund-ppf"),
+   122→    ],
+   123→  },
+   124→  {
+   125→    id: "book-rms-mail-network",
+   126→    title: "Postal Manual Vol V & VII — RMS & the Mail Network",
+   127→    shortTitle: "RMS Network",
+   128→    tagline: "The Violet Book — the night train of bags",
+   129→    description:
+   130→      "The Railway Mail Service explained: the complete Volume V definitions dictionary, how sorting really works, the bag family from labelled bundles to transit bags, the offices that forward or open them, and the Mail Guard who rides the night train as custodian of the mail.",
+   131→    edition: "Vol V Ch. I rules 1-57 · Vol VII Ch. 1-8",
+   132→    icon: "rail",
+   133→    palette: {
+   134→      gradient: "from-violet-600 via-purple-500 to-fuchsia-500",
+   135→      softBanner: "from-violet-50 via-purple-50 to-fuchsia-50 dark:from-violet-950/40 dark:via-purple-950/30 dark:to-fuchsia-950/20",
+   136→      chip: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+   137→      edge: "border-l-violet-500",
+   138→      badge: "bg-violet-500/10 text-violet-600 dark:text-violet-300",
+   139→    },
+   140→    examPapers: ["Paper II — Mail Abstract, exchange of mails, bags, Mail Guard duties"],
+   141→    chapters: [
+   142→      byId("ch-34-definitions-dictionary-vol5"),
+   143→      byId("ch-21-rms-operations-mail-transmission"),
+   144→      byId("ch-22-sorting-and-dispatch"),
+   145→      byId("ch-24-mail-guard-responsibilities"),
+   146→      byId("ch-25-mail-bags-transit-network"),
+   147→    ],
+   148→  },
+   149→  {
+   150→    id: "book-postmen-delivery",
+   151→    title: "Postal Manual Vol VI Part III — Postmen & Delivery",
+   152→    shortTitle: "Postmen & Delivery",
+   153→    tagline: "The Golden Book — the last mile",
+   154→    description:
+   155→      "The last mile in three acts: the postman's duties and his Book, the Head Postman's supervision, letter boxes and beats, and the village postman who is often the only government a village sees all day.",
+   156→    edition: "Vol VI Part III rules 86-118",
+   157→    icon: "postman",
+   158→    palette: {
+   159→      gradient: "from-amber-500 via-orange-400 to-yellow-300",
+   160→      softBanner: "from-amber-50 via-orange-50 to-yellow-50 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-yellow-950/20",
+   161→      chip: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+   162→      edge: "border-l-amber-500",
+   163→      badge: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
+   164→    },
+   165→    examPapers: ["Paper II — Head Postman, Postman's Book, village postman duties"],
+   166→    chapters: [
+   167→      byId("ch-23-postman-duties-delivery"),
+   168→      byId("ch-26-head-postman-postman-book"),
+   169→      byId("ch-27-letterbox-beat-village-postman"),
+   170→    ],
+   171→  },
+   172→];
+   173→
+   174→// ============================================================================
+   175→// DERIVED STATS & HELPERS
+   176→// ============================================================================
+   177→
+   178→export function chapterWordCount(chapter: AcademyChapter): number {
+   179→  const text = [
+   180→    chapter.beginnerExplanation,
+   181→    chapter.whyThisTopicExists,
+   182→    chapter.realPostalExample,
+   183→    chapter.detailedExplanation,
+   184→    chapter.oneMinuteRevision,
+   185→    ...chapter.visualWorkflow,
+   186→    ...chapter.importantRules.flatMap((r) => [r.ruleText, r.plainExplanation]),
+   187→    ...chapter.pyqs.flatMap((q) => [q.question, q.answer, q.explanation]),
+   188→    ...chapter.memoryTricks,
+   189→    ...chapter.examFocus,
+   190→  ].join(" ");
+   191→  return text.trim().split(/\s+/).length;
+   192→}
+   193→
+   194→/** Reading minutes at a comfortable study pace (words per minute). */
+   195→export function chapterReadingMinutes(chapter: AcademyChapter): number {
+   196→  const minutes = Math.round(chapterWordCount(chapter) / 180);
+   197→  return Math.max(3, minutes);
+   198→}
+   199→
+   200→export function bookStats(book: AcademyBook): {
+   201→  chapters: number;
+   202→  rules: number;
+   203→  pyqs: number;
+   204→  minutes: number;
+   205→} {
+   206→  return {
+   207→    chapters: book.chapters.length,
+   208→    rules: book.chapters.reduce((sum, c) => sum + c.importantRules.length, 0),
+   209→    pyqs: book.chapters.reduce((sum, c) => sum + c.pyqs.length, 0),
+   210→    minutes: book.chapters.reduce((sum, c) => sum + chapterReadingMinutes(c), 0),
+   211→  };
+   212→}
+   213→
+   214→export const academyLibraryStats = {
+   215→  get books() {
+   216→    return academyBooks.length;
+   217→  },
+   218→  get chapters() {
+   219→    return academyChapters.length;
+   220→  },
+   221→  get rules() {
+   222→    return academyChapters.reduce((sum, c) => sum + c.importantRules.length, 0);
+   223→  },
+   224→  get pyqs() {
+   225→    return academyChapters.reduce((sum, c) => sum + c.pyqs.length, 0);
+   226→  },
+   227→};
+   228→
+   229→export function findBookOfChapter(chapterId: string): AcademyBook | null {
+   230→  return academyBooks.find((b) => b.chapters.some((c) => c.id === chapterId)) ?? null;
+   231→}
+   232→
+   233→export function nextChapter(
+   234→  book: AcademyBook,
+   235→  chapterId: string
+   236→): { book: AcademyBook; chapter: AcademyChapter } | null {
+   237→  const index = book.chapters.findIndex((c) => c.id === chapterId);
+   238→  if (index >= 0 && index < book.chapters.length - 1) {
+   239→    return { book, chapter: book.chapters[index + 1] };
+   240→  }
+   241→  // Roll over to the next book in the library
+   242→  const bookIndex = academyBooks.findIndex((b) => b.id === book.id);
+   243→  if (bookIndex >= 0 && bookIndex < academyBooks.length - 1) {
+   244→    const nextBook = academyBooks[bookIndex + 1];
+   245→    return { book: nextBook, chapter: nextBook.chapters[0] };
+   246→  }
+   247→  return null;
+   248→}
+   249→
+   250→export function previousChapter(
+   251→  book: AcademyBook,
+   252→  chapterId: string
+   253→): { book: AcademyBook; chapter: AcademyChapter } | null {
+   254→  const index = book.chapters.findIndex((c) => c.id === chapterId);
+   255→  if (index > 0) return { book, chapter: book.chapters[index - 1] };
+   256→  const bookIndex = academyBooks.findIndex((b) => b.id === book.id);
+   257→  if (bookIndex > 0) {
+   258→    const prevBook = academyBooks[bookIndex - 1];
+   259→    return { book: prevBook, chapter: prevBook.chapters[prevBook.chapters.length - 1] };
+   260→  }
+   261→  return null;
+   262→}
+   263→
+   264→export type ChapterSearchHit = {
+   265→  book: AcademyBook;
+   266→  chapter: AcademyChapter;
+   267→  snippet: string;
+   268→};
+   269→
+   270→export function searchChapters(query: string, limit = 12): ChapterSearchHit[] {
+   271→  const q = query.trim().toLowerCase();
+   272→  if (q.length < 2) return [];
+   273→  const hits: ChapterSearchHit[] = [];
+   274→  for (const book of academyBooks) {
+   275→    for (const chapter of book.chapters) {
+   276→      const haystack = `${chapter.syllabusTopic} ${chapter.beginnerExplanation} ${chapter.detailedExplanation}`.toLowerCase();
+   277→      const at = haystack.indexOf(q);
+   278→      if (at >= 0) {
+   279→        const start = Math.max(0, chapter.beginnerExplanation.toLowerCase().indexOf(q));
+   280→        const snippet =
+   281→          start > 0
+   282→            ? `…${chapter.beginnerExplanation.slice(Math.max(0, start - 40), start + 110)}…`
+   283→            : `${chapter.beginnerExplanation.slice(0, 130)}…`;
+   284→        hits.push({ book, chapter, snippet });
+   285→        if (hits.length >= limit) return hits;
+   286→      }
+   287→    }
+   288→  }
+   289→  return hits;
+   290→}
+   291→
+   292→// ============================================================================
+   293→// EXAM PATTERN — the complete official syllabus sheet (MTS / Postman / Mail Guard)
+   294→// ============================================================================
+   295→//
+   296→// Every topic below is copied WORD-FOR-WORD from the official syllabus pages
+   297→// (utilities.cept.gov.in, pages 13-15 of 22) so nothing is missed, then each
+   298→// topic is given a plain-English scope note, the official source it comes
+   299→// from, and the Academy chapter lesson(s) that teach it. Topic counts,
+   300→// question allocations and marks follow the official extract exactly.
+   301→
+   302→export interface SyllabusTopic {
+   303→  /** The exact official syllabus wording — kept word-for-word, nothing dropped. */
+   304→  label: string;
+   305→  /** Plain-English study note: what the topic means and how to prepare it. */
+   306→  note?: string;
+   307→  /** Academy chapter lesson(s) that teach this topic. */
+   308→  chapterIds?: string[];
+   309→  /** Marks weight, when the syllabus fixes it at topic level (Paper III skills). */
+   310→  marks?: number;
+   311→  /** YouTube search query — opens a study class for this exact topic. */
+   312→  videoQuery?: string;
+   313→}
+   314→
+   315→export interface SyllabusGroup {
+   316→  label: string;
+   317→  count?: string;
+   318→  /** Numeric question allocation (drives the infographic bars). */
+   319→  questions?: number;
+   320→  /** Official source book / volume / area the topics come from. */
+   321→  source?: string;
+   322→  /** Extra syllabus wording attached to the whole group (e.g. per-topic question spread). */
+   323→  note?: string;
+   324→  items: SyllabusTopic[];
+   325→}
+   326→
+   327→export interface SyllabusPart {
+   328→  label: string;
+   329→  headline: string;
+   330→  plain: string;
+   331→  marks: number;
+   332→  questions: number;
+   333→}
+   334→
+   335→export interface SyllabusPaper {
+   336→  code: string;
+   337→  title: string;
+   338→  audience: string;
+   339→  duration: string;
+   340→  marks: string;
+   341→  marksNumeric: number;
+   342→  minutesNumeric: number;
+   343→  questionsNumeric?: number;
+   344→  parts?: SyllabusPart[];
+   345→  groups: SyllabusGroup[];
+   346→  /** The data-entry skill-test band, when this paper is a typing test. */
+   347→  skillTest?: SyllabusSkillTest;
+   348→}
+   349→
+   350→/** The key-depression pass zone of a data-entry skill test (DEST). */
+   351→export interface SyllabusSkillTest {
+   352→  /** Target key depressions in the fixed window (e.g. 600 or 1000). */
+   353→  target: number;
+   354→  /** Lowest passing key depressions (target minus 5 percent). */
+   355→  low: number;
+   356→  /** Highest passing key depressions (target plus 5 percent). */
+   357→  high: number;
+   358→}
+   359→
+   360→export const examPapers: SyllabusPaper[] = [
+   361→  {
+   362→    code: "PAPER_I",
+   363→    title: "Basic Postal Knowledge & General Awareness",
+   364→    audience: "MTS · Postman · Mail Guard",
+   365→    duration: "60 minutes",
+   366→    marks: "100 marks · 50 questions",
+   367→    marksNumeric: 100,
+   368→    minutesNumeric: 60,
+   369→    questionsNumeric: 50,
+   370→    parts: [
+   371→      {
+   372→        label: "Part A — Basic Postal Knowledge",
+   373→        headline: "60 marks · 30 questions of 2 marks each",
+   374→        plain:
+   375→          "The postal world: 23 questions from the Post Office Guide Part I and 7 questions from the Postal Manual Volume V definitions.",
+   376→        marks: 60,
+   377→        questions: 30,
+   378→      },
+   379→      {
+   380→        label: "Part B — General Awareness & Basic Arithmetic",
+   381→        headline: "40 marks · 20 questions of 2 marks each",
+   382→        plain:
+   383→          "10 questions of general awareness and 10 questions of basic arithmetic — no postal manual teaches these, so they are practised separately.",
+   384→        marks: 40,
+   385→        questions: 20,
+   386→      },
+   387→    ],
+   388→    groups: [
+   389→      {
+   390→        label: "Post Office Guide Part I",
+   391→        count: "23 questions",
+   392→        questions: 23,
+   393→        source: "Post Office Guide Part I",
+   394→        note: "The India Post website is the official reference for the Products and Services topic.",
+   395→        items: [
+   396→          {
+   397→            label: "Organisation of the Department",
+   398→            note: "How India Post is run: the Directorate in New Delhi, the Circles, Regions and Divisions — and who commands each level.",
+   399→            chapterIds: ["ch-01-organization-types-of-offices"],
+   400→          },
+   401→          {
+   402→            label: "Type of Post Offices",
+   403→            note: "Head Office, Sub-Office and Branch Office — the three tiers of a post office family and how money and mail flow between them.",
+   404→            chapterIds: ["ch-01-organization-types-of-offices", "ch-34-definitions-dictionary-vol5"],
+   405→          },
+   406→          {
+   407→            label: "Business Hours",
+   408→            note: "When counters open and close, Sunday and holiday rules, night post offices and mobile post offices.",
+   409→            chapterIds: ["ch-28-business-hours-night-mobile-offices"],
+   410→          },
+   411→          {
+   412→            label: "Payment of postage, stamps and stationery",
+   413→            note: "Postage stamps, postal stationery, franking and impressed stamps — every legal way to pay for a postal article.",
+   414→            chapterIds: ["ch-04-postage-payment-methods"],
+   415→          },
+   416→          {
+   417→            label: "General rules as to packing, sealing and posting, including the manner of affixing postage stamps",
+   418→            note: "How an article must be packed, sealed and posted, and how postage stamps must be affixed — the general rules of posting.",
+   419→            chapterIds: ["ch-05-conditions-for-transmission", "ch-06-posting-and-delivery"],
+   420→          },
+   421→          {
+   422→            label: "Methods of address",
+   423→            note: "Writing addresses correctly, certificates of posting, window delivery and recall of posted articles.",
+   424→            chapterIds: ["ch-29-methods-of-address-certificate-of-posting"],
+   425→          },
+   426→          {
+   427→            label: "Post boxes and Post bags",
+   428→            note: "Rented post boxes and post bags at the office, and window delivery of mail to the box holders.",
+   429→            chapterIds: ["ch-30-post-boxes-post-bags-window-delivery"],
+   430→          },
+   431→          {
+   432→            label: "Duties of Letter Box Peon",
+   433→            note: "The official who clears letter boxes on a fixed schedule and brings the mail inside — his duties and timings.",
+   434→            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+   435→          },
+   436→          {
+   437→            label: "Official postal articles",
+   438→            note: "On-India-Post service: service stamps, official postal articles and how government mail moves.",
+   439→            chapterIds: ["ch-31-official-postal-articles-service-stamps"],
+   440→          },
+   441→          {
+   442→            label: "Prohibited postal articles",
+   443→            note: "What may never be posted, what is injurious, and what happens when a prohibited article is detected.",
+   444→            chapterIds: ["ch-32-prohibited-articles-complete-list"],
+   445→          },
+   446→          {
+   447→            label: "Products and Services: Mails, Banking and Remittances, Insurance, Stamps and Business",
+   448→            note: "The full current India Post portfolio, exactly as published on the official India Post website.",
+   449→            chapterIds: ["ch-33-products-services-india-post"],
+   450→          },
+   451→        ],
+   452→      },
+   453→      {
+   454→        label: "Postal Manual Volume V",
+   455→        count: "7 questions",
+   456→        questions: 7,
+   457→        source: "Postal Manual Volume V, Chapter I",
+   458→        items: [
+   459→          {
+   460→            label: "Definitions (Rules 1-57)",
+   461→            note: "The Volume V dictionary — every office, bag, bundle, slip and order of the mail machine, from Head Office to trial card.",
+   462→            chapterIds: ["ch-34-definitions-dictionary-vol5"],
+   463→          },
+   464→        ],
+   465→      },
+   466→      {
+   467→        label: "General Awareness",
+   468→        count: "10 questions",
+   469→        questions: 10,
+   470→        source: "Syllabus — general studies",
+   471→        note: "The syllabus specifies one to three questions from each topic.",
+   472→        items: [
+   473→          {
+   474→            label: "Indian Geography",
+   475→            note: "States, rivers, mountains and neighbours of India.",
+   476→          },
+   477→          {
+   478→            label: "Civics",
+   479→            note: "The Constitution, the government structure and citizenship.",
+   480→          },
+   481→          {
+   482→            label: "General Knowledge",
+   483→            note: "Everyday national and international facts.",
+   484→          },
+   485→          {
+   486→            label: "Indian culture and freedom struggle",
+   487→            note: "Key movements, personalities and cultural milestones of the freedom struggle.",
+   488→          },
+   489→          {
+   490→            label: "Ethics and morale study",
+   491→            note: "Right conduct in public service — honesty, integrity and responsibility.",
+   492→          },
+   493→        ],
+   494→      },
+   495→      {
+   496→        label: "Basic Arithmetic",
+   497→        count: "10 questions",
+   498→        questions: 10,
+   499→        source: "Syllabus — mathematics",
+   500→        note: "The syllabus specifies one to two questions from each topic.",
+   501→        items: [
+   502→          {
+   503→            label: "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
+   504→            note: "The exact order of solving any sum: Brackets first, Orders (powers) next, then Division, Multiplication, Addition and Subtraction.",
+   505→          },
+   506→          {
+   507→            label: "Percentage",
+   508→            note: "Parts per hundred — increase, decrease and comparison.",
+   509→          },
+   510→          {
+   511→            label: "Profit and loss",
+   512→            note: "Cost price, selling price, profit percent and loss percent.",
+   513→          },
+   514→          {
+   515→            label: "Simple interest",
+   516→            note: "Interest = Principal x Rate x Time divided by 100.",
+   517→          },
+   518→          {
+   519→            label: "Average",
+   520→            note: "The equal-share value of a group of numbers.",
+   521→          },
+   522→          {
+   523→            label: "Time and work",
+   524→            note: "How long a job takes when people work together.",
+   525→          },
+   526→          {
+   527→            label: "Time and distance",
+   528→            note: "Speed, distance and time — including trains.",
+   529→          },
+   530→          {
+   531→            label: "Unitary method",
+   532→            note: "Find the value of one unit first, then the value of many.",
+   533→          },
+   534→        ],
+   535→      },
+   536→    ],
+   537→  },
+   538→  {
+   539→    code: "PAPER_II",
+   540→    title: "Knowledge of Postal Operations",
+   541→    audience: "Postman · Mail Guard only",
+   542→    duration: "30 minutes",
+   543→    marks: "50 marks · 25 questions",
+   544→    marksNumeric: 50,
+   545→    minutesNumeric: 30,
+   546→    questionsNumeric: 25,
+   547→    groups: [
+   548→      {
+   549→        label: "Post Office Guide Part I",
+   550→        count: "5 questions",
+   551→        questions: 5,
+   552→        source: "Post Office Guide Part I — delivery & notes for public information",
+   553→        items: [
+   554→          {
+   555→            label: "Delivery of mails",
+   556→            note: "When and how articles are delivered — ordinary, registered and special delivery.",
+   557→            chapterIds: ["ch-06-posting-and-delivery"],
+   558→          },
+   559→          {
+   560→            label: "Refusal of article",
+   561→            note: "What the postman does when the addressee refuses the article or the charges due on it.",
+   562→            chapterIds: ["ch-06-posting-and-delivery"],
+   563→          },
+   564→          {
+   565→            label: "Payment of eMoney Order",
+   566→            note: "How an e-Money Order is paid to the payee — identity check, witness and receipt.",
+   567→            chapterIds: ["ch-10-money-order-service", "ch-26-head-postman-postman-book"],
+   568→          },
+   569→          {
+   570→            label: "Redirection",
+   571→            note: "Forwarding mail to a new address and the redirection fee rules.",
+   572→            chapterIds: ["ch-07-redirection-and-return"],
+   573→          },
+   574→          {
+   575→            label: "Instructions regarding address change",
+   576→            note: "What a customer must do when they change their address, and what the office then does.",
+   577→            chapterIds: ["ch-07-redirection-and-return", "ch-29-methods-of-address-certificate-of-posting"],
+   578→          },
+   579→          {
+   580→            label: "Articles addressed to a deceased person",
+   581→            note: "Delivery rules when the addressee has died — the nearest-relative rule and the return flow.",
+   582→            chapterIds: ["ch-06-posting-and-delivery", "ch-07-redirection-and-return"],
+   583→          },
+   584→          {
+   585→            label: "Liability to detention of certain mails",
+   586→            note: "Which mails may be legally detained — unpaid postage, prohibited and suspected articles.",
+   587→            chapterIds: ["ch-05-conditions-for-transmission", "ch-32-prohibited-articles-complete-list"],
+   588→          },
+   589→          {
+   590→            label: "Facilities provided by Postman in rural areas",
+   591→            note: "What the village postman carries to the doorstep: mail, stamps, forms, small savings and more.",
+   592→            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+   593→          },
+   594→        ],
+   595→      },
+   596→      {
+   597→        label: "Postal Manual Volume VI · Part III",
+   598→        count: "10 questions",
+   599→        questions: 10,
+   600→        source: "Postal Manual Volume VI, Part III — Postmen & Letter Box Attendants",
+   601→        items: [
+   602→          {
+   603→            label: "Head Postman",
+   604→            note: "The senior postman who leads the delivery staff, allots the beats and checks their work.",
+   605→            chapterIds: ["ch-26-head-postman-postman-book"],
+   606→          },
+   607→          {
+   608→            label: "Knowledge of Postal Business",
+   609→            note: "The postal knowledge a postman must carry to serve the public correctly on his beat.",
+   610→            chapterIds: ["ch-26-head-postman-postman-book"],
+   611→          },
+   612→          {
+   613→            label: "Supply of forms to be carried out",
+   614→            note: "The forms a postman carries with him on the beat so the public does not have to visit the office.",
+   615→            chapterIds: ["ch-26-head-postman-postman-book"],
+   616→          },
+   617→          {
+   618→            label: "Sale of stamps",
+   619→            note: "Selling postage stamps and postal stationery while on the beat.",
+   620→            chapterIds: ["ch-23-postman-duties-delivery"],
+   621→          },
+   622→          {
+   623→            label: "Postman's Book",
+   624→            note: "The postman's daily record of every article issued to him for delivery and how each was disposed of.",
+   625→            chapterIds: ["ch-26-head-postman-postman-book"],
+   626→          },
+   627→          {
+   628→            label: "Address to be noted on Postal Articles",
+   629→            note: "How the address is noted on articles taken out for delivery.",
+   630→            chapterIds: ["ch-23-postman-duties-delivery", "ch-29-methods-of-address-certificate-of-posting"],
+   631→          },
+   632→          {
+   633→            label: "Damaged articles to be noticed",
+   634→            note: "Noticing and reporting damaged articles before and after delivery, so blame is fixed correctly.",
+   635→            chapterIds: ["ch-26-head-postman-postman-book"],
+   636→          },
+   637→          {
+   638→            label: "Receipts for articles issued for delivery",
+   639→            note: "Signed receipts for every registered and insured article issued to the postman.",
+   640→            chapterIds: ["ch-26-head-postman-postman-book"],
+   641→          },
+   642→          {
+   643→            label: "Book of receipts for intimations and notices delivery",
+   644→            note: "The record book of receipts for intimations and notices delivered to addressees.",
+   645→            chapterIds: ["ch-26-head-postman-postman-book"],
+   646→          },
+   647→          {
+   648→            label: "Instructions for delivery",
+   649→            note: "The official delivery instructions — signatures, timing, route and proof of delivery.",
+   650→            chapterIds: ["ch-23-postman-duties-delivery"],
+   651→          },
+   652→          {
+   653→            label: "Realization of postage before delivery",
+   654→            note: "Collecting unpaid or short-paid postage before the article is handed over.",
+   655→            chapterIds: ["ch-26-head-postman-postman-book"],
+   656→          },
+   657→          {
+   658→            label: "Receipts of addresses for registered articles",
+   659→            note: "The addressee's signature that proves a registered article was delivered.",
+   660→            chapterIds: ["ch-26-head-postman-postman-book"],
+   661→          },
+   662→          {
+   663→            label: "Delivery to illiterate addressees and Pardanashin women",
+   664→            note: "Delivery through a witness who signs for an illiterate addressee, and the special care due to Pardanashin women.",
+   665→            chapterIds: ["ch-26-head-postman-postman-book"],
+   666→          },
+   667→          {
+   668→            label: "Delivery of insured articles addressed to minors",
+   669→            note: "Insured articles for minors are delivered to the guardian, never to the child.",
+   670→            chapterIds: ["ch-26-head-postman-postman-book"],
+   671→          },
+   672→          {
+   673→            label: "Payment of e-Money Orders",
+   674→            note: "Paying e-Money Orders on the beat — identity checks, witnesses and receipts.",
+   675→            chapterIds: ["ch-26-head-postman-postman-book"],
+   676→          },
+   677→          {
+   678→            label: "e-Money Orders addressed to minors",
+   679→            note: "Money orders addressed to minors are paid to the guardian.",
+   680→            chapterIds: ["ch-26-head-postman-postman-book"],
+   681→          },
+   682→          {
+   683→            label: "Payment of e-MO and delivery of registered letters to lunatics",
+   684→            note: "Payment and registered-delivery rules for addressees of unsound mind — handled with the same special-addressee care.",
+   685→            chapterIds: ["ch-26-head-postman-postman-book"],
+   686→          },
+   687→          {
+   688→            label: "Duties of Village Postman",
+   689→            note: "The village postman's full day — mail, stamps, forms, savings and government services at the village door.",
+   690→            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+   691→          },
+   692→        ],
+   693→      },
+   694→      {
+   695→        label: "Postal Manual Volume VII",
+   696→        count: "10 questions",
+   697→        questions: 10,
+   698→        source: "Postal Manual Volume VII — Railway Mail Service",
+   699→        items: [
+   700→          {
+   701→            label: "Stamps and Seals",
+   702→            note: "The date stamps and seals a mail office uses — their custody, use and care.",
+   703→            chapterIds: ["ch-24-mail-guard-responsibilities"],
+   704→          },
+   705→          {
+   706→            label: "Portfolio and its contents",
+   707→            note: "The mail guard's portfolio — the wallet of forms, the journal and the documents he carries on the train.",
+   708→            chapterIds: ["ch-24-mail-guard-responsibilities"],
+   709→          },
+   710→          {
+   711→            label: "Stationery",
+   712→            note: "The forms and stationery supplied to a mail office and its sections for daily work.",
+   713→            chapterIds: ["ch-24-mail-guard-responsibilities"],
+   714→          },
+   715→          {
+   716→            label: "Preparation of daily report",
+   717→            note: "The report a mail office or section prepares at the close of the day's work.",
+   718→            chapterIds: ["ch-24-mail-guard-responsibilities"],
+   719→          },
+   720→          {
+   721→            label: "Mail Abstract",
+   722→            note: "The daily summary of bags received and dispatched by a mail office, built from the due-mail and dispatch lists.",
+   723→            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+   724→          },
+   725→          {
+   726→            label: "Exchange of Mails",
+   727→            note: "How bags are handed over and taken over between offices and sections — always against signatures.",
+   728→            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+   729→          },
+   730→          {
+   731→            label: "Cage TB",
+   732→            note: "The locked van compartment that carries many bags past every intermediate section, untouched, to the destination.",
+   733→            chapterIds: ["ch-34-definitions-dictionary-vol5", "ch-25-mail-bags-transit-network"],
+   734→          },
+   735→          {
+   736→            label: "Disposal of Mails addressed to a section or a mail office",
+   737→            note: "How mails addressed to a section or a mail office are disposed of on arrival.",
+   738→            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+   739→          },
+   740→          {
+   741→            label: "Closing of transit bags",
+   742→            note: "Sealing and closing the transit bags that carry several bags together for one destination.",
+   743→            chapterIds: ["ch-25-mail-bags-transit-network"],
+   744→          },
+   745→          {
+   746→            label: "Duties and responsibilities of Mail Guard / Agent",
+   747→            note: "The custodian of the mail in transit — his journal, his custody and his legal responsibility.",
+   748→            chapterIds: ["ch-24-mail-guard-responsibilities"],
+   749→          },
+   750→          {
+   751→            label: "Final duties before quitting Van or office",
+   752→            note: "The final checks before quitting the van or office — bags, seals, journal and handover.",
+   753→            chapterIds: ["ch-24-mail-guard-responsibilities"],
+   754→          },
+   755→          {
+   756→            label: "'A' order and 'B' order",
+   757→            note: "A orders alter sorting lists; B orders guide duties on every other subject — both issued by the Superintendent RMS.",
+   758→            chapterIds: ["ch-34-definitions-dictionary-vol5"],
+   759→          },
+   760→        ],
+   761→      },
+   762→    ],
+   763→  },
+   764→  {
+   765→    code: "PAPER_III",
+   766→    title: "Knowledge of Local Language",
+   767→    audience: "MTS · Postman · Mail Guard",
+   768→    duration: "60 minutes",
+   769→    marks: "50 marks",
+   770→    marksNumeric: 50,
+   771→    minutesNumeric: 60,
+   772→    groups: [
+   773→      {
+   774→        label: "General circles",
+   775→        source: "Official language-test pattern",
+   776→        note: "Every circle except the North-East exception below follows this pattern.",
+   777→        items: [
+   778→          {
+   779→            label: "English to local-language translation — 15 MCQs",
+   780→            note: "Fifteen multiple-choice questions of 1 mark each.",
+   781→            marks: 15,
+   782→          },
+   783→          {
+   784→            label: "Local-language to English translation — 15 MCQs",
+   785→            note: "Fifteen multiple-choice questions of 1 mark each.",
+   786→            marks: 15,
+   787→          },
+   788→          {
+   789→            label: "Letter writing in local language (40-50 words)",
+   790→            note: "One question attempted out of three options.",
+   791→            marks: 10,
+   792→          },
+   793→          {
+   794→            label: "Paragraph / short essay in local language",
+   795→            note: "One question attempted out of three options.",
+   796→            marks: 10,
+   797→          },
+   798→        ],
+   799→      },
+   800→      {
+   801→        label: "North-East circle exception",
+   802→        source: "Official language-test pattern",
+   803→        note: "Applies to postal / RMS divisions covering Arunachal Pradesh, Nagaland and Meghalaya of the North-East Circle.",
+   804→        items: [
+   805→          {
+   806→            label: "English comprehension",
+   807→            note: "Multiple-choice questions — 10 questions of 2 marks each.",
+   808→            marks: 20,
+   809→          },
+   810→          {
+   811→            label: "Letter writing in English",
+   812→            note: "One question attempted out of three options.",
+   813→            marks: 15,
+   814→          },
+   815→          {
+   816→            label: "Paragraph / short essay in local language",
+   817→            note: "One question attempted out of three options.",
+   818→            marks: 15,
+   819→          },
+   820→        ],
+   821→      },
+   822→    ],
+   823→  },
+   824→  {
+   825→    code: "PAPER_IV",
+   826→    title: "Data Entry Skill Test",
+   827→    audience: "Postman · Mail Guard only",
+   828→    duration: "15 minutes",
+   829→    marks: "25 marks",
+   830→    marksNumeric: 25,
+   831→    minutesNumeric: 15,
+   832→    skillTest: { target: 600, low: 570, high: 630 },
+   833→    groups: [
+   834→      {
+   835→        label: "Skill test",
+   836→        source: "Official skill-test requirement",
+   837→        items: [
+   838→          {
+   839→            label: "Computer data entry for 15 minutes",
+   840→            note: "600 key depressions, plus or minus 5 percent — that is, at least 570 and not more than 630 key depressions in 15 minutes.",
+   841→          },
+   842→        ],
+   843→      },
+   844→    ],
+   845→  },
+   846→];
+   847→
+   848→/** Total topic rows listed across the whole MTS / PM / MG syllabus sheet. */
+   849→export function syllabusTopicCount(papers: SyllabusPaper[]): number {
+   850→  return papers.reduce((sum, paper) => sum + paper.groups.reduce((gsum, g) => gsum + g.items.length, 0), 0);
+   851→}
+   852→
+   853→
+   854→// ============================================================================
+   855→// EXAM TRACKS — study pages arranged exam-wise
+   856→// ============================================================================
+   857→
+   858→/**
+   859→ * Every study page in the library belongs to an exam track. The first track
+   860→ * (MTS / Postman / Mail Guard) is complete and fully built. The PA/SA track's
+   861→ * chapter series is being added gradually — its bookIds stay empty and nothing
+   862→ * from another exam's shelf is shown inside it — while its Syllabus sheet
+   863→ * already carries the standing official LDCE syllabus word-for-word, every
+   864→ * topic with a study note and a YouTube class, plus the standing pattern
+   865→ * facts (no language paper, merit rules, DEST band, qualifying marks).
+   866→ */
+   867→
+   868→export type ExamTrackId = "mts-pm-mg" | "pa-sa";
+   869→
+   870→/**
+   871→ * The standing pattern facts of the PA/SA LDCE — taken from the Directorate
+   872→ * letters that fix the pattern, not from any single cycle's notification, so
+   873→ * they stay true for the coming cycles: no language paper, merit from Paper I
+   874→ * alone, the qualifying DEST band and the category-wise qualifying marks.
+   875→ */
+   876→export interface PaSaPatternFacts {
+   877→  /** No-language-paper note (Paper II removed in 2024). */
+   878→  noLanguagePaper: string;
+   879→  /** Qualifying marks for Paper I by category. */
+   880→  qualifyingPaper1: { category: string; marks: string }[];
+   881→  /** Qualifying marks for the DEST by category. */
+   882→  qualifyingDest: { category: string; marks: string }[];
+   883→  /** How selection works. */
+   884→  selectionNotes: string[];
+   885→  /** The official sources of the standing syllabus. */
+   886→  sources: string[];
+   887→}
+   888→
+   889→export interface ExamTrack {
+   890→  id: ExamTrackId;
+   891→  shortLabel: string;
+   892→  title: string;
+   893→  status: "active" | "coming-soon";
+   894→  tagline: string;
+   895→  description: string;
+   896→  /** Books of this track, in shelf order */
+   897→  bookIds: string[];
+   898→  /** Papers of this exam's official pattern */
+   899→  papers: SyllabusPaper[];
+   900→  /** PYQ exam codes served by this track */
+   901→  pyqExamCodes: string[];
+   902→  /** The standing pattern facts, when the track has them (PA/SA LDCE). */
+   903→  pattern?: PaSaPatternFacts;
+   904→}
+   905→
+   906→/**
+   907→ * The standing PA/SA LDCE pattern facts — from the Directorate letters that
+   908→ * fix the pattern (10-05-2019 pattern as amended, 19-12-2022 DEST parameters,
+   909→ * 29-05-2024 Paper II removal), not from any single cycle's notification, so
+   910→ * they stay valid for the coming cycles.
+   911→ */
+   912→const paSaPatternFacts: PaSaPatternFacts = {
+   913→  noLanguagePaper:
+   914→    "There is no language paper — Paper II was removed by the Directorate vide letter No. 17-08/2018-SPN-I dated 29-05-2024. Every PA/SA LDCE since then is Paper I plus the qualifying DEST only.",
+   915→  qualifyingPaper1: [
+   916→    { category: "SC / ST", marks: "33% in each paper" },
+   917→    { category: "OBC", marks: "37% in each paper" },
+   918→    { category: "EWS", marks: "35% in each paper" },
+   919→    { category: "PwBD", marks: "33% in each paper (except DEST)" },
+   920→    { category: "Others", marks: "40% in each paper" },
+   921→  ],
+   922→  qualifyingDest: [
+   923→    { category: "Gen / OBC / EWS", marks: "75%" },
+   924→    { category: "SC / ST / PwBD (if not exempted)", marks: "60%" },
+   925→  ],
+   926→  selectionNotes: [
+   927→    "Merit is drawn only on Paper I marks — the DEST is qualifying, and its marks are never added to the merit list.",
+   928→    "Candidates shortlisted for the DEST: three times the number of notified vacancies.",
+   929→    "Paper I and the DEST must each be qualified separately for final selection.",
+   930→    "The DEST is conducted subsequently after the written examination — not on the same day.",
+   931→  ],
+   932→  sources: [
+   933→    "Directorate letter 17-08/2018-SPB-I dated 10-05-2019 — Annexure C pattern and syllabus, as amended (the standing PA/SA LDCE syllabus)",
+   934→    "Directorate letter 17-08/2018-SPN-I dated 19-12-2022 — DEST parameters (1000 key depressions)",
+   935→    "Directorate letter 17-08/2018-SPN-I dated 29-05-2024 — Paper II removed",
+   936→    "India Post website — Products and Services (the named reference of the syllabus)",
+   937→  ],
+   938→};
+   939→
+   940→/**
+   941→ * The official PA/SA LDCE pattern — copied from Annexure C of the Directorate
+   942→ * letter 17-08/2018-SPB-I dated 10-05-2019 as amended: Paper I (100 marks in
+   943→ * 2 parts, 120 minutes, 100 multiple-choice questions) plus the qualifying
+   944→ * DEST. Every topic row is word-for-word from the official table, and each
+   945→ * topic carries a full study note plus a YouTube query for its class.
+   946→ */
+   947→const paSaPapers: SyllabusPaper[] = [
+   948→  {
+   949→    code: "PAPER_I",
+   950→    title: "Postal Knowledge, IT, Arithmetic & Reasoning",
+   951→    audience: "PA · SA — the competitive paper (merit)",
+   952→    duration: "120 minutes",
+   953→    marks: "100 marks · 100 questions · 2 parts",
+   954→    marksNumeric: 100,
+   955→    minutesNumeric: 120,
+   956→    questionsNumeric: 100,
+   957→    parts: [
+   958→      {
+   959→        label: "Part A — Postal Knowledge",
+   960→        headline: "50 marks · 50 questions of 1 mark each",
+   961→        plain:
+   962→          "The postal world plus IT: the Post Office Guide Parts I and II, IT basics and the modernisation project, the Products and Services portfolio, Postal Manual Volume VI with the updated SB Orders, and Postal Manual Volume VII with the Foreign Post Manual.",
+   963→        marks: 50,
+   964→        questions: 50,
+   965→      },
+   966→      {
+   967→        label: "Part B — Arithmetic, Awareness & Reasoning",
+   968→        headline: "50 marks · 50 questions of 1 mark each",
+   969→        plain:
+   970→          "10 questions of general awareness, 20 questions of basic arithmetic and 20 questions of reasoning and analytical ability — one mark each, no postal manual teaches these, so they are practised separately.",
+   971→        marks: 50,
+   972→        questions: 50,
+   973→      },
+   974→    ],
+   975→    groups: [
+   976→      {
+   977→        label: "Post Office Guide Part I",
+   978→        count: "10 questions",
+   979→        questions: 10,
+   980→        source: "Post Office Guide Part I",
+   981→        items: [
+   982→          {
+   983→            label: "Post Office Guide Part I (except Telegraphic Money Order)",
+   984→            note: "Guide Part I is the rulebook of domestic post: how the Post Office is organised, its hours of business, the conditions of posting, registration, insurance, VPP, parcels and the prepaid and concessional stamping rules. The examiner asks straight rule questions from it — limits, fees, liability and prohibited articles. Study it as the domestic mail constitution; only the Telegraphic Money Order portion is outside the syllabus.",
+   985→            videoQuery: "Post Office Guide Part 1 postal exam class",
+   986→          },
+   987→        ],
+   988→      },
+   989→      {
+   990→        label: "Post Office Guide Part II",
+   991→        count: "10 questions",
+   992→        questions: 10,
+   993→        source: "Post Office Guide Part II",
+   994→        items: [
+   995→          {
+   996→            label: "Post Office Guide Part II (except British and Irish Postal Orders)",
+   997→            note: "Guide Part II governs the foreign side: international mail arrangements, the categories and rates for letters, postcards, printed papers, small packets and parcels to foreign countries, and the documentation for exchanges. The British and Irish Postal Orders portion alone is excluded. Expect questions on what may go abroad, how it is charged and the restrictions that apply.",
+   998→            videoQuery: "Post Office Guide Part 2 foreign post postal exam",
+   999→          },
+  1000→        ],
+  1001→      },
+  1002→      {
+  1003→        label: "Basic terminologies related to IT & Modernisation project",
+  1004→        count: "10 questions",
+  1005→        questions: 10,
+  1006→        source: "Information technology — one official row, the two areas share the questions",
+  1007→        note: "One official row of the syllabus — the two areas together carry the 10 questions.",
+  1008→        items: [
+  1009→          {
+  1010→            label: "Basic terminologies related to IT",
+  1011→            note: "The everyday vocabulary of computing — hardware (CPU, memory, input and output devices), software (system and application), operating systems, networks (LAN, WAN), the internet, email, browsers and common file formats. Post offices run on computerised systems such as the Core Banking Solution, so these words appear everywhere in postal work. Learn each term with a one-line meaning and an example.",
+  1012→            videoQuery: "basic computer terminology for postal exams",
+  1013→          },
+  1014→          {
+  1015→            label: "Modernisation project of Department of Posts",
+  1016→            note: "India Post's IT modernisation — the shift from paper registers to the Core Banking Solution for savings accounts, handheld devices for Gramin Dak Sevaks, e-post and internet banking, and the integrated mail and insurance systems. Know the aims: any-counter service, real-time accounts and doorstep digital payments. Questions check what each project does, not deep technical detail.",
+  1017→            videoQuery: "India Post IT modernisation project",
+  1018→          },
+  1019→        ],
+  1020→      },
+  1021→      {
+  1022→        label: "Products and Services",
+  1023→        count: "10 questions",
+  1024→        questions: 10,
+  1025→        source: "India Post website",
+  1026→        items: [
+  1027→          {
+  1028→            label: "Products and Services: Mails, Banking & Remittances, Insurance, Stamps and Business (Reference: India Post Website)",
+  1029→            note: "The full India Post portfolio exactly as the website presents it: mail services (letter, parcel, speed post, business mail), banking (savings schemes, recurring and time deposits, PPF, Sukanya Samriddhi), remittances (money order, IMT, international transfers), insurance (PLI and RPLI), stamps and philately, and business solutions (business parcel, direct post, media post). The official website is the named reference — study its Products and Services pages section by section.",
+  1030→            videoQuery: "India Post products and services full list",
+  1031→          },
+  1032→        ],
+  1033→      },
+  1034→      {
+  1035→        label: "Postal Manual Volume VI & updated SB Orders",
+  1036→        count: "5 questions",
+  1037→        questions: 5,
+  1038→        source: "Postal Manual Volume VI · Savings Bank Orders of the Directorate",
+  1039→        items: [
+  1040→          {
+  1041→            label: "Postal Manual Volume VI – Part I",
+  1042→            note: "Volume VI Part I is the savings-bank rulebook: the kinds of accounts, who may open them, deposits and withdrawals, interest calculation and the transfer of accounts between offices. Every savings-counter question in the exam traces back to these rules, so learn the limits and conditions by heart.",
+  1043→            videoQuery: "Postal Manual Volume 6 savings bank postal exam",
+  1044→          },
+  1045→          {
+  1046→            label: "Postal Manual Volume VI – Part III (chapter I and II)",
+  1047→            note: "Only chapters I and II of Part III are in the syllabus — the delivery side of savings work: how savings-bank instruments are delivered, the duties of delivering staff and the records they keep. Study the two chapters as a delivery manual; the rest of the volume is not asked.",
+  1048→            videoQuery: "Postal Manual Volume 6 Part 3 postal exam",
+  1049→          },
+  1050→          {
+  1051→            label: "Updated SB Orders issued by Directorate till 31st December of the preceding year in which exam is being conducted",
+  1052→            note: "SB Orders are the standing instructions that keep the savings-bank rules current — new schemes, rate revisions, KYC changes and operational clarifications. The exam asks for the orders issued up to 31 December of the year before the exam year. Read the newest orders first: they carry the freshest rates and rule changes.",
+  1053→            videoQuery: "SB orders India Post savings bank",
+  1054→          },
+  1055→        ],
+  1056→      },
+  1057→      {
+  1058→        label: "Postal Manual Volume VII & Foreign Post Manual",
+  1059→        count: "5 questions",
+  1060→        questions: 5,
+  1061→        source: "Postal Manual Volume VII · Foreign Post Manual",
+  1062→        items: [
+  1063→          {
+  1064→            label: "Postal Manual Volume VII",
+  1065→            note: "Volume VII is the Railway Mail Service manual — how mail is sorted, exchanged and carried by train: sorting cases, mail guards, bags and their labels, due mails and the special arrangements of the mail network. Visualise the journey of a letter through the RMS and the rules fall into place.",
+  1066→            videoQuery: "Postal Manual Volume 7 RMS railway mail service",
+  1067→          },
+  1068→          {
+  1069→            label: "Foreign Post Manual",
+  1070→            note: "The Foreign Post Manual governs international mail inside India — the foreign post offices, exchange offices, customs examination, dispatch and receipt of foreign mails and the accounting with foreign administrations. It explains what happens between a letter posted in India and its flight abroad.",
+  1071→            videoQuery: "Foreign Post Manual India Post",
+  1072→          },
+  1073→        ],
+  1074→      },
+  1075→      {
+  1076→        label: "General Awareness / Knowledge",
+  1077→        count: "10 questions",
+  1078→        questions: 10,
+  1079→        source: "Syllabus — general studies",
+  1080→        note: "The syllabus specifies two questions from each topic.",
+  1081→        items: [
+  1082→          {
+  1083→            label: "Indian Geography",
+  1084→            note: "States and capitals, rivers and their basins, mountain ranges, coastal plains, neighbouring countries and important locations — the map of India as every exam expects it. Two questions come from this topic, usually direct facts, so a single well-revised map list covers them.",
+  1085→            videoQuery: "Indian geography for competitive exams",
+  1086→          },
+  1087→          {
+  1088→            label: "Civics",
+  1089→            note: "The Constitution's key features — fundamental rights and duties, the Union and State government structure, Parliament, the judiciary and citizenship. Keep the important Articles and the landmark amendments at your fingertips; two questions test exactly this range.",
+  1090→            videoQuery: "Indian civics polity for competitive exams",
+  1091→          },
+  1092→          {
+  1093→            label: "General knowledge",
+  1094→            note: "Current national and international affairs, important days, awards, sports, books and famous personalities — the everyday facts a well-read candidate absorbs from the news. Two questions with a wide range: steady reading is the only strategy.",
+  1095→            videoQuery: "general knowledge for competitive exams",
+  1096→          },
+  1097→          {
+  1098→            label: "Indian culture & freedom struggle",
+  1099→            note: "The major movements — 1857, the moderate and extremist phases, non-cooperation, civil disobedience and Quit India — with their leaders, dates and outcomes, plus India's cultural heritage in dance, music, art and festivals. Two questions reward a clean timeline and a few cultural milestones.",
+  1100→            videoQuery: "Indian freedom struggle culture for exams",
+  1101→          },
+  1102→          {
+  1103→            label: "Ethics and morale study",
+  1104→            note: "Right conduct in public service — honesty, integrity, impartiality, responsibility and respect for the citizen. A postal employee handles money and mail daily, so the questions come as situations: what is the correct, honest action? Judge every option against the citizen's trust.",
+  1105→            videoQuery: "ethics integrity public service exam",
+  1106→          },
+  1107→        ],
+  1108→      },
+  1109→      {
+  1110→        label: "Basic Arithmetic",
+  1111→        count: "20 questions",
+  1112→        questions: 20,
+  1113→        source: "Syllabus — mathematics",
+  1114→        note: "The syllabus specifies two to three questions from each topic.",
+  1115→        items: [
+  1116→          {
+  1117→            label: "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
+  1118→            note: "The exact order of solving any sum: Brackets first, Orders (powers and roots) next, then Division, Multiplication, Addition and Subtraction. Every simplification question is BODMAS in disguise; drill mixed-operation sums daily until the order is instinct.",
+  1119→            videoQuery: "BODMAS simplification tricks",
+  1120→          },
+  1121→          {
+  1122→            label: "Percentage",
+  1123→            note: "Parts per hundred — converting fractions and decimals to percentages, increase and decrease, and successive changes. Percentage feeds profit-and-loss, interest and data interpretation, so accuracy here lifts the whole arithmetic section.",
+  1124→            videoQuery: "percentage short tricks",
+  1125→          },
+  1126→          {
+  1127→            label: "Profit and loss",
+  1128→            note: "Cost price, selling price, profit percent and loss percent — the shopkeeper arithmetic of buying and selling, including discounts and marked prices. Learn the two core relations cold: profit or loss percent is always calculated on the cost price.",
+  1129→            videoQuery: "profit and loss short tricks",
+  1130→          },
+  1131→          {
+  1132→            label: "Simple interest",
+  1133→            note: "Interest = Principal x Rate x Time divided by 100 — the plain interest formula with no compounding. Questions give any three of the four quantities and ask for the fourth, so practise rearranging the formula in every direction.",
+  1134→            videoQuery: "simple interest short tricks",
+  1135→          },
+  1136→          {
+  1137→            label: "Average",
+  1138→            note: "The equal-share value of a group — total divided by count — including combined groups, missing values and speed averages. Watch the classic traps: averaging averages, and adding a new member that shifts the mean.",
+  1139→            videoQuery: "average short tricks",
+  1140→          },
+  1141→          {
+  1142→            label: "Time and work",
+  1143→            note: "How long a job takes when people work together — the unit-rate method (one day's work per person) solves every variant, including pipes filling and emptying tanks. If A finishes in a days, A does 1/a of the work per day; add the rates when they work together.",
+  1144→            videoQuery: "time and work short tricks",
+  1145→          },
+  1146→          {
+  1147→            label: "Time and distance",
+  1148→            note: "Speed = Distance / Time — uniform motion, trains crossing poles and platforms, boats with and against the stream, and average speed over a journey. Draw the motion as a simple line and the relation becomes visible.",
+  1149→            videoQuery: "time speed distance trains short tricks",
+  1150→          },
+  1151→          {
+  1152→            label: "Unitary method",
+  1153→            note: "Find the value of one unit first, then scale to many — the method behind direct and inverse proportion questions. It also powers time-and-work and time-and-distance sums, so master it before the shortcuts.",
+  1154→            videoQuery: "unitary method short tricks",
+  1155→          },
+  1156→        ],
+  1157→      },
+  1158→      {
+  1159→        label: "Reasoning and Analytical Ability",
+  1160→        count: "20 questions",
+  1161→        questions: 20,
+  1162→        source: "Syllabus — reasoning",
+  1163→        items: [
+  1164→          {
+  1165→            label: "Reasoning and Analytical Ability (Non Verbal / Pictorial)",
+  1166→            note: "Picture-based reasoning — series of figures, analogy of shapes, mirror and water images, paper folding and cutting, embedded figures and pattern completion. No words are involved; practise daily with timed sets until the transformations become recognisable at a glance. This single official row carries 20 of the 100 questions — the biggest block in Part B.",
+  1167→            videoQuery: "non verbal reasoning pictorial series tricks",
+  1168→          },
+  1169→        ],
+  1170→      },
+  1171→    ],
+  1172→  },
+  1173→  {
+  1174→    code: "PAPER_III",
+  1175→    title: "Data Entry Skill Test (DEST)",
+  1176→    audience: "PA · SA — qualifying only",
+  1177→    duration: "15 minutes",
+  1178→    marks: "25 marks · qualifying",
+  1179→    marksNumeric: 25,
+  1180→    minutesNumeric: 15,
+  1181→    skillTest: { target: 1000, low: 950, high: 1050 },
+  1182→    groups: [
+  1183→      {
+  1184→        label: "Skill test",
+  1185→        source: "Directorate letter 17-08/2018-SPN-I dated 19-12-2022",
+  1186→        items: [
+  1187→          {
+  1188→            label: "Computer data entry for 15 minutes — 1000 key depressions",
+  1189→            note: "1000 key depressions plus or minus 5 percent — at least 950 and not more than 1050 key depressions in 15 minutes on the computer. Qualifying marks: 75 percent for Gen / OBC / EWS and 60 percent for SC / ST / PwBD.",
+  1190→            videoQuery: "data entry typing speed test 15 minutes practice",
+  1191→          },
+  1192→        ],
+  1193→      },
+  1194→    ],
+  1195→  },
+  1196→];
+  1197→
+  1198→export const examTracks: ExamTrack[] = [
+  1199→  {
+  1200→    id: "mts-pm-mg",
+  1201→    shortLabel: "MTS · Postman · Mail Guard",
+  1202→    title: "MTS / Postman / Mail Guard",
+  1203→    status: "active",
+  1204→    tagline: "Complete — the whole library is arranged for this exam",
+  1205→    description:
+  1206→      "The full recruitment track: Paper I (postal knowledge, general awareness and arithmetic), Paper II (postal operations for Postman and Mail Guard), Paper III (local language) and Paper IV (data-entry skill test). Every book, key rule and PYQ in the library today serves this exam.",
+  1207→    bookIds: academyBooks.map((book) => book.id),
+  1208→    papers: examPapers,
+  1209→    pyqExamCodes: ["MTS", "POSTMAN_MG"],
+  1210→  },
+  1211→  {
+  1212→    id: "pa-sa",
+  1213→    shortLabel: "PA · SA",
+  1214→    title: "Postal Assistant / Sorting Assistant",
+  1215→    status: "coming-soon",
+  1216→    tagline: "Official syllabus with notes and YouTube classes — series being added gradually",
+  1217→    description:
+  1218→      "The PA/SA LDCE track: one competitive Paper I of 100 questions in 120 minutes (Part A postal knowledge with IT, Part B arithmetic, awareness and reasoning) plus the qualifying data-entry skill test — no language paper since 2024. The complete official syllabus is in the Syllabus sheet, every topic carrying a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track.",
+  1219→    bookIds: [],
+  1220→    papers: paSaPapers,
+  1221→    pyqExamCodes: ["PA", "SA"],
+  1222→    pattern: paSaPatternFacts,
+  1223→  },
+  1224→];
+  1225→
+  1226→/** Resolve a track id safely (falls back to the first track). */
+  1227→export function getExamTrack(id: string | null | undefined): ExamTrack {
+  1228→  return examTracks.find((track) => track.id === id) ?? examTracks[0];
+  1229→}
+  1230→
+  1231→// ============================================================================
+  1232→// PAPER-WISE STUDY MATERIALS — what belongs to which part of the exam
+  1233→// ============================================================================
+  1234→
+  1235→/**
+  1236→ * Every chapter carries the exam paper it primarily teaches (chapter.paper,
+  1237→ * e.g. "Paper I"). The official MTS/PM/MG Paper II syllabus additionally
+  1238→ * lists PO Guide delivery topics — delivery of mails, refusal of articles,
+  1239→ * payment of e-Money Orders and redirection — which the Guide chapters
+  1240→ * below teach under Paper I. They are cross-referenced so each paper's
+  1241→ * study list matches the official syllabus exactly.
+  1242→ */
+  1243→export const CHAPTER_CROSS_REFERENCES: Record<string, string> = {
+  1244→  "ch-06-posting-and-delivery": "Paper II",
+  1245→  "ch-07-redirection-and-return": "Paper II",
+  1246→  "ch-10-money-order-service": "Paper II",
+  1247→};
+  1248→
+  1249→/** "PAPER_II" → "Paper II" (matches the chapter.paper tagging). */
+  1250→export function paperLabel(code: string): string {
+  1251→  return code.replace("_", " ").replace("PAPER", "Paper");
+  1252→}
+  1253→
+  1254→export interface PaperChapterGroup {
+  1255→  /** The manual these chapters come from. */
+  1256→  book: AcademyBook;
+  1257→  /** Chapters of this manual that serve the paper, in book order. */
+  1258→  chapters: AcademyChapter[];
+  1259→  /** True when the chapters primarily serve another paper but the official
+  1260→   *  syllabus of this exam also asks them here (e.g. PO Guide delivery
+  1261→   *  topics inside Paper II). */
+  1262→  crossReferenced?: boolean;
+  1263→}
+  1264→
+  1265→function trackBooksOf(track: ExamTrack): AcademyBook[] {
+  1266→  return track.bookIds
+  1267→    .map((id) => academyBooks.find((candidate) => candidate.id === id))
+  1268→    .filter((candidate): candidate is AcademyBook => Boolean(candidate));
+  1269→}
+  1270→
+  1271→/**
+  1272→ * The study-material chapter groups of one paper of an exam track —
+  1273→ * chapters grouped by their manual, in shelf order. A track with no books
+  1274→ * (PA/SA until its series is authored) returns no groups at all, so no
+  1275→ * other exam's chapters ever appear inside it.
+  1276→ */
+  1277→export function paperStudyGroups(track: ExamTrack, paper: SyllabusPaper): PaperChapterGroup[] {
+  1278→  const books = trackBooksOf(track);
+  1279→  const singlePaperTrack = track.papers.length === 1;
+  1280→  const groups: PaperChapterGroup[] = [];
+  1281→  for (const book of books) {
+  1282→    const primary = singlePaperTrack
+  1283→      ? book.chapters
+  1284→      : book.chapters.filter((chapter) => chapter.paper === paperLabel(paper.code));
+  1285→    if (primary.length > 0) {
+  1286→      groups.push({ book, chapters: primary });
+  1287→      continue;
+  1288→    }
+  1289→    // No chapter of this book is tagged for the paper — but the official
+  1290→    // syllabus may cross-reference chapters taught under the other paper.
+  1291→    if (!singlePaperTrack && paper.code === "PAPER_II") {
+  1292→      const crossed = book.chapters.filter((chapter) => CHAPTER_CROSS_REFERENCES[chapter.id] === "Paper II");
+  1293→      if (crossed.length > 0) groups.push({ book, chapters: crossed, crossReferenced: true });
+  1294→    }
+  1295→  }
+  1296→  return groups;
+  1297→}
+  1298→
+  1299→/** The other paper a chapter is also asked in, if any (e.g. "Paper II"). */
+  1300→export function alsoAskedIn(chapterId: string): string | null {
+  1301→  return CHAPTER_CROSS_REFERENCES[chapterId] ?? null;
+  1302→}
+  1303→
+  1304→/** The track whose shelf actually owns this chapter's book — deep links and
+  1305→ *  cross-track opens resolve to the owner so a chapter is never displayed
+  1306→ *  under a track that does not carry it (the PA/SA track owns nothing). */
+  1307→export function owningTrackOf(bookId: string): ExamTrack | null {
+  1308→  return examTracks.find((track) => track.bookIds.includes(bookId)) ?? null;
+  1309→}
+  1310→
+  1311→/** Prev/next navigation scoped to an exam track's books, so reading never
+  1312→ *  drifts into another exam's material (e.g. the PA/SA track stops at its
+  1313→ *  own last chapter instead of rolling into the Postmen manual). */
+  1314→function trackChapterChain(track: ExamTrack): { book: AcademyBook; chapter: AcademyChapter }[] {
+  1315→  return trackBooksOf(track).flatMap((book) => book.chapters.map((chapter) => ({ book, chapter })));
+  1316→}
+  1317→
+  1318→export function nextChapterInTrack(
+  1319→  track: ExamTrack,
+  1320→  chapterId: string
+  1321→): { book: AcademyBook; chapter: AcademyChapter } | null {
+  1322→  const chain = trackChapterChain(track);
+  1323→  const index = chain.findIndex((entry) => entry.chapter.id === chapterId);
+  1324→  return index >= 0 && index < chain.length - 1 ? chain[index + 1] : null;
+  1325→}
+  1326→
+  1327→export function previousChapterInTrack(
+  1328→  track: ExamTrack,
+  1329→  chapterId: string
+  1330→): { book: AcademyBook; chapter: AcademyChapter } | null {
+  1331→  const chain = trackChapterChain(track);
+  1332→  const index = chain.findIndex((entry) => entry.chapter.id === chapterId);
+  1333→  return index > 0 ? chain[index - 1] : null;
+  1334→}
+  1335→

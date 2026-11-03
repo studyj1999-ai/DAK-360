@@ -1,0 +1,887 @@
+     1→/**
+     2→ * DAK 360 — AI Provider Helper
+     3→ * ------------------------------------------------------------------
+     4→ * Multi-layer AI fallback chain used across all chat / scoring routes.
+     5→ *
+     6→ *   Layer 1a: ZAI direct REST (ZAI_API_KEY env)  — works on Vercel (paid)
+     7→ *   Layer 1b: ZAI SDK via .z-ai-config file      — works on Z.ai platform
+     8→ *   Layer 2:  Gemini (GEMINI_API_KEY env)         — FREE (Google AI Studio)
+     9→ *   Layer 3:  Groq (GROQ_API_KEY env)             — FREE (fast Llama models)
+    10→ *   Layer 4:  OpenRouter free models              — free backup layer
+    11→ *   Layer 5:  (caller-supplied) knowledge text    — no external AI needed
+    12→ *
+    13→ * On Vercel:
+    14→ *   - GEMINI_API_KEY (env) → Layer 2 fires — FREE, no credit card needed
+    15→ *     (get a key at https://aistudio.google.com/apikey)
+    16→ *   - GROQ_API_KEY (env) → Layer 3 fires — FREE (https://console.groq.com/keys)
+    17→ *   - OPENROUTER_API_KEY (env) → Layer 4 is another free safety net
+    18→ *   - ZAI_API_KEY (env) → paid GLM layer fires first when it has balance
+    19→ *   - All fail → Layer 5 (knowledge bank) answers
+    20→ *
+    21→ * The SDK does NOT read env vars on its own (it only reads .z-ai-config),
+    22→ * which is why Layer 1a is a hand-rolled fetch against the Z.ai REST API.
+    23→ */
+    24→
+    25→import ZAI from "z-ai-web-dev-sdk";
+    26→
+    27→export type ChatMessage = {
+    28→  role: "system" | "user" | "assistant";
+    29→  content: string;
+    30→};
+    31→
+    32→export type AiProviderId = "zai" | "gemini" | "groq" | "openrouter" | "none";
+    33→
+    34→export type ChatResult = {
+    35→  text: string;
+    36→  provider: AiProviderId;
+    37→};
+    38→
+    39→/**
+    40→ * OpenRouter's dynamic free router selects from its currently available free
+    41→ * model pool. A deployment can override it with a specifically approved model.
+    42→ */
+    43→const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL?.trim() || "openrouter/free";
+    44→
+    45→/**
+    46→ * Default Z.ai public API endpoint (Open Platform / PAAS keys). Override
+    47→ * with ZAI_BASE_URL env. Per Z.ai docs: https://docs.z.ai/guides/overview/quick-start
+    48→ */
+    49→const DEFAULT_ZAI_BASE_URL = "https://api.z.ai/api/paas/v4";
+    50→
+    51→/**
+    52→ * Alternate Z.ai endpoint for GLM Coding Plan subscription keys. Both
+    53→ * products use OpenAI-compatible request/response shapes, but a key only
+    54→ * authenticates on ITS OWN endpoint — so we auto-detect (see callZaiDirect).
+    55→ */
+    56→const ZAI_CODING_BASE_URL = "https://api.z.ai/api/coding/paas/v4";
+    57→
+    58→/**
+    59→ * Default model for Z.ai chat completions. Override with ZAI_MODEL env.
+    60→ * GLM-4.6 is the current flagship — 200K context, ~30% more token-efficient
+    61→ * than GLM-4.5. Cheaper option: set ZAI_MODEL=glm-4.5-air.
+    62→ */
+    63→const DEFAULT_ZAI_MODEL = "glm-4.6";
+    64→
+    65→/**
+    66→ * If the configured model is not available on the account, these alternates
+    67→ * are tried (in order) on the same endpoint until one works.
+    68→ */
+    69→const ZAI_MODEL_FALLBACKS = ["glm-4.6", "glm-4.5", "glm-4.5-air", "glm-4-flash"];
+    70→
+    71→/** Resolve the effective Z.ai REST config (never leaks the key itself). */
+    72→export function getZaiDirectConfig() {
+    73→  return {
+    74→    configured: Boolean(process.env.ZAI_API_KEY),
+    75→    baseUrl: (process.env.ZAI_BASE_URL || DEFAULT_ZAI_BASE_URL).replace(/\/+$/, ""),
+    76→    model: process.env.ZAI_MODEL || DEFAULT_ZAI_MODEL,
+    77→  };
+    78→}
+    79→
+    80→/* ─────────────────────────────────────────────────────────────────────
+    81→ * Layer 1a — ZAI direct REST (works on Vercel with ZAI_API_KEY env)
+    82→ * ───────────────────────────────────────────────────────────────────── */
+    83→
+    84→export type ZaiAttemptLog = {
+    85→  baseUrl: string;
+    86→  model: string;
+    87→  httpStatus: number | string;
+    88→  error: string;
+    89→};
+    90→
+    91→export type ZaiDiagnostic = {
+    92→  ok: boolean;
+    93→  usedBaseUrl?: string;
+    94→  usedModel?: string;
+    95→  tried: ZaiAttemptLog[];
+    96→};
+    97→
+    98→/** Route (endpoint + model) that worked on this serverless instance. */
+    99→let cachedZaiRoute: { baseUrl: string; model: string } | null = null;
+   100→
+   101→/**
+   102→ * When every attempt fails (bad key / zero balance), stop retrying on this
+   103→ * instance for a while so live chat stays fast and falls through to the
+   104→ * backup layers immediately. /api/ai-status?ping=true bypasses this with
+   105→ * opts.force to allow an immediate re-test after the user fixes the key.
+   106→ */
+   107→const ZAI_NEGATIVE_CACHE_MS = 5 * 60_000;
+   108→let zaiFailedUntil = 0;
+   109→
+   110→/** Diagnostics from the most recent callZaiDirect (for /api/ai-status). */
+   111→let lastZaiDiagnostic: ZaiDiagnostic | null = null;
+   112→
+   113→export function getLastZaiDiagnostic(): ZaiDiagnostic | null {
+   114→  return lastZaiDiagnostic;
+   115→}
+   116→
+   117→/**
+   118→ * Call Z.ai chat completions directly via REST, using ZAI_API_KEY env var.
+   119→ * This bypasses the SDK (which only reads .z-ai-config files and would
+   120→ * therefore fail on Vercel serverless where the filesystem is read-only).
+   121→ *
+   122→ * Z.ai issues keys for two different products on two different base URLs
+   123→ * (Open Platform PAAS vs GLM Coding Plan). A key only works on its own
+   124→ * endpoint, so this function auto-detects the right one on the first call:
+   125→ *
+   126→ *   1. cached route from an earlier successful call (fast path)
+   127→ *   2. configured endpoint + configured model
+   128→ *   3. on AUTH error  → same model on the other Z.ai endpoint
+   129→ *   4. on MODEL error → alternate models on the same endpoint
+   130→ *   5. on thinking-param rejection → same route without the param
+   131→ *
+   132→ * The winning route is cached per instance, so steady-state calls make
+   133→ * exactly ONE request. Every attempt (success or failure) is recorded in
+   134→ * getLastZaiDiagnostic() for the /api/ai-status debugging view.
+   135→ *
+   136→ * Returns reply text, or null if env var is missing or all attempts fail.
+   137→ */
+   138→export async function callZaiDirect(
+   139→  messages: ChatMessage[],
+   140→  opts: { temperature?: number; max_tokens?: number; force?: boolean } = {}
+   141→): Promise<string | null> {
+   142→  const apiKey = process.env.ZAI_API_KEY;
+   143→  if (!apiKey) return null;
+   144→  if (!opts.force && Date.now() < zaiFailedUntil) return null;
+   145→
+   146→  const diag: ZaiDiagnostic = { ok: false, tried: [] };
+   147→  lastZaiDiagnostic = diag;
+   148→
+   149→  const primaryBase = (process.env.ZAI_BASE_URL || DEFAULT_ZAI_BASE_URL).replace(/\/+$/, "");
+   150→  const primaryModel = process.env.ZAI_MODEL || DEFAULT_ZAI_MODEL;
+   151→
+   152→  type Attempt = { baseUrl: string; model: string; sendThinking: boolean };
+   153→  const queue: Attempt[] = [];
+   154→  const enqueue = (a: Attempt) => {
+   155→    if (!queue.some((q) => q.baseUrl === a.baseUrl && q.model === a.model && q.sendThinking === a.sendThinking)) {
+   156→      queue.push(a);
+   157→    }
+   158→  };
+   159→
+   160→  if (cachedZaiRoute) {
+   161→    enqueue({ baseUrl: cachedZaiRoute.baseUrl, model: cachedZaiRoute.model, sendThinking: true });
+   162→  }
+   163→  enqueue({ baseUrl: primaryBase, model: primaryModel, sendThinking: true });
+   164→
+   165→  for (const attempt of queue) {
+   166→    const reply = await zaiChatRequest(attempt, messages, opts, apiKey, diag);
+   167→    if (reply !== null) {
+   168→      cachedZaiRoute = { baseUrl: attempt.baseUrl, model: attempt.model };
+   169→      zaiFailedUntil = 0;
+   170→      diag.ok = true;
+   171→      diag.usedBaseUrl = attempt.baseUrl;
+   172→      diag.usedModel = attempt.model;
+   173→      return reply;
+   174→    }
+   175→
+   176→    const last = diag.tried[diag.tried.length - 1];
+   177→    if (!last) continue;
+   178→    const errText = last.error.toLowerCase();
+   179→
+   180→    const isAuthError =
+   181→      last.httpStatus === 401 ||
+   182→      /token|api[ _-]?key|unauthori[sz]ed|invalid key|authentication/.test(errText);
+   183→    const isModelError =
+   184→      /model.*(not|unavailable|invalid|unsupported|deprecat)|(?:no such|does not exist|not found).*model|model not found/.test(errText);
+   185→    const isThinkingError = /thinking/.test(errText) && !isAuthError && !isModelError;
+   186→
+   187→    if (isAuthError && !isModelError) {
+   188→      // This key belongs to the other Z.ai product — switch endpoint, keep model
+   189→      const altBase = primaryBase === ZAI_CODING_BASE_URL ? DEFAULT_ZAI_BASE_URL : ZAI_CODING_BASE_URL;
+   190→      enqueue({ baseUrl: altBase, model: attempt.model, sendThinking: true });
+   191→    } else if (isModelError && !isAuthError) {
+   192→      // Account does not offer this model — try alternates on the same endpoint
+   193→      for (const altModel of ZAI_MODEL_FALLBACKS) {
+   194→        if (altModel !== attempt.model) enqueue({ baseUrl: attempt.baseUrl, model: altModel, sendThinking: true });
+   195→      }
+   196→    } else if (isThinkingError) {
+   197→      // Some endpoints reject the thinking param — retry without it
+   198→      enqueue({ baseUrl: attempt.baseUrl, model: attempt.model, sendThinking: false });
+   199→    }
+   200→  }
+   201→
+   202→  console.log(
+   203→    `[ai-fallback] ZAI direct failed after ${diag.tried.length} attempt(s):`,
+   204→    JSON.stringify(diag.tried).substring(0, 500)
+   205→  );
+   206→  zaiFailedUntil = Date.now() + ZAI_NEGATIVE_CACHE_MS;
+   207→  return null;
+   208→}
+   209→
+   210→/** Single REST request against one Z.ai endpoint/model. Never throws. */
+   211→async function zaiChatRequest(
+   212→  attempt: { baseUrl: string; model: string; sendThinking: boolean },
+   213→  messages: ChatMessage[],
+   214→  opts: { temperature?: number; max_tokens?: number },
+   215→  apiKey: string,
+   216→  diag: ZaiDiagnostic
+   217→): Promise<string | null> {
+   218→  const url = `${attempt.baseUrl}/chat/completions`;
+   219→
+   220→  const body: Record<string, unknown> = {
+   221→    model: attempt.model,
+   222→    messages,
+   223→    temperature: opts.temperature ?? 0.4,
+   224→    max_tokens: opts.max_tokens ?? 1200,
+   225→  };
+   226→  if (attempt.sendThinking) body.thinking = { type: "disabled" };
+   227→
+   228→  try {
+   229→    const res = await fetch(url, {
+   230→      method: "POST",
+   231→      headers: {
+   232→        Authorization: `Bearer ${apiKey}`,
+   233→        "Content-Type": "application/json",
+   234→        "X-Z-AI-From": "Z",
+   235→      },
+   236→      body: JSON.stringify(body),
+   237→    });
+   238→
+   239→    const raw = await res.text();
+   240→    let data: Record<string, unknown> | null = null;
+   241→    try {
+   242→      data = JSON.parse(raw) as Record<string, unknown>;
+   243→    } catch {
+   244→      // non-JSON response (HTML error page etc.)
+   245→    }
+   246→
+   247→    const errorObj = data?.error;
+   248→    const errMsg = errorObj
+   249→      ? typeof errorObj === "string"
+   250→        ? errorObj
+   251→        : `${String((errorObj as Record<string, unknown>).code ?? "")} ${String((errorObj as Record<string, unknown>).message ?? "")}`.trim()
+   252→      : typeof data?.msg === "string"
+   253→        ? (data.msg as string)
+   254→        : "";
+   255→
+   256→    if (!res.ok || !data || data.error || data.success === false) {
+   257→      diag.tried.push({
+   258→        baseUrl: attempt.baseUrl,
+   259→        model: attempt.model,
+   260→        httpStatus: res.status,
+   261→        error: (errMsg || raw || "empty response").substring(0, 200),
+   262→      });
+   263→      return null;
+   264→    }
+   265→
+   266→    const choices = data.choices as Array<{ message?: { content?: string } }> | undefined;
+   267→    const reply = choices?.[0]?.message?.content;
+   268→    if (!reply) {
+   269→      diag.tried.push({
+   270→        baseUrl: attempt.baseUrl,
+   271→        model: attempt.model,
+   272→        httpStatus: res.status,
+   273→        error: "response contained no message content",
+   274→      });
+   275→      return null;
+   276→    }
+   277→    return reply;
+   278→  } catch (e) {
+   279→    diag.tried.push({
+   280→      baseUrl: attempt.baseUrl,
+   281→      model: attempt.model,
+   282→      httpStatus: "network",
+   283→      error: (e instanceof Error ? e.message : "unknown network error").substring(0, 200),
+   284→    });
+   285→    return null;
+   286→  }
+   287→}
+   288→
+   289→/* ─────────────────────────────────────────────────────────────────────
+   290→ * Free AI providers — Gemini (Google AI Studio) + Groq (free tier)
+   291→ * ------------------------------------------------------------------
+   292→ * Zero-cost API keys so DAK AI answers with a real model without any
+   293→ * paid balance:
+   294→ *
+   295→ *   Gemini — https://aistudio.google.com/apikey  (Google account, no
+   296→ *            credit card). Free tier ≈ 250 requests/day on
+   297→ *            gemini-2.5-flash and ≈ 1000/day on flash-lite.
+   298→ *   Groq    — https://console.groq.com/keys       (free signup, very
+   299→ *            fast Llama models with generous daily limits).
+   300→ *
+   301→ * Both expose OpenAI-compatible /chat/completions endpoints, so one
+   302→ * generic caller serves both. Model fallback chains cover daily-quota
+   303→ * 429s (each model has its own free quota) and renamed/deprecated
+   304→ * models. Keys live in env vars only — never shipped to the browser.
+   305→ * ───────────────────────────────────────────────────────────────────── */
+   306→
+   307→export type FreeProviderId = "gemini" | "groq";
+   308→
+   309→export type FreeProviderStatus = {
+   310→  id: FreeProviderId;
+   311→  name: string;
+   312→  envName: string;
+   313→  configured: boolean;
+   314→  keyPreview: string | null;
+   315→  models: string[];
+   316→  endpoint: string;
+   317→  signupUrl: string;
+   318→  note: string;
+   319→};
+   320→
+   321→type FreeProviderDef = {
+   322→  id: FreeProviderId;
+   323→  name: string;
+   324→  envKeys: string[];
+   325→  modelEnv: string;
+   326→  baseUrl: string;
+   327→  models: string[];
+   328→  signupUrl: string;
+   329→  note: string;
+   330→};
+   331→
+   332→const FREE_PROVIDERS: FreeProviderDef[] = [
+   333→  {
+   334→    id: "gemini",
+   335→    name: "Gemini (Google AI Studio)",
+   336→    envKeys: ["GEMINI_API_KEY", "GOOGLE_API_KEY"],
+   337→    modelEnv: "GEMINI_MODEL",
+   338→    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+   339→    models: ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"],
+   340→    signupUrl: "https://aistudio.google.com/apikey",
+   341→    note: "FREE tier, no credit card — ~250 requests/day (flash) or ~1000/day (flash-lite)",
+   342→  },
+   343→  {
+   344→    id: "groq",
+   345→    name: "Groq (free tier)",
+   346→    envKeys: ["GROQ_API_KEY"],
+   347→    modelEnv: "GROQ_MODEL",
+   348→    baseUrl: "https://api.groq.com/openai/v1",
+   349→    models: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+   350→    signupUrl: "https://console.groq.com/keys",
+   351→    note: "FREE tier — fast Llama models with generous daily limits",
+   352→  },
+   353→];
+   354→
+   355→/** Same attempt-log shape as the ZAI layer — reused for /api/ai-status. */
+   356→export type ProviderAttemptLog = ZaiAttemptLog;
+   357→
+   358→type FreeDiagnostic = {
+   359→  ok: boolean;
+   360→  usedModel?: string;
+   361→  tried: ProviderAttemptLog[];
+   362→};
+   363→
+   364→type FreeRuntime = {
+   365→  failedUntil: number;
+   366→  cachedModel: string | null;
+   367→  lastDiagnostic: FreeDiagnostic | null;
+   368→};
+   369→
+   370→/** When every model fails (bad key / provider down), skip this provider for 5 min. */
+   371→const PROVIDER_NEGATIVE_CACHE_MS = 5 * 60_000;
+   372→
+   373→const freeRuntimes: Record<FreeProviderId, FreeRuntime> = {
+   374→  gemini: { failedUntil: 0, cachedModel: null, lastDiagnostic: null },
+   375→  groq: { failedUntil: 0, cachedModel: null, lastDiagnostic: null },
+   376→};
+   377→
+   378→/** First non-empty env var for a provider (GEMINI_API_KEY, then GOOGLE_API_KEY). */
+   379→function freeProviderKey(def: FreeProviderDef): string | null {
+   380→  for (const envKey of def.envKeys) {
+   381→    const value = process.env[envKey];
+   382→    if (value && value.trim()) return value.trim();
+   383→  }
+   384→  return null;
+   385→}
+   386→
+   387→/** Config snapshot for /api/ai-status — never leaks the key itself. */
+   388→export function getFreeProviderStatuses(): FreeProviderStatus[] {
+   389→  return FREE_PROVIDERS.map((def) => {
+   390→    const key = freeProviderKey(def);
+   391→    return {
+   392→      id: def.id,
+   393→      name: def.name,
+   394→      envName: def.envKeys[0],
+   395→      configured: Boolean(key),
+   396→      keyPreview: key ? `${key.substring(0, 6)}…${key.slice(-4)}` : null,
+   397→      models: def.models,
+   398→      endpoint: `${def.baseUrl}/chat/completions`,
+   399→      signupUrl: def.signupUrl,
+   400→      note: def.note,
+   401→    };
+   402→  });
+   403→}
+   404→
+   405→/** Diagnostics from the most recent callFreeProvider (for /api/ai-status). */
+   406→export function getLastFreeProviderDiagnostic(id: FreeProviderId): FreeDiagnostic | null {
+   407→  return freeRuntimes[id].lastDiagnostic;
+   408→}
+   409→
+   410→/**
+   411→ * Call a free provider (Gemini or Groq) via its OpenAI-compatible REST API.
+   412→ *
+   413→ * Behaviour mirrors the ZAI layer: a cached winning model makes
+   414→ * steady-state calls use exactly ONE request; model fallbacks handle
+   415→ * quota 429s and renamed models; a 5-minute negative cache keeps live
+   416→ * chat fast when a key is missing/revoked (bypassed by opts.force for
+   417→ * the /api/ai-status ping).
+   418→ *
+   419→ * Returns reply text, or null when the key is missing or all attempts fail.
+   420→ */
+   421→export async function callFreeProvider(
+   422→  id: FreeProviderId,
+   423→  messages: ChatMessage[],
+   424→  opts: { temperature?: number; max_tokens?: number; force?: boolean } = {}
+   425→): Promise<string | null> {
+   426→  const def = FREE_PROVIDERS.find((p) => p.id === id);
+   427→  if (!def) return null;
+   428→  const apiKey = freeProviderKey(def);
+   429→  if (!apiKey) return null;
+   430→
+   431→  const runtime = freeRuntimes[id];
+   432→  if (!opts.force && Date.now() < runtime.failedUntil) return null;
+   433→
+   434→  const diag: FreeDiagnostic = { ok: false, tried: [] };
+   435→  runtime.lastDiagnostic = diag;
+   436→
+   437→  // Attempt order: explicit model override → cached winner → default chain
+   438→  const models: string[] = [];
+   439→  const override = process.env[def.modelEnv]?.trim();
+   440→  if (override && !models.includes(override)) models.push(override);
+   441→  if (runtime.cachedModel && !models.includes(runtime.cachedModel)) models.push(runtime.cachedModel);
+   442→  for (const model of def.models) {
+   443→    if (!models.includes(model)) models.push(model);
+   444→  }
+   445→
+   446→  for (const model of models) {
+   447→    const reply = await openAiCompatibleChat(def, model, messages, opts, apiKey, diag);
+   448→    if (reply !== null) {
+   449→      runtime.cachedModel = model;
+   450→      runtime.failedUntil = 0;
+   451→      diag.ok = true;
+   452→      diag.usedModel = model;
+   453→      return reply;
+   454→    }
+   455→
+   456→    const last = diag.tried[diag.tried.length - 1];
+   457→    if (!last) continue;
+   458→    const errText = last.error.toLowerCase();
+   459→    const isAuthError =
+   460→      last.httpStatus === 401 ||
+   461→      last.httpStatus === 403 ||
+   462→      // Gemini's compat endpoint reports bad keys as HTTP 400 "Please pass a valid API key"
+   463→      (last.httpStatus === 400 && /api[ _-]?key|invalid key|unauthori[sz]ed|forbidden/.test(errText));
+   464→    if (isAuthError) {
+   465→      // The key itself is bad — no model can fix that, stop early
+   466→      break;
+   467→    }
+   468→    // 404 / model-not-found / 429 quota / 5xx → try the next model
+   469→    // (each free model has its OWN daily quota, so a 429 on one often
+   470→    // still leaves the next model usable)
+   471→  }
+   472→
+   473→  console.log(
+   474→    `[ai-fallback] ${def.name} failed after ${diag.tried.length} attempt(s):`,
+   475→    JSON.stringify(diag.tried).substring(0, 500)
+   476→  );
+   477→  runtime.failedUntil = Date.now() + PROVIDER_NEGATIVE_CACHE_MS;
+   478→  return null;
+   479→}
+   480→
+   481→/** Single request against one free-provider model. Never throws. */
+   482→async function openAiCompatibleChat(
+   483→  def: FreeProviderDef,
+   484→  model: string,
+   485→  messages: ChatMessage[],
+   486→  opts: { temperature?: number; max_tokens?: number },
+   487→  apiKey: string,
+   488→  diag: FreeDiagnostic
+   489→): Promise<string | null> {
+   490→  const url = `${def.baseUrl}/chat/completions`;
+   491→  try {
+   492→    const res = await fetch(url, {
+   493→      method: "POST",
+   494→      headers: {
+   495→        Authorization: `Bearer ${apiKey}`,
+   496→        "Content-Type": "application/json",
+   497→      },
+   498→      body: JSON.stringify({
+   499→        model,
+   500→        messages,
+   501→        temperature: opts.temperature ?? 0.4,
+   502→        max_tokens: opts.max_tokens ?? 1200,
+   503→      }),
+   504→    });
+   505→
+   506→    const raw = await res.text();
+   507→    let data: Record<string, unknown> | null = null;
+   508→    try {
+   509→      const parsed = JSON.parse(raw) as unknown;
+   510→      // Some compat endpoints wrap errors in an array — take the first entry
+   511→      data = Array.isArray(parsed) ? ((parsed[0] as Record<string, unknown>) ?? null) : (parsed as Record<string, unknown>);
+   512→    } catch {
+   513→      // non-JSON response (HTML error page etc.)
+   514→    }
+   515→
+   516→    const errorObj = data?.error;
+   517→    const errMsg = errorObj
+   518→      ? typeof errorObj === "string"
+   519→        ? errorObj
+   520→        : `${String((errorObj as Record<string, unknown>).code ?? "")} ${String((errorObj as Record<string, unknown>).message ?? "")}`.trim()
+   521→      : "";
+   522→
+   523→    if (!res.ok || !data || data.error) {
+   524→      diag.tried.push({
+   525→        baseUrl: def.baseUrl,
+   526→        model,
+   527→        httpStatus: res.status,
+   528→        error: (errMsg || raw || "empty response").substring(0, 200),
+   529→      });
+   530→      return null;
+   531→    }
+   532→
+   533→    const choices = data.choices as Array<{ message?: { content?: string } }> | undefined;
+   534→    const reply = choices?.[0]?.message?.content;
+   535→    if (!reply) {
+   536→      diag.tried.push({
+   537→        baseUrl: def.baseUrl,
+   538→        model,
+   539→        httpStatus: res.status,
+   540→        error: "response contained no message content",
+   541→      });
+   542→      return null;
+   543→    }
+   544→    return reply;
+   545→  } catch (e) {
+   546→    diag.tried.push({
+   547→      baseUrl: def.baseUrl,
+   548→      model,
+   549→      httpStatus: "network",
+   550→      error: (e instanceof Error ? e.message : "unknown network error").substring(0, 200),
+   551→    });
+   552→    return null;
+   553→  }
+   554→}
+   555→
+   556→/* ─────────────────────────────────────────────────────────────────────
+   557→ * Live web search — fetch real-time India Post data from the internet
+   558→ * Uses Z.ai's functions/invoke endpoint (web_search function)
+   559→ * ───────────────────────────────────────────────────────────────────── */
+   560→
+   561→export type WebSearchResult = {
+   562→  title: string;
+   563→  url: string;
+   564→  snippet: string;
+   565→  source?: string;
+   566→};
+   567→
+   568→/**
+   569→ * Call Z.ai web_search function via REST.
+   570→ * Returns live search results, or empty array if unavailable.
+   571→ *
+   572→ * On Vercel: requires ZAI_API_KEY env var.
+   573→ * On Z.ai platform: uses .z-ai-config file via SDK.
+   574→ */
+   575→export async function liveWebSearch(
+   576→  query: string,
+   577→  maxResults = 5
+   578→): Promise<WebSearchResult[]> {
+   579→  // Try ZAI SDK first (works on Z.ai platform with .z-ai-config)
+   580→  try {
+   581→    const zai = await tryZaiSdk();
+   582→    if (zai) {
+   583→      const result = await zai.functions.invoke("web_search", {
+   584→        query,
+   585→        num: maxResults,
+   586→      });
+   587→      const results = Array.isArray(result) ? result : [];
+   588→      return results.slice(0, maxResults).map((r) => ({
+   589→        title: (r as { name?: string; title?: string }).name || (r as { title?: string }).title || "",
+   590→        url: (r as { url?: string }).url || "",
+   591→        snippet: (r as { snippet?: string }).snippet || "",
+   592→        source: "web",
+   593→      }));
+   594→    }
+   595→  } catch (e) {
+   596→    console.log("[ai-fallback] ZAI SDK web_search failed:", e instanceof Error ? e.message : "unknown");
+   597→  }
+   598→
+   599→  // Try ZAI direct REST (works on Vercel with ZAI_API_KEY env)
+   600→  const apiKey = process.env.ZAI_API_KEY;
+   601→  if (apiKey) {
+   602→    try {
+   603→      const baseUrl = (process.env.ZAI_BASE_URL || DEFAULT_ZAI_BASE_URL).replace(/\/+$/, "");
+   604→      const res = await fetch(`${baseUrl}/functions/invoke`, {
+   605→        method: "POST",
+   606→        headers: {
+   607→          Authorization: `Bearer ${apiKey}`,
+   608→          "Content-Type": "application/json",
+   609→          "X-Z-AI-From": "Z",
+   610→        },
+   611→        body: JSON.stringify({
+   612→          function_name: "web_search",
+   613→          arguments: { query, num: maxResults },
+   614→        }),
+   615→      });
+   616→      if (res.ok) {
+   617→        const data = await res.json();
+   618→        const result = data?.result;
+   619→        const results = Array.isArray(result) ? result : (result as { results?: unknown[] })?.results || [];
+   620→        return results.slice(0, maxResults).map((r) => {
+   621→          const item = r as Record<string, unknown>;
+   622→          return {
+   623→            title: (item.name as string) || (item.title as string) || "",
+   624→            url: (item.url as string) || (item.link as string) || "",
+   625→            snippet: (item.snippet as string) || (item.description as string) || "",
+   626→            source: "web",
+   627→          };
+   628→        });
+   629→      }
+   630→    } catch (e) {
+   631→      console.log("[ai-fallback] ZAI direct web_search failed:", e instanceof Error ? e.message : "unknown");
+   632→    }
+   633→  }
+   634→
+   635→  return [];
+   636→}
+   637→
+   638→/**
+   639→ * Fetch live India Post data by searching the web for the user's query
+   640→ * with an India Post context prefix. Returns formatted context string
+   641→ * + list of source URLs for citation.
+   642→ */
+   643→export async function fetchLiveIndiaPostData(
+   644→  userQuery: string,
+   645→  maxResults = 4
+   646→): Promise<{ context: string; sources: string[]; results: WebSearchResult[] }> {
+   647→  // Prefix with "India Post" to focus results on postal services
+   648→  const searchQuery = userQuery.toLowerCase().includes("india post") ||
+   649→                      userQuery.toLowerCase().includes("postal") ||
+   650→                      userQuery.toLowerCase().includes("dak")
+   651→    ? userQuery
+   652→    : `India Post ${userQuery}`;
+   653→
+   654→  const results = await liveWebSearch(searchQuery, maxResults);
+   655→
+   656→  if (results.length === 0) {
+   657→    return { context: "", sources: [], results: [] };
+   658→  }
+   659→
+   660→  let context = "\n\n=== LIVE WEB SEARCH RESULTS — Real-time India Post data from the internet ===\n";
+   661→  const sources: string[] = [];
+   662→
+   663→  results.forEach((r, i) => {
+   664→    context += `\n[Live Source ${i + 1}: ${r.title}]\n`;
+   665→    context += `URL: ${r.url}\n`;
+   666→    context += `${r.snippet}\n`;
+   667→    sources.push(`${r.title} (${r.url})`);
+   668→  });
+   669→
+   670→  context += "\n=== END LIVE WEB SEARCH ===\n";
+   671→  context += "\nIMPORTANT: The above results are from live web search — real-time data from the internet about India Post. Use this to supplement the knowledge layer with current information (latest circulars, news, rate changes, recruitment updates). Cite URLs when referencing live data.";
+   672→
+   673→  return { context, sources, results };
+   674→}
+   675→
+   676→/* ─────────────────────────────────────────────────────────────────────
+   677→ * Layer 1b — ZAI SDK via .z-ai-config file (works on Z.ai platform)
+   678→ * ───────────────────────────────────────────────────────────────────── */
+   679→
+   680→/**
+   681→ * Try Layer 1b: initialize ZAI SDK using the .z-ai-config file.
+   682→ * Returns null if the SDK cannot initialize (typical on Vercel — no config
+   683→ * file and the filesystem is read-only). Never throws.
+   684→ */
+   685→export async function tryZaiSdk(): Promise<ZAI | null> {
+   686→  try {
+   687→    const zai = await ZAI.create();
+   688→    return zai ?? null;
+   689→  } catch (e) {
+   690→    console.log("[ai-fallback] ZAI.create() failed (expected on Vercel):", e instanceof Error ? e.message : "unknown");
+   691→    return null;
+   692→  }
+   693→}
+   694→
+   695→/**
+   696→ * Call ZAI chat completions via the SDK instance. Returns reply text or null.
+   697→ */
+   698→export async function callZaiSdk(
+   699→  zai: ZAI,
+   700→  messages: ChatMessage[],
+   701→  opts: { temperature?: number; max_tokens?: number } = {}
+   702→): Promise<string | null> {
+   703→  try {
+   704→    const completion = await zai.chat.completions.create({
+   705→      messages,
+   706→      temperature: opts.temperature ?? 0.4,
+   707→      max_tokens: opts.max_tokens ?? 1200,
+   708→    });
+   709→    return completion.choices?.[0]?.message?.content || null;
+   710→  } catch (e) {
+   711→    console.log("[ai-fallback] ZAI SDK chat.completions.create() failed:", e instanceof Error ? e.message : "unknown");
+   712→    return null;
+   713→  }
+   714→}
+   715→
+   716→/* ─────────────────────────────────────────────────────────────────────
+   717→ * Layer 2 — OpenRouter free tier
+   718→ * ───────────────────────────────────────────────────────────────────── */
+   719→
+   720→/**
+   721→ * OpenRouter model router. Returns reply text, or null if OpenRouter is
+   722→ * unavailable / not configured / request failed.
+   723→ */
+   724→export async function callOpenRouter(
+   725→  messages: ChatMessage[],
+   726→  opts: { temperature?: number; max_tokens?: number } = {}
+   727→): Promise<string | null> {
+   728→  if (!process.env.OPENROUTER_API_KEY) {
+   729→    return null;
+   730→  }
+   731→
+   732→  try {
+   733→    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+   734→      method: "POST",
+   735→      headers: {
+   736→        Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+   737→        "Content-Type": "application/json",
+   738→        "HTTP-Referer": "https://dak-360.vercel.app",
+   739→        "X-Title": "DAK 360",
+   740→      },
+   741→      body: JSON.stringify({
+   742→        model: OPENROUTER_MODEL,
+   743→        messages,
+   744→        temperature: opts.temperature ?? 0.4,
+   745→        max_tokens: opts.max_tokens ?? 1200,
+   746→      }),
+   747→    });
+   748→
+   749→    if (!res.ok) {
+   750→      console.log(`[ai-fallback] OpenRouter HTTP ${res.status}: ${await res.text().catch(() => "")}`);
+   751→      return null;
+   752→    }
+   753→
+   754→    const data = await res.json();
+   755→    const reply = data?.choices?.[0]?.message?.content;
+   756→    return reply || null;
+   757→  } catch (e) {
+   758→    console.log("[ai-fallback] OpenRouter call failed:", e instanceof Error ? e.message : "unknown");
+   759→    return null;
+   760→  }
+   761→}
+   762→
+   763→/* ─────────────────────────────────────────────────────────────────────
+   764→ * English-language guard — GLM models occasionally default to Chinese
+   765→ * ───────────────────────────────────────────────────────────────────── */
+   766→
+   767→const CJK_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff\u3000-\u303f\uff01-\uff5e]/g;
+   768→
+   769→/**
+   770→ * Share of Chinese/CJK characters in a reply (0 = none, 1 = all).
+   771→ * Chinese punctuation is counted too — a reply using 。 or ， is not English.
+   772→ */
+   773→export function cjkRatio(text: string): number {
+   774→  if (!text) return 0;
+   775→  const cjk = (text.match(CJK_REGEX) || []).length;
+   776→  if (cjk === 0) return 0;
+   777→  const latin = (text.match(/[a-zA-Z]/g) || []).length;
+   778→  if (latin === 0) return 1;
+   779→  return cjk / (cjk + latin);
+   780→}
+   781→
+   782→const ENGLISH_ONLY_REINFORCEMENT =
+   783→  "\n\nLANGUAGE RULE (highest priority): Write the ENTIRE response in English only. " +
+   784→  "Never output Chinese characters, Chinese punctuation or any other non-English script. " +
+   785→  "If the customer or user writes in another language, still answer in English unless they explicitly ask for a translation.";
+   786→
+   787→/**
+   788→ * chatWithFallback + hard English guarantee.
+   789→ *
+   790→ * GLM models are trained primarily on Chinese and occasionally slip into
+   791→ * Chinese even for English questions (especially with RAG context). This
+   792→ * wrapper checks every reply: if more than 15% of the characters are CJK,
+   793→ * it retries ONCE with the language rule appended to the system message.
+   794→ * Returns whichever reply is more English. Costs at most one extra call,
+   795→ * only when needed.
+   796→ */
+   797→export async function chatWithEnglishGuard(
+   798→  messages: ChatMessage[],
+   799→  opts: { temperature?: number; max_tokens?: number } = {}
+   800→): Promise<ChatResult> {
+   801→  const first = await chatWithFallback(messages, opts);
+   802→
+   803→  if (!first.text || cjkRatio(first.text) <= 0.15) {
+   804→    return first;
+   805→  }
+   806→
+   807→  console.log(
+   808→    `[ai-fallback] Reply was ${(cjkRatio(first.text) * 100).toFixed(0)}% Chinese — retrying with English enforcement`
+   809→  );
+   810→
+   811→  const reinforced: ChatMessage[] = messages.map((m, i) =>
+   812→    i === 0 && m.role === "system"
+   813→      ? { role: m.role, content: m.content + ENGLISH_ONLY_REINFORCEMENT }
+   814→      : m
+   815→  );
+   816→  const second = await chatWithFallback(reinforced, opts);
+   817→
+   818→  if (second.text && cjkRatio(second.text) < cjkRatio(first.text)) {
+   819→    return second;
+   820→  }
+   821→  return first;
+   822→}
+   823→
+   824→/* ─────────────────────────────────────────────────────────────────────
+   825→ * Unified entry point — full fallback chain
+   826→ * ───────────────────────────────────────────────────────────────────── */
+   827→
+   828→/**
+   829→ * Full AI fallback chain (first working layer answers).
+   830→ *
+   831→ *   1a. ZAI direct REST (ZAI_API_KEY env)          — paid GLM, Vercel primary
+   832→ *   1b. ZAI SDK (.z-ai-config file)                — Z.ai platform primary
+   833→ *   2.  Gemini (GEMINI_API_KEY / GOOGLE_API_KEY)   — FREE tier
+   834→ *   3.  Groq (GROQ_API_KEY)                        — FREE tier
+   835→ *   4.  OpenRouter free models (OPENROUTER_API_KEY) — free backup
+   836→ *   5.  (caller-supplied knowledge text)           — last resort, no AI
+   837→ *
+   838→ * Returns { text: "", provider: "none" } if every AI layer fails so the
+   839→ * caller can return its own knowledge-layer response.
+   840→ *
+   841→ * This is the single entry point every chat / AI route should use.
+   842→ */
+   843→export async function chatWithFallback(
+   844→  messages: ChatMessage[],
+   845→  opts: { temperature?: number; max_tokens?: number } = {}
+   846→): Promise<ChatResult> {
+   847→  // ── Layer 1a: ZAI direct REST (env-var based, works on Vercel) ──
+   848→  if (process.env.ZAI_API_KEY) {
+   849→    const directReply = await callZaiDirect(messages, opts);
+   850→    if (directReply) {
+   851→      return { text: directReply, provider: "zai" };
+   852→    }
+   853→    console.log("[ai-fallback] ZAI direct failed — falling through to SDK");
+   854→  }
+   855→
+   856→  // ── Layer 1b: ZAI SDK (.z-ai-config file, works on Z.ai platform) ──
+   857→  const zaiSdk = await tryZaiSdk();
+   858→  if (zaiSdk) {
+   859→    const sdkReply = await callZaiSdk(zaiSdk, messages, opts);
+   860→    if (sdkReply) {
+   861→      return { text: sdkReply, provider: "zai" };
+   862→    }
+   863→    console.log("[ai-fallback] ZAI SDK failed — falling through to free providers");
+   864→  }
+   865→
+   866→  // ── Layer 2: Gemini free tier (GEMINI_API_KEY) — FREE, no balance needed ──
+   867→  const geminiReply = await callFreeProvider("gemini", messages, opts);
+   868→  if (geminiReply) {
+   869→    return { text: geminiReply, provider: "gemini" };
+   870→  }
+   871→
+   872→  // ── Layer 3: Groq free tier (GROQ_API_KEY) — FREE ──
+   873→  const groqReply = await callFreeProvider("groq", messages, opts);
+   874→  if (groqReply) {
+   875→    return { text: groqReply, provider: "groq" };
+   876→  }
+   877→
+   878→  // ── Layer 4: OpenRouter free models ──
+   879→  const orReply = await callOpenRouter(messages, opts);
+   880→  if (orReply) {
+   881→    return { text: orReply, provider: "openrouter" };
+   882→  }
+   883→
+   884→  // ── Layer 5: caller handles knowledge-layer fallback ──
+   885→  return { text: "", provider: "none" };
+   886→}
+   887→

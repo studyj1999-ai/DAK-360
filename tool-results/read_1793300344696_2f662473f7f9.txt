@@ -1,0 +1,698 @@
+     1→"use client";
+     2→
+     3→import { useEffect, useMemo, useState } from "react";
+     4→import { motion } from "framer-motion";
+     5→import {
+     6→  Award,
+     7→  BellRing,
+     8→  BookOpen,
+     9→  CheckCheck,
+    10→  Database,
+    11→  Download,
+    12→  Eraser,
+    13→  ExternalLink,
+    14→  GraduationCap,
+    15→  Heart,
+    16→  MapPin,
+    17→  Monitor,
+    18→  Moon,
+    19→  NotebookPen,
+    20→  Palette,
+    21→  RotateCcw,
+    22→  Settings as SettingsIcon,
+    23→  Smartphone,
+    24→  Sparkles,
+    25→  Sun,
+    26→  UserCog,
+    27→  WifiOff,
+    28→  Wrench,
+    29→} from "lucide-react";
+    30→import { Badge } from "@/components/ui/badge";
+    31→import { Button } from "@/components/ui/button";
+    32→import { academyLibraryStats } from "@/data/academyLibrary";
+    33→import { type UserRole } from "@/data/dakOSData";
+    34→import { useOfficialOrders } from "@/lib/useOfficialOrders";
+    35→import { orderToNotification, recentOrdersForBell } from "@/lib/officialOrders";
+    36→import { markAllNotificationsRead, resetNotificationState } from "@/lib/notificationStore";
+    37→
+    38→/**
+    39→ * Settings — five tabs of things that actually do something.
+    40→ *
+    41→ * Appearance switches the whole app between light, dark and system (saved on
+    42→ * the device, applied before first paint). Workspace changes the role the
+    43→ * dashboard greets you by. Notifications and Data manage the read history,
+    44→ * the offline cache and the local store. About keeps the honest numbers,
+    45→ * the official links and the developer credit — with no source-code links.
+    46→ */
+    47→
+    48→type SettingsTab = "appearance" | "workspace" | "notifications" | "data" | "about";
+    49→type ThemeMode = "light" | "dark" | "system";
+    50→
+    51→const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
+    52→  { id: "appearance", label: "Appearance", icon: Palette },
+    53→  { id: "workspace", label: "Workspace", icon: UserCog },
+    54→  { id: "notifications", label: "Notifications", icon: BellRing },
+    55→  { id: "data", label: "Data", icon: Database },
+    56→  { id: "about", label: "About", icon: Sparkles },
+    57→];
+    58→
+    59→const ROLE_META: Record<UserRole, { label: string; desc: string; icon: typeof GraduationCap }> = {
+    60→  ASPIRANT: { label: "Aspirant", desc: "Exam candidate — MTS, Postman, Mail Guard study path", icon: GraduationCap },
+    61→  EMPLOYEE: { label: "Employee", desc: "Working postal staff — PA, SA, Postman, IPO", icon: BookOpen },
+    62→  TRAINER: { label: "Trainer", desc: "Content creator — faculty and assessor", icon: NotebookPen },
+    63→  ADMINISTRATOR: { label: "Administrator", desc: "Governance console access", icon: UserCog },
+    64→  KNOWLEDGE_MANAGER: { label: "Knowledge Manager", desc: "Source review and knowledge governance", icon: NotebookPen },
+    65→  SUPER_ADMIN: { label: "Super Admin", desc: "Full platform governance", icon: UserCog },
+    66→};
+    67→
+    68→const THEME_KEY = "dakos-theme";
+    69→const ROLE_KEY = "dakos-role";
+    70→
+    71→// ─── theme helpers — one source of truth for the whole app ──────────────────
+    72→
+    73→function readTheme(): ThemeMode {
+    74→  if (typeof window === "undefined") return "system";
+    75→  try {
+    76→    const saved = localStorage.getItem(THEME_KEY);
+    77→    if (saved === "light" || saved === "dark" || saved === "system") return saved;
+    78→  } catch { /* private mode */ }
+    79→  return "system";
+    80→}
+    81→
+    82→function applyTheme(mode: ThemeMode) {
+    83→  if (typeof window === "undefined") return;
+    84→  const dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    85→  document.documentElement.classList.toggle("dark", dark);
+    86→  try {
+    87→    localStorage.setItem(THEME_KEY, mode);
+    88→  } catch { /* private mode */ }
+    89→}
+    90→
+    91→// ─── the page ───────────────────────────────────────────────────────────────
+    92→
+    93→interface SettingsProps {
+    94→  onNavigate?: (s: any) => void;
+    95→}
+    96→
+    97→export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
+    98→  const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
+    99→  const [theme, setTheme] = useState<ThemeMode>("system");
+   100→  const [role, setRole] = useState<UserRole>("ASPIRANT");
+   101→  const [storageBytes, setStorageBytes] = useState<number | null>(null);
+   102→  const [installPrompt, setInstallPrompt] = useState<any>(null);
+   103→  const [installed, setInstalled] = useState(false);
+   104→
+   105→  // hydrate persisted state on mount
+   106→  useEffect(() => {
+   107→    queueMicrotask(() => {
+   108→      setTheme(readTheme());
+   109→      try {
+   110→        const savedRole = localStorage.getItem(ROLE_KEY);
+   111→        if (savedRole && Object.prototype.hasOwnProperty.call(ROLE_META, savedRole)) {
+   112→          setRole(savedRole as UserRole);
+   113→        }
+   114→      } catch { /* private mode */ }
+   115→      setInstalled(
+   116→        window.matchMedia("(display-mode: standalone)").matches ||
+   117→          (window.navigator as any).standalone === true,
+   118→      );
+   119→      const stash = (window as any).__dakInstallPrompt;
+   120→      if (stash) setInstallPrompt(stash);
+   121→    });
+   122→    const onPrompt = (e: Event) => {
+   123→      e.preventDefault();
+   124→      (window as any).__dakInstallPrompt = e;
+   125→      setInstallPrompt(e);
+   126→    };
+   127→    window.addEventListener("beforeinstallprompt", onPrompt);
+   128→    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+   129→  }, []);
+   130→
+   131→  // keep "system" live when the device flips between light and dark
+   132→  useEffect(() => {
+   133→    if (theme !== "system") return;
+   134→    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+   135→    const onChange = () => applyTheme("system");
+   136→    mq.addEventListener("change", onChange);
+   137→    return () => mq.removeEventListener("change", onChange);
+   138→  }, [theme]);
+   139→
+   140→  /** Storage meter — measured when the Data tab opens (localStorage is client-only). */
+   141→  const measureStorage = () => {
+   142→    try {
+   143→      let total = 0;
+   144→      for (let i = 0; i < localStorage.length; i += 1) {
+   145→        const k = localStorage.key(i) ?? "";
+   146→        total += (k.length + (localStorage.getItem(k)?.length ?? 0)) * 2;
+   147→      }
+   148→      setStorageBytes(total);
+   149→    } catch {
+   150→      setStorageBytes(null);
+   151→    }
+   152→  };
+   153→
+   154→  const chooseTheme = (mode: ThemeMode) => {
+   155→    setTheme(mode);
+   156→    applyTheme(mode);
+   157→  };
+   158→
+   159→  const applyRole = (next: UserRole) => {
+   160→    setRole(next);
+   161→    try {
+   162→      localStorage.setItem(ROLE_KEY, next);
+   163→    } catch { /* private mode */ }
+   164→    window.dispatchEvent(new CustomEvent("dakos-role-change", { detail: next }));
+   165→  };
+   166→
+   167→  return (
+   168→    <div className="mx-auto max-w-3xl space-y-4">
+   169→      {/* Header */}
+   170→      <header className="flex items-center justify-between gap-3 px-1">
+   171→        <div className="flex items-center gap-2.5">
+   172→          <div className="h-8 w-8 rounded-lg dak-gradient grid place-items-center shadow-md">
+   173→            <SettingsIcon className="h-4.5 w-4.5 text-white" />
+   174→          </div>
+   175→          <div>
+   176→            <h1 className="text-base font-bold tracking-tight">Settings</h1>
+   177→            <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
+   178→          </div>
+   179→        </div>
+   180→        <Badge variant="outline" className="text-[10px] py-0">v1.1</Badge>
+   181→      </header>
+   182→
+   183→      {/* Tab strip */}
+   184→      <div className="flex items-center gap-1.5 overflow-x-auto dak-scroll border-b border-border pb-2" role="tablist" aria-label="Settings sections">
+   185→        {TABS.map((t) => {
+   186→          const Icon = t.icon;
+   187→          const active = activeTab === t.id;
+   188→          return (
+   189→            <button
+   190→              key={t.id}
+   191→              type="button"
+   192→              role="tab"
+   193→              aria-selected={active}
+   194→              onClick={() => {
+   195→                setActiveTab(t.id);
+   196→                if (t.id === "data") measureStorage();
+   197→              }}
+   198→              className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition-colors ${
+   199→                active
+   200→                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+   201→                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+   202→              }`}
+   203→            >
+   204→              <Icon className="h-3.5 w-3.5" />
+   205→              {t.label}
+   206→            </button>
+   207→          );
+   208→        })}
+   209→      </div>
+   210→
+   211→      <motion.div
+   212→        key={activeTab}
+   213→        initial={{ opacity: 0, y: 8 }}
+   214→        animate={{ opacity: 1, y: 0 }}
+   215→        transition={{ duration: 0.25 }}
+   216→        className="space-y-4"
+   217→      >
+   218→        {activeTab === "appearance" && (
+   219→          <AppearanceTab theme={theme} onChoose={chooseTheme} />
+   220→        )}
+   221→        {activeTab === "workspace" && (
+   222→          <WorkspaceTab role={role} onChoose={applyRole} />
+   223→        )}
+   224→        {activeTab === "notifications" && (
+   225→          <NotificationsTab />
+   226→        )}
+   227→        {activeTab === "data" && (
+   228→          <DataTab storageBytes={storageBytes} />
+   229→        )}
+   230→        {activeTab === "about" && (
+   231→          <AboutTab onNavigate={onNavigate} installPrompt={installPrompt} installed={installed} onInstalled={() => { setInstalled(true); setInstallPrompt(null); }} />
+   232→        )}
+   233→      </motion.div>
+   234→    </div>
+   235→  );
+   236→}
+   237→
+   238→// ─── Appearance — light · dark · system ─────────────────────────────────────
+   239→
+   240→function AppearanceTab({ theme, onChoose }: { theme: ThemeMode; onChoose: (m: ThemeMode) => void }) {
+   241→  const options: { id: ThemeMode; label: string; desc: string; icon: typeof Sun }[] = [
+   242→    { id: "light", label: "Light", desc: "Bright paper — best in daylight", icon: Sun },
+   243→    { id: "dark", label: "Dark", desc: "Deep ink — kind to night-shift eyes", icon: Moon },
+   244→    { id: "system", label: "System", desc: "Follows your device setting", icon: Monitor },
+   245→  ];
+   246→  return (
+   247→    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+   248→      <div className="border-b border-border bg-muted/30 px-5 py-4">
+   249→        <h2 className="text-sm font-bold flex items-center gap-2">
+   250→          <Palette className="h-4 w-4 text-primary" /> Theme
+   251→        </h2>
+   252→        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+   253→          Saved on this device and applied before the app paints — pick once and every screen follows, instantly.
+   254→        </p>
+   255→      </div>
+   256→      <div className="grid gap-2.5 p-5 sm:grid-cols-3">
+   257→        {options.map((o) => {
+   258→          const Icon = o.icon;
+   259→          const active = theme === o.id;
+   260→          return (
+   261→            <button
+   262→              key={o.id}
+   263→              type="button"
+   264→              aria-pressed={active}
+   265→              onClick={() => onChoose(o.id)}
+   266→              className={`rounded-2xl border p-3.5 text-left transition-all ${
+   267→                active
+   268→                  ? "border-primary shadow-md ring-1 ring-primary/30"
+   269→                  : "border-border hover:border-primary/40"
+   270→              } ${o.id === "dark" && active ? "bg-slate-950" : o.id === "light" && active ? "bg-amber-50 dark:bg-amber-950/20" : "bg-muted/20"}`}
+   271→            >
+   272→              <div className="flex items-center justify-between">
+   273→                <span className={`grid h-9 w-9 place-items-center rounded-xl ${o.id === "dark" ? "bg-slate-800 text-slate-100" : o.id === "light" ? "bg-amber-100 text-amber-700" : "bg-gradient-to-br from-amber-100 to-slate-800 text-foreground"} shadow-sm`}>
+   274→                  <Icon className="h-4.5 w-4.5" />
+   275→                </span>
+   276→                {active && <Badge className="h-5 px-1.5 text-[9px]">Active</Badge>}
+   277→              </div>
+   278→              <p className="mt-2.5 text-xs font-bold">{o.label}</p>
+   279→              <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">{o.desc}</p>
+   280→            </button>
+   281→          );
+   282→        })}
+   283→      </div>
+   284→      <div className="border-t border-border bg-muted/20 px-5 py-3">
+   285→        <p className="text-[10px] leading-4 text-muted-foreground">
+   286→          Dark mode re-inks every screen — cards, charts, calculators and the Academy reader — using the same postal-red accent on a deep charcoal ground.
+   287→        </p>
+   288→      </div>
+   289→    </section>
+   290→  );
+   291→}
+   292→
+   293→// ─── Workspace — the role the app greets you by ─────────────────────────────
+   294→
+   295→function WorkspaceTab({ role, onChoose }: { role: UserRole; onChoose: (r: UserRole) => void }) {
+   296→  return (
+   297→    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+   298→      <div className="border-b border-border bg-muted/30 px-5 py-4">
+   299→        <h2 className="text-sm font-bold flex items-center gap-2">
+   300→          <UserCog className="h-4 w-4 text-primary" /> Workspace role
+   301→        </h2>
+   302→        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+   303→          Choose how you use DAK 360. The role is saved on this device, applied immediately on the dashboard, and every workspace stays available to everyone.
+   304→        </p>
+   305→      </div>
+   306→      <div className="space-y-2 p-5">
+   307→        {(Object.keys(ROLE_META) as UserRole[]).map((r) => {
+   308→          const meta = ROLE_META[r];
+   309→          const Icon = meta.icon;
+   310→          const active = role === r;
+   311→          return (
+   312→            <button
+   313→              key={r}
+   314→              type="button"
+   315→              aria-pressed={active}
+   316→              onClick={() => onChoose(r)}
+   317→              className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all ${
+   318→                active ? "border-primary shadow-sm ring-1 ring-primary/30" : "border-border hover:border-primary/40"
+   319→              }`}
+   320→            >
+   321→              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${active ? "dak-gradient text-white" : "bg-muted text-muted-foreground"}`}>
+   322→                <Icon className="h-4 w-4" />
+   323→              </span>
+   324→              <span className="min-w-0 flex-1">
+   325→                <span className="block text-xs font-bold">{meta.label}</span>
+   326→                <span className="mt-0.5 block text-[10px] leading-[1.5] text-muted-foreground">{meta.desc}</span>
+   327→              </span>
+   328→              {active && <CheckCheck className="h-4 w-4 shrink-0 text-primary" />}
+   329→            </button>
+   330→          );
+   331→        })}
+   332→      </div>
+   333→      <div className="border-t border-border bg-muted/20 px-5 py-3">
+   334→        <p className="text-[10px] leading-4 text-muted-foreground">
+   335→          Current role: <strong className="text-foreground">{ROLE_META[role].label}</strong>. Switching changes the dashboard emphasis — it never locks a tool away.
+   336→        </p>
+   337→      </div>
+   338→    </section>
+   339→  );
+   340→}
+   341→
+   342→// ─── Notifications — the official-orders bell ───────────────────────────────
+   343→
+   344→function NotificationsTab() {
+   345→  const orders = useOfficialOrders();
+   346→  const [done, setDone] = useState<"read" | "reset" | null>(null);
+   347→  const bellIds = useMemo(
+   348→    () => recentOrdersForBell(orders.orders).map((o) => orderToNotification(o).id),
+   349→    [orders.orders],
+   350→  );
+   351→
+   352→  return (
+   353→    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+   354→      <div className="border-b border-border bg-muted/30 px-5 py-4">
+   355→        <h2 className="text-sm font-bold flex items-center gap-2">
+   356→          <BellRing className="h-4 w-4 text-primary" /> Notifications
+   357→        </h2>
+   358→        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+   359→          The bell carries one feed only — the Department of Posts&apos; own orders and notices from indiapost.gov.in. {bellIds.length} recent orders are being tracked on this device right now.
+   360→        </p>
+   361→      </div>
+   362→      <div className="space-y-2.5 p-5">
+   363→        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+   364→          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600">
+   365→            <CheckCheck className="h-4 w-4" />
+   366→          </span>
+   367→          <div className="min-w-0 flex-1">
+   368→            <p className="text-xs font-bold">Mark every order as read</p>
+   369→            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">Clears the unread count on the bell — the orders stay in the list with their PDF links.</p>
+   370→          </div>
+   371→          <Button
+   372→            size="sm"
+   373→            variant="outline"
+   374→            className="shrink-0 h-8"
+   375→            disabled={bellIds.length === 0 || done === "read"}
+   376→            onClick={() => { markAllNotificationsRead(bellIds); setDone("read"); }}
+   377→          >
+   378→            {done === "read" ? "Done" : "Mark read"}
+   379→          </Button>
+   380→        </div>
+   381→
+   382→        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+   383→          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-600">
+   384→            <RotateCcw className="h-4 w-4" />
+   385→          </span>
+   386→          <div className="min-w-0 flex-1">
+   387→            <p className="text-xs font-bold">Reset read &amp; dismissed history</p>
+   388→            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">Everything you dismissed comes back and shows as unread — useful for a fresh drill of the latest orders.</p>
+   389→          </div>
+   390→          <Button
+   391→            size="sm"
+   392→            variant="outline"
+   393→            className="shrink-0 h-8"
+   394→            disabled={done === "reset"}
+   395→            onClick={() => { resetNotificationState(); setDone("reset"); }}
+   396→          >
+   397→            {done === "reset" ? "Done" : "Reset"}
+   398→          </Button>
+   399→        </div>
+   400→      </div>
+   401→      <div className="border-t border-border bg-muted/20 px-5 py-3">
+   402→        <p className="text-[10px] leading-4 text-muted-foreground">
+   403→          Read and dismissed state lives only on this device — nothing about your reading is sent anywhere.
+   404→        </p>
+   405→      </div>
+   406→    </section>
+   407→  );
+   408→}
+   409→
+   410→// ─── Data — storage, offline cache, reset ───────────────────────────────────
+   411→
+   412→function DataTab({ storageBytes }: { storageBytes: number | null }) {
+   413→  const [cleared, setCleared] = useState(false);
+   414→  const kb = storageBytes === null ? null : storageBytes / 1024;
+   415→  const meterPct = kb === null ? 0 : Math.min(100, (kb / 5120) * 100);
+   416→
+   417→  const clearCache = async () => {
+   418→    try {
+   419→      if ("caches" in window) {
+   420→        const keys = await caches.keys();
+   421→        await Promise.all(keys.map((k) => caches.delete(k)));
+   422→      }
+   423→      setCleared(true);
+   424→    } catch {
+   425→      setCleared(false);
+   426→    }
+   427→  };
+   428→
+   429→  const resetAll = () => {
+   430→    try {
+   431→      resetNotificationState();
+   432→      const keep: string[] = [];
+   433→      for (let i = 0; i < localStorage.length; i += 1) {
+   434→        const k = localStorage.key(i) ?? "";
+   435→        if (k.startsWith("dakos-")) keep.push(k);
+   436→      }
+   437→      keep.forEach((k) => localStorage.removeItem(k));
+   438→    } catch { /* private mode */ }
+   439→    window.location.reload();
+   440→  };
+   441→
+   442→  return (
+   443→    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+   444→      <div className="border-b border-border bg-muted/30 px-5 py-4">
+   445→        <h2 className="text-sm font-bold flex items-center gap-2">
+   446→          <Database className="h-4 w-4 text-primary" /> Data &amp; storage
+   447→        </h2>
+   448→        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+   449→          Everything DAK 360 saves — reading progress, preferences, read state — lives on this device. Nothing is uploaded.
+   450→        </p>
+   451→      </div>
+   452→      <div className="space-y-2.5 p-5">
+   453→        {/* storage meter */}
+   454→        <div className="rounded-xl border border-border bg-muted/20 p-3">
+   455→          <div className="flex items-baseline justify-between gap-2">
+   456→            <p className="text-xs font-bold">Local storage used</p>
+   457→            <p className="text-[11px] font-black tabular-nums text-primary">
+   458→              {kb === null ? "—" : kb < 1024 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`}
+   459→            </p>
+   460→          </div>
+   461→          <div className="mt-2 h-2 overflow-hidden rounded-full border border-border bg-background">
+   462→            <div className="h-full rounded-full dak-gradient" style={{ width: `${Math.max(3, meterPct)}%` }} />
+   463→          </div>
+   464→          <p className="mt-1.5 text-[10px] leading-4 text-muted-foreground">
+   465→            Meter scaled against a 5 MB budget — the typical browser allowance. Study progress and preferences together usually stay well under 1 MB.
+   466→          </p>
+   467→        </div>
+   468→
+   469→        {/* offline cache */}
+   470→        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+   471→          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-500/10 text-sky-600">
+   472→            <Eraser className="h-4 w-4" />
+   473→          </span>
+   474→          <div className="min-w-0 flex-1">
+   475→            <p className="text-xs font-bold">Clear offline cache</p>
+   476→            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+   477→              Drops the cached app shell and icons; they re-download fresh on the next visit. Your progress and settings stay untouched.
+   478→            </p>
+   479→          </div>
+   480→          <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={clearCache}>
+   481→            {cleared ? "Cleared" : "Clear"}
+   482→          </Button>
+   483→        </div>
+   484→
+   485→        {/* reset */}
+   486→        <div className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50/50 p-3 dark:border-red-900 dark:bg-red-950/20">
+   487→          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-500/10 text-red-600">
+   488→            <RotateCcw className="h-4 w-4" />
+   489→          </span>
+   490→          <div className="min-w-0 flex-1">
+   491→            <p className="text-xs font-bold">Reset app preferences</p>
+   492→            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+   493→              Clears theme, role, notification history and other dakos keys — the app returns to its first-run state.
+   494→            </p>
+   495→          </div>
+   496→          <Button size="sm" variant="outline" className="shrink-0 h-8 border-red-300 text-red-700 hover:bg-red-100 dark:border-red-800 dark:text-red-300" onClick={resetAll}>
+   497→            Reset
+   498→          </Button>
+   499→        </div>
+   500→      </div>
+   501→    </section>
+   502→  );
+   503→}
+   504→
+   505→// ─── About — the app, install, links, the developer ─────────────────────────
+   506→
+   507→function AboutTab({
+   508→  onNavigate, installPrompt, installed, onInstalled,
+   509→}: {
+   510→  onNavigate?: (s: any) => void;
+   511→  installPrompt: any;
+   512→  installed: boolean;
+   513→  onInstalled: () => void;
+   514→}) {
+   515→  const activeTrack = { title: "MTS / Postman / Mail Guard" };
+   516→  const [installing, setInstalling] = useState(false);
+   517→
+   518→  const install = async () => {
+   519→    if (!installPrompt) return;
+   520→    setInstalling(true);
+   521→    try {
+   522→      await installPrompt.prompt();
+   523→      const choice = await installPrompt.userChoice;
+   524→      if (choice?.outcome === "accepted") onInstalled();
+   525→    } finally {
+   526→      setInstalling(false);
+   527→    }
+   528→  };
+   529→
+   530→  return (
+   531→    <>
+   532→      {/* the app */}
+   533→      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+   534→        <div className="relative bg-gradient-to-br from-orange-50 to-red-50 p-5 dark:from-orange-950/30 dark:to-red-950/20 sm:p-6">
+   535→          <div className="flex items-start gap-4">
+   536→            <div className="h-14 w-14 rounded-2xl dak-gradient grid place-items-center shadow-lg shadow-primary/25 shrink-0">
+   537→              <span className="text-lg font-extrabold text-white">DAK</span>
+   538→            </div>
+   539→            <div className="min-w-0">
+   540→              <h2 className="text-xl font-bold tracking-tight">DAK 360</h2>
+   541→              <p className="text-xs text-muted-foreground">Postal knowledge, services &amp; learning — in one app</p>
+   542→              <div className="mt-2 flex flex-wrap gap-1.5">
+   543→                <Badge variant="outline" className="text-[10px] py-0">
+   544→                  <WifiOff className="h-2.5 w-2.5 mr-1" /> PWA · works offline
+   545→                </Badge>
+   546→                <Badge variant="outline" className="text-[10px] py-0 text-emerald-700 border-emerald-400 dark:text-emerald-300">
+   547→                  Free · no ads
+   548→                </Badge>
+   549→                <Badge variant="outline" className="text-[10px] py-0">
+   550→                  <Sparkles className="h-2.5 w-2.5 mr-1" /> Active development
+   551→                </Badge>
+   552→              </div>
+   553→            </div>
+   554→          </div>
+   555→        </div>
+   556→        <div className="space-y-4 p-5 sm:p-6">
+   557→          <p className="text-sm leading-relaxed text-muted-foreground">
+   558→            The official India Post manuals — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and
+   559→            VII, and the POSB scheme rules — turned into complete lessons, arranged <strong className="text-foreground">exam by
+   560→            exam, paper by paper</strong>. Around the Academy: postal tools for business, pincode and barcode
+   561→            finders, official notifications and calculators, plus the DAK AI assistant. Everything opens instantly
+   562→            and your progress stays on your device.
+   563→          </p>
+   564→          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+   565→            {[
+   566→              { label: "Books", value: academyLibraryStats.books, icon: BookOpen },
+   567→              { label: "Chapters", value: academyLibraryStats.chapters, icon: GraduationCap },
+   568→              { label: "Key rules", value: academyLibraryStats.rules, icon: NotebookPen },
+   569→              { label: "PYQs", value: academyLibraryStats.pyqs, icon: Award },
+   570→            ].map((s) => {
+   571→              const Icon = s.icon;
+   572→              return (
+   573→                <div key={s.label} className="rounded-xl border bg-muted/20 p-3 text-center">
+   574→                  <Icon className="h-4 w-4 mx-auto mb-1 text-primary" />
+   575→                  <div className="text-lg font-bold leading-none">{s.value}</div>
+   576→                  <div className="text-[10px] uppercase tracking-wide text-muted-foreground mt-1">{s.label}</div>
+   577→                </div>
+   578→              );
+   579→            })}
+   580→          </div>
+   581→          <p className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+   582→            <GraduationCap className="h-3 w-3 shrink-0" />
+   583→            Studying now: {activeTrack.title} · PA/SA track comes next
+   584→          </p>
+   585→        </div>
+   586→      </section>
+   587→
+   588→      {/* install + links */}
+   589→      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+   590→        <div className="border-b border-border bg-muted/30 px-5 py-4">
+   591→          <h2 className="text-sm font-bold flex items-center gap-2">
+   592→            <Smartphone className="h-4 w-4 text-primary" /> Install &amp; links
+   593→          </h2>
+   594→        </div>
+   595→        <div className="space-y-2.5 p-5">
+   596→          {/* install */}
+   597→          <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+   598→            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl dak-gradient text-white">
+   599→              <Download className="h-4 w-4" />
+   600→            </span>
+   601→            <div className="min-w-0 flex-1">
+   602→              <p className="text-xs font-bold">Install as an app</p>
+   603→              <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+   604→                {installed
+   605→                  ? "Already installed — you are running the standalone app."
+   606→                  : installPrompt
+   607→                    ? "One tap here — DAK 360 gets its own icon and opens full-screen."
+   608→                    : "Use your browser menu → “Add to Home screen” — it opens full-screen, works offline."}
+   609→              </p>
+   610→            </div>
+   611→            {installPrompt && !installed && (
+   612→              <Button size="sm" className="shrink-0 h-8" onClick={install} disabled={installing}>
+   613→                {installing ? "Installing…" : "Install"}
+   614→              </Button>
+   615→            )}
+   616→            {installed && <CheckCheck className="h-4 w-4 shrink-0 text-emerald-600" />}
+   617→          </div>
+   618→
+   619→          {/* official links */}
+   620→          <div className="grid gap-2 sm:grid-cols-2">
+   621→            {[
+   622→              { label: "dak-360.vercel.app", note: "Live app — open or share", href: "https://dak-360.vercel.app" },
+   623→              { label: "Official India Post", note: "Department of Posts website", href: "https://www.indiapost.gov.in/" },
+   624→              { label: "PLI Customer Portal", note: "Policy service and premium payment", href: "https://pli.indiapost.gov.in/" },
+   625→              { label: "CPGRAMS Grievances", note: "Lodge and track complaints", href: "https://pgportal.gov.in/" },
+   626→            ].map((l) => (
+   627→              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
+   628→                <Button variant="outline" className="w-full h-11 justify-start">
+   629→                  <ExternalLink className="h-4 w-4 mr-3 shrink-0" />
+   630→                  <span className="text-left min-w-0">
+   631→                    <span className="block text-xs font-semibold truncate">{l.label}</span>
+   632→                    <span className="block text-[10px] text-muted-foreground truncate">{l.note}</span>
+   633→                  </span>
+   634→                </Button>
+   635→              </a>
+   636→            ))}
+   637→          </div>
+   638→
+   639→          {onNavigate && (
+   640→            <button
+   641→              type="button"
+   642→              onClick={() => onNavigate("developer")}
+   643→              className="flex w-full items-center gap-2.5 rounded-xl border border-dashed p-3 text-left text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+   644→            >
+   645→              <Wrench className="h-4 w-4 shrink-0 text-primary" />
+   646→              <span className="flex-1">Developer tools — knowledge upload, diagnostics</span>
+   647→              <span className="text-[10px] font-black uppercase tracking-wider text-primary">Open</span>
+   648→            </button>
+   649→          )}
+   650→        </div>
+   651→      </section>
+   652→
+   653→      {/* the developer */}
+   654→      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+   655→        <div className="relative bg-gradient-to-br from-rose-600 via-red-500 to-amber-500 p-5 text-white sm:p-6">
+   656→          <div className="absolute -right-12 -top-14 h-44 w-44 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
+   657→          <div className="relative flex items-center gap-4">
+   658→            <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-white/30 bg-white/15 backdrop-blur-sm shadow-xl">
+   659→              <span className="text-xl font-black tracking-tight" aria-hidden>SJ</span>
+   660→            </div>
+   661→            <div className="min-w-0">
+   662→              <h2 className="text-xl font-bold tracking-tight">Shankar Jadhav</h2>
+   663→              <p className="text-xs font-semibold text-white/85">Sole developer · architect · designer — creator of DAK 360</p>
+   664→              <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
+   665→                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2 py-0.5 backdrop-blur-sm">
+   666→                  <MapPin className="h-2.5 w-2.5" aria-hidden /> India
+   667→                </span>
+   668→                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2 py-0.5 backdrop-blur-sm">
+   669→                  <NotebookPen className="h-2.5 w-2.5" aria-hidden /> {academyLibraryStats.chapters} chapters authored
+   670→                </span>
+   671→              </div>
+   672→            </div>
+   673→          </div>
+   674→        </div>
+   675→        <div className="p-5 sm:p-6">
+   676→          <p className="text-sm leading-relaxed text-muted-foreground">
+   677→            One person, end to end: every chapter, rule and PYQ entered by hand from the official manuals; every
+   678→            screen, component and line of code written solo — so every postal aspirant can study the real
+   679→            syllabus, free, forever.
+   680→          </p>
+   681→        </div>
+   682→      </section>
+   683→
+   684→      {/* footnote */}
+   685→      <footer className="rounded-[1.75rem] border border-dashed bg-muted/20 p-4 text-[11px] leading-5 text-muted-foreground">
+   686→        <p>
+   687→          Sources: Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) &amp; VII, POSB scheme rules, and
+   688→          the India Post website. DAK 360 is an independent educational project — not affiliated with the
+   689→          Department of Posts. Always verify critical rules in the official publications.
+   690→        </p>
+   691→        <p className="mt-2.5 flex items-center gap-1.5 font-semibold text-foreground">
+   692→          <Heart className="h-3 w-3 text-red-500" /> Built by Shankar Jadhav · 2026
+   693→        </p>
+   694→      </footer>
+   695→    </>
+   696→  );
+   697→}
+   698→

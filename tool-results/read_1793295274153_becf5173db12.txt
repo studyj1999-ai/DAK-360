@@ -1,0 +1,1309 @@
+     1→"use client";
+     2→
+     3→import { createContext, useContext, useState, useEffect, useCallback } from "react";
+     4→import { motion, AnimatePresence } from "framer-motion";
+     5→import {
+     6→  Shield,
+     7→  Lock,
+     8→  Github,
+     9→  Upload,
+    10→  Database,
+    11→  Activity,
+    12→  Settings as SettingsIcon,
+    13→  Wrench,
+    14→  Sparkles,
+    15→  RefreshCw,
+    16→  Bot,
+    17→  CheckCircle2,
+    18→  AlertCircle,
+    19→  Loader2,
+    20→  Trash2,
+    21→  Search,
+    22→  Eye,
+    23→  EyeOff,
+    24→} from "lucide-react";
+    25→import { Card } from "@/components/ui/card";
+    26→import { Badge } from "@/components/ui/badge";
+    27→import { Button } from "@/components/ui/button";
+    28→import { Input } from "@/components/ui/input";
+    29→import { Label } from "@/components/ui/label";
+    30→import BackBar from "./BackBar";
+    31→
+    32→type DevTab =
+    33→  | "github"
+    34→  | "knowledge"
+    35→  | "vector"
+    36→  | "providers"
+    37→  | "api"
+    38→  | "diagnostics"
+    39→  | "feature"
+    40→  | "ai-discussion"
+    41→  | "reindex";
+    42→
+    43→const AdminTokenContext = createContext("");
+    44→
+    45→function adminHeaders(token: string, json = false): Record<string, string> {
+    46→  return json
+    47→    ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }
+    48→    : { Authorization: `Bearer ${token}` };
+    49→}
+    50→
+    51→interface Props {
+    52→  onClose?: () => void;
+    53→}
+    54→
+    55→export default function DeveloperConsole({ onClose }: Props) {
+    56→  // Token stored in sessionStorage — password NEVER stored client-side
+    57→  const [authToken, setAuthToken] = useState<string | null>(() => {
+    58→    try {
+    59→      return sessionStorage.getItem("dakos-admin-token");
+    60→    } catch {
+    61→      return null;
+    62→    }
+    63→  });
+    64→  const [password, setPassword] = useState("");
+    65→  const [showPassword, setShowPassword] = useState(false);
+    66→  const [error, setError] = useState("");
+    67→  const [loading, setLoading] = useState(false);
+    68→
+    69→  // 2FA state
+    70→  const [authStep, setAuthStep] = useState<"password" | "otp">("password");
+    71→  const [otp, setOtp] = useState("");
+    72→  const [contactInfo, setContactInfo] = useState<{ mobile: string; email: string; emailSent?: boolean; smsSent?: boolean; gatewayWarning?: string } | null>(null);
+    73→  const [deliveryStatus, setDeliveryStatus] = useState<{ emailSent: boolean; smsSent: boolean; warning?: string } | null>(null);
+    74→  const [resendCooldown, setResendCooldown] = useState(0);
+    75→
+    76→  const authed = !!authToken;
+    77→
+    78→  // Start cooldown timer for OTP resend
+    79→  useEffect(() => {
+    80→    if (resendCooldown > 0) {
+    81→      const timer = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
+    82→      return () => clearTimeout(timer);
+    83→    }
+    84→  }, [resendCooldown]);
+    85→
+    86→  // Step 1: Password verification → server generates OTP
+    87→  const submitPassword = async () => {
+    88→    if (!password) return;
+    89→    setLoading(true);
+    90→    setError("");
+    91→    try {
+    92→      const res = await fetch("/api/admin/auth", {
+    93→        method: "POST",
+    94→        headers: { "Content-Type": "application/json" },
+    95→        body: JSON.stringify({ step: "password", password }),
+    96→      });
+    97→      const data = await res.json();
+    98→      if (data.status === "success" && data.step === "otp") {
+    99→        setAuthStep("otp");
+   100→        setContactInfo(data.contact);
+   101→        setDeliveryStatus({
+   102→          emailSent: data.delivery?.emailSent || false,
+   103→          smsSent: data.delivery?.smsSent || false,
+   104→          warning: data.gatewayWarning,
+   105→        });
+   106→        setPassword(""); // Clear password immediately
+   107→        setResendCooldown(30); // 30-second cooldown
+   108→      } else {
+   109→        setError(data.error || "Authentication failed.");
+   110→      }
+   111→    } catch {
+   112→      setError("Network error. Please try again.");
+   113→    } finally {
+   114→      setLoading(false);
+   115→    }
+   116→  };
+   117→
+   118→  // Step 2: OTP verification → server returns token
+   119→  const submitOtp = async () => {
+   120→    if (!otp || otp.length !== 6) return;
+   121→    setLoading(true);
+   122→    setError("");
+   123→    try {
+   124→      const res = await fetch("/api/admin/auth", {
+   125→        method: "POST",
+   126→        headers: { "Content-Type": "application/json" },
+   127→        body: JSON.stringify({ step: "otp", otp }),
+   128→      });
+   129→      const data = await res.json();
+   130→      if (data.status === "success" && data.token) {
+   131→        setAuthToken(data.token);
+   132→        setOtp("");
+   133→        setAuthStep("password");
+   134→        setContactInfo(null); setDeliveryStatus(null);
+   135→        
+   136→        try {
+   137→          sessionStorage.setItem("dakos-admin-token", data.token);
+   138→        } catch {}
+   139→      } else {
+   140→        setError(data.error || "OTP verification failed.");
+   141→        setOtp("");
+   142→      }
+   143→    } catch {
+   144→      setError("Network error. Please try again.");
+   145→    } finally {
+   146→      setLoading(false);
+   147→    }
+   148→  };
+   149→
+   150→  // Resend OTP
+   151→  const resendOtp = async () => {
+   152→    if (resendCooldown > 0) return;
+   153→    setLoading(true);
+   154→    setError("");
+   155→    try {
+   156→      // Need to re-enter password to resend
+   157→      setAuthStep("password");
+   158→      setOtp("");
+   159→      setContactInfo(null); setDeliveryStatus(null);
+   160→      
+   161→    } finally {
+   162→      setLoading(false);
+   163→    }
+   164→  };
+   165→
+   166→  const logout = () => {
+   167→    setAuthToken(null);
+   168→    setPassword("");
+   169→    setOtp("");
+   170→    setAuthStep("password");
+   171→    setContactInfo(null); setDeliveryStatus(null);
+   172→    
+   173→    try {
+   174→      sessionStorage.removeItem("dakos-admin-token");
+   175→    } catch {}
+   176→  };
+   177→
+   178→  if (!authed) {
+   179→    return (
+   180→      <div className="space-y-3">
+   181→        {/* Sticky back row — the console hides from the sidebar (opened from
+   182→            Settings), so the way back stays pinned and one tap away. */}
+   183→        {onClose && <BackBar onBack={onClose} label="Settings" />}
+   184→
+   185→        <div className="max-w-md mx-auto mt-6">
+   186→        <Card className="p-3">
+   187→          <div className="flex items-center gap-3 mb-4">
+   188→            <div className="h-10 w-10 rounded-lg dak-gradient flex items-center justify-center shadow-md">
+   189→              <Lock className="h-5 w-5 text-white" />
+   190→            </div>
+   191→            <div>
+   192→              <h2 className="font-bold text-base">
+   193→                {authStep === "password" ? "Admin Login" : "2FA Verification"}
+   194→              </h2>
+   195→              <p className="text-[10px] text-muted-foreground">
+   196→                {authStep === "password"
+   197→                  ? "Step 1 of 2: Enter your password"
+   198→                  : "Step 2 of 2: Enter the OTP sent to your mobile & email"}
+   199→              </p>
+   200→            </div>
+   201→          </div>
+   202→
+   203→          {/* Step indicator */}
+   204→          <div className="flex items-center gap-2 mb-4">
+   205→            <div className={`flex-1 h-1 rounded-full ${authStep === "password" || authStep === "otp" ? "bg-primary" : "bg-muted"}`} />
+   206→            <div className={`flex-1 h-1 rounded-full ${authStep === "otp" ? "bg-primary" : "bg-muted"}`} />
+   207→          </div>
+   208→
+   209→          <div className="space-y-3">
+   210→            {/* ─── STEP 1: PASSWORD ─── */}
+   211→            {authStep === "password" && (
+   212→              <>
+   213→                <div>
+   214→                  <Label className="text-xs">Admin Password</Label>
+   215→                  <div className="relative">
+   216→                    <Input
+   217→                      type={showPassword ? "text" : "password"}
+   218→                      placeholder="Enter admin password"
+   219→                      value={password}
+   220→                      onChange={(e) => setPassword(e.target.value)}
+   221→                      onKeyDown={(e) => e.key === "Enter" && !loading && submitPassword()}
+   222→                      className="pr-10"
+   223→                      disabled={loading}
+   224→                    />
+   225→                    <button
+   226→                      onClick={() => setShowPassword((v) => !v)}
+   227→                      className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground"
+   228→                      type="button"
+   229→                    >
+   230→                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+   231→                    </button>
+   232→                  </div>
+   233→                </div>
+   234→                {error && (
+   235→                  <div className="p-2 rounded-md bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
+   236→                    {error}
+   237→                  </div>
+   238→                )}
+   239→                <Button className="w-full" onClick={submitPassword} disabled={!password || loading}>
+   240→                  {loading ? (
+   241→                    <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Verifying...</>
+   242→                  ) : (
+   243→                    <><Shield className="h-4 w-4 mr-1.5" /> Continue to OTP</>
+   244→                  )}
+   245→                </Button>
+   246→                <p className="text-[10px] text-muted-foreground text-center">
+   247→                  Password verified server-side (SHA-256). After password, an OTP will be sent
+   248→                  to your registered mobile and email for 2FA.
+   249→                </p>
+   250→              </>
+   251→            )}
+   252→
+   253→            {/* ─── STEP 2: OTP ─── */}
+   254→            {authStep === "otp" && contactInfo && (
+   255→              <>
+   256→                <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
+   257→                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-1">
+   258→                    OTP sent to:
+   259→                  </p>
+   260→                  <p className="text-[10px] text-muted-foreground">
+   261→                    Mobile: {contactInfo.mobile}<br />
+   262→                    Email: {contactInfo.email}
+   263→                  </p>
+   264→                  {deliveryStatus && (
+   265→                    <div className="mt-2 space-y-0.5">
+   266→                      <div className="flex items-center gap-1.5 text-[10px]">
+   267→                        {deliveryStatus.emailSent ? (
+   268→                          <><CheckCircle2 className="h-3 w-3 text-green-600" /> <span className="text-green-600">Email delivered</span></>
+   269→                        ) : (
+   270→                          <><AlertCircle className="h-3 w-3 text-amber-600" /> <span className="text-amber-600">Email not configured</span></>
+   271→                        )}
+   272→                      </div>
+   273→                      <div className="flex items-center gap-1.5 text-[10px]">
+   274→                        {deliveryStatus.smsSent ? (
+   275→                          <><CheckCircle2 className="h-3 w-3 text-green-600" /> <span className="text-green-600">SMS delivered</span></>
+   276→                        ) : (
+   277→                          <><AlertCircle className="h-3 w-3 text-amber-600" /> <span className="text-amber-600">SMS not configured</span></>
+   278→                        )}
+   279→                      </div>
+   280→                      {deliveryStatus.warning && (
+   281→                        <p className="text-[9px] text-amber-600 mt-1">
+   282→                          {deliveryStatus.warning}
+   283→                        </p>
+   284→                      )}
+   285→                    </div>
+   286→                  )}
+   287→                </div>
+   288→                <div>
+   289→                  <Label className="text-xs">Enter 6-digit OTP</Label>
+   290→                  <Input
+   291→                    type="text"
+   292→                    inputMode="numeric"
+   293→                    placeholder="000000"
+   294→                    value={otp}
+   295→                    onChange={(e) => setOtp(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
+   296→                    onKeyDown={(e) => e.key === "Enter" && !loading && otp.length === 6 && submitOtp()}
+   297→                    className="text-center text-2xl tracking-[0.5em] font-bold"
+   298→                    maxLength={6}
+   299→                    disabled={loading}
+   300→                  />
+   301→                </div>
+   302→                {error && (
+   303→                  <div className="p-2 rounded-md bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-300">
+   304→                    {error}
+   305→                  </div>
+   306→                )}
+   307→                <Button className="w-full" onClick={submitOtp} disabled={otp.length !== 6 || loading}>
+   308→                  {loading ? (
+   309→                    <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Verifying OTP...</>
+   310→                  ) : (
+   311→                    <><Shield className="h-4 w-4 mr-1.5" /> Verify & Login</>
+   312→                  )}
+   313→                </Button>
+   314→                <div className="flex items-center justify-between">
+   315→                  <button
+   316→                    onClick={() => { setAuthStep("password"); setOtp(""); setError(""); setContactInfo(null); setDeliveryStatus(null);  }}
+   317→                    className="text-[10px] text-muted-foreground hover:text-foreground"
+   318→                  >
+   319→                    ← Back to password
+   320→                  </button>
+   321→                  <p className="text-[10px] text-muted-foreground">
+   322→                    OTP expires in 5 min
+   323→                  </p>
+   324→                </div>
+   325→              </>
+   326→            )}
+   327→          </div>
+   328→        </Card>
+   329→        </div>
+   330→      </div>
+   331→    );
+   332→  }
+   333→
+   334→  return <ConsoleBody authToken={authToken ?? ""} onLogout={logout} onClose={onClose} />;
+   335→}
+   336→
+   337→// ============================================================================
+   338→// CONSOLE BODY — shown after admin login
+   339→// ============================================================================
+   340→
+   341→function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLogout: () => void; onClose?: () => void }) {
+   342→  const [tab, setTab] = useState<DevTab>("github");
+   343→
+   344→  const TABS: Array<{ id: DevTab; label: string; icon: any }> = [
+   345→    { id: "github", label: "GitHub Sync", icon: Github },
+   346→    { id: "knowledge", label: "Knowledge Upload", icon: Upload },
+   347→    { id: "vector", label: "Vector DB Status", icon: Database },
+   348→    { id: "providers", label: "Provider Health", icon: Activity },
+   349→    { id: "api", label: "API Configuration", icon: SettingsIcon },
+   350→    { id: "diagnostics", label: "System Diagnostics", icon: Wrench },
+   351→    { id: "feature", label: "Feature Builder", icon: Sparkles },
+   352→    { id: "ai-discussion", label: "AI Discussion", icon: Bot },
+   353→    { id: "reindex", label: "Knowledge Reindexing", icon: Database },
+   354→  ];
+   355→
+   356→  return (
+   357→    <div className="space-y-3">
+   358→      {/* Sticky back row — pinned so the way back to Settings stays one tap
+   359→          away anywhere in the console (the header below scrolls away). */}
+   360→      {onClose && <BackBar onBack={onClose} label="Settings" />}
+   361→
+   362→      {/* Header */}
+   363→      <div className="flex items-center justify-between gap-2 flex-wrap">
+   364→        <div className="flex items-center gap-2">
+   365→          <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center shadow-md">
+   366→            <Shield className="h-5 w-5 text-white" />
+   367→          </div>
+   368→          <div>
+   369→            <h1 className="text-lg font-bold tracking-tight">Developer Console</h1>
+   370→            <p className="text-[10px] text-muted-foreground">
+   371→              Admin-only · GitHub sync · Knowledge ingestion · System health · Feature builder
+   372→            </p>
+   373→          </div>
+   374→        </div>
+   375→        <div className="flex items-center gap-2">
+   376→          <Badge variant="outline" className="text-[9px] py-0 border-green-400 text-green-600">
+   377→            <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> Admin Authenticated
+   378→          </Badge>
+   379→          <Button size="sm" variant="ghost" onClick={onLogout}>
+   380→            Logout
+   381→          </Button>
+   382→          {onClose && (
+   383→            <Button size="sm" variant="ghost" onClick={onClose}>
+   384→              Close
+   385→            </Button>
+   386→          )}
+   387→        </div>
+   388→      </div>
+   389→
+   390→      {/* Tab nav */}
+   391→      <div className="dak-tabs">
+   392→        {TABS.map((t) => {
+   393→          const Icon = t.icon;
+   394→          return (
+   395→            <button
+   396→              key={t.id}
+   397→              onClick={() => setTab(t.id)}
+   398→              className={`dak-tab ${
+   399→                tab === t.id ? "dak-tab-active" : ""
+   400→              }`}
+   401→            >
+   402→              <Icon className="h-3.5 w-3.5" />
+   403→              {t.label}
+   404→            </button>
+   405→          );
+   406→        })}
+   407→      </div>
+   408→
+   409→      <AdminTokenContext.Provider value={authToken}>
+   410→      <AnimatePresence mode="wait">
+   411→        <motion.div
+   412→          key={tab}
+   413→          initial={{ opacity: 0, y: 4 }}
+   414→          animate={{ opacity: 1, y: 0 }}
+   415→          exit={{ opacity: 0, y: -4 }}
+   416→          transition={{ duration: 0.15 }}
+   417→        >
+   418→          {tab === "github" && <GitHubSyncPanel />}
+   419→          {tab === "knowledge" && <KnowledgeUploadPanel />}
+   420→          {tab === "vector" && <VectorDBPanel />}
+   421→          {tab === "providers" && <ProviderHealthPanel />}
+   422→          {tab === "api" && <APIConfigPanel />}
+   423→          {tab === "diagnostics" && <DiagnosticsPanel />}
+   424→          {tab === "feature" && <FeatureBuilderPanel />}
+   425→          {tab === "ai-discussion" && <AIDiscussionPanel />}
+   426→          {tab === "reindex" && <ReindexPanel />}
+   427→        </motion.div>
+   428→      </AnimatePresence>
+   429→      </AdminTokenContext.Provider>
+   430→    </div>
+   431→  );
+   432→}
+   433→
+   434→// ============================================================================
+   435→// PANEL: GitHub Sync
+   436→// ============================================================================
+   437→
+   438→function GitHubSyncPanel() {
+   439→  const adminToken = useContext(AdminTokenContext);
+   440→  const [token, setToken] = useState("");
+   441→  const [username, setUsername] = useState("studyj1999-ai");
+   442→  const [repo, setRepo] = useState("POSTAL-AI");
+   443→  const [status, setStatus] = useState<string>("");
+   444→  const [loading, setLoading] = useState(false);
+   445→
+   446→  const push = async () => {
+   447→    if (!token || !username || !repo) {
+   448→      setStatus("Please enter token, username, and repo name.");
+   449→      return;
+   450→    }
+   451→    setLoading(true);
+   452→    setStatus("Pushing to GitHub...");
+   453→    try {
+   454→      const res = await fetch("/api/github-push", {
+   455→        method: "POST",
+   456→        headers: adminHeaders(adminToken, true),
+   457→        body: JSON.stringify({ token, username, repoName: repo, visibility: "private" }),
+   458→      });
+   459→      const data = await res.json();
+   460→      if (data.success) {
+   461→        setStatus(`Successfully pushed to https://github.com/${username}/${repo}`);
+   462→        setToken(""); // Clear token immediately
+   463→      } else {
+   464→        setStatus(`Error: ${data.error || "Push failed"}`);
+   465→      }
+   466→    } catch (err: unknown) {
+   467→      setStatus(`Error: ${err instanceof Error ? err.message : "Push failed"}`);
+   468→    } finally {
+   469→      setLoading(false);
+   470→    }
+   471→  };
+   472→
+   473→  return (
+   474→    <Card className="p-4">
+   475→      <div className="flex items-center gap-2 mb-3">
+   476→        <Github className="h-4 w-4 text-primary" />
+   477→        <h3 className="font-bold text-sm">Push to GitHub</h3>
+   478→      </div>
+   479→      <p className="text-xs text-muted-foreground mb-3">
+   480→        Push the current DAK 360 codebase to your GitHub repository. Token is used once and immediately cleared.
+   481→      </p>
+   482→      <div className="space-y-3">
+   483→        <div>
+   484→          <Label className="text-xs">GitHub Username</Label>
+   485→          <Input value={username} onChange={(e) => setUsername(e.target.value)} className="mt-1" />
+   486→        </div>
+   487→        <div>
+   488→          <Label className="text-xs">Repository Name</Label>
+   489→          <Input value={repo} onChange={(e) => setRepo(e.target.value)} className="mt-1" />
+   490→        </div>
+   491→        <div>
+   492→          <Label className="text-xs">Personal Access Token (PAT)</Label>
+   493→          <Input
+   494→            type="password"
+   495→            placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+   496→            value={token}
+   497→            onChange={(e) => setToken(e.target.value)}
+   498→            className="mt-1"
+   499→          />
+   500→          <p className="text-[10px] text-muted-foreground mt-1">
+   501→            Create at github.com/settings/tokens/new with "repo" scope
+   502→          </p>
+   503→        </div>
+   504→        <Button className="w-full" onClick={push} disabled={loading}>
+   505→          {loading ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Pushing...</> : <><Github className="h-4 w-4 mr-1.5" /> Push to GitHub</>}
+   506→        </Button>
+   507→        {status && (
+   508→          <div className={`p-2 rounded-md text-xs border ${status.startsWith("Error") ? "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300" : "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900 text-green-700 dark:text-green-300"}`}>
+   509→            {status}
+   510→          </div>
+   511→        )}
+   512→        <div className="text-[10px] text-muted-foreground p-2 rounded-md bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900">
+   513→          <strong>Security:</strong> After pushing, go to GitHub Settings → Developer settings → Personal access tokens and DELETE the token. It's no longer needed.
+   514→        </div>
+   515→      </div>
+   516→    </Card>
+   517→  );
+   518→}
+   519→
+   520→// ============================================================================
+   521→// PANEL: Knowledge Upload (PDF Ingestion)
+   522→// ============================================================================
+   523→
+   524→function KnowledgeUploadPanel() {
+   525→  const adminToken = useContext(AdminTokenContext);
+   526→  const [category, setCategory] = useState("manuals");
+   527→  const [extractedText, setExtractedText] = useState("");
+   528→  const [filename, setFilename] = useState("");
+   529→  const [status, setStatus] = useState("");
+   530→  const [loading, setLoading] = useState(false);
+   531→  const [docs, setDocs] = useState<any[]>([]);
+   532→
+   533→  const categories = [
+   534→    "postal-guides", "manuals", "circulars", "rules", "examinations",
+   535→    "operations", "business", "finder-tools", "analytics", "knowledge-graph",
+   536→  ];
+   537→
+   538→  const loadDocs = useCallback(async () => {
+   539→    try {
+   540→      const res = await fetch("/api/knowledge/ingest?action=list", { headers: adminHeaders(adminToken) });
+   541→      const data = await res.json();
+   542→      if (data.status === "success") setDocs(data.data);
+   543→    } catch {}
+   544→  }, [adminToken]);
+   545→
+   546→  // Load docs on mount (async IIFE to avoid setState-in-effect warning)
+   547→  useEffect(() => {
+   548→    let mounted = true;
+   549→    (async () => {
+   550→      try {
+   551→        const res = await fetch("/api/knowledge/ingest?action=list", { headers: adminHeaders(adminToken) });
+   552→        const data = await res.json();
+   553→        if (mounted && data.status === "success") setDocs(data.data);
+   554→      } catch {}
+   555→    })();
+   556→    return () => { mounted = false; };
+   557→  }, [adminToken]);
+   558→
+   559→  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+   560→    const file = e.target.files?.[0];
+   561→    if (!file) return;
+   562→    setFilename(file.name);
+   563→    setStatus(`Extracting text from ${file.name}...`);
+   564→
+   565→    // Use pdf.js to extract text client-side (PDFs only)
+   566→    if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+   567→      try {
+   568→        const arrayBuffer = await file.arrayBuffer();
+   569→        // Dynamic import of pdfjs-dist (worker runs in browser)
+   570→        const pdfjs = await import("pdfjs-dist/build/pdf.mjs");
+   571→        const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+   572→        let text = "";
+   573→        for (let i = 1; i <= pdf.numPages; i++) {
+   574→          const page = await pdf.getPage(i);
+   575→          const content = await page.getTextContent();
+   576→          const pageText = content.items.map((item: any) => item.str).join(" ");
+   577→          text += `\n=== PAGE ${i} ===\n${pageText}\n`;
+   578→        }
+   579→        setExtractedText(text);
+   580→        setStatus(`Extracted ${text.length.toLocaleString()} characters from ${pdf.numPages} pages`);
+   581→      } catch (err: unknown) {
+   582→        setStatus(`PDF extraction failed: ${err instanceof Error ? err.message : "unknown error"}. For scanned PDFs, manual text paste is required.`);
+   583→      }
+   584→    } else {
+   585→      // Plain text file
+   586→      const text = await file.text();
+   587→      setExtractedText(text);
+   588→      setStatus(`Loaded ${text.length.toLocaleString()} characters`);
+   589→    }
+   590→  };
+   591→
+   592→  const upload = async () => {
+   593→    if (!extractedText || !filename) {
+   594→      setStatus("Please select a file first");
+   595→      return;
+   596→    }
+   597→    setLoading(true);
+   598→    setStatus("Uploading to knowledge layer...");
+   599→    try {
+   600→      const res = await fetch("/api/knowledge/ingest", {
+   601→        method: "POST",
+   602→        headers: adminHeaders(adminToken, true),
+   603→        body: JSON.stringify({
+   604→          action: "upload",
+   605→          category,
+   606→          filename,
+   607→          content: extractedText,
+   608→          source: "Developer Console upload",
+   609→        }),
+   610→      });
+   611→      const data = await res.json();
+   612→      if (data.status === "success") {
+   613→        setStatus(`Successfully ingested ${data.data.chunkCount} chunks into ${category}/`);
+   614→        setExtractedText("");
+   615→        setFilename("");
+   616→        loadDocs();
+   617→      } else {
+   618→        setStatus(`Error: ${data.error}`);
+   619→      }
+   620→    } catch (err: unknown) {
+   621→      setStatus(`Error: ${err instanceof Error ? err.message : "upload failed"}`);
+   622→    } finally {
+   623→      setLoading(false);
+   624→    }
+   625→  };
+   626→
+   627→  return (
+   628→    <div className="space-y-3">
+   629→      <Card className="p-4">
+   630→        <div className="flex items-center gap-2 mb-3">
+   631→          <Upload className="h-4 w-4 text-primary" />
+   632→          <h3 className="font-bold text-sm">Upload PDF to Knowledge Layer</h3>
+   633→        </div>
+   634→        <p className="text-xs text-muted-foreground mb-3">
+   635→          Upload postal PDFs (manuals, circulars, guides). System extracts text, chunks it, generates embeddings, and adds to the centralized knowledge layer. Knowledge is shared across all modes + DAK AI.
+   636→        </p>
+   637→        <div className="space-y-3">
+   638→          <div>
+   639→            <Label className="text-xs">Category</Label>
+   640→            <select
+   641→              value={category}
+   642→              onChange={(e) => setCategory(e.target.value)}
+   643→              className="w-full mt-1 px-2 py-1.5 rounded-md border border-border bg-background text-sm"
+   644→            >
+   645→              {categories.map((c) => (
+   646→                <option key={c} value={c}>{c}</option>
+   647→              ))}
+   648→            </select>
+   649→          </div>
+   650→          <div>
+   651→            <Label className="text-xs">PDF or Text File</Label>
+   652→            <input
+   653→              type="file"
+   654→              accept=".pdf,.txt,.md"
+   655→              onChange={handleFile}
+   656→              className="w-full mt-1 text-xs file:mr-2 file:px-3 file:py-1.5 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+   657→            />
+   658→            {filename && <p className="text-[10px] text-muted-foreground mt-1">Selected: {filename}</p>}
+   659→          </div>
+   660→          <div>
+   661→            <Label className="text-xs">Extracted Text Preview ({extractedText.length.toLocaleString()} chars)</Label>
+   662→            <textarea
+   663→              value={extractedText.slice(0, 2000) + (extractedText.length > 2000 ? "..." : "")}
+   664→              readOnly
+   665→              className="w-full mt-1 h-24 p-2 text-[10px] font-mono rounded-md border border-border bg-muted/30 resize-none"
+   666→              placeholder="Extracted text will appear here..."
+   667→            />
+   668→          </div>
+   669→          <Button className="w-full" onClick={upload} disabled={loading || !extractedText}>
+   670→            {loading ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Ingesting...</> : <><Upload className="h-4 w-4 mr-1.5" /> Ingest to Knowledge Layer</>}
+   671→          </Button>
+   672→          {status && (
+   673→            <div className="p-2 rounded-md text-xs border bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
+   674→              {status}
+   675→            </div>
+   676→          )}
+   677→        </div>
+   678→      </Card>
+   679→
+   680→      {/* Existing documents */}
+   681→      <Card className="p-4">
+   682→        <div className="flex items-center justify-between mb-3">
+   683→          <div className="flex items-center gap-2">
+   684→            <Database className="h-4 w-4 text-primary" />
+   685→            <h3 className="font-bold text-sm">Knowledge Index ({docs.length} docs)</h3>
+   686→          </div>
+   687→          <Button size="sm" variant="ghost" onClick={loadDocs}>
+   688→            <RefreshCw className="h-3 w-3 mr-1" /> Refresh
+   689→          </Button>
+   690→        </div>
+   691→        {docs.length === 0 ? (
+   692→          <p className="text-xs text-muted-foreground text-center py-4">No documents ingested yet. Upload a PDF above.</p>
+   693→        ) : (
+   694→          <div className="space-y-1.5 max-h-64 overflow-y-auto dak-scroll">
+   695→            {docs.map((doc) => (
+   696→              <div key={doc.id} className="p-2 rounded-md border border-border bg-card text-xs">
+   697→                <div className="flex items-center justify-between gap-2">
+   698→                  <div className="flex-1 min-w-0">
+   699→                    <div className="font-semibold truncate">{doc.filename}</div>
+   700→                    <div className="text-[10px] text-muted-foreground">
+   701→                      {doc.category} · {doc.chunkCount} chunks · {(doc.size / 1024).toFixed(1)} KB
+   702→                    </div>
+   703→                  </div>
+   704→                  <Badge variant="outline" className="text-[9px] py-0 flex-shrink-0">
+   705→                    {new Date(doc.uploadedAt).toLocaleDateString()}
+   706→                  </Badge>
+   707→                </div>
+   708→              </div>
+   709→            ))}
+   710→          </div>
+   711→        )}
+   712→      </Card>
+   713→    </div>
+   714→  );
+   715→}
+   716→
+   717→// ============================================================================
+   718→// PANEL: Vector DB Status
+   719→// ============================================================================
+   720→
+   721→function VectorDBPanel() {
+   722→  const adminToken = useContext(AdminTokenContext);
+   723→  const [stats, setStats] = useState<any>(null);
+   724→  const [loading, setLoading] = useState(true);
+   725→
+   726→  const load = useCallback(async () => {
+   727→    setLoading(true);
+   728→    try {
+   729→      const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
+   730→      const data = await res.json();
+   731→      if (data.status === "success") setStats(data.data);
+   732→    } catch {}
+   733→    setLoading(false);
+   734→  }, [adminToken]);
+   735→
+   736→  // Use async IIFE to avoid setState-in-effect warning
+   737→  useEffect(() => {
+   738→    let mounted = true;
+   739→    (async () => {
+   740→      try {
+   741→        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
+   742→        const data = await res.json();
+   743→        if (mounted && data.status === "success") {
+   744→          setStats(data.data);
+   745→          setLoading(false);
+   746→        }
+   747→      } catch {
+   748→        if (mounted) setLoading(false);
+   749→      }
+   750→    })();
+   751→    return () => { mounted = false; };
+   752→  }, [adminToken]);
+   753→
+   754→  if (loading) return <div className="p-6 text-center text-xs text-muted-foreground">Loading vector DB status...</div>;
+   755→  if (!stats) return <div className="p-6 text-center text-xs text-muted-foreground">Failed to load</div>;
+   756→
+   757→  return (
+   758→    <Card className="p-4">
+   759→      <div className="flex items-center justify-between mb-3">
+   760→        <div className="flex items-center gap-2">
+   761→          <Database className="h-4 w-4 text-primary" />
+   762→          <h3 className="font-bold text-sm">Vector DB Status</h3>
+   763→        </div>
+   764→        <Button size="sm" variant="ghost" onClick={load}>
+   765→          <RefreshCw className="h-3 w-3 mr-1" /> Refresh
+   766→        </Button>
+   767→      </div>
+   768→      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-4">
+   769→        <div className="p-2 rounded-md bg-muted/30 text-center">
+   770→          <div className="text-lg font-bold">{stats.totalDocuments}</div>
+   771→          <div className="text-[9px] uppercase text-muted-foreground">Documents</div>
+   772→        </div>
+   773→        <div className="p-2 rounded-md bg-muted/30 text-center">
+   774→          <div className="text-lg font-bold">{stats.totalChunks}</div>
+   775→          <div className="text-[9px] uppercase text-muted-foreground">Chunks</div>
+   776→        </div>
+   777→        <div className="p-2 rounded-md bg-muted/30 text-center">
+   778→          <div className="text-lg font-bold">{Object.keys(stats.categories).length}</div>
+   779→          <div className="text-[9px] uppercase text-muted-foreground">Categories</div>
+   780→        </div>
+   781→        <div className="p-2 rounded-md bg-muted/30 text-center">
+   782→          <div className="text-lg font-bold">{stats.version}</div>
+   783→          <div className="text-[9px] uppercase text-muted-foreground">Schema Version</div>
+   784→        </div>
+   785→      </div>
+   786→      <div className="space-y-1.5">
+   787→        {Object.entries(stats.categories).map(([cat, info]: any) => (
+   788→          <div key={cat} className="flex items-center justify-between p-2 rounded-md border border-border text-xs">
+   789→            <div>
+   790→              <div className="font-mono font-semibold">{cat}</div>
+   791→              <div className="text-[10px] text-muted-foreground">{info.description}</div>
+   792→            </div>
+   793→            <Badge variant={info.count > 0 ? "default" : "outline"} className="text-[10px] py-0">
+   794→              {info.count} docs
+   795→            </Badge>
+   796→          </div>
+   797→        ))}
+   798→      </div>
+   799→      <div className="text-[10px] text-muted-foreground mt-3">
+   800→        Last updated: {new Date(stats.lastUpdated).toLocaleString()}
+   801→      </div>
+   802→    </Card>
+   803→  );
+   804→}
+   805→
+   806→// ============================================================================
+   807→// PANEL: Provider Health
+   808→// ============================================================================
+   809→
+   810→function ProviderHealthPanel() {
+   811→  const adminToken = useContext(AdminTokenContext);
+   812→  const [providers, setProviders] = useState<{ name: string; status: string; desc: string; latency: string }[]>([]);
+   813→  const [loading, setLoading] = useState(true);
+   814→
+   815→  useEffect(() => {
+   816→    let mounted = true;
+   817→    (async () => {
+   818→      const results: { name: string; status: string; desc: string; latency: string }[] = [];
+   819→
+   820→      // Check every AI provider key configuration (no token cost)
+   821→      try {
+   822→        const start = Date.now();
+   823→        const res = await fetch("/api/ai-status");
+   824→        const data = await res.json().catch(() => null);
+   825→        const latency = `${Date.now() - start}ms`;
+   826→        const list: Array<{ id: string; name: string; tier: string; envName: string; configured: boolean; model: string; signupUrl: string }> =
+   827→          Array.isArray(data?.providers) ? data.providers : [];
+   828→        if (list.length > 0) {
+   829→          for (const p of list) {
+   830→            results.push(
+   831→              p.configured
+   832→                ? { name: `${p.name} key`, status: "active", desc: `${p.tier === "free" ? "FREE tier" : "Paid tier"} · ${p.envName} is set · models ${p.model}`, latency }
+   833→                : { name: `${p.name} key`, status: "external", desc: `Not set · get a${p.tier === "free" ? " FREE" : ""} key at ${p.signupUrl} → Vercel env ${p.envName} → redeploy`, latency }
+   834→            );
+   835→          }
+   836→        } else {
+   837→          results.push({ name: "AI provider keys", status: "error", desc: "Could not read /api/ai-status", latency });
+   838→        }
+   839→      } catch {
+   840→        results.push({ name: "AI provider keys", status: "error", desc: "Could not read /api/ai-status", latency: "timeout" });
+   841→      }
+   842→
+   843→      // Check which AI layer actually answers a live query
+   844→      try {
+   845→        const start = Date.now();
+   846→        const res = await fetch("/api/study-assistant", {
+   847→          method: "POST",
+   848→          headers: { "Content-Type": "application/json" },
+   849→          body: JSON.stringify({ message: "hi", role: "ASPIRANT" }),
+   850→        });
+   851→        const latency = `${Date.now() - start}ms`;
+   852→        const data = await res.json().catch(() => null);
+   853→        const provider = data?.aiProvider;
+   854→        if (provider === "zai") {
+   855→          results.push({ name: "DAK AI live reply", status: "active", desc: "Answered by GLM (Z.ai key) — primary layer working", latency });
+   856→        } else if (provider === "gemini") {
+   857→          results.push({ name: "DAK AI live reply", status: "active", desc: "Answered by Gemini (FREE Google key) — free layer working", latency });
+   858→        } else if (provider === "groq") {
+   859→          results.push({ name: "DAK AI live reply", status: "active", desc: "Answered by Groq (FREE key) — free layer working", latency });
+   860→        } else if (provider === "openrouter") {
+   861→          results.push({ name: "DAK AI live reply", status: "external", desc: "Answered by OpenRouter free models — backup layer", latency });
+   862→        } else if (provider === "none") {
+   863→          results.push({ name: "DAK AI live reply", status: "error", desc: "No AI layer answered — knowledge bank fallback only. Add a FREE key (Gemini/Groq) to activate AI replies.", latency });
+   864→        } else {
+   865→          results.push({ name: "DAK AI live reply", status: res.ok ? "active" : "error", desc: "AI chat endpoint", latency });
+   866→        }
+   867→      } catch {
+   868→        results.push({ name: "DAK AI live reply", status: "error", desc: "AI chat endpoint unreachable", latency: "timeout" });
+   869→      }
+   870→
+   871→      // Check Knowledge Layer
+   872→      try {
+   873→        const start = Date.now();
+   874→        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
+   875→        const latency = `${Date.now() - start}ms`;
+   876→        results.push({ name: "Knowledge Layer (local)", status: res.ok ? "active" : "error", desc: "Vector search", latency });
+   877→      } catch {
+   878→        results.push({ name: "Knowledge Layer (local)", status: "error", desc: "Vector search", latency: "timeout" });
+   879→      }
+   880→
+   881→      // Check Knowledge Query
+   882→      try {
+   883→        const start = Date.now();
+   884→        const res = await fetch("/api/knowledge/query", {
+   885→          method: "POST",
+   886→          headers: { "Content-Type": "application/json" },
+   887→          body: JSON.stringify({ query: "test", maxResults: 1 }),
+   888→        });
+   889→        const latency = `${Date.now() - start}ms`;
+   890→        results.push({ name: "Knowledge Search API", status: res.ok ? "active" : "error", desc: "Semantic search", latency });
+   891→      } catch {
+   892→        results.push({ name: "Knowledge Search API", status: "error", desc: "Semantic search", latency: "timeout" });
+   893→      }
+   894→
+   895→      // Check Advisory API
+   896→      try {
+   897→        const start = Date.now();
+   898→        const res = await fetch("/api/advisory/recommend", {
+   899→          method: "POST",
+   900→          headers: { "Content-Type": "application/json" },
+   901→          body: JSON.stringify({ profile: {}, recommendations: [] }),
+   902→        });
+   903→        const latency = `${Date.now() - start}ms`;
+   904→        results.push({ name: "Advisory API", status: res.ok ? "active" : "error", desc: "Scheme recommendation", latency });
+   905→      } catch {
+   906→        results.push({ name: "Advisory API", status: "error", desc: "Scheme recommendation", latency: "timeout" });
+   907→      }
+   908→
+   909→      // External services
+   910→      results.push({ name: "India Post Website", status: "external", desc: "indiapost.gov.in — external link", latency: "varies" });
+   911→      results.push({ name: "CPGRAMS Portal", status: "external", desc: "pgportal.gov.in — external link", latency: "varies" });
+   912→
+   913→      if (mounted) {
+   914→        setProviders(results);
+   915→        setLoading(false);
+   916→      }
+   917→    })();
+   918→    return () => { mounted = false; };
+   919→  }, [adminToken]);
+   920→
+   921→  return (
+   922→    <Card className="p-4">
+   923→      <div className="flex items-center gap-2 mb-3">
+   924→        <Activity className="h-4 w-4 text-primary" />
+   925→        <h3 className="font-bold text-sm">AI Provider Health</h3>
+   926→      </div>
+   927→      <div className="space-y-2">
+   928→        {loading && <p className="text-xs text-muted-foreground text-center py-4">Checking providers...</p>}
+   929→        {!loading && providers.map((p) => (
+   930→          <div key={p.name} className="p-2 rounded-md border border-border">
+   931→            <div className="flex items-center justify-between gap-2 mb-0.5">
+   932→              <span className="font-semibold text-xs">{p.name}</span>
+   933→              <Badge
+   934→                variant="outline"
+   935→                className={`text-[9px] py-0 ${
+   936→                  p.status === "active"
+   937→                    ? "border-green-400 text-green-600"
+   938→                    : p.status === "external"
+   939→                    ? "border-blue-400 text-blue-600"
+   940→                    : "border-red-400 text-red-600"
+   941→                }`}
+   942→              >
+   943→                {p.status === "active" && <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />}
+   944→                {p.status === "external" && <AlertCircle className="h-2.5 w-2.5 mr-0.5" />}
+   945→                {p.status}
+   946→              </Badge>
+   947→            </div>
+   948→            <div className="text-[10px] text-muted-foreground">{p.desc}</div>
+   949→            <div className="text-[10px] text-muted-foreground mt-0.5">Latency: {p.latency}</div>
+   950→          </div>
+   951→        ))}
+   952→      </div>
+   953→      <div className="mt-3 p-2 rounded-md bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900 text-[10px] text-muted-foreground">
+   954→        <strong>DAK AI Fallback Chain:</strong> GLM (Z.ai) → Gemini (FREE) → Groq (FREE) → OpenRouter (FREE) → Knowledge Bank. Never returns "Provider Error" — always falls back. Get a FREE key at https://aistudio.google.com/apikey and add GEMINI_API_KEY on Vercel to activate the AI layers.
+   955→      </div>
+   956→    </Card>
+   957→  );
+   958→}
+   959→
+   960→// ============================================================================
+   961→// PANEL: API Configuration
+   962→// ============================================================================
+   963→
+   964→function APIConfigPanel() {
+   965→  const endpoints = [
+   966→    { method: "GET", path: "/api/ai-status", desc: "AI provider key status (?ping=true live-tests every configured key)" },
+   967→    { method: "POST", path: "/api/study-assistant", desc: "DAK AI chat (GLM + RAG)" },
+   968→    { method: "POST", path: "/api/advisory/recommend", desc: "Scheme recommendation AI explanation" },
+   969→    { method: "POST", path: "/api/knowledge/ingest", desc: "PDF ingestion + chunking + embeddings" },
+   970→    { method: "POST", path: "/api/knowledge/query", desc: "Knowledge layer semantic search" },
+   971→    { method: "POST", path: "/api/github-push", desc: "Push codebase to GitHub" },
+   972→    { method: "POST", path: "/api/admin/auth", desc: "Admin 2FA login (password + OTP)" },
+   973→    { method: "GET", path: "/api/admin/verify", desc: "Admin token verification" },
+   974→    { method: "GET", path: "/api/official-orders", desc: "Live India Post Orders & Notices feed (30-min cache)" },
+   975→    { method: "GET", path: "/api/pincode", desc: "Post-office lookup by PIN or name (native, 24-h cache)" },
+   976→    { method: "GET", path: "/api/geocode", desc: "Place → coordinates for the post-office map (Nominatim)" },
+   977→  ];
+   978→
+   979→  return (
+   980→    <Card className="p-4">
+   981→      <div className="flex items-center gap-2 mb-3">
+   982→        <SettingsIcon className="h-4 w-4 text-primary" />
+   983→        <h3 className="font-bold text-sm">API Configuration</h3>
+   984→      </div>
+   985→      <div className="space-y-1.5">
+   986→        {endpoints.map((e) => (
+   987→          <div key={e.path} className="p-2 rounded-md border border-border text-xs">
+   988→            <div className="flex items-center gap-2">
+   989→              <Badge
+   990→                variant="outline"
+   991→                className={`text-[9px] py-0 font-mono ${
+   992→                  e.method === "GET"
+   993→                    ? "border-blue-400 text-blue-600"
+   994→                    : "border-green-400 text-green-600"
+   995→                }`}
+   996→              >
+   997→                {e.method}
+   998→              </Badge>
+   999→              <code className="font-mono text-[11px]">{e.path}</code>
+  1000→            </div>
+  1001→            <div className="text-[10px] text-muted-foreground mt-0.5">{e.desc}</div>
+  1002→          </div>
+  1003→        ))}
+  1004→      </div>
+  1005→    </Card>
+  1006→  );
+  1007→}
+  1008→
+  1009→// ============================================================================
+  1010→// PANEL: System Diagnostics
+  1011→// ============================================================================
+  1012→
+  1013→function DiagnosticsPanel() {
+  1014→  const adminToken = useContext(AdminTokenContext);
+  1015→  const [checks, setChecks] = useState<{ name: string; status: string; detail: string }[]>([]);
+  1016→  const [loading, setLoading] = useState(true);
+  1017→
+  1018→  useEffect(() => {
+  1019→    let mounted = true;
+  1020→    (async () => {
+  1021→      const results: { name: string; status: string; detail: string }[] = [];
+  1022→
+  1023→      // Check 1: Server responding
+  1024→      try {
+  1025→        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
+  1026→        results.push({ name: "Server", status: res.ok ? "pass" : "fail", detail: res.ok ? `HTTP ${res.status}` : `HTTP ${res.status}` });
+  1027→      } catch {
+  1028→        results.push({ name: "Server", status: "fail", detail: "Not responding" });
+  1029→      }
+  1030→
+  1031→      // Check 2: Knowledge layer
+  1032→      try {
+  1033→        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
+  1034→        const data = await res.json();
+  1035→        results.push({ name: "Knowledge Layer", status: "pass", detail: `${data.data?.totalDocuments || 0} docs, ${data.data?.totalChunks || 0} chunks` });
+  1036→      } catch {
+  1037→        results.push({ name: "Knowledge Layer", status: "fail", detail: "Not accessible" });
+  1038→      }
+  1039→
+  1040→      // Check 3: DAK AI (study-assistant)
+  1041→      try {
+  1042→        const res = await fetch("/api/study-assistant", {
+  1043→          method: "POST",
+  1044→          headers: { "Content-Type": "application/json" },
+  1045→          body: JSON.stringify({ message: "health check", role: "ASPIRANT" }),
+  1046→        });
+  1047→        results.push({ name: "DAK AI (GLM-4)", status: res.ok ? "pass" : "fail", detail: res.ok ? "Responding" : `HTTP ${res.status}` });
+  1048→      } catch {
+  1049→        results.push({ name: "DAK AI (GLM-4)", status: "fail", detail: "Not responding" });
+  1050→      }
+  1051→
+  1052→      // Check 4: Admin auth
+  1053→      try {
+  1054→        const res = await fetch("/api/admin/verify");
+  1055→        const ok = res.status === 401 || res.ok; // 401 = endpoint alive, token simply absent
+  1056→        results.push({ name: "Admin Auth API", status: ok ? "pass" : "fail", detail: ok ? `Endpoint active (HTTP ${res.status})` : `HTTP ${res.status}` });
+  1057→      } catch {
+  1058→        results.push({ name: "Admin Auth API", status: "fail", detail: "Not accessible" });
+  1059→      }
+  1060→
+  1061→      // Check 5: Knowledge Query
+  1062→      try {
+  1063→        const res = await fetch("/api/knowledge/query", {
+  1064→          method: "POST",
+  1065→          headers: { "Content-Type": "application/json" },
+  1066→          body: JSON.stringify({ query: "test", maxResults: 1 }),
+  1067→        });
+  1068→        results.push({ name: "Knowledge Search", status: res.ok ? "pass" : "fail", detail: res.ok ? "Search active" : `HTTP ${res.status}` });
+  1069→      } catch {
+  1070→        results.push({ name: "Knowledge Search", status: "fail", detail: "Not accessible" });
+  1071→      }
+  1072→
+  1073→      // Check 6: Advisory API
+  1074→      try {
+  1075→        const res = await fetch("/api/advisory/recommend", {
+  1076→          method: "POST",
+  1077→          headers: { "Content-Type": "application/json" },
+  1078→          body: JSON.stringify({ profile: {}, recommendations: [] }),
+  1079→        });
+  1080→        results.push({ name: "Advisory API", status: res.ok ? "pass" : "fail", detail: res.ok ? "Endpoint active" : `HTTP ${res.status}` });
+  1081→      } catch {
+  1082→        results.push({ name: "Advisory API", status: "fail", detail: "Not accessible" });
+  1083→      }
+  1084→
+  1085→      // Check 7: PWA manifest (real fetch)
+  1086→      try {
+  1087→        const res = await fetch("/manifest.json");
+  1088→        results.push({ name: "PWA Manifest", status: res.ok ? "pass" : "fail", detail: res.ok ? "manifest.json served" : `HTTP ${res.status}` });
+  1089→      } catch {
+  1090→        results.push({ name: "PWA Manifest", status: "fail", detail: "Not served" });
+  1091→      }
+  1092→
+  1093→      if (mounted) {
+  1094→        setChecks(results);
+  1095→        setLoading(false);
+  1096→      }
+  1097→    })();
+  1098→    return () => { mounted = false; };
+  1099→  }, [adminToken]);
+  1100→
+  1101→  return (
+  1102→    <Card className="p-4">
+  1103→      <div className="flex items-center gap-2 mb-3">
+  1104→        <Wrench className="h-4 w-4 text-primary" />
+  1105→        <h3 className="font-bold text-sm">System Diagnostics</h3>
+  1106→      </div>
+  1107→      <div className="space-y-1.5">
+  1108→        {loading && <p className="text-xs text-muted-foreground text-center py-4">Running diagnostics...</p>}
+  1109→        {!loading && checks.map((c) => (
+  1110→          <div key={c.name} className="flex items-center justify-between p-2 rounded-md border border-border">
+  1111→            <div>
+  1112→              <div className="font-semibold text-xs">{c.name}</div>
+  1113→              <div className="text-[10px] text-muted-foreground">{c.detail}</div>
+  1114→            </div>
+  1115→            <Badge variant="outline" className={`text-[9px] py-0 ${c.status === "pass" ? "border-green-400 text-green-600" : "border-red-400 text-red-600"}`}>
+  1116→              {c.status === "pass" ? <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> : <AlertCircle className="h-2.5 w-2.5 mr-0.5" />} {c.status}
+  1117→            </Badge>
+  1118→          </div>
+  1119→        ))}
+  1120→      </div>
+  1121→    </Card>
+  1122→  );
+  1123→}
+  1124→
+  1125→// ============================================================================
+  1126→// PANEL: Feature Builder (AI-assisted)
+  1127→// ============================================================================
+  1128→
+  1129→function FeatureBuilderPanel() {
+  1130→  const [prompt, setPrompt] = useState("");
+  1131→  const [response, setResponse] = useState("");
+  1132→  const [loading, setLoading] = useState(false);
+  1133→
+  1134→  const generate = async () => {
+  1135→    if (!prompt.trim()) return;
+  1136→    setLoading(true);
+  1137→    setResponse("");
+  1138→    try {
+  1139→      const res = await fetch("/api/study-assistant", {
+  1140→        method: "POST",
+  1141→        headers: { "Content-Type": "application/json" },
+  1142→        body: JSON.stringify({
+  1143→          message: `You are a feature builder AI. Generate a feature specification for the following request: ${prompt}. Respond with: 1) Feature name, 2) User stories, 3) Data model, 4) API endpoints needed, 5) UI components needed, 6) Integration points. Keep it concise.`,
+  1144→          role: "ADMINISTRATOR",
+  1145→        }),
+  1146→      });
+  1147→      const data = await res.json();
+  1148→      setResponse(data.reply || "No response");
+  1149→    } catch (err: unknown) {
+  1150→      setResponse(`Error: ${err instanceof Error ? err.message : "generation failed"}`);
+  1151→    } finally {
+  1152→      setLoading(false);
+  1153→    }
+  1154→  };
+  1155→
+  1156→  return (
+  1157→    <Card className="p-4">
+  1158→      <div className="flex items-center gap-2 mb-3">
+  1159→        <Sparkles className="h-4 w-4 text-primary" />
+  1160→        <h3 className="font-bold text-sm">Feature Builder (AI-Assisted)</h3>
+  1161→      </div>
+  1162→      <p className="text-xs text-muted-foreground mb-3">
+  1163→        Describe a feature you want to add to DAK 360. AI will generate a specification you can hand to a developer.
+  1164→      </p>
+  1165→      <div className="space-y-3">
+  1166→        <textarea
+  1167→          placeholder="e.g. Add a feature to track daily postal transactions with revenue analytics..."
+  1168→          value={prompt}
+  1169→          onChange={(e) => setPrompt(e.target.value)}
+  1170→          className="w-full h-24 p-2 text-xs rounded-md border border-border bg-background resize-none"
+  1171→        />
+  1172→        <Button className="w-full" onClick={generate} disabled={loading || !prompt.trim()}>
+  1173→          {loading ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Generating spec...</> : <><Sparkles className="h-4 w-4 mr-1.5" /> Generate Feature Spec</>}
+  1174→        </Button>
+  1175→        {response && (
+  1176→          <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
+  1177→            <pre className="text-xs whitespace-pre-wrap font-sans">{response}</pre>
+  1178→          </div>
+  1179→        )}
+  1180→      </div>
+  1181→    </Card>
+  1182→  );
+  1183→}
+  1184→
+  1185→// ============================================================================
+  1186→// PANEL: AI Discussion Console
+  1187→// ============================================================================
+  1188→
+  1189→function AIDiscussionPanel() {
+  1190→  const [messages, setMessages] = useState<Array<{ role: "user" | "ai"; content: string }>>([]);
+  1191→  const [input, setInput] = useState("");
+  1192→  const [loading, setLoading] = useState(false);
+  1193→
+  1194→  const send = async () => {
+  1195→    if (!input.trim()) return;
+  1196→    const userMsg = input;
+  1197→    setMessages([...messages, { role: "user", content: userMsg }]);
+  1198→    setInput("");
+  1199→    setLoading(true);
+  1200→    try {
+  1201→      const res = await fetch("/api/study-assistant", {
+  1202→        method: "POST",
+  1203→        headers: { "Content-Type": "application/json" },
+  1204→        body: JSON.stringify({
+  1205→          message: `Developer console discussion: ${userMsg}`,
+  1206→          role: "ADMINISTRATOR",
+  1207→        }),
+  1208→      });
+  1209→      const data = await res.json();
+  1210→      setMessages([...messages, { role: "user", content: userMsg }, { role: "ai", content: data.reply || "No response" }]);
+  1211→    } catch {
+  1212→      setMessages([...messages, { role: "user", content: userMsg }, { role: "ai", content: "Error: Could not reach DAK AI" }]);
+  1213→    } finally {
+  1214→      setLoading(false);
+  1215→    }
+  1216→  };
+  1217→
+  1218→  return (
+  1219→    <Card className="p-4">
+  1220→      <div className="flex items-center gap-2 mb-3">
+  1221→        <Bot className="h-4 w-4 text-primary" />
+  1222→        <h3 className="font-bold text-sm">AI Discussion Console</h3>
+  1223→      </div>
+  1224→      <p className="text-xs text-muted-foreground mb-3">
+  1225→        Direct chat with DAK AI from the developer console. Use for architecture discussions, code reviews, debugging.
+  1226→      </p>
+  1227→      <div className="space-y-2 mb-3 max-h-64 overflow-y-auto dak-scroll">
+  1228→        {messages.length === 0 ? (
+  1229→          <p className="text-xs text-muted-foreground text-center py-4">Start a discussion with DAK AI...</p>
+  1230→        ) : (
+  1231→          messages.map((m, i) => (
+  1232→            <div key={i} className={`p-2 rounded-md text-xs ${m.role === "user" ? "bg-primary/10 ml-4" : "bg-muted/30 mr-4"}`}>
+  1233→              <div className="font-semibold text-[10px] mb-0.5">{m.role === "user" ? "You" : "DAK AI"}</div>
+  1234→              <div className="whitespace-pre-wrap">{m.content}</div>
+  1235→            </div>
+  1236→          ))
+  1237→        )}
+  1238→        {loading && (
+  1239→          <div className="p-2 text-xs text-muted-foreground flex items-center gap-2">
+  1240→            <Loader2 className="h-3 w-3 animate-spin" /> DAK AI is thinking...
+  1241→          </div>
+  1242→        )}
+  1243→      </div>
+  1244→      <div className="flex gap-2">
+  1245→        <Input
+  1246→          placeholder="Ask DAK AI anything..."
+  1247→          value={input}
+  1248→          onChange={(e) => setInput(e.target.value)}
+  1249→          onKeyDown={(e) => e.key === "Enter" && send()}
+  1250→          className="flex-1"
+  1251→        />
+  1252→        <Button onClick={send} disabled={loading || !input.trim()}>Send</Button>
+  1253→      </div>
+  1254→    </Card>
+  1255→  );
+  1256→}
+  1257→
+  1258→// ============================================================================
+  1259→// PANEL: Knowledge Reindexing
+  1260→// ============================================================================
+  1261→
+  1262→function ReindexPanel() {
+  1263→  const adminToken = useContext(AdminTokenContext);
+  1264→  const [status, setStatus] = useState("");
+  1265→  const [loading, setLoading] = useState(false);
+  1266→
+  1267→  const reindex = async () => {
+  1268→    setLoading(true);
+  1269→    setStatus("Reindexing knowledge layer...");
+  1270→    try {
+  1271→      const res = await fetch("/api/knowledge/ingest", {
+  1272→        method: "POST",
+  1273→        headers: adminHeaders(adminToken, true),
+  1274→        body: JSON.stringify({ action: "reindex" }),
+  1275→      });
+  1276→      const data = await res.json();
+  1277→      if (data.status === "success") {
+  1278→        setStatus(`Reindex complete. ${data.data.totalDocuments} docs, ${data.data.totalChunks} chunks.`);
+  1279→      } else {
+  1280→        setStatus(`Error: ${data.error}`);
+  1281→      }
+  1282→    } catch (err: unknown) {
+  1283→      setStatus(`Error: ${err instanceof Error ? err.message : "reindex failed"}`);
+  1284→    } finally {
+  1285→      setLoading(false);
+  1286→    }
+  1287→  };
+  1288→
+  1289→  return (
+  1290→    <Card className="p-4">
+  1291→      <div className="flex items-center gap-2 mb-3">
+  1292→        <Database className="h-4 w-4 text-primary" />
+  1293→        <h3 className="font-bold text-sm">Knowledge Reindexing</h3>
+  1294→      </div>
+  1295→      <p className="text-xs text-muted-foreground mb-3">
+  1296→        Rebuild the knowledge index from the filesystem. Useful after manually adding files to knowledge/ folders.
+  1297→      </p>
+  1298→      <Button className="w-full" onClick={reindex} disabled={loading}>
+  1299→        {loading ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Reindexing...</> : <><RefreshCw className="h-4 w-4 mr-1.5" /> Reindex Knowledge Layer</>}
+  1300→      </Button>
+  1301→      {status && (
+  1302→        <div className="mt-3 p-2 rounded-md text-xs border bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
+  1303→          {status}
+  1304→        </div>
+  1305→      )}
+  1306→    </Card>
+  1307→  );
+  1308→}
+  1309→
