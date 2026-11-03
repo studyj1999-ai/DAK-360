@@ -1,0 +1,940 @@
+     1→/* ═══════════════════════════════════════════════════════════════════
+     2→ * DAK 360 — Study material (Academy)
+     3→ * Tracks: MTS · Postman/Mail Guard · PA/SA & GDS
+     4→ * All rates quoted are the verified current rates (Nov 2026) matching
+     5→ * the rest of the app — see src/data/rates.ts, posb.ts, ippb.ts, pli.ts
+     6→ * ═══════════════════════════════════════════════════════════════════ */
+     7→
+     8→export type Block =
+     9→  | { type: 'p'; text: string }
+    10→  | { type: 'h'; text: string }
+    11→  | { type: 'list'; items: string[] }
+    12→  | { type: 'table'; caption?: string; head: string[]; rows: string[][] }
+    13→  | { type: 'note'; tone: 'info' | 'warn' | 'exam' | 'trick'; text: string }
+    14→  | { type: 'qa'; q: string; a: string }
+    15→
+    16→export interface Chapter {
+    17→  id: string
+    18→  subjectId: string
+    19→  title: string
+    20→  minutes: number
+    21→  summary: string
+    22→  blocks: Block[]
+    23→}
+    24→
+    25→export interface Subject {
+    26→  id: string
+    27→  name: string
+    28→  icon: string
+    29→  blurb: string
+    30→}
+    31→
+    32→export interface Track {
+    33→  id: string
+    34→  name: string
+    35→  full: string
+    36→  pattern: string
+    37→  eligibility: string
+    38→  accent: string
+    39→}
+    40→
+    41→export const TRACKS: Track[] = [
+    42→  {
+    43→    id: 'mts',
+    44→    name: 'MTS',
+    45→    full: 'Multi-Tasking Staff',
+    46→    pattern: 'Paper I (100 marks): GK·25, Maths·25, Reasoning·25, English·25 — 90 minutes. Paper II (descriptive) is qualifying.',
+    47→    eligibility: 'Matriculation (10th pass); 18–30 years (relaxations apply)',
+    48→    accent: 'from-[#C8102E] to-[#E4572E]',
+    49→  },
+    50→  {
+    51→    id: 'postman',
+    52→    name: 'Postman / MG',
+    53→    full: 'Postman & Mail Guard',
+    54→    pattern: 'Paper I (100 marks): Post & Mail related GK·25, Maths·25, Reasoning·25, English·25 — 90 minutes. Paper II (descriptive / local language) qualifying.',
+    55→    eligibility: '10th pass (12th for some circles); 18–32 years (relaxations apply)',
+    56→    accent: 'from-[#7C3AED] to-[#A855F7]',
+    57→  },
+    58→  {
+    59→    id: 'pa-gds',
+    60→    name: 'PA / SA / GDS',
+    61→    full: 'Postal Assistant, Sorting Assistant & Gramin Dak Sevak',
+    62→    pattern: 'PA/SA: Paper I aptitude (100 marks) + Paper II computer/typing test. GDS: 10th-marks merit list + local language — the Engaged selection is merit-based on class-X.',
+    63→    eligibility: '10+2 for PA/SA (with computer knowledge); 10th with local language for GDS',
+    64→    accent: 'from-[#0D9488] to-[#2DD4BF]',
+    65→  },
+    66→]
+    67→
+    68→export const SUBJECTS: Subject[] = [
+    69→  { id: 'products', name: 'Products & Services', icon: 'package', blurb: 'The complete postal shelf — mail, parcels, financial and citizen services with current rates' },
+    70→  { id: 'banking', name: 'Banking & Insurance', icon: 'landmark', blurb: 'POSB schemes, IPPB, PLI/RPLI — rates, rules and claims' },
+    71→  { id: 'organisation', name: 'Organisation & Law', icon: 'building', blurb: 'DoP structure, the 2023 Act, Regulations 2024, PIN and addressing' },
+    72→  { id: 'operations', name: 'Operations & Customer Care', icon: 'clipboard', blurb: 'Counter work, mail flow, sorting, delivery and grievance redressal' },
+    73→]
+    74→
+    75→/* ═════════════════ CHAPTERS ═════════════════ */
+    76→
+    77→export const CHAPTERS: Chapter[] = [
+    78→  /* ── 1. Products & Services ── */
+    79→  {
+    80→    id: 'ch-mail-products',
+    81→    subjectId: 'products',
+    82→    title: 'Mail Products — Letters, Cards & Book Post',
+    83→    minutes: 14,
+    84→    summary: 'First-class mail, postcards, letter cards, book post, periodicals and newspapers — the complete domestic rate card with the current tariff.',
+    85→    blocks: [
+    86→      { type: 'h', text: 'The mail family' },
+    87→      {
+    88→        type: 'p',
+    89→        text: 'India Post’s domestic mail products divide into first-class (letters, letter cards, postcards) which get priority transmission, and second-class printed matter (book post, periodical post, registered newspapers, literature for the blind). Tariffs flow from Schedule I of the Post Office Regulations, 2024.',
+    90→      },
+    91→      {
+    92→        type: 'table',
+    93→        caption: 'Current domestic tariff (Schedule I, Post Office Regulations 2024 — as on Nov 2026)',
+    94→        head: ['Product', 'Slab', 'Rate'],
+    95→        rows: [
+    96→          ['Letter', 'Up to 20 g', '₹5'],
+    97→          ['Letter', 'Every 20 g / part after', '₹5'],
+    98→          ['Letter Card (ILC)', 'Flat', '₹2.50'],
+    99→          ['Postcard', 'Single', '₹0.50'],
+   100→          ['Postcard', 'Reply (double)', '₹1'],
+   101→          ['Postcard', 'Printed / picture', '₹6'],
+   102→          ['Book Post', 'First 50 g', '₹4'],
+   103→          ['Book Post', 'Each additional 50 g / part', '₹3'],
+   104→          ['Periodical (₹1–20 value)', 'First 100 g · addl 100 g', '₹2 · ₹3'],
+   105→          ['Periodical (₹21–50)', 'First 100 g · addl 100 g', '₹4 · ₹5'],
+   106→          ['Periodical (₹51+)', 'First 100 g · addl 100 g', '₹8 · ₹9'],
+   107→          ['Registered newspaper', 'Single copy ≤50 g · addl 100 g', '₹0.25 · ₹0.20'],
+   108→          ['Literature for the blind', 'Any', 'Free'],
+   109→          ['Gyan Post', '≤300 g · 301–500 g', '₹20 · ₹25 (+GST)'],
+   110→        ],
+   111→      },
+   112→      { type: 'h', text: 'Letters — the rules that get tested' },
+   113→      {
+   114→        type: 'list',
+   115→        items: [
+   116→          'A domestic letter may weigh up to 500 g. Above that, book as a parcel product.',
+   117→          'Letters must be in closed covers — an open card is a postcard.',
+   118→          'First-class mail gets priority transmission (bags and sorting) over second-class printed matter.',
+   119→          '₹5 per 20 g means a 21 g letter costs ₹10 (two slabs).',
+   120→        ],
+   121→      },
+   122→      {
+   123→        type: 'note',
+   124→        tone: 'trick',
+   125→        text: 'MEMORY TRICK — “50p card, 2½ card-fold, 5-rupee twenty”: Postcard ₹0.50 · ILC ₹2.50 · Letter ₹5 per 20 g. Book post “4 + 3” (₹4 first 50 g, ₹3 each next 50 g).',
+   126→      },
+   127→      { type: 'h', text: 'Postcards' },
+   128→      {
+   129→        type: 'p',
+   130→        text: 'The postcard (14 × 9 cm) is the cheapest postal article at ₹0.50 — an open card with message and address on the same side. A reply postcard (₹1) carries a prepaid reply half. Printed/picture postcards cost ₹6. Competition postcards with entry coupons are sold for quiz/contest use.',
+   131→      },
+   132→      { type: 'h', text: 'Book Post, Periodicals & Newspapers' },
+   133→      {
+   134→        type: 'list',
+   135→        items: [
+   136→          'Book Post carries printed books, sheet music, maps — covers must allow inspection, and no personal message may be enclosed.',
+   137→          'Periodical Post is for periodicals registered with the RNI or a State authority; the rate depends on the publication’s cover value (₹1–20, ₹21–50, ₹51+).',
+   138→          'Registered newspapers: single copy ₹0.25 up to 50 g; multi-copy packets are delivered to a recognised agent at the post office, not at residences.',
+   139→          'Literature for the blind is exempt from postage — up to 7 kg internationally.',
+   140→        ],
+   141→      },
+   142→      {
+   143→        type: 'note',
+   144→        tone: 'exam',
+   145→        text: 'PYQ PATTERN — Examiners love: (1) postcard rate ₹0.50; (2) ILC ₹2.50; (3) letter slab ₹5/20 g; (4) which product is postage-free (blind literature); (5) newspapers delivered to the agent, not residence.',
+   146→      },
+   147→      { type: 'qa', q: 'A letter weighing 45 g is booked at the counter. What is the postage?', a: '₹15 — the first 20 g costs ₹5, and 45 g spans three 20 g-slabs (up to 20, 21–40, 41–45): 3 × ₹5.' },
+   148→      { type: 'qa', q: 'Which domestic product is transmitted free of postage?', a: 'Literature for the blind.' },
+   149→      { type: 'qa', q: 'What is the maximum weight of a domestic letter?', a: '500 g.' },
+   150→    ],
+   151→  },
+   152→  {
+   153→    id: 'ch-speed-post',
+   154→    subjectId: 'products',
+   155→    title: 'Speed Post — Documents & Parcels (2025–26 Tariff Revisions)',
+   156→    minutes: 16,
+   157→    summary: 'The express flagship: revised document tariff from 1 Oct 2025 and the brand-new zonal parcel tariff from 1 Aug 2026 — with VAS, discounts and features.',
+   158→    blocks: [
+   159→      { type: 'h', text: 'Why two revisions in one year?' },
+   160→      {
+   161→        type: 'p',
+   162→        text: 'Speed Post started on 1 August 1986 and its document tariff had not changed since October 2012. Two big changes have landed recently: (1) the document tariff was revised from 1 October 2025 (Gazette No. 4256 dated 25.09.2025) with new trust features; (2) from 1 August 2026, all parcel products — including Speed Post Parcel — moved to a uniform zonal tariff (S.O. 4241(E) dated 31.07.2026).',
+   163→      },
+   164→      {
+   165→        type: 'table',
+   166→        caption: 'Speed Post DOCUMENT tariff — effective 1 October 2025 (GST extra)',
+   167→        head: ['Weight', 'Local', '≤200 km', '201–500 km', '501–1000 km', '1001–2000 km', '>2000 km'],
+   168→        rows: [
+   169→          ['Up to 50 g', '₹19', '₹47', '₹47', '₹47', '₹47', '₹47'],
+   170→          ['51–250 g', '₹24', '₹59', '₹63', '₹68', '₹72', '₹77'],
+   171→          ['251–500 g', '₹28', '₹70', '₹75', '₹82', '₹86', '₹93'],
+   172→        ],
+   173→      },
+   174→      {
+   175→        type: 'list',
+   176→        items: [
+   177→          'Documents above 500 g are booked as Speed Post Parcel.',
+   178→          'New value-added services: Registration (addressee-specific delivery) ₹5 + GST, and OTP-based secure delivery ₹5 + GST.',
+   179→          'Discounts: 10% for students, 5% for new bulk customers.',
+   180→          'New features announced with the revision: online payment, SMS delivery notifications, online booking, real-time updates, registration facility.',
+   181→        ],
+   182→      },
+   183→      { type: 'h', text: 'Speed Post Parcel — zonal tariff (1 Aug 2026)' },
+   184→      {
+   185→        type: 'p',
+   186→        text: 'Parcel pricing now has just four columns: Local, Within State, Zone/Metro, and Other States. Zones: North (J&K, HP, Punjab, Uttarakhand, Haryana, Delhi, UP), South (AP, Karnataka, Kerala, TN, Telangana), East (Bihar, WB, Assam, NE, Jharkhand, Chhattisgarh, Odisha), West (Rajasthan, MP, Gujarat, Maharashtra). Metro cities: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad — with Zone taking priority if tariffs ever differ.',
+   187→      },
+   188→      {
+   189→        type: 'table',
+   190→        caption: 'Speed Post Parcel — Retail (GST extra)',
+   191→        head: ['Weight', 'Local', 'Within State', 'Zone / Metro', 'Other States'],
+   192→        rows: [
+   193→          ['Up to 500 g', '₹28', '₹76', '₹82', '₹90'],
+   194→          ['501–1000 g', '₹48', '₹101', '₹137', '₹143'],
+   195→          ['1001–1500 g', '₹60', '₹130', '₹182', '₹228'],
+   196→          ['1501–2000 g', '₹87', '₹178', '₹254', '₹319'],
+   197→          ['2001–3000 g', '₹116', '₹243', '₹355', '₹450'],
+   198→          ['3001–4000 g', '₹145', '₹298', '₹441', '₹560'],
+   199→          ['4001–5000 g', '₹174', '₹361', '₹539', '₹686'],
+   200→          ['Each additional kg', '₹35', '₹60', '₹95', '₹120'],
+   201→        ],
+   202→      },
+   203→      {
+   204→        type: 'table',
+   205→        caption: 'Speed Post Parcel — Contractual (GST extra)',
+   206→        head: ['Weight', 'Local', 'Within State', 'Zone / Metro', 'Other States'],
+   207→        rows: [
+   208→          ['Up to 500 g', '₹28', '₹36', '₹40', '₹47'],
+   209→          ['1001–1500 g', '₹36', '₹64', '₹110', '₹150'],
+   210→          ['2001–3000 g', '₹57', '₹111', '₹190', '₹250'],
+   211→          ['4001–5000 g', '₹81', '₹156', '₹275', '₹350'],
+   212→          ['Each additional kg', '₹15', '₹25', '₹60', '₹65'],
+   213→        ],
+   214→      },
+   215→      { type: 'h', text: '24/48 Speed Post — the premium tier' },
+   216→      {
+   217→        type: 'list',
+   218→        items: [
+   219→          'Next-day delivery on a dedicated high-speed network (24) or within 48 hours (48)',
+   220→          'Money-back guarantee for delayed deliveries',
+   221→          'OTP-based secure delivery; delivery 7 days a week including Sundays',
+   222→          'Priority handling and priority air transmission',
+   223→        ],
+   224→      },
+   225→      {
+   226→        type: 'note',
+   227→        tone: 'exam',
+   228→        text: 'PYQ PATTERN — (1) Speed Post launch year: 1986; (2) document tariff revised from 01.10.2025, earlier revision October 2012; (3) up to 50 g document: ₹19 local / ₹47 anywhere; (4) OTP delivery fee ₹5 + GST; (5) student discount 10%; (6) parcel zones — North/South/East/West with Zone priority over Metro.',
+   229→      },
+   230→      {
+   231→        type: 'note',
+   232→        tone: 'trick',
+   233→        text: 'MEMORY TRICK — “19–47 anywhere”: a 50 g Speed Post document costs ₹19 in your own city and ₹47 to any corner of India. Parcel zones spell NEWS: North·East·West·South.',
+   234→      },
+   235→      { type: 'qa', q: 'When was the Speed Post document tariff last revised before 2025?', a: 'October 2012 — the 2025 revision (effective 1 October 2025) was the first in 13 years.' },
+   236→      { type: 'qa', q: 'A 300 g Speed Post document is sent Delhi → Chennai (>2000 km). Postage?', a: '₹86 + GST (251–500 g slab, above 2000 km column).' },
+   237→      { type: 'qa', q: 'Which service delivers on Sundays with a money-back guarantee?', a: '24/48 Speed Post — premium tier with OTP secure delivery.' },
+   238→    ],
+   239→  },
+   240→  {
+   241→    id: 'ch-parcels',
+   242→    subjectId: 'products',
+   243→    title: 'India Post Parcel & the 2026 Zonal Tariff',
+   244→    minutes: 15,
+   245→    summary: 'The complete parcel story: retail vs contractual, Last Mile for e-commerce, zones, discounts and the rules that replaced Express/Business Parcel.',
+   246→    blocks: [
+   247→      { type: 'h', text: 'One tariff to unify them all — 1 August 2026' },
+   248→      {
+   249→        type: 'p',
+   250→        text: 'A Department of Posts committee found the old parcel menu confusing: India Post Parcel Retail was flat nationwide, contractual pricing was state-based, and Speed Post Parcel was distance-based. From 1 August 2026 (S.O. 4241(E) dated 31.07.2026), everything is zonal. The old Express Parcel and Business Parcel brands are gone — just two categories now: India Post Parcel and Speed Post Parcel, each in Retail and Contractual variants, plus the new contractual-only “Last Mile” product.',
+   251→      },
+   252→      {
+   253→        type: 'table',
+   254→        caption: 'India Post Parcel — Retail (GST extra)',
+   255→        head: ['Weight', 'Local', 'Within State', 'Zone / Metro', 'Other States'],
+   256→        rows: [
+   257→          ['Up to 500 g', '₹28', '₹65', '₹70', '₹72'],
+   258→          ['501–1000 g', '₹48', '₹91', '₹106', '₹114'],
+   259→          ['1001–1500 g', '₹60', '₹117', '₹142', '₹171'],
+   260→          ['1501–2000 g', '₹87', '₹160', '₹198', '₹239'],
+   261→          ['2001–3000 g', '₹116', '₹219', '₹277', '₹337'],
+   262→          ['3001–4000 g', '₹145', '₹268', '₹344', '₹420'],
+   263→          ['4001–5000 g', '₹174', '₹324', '₹420', '₹515'],
+   264→          ['Each additional kg', '₹30', '₹50', '₹70', '₹90'],
+   265→        ],
+   266→      },
+   267→      {
+   268→        type: 'list',
+   269→        items: [
+   270→          'Retail registration fee ₹17 is mandatory; insurance ₹10 up to ₹200 (then ₹6 per ₹100); POD ₹10; COD ₹10 (1.6%, min ₹10); AD ₹3; redirection ₹10; RTS ₹5; door pickup ₹10.',
+   271→          'Contractual customers: registration included under SLA, e-POD ₹5, pickup free, COD remitted via eMO.',
+   272→          'Discount slabs on monthly revenue: 5–7% (₹50k–5L) up to 15–17% (above ₹5 crore) — credit vs advance-deposit facility.',
+   273→        ],
+   274→      },
+   275→      { type: 'h', text: 'India Post Parcel Last Mile' },
+   276→      {
+   277→        type: 'p',
+   278→        text: 'For e-commerce shippers who only need delivery — parcels inducted at the delivery post office or an identified parcel hub, for delivery within that office’s local jurisdiction. Maximum 5 kg, priced on volumetric or gross weight (whichever is higher): up to 2 kg ₹15 (inducted at delivery office) / ₹20 (at a hub); 2–5 kg ₹22 / ₹35.',
+   279→      },
+   280→      { type: 'h', text: 'Special rules from the tariff circular' },
+   281→      {
+   282→        type: 'list',
+   283→        items: [
+   284→          'APS (Army Postal Service) shipments are always “Other States”, moving via 1 CBPO / 2 CBPO.',
+   285→          'NCR municipal areas — all Delhi districts, Faridabad, Ghaziabad, Gurgaon, Gautam Budh Nagar — count as Local.',
+   286→          'Chennai, Bengaluru and Hyderabad are metros inside their own zones; Delhi, Mumbai, Kolkata sit in three different zones. Zone beats Metro when they differ (currently identical).',
+   287→          'UT mapping: North (J&K, Ladakh, Chandigarh, Delhi), West (DNH & Daman), East (A&N), South (Lakshadweep, Puducherry).',
+   288→        ],
+   289→      },
+   290→      {
+   291→        type: 'note',
+   292→        tone: 'exam',
+   293→        text: 'PYQ PATTERN — (1) effective date 01.08.2026; (2) S.O. 4241(E); (3) four tariff columns Local/Within State/Zone-Metro/Other States; (4) Last Mile ≤2 kg ₹15/₹20; (5) which brands were subsumed (Express Parcel, Business Parcel); (6) NCR = Local.',
+   294→      },
+   295→      { type: 'qa', q: 'Name the only two end-to-end parcel categories after 1 Aug 2026.', a: 'India Post Parcel and Speed Post Parcel — each with Retail and Contractual variants (plus the contractual Last Mile service).' },
+   296→      { type: 'qa', q: 'A 4.5 kg retail parcel goes from Mumbai to Nagpur (within Maharashtra). Rate?', a: '₹324 + GST — the 4001–5000 g slab, Within State column (both cities are in the West zone state of Maharashtra).' },
+   297→      { type: 'qa', q: 'Who can use India Post Parcel Last Mile?', a: 'Only bulk/corporate customers with an agreement, up to 5 kg, for local-jurisdiction delivery — ₹15/₹20 up to 2 kg and ₹22/₹35 for 2–5 kg (DO vs hub induction).' },
+   298→    ],
+   299→  },
+   300→  {
+   301→    id: 'ch-registered-vas',
+   302→    subjectId: 'products',
+   303→    title: 'Registered Post, Insurance, VPP & Value-Added Services',
+   304→    minutes: 12,
+   305→    summary: 'Accountable mail: registration, insurance, AD, COD/VPP, POD and redirection — current fees for every product family.',
+   306→    blocks: [
+   307→      { type: 'h', text: 'What registration buys' },
+   308→      {
+   309→        type: 'p',
+   310→        text: 'Registration converts ordinary mail into accountable mail: the article gets a unique identity, travels only through accountable channels, and is delivered against signature to the addressee or an authorised person. The sender receives a counter receipt — legal proof of posting.',
+   311→      },
+   312→      {
+   313→        type: 'table',
+   314→        caption: 'Current VAS fee schedule (official calculator, Nov 2026)',
+   315→        head: ['Service', 'Letters / cards', 'Speed Post', 'India Post Parcel (Retail)', 'Contractual'],
+   316→        rows: [
+   317→          ['Registration', '₹5', 'Included · addressee-specific VAS ₹5+GST', '₹17 (mandatory)', 'Included (SLA)'],
+   318→          ['Insurance', '₹10 ≤₹200 · ₹6/₹100 after', 'same', 'same', 'at declared value'],
+   319→          ['POD', '₹10', '₹10', '₹10', '₹5 (e-POD)'],
+   320→          ['COD', '₹10 (1.6%, min ₹10)', '₹10 (1.6%, min ₹10)', '₹10 (1.6%, min ₹10)', '₹10 (via eMO)'],
+   321→          ['Acknowledgement (AD)', '₹3', '₹3', '₹3', '—'],
+   322→          ['Redirection / RTS', '₹10 / —', '₹10 / —', '₹10 / ₹5', '₹10 / ₹5'],
+   323→          ['Pickup', '—', '₹10 (bulk free)', '₹10', 'Free'],
+   324→        ],
+   325→      },
+   326→      { type: 'h', text: 'Insurance' },
+   327→      {
+   328→        type: 'list',
+   329→        items: [
+   330→          'Domestic: ₹10 covers declared value up to ₹200; ₹6 more for every additional ₹100 of value.',
+   331→          'Insurance is available for letters, parcels and Speed Post; the declared value must be supported if claimed.',
+   332→          'International letter insurance from ₹25; tracked packet up to ₹50,000 at ₹35; parcels from ₹50.',
+   333→        ],
+   334→      },
+   335→      { type: 'h', text: 'VPP (Value Payable Post) & COD' },
+   336→      {
+   337→        type: 'p',
+   338→        text: 'VPP is the classic “collect the amount on delivery and remit to the sender” service; the modern COD (₹10 + 1.6% of the amount, minimum ₹10) is its e-commerce version, with collected sums remitted to sellers electronically via eMO. Maximum VPP amount: ₹50,000.',
+   339→      },
+   340→      {
+   341→        type: 'note',
+   342→        tone: 'exam',
+   343→        text: 'PYQ PATTERN — (1) letter registration ₹5; (2) parcel registration ₹17; (3) AD ₹3; (4) insurance ₹10 + ₹6/100; (5) COD fee structure 1.6% min ₹10; (6) VPP max ₹50,000.',
+   344→      },
+   345→      { type: 'qa', q: 'What is the fee for returning the acknowledgement card to the sender?', a: 'Acknowledgement Due (AD) — ₹3.' },
+   346→      { type: 'qa', q: 'A parcel with declared value ₹600 is insured. Insurance fee?', a: '₹22 — ₹10 for the first ₹200 plus ₹6 × 4 for the remaining ₹400.' },
+   347→      { type: 'qa', q: 'How is COD money remitted to sellers in the contractual parcel segment?', a: 'Through eMO (electronic money order) remittance.' },
+   348→    ],
+   349→  },
+   350→  {
+   351→    id: 'ch-gyan-intl',
+   352→    subjectId: 'products',
+   353→    title: 'Gyan Post & International Mail Services',
+   354→    minutes: 13,
+   355→    summary: 'The new Gyan Post educational-books product and the full international line: letters, EMS, parcels, tracked packets and M bags.',
+   356→    blocks: [
+   357→      { type: 'h', text: 'Gyan Post — the study-materials product' },
+   358→      {
+   359→        type: 'p',
+   360→        text: 'Gyan Post is a dedicated product for educational books: syllabus and correspondence-course books of recognised boards, universities and government bodies; socially, culturally or religiously significant literature; and textbooks used by competitive-exam aspirants.',
+   361→      },
+   362→      {
+   363→        type: 'list',
+   364→        items: [
+   365→          'Rates: up to 300 g ₹20; 301–500 g ₹25 (GST extra; higher weights per the published scale). Minimum booking weight 300 g, maximum 5 kg.',
+   366→          'Always trackable — never accepted as ordinary/untracked mail; delivery is address-specific.',
+   367→          'Transmission is by surface mode; VAS (registration ₹5, POD ₹10, insurance) available.',
+   368→          'Packets must bear the inscription “Gyan Post”; regular-interval publications (magazines, journals) and commercial/business books are NOT allowed.',
+   369→          'Infringing packets are charged on delivery as India Post Parcel Retail with double the postage deficiency.',
+   370→        ],
+   371→      },
+   372→      { type: 'h', text: 'International letter post' },
+   373→      {
+   374→        type: 'list',
+   375→        items: [
+   376→          'Network: 219 destinations, bookable at any post office.',
+   377→          'Weight limits: letters and printed papers up to 2 kg; literature for the blind up to 7 kg; M bags up to 30 kg.',
+   378→          'Size: letters max 900 mm combined L+W+D (no side over 600 mm); minimum surface 90 × 140 mm; postcard 14 × 9 cm.',
+   379→          'Registration ₹150 (letters/postcards/aerogrammes); acknowledgement/advice of delivery ₹15–₹35.',
+   380→          'Compensation for loss of registered items: contents value or 30 SDR (whichever is less) plus postage; M bag 150 SDR; 1 SDR = ₹115.2060 (2026).',
+   381→        ],
+   382→      },
+   383→      { type: 'h', text: 'EMS and parcels abroad' },
+   384→      {
+   385→        type: 'table',
+   386→        caption: 'International product line',
+   387→        head: ['Product', 'Best for', 'Registration', 'Notes'],
+   388→        rows: [
+   389→          ['International Letter Post', 'Letters, postcards, aerogrammes', '₹150', 'Basic product; 219 destinations'],
+   390→          ['EMS (Speed Post intl.)', 'Fastest documents & merchandise', 'Per tariff', 'Priority air, end-to-end tracking'],
+   391→          ['Air / Surface Parcel', 'Heavy merchandise up to 20–30 kg', '₹30', 'Surface = economy; air = speed'],
+   392→          ['Tracked Packet', 'E-commerce packets', '₹20', 'Insurance up to ₹50,000 at ₹35'],
+   393→          ['M Bag', 'Bulk printed matter', '₹25', 'Insurance ₹40; AoD ₹20; max 30 kg'],
+   394→        ],
+   395→      },
+   396→      {
+   397→        type: 'note',
+   398→        tone: 'info',
+   399→        text: 'Country-wise postage depends on destination and weight — the official calculator at indiapost.gov.in computes exact amounts. For exams, remember the fixed fees (₹150/₹30/₹20/₹25 registrations) and the weight limits (2 kg / 7 kg / 30 kg).',
+   400→      },
+   401→      { type: 'qa', q: 'What is the maximum weight of an international M bag?', a: '30 kg — special bags of newspapers, periodicals and books for one addressee.' },
+   402→      { type: 'qa', q: 'Gyan Post packets must bear what inscription?', a: '“Gyan Post” — on the outside of the packet.' },
+   403→      { type: 'qa', q: 'Compensation for a lost international registered letter?', a: 'Value of contents or 30 SDR, whichever is less, plus the postage paid.' },
+   404→    ],
+   405→  },
+   406→  {
+   407→    id: 'ch-business-services',
+   408→    subjectId: 'products',
+   409→    title: 'Business, Retail & Citizen Services',
+   410→    minutes: 12,
+   411→    summary: 'From Business Post to Dak Ghar Niryat Kendra, Media Post to DIGIPIN — the commercial and citizen-facing shelf of India Post.',
+   412→    blocks: [
+   413→      { type: 'h', text: 'The business shelf' },
+   414→      {
+   415→        type: 'list',
+   416→        items: [
+   417→          'Business Post — one contract for corporate mail: scheduled pickup, mailroom, production and delivery with MIS.',
+   418→          'Media Post — brand advertising on postal products (My Stamp sheets, postcards) and premises.',
+   419→          'Direct Post — unaddressed flyers/leaflets to every address in a chosen PIN area at concessional rates.',
+   420→          'ePost — email in, physical letter out: messages printed and delivered by the postal network.',
+   421→          'Retail Post — post offices as an agency channel: utility bill collection, form sales, exam services.',
+   422→          'Logistics Post — B2B supply-chain: warehousing, pick-pack, line-haul, distribution on SLAs.',
+   423→          'Dak Ghar Niryat Kendra (DNK) — export facilitation for artisans and small exporters: pickup, customs paperwork (CN23/e-COM), concessional commercial-export tariffs.',
+   424→          'COD/VPP — collect on delivery (₹10 + 1.6%, min ₹10) and Value Payable Post up to ₹50,000.',
+   425→        ],
+   426→      },
+   427→      { type: 'h', text: 'Citizen services at the counter' },
+   428→      {
+   429→        type: 'list',
+   430→        items: [
+   431→          'Aadhaar — enrolment (incl. Bal Aadhaar), demographic/mobile updates; IPPB has done 9.47 crore mobile updates and 1.35 crore Bal Aadhaar enrolments.',
+   432→          'Post Office Passport Seva Kendra (POPSK) — passport application submission with MEA.',
+   433→          'Passenger Reservation System (PRS) — reserved railway tickets at identified counters.',
+   434→          'Digital Life Certificate (Jeevan Pramaan) — biometric DLCs for pensioners; 29.43 lakh issued via IPPB.',
+   435→          'Gangajal — sealed Ganga water bottles booked by post; Holy Blessings — shrine prasad delivery.',
+   436→          'Philately — commemorative stamps, My Stamp personalisation, Deen Dayal Sparsh scholarships for school philatelists.',
+   437→          'DIGIPIN — the open-source digital address code framework developed by India Post for precise addressing.',
+   438→        ],
+   439→      },
+   440→      {
+   441→        type: 'note',
+   442→        tone: 'trick',
+   443→        text: 'MEMORY TRICK — business products spell “B-M-D-eR-L-D”: Business, Media, Direct, ePost, Retail, Logistics, DNK. Citizen services: “A-P-P-D-G-P” — Aadhaar, Passport, PRS, DLC, Gangajal, Philately (+DIGIPIN).',
+   444→      },
+   445→      {
+   446→        type: 'note',
+   447→        tone: 'exam',
+   448→        text: 'PYQ PATTERN — (1) DNK is for small exporters/artisans; (2) My Stamp = personalised stamps; (3) ePost = email→physical letter; (4) Direct Post = unaddressed mail; (5) POPSK = passport applications with MEA.',
+   449→      },
+   450→      { type: 'qa', q: 'Which service converts electronic messages into physical letters for delivery?', a: 'ePost.' },
+   451→      { type: 'qa', q: 'What is the purpose of Dak Ghar Niryat Kendra?', a: 'To facilitate exports by artisans, weavers and small sellers through the postal channel — pickup, customs documentation and concessional export tariffs.' },
+   452→      { type: 'qa', q: 'Who can receive Deen Dayal Sparsh scholarships?', a: 'School students with strong philately interests and collections, through the Department of Posts’ scheme.' },
+   453→    ],
+   454→  },
+   455→
+   456→  /* ── 2. Banking & Insurance ── */
+   457→  {
+   458→    id: 'ch-small-savings',
+   459→    subjectId: 'banking',
+   460→    title: 'Small Savings Schemes — Complete Rate Card & Rules',
+   461→    minutes: 18,
+   462→    summary: 'All nine POSB schemes with current interest rates (Oct–Dec 2026), min/max limits, tax treatment and the classic exam questions.',
+   463→    blocks: [
+   464→      { type: 'h', text: 'The quarterly rate card' },
+   465→      {
+   466→        type: 'p',
+   467→        text: 'Interest rates are notified by the Ministry of Finance every quarter and have stayed unchanged since 1 April 2021. Current notification: 1 October – 31 December 2026 (Q3 FY 2026-27).',
+   468→      },
+   469→      {
+   470→        type: 'table',
+   471→        caption: 'Current rates (unchanged since Apr 2021)',
+   472→        head: ['Scheme', 'Rate', 'Payout'],
+   473→        rows: [
+   474→          ['Savings Account (SB)', '4.0% p.a.', 'Annual'],
+   475→          ['TD — 1 year', '6.9% p.a.', 'Annual (quarterly option)'],
+   476→          ['TD — 2 years', '7.0% p.a.', 'Annual (quarterly option)'],
+   477→          ['TD — 3 years', '7.1% p.a.', 'Annual (quarterly option)'],
+   478→          ['TD — 5 years (§80C)', '7.5% p.a.', 'Annual'],
+   479→          ['Recurring Deposit (RD)', '6.7% p.a.', 'Quarterly compounding'],
+   480→          ['NSC (VIII issue, 5 yr)', '7.7% p.a.', 'Annual compounding, at maturity'],
+   481→          ['Kisan Vikas Patra (KVP)', '7.5% p.a.', 'Doubles in 115 months'],
+   482→          ['Monthly Income Scheme (MIS)', '7.4% p.a.', 'Monthly'],
+   483→          ['Senior Citizen SCSS', '8.2% p.a.', 'Quarterly (§80C)'],
+   484→          ['Public Provident Fund (PPF)', '7.1% p.a.', 'Annual compounding (§80C)'],
+   485→          ['Sukanya Samriddhi (SSA)', '8.2% p.a.', 'Annual compounding (§80C)'],
+   486→        ],
+   487→      },
+   488→      { type: 'h', text: 'Limits that examiners love' },
+   489→      {
+   490→        type: 'table',
+   491→        head: ['Scheme', 'Min', 'Max'],
+   492→        rows: [
+   493→          ['SB', '₹500 balance (₹1,000 cheque facility)', 'No ceiling'],
+   494→          ['RD', '₹100/month', 'No ceiling'],
+   495→          ['TD', '₹1,000', 'No ceiling'],
+   496→          ['NSC', '₹1,000', 'No ceiling'],
+   497→          ['KVP', '₹1,000', 'No ceiling'],
+   498→          ['MIS', '₹1,000', '₹9 lakh single · ₹15 lakh joint'],
+   499→          ['SCSS', '₹1,000', '₹30 lakh (combined)'],
+   500→          ['PPF', '₹500/yr', '₹1.5 lakh/yr'],
+   501→          ['SSA', '₹250/yr', '₹1.5 lakh/yr'],
+   502→        ],
+   503→      },
+   504→      { type: 'h', text: 'Interest mechanics — three dates to memorise' },
+   505→      {
+   506→        type: 'list',
+   507→        items: [
+   508→          'SB: interest on the minimum balance between the 10th and the last day of each month; credited yearly.',
+   509→          'PPF & SSA: interest on the minimum balance between the 5th and the last day of each month; credited 31 March — deposit before the 5th to earn that month.',
+   510→          'RD: quarterly compounding; TD/NSC/PPF/SSA: annual compounding; SCSS & MIS: periodic payouts.',
+   511→        ],
+   512→      },
+   513→      { type: 'h', text: 'Scheme-specific classics' },
+   514→      {
+   515→        type: 'list',
+   516→        items: [
+   517→          'KVP doubles money in 115 months (9 years 7 months) at 7.5%.',
+   518→          'SCSS: age 60+ (55+ superannuation, 50+ defence), ₹30 lakh cap, premature closure 1.25% deduction after 1 year.',
+   519→          'MIS: no minors/HUF/trusts; premature — 2% deduction before 3 years, 1% after.',
+   520→          'PPF: 15-year term, loan in years 3–6, 50% withdrawal from year 7, extendable in 5-year blocks; EEE.',
+   521→          'SSA: girl child under 10, max two accounts (three for twins/triplets), deposits stop after 15 years, maturity 21 years, 50% education withdrawal at 18.',
+   522→          'NSC: ₹1,000 becomes ₹1,449.02 in 5 years; accrued interest counts for §80C except the final year.',
+   523→          'RD: default fee ₹0.05/₹100/month; loan up to 50% after 12 installments.',
+   524→        ],
+   525→      },
+   526→      {
+   527→        type: 'note',
+   528→        tone: 'exam',
+   529→        text: 'PYQ PATTERN — (1) highest rate: SCSS/SSA 8.2%; (2) KVP 115 months; (3) MIS caps ₹9L/₹15L; (4) SCSS ₹30L; (5) PPF loan window 3rd–6th year; (6) SSA two-account rule; (7) 10th vs 5th day interest rules; (8) §80C list: 5-yr TD, NSC, SCSS, PPF, SSA (+ accrued NSC interest).',
+   530→      },
+   531→      { type: 'qa', q: 'Which scheme pays the highest interest among small savings schemes?', a: 'SCSS and SSA, both at 8.2% p.a. (Oct–Dec 2026).' },
+   532→      { type: 'qa', q: 'A customer wants monthly income from a ₹9 lakh deposit. Which product and how much?', a: 'Monthly Income Scheme — ₹9,00,000 × 7.4% ÷ 12 = ₹5,550 per month for 5 years.' },
+   533→      { type: 'qa', q: 'When does an SSA account stop accepting deposits?', a: 'After 15 years from opening — the account matures at 21 years with interest continuing.' },
+   534→    ],
+   535→  },
+   536→  {
+   537→    id: 'ch-ippb',
+   538→    subjectId: 'banking',
+   539→    title: 'IPPB — India Post Payments Bank (Complete Module)',
+   540→    minutes: 18,
+   541→    summary: 'Everything about IPPB: the payments-bank model, all account types with charges, doorstep banking, AePS, remittances and the 2026 milestones.',
+   542→    blocks: [
+   543→      { type: 'h', text: 'What IPPB is' },
+   544→      {
+   545→        type: 'p',
+   546→        text: 'India Post Payments Bank (IPPB) is a 100% Government of India-owned payments bank set up under the Department of Posts, Ministry of Communications. It received an RBI payments-bank licence and commenced operations on 1 September 2018, riding on 1.6 lakh+ post offices and the postman/GDS network to deliver banking at the doorstep.',
+   547→      },
+   548→      {
+   549→        type: 'note',
+   550→        tone: 'info',
+   551→        text: 'Payments-bank rulebook: demand deposits up to ₹2 lakh per customer (end-of-day), no lending, no credit cards — deposits go into permitted securities. IPPB complements this by distributing insurance, mutual funds and partner loans.',
+   552→      },
+   553→      { type: 'h', text: 'Scale (as on 31 March 2026)' },
+   554→      {
+   555→        type: 'list',
+   556→        items: [
+   557→          '13.25 crore customers — 77% rural, 49% women',
+   558→          'Deposits ₹29,104 crore',
+   559→          '₹21.61 lakh crore of digital transactions; ₹7.41 lakh crore UPI remittances',
+   560→          '6.5 crore DBT beneficiaries (≈ ₹1.55 lakh crore delivered)',
+   561→          '12.06 crore AePS transactions (₹36,140 crore disbursed)',
+   562→          '29.43 lakh Digital Life Certificates; 9.47 crore Aadhaar mobile updates; 1.35 crore Bal Aadhaar enrolments',
+   563→        ],
+   564→      },
+   565→      { type: 'h', text: 'The account family' },
+   566→      {
+   567→        type: 'table',
+   568→        caption: 'Savings accounts (interest 2.00% up to ₹1 lakh · 2.25% above ₹1–2 lakh, paid quarterly)',
+   569→        head: ['Account', 'Opening', 'Annual', 'For whom'],
+   570→        rows: [
+   571→          ['Regular', 'NIL', '—', 'Anyone 10+ with KYC; zero MAB'],
+   572→          ['Basic', 'NIL', '—', 'Simple banking; 4 free withdrawals/month'],
+   573→          ['DigiSmart', 'NIL', '—', 'Digital-first app account'],
+   574→          ['Saksham Yuva', 'NIL', '—', 'Scheme-registered youth'],
+   575→          ['SHG', 'NIL', '—', 'Self Help Groups, rural micro-entrepreneurs'],
+   576→          ['Surakshit', '₹149+GST', '₹99+GST', '₹25,000 cyber-insurance (phishing, spoofing, SIM jacking)'],
+   577→          ['Aarogya', '₹149+GST', '₹99+GST', 'Wellness benefits + premium banking'],
+   578→          ['Sampoorna', '₹199+GST', '₹149+GST', 'Aarogya + Surakshit combined — flagship'],
+   579→          ['Current', 'Per schedule', '—', 'Merchants & businesses; Sound Box acceptance'],
+   580→        ],
+   581→      },
+   582→      { type: 'h', text: 'Key charges (Regular Savings)' },
+   583→      {
+   584→        type: 'table',
+   585→        head: ['Service', 'Charge'],
+   586→        rows: [
+   587→          ['Cash deposit', 'Free up to ₹10,000/month; then 0.50% (min ₹25)'],
+   588→          ['Cash withdrawal', 'Free up to ₹25,000/month; then 0.50% (min ₹25)'],
+   589→          ['AePS withdrawal/deposit (non-IPPB)', '₹20 per transaction'],
+   590→          ['AePS mini statement', '₹5'],
+   591→          ['Virtual debit card', '₹25 issue / reissue / AMC'],
+   592→          ['SMS alerts', '₹0.25 + GST per SMS (quarterly cap ₹100+GST)'],
+   593→          ['Balance certificate', '₹50'],
+   594→          ['Account closure', 'NIL'],
+   595→          ['Doorstep banking', 'NIL charges till further notice'],
+   596→        ],
+   597→      },
+   598→      { type: 'h', text: 'Services' },
+   599→      {
+   600→        type: 'list',
+   601→        items: [
+   602→          'Doorstep Banking — account opening, cash deposit/withdrawal, transfers, bill payments, AePS, insurance, mutual funds, Aadhaar mobile update, Digital Life Certificate, and POSB product payments (SSA, PPF, RD, PLI, RPLI, LARD) at home through postman/GDS. Requests via 155299; slots 11 AM–4 PM, T+2 to T+10.',
+   603→          'Aadhaar ATM (AePS) — withdrawal, balance, mini statement, Aadhaar-to-Aadhaar transfer with just Aadhaar + biometrics; works for other banks too.',
+   604→          'Remittances — IMPS (24×7), NEFT, RTGS (₹2 lakh+), UPI (IPPB app, DakPay, assisted UPI at micro-ATM — a first in India with a default VPA for every customer).',
+   605→          'Payments — bills, recharges, e-NACH, DOP product payments, QR card (free), virtual debit card, DakPay Sound Box for merchants (launched 1 Sep 2026).',
+   606→          'DBT — pensions, scholarships, MGNREGA and government benefits direct to accounts.',
+   607→          'Insurance & investment — PLI/RPLI premium payment, PMJJBY/PMSBY enrolment, Digital Insurance Technology Platform and Digital Mutual Fund Platform (both 2026); loan referrals (home, vehicle, gold, personal, business).',
+   608→          'IPPB–POSA linkage — balances above ₹2 lakh auto-sweep to the linked Post Office Savings Account (sweep-in cap ₹50,000 for the first 3 days after linkage).',
+   609→        ],
+   610→      },
+   611→      { type: 'h', text: 'Apps and access' },
+   612→      {
+   613→        type: 'list',
+   614→        items: [
+   615→          'IPPB Mobile Banking app — full-service banking',
+   616→          'DakPay app — DoP+IPPB unified payments, banking and article tracking',
+   617→          'Missed call banking, SMS banking, phone banking (155299 / 033-22029000)',
+   618→          'Report unauthorised transactions: 1800 8899 860',
+   619→        ],
+   620→      },
+   621→      {
+   622→        type: 'note',
+   623→        tone: 'exam',
+   624→        text: 'PYQ PATTERN — (1) launched 1 Sept 2018; (2) deposits cap ₹2 lakh; (3) interest 2.00%/2.25% quarterly; (4) doorstep NIL; (5) AePS ₹20; (6) 13.25 crore customers; (7) MD & CEO R. Viswesvaran; (8) POSA sweep for balances above ₹2 lakh; (9) 2026 launches: Sound Box + insurance & MF platforms.',
+   625→      },
+   626→      {
+   627→        type: 'note',
+   628→        tone: 'trick',
+   629→        text: 'MEMORY TRICK — “2-2-2”: ₹2 lakh deposit cap, 2% interest (up to ₹1 lakh), 2-rupee-ish AePS fees (₹20). And “SAS”: Sampoorna = Surakshit + Aarogya.',
+   630→      },
+   631→      { type: 'qa', q: 'Can an IPPB customer hold more than ₹2 lakh with IPPB?', a: 'Not in the IPPB account itself — but with IPPB–POSA linkage, end-of-day balances above ₹2 lakh sweep automatically to the linked Post Office Savings Account.' },
+   632→      { type: 'qa', q: 'What is the charge for AePS cash withdrawal over the non-IPPB network?', a: '₹20 per transaction (mini statement ₹5).' },
+   633→      { type: 'qa', q: 'Name the three platforms IPPB launched on its 9th Foundation Day (1 Sep 2026).', a: 'DakPay Sound Box for merchants, a Digital Insurance Technology Platform, and a Digital Mutual Fund Platform.' },
+   634→    ],
+   635→  },
+   636→  {
+   637→    id: 'ch-pli-rpli',
+   638→    subjectId: 'banking',
+   639→    title: 'PLI & RPLI — Plans, Bonuses and Claims',
+   640→    minutes: 16,
+   641→    summary: 'Both insurers, all twelve plans, FY 2026-27 bonus rates, eligibility (including the Aug 2026 RPLI expansion) and the claim journey.',
+   642→    blocks: [
+   643→      { type: 'h', text: 'Two insurers, one Department' },
+   644→      {
+   645→        type: 'list',
+   646→        items: [
+   647→          'PLI — since 1 February 1884 (welfare scheme for postal employees; India’s oldest life insurer). Now covers government, semi-government, defence, PSU/bank employees, professionals, graduates and listed-company employees.',
+   648→          'RPLI — since 24 October 1995 (Malhotra Committee recommendation) for rural India. From 14 August 2026, holding an operative savings account (POSB or any scheduled bank) is an additional eligibility route.',
+   649→          'Max sum assured: ₹50 lakh (PLI) · ₹10 lakh (RPLI).',
+   650→        ],
+   651→      },
+   652→      { type: 'h', text: 'The plans' },
+   653→      {
+   654→        type: 'table',
+   655→        caption: 'PLI plans (FY 2026-27 bonus rates)',
+   656→        head: ['Plan', 'Name', 'Entry age', 'Bonus / ₹1,000 SA'],
+   657→        rows: [
+   658→          ['Whole Life', 'Suraksha', '19–55', '₹76'],
+   659→          ['Endowment', 'Santosh', '19–55', '₹52'],
+   660→          ['Convertible WLA', 'Suvidha', '19–50', '₹76 → ₹52 after conversion'],
+   661→          ['Money-back (AEA)', 'Sumangal', '19–45 (15y) · 19–40 (20y)', '₹48'],
+   662→          ['Joint Life', 'Yugal Suraksha', '21–45 (spouses)', '₹52'],
+   663→          ['Children', 'Bal Jeevan Bima', '5–20 (child)', '₹52'],
+   664→        ],
+   665→      },
+   666→      {
+   667→        type: 'table',
+   668→        caption: 'RPLI plans (latest declared rates)',
+   669→        head: ['Plan', 'Name', 'Bonus / ₹1,000 SA'],
+   670→        rows: [
+   671→          ['Whole Life', 'Gram Suraksha', '₹60'],
+   672→          ['Endowment', 'Gram Santosh', '₹48'],
+   673→          ['Convertible WLA', 'Gram Suvidha', '₹60 → ₹48 after conversion'],
+   674→          ['Money-back (AEA)', 'Gram Sumangal', '₹45'],
+   675→          ['10-yr Money-back', 'Gram Priya', '₹45 (AEA)'],
+   676→          ['Children', 'Bal Jeevan Bima', 'EA rates'],
+   677→        ],
+   678→      },
+   679→      { type: 'h', text: 'How the money grows' },
+   680→      {
+   681→        type: 'list',
+   682→        items: [
+   683→          'Bonuses are SIMPLE REVERSIONARY — declared annually, vested once declared, added to the claim. Interim bonus at the same rate covers claims in the current year.',
+   684→          'Terminal bonus: ₹20 per ₹10,000 SA (max ₹1,000) for WLA and EA policies with terms of 20 years or more.',
+   685→          'Sumangal money-back: 20% of SA at 6, 9, 12 years (15-yr plan) or 6, 9, 12, 15 years (20-yr plan); balance 40% + bonus at maturity.',
+   686→          'Suvidha: whole life to start; converts to endowment after 5 years (automatically at the end of the 6th year unless declined).',
+   687→          'Yugal Suraksha: both spouses in one policy at ~10% premium discount vs two separate policies.',
+   688→          'Bal Jeevan Bima: for children of insured parents; premiums stop on the parent’s death (waiver) and the policy runs on.',
+   689→        ],
+   690→      },
+   691→      { type: 'h', text: 'Operations & claims' },
+   692→      {
+   693→        type: 'list',
+   694→        items: [
+   695→          'Premium modes: monthly (salary deduction), quarterly, half-yearly, yearly — grace 30 days; rebates ~2% yearly / ~1% half-yearly.',
+   696→          'Loan after 3 completed years (EA) / 4 years (WLA); surrender after 3 (EA) / 4 (WLA) years; revival within 5 years of first unpaid premium.',
+   697→          'Claim papers: policy bond, discharge voucher, KYC, NEFT mandate (+ death certificate, claimant statement, nomination/ heir proof for death claims).',
+   698→          'Settlement within 30 days of complete documents; early claims (within 3 years) take longer (up to 90–120 days).',
+   699→          'Tax: premiums under §80C; proceeds generally exempt under §10(10D) subject to prevailing conditions.',
+   700→        ],
+   701→      },
+   702→      {
+   703→        type: 'note',
+   704→        tone: 'exam',
+   705→        text: 'PYQ PATTERN — (1) PLI 1884, RPLI 1995; (2) ₹76/₹52/₹48 bonus (PLI FY 2026-27); (3) terminal bonus ₹20 per ₹10,000 capped ₹1,000; (4) Suvidha conversion after 5 years; (5) Yugal = joint spouses; (6) max SA ₹50L/₹10L; (7) RPLI eligibility expanded 14 Aug 2026 via operative savings account.',
+   706→      },
+   707→      { type: 'qa', q: 'What bonus does a Suraksha (WLA) policy earn in FY 2026-27?', a: '₹76 per ₹1,000 sum assured per year — the highest PLI rate.' },
+   708→      { type: 'qa', q: 'A ₹5 lakh Santosh policy runs 25 years. Terminal bonus?', a: '₹20 per ₹10,000 SA = 50 × ₹20 = ₹1,000 (the maximum) — payable because the term is 20+ years.' },
+   709→      { type: 'qa', q: 'How does a money-back (Sumangal) plan pay out?', a: '20% of SA at intervals (6, 9, 12 years for the 15-year term; also 15 for the 20-year term) and the balance 40% + accrued bonus at maturity.' },
+   710→    ],
+   711→  },
+   712→
+   713→  /* ── 3. Organisation & Law ── */
+   714→  {
+   715→    id: 'ch-organisation',
+   716→    subjectId: 'organisation',
+   717→    title: 'The Department of Posts — Structure & Network',
+   718→    minutes: 14,
+   719→    summary: 'From the Postmaster General to the GDS: circles, regions, divisions and the world’s largest postal network.',
+   720→    blocks: [
+   721→      { type: 'h', text: 'The hierarchy' },
+   722→      {
+   723→        type: 'list',
+   724→        items: [
+   725→          'Ministry of Communications → Department of Posts (DoP), headed by the Secretary (Posts) / Director General Postal Services.',
+   726→          '23 postal Circles (generally one per state; some states share, some have two) + the Army Postal Service (APS), each headed by a Chief Postmaster General (CPMG).',
+   727→          'Each circle: Regions headed by Postmaster Generals (PMG); the Base Sorting Circle concept for sorting; DPS (Director of Postal Services) assists in regions.',
+   728→          'Divisions headed by Superintendents of Post Offices (SPOs) / Superintendents of Railway Mail Service (SRMS); each division has post offices of various grades (PO, SO, BO/GDS).',
+   729→          'India Post operates 1.64 lakh+ post offices — the largest postal network in the world — with ~90% in rural areas, run largely by Gramin Dak Sevaks (GDS).',
+   730→        ],
+   731→      },
+   732→      { type: 'h', text: 'Mail offices' },
+   733→      {
+   734→        type: 'list',
+   735→        items: [
+   736→          'Sorting offices: Sorting Hubs, NSPC (National Sorting Hubs) and RMS (Railway Mail Service) offices exchange closed mail bags.',
+   737→          'Mail Network Optimization Programme (MNOP) rationalised sorting into hubs — National (NSH) and State/Regional sorting hubs.',
+   738→          'Business predecessor of the parcel reorganisation: the Parcel Directorate (since 2023) steers India Post Parcel, Speed Post Parcel and Last Mile.',
+   739→        ],
+   740→      },
+   741→      { type: 'h', text: 'Post office classes' },
+   742→      {
+   743→        type: 'table',
+   744→        head: ['Type', 'Runs', 'Services'],
+   745→        rows: [
+   746→          ['Head Office (HO)', 'Division HQ', 'Full counter services + transit accounts'],
+   747→          ['Sub Office (SO)', 'Under HO', 'Full/near-full counter services'],
+   748→          ['Branch Office (BO)', 'GDS / SEPO', 'Limited services in villages — the last mile'],
+   749→        ],
+   750→      },
+   751→      {
+   752→        type: 'note',
+   753→        tone: 'exam',
+   754→        text: 'PYQ PATTERN — (1) largest postal network in the world; (2) 23 circles + APS; (3) CPMG heads a circle; (4) SPO/SRMS head divisions; (5) GDS man Branch Offices; (6) Secretary (Posts) is the administrative head.',
+   755→      },
+   756→      { type: 'qa', q: 'Who heads a postal circle?', a: 'The Chief Postmaster General (CPMG). The Army Postal Service is headed separately under APS directorate.' },
+   757→      { type: 'qa', q: 'How many post offices does India Post operate?', a: 'Over 1.64 lakh — the largest network in the world, with about 90% in rural areas.' },
+   758→    ],
+   759→  },
+   760→  {
+   761→    id: 'ch-pin-law',
+   762→    subjectId: 'organisation',
+   763→    title: 'PIN Codes, Addressing & the Post Office Act 2023',
+   764→    minutes: 13,
+   765→    summary: 'The six-digit PIN system, correct addressing, DIGIPIN, and the new legal framework — Post Office Act 2023 and Regulations 2024.',
+   766→    blocks: [
+   767→      { type: 'h', text: 'PIN — Postal Index Number' },
+   768→      {
+   769→        type: 'list',
+   770→        items: [
+   771→          'Introduced on 15 August 1972; six digits, 8 PIN regions (1–8; 9 is for APS).',
+   772→          'Digit 1 = region · Digits 1-2 = sub-region/circle · Digits 1-3 = sorting district · Digit 4 = route · Digits 5-6 = delivery post office.',
+   773→          'Example: 110001 — region 1 (Delhi), sorting district 110, delivery office 01 (Connaught Place).',
+   774→          '9XXXXX codes belong to the Army Postal Service (FPO/APO).',
+   775→        ],
+   776→      },
+   777→      { type: 'h', text: 'Addressing & DIGIPIN' },
+   778→      {
+   779→        type: 'list',
+   780→        items: [
+   781→          'Correct address order: name → house/street → locality → village/town → district → PIN. Write PIN on the last line, left side; use PIN in all addresses — it speeds sorting dramatically.',
+   782→          'DIGIPIN (2024-25, DoP + IIT Hyderabad): an open-source digital-address framework encoding any location into a short code for precise addressing — now used for serviceability mapping and delivery accuracy.',
+   783→        ],
+   784→      },
+   785→      { type: 'h', text: 'The legal framework' },
+   786→      {
+   787→        type: 'list',
+   788→        items: [
+   789→          'Indian Post Office Act, 1898 → replaced by the Post Office Act, 2023 (in force from 18 October 2024).',
+   790→          'The 2023 Act: simplifies the legislative framework, enables modern services by notification, retains the exclusive privilege of India Post on letter mail (stamps), and provides for standards, consumer protection and penalties by rule.',
+   791→          'Post Office Regulations, 2024 (S.O. 2694(E) dated 16.10.2024): the operational rulebook — Schedules carry the tariff tables (Schedule I Table I = domestic postage). The 2025-26 tariff changes (Speed Post documents, parcels, Gyan Post) amend these schedules by Gazette notification.',
+   792→          'India Post is a “Department” under the Government of India — not a company; IPPB is its payments-bank subsidiary established under the Companies Act with RBI licence.',
+   793→        ],
+   794→      },
+   795→      {
+   796→        type: 'note',
+   797→        tone: 'exam',
+   798→        text: 'PYQ PATTERN — (1) PIN launched 15 Aug 1972; (2) first digit = region; 9 = APS; (3) 1898 Act replaced by the Post Office Act 2023 (effective 18 Oct 2024); (4) Schedule I Table I of Regulations 2024 = domestic tariff; (5) DIGIPIN = digital address code by India Post.',
+   799→      },
+   800→      { type: 'qa', q: 'What does the first digit of a PIN represent?', a: 'The PIN region — India has 8 PIN regions (1–8); the 9-series is reserved for the Army Postal Service.' },
+   801→      { type: 'qa', q: 'Which Schedule of the Post Office Regulations, 2024 contains the domestic tariff?', a: 'Schedule I (Table I) — the domestic rate tables cited on the India Post tariff page.' },
+   802→    ],
+   803→  },
+   804→
+   805→  /* ── 4. Operations ── */
+   806→  {
+   807→    id: 'ch-counter',
+   808→    subjectId: 'operations',
+   809→    title: 'Counter Operations & Customer Service',
+   810→    minutes: 13,
+   811→    summary: 'Booking to delivery: counter workflow, accountable handling, complaints and CPGRAMS — the daily service drill.',
+   812→    blocks: [
+   813→      { type: 'h', text: 'At the counter' },
+   814→      {
+   815→        type: 'list',
+   816→        items: [
+   817→          'Booking: weigh → class (letter/book/parcel/speed) → VAS (registration/insurance/AD/COD) → franking/stamps → receipt. Registered articles get an identity number and travel only in accountable bags.',
+   818→          'Counter timings: 8 AM–4 PM typical for counters (HO/SO vary); GDS BOs work part-day. Speed Post booking at computerised counters till late evening in select offices.',
+   819→          'ePayment/ePost Office counters: accept utility bills, forms and online-booking pickups.',
+   820→        ],
+   821→      },
+   822→      { type: 'h', text: 'Delivery work' },
+   823→      {
+   824→        type: 'list',
+   825→        items: [
+   826→          'Postmen deliver beat-wise; accountable items against signature; Speed Post with OTP where enabled.',
+   827→          'Undelivered accountable items: reason recorded (addressee absent / address insufficient / refused), kept for 7 days (speed post/registered) — then returned to sender (RTS).',
+   828→          'Redirection and re-delivery on request at applicable fees.',
+   829→        ],
+   830→      },
+   831→      { type: 'h', text: 'Complaints & grievances' },
+   832→      {
+   833→        type: 'table',
+   834→        head: ['Channel', 'Use'],
+   835→        rows: [
+   836→          ['Post Office / CPC 1924', 'Article-level complaints (loss, delay, damage)'],
+   837→          ['CPGRAMS (pgportal.gov.in)', 'Government grievance portal — DoP is a top responder'],
+   838→          ['India Post app / website', 'Track, complaints, feedback'],
+   839→          ['IPPB 155299', 'Banking service and doorstep requests'],
+   840→        ],
+   841→      },
+   842→      {
+   843→        type: 'note',
+   844→        tone: 'exam',
+   845→        text: 'PYQ PATTERN — (1) undeliverable accountable items kept 7 days; (2) RTS = return to sender; (3) CPGRAMS = Centralized Public Grievance Redress and Monitoring System; (4) CPC helpline 1924 for postal complaints.',
+   846→      },
+   847→      { type: 'qa', q: 'A registered article is undelivered because the addressee is absent. What happens?', a: 'The reason is recorded and the article is retained (7 days), with intimation left for the addressee; if still undelivered it is returned to sender (RTS).' },
+   848→      { type: 'qa', q: 'Which portal handles public grievances against the Department of Posts?', a: 'CPGRAMS — the Centralized Public Grievance Redress and Monitoring System at pgportal.gov.in.' },
+   849→    ],
+   850→  },
+   851→  {
+   852→    id: 'ch-mail-flow',
+   853→    subjectId: 'operations',
+   854→    title: 'Mail Flow: Bags, Seals & Sorting',
+   855→    minutes: 12,
+   856→    summary: 'How mail actually moves: bags and seals, sorting hubs, RMS, transmission modes and the language of the sorting floor.',
+   857→    blocks: [
+   858→      { type: 'h', text: 'The mail pipeline' },
+   859→      {
+   860→        type: 'list',
+   861→        items: [
+   862→          'Collection → sorting (delivery/ transit) → despatch in closed bags → line-haul (road/ rail/ air) → receipt & opening at destination sorting office → delivery office sorting (beat-wise) → postman delivery.',
+   863→          'Sorting happens at three levels: delivery office (intra-office beat sorting), sorting hubs/NSH (area sorting by PIN), and RMS/ transit offices en route.',
+   864→          'Bags are locked with numbered seals; each bag movement is recorded (bogie/ dispatch) — accountable mail only moves in locked bags with seal numbers noted.',
+   865→        ],
+   866→      },
+   867→      { type: 'h', text: 'Transmission modes' },
+   868→      {
+   869→        type: 'list',
+   870→        items: [
+   871→          'Speed Post & parcels: priority air/road line-haul with real-time scans.',
+   872→          'Gyan Post: surface mode only.',
+   873→          'International: air (AMS), surface (SAL/sea), and priority tiers for EMS.',
+   874→          '24/48 Speed Post: dedicated high-speed network with priority air transmission.',
+   875→        ],
+   876→      },
+   877→      { type: 'h', text: 'Sorting floor vocabulary' },
+   878→      {
+   879→        type: 'list',
+   880→        items: [
+   881→          'Beat — a postman’s delivery area; BO/ SO/ HO sort for their own beats.',
+   882→          'Sorting case / frame — the pigeon-hole cabinet of addresses/PINs.',
+   883→          'Bag & seal — “closing” a bag; seal number + bag list travel with it.',
+   884→          'Delivery verification — Speed Post scans, e-DV for accountable items.',
+   885→        ],
+   886→      },
+   887→      {
+   888→        type: 'note',
+   889→        tone: 'exam',
+   890→        text: 'PYQ PATTERN — (1) accountable mail moves only in locked bags with recorded seals; (2) MNOP created sorting hubs; (3) Gyan Post is surface-only; (4) RMS = Railway Mail Service.',
+   891→      },
+   892→      { type: 'qa', q: 'Why do registered articles travel only in closed, sealed bags?', a: 'Accountable mail must move through recorded, tamper-evident channels — seal numbers and bag lists create the legal audit trail from booking to delivery.' },
+   893→    ],
+   894→  },
+   895→  {
+   896→    id: 'ch-financial-inclusion',
+   897→    subjectId: 'operations',
+   898→    title: 'Financial Inclusion & Social Security',
+   899→    minutes: 11,
+   900→    summary: 'DBT, PMJDY, PMJJBY, PMSBY and APY — how the postal network carries government welfare to the last mile.',
+   901→    blocks: [
+   902→      { type: 'h', text: 'The welfare stack at the post office' },
+   903→      {
+   904→        type: 'list',
+   905→        items: [
+   906→          'DBT (Direct Benefit Transfer): pensions, scholarships, MGNREGA wages credited to POSB/IPPB accounts — IPPB alone serves 6.5 crore beneficiaries (≈ ₹1.55 lakh crore delivered).',
+   907→          'PMJJBY: ₹2 lakh renewable life cover (1 June–31 May) for 18–50 year-olds with a savings account — enrolment at POSB/IPPB counters.',
+   908→          'PMSBY: ₹2 lakh accidental death/disability cover for 18–70 year-olds with savings accounts.',
+   909→          'Atal Pension Yojana (APY): guaranteed pension of ₹1,000–₹5,000 per month from age 60 for unorganised-sector workers.',
+   910→          'Jeevan Pramaan / DLC: biometric life certificates for pensioners — 29.43 lakh issued by IPPB so far.',
+   911→          'AePS and assisted UPI bring banking to citizens who cannot visit branches.',
+   912→        ],
+   913→      },
+   914→      { type: 'h', text: 'Why the post office wins at inclusion' },
+   915→      {
+   916→        type: 'list',
+   917→        items: [
+   918→          '1.64 lakh+ post offices vs ~1.5 lakh bank branches — with 90% of post offices in rural India.',
+   919→          'Postmen/GDS as Banking Correspondents — doorstep cash, AePS and account services.',
+   920→          'IPPB interoperability: Aadhaar-seeded accounts of ANY bank work at post office micro-ATMs.',
+   921→        ],
+   922→      },
+   923→      {
+   924→        type: 'note',
+   925→        tone: 'exam',
+   926→        text: 'PYQ PATTERN — (1) PMJJBY cover ₹2 lakh (18–50); (2) PMSBY ₹2 lakh (18–70); (3) APY pension ₹1,000–₹5,000; (4) DBT = Direct Benefit Transfer; (5) DLC = Digital Life Certificate / Jeevan Pramaan.',
+   927→      },
+   928→      { type: 'qa', q: 'Which scheme offers ₹2 lakh accidental cover through savings accounts?', a: 'PMSBY — Pradhan Mantri Suraksha Bima Yojana, for 18–70 year-olds.' },
+   929→      { type: 'qa', q: 'What pension range does APY guarantee from age 60?', a: '₹1,000 to ₹5,000 per month, depending on the subscriber’s contribution slab.' },
+   930→    ],
+   931→  },
+   932→]
+   933→
+   934→export const CHAPTER_COUNT = CHAPTERS.length
+   935→
+   936→/* Helpers for progress & navigation */
+   937→export const chaptersBySubject = (subjectId: string) => CHAPTERS.filter((c) => c.subjectId === subjectId)
+   938→export const getChapter = (id: string) => CHAPTERS.find((c) => c.id === id)
+   939→export const chapterIndex = (id: string) => CHAPTERS.findIndex((c) => c.id === id)
+   940→

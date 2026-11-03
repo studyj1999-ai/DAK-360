@@ -14,24 +14,41 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Z.ai Code Scaffold - AI-Powered Development",
-  description: "Modern Next.js scaffold optimized for AI-powered development with Z.ai. Built with TypeScript, Tailwind CSS, and shadcn/ui.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
+  title: "DAK 360 — Postal Knowledge & Learning",
+  description:
+    "Exam prep, verified Nov 2026 postal rates, small savings, IPPB, PLI/RPLI and every India Post product — study manuals, calculators, PYQ drills and DAK AI. Free for aspirants and counter staff.",
+  keywords: [
+    "India Post",
+    "postal exam",
+    "MTS",
+    "Postman",
+    "Mail Guard",
+    "GDS",
+    "PA SA",
+    "postage rates",
+    "Speed Post",
+    "small savings",
+    "IPPB",
+    "PLI RPLI",
+    "postal study material",
+    "DAK 360",
+  ],
+  authors: [{ name: "DAK 360" }],
   icons: {
     icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
   },
   openGraph: {
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
+    title: "DAK 360 — Postal Knowledge & Learning",
+    description:
+      "Verified Nov 2026 rates, 14 study manuals, 16 calculators, 50 PYQ drills and DAK AI — the complete India Post study companion.",
+    siteName: "DAK 360",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
+    title: "DAK 360 — Postal Knowledge & Learning",
+    description:
+      "Verified Nov 2026 rates, study manuals, calculators, PYQ drills and DAK AI — free for postal aspirants and counter staff.",
   },
 };
 

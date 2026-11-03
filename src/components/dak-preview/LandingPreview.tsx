@@ -129,11 +129,11 @@ function PostcardMock() {
 
 /* ── popular services ── */
 const SERVICES = [
-  { icon: Calculator, label: 'Check postage rates', note: 'Letters, parcels & Speed Post — in seconds', tile: 'from-[#C8102E] to-[#E4572E]' },
-  { icon: ShieldCheck, label: 'PLI / RPLI by DOB', note: 'Premiums, eligibility & claim steps', tile: 'from-[#138808] to-[#2FA84F]' },
-  { icon: MapPin, label: 'Find a post office', note: 'Any office — by PIN, name or district', tile: 'from-[#B8860B] to-[#F5C542]' },
-  { icon: ScanBarcode, label: 'Scan article barcode', note: 'Decode & track any postal article', tile: 'from-[#0D9488] to-[#38BDF8]' },
-  { icon: GraduationCap, label: 'Study postal exams', note: 'MTS, Postman, MG — syllabus-wise notes', tile: 'from-[#7C3AED] to-[#A855F7]' },
+  { icon: Calculator, label: 'Check postage rates', note: 'Letters, parcels & Speed Post — 2026 tariffs', tile: 'from-[#C8102E] to-[#E4572E]' },
+  { icon: ShieldCheck, label: 'PLI / RPLI guide', note: 'Plans, FY 2026-27 bonus & maturity estimate', tile: 'from-[#138808] to-[#2FA84F]' },
+  { icon: Landmark, label: 'Small savings & IPPB', note: '9 schemes, charges & doorstep banking', tile: 'from-[#B8860B] to-[#F5C542]' },
+  { icon: MapPin, label: 'Products catalogue', note: 'The complete India Post shelf, explained', tile: 'from-[#0D9488] to-[#38BDF8]' },
+  { icon: GraduationCap, label: 'Study postal exams', note: 'MTS, Postman, PA/GDS — syllabus-wise manuals', tile: 'from-[#7C3AED] to-[#A855F7]' },
   { icon: Bot, label: 'Ask DAK AI', note: 'Plain answers with official sources', tile: 'from-[#BE185D] to-[#EC4899]' },
 ]
 
@@ -147,12 +147,12 @@ const REASONS = [
 
 /* ── capability table ── */
 const CAP_ROWS: { label: string; official: boolean; dak: boolean }[] = [
-  { label: 'Postage rate calculator', official: false, dak: true },
-  { label: 'PLI / RPLI lookup by date of birth', official: false, dak: true },
-  { label: 'Syllabus-wise study manuals', official: false, dak: true },
-  { label: 'AI assistant with cited sources', official: false, dak: true },
-  { label: 'Live indiapost.gov.in notifications', official: true, dak: true },
-  { label: 'Article barcode decoder', official: true, dak: true },
+  { label: 'Postage & parcel rate calculator', official: false, dak: true },
+  { label: 'PLI / RPLI bonus & maturity estimator', official: false, dak: true },
+  { label: 'Syllabus-wise study manuals with 2026 tariffs', official: false, dak: true },
+  { label: 'AI assistant grounded in the verified rate book', official: false, dak: true },
+  { label: 'Official notifications & Gazette summaries', official: true, dak: true },
+  { label: 'Small savings & IPPB charge schedules', official: true, dak: true },
 ]
 
 /* ── a day with DAK-360 ── */
@@ -229,14 +229,19 @@ export default function LandingPreview({ onEnter }: { onEnter: () => void }) {
           />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:pb-20 lg:pt-20">
             <div>
-              <motion.p
+              <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#F5C542]/30 bg-[#F5C542]/10 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#F5C542]"
+                className="flex flex-wrap items-center gap-2"
               >
-                <Sparkles className="h-3 w-3" /> For aspirants &amp; counter staff
-              </motion.p>
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-[#F5C542]/30 bg-[#F5C542]/10 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#F5C542]">
+                  <Sparkles className="h-3 w-3" /> For aspirants &amp; counter staff
+                </p>
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-emerald-300">
+                  <BadgeCheck className="h-3 w-3" /> Rates verified · 3 Nov 2026
+                </p>
+              </motion.div>
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -287,10 +292,10 @@ export default function LandingPreview({ onEnter }: { onEnter: () => void }) {
                 className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4"
               >
                 {[
-                  ['16', 'study manuals'],
-                  ['11', 'calculators'],
+                  ['14', 'study manuals'],
+                  ['16', 'calculators'],
                   ['3', 'exam tracks'],
-                  ['Live', 'gov.in feed'],
+                  ['50', 'PYQ drills'],
                 ].map(([v, k]) => (
                   <div key={k} className="rounded-xl border border-white/8 bg-white/[0.04] px-3 py-3">
                     <dt className="sr-only">{k}</dt>
@@ -473,7 +478,7 @@ export default function LandingPreview({ onEnter }: { onEnter: () => void }) {
               <div className="grid h-7 w-7 place-items-center rounded-md bg-gradient-to-br from-[#C8102E] to-[#8f0b20]">
                 <Stamp className="h-3.5 w-3.5 text-[#F5C542]" />
               </div>
-              <p className="text-[12px] font-bold">DAK 360 <span className="ml-1 font-medium text-slate-500">v1.0.0</span></p>
+              <p className="text-[12px] font-bold">DAK 360 <span className="ml-1 font-medium text-slate-500">v1.1.0</span></p>
             </div>
             <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2" aria-label="Official links">
               {OFFICIAL_LINKS.map((l) => (
