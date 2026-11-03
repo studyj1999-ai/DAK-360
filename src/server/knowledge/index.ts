@@ -12,7 +12,7 @@
 
 import type { KnowledgeBase } from './types'
 import { DOMESTIC_TARIFF, SPEED_DOC_ZONES, SPEED_POST_DOCS, SPEED_POST_FACTS, SPEED_2448, VAS_DOMESTIC, REMITTANCE } from './mail'
-import { PARCEL_TABLES, PARCEL_ZONE_LABELS, PARCEL_ZONES, LAST_MILE, PARCEL_DISCOUNTS, PARCEL_RULES, PARCEL_REGULATIONS } from './parcels'
+import { PARCEL_TABLES, PARCEL_ZONE_LABELS, PARCEL_ZONES, LAST_MILE, PARCEL_DISCOUNTS, PARCEL_WALKIN_DISCOUNTS, PARCEL_SERVICE_STANDARDS, PARCEL_RULES, PARCEL_REGULATIONS } from './parcels'
 import { INTERNATIONAL, RATES_UPDATED, RATE_SOURCES } from './international'
 import { POSB_RATES_QUARTER, POSB_RATES_NOTE, POSB_RATE_TABLE, POSB_SCHEMES, POSB_COMMON_RULES, POSB_SOURCE } from './savings'
 import { IPPB_ABOUT, IPPB_MILESTONES, IPPB_ACCOUNTS, IPPB_DOORSTEP, IPPB_SERVICES, IPPB_CHARGES_NOTE, IPPB_APP, IPPB_EXAM_FACTS } from './ippb'
@@ -30,7 +30,7 @@ export const KNOWLEDGE_BASE: KnowledgeBase = {
   meta: {
     app: 'DAK 360',
     updatedAt: RATES_UPDATED,
-    version: '2.0.0',
+    version: '2.1.0',
   },
 
   rates: {
@@ -47,6 +47,8 @@ export const KNOWLEDGE_BASE: KnowledgeBase = {
     parcelTables: PARCEL_TABLES,
     lastMile: LAST_MILE,
     parcelDiscounts: PARCEL_DISCOUNTS,
+    parcelWalkinDiscounts: PARCEL_WALKIN_DISCOUNTS,
+    parcelServiceStandards: PARCEL_SERVICE_STANDARDS,
     parcelRules: PARCEL_RULES,
     parcelRegulations: PARCEL_REGULATIONS,
     international: INTERNATIONAL,

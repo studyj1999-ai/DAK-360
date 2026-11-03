@@ -253,6 +253,17 @@ export interface KnowledgeBase {
       rows: { monthly: string; credit: string; advance: string }[]
       note: string
     }
+    parcelWalkinDiscounts: {
+      title: string
+      rows: { daily: string; discount: string }[]
+      note: string
+    }
+    parcelServiceStandards: {
+      title: string
+      rows: { category: string; time: string }[]
+      branchOfficeNote: string
+      localMeans: string[]
+    }
     parcelRules: string[]
     parcelRegulations: string[]
     international: {

@@ -124,7 +124,38 @@ export const PARCEL_DISCOUNTS = {
     { monthly: '₹1,00,00,001 – ₹5,00,00,000', credit: '12%', advance: '14%' },
     { monthly: '₹5,00,00,001 and above', credit: '15%', advance: '17%' },
   ],
-  note: 'Credit-facility and advance-deposit-facility discounts apply on monthly revenue slabs. GST extra on all parcel tariffs.',
+  note: 'Applicable to contractual customers of India Post Parcel and Speed Post Parcel with effect from 01.08.2026, and subject to review from time to time. GST extra on all parcel tariffs.',
+}
+
+/** Walk-in customer discounts — official Speed Post Parcel product page. */
+export const PARCEL_WALKIN_DISCOUNTS = {
+  title: 'Walk-in customer discounts — daily revenue',
+  rows: [
+    { daily: '₹2,000 – ₹1,00,000', discount: '5%' },
+    { daily: 'Above ₹1,00,000', discount: '10%' },
+  ],
+  note: 'Applicable with the same sender’s address, irrespective of the number of bookings in a day.',
+}
+
+/**
+ * Service standards for delivery (from booking to delivery) — official
+ * product pages, indiapost.gov.in (Speed Post Parcel, Domestic).
+ */
+export const PARCEL_SERVICE_STANDARDS = {
+  title: 'Service Standards for Delivery (Booking to Delivery)',
+  rows: [
+    { category: 'Local *', time: '1–2 Days' },
+    { category: 'Metro–Metro', time: '1–3 Days' },
+    { category: 'State Capital to State Capital', time: '1–4 Days' },
+    { category: 'Same State', time: '1–4 Days' },
+    { category: 'Rest of the Country', time: '4–5 Days' },
+  ],
+  branchOfficeNote: 'For all categories of parcel, delivery in Branch Offices takes one additional day.',
+  localMeans: [
+    'Articles booked and to be delivered within identified PIN codes for Metro Cities.',
+    'Articles booked and to be delivered within Municipality limits for cities other than Metro cities.',
+    'Articles booked and to be delivered within the same PIN-code delivery jurisdiction for Small Towns (Kasbas) or Mufussil areas having no defined town delivery area.',
+  ],
 }
 
 export const PARCEL_RULES = [

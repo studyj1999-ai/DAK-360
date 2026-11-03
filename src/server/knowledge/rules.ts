@@ -89,6 +89,22 @@ export const RULE_TOPICS: RuleTopic[] = [
     ],
   },
   {
+    id: 'prohibited-items',
+    title: 'Prohibited & Restricted Articles',
+    source: 'Post Office Regulations, 2024 · official Prohibited Items guidance (indiapost.gov.in)',
+    points: [
+      'Postal articles must not contain explosives (gunpowder, dynamite, detonators and the like), or any inflammable, dangerous or filthy substance.',
+      'Prohibited classes of goods: corrosives (acids, alkalis), flammable liquids and solids, compressed/liquefied gases, oxidising substances, poisonous or infectious substances, and radioactive material.',
+      'Narcotic drugs and psychotropic substances must not be sent by post.',
+      'Obscene or indecent articles — and any article whose transmission by post is an offence — are prohibited.',
+      'Live animals are generally prohibited; the classic permitted exceptions are bees, leeches and silkworms, accepted only under prescribed conditions.',
+      'Indian currency notes and coins are subject to RBI/Government restrictions and may not be posted except as specially permitted.',
+      'Counterfeit or fictitious stamps, and counterfeit coins or currency notes, are refused; lottery tickets and advertisements are subject to the Lottery (Regulation) Act, 1998.',
+      'Prohibited articles are refused at booking; if detected in transit they are detained at the nearest post office and dealt with as instructed.',
+      'For international mail, the prohibitions of the destination postal administration and Indian customs rules apply in addition.',
+    ],
+  },
+  {
     id: 'grievance',
     title: 'Grievance Redressal',
     source: 'India Post complaint-registration guidelines · CPGRAMS',

@@ -1,8 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════
  * DAK 360 — KNOWLEDGE BRAIN · practice question bank (backend)
  * PYQ-style MCQs on the verified Nov 2026 rate book. New questions
- * q51–q60 cover 24/48 Speed Post, the document definition, MSSC,
- * deceased claims, walk-in discounts and compensation rules.
+ * q51–q62 cover 24/48 Speed Post, the document definition, MSSC,
+ * deceased claims, walk-in discounts, compensation rules, parcel
+ * service standards and prohibited articles.
  * ═══════════════════════════════════════════════════════════════════ */
 
 import type { QuizQuestion } from './types'
@@ -504,6 +505,22 @@ export const QUIZ_BANK: QuizQuestion[] = [
     options: ['1 financial year', '2 complete financial years', '3 complete financial years', '5 years'],
     answer: 2,
     explain: 'An account not operated for 3 complete financial years becomes silent; revive with fresh KYC and one transaction.',
+  },
+  {
+    id: 'q61',
+    subjectId: 'products',
+    q: 'As per the official delivery standards, a Speed Post Parcel booked and delivered Metro-to-Metro normally takes:',
+    options: ['1–2 days', '1–3 days', '4–5 days', '7 days'],
+    answer: 1,
+    explain: 'Metro-to-Metro standard is 1–3 days. Local is 1–2 days; State Capital to State Capital and Same State 1–4 days; Rest of the Country 4–5 days — and Branch Office delivery adds one additional day.',
+  },
+  {
+    id: 'q62',
+    subjectId: 'organisation',
+    q: 'Which of these live creatures is generally PERMITTED to be sent by post?',
+    options: ['Pet dog', 'Bees, leeches and silkworms', 'Pigeons', 'Aquarium fish'],
+    answer: 1,
+    explain: 'Live animals are generally prohibited in postal articles; the classic permitted exceptions are bees, leeches and silkworms, accepted only under prescribed conditions.',
   },
 ]
 

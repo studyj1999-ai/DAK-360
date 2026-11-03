@@ -7,7 +7,7 @@
  * ═══════════════════════════════════════════════════════════════════ */
 
 import { DOMESTIC_TARIFF, SPEED_POST_DOCS, SPEED_POST_FACTS, SPEED_2448, VAS_DOMESTIC, REMITTANCE } from './mail'
-import { PARCEL_TABLES, PARCEL_ZONE_LABELS, PARCEL_ZONES, LAST_MILE, PARCEL_DISCOUNTS, PARCEL_RULES } from './parcels'
+import { PARCEL_TABLES, PARCEL_ZONE_LABELS, PARCEL_ZONES, LAST_MILE, PARCEL_DISCOUNTS, PARCEL_WALKIN_DISCOUNTS, PARCEL_SERVICE_STANDARDS, PARCEL_RULES } from './parcels'
 import { INTERNATIONAL, RATES_UPDATED } from './international'
 import { POSB_RATE_TABLE, POSB_SCHEMES, POSB_COMMON_RULES, POSB_RATES_QUARTER } from './savings'
 import { IPPB_ACCOUNTS, IPPB_MILESTONES, IPPB_EXAM_FACTS, IPPB_ABOUT, IPPB_DOORSTEP } from './ippb'
@@ -56,7 +56,10 @@ function parcelSection(): string {
   lines.push(
     `- ${LAST_MILE.name}: ${LAST_MILE.rules.join('; ')} Slabs: ${LAST_MILE.slabs.map((s) => `${s.weight} ₹${s.deliveryOffice} at delivery office / ₹${s.hub} at hub`).join(' | ')}`,
   )
-  lines.push(`- Discounts: ${PARCEL_DISCOUNTS.rows.map((r) => `${r.monthly} → ${r.credit} credit / ${r.advance} advance`).join('; ')}`)
+  lines.push(`- Discounts: ${PARCEL_DISCOUNTS.rows.map((r) => `${r.monthly} → ${r.credit} credit / ${r.advance} advance`).join('; ')}. Walk-in daily-revenue discounts: ${PARCEL_WALKIN_DISCOUNTS.rows.map((r) => `${r.daily} → ${r.discount}`).join('; ')} (${PARCEL_WALKIN_DISCOUNTS.note})`)
+  lines.push(
+    `- Service standards (booking to delivery): ${PARCEL_SERVICE_STANDARDS.rows.map((r) => `${r.category} ${r.time}`).join('; ')}. ${PARCEL_SERVICE_STANDARDS.branchOfficeNote} "Local" means: ${PARCEL_SERVICE_STANDARDS.localMeans.join(' ')}`,
+  )
   lines.push(`- Zones: ${PARCEL_ZONES.map((z) => `${z.zone} = ${z.areas}`).join(' | ')}`)
   lines.push(
     'ZONE DETERMINATION RULE (explain to users): (1) Local = same city/town, or NCR municipal areas (all Delhi districts, Faridabad, Ghaziabad, Gurgaon, Gautam Budh Nagar); (2) Within State = origin and destination in the same state; (3) Zone/Metro = different states but SAME zone, or a metro within the same zone; (4) Other States = destination in a DIFFERENT zone. Examples: Delhi→Mumbai = OTHER STATES. Mumbai→Nagpur = WITHIN STATE. Delhi→Gurugram = LOCAL. Chennai→Bengaluru = ZONE/METRO. Apply this rule before quoting any parcel rate.',

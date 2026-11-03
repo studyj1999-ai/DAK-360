@@ -1,9 +1,10 @@
 'use client'
 
-/* DAK 360 — Rates & Bookings view (Task 2-b)
+/* DAK 360 — Rates & Bookings view
    Domestic tariff · Speed Post · Parcels · VAS & remittance · International ·
-   interactive postage / parcel / VAS calculators. All figures from the
-   verified rate book (src/data/rates.ts, updated 3 Nov 2026). */
+   interactive postage / parcel / VAS calculators. All figures come from the
+   verified backend knowledge brain (src/server/knowledge, served by
+   /api/knowledge; rates updated 3 Nov 2026). */
 
 import { useState, type ComponentType } from 'react'
 import { motion } from 'framer-motion'
@@ -30,6 +31,7 @@ import {
   ShieldCheck,
   Sparkles,
   Stamp,
+  Timer,
   Truck,
   TriangleAlert,
   Zap,
@@ -278,6 +280,8 @@ function ParcelTab() {
   const PARCEL_ZONE_LABELS = kb.rates.parcelZoneLabels
   const LAST_MILE = kb.rates.lastMile
   const PARCEL_DISCOUNTS = kb.rates.parcelDiscounts
+  const PARCEL_WALKIN = kb.rates.parcelWalkinDiscounts
+  const PARCEL_STANDARDS = kb.rates.parcelServiceStandards
   const PARCEL_RULES = kb.rates.parcelRules
   const PARCEL_REGULATIONS = kb.rates.parcelRegulations
   const table = PARCEL_TABLES.find((t) => t.id === tableId) ?? PARCEL_TABLES[0]
@@ -331,6 +335,28 @@ function ParcelTab() {
         </Card>
       </motion.div>
 
+      <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.06 }}>
+        <Card>
+          <Kicker icon={Timer}>{PARCEL_STANDARDS.title}</Kicker>
+          <RateTable
+            head={['Success indicator', 'Average time taken']}
+            rows={PARCEL_STANDARDS.rows.map((r) => [r.category, r.time])}
+            caption="Official product pages — indiapost.gov.in · 'Local' explained below"
+            dense
+          />
+          <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-400">{PARCEL_STANDARDS.branchOfficeNote}</p>
+          <p className="mt-4 text-[11px] font-black uppercase tracking-wider text-slate-400">“Local” means</p>
+          <ul className="mt-2 space-y-1.5">
+            {PARCEL_STANDARDS.localMeans.map((l) => (
+              <li key={l} className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-300">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                {l}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </motion.div>
+
       <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.08 }}>
         <Card>
           <Kicker icon={Truck}>{LAST_MILE.name}</Kicker>
@@ -361,6 +387,14 @@ function ParcelTab() {
             dense
           />
           <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-400">{PARCEL_DISCOUNTS.note}</p>
+
+          <p className="mt-5 text-[11px] font-black uppercase tracking-wider text-slate-400">{PARCEL_WALKIN.title}</p>
+          <RateTable
+            head={['Daily revenue', 'Discount for Speed Post']}
+            rows={PARCEL_WALKIN.rows.map((r) => [r.daily, r.discount])}
+            dense
+          />
+          <p className="mt-2.5 text-[11.5px] leading-relaxed text-slate-400">{PARCEL_WALKIN.note}</p>
         </Card>
       </motion.div>
 

@@ -14,6 +14,9 @@ import type { KnowledgeBase } from '@/lib/knowledge'
 
 const CACHE_KEY = 'dak360:knowledge:v2'
 
+/** Must match KNOWLEDGE_BASE.meta.version — bump both when content ships. */
+const KB_VERSION = '2.1.0'
+
 interface KnowledgeCtx {
   kb: KnowledgeBase | null
   ready: boolean
@@ -30,7 +33,7 @@ function readCache(): KnowledgeBase | null {
     if (!raw) return null
     const parsed = JSON.parse(raw) as KnowledgeBase
     // invalidate when the backend ships a new version
-    if (parsed?.meta?.version !== '2.0.0') return null
+    if (parsed?.meta?.version !== KB_VERSION) return null
     return parsed
   } catch {
     return null
