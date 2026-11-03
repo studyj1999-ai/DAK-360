@@ -33,6 +33,7 @@ const SCHEME_NAMES: Record<AdvisorComparisonCode, string> = {
   KVP: "Kisan Vikas Patra",
   PPF: "Public Provident Fund",
   SSY: "Sukanya Samriddhi Account",
+  MSSC: "Mahila Samman Savings Certificate",
 };
 
 function annualContribution(amount: number, mode: AdvisorInvestmentMode): number {
@@ -86,6 +87,11 @@ function asRow(input: AdvisorComparisonInput, code: AdvisorComparisonCode): Advi
     months = Math.max(0, 21 * 12 - input.girlChildAge * 12);
     amountBasis = `${input.mode === "monthly" ? `₹${input.amount.toLocaleString("en-IN")}/month → ` : ""}₹${annualAmount.toLocaleString("en-IN")}/year; deposits capped at 15 years`;
     eligibilityNote = `Child age ${input.girlChildAge}: preliminary advisor screen only; confirm official SSY eligibility and deposit limits.`;
+  } else if (code === "MSSC") {
+    if (input.mode !== "lumpsum") return null;
+    months = 24;
+    compounding = "quarterly";
+    eligibilityNote = "MSSC is for women depositors (a guardian can open for a minor girl); ₹2 lakh cap per financial year in aggregate.";
   }
 
   const calculation = calculatePostalProjection({
@@ -115,6 +121,6 @@ function asRow(input: AdvisorComparisonInput, code: AdvisorComparisonCode): Advi
 /** Uses the shared current-rate layer and canonical calculator; it deliberately excludes PLI/RPLI. */
 export function buildAdvisorSchemeComparisons(input: AdvisorComparisonInput): AdvisorComparisonRow[] {
   if (input.age < 18 || input.amount <= 0) return [];
-  const codes: AdvisorComparisonCode[] = ["RD", "TD", "MIS", "SCSS", "NSC", "KVP", "PPF", "SSY"];
+  const codes: AdvisorComparisonCode[] = ["RD", "TD", "MIS", "SCSS", "NSC", "KVP", "PPF", "SSY", "MSSC"];
   return codes.map((code) => asRow(input, code)).filter((row): row is AdvisorComparisonRow => row !== null);
 }

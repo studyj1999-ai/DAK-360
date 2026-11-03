@@ -95,7 +95,7 @@ const COMPARISON_ROWS: Array<{
     official: "no",
     officialNote: "Static feature pages",
     dak360: "yes",
-    dak360Note: "9 schemes priced & ranked per age",
+    dak360Note: "All schemes (incl. MSSC) priced & ranked per age",
   },
   {
     capability: "Ask any postal question, get a sourced answer",

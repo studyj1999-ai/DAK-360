@@ -31,7 +31,7 @@ describe("Why DAK-360 — the honest difference infographic", () => {
     expect(source).toContain("Postman, MTS, Mail Guard, GDS");
     expect(source).toContain("Academy, PYQ bank, mock tests");
     expect(source).toContain("method + source");
-    expect(source).toContain("9 schemes priced & ranked per age");
+    expect(source).toContain("All schemes (incl. MSSC) priced & ranked per age");
     expect(source).toContain("DAK AI + offline knowledge bank");
     expect(source).toContain("Box & roll engine, ÷6000");
   });

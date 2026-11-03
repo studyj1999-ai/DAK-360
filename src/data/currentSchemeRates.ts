@@ -1,5 +1,5 @@
 export type CurrentSchemeRate = {
-  code: "SB" | "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY";
+  code: "SB" | "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "MSSC";
   rate: number;
   label: string;
   sourceUrl: string;
@@ -10,12 +10,17 @@ export type CurrentSchemeRate = {
 };
 
 export const CURRENT_SMALL_SAVINGS_SOURCE = {
-  title: "Government of India — Small Savings Rates, Q2 FY 2026–27",
-  notificationUrl: "https://dea.gov.in/files/budget_division_documents/Q2ROI.pdf",
-  verifiedOn: "2026-08-26",
-  effectiveFrom: "2026-07-01",
-  effectiveTo: "2026-09-30",
-  nextPeriodStarts: "2026-10-01",
+  title: "Government of India — Small Savings Rates, Q3 FY 2026–27",
+  notificationUrl: "https://dea.gov.in/files/budget_division_documents/Q3ROI.pdf",
+  verifiedOn: "2026-10-31",
+  effectiveFrom: "2026-10-01",
+  effectiveTo: "2026-12-31",
+  nextPeriodStarts: "2027-01-01",
+  // Rates carried forward unchanged from Q2 FY27 (1 Jul – 30 Sep 2026).
+  // The Q3 notification keeps every small-savings rate at the same level;
+  // the numbers below are the same declared rates, re-verified for the
+  // new quarter.
+  note: "Rates unchanged from the previous quarter — re-verified for Q3 FY 2026–27.",
 } as const;
 
 const INDIA_POST_SAVINGS_URL = "https://www.indiapost.gov.in/banking-services/savings";
@@ -35,6 +40,7 @@ export const CURRENT_SCHEME_RATES: Record<CurrentSchemeRate["code"], CurrentSche
   KVP: { code: "KVP", rate: 7.5, label: "7.5% p.a. · doubles in 115 months", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
   PPF: { code: "PPF", rate: 7.1, label: "7.1% p.a. · yearly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
   SSY: { code: "SSY", rate: 8.2, label: "8.2% p.a. · yearly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
+  MSSC: { code: "MSSC", rate: 7.5, label: "7.5% p.a. · quarterly compounded, 2-year certificate", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
 };
 
 export const CURRENT_TD_RATES: Record<number, number> = {

@@ -1,4 +1,4 @@
-export type PostalCalculatorCode = "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "SB";
+export type PostalCalculatorCode = "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "SB" | "MSSC";
 
 export interface PostalCalculatorInput {
   code: PostalCalculatorCode;

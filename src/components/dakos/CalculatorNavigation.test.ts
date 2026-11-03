@@ -90,13 +90,14 @@ describe("Calculator navigation", () => {
     expect(ssy?.maturityValue).toBeGreaterThan(ssy?.totalInvestment ?? 0);
   });
 
-  it("uses verified current Q2 FY 2026–27 rates and the selected TD tenure rate", () => {
-    expect(CURRENT_SMALL_SAVINGS_SOURCE.effectiveFrom).toBe("2026-07-01");
-    expect(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toBe("2026-09-30");
+  it("uses verified current Q3 FY 2026–27 rates and the selected TD tenure rate", () => {
+    expect(CURRENT_SMALL_SAVINGS_SOURCE.effectiveFrom).toBe("2026-10-01");
+    expect(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toBe("2026-12-31");
     expect(CURRENT_SCHEME_RATES.RD.rate).toBe(6.7);
     expect(CURRENT_SCHEME_RATES.MIS.rate).toBe(7.4);
     expect(CURRENT_SCHEME_RATES.SCSS.rate).toBe(8.2);
     expect(CURRENT_SCHEME_RATES.SSY.rate).toBe(8.2);
+    expect(CURRENT_SCHEME_RATES.MSSC.rate).toBe(7.5);
     expect(getCurrentSchemeRate("TD", 12)?.rate).toBe(6.9);
     expect(getCurrentSchemeRate("TD", 24)?.rate).toBe(7.0);
     expect(getCurrentSchemeRate("TD", 36)?.rate).toBe(7.1);

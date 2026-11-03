@@ -10,6 +10,11 @@ const circulars = readFileSync(new URL("./CircularIntelligence.tsx", import.meta
 const calendar = readFileSync(new URL("./PostalCalendar.tsx", import.meta.url), "utf8");
 const developer = readFileSync(new URL("./DeveloperConsole.tsx", import.meta.url), "utf8");
 const ippb = readFileSync(new URL("./business/IppbDesk.tsx", import.meta.url), "utf8");
+const settings = readFileSync(new URL("./SettingsPage.tsx", import.meta.url), "utf8");
+const pincode = readFileSync(new URL("./PincodeFinderPage.tsx", import.meta.url), "utf8");
+const barcode = readFileSync(new URL("./BarcodeFinderPage.tsx", import.meta.url), "utf8");
+const notifications = readFileSync(new URL("./OfficialNotificationsPage.tsx", import.meta.url), "utf8");
+const assistant = readFileSync(new URL("./DakAssistant.tsx", import.meta.url), "utf8");
 const page = readFileSync(new URL("../../app/page.tsx", import.meta.url), "utf8");
 
 describe("BackBar — the shared sticky back row", () => {
@@ -74,5 +79,27 @@ describe("hidden sections get a pinned road home", () => {
     expect(page).toContain('<DeveloperConsole onClose={() => navigateTo("settings")} />');
     expect(page).toContain('<CircularIntelligence onXpEarn={addXp} onBack={() => navigateTo("dashboard")} />');
     expect(page).toContain('<PostalCalendar onBack={() => navigateTo("dashboard")} />');
+  });
+});
+
+describe("every top-level feature gets a proper back row", () => {
+  it("Settings pins the way back to the Dashboard — the missing one users hit", () => {
+    expect(settings).toContain('onNavigate && <BackBar onBack={() => onNavigate("dashboard")} label="Dashboard" />');
+  });
+
+  it("Find Post Office, Barcode Finder and Notifications pin the way back", () => {
+    for (const source of [pincode, barcode, notifications]) {
+      expect(source).toContain('onBack?: () => void');
+      expect(source).toContain('onBack && <BackBar onBack={onBack} label="Dashboard" />');
+    }
+    expect(page).toContain('<PincodeFinderPage onBack={() => navigateTo("dashboard")} />');
+    expect(page).toContain('<BarcodeFinderPage onBack={() => navigateTo("dashboard")} />');
+    expect(page).toContain('<OfficialNotificationsPage onBack={() => navigateTo("dashboard")} />');
+  });
+
+  it("the assistant closes through a proper back arrow labelled Back", () => {
+    expect(assistant).toContain('aria-label="Back to dashboard"');
+    expect(assistant).toContain("<ArrowLeft");
+    expect(assistant).not.toContain("aria-label=\"Close chat\"");
   });
 });

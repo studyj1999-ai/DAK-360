@@ -31,25 +31,41 @@ describe("Dashboard/Home hierarchy", () => {
                 expect(page).toContain('initialFeature={businessInitialFeature}');
         });
 
-        it("greets with the selected role — personal as well as time-aware", () => {
+        it("leads with the selected role's advantages — the home page changes with the role", () => {
                 // The greeting follows the clock and rides with the chosen role.
                 expect(dashboard).toContain("Good morning");
                 expect(dashboard).toContain("profile.label");
                 expect(dashboard).toContain("getHours()");
+                // The role edge: per-role advantage cards keyed off the four roles.
+                expect(dashboard).toContain("const ROLE_HOME: Record<UserRole,");
+                expect(dashboard).toContain("Your {profile ? profile.label : \"Aspirant\"} edge");
+                for (const role of ["ASPIRANT", "EMPLOYEE", "CUSTOMER", "ADMIN"]) {
+                        expect(dashboard).toContain(`${role}: {`);
+                }
         });
 
-        it("keeps the other workspaces and calculator access one tap away", () => {
-                expect(dashboard).toContain('id: "academy"');
-                expect(dashboard).toContain('id: "bookings"');
-                expect(dashboard).toContain('label: "Bookings"');
-                expect(dashboard).toContain('id: "pincode"');
-                expect(dashboard).toContain('label: "Find Post Office"');
-                expect(dashboard).toContain('id: "barcode"');
-                expect(dashboard).toContain('id: "notifications"');
-                expect(dashboard).toContain('id: "calculators"');
-                expect(dashboard).toContain('id: "assistant"');
-                expect(dashboard).toContain('onClick={() => onNavigate(w.id)}');
+        it("replaces the workspace list with a proper DAK AI feature — role-tuned prompt chips", () => {
+                // The old "More workspaces" tile list is gone from the home screen.
+                expect(dashboard).not.toContain("More workspaces");
+                expect(dashboard).not.toContain("const WORKSPACES:");
+                // In its place: the DAK AI feature block with role-tuned prompts
+                // that open the chat with the question already asked.
+                expect(dashboard).toContain("DAK AI — your postal brain");
+                expect(dashboard).toContain("aiPrompts");
+                expect(dashboard).toContain("onAskAI ? onAskAI(prompt) : onNavigate(\"assistant\")");
+                expect(dashboard).toContain("Open the command chat");
+                // The assistant seed rides from the home screen through the router.
+                expect(page).toContain("onAskAI={(q) => navigateTo(\"assistant\", undefined, q)}");
+                expect(page).toContain("initialQuestion={assistantSeed ?? undefined}");
+        });
+
+        it("keeps calculator access one tap away and honours the vertical-list language", () => {
                 expect(dashboard).toContain("Open postal calculators");
+                expect(dashboard).toContain('onNavigate("calculators")');
+                expect(dashboard).toContain("dak-stagger space-y-2");
+                expect(dashboard).toContain("flex w-full min-w-0 items-center gap-3");
+                expect(dashboard).not.toContain("grid grid-cols-2 gap-2 sm:grid-cols-3");
+                expect(dashboard).not.toContain("grid grid-cols-2 gap-2.5");
         });
 
         it("presents tools as a vertical list of full-width rows — one per line, not a card grid", () => {

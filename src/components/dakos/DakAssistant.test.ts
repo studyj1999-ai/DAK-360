@@ -11,10 +11,10 @@ describe("unified DAK AI workspace", () => {
 
     expect(dashboard).toContain('onClick={() => onNavigate("assistant")}');
     expect(page).toContain('{ id: "assistant", label: "DAK AI"');
-    expect(page).toContain('<DakAssistant role={role} onXpEarn={addXp} onClose={() => navigateTo("dashboard")} />');
+    expect(page).toContain('<DakAssistant role={role} onXpEarn={addXp} onClose={() => navigateTo("dashboard")} initialQuestion={assistantSeed ?? undefined} />');
   });
 
-        it("opens a blank chat with a close control and no pre-filled suggestions", () => {
+        it("opens a blank chat with a back control and no pre-filled suggestions", () => {
                 const assistant = readSource("./DakAssistant.tsx");
 
                 expect(assistant).not.toContain("DAK_AI_QUICK_STARTS");
@@ -25,6 +25,12 @@ describe("unified DAK AI workspace", () => {
                 expect(assistant).toContain("onClose");
                 expect(assistant).toContain("Command chat");
                 expect(assistant).not.toContain("Free fallback AI provider");
+                // The way out is a proper back arrow, not a bare close X — and the
+                // home-screen seed is asked once, on mount, never re-fired.
+                expect(assistant).toContain('aria-label="Back to dashboard"');
+                expect(assistant).not.toContain('aria-label="Close chat"');
+                expect(assistant).toContain("initialQuestion");
+                expect(assistant).toContain("const seeded = useRef(false);");
         });
 
         it("labels source modes and prevents stale generic financial and insurance claims", () => {

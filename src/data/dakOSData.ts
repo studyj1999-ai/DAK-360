@@ -686,5 +686,6 @@ export const schemes: SchemeConfig[] = [
   { code: "KVP", name: "Kisan Vikas Patra", interestRate: 7.5, compounding: "yearly", minAmount: 1000, maxAmount: 0, minTenureMonths: 115, maxTenureMonths: 115, taxBenefit: false, notes: "Doubles in 115 months (9 years 7 months). No 80C." },
   { code: "PPF", name: "Public Provident Fund", interestRate: 7.1, compounding: "yearly", minAmount: 500, maxAmount: 150000, minTenureMonths: 180, maxTenureMonths: 180, taxBenefit: true, notes: "15-yr extendable in 5-yr blocks. 80C. Tax-free interest." },
   { code: "SSY", name: "Sukanya Samriddhi Yojana", interestRate: 8.2, compounding: "yearly", minAmount: 250, maxAmount: 150000, minTenureMonths: 252, maxTenureMonths: 252, taxBenefit: true, notes: "Girl child <10 yr. 21-yr tenure. Deposit for 15 yrs. 80C. Tax-free." },
+  { code: "MSSC", name: "Mahila Samman Savings Certificate", interestRate: 7.5, compounding: "quarterly", minAmount: 1000, maxAmount: 200000, minTenureMonths: 24, maxTenureMonths: 24, taxBenefit: false, notes: "2-yr certificate (since 1 Apr 2023). Women depositors — a guardian can open for a minor girl. ₹2 lakh cap per financial year. Quarterly compounding." },
 ];
 

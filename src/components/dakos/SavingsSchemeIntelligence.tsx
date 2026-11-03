@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Package, ChevronDown, CheckCircle2, ExternalLink, User, FileText, Info,
   Calculator as CalcIcon, CalendarDays, Smartphone, HandCoins, UserCheck, ArrowRight,
-  Sparkles,
+  Sparkles, HeartHandshake,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -35,7 +35,7 @@ import {
 
 interface Props { onOpenInsurance?: () => void; }
 
-const SAVINGS_CATEGORIES = ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF"];
+const SAVINGS_CATEGORIES = ["Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF", "MSSC"];
 
 const CARD_TONES: Record<string, { tone: string; icon: string }> = {
   SB: { tone: "from-sky-500 to-cyan-500", icon: "🏦" },
@@ -47,7 +47,9 @@ const CARD_TONES: Record<string, { tone: string; icon: string }> = {
   KVP: { tone: "from-lime-500 to-green-500", icon: "🌾" },
   SSA: { tone: "from-pink-500 to-rose-500", icon: "👧" },
   PPF: { tone: "from-teal-500 to-cyan-500", icon: "🛡️" },
+  MSSC: { tone: "from-fuchsia-500 to-purple-500", icon: "👩" },
   IPPB: { tone: "from-red-500 to-rose-600", icon: "📱" },
+  PMC: { tone: "from-teal-600 to-emerald-700", icon: "🧒" },
 };
 
 /** productsData code → currentSchemeRates code (SSA is stored as SSY in the rate layer). */
@@ -201,11 +203,12 @@ const AMOUNT_CHIPS: Record<string, number[]> = {
   KVP: [1000, 10000, 50000],
   PPF: [500, 50000, 150000],
   SSY: [250, 50000, 150000],
+  MSSC: [10000, 100000, 200000],
 };
 
 const DEFAULT_AMOUNT: Record<string, number> = {
   SB: 50000, RD: 1000, TD: 100000, MIS: 500000, SCSS: 1000000,
-  NSC: 100000, KVP: 50000, PPF: 150000, SSY: 150000,
+  NSC: 100000, KVP: 50000, PPF: 150000, SSY: 150000, MSSC: 100000,
 };
 
 function SchemeCalc({ code }: { code: PostalCalculatorCode }) {
@@ -408,9 +411,9 @@ function isPPFSSY(code: string) {
 
 function IppbCalc() {
   const [balanceStr, setBalanceStr] = useState("50000");
-  const [premium, setPremium] = useState(false);
   const balance = parseInt(balanceStr) || 0;
-  const rate = premium ? 2.5 : 2.0;
+  // IPPB pays a single card rate on savings balances — 4.0% p.a.
+  const rate = 4.0;
   const yearly = (balance * rate) / 100;
   const monthly = yearly / 12;
   const CAP = 200000;
@@ -446,18 +449,11 @@ function IppbCalc() {
             </div>
           </div>
           <div>
-            <Label className="text-[10px]">Account type</Label>
-            <div className="mt-1 grid grid-cols-2 gap-1">
-              {[{ v: false, label: "Regular — 2.0%" }, { v: true, label: "Premium — 2.5%" }].map((opt) => (
-                <button key={opt.label} type="button" onClick={() => setPremium(opt.v)}
-                  className={`rounded-lg border px-2 py-1.5 text-[10px] font-bold transition-colors ${
-                    premium === opt.v ? "border-red-600 bg-red-600 text-white" : "border-border bg-card text-muted-foreground hover:border-red-400"
-                  }`}>
-                  {opt.label}
-                </button>
-              ))}
+            <Label className="text-[10px]">Card rate</Label>
+            <div className="mt-1 rounded-lg border border-red-500/30 bg-red-500/5 px-3 py-1.5 text-[10px] font-bold text-red-700 dark:text-red-300">
+              4.0% p.a. on savings balance
             </div>
-            <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">Rates for Q1 FY27 — the counter confirms the day&apos;s card rate.</p>
+            <p className="mt-1 text-[9px] leading-3.5 text-muted-foreground">The single card rate for every savings balance — the counter confirms the day&apos;s rate.</p>
           </div>
         </div>
 
@@ -665,7 +661,7 @@ function IppbRow({ product }: { product: Product }) {
           <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">{product.tagline}</p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-sm font-black leading-5 text-primary tabular-nums">2.0<span className="text-[9px]">–2.5%</span></p>
+          <p className="text-sm font-black leading-5 text-primary tabular-nums">4.0<span className="text-[9px]">% p.a.</span></p>
           <p className="text-[8px] leading-3 text-muted-foreground">savings rate</p>
         </div>
         <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
@@ -690,7 +686,7 @@ function IppbRow({ product }: { product: Product }) {
               <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
                 <StatTile label="Minimum" value="₹0 — zero balance" />
                 <StatTile label="Balance cap" value="₹2,00,000 (RBI)" />
-                <StatTile label="Interest" value="2.0% · 2.5% premium" tone="text-primary" />
+                <StatTile label="Interest" value="4.0% p.a. — savings" tone="text-primary" />
                 <StatTile label="Doorstep fee" value="₹5–25 / visit" />
               </div>
 
@@ -739,6 +735,105 @@ function IppbRow({ product }: { product: Product }) {
   );
 }
 
+// ─── PMC row — the children's benefit shelf (no calculator: no rate, no deposit) ──
+
+function PmcRow({ product }: { product: Product }) {
+  const [open, setOpen] = useState(false);
+  const tone = CARD_TONES.PMC;
+
+  return (
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-teal-600/40 shadow-md" : "border-border bg-card hover:border-teal-600/30"}`}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-2.5 text-left transition-colors hover:bg-muted/40"
+      >
+        <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-base shadow-sm ${tone.tone}`}>
+          {tone.icon}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span className="text-xs font-black leading-tight">PMC</span>
+            <span className="truncate text-[10px] font-semibold text-muted-foreground">· PM CARES for Children</span>
+            <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-teal-600/50 text-teal-700 dark:text-teal-300">BENEFIT SCHEME</Badge>
+          </div>
+          <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">{product.tagline}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <p className="text-sm font-black leading-5 text-primary tabular-nums">₹10<span className="text-[9px]"> lakh</span></p>
+          <p className="text-[8px] leading-3 text-muted-foreground">corpus, not a rate</p>
+        </div>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            <div className="space-y-2.5 border-t border-border/70 p-2.5">
+              <p className="text-[11px] leading-[1.65] text-foreground/85">
+                PM CARES for Children is a benefit scheme, not a deposit product — a ₹10 lakh corpus held in the
+                child&apos;s name at the post office. No public rate is declared on it, so it never appears in the
+                rate board above: the honest figure is the corpus itself, the ₹4,000 monthly stipend until 18,
+                and the payout at 23. Enrolment is departmental (COVID-19 orphan status verified by the district
+                administration); the counter keeps the account, pays the stipend and settles the maturity.
+              </p>
+
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                <StatTile label="Corpus" value="₹10,00,000 fixed" />
+                <StatTile label="Stipend" value="₹4,000 / month till 18" />
+                <StatTile label="Maturity" value="Paid at 23" tone="text-primary" />
+                <StatTile label="Openable by public" value="No — departmental" />
+              </div>
+
+              <div className="grid gap-1.5 md:grid-cols-2">
+                <DetailsFold icon={UserCheck} title="Who it covers">
+                  <ul className="space-y-1">
+                    {product.eligibility.map((line) => (
+                      <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
+                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                </DetailsFold>
+                <DetailsFold icon={HandCoins} title="The claim route">
+                  <ul className="space-y-1">
+                    {product.claimProcess.map((line) => (
+                      <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
+                        <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5 text-[9px] leading-3.5 text-muted-foreground">
+                    On the holder&apos;s death before maturity, the balance follows the certificate claim route with
+                    the death certificate.
+                  </p>
+                </DetailsFold>
+              </div>
+
+              <a
+                href="https://www.indiapost.gov.in/banking-services/savings"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[9px] text-muted-foreground hover:text-primary hover:underline"
+              >
+                Reference: India Post saving schemes <ExternalLink className="h-2.5 w-2.5" />
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 // ─── related schemes — "pairs well with", each one unfoldable ──────────────
 
 /** The pairing map — what to consider next when a scheme is open. */
@@ -747,6 +842,11 @@ const RELATED: Record<string, { code: string; why: string }[]> = {
     { code: "RD", why: "Turn a standing balance into a monthly habit — ₹100 a month starts an RD." },
     { code: "PPF", why: "Park money you will not touch — 15 years of tax-free compounding." },
     { code: "TD", why: "Lock a lump for a fixed term at a higher rate than savings." },
+  ],
+  MSSC: [
+    { code: "SB", why: "Park the remainder — the ₹2 lakh yearly cap leaves the rest in savings." },
+    { code: "PPF", why: "Want a longer run than 2 years? PPF compounds tax-free for 15." },
+    { code: "TD", why: "A fixed-term alternative if the 2-year window is what matters." },
   ],
   RD: [
     { code: "TD", why: "Have a lump instead of monthly? TD pays a similar rate from day one." },
@@ -1157,7 +1257,7 @@ function ExploreRow({ row, amount }: { row: {
 
 const RATE_BAR_COLORS: Record<string, string> = {
   SCSS: "#8b5cf6", SSY: "#ec4899", NSC: "#6366f1", TD: "#d97706", KVP: "#84cc16",
-  MIS: "#f43f5e", PPF: "#14b8a6", RD: "#f97316", SB: "#0ea5e9",
+  MIS: "#f43f5e", PPF: "#14b8a6", RD: "#f97316", SB: "#0ea5e9", MSSC: "#a855f7",
 };
 
 export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
@@ -1168,6 +1268,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
     [],
   );
   const ippbProduct = useMemo(() => products.find((p) => p.code === "IPPB"), []);
+  const pmcProduct = useMemo(() => products.find((p) => p.code === "PMC"), []);
   /* Rate board rows sorted highest first — one glance shows today's best return. */
   const rateBoard = useMemo(
     () => [...savingsProducts]
@@ -1178,6 +1279,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
         note: p.code === "TD" ? "rate moves with tenure — 1y 6.9% to 5y 7.5%"
           : p.code === "KVP" ? "doubles the deposit in 115 months"
           : p.code === "MIS" ? "paid out monthly, not compounded"
+          : p.code === "MSSC" ? "2-year certificate for women depositors"
           : undefined,
         color: RATE_BAR_COLORS[p.code] ?? "#14b8a6",
       })),
@@ -1244,7 +1346,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
             </div>
           </Card>
 
-          {/* the 9 scheme rows */}
+          {/* the 10 scheme rows — every declared-rate scheme on the shelf */}
           <div className="space-y-1.5">
             {savingsProducts.map((p) => (
               <SchemeRow key={p.code} product={p} />
@@ -1259,6 +1361,16 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
               <span className="text-[9px] text-muted-foreground">savings, doorstep banking, and its own claim route</span>
             </div>
             {ippbProduct && <IppbRow product={ippbProduct} />}
+          </div>
+
+          {/* PMC — the children's benefit shelf */}
+          <div className="pt-1">
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <HeartHandshake className="h-3.5 w-3.5 text-teal-700 dark:text-teal-300" />
+              <h3 className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">PMC — the children&apos;s benefit shelf</h3>
+              <span className="text-[9px] text-muted-foreground">the ₹10 lakh corpus scheme, kept by the post office</span>
+            </div>
+            {pmcProduct && <PmcRow product={pmcProduct} />}
           </div>
         </>
       ) : view === "explore" ? (

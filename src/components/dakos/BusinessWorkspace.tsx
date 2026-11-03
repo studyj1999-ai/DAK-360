@@ -32,7 +32,7 @@ interface Props {
  * with their claims, the customer advisor and the IPPB health shelf. */
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
   { id: "insurance", label: "PLI / RPLI Insurance", desc: "DOB check, premiums, maturity & claims", icon: ShieldCheck, gradient: "from-rose-500 to-orange-500" },
-  { id: "savings", label: "Savings & Claims", desc: "9 schemes, current rates, claim procedures", icon: TrendingUp, gradient: "from-teal-500 to-cyan-500" },
+  { id: "savings", label: "Savings & Claims", desc: "All schemes + IPPB & PMC, current rates, claim procedures", icon: TrendingUp, gradient: "from-teal-500 to-cyan-500" },
   { id: "advisory", label: "Customer Advisor", desc: "DOB + amount → suitable schemes", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
   { id: "ippb", label: "IPPB Health Cover", desc: "Health plans at the postal counter", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },
 ];

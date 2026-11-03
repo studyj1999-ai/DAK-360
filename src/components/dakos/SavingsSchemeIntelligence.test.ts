@@ -53,7 +53,7 @@ describe("Savings Scheme Intelligence", () => {
     expect(savings).toContain("function RelatedFold(");
     expect(savings).toContain('rel.code === "SSA" ? "SSA" : rel.code');
     // pairing coverage: every savings code has at least one related scheme
-    for (const code of ["SB:", "RD:", "TD:", "MIS:", "SCSS:", "NSC:", "KVP:", "SSA:", "PPF:"]) {
+    for (const code of ["SB:", "RD:", "TD:", "MIS:", "SCSS:", "NSC:", "KVP:", "SSA:", "PPF:", "MSSC:"]) {
       expect(savings).toContain(`  ${code} [`);
     }
   });
@@ -92,6 +92,20 @@ describe("Savings Scheme Intelligence", () => {
     expect(savings).toContain('IppbCalc');
     expect(savings).toContain('Payments-bank cap');
     expect(savings).toContain('nominee claims with the IPPB claim form');
+    // IPPB pays one real card rate — the fabricated 2.0/2.5 tiers are gone.
+    expect(savings).toContain('4.0% p.a. on savings balance');
+    expect(savings).not.toContain('Premium — 2.5%');
+  });
+
+  it("adds MSSC to the shelf and gives PM CARES its own benefit row — no rate, no calculator", () => {
+    // MSSC: a real declared-rate scheme, full integration.
+    expect(savings).toContain('"Savings Account", "RD", "TD", "MIS", "SCSS", "NSC", "KVP", "SSA", "PPF", "MSSC"');
+    expect(savings).toContain('2-year certificate for women depositors');
+    expect(savings).toContain('MSSC: [10000, 100000, 200000]');
+    // PMC: a benefit corpus — honest about having no declared rate.
+    expect(savings).toContain("PMC — the children's benefit shelf");
+    expect(savings).toContain('₹10,00,000 fixed');
+    expect(savings).toContain('Openable by public');
   });
 
   it("keeps closure, loan and death-claim outcomes source-bounded rather than quoting a local payable amount", () => {

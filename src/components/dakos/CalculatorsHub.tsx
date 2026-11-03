@@ -33,7 +33,7 @@ import {
   estimateIndicativePremium,
 } from "@/lib/insuranceIntelligence";
 
-type CalcType = "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "SB" | "PLI" | "RPLI";
+type CalcType = "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "SB" | "MSSC" | "PLI" | "RPLI";
 
 interface CalcMeta {
   code: CalcType;
@@ -52,6 +52,7 @@ const CALCULATORS: CalcMeta[] = [
   { code: "KVP", name: "KVP Calculator", icon: "🌾", description: "Kisan Vikas Patra", color: "from-red-500 to-rose-500" },
   { code: "PPF", name: "PPF Calculator", icon: "🏦", description: "Public Provident Fund", color: "from-orange-500 to-red-500" },
   { code: "SSY", name: "SSY Calculator", icon: "👧", description: "Sukanya Samriddhi Yojana", color: "from-amber-500 to-orange-500" },
+  { code: "MSSC", name: "MSSC Calculator", icon: "👩", description: "Mahila Samman Savings Certificate", color: "from-fuchsia-500 to-purple-600" },
   { code: "SB", name: "SB Calculator", icon: "🏦", description: "Savings Bank interest", color: "from-yellow-500 to-red-500" },
   { code: "PLI", name: "PLI Calculator", icon: "🛡️", description: "Eligibility & official quote", color: "from-red-500 to-amber-500" },
   { code: "RPLI", name: "RPLI Calculator", icon: "🛡️", description: "Rural eligibility & official quote", color: "from-rose-500 to-orange-500" },
@@ -72,7 +73,7 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
             <Badge variant="outline" className="text-[10px] py-0">PRODUCTIVITY HUB</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            9 savings scheme calculators + PLI/RPLI eligibility and official quote access · rates verified for Jul–Sep 2026
+            10 savings scheme calculators + PLI/RPLI eligibility and official quote access · rates verified for Oct–Dec 2026
           </p>
         </div>
               </header>

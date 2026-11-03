@@ -2,6 +2,7 @@
 
 import { ScanBarcode, Smartphone } from "lucide-react";
 import ArticleDecoder from "./ArticleDecoder";
+import BackBar from "./BackBar";
 
 /* ─────────────────────────────────────────────────────────────────────
  * Independent feature — Barcode & Article Finder.
@@ -13,9 +14,10 @@ import ArticleDecoder from "./ArticleDecoder";
  * are identical either way.
  * ───────────────────────────────────────────────────────────────────── */
 
-export default function BarcodeFinderPage() {
+export default function BarcodeFinderPage({ onBack }: { onBack?: () => void }) {
   return (
     <div className="min-w-0 max-w-full space-y-2">
+      {onBack && <BackBar onBack={onBack} label="Dashboard" />}
       <div className="flex items-center gap-2.5">
         <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-md dak-glow">
           <ScanBarcode className="h-5 w-5 text-white" />

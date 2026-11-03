@@ -122,6 +122,9 @@ export default function Home() {
   const [hydrated, setHydrated] = useState(false);
           const [searchOpen, setSearchOpen] = useState(false);
   const [businessInitialFeature, setBusinessInitialFeature] = useState<BusinessFeature | undefined>();
+  // The question a home-screen DAK AI chip sends along — asked automatically
+  // the moment the assistant opens, then consumed on that mount.
+  const [assistantSeed, setAssistantSeed] = useState<string | null>(null);
   const [academyDeepLink, setAcademyDeepLink] = useState<(AcademyDeepLinkTarget & { nonce: number }) | null>(null);
   const deepLinkNonce = useRef(0);
   const { toast } = useToast();
@@ -173,7 +176,7 @@ export default function Home() {
     []
   );
 
-  const navigateTo = (section: SectionId, businessFeature?: BusinessFeature) => {
+  const navigateTo = (section: SectionId, businessFeature?: BusinessFeature, assistantSeedQuestion?: string) => {
     const resolvedSection = section === "exam" || section === "learning" ? "academy" : section;
     // Hidden sections (circulars, calendar, developer) are reachable via
     // notifications, dashboard cards and Settings even though they're not in the sidebar
@@ -188,6 +191,9 @@ export default function Home() {
     // Plain Academy navigation always lands on the library shelf — only
     // explicit deep links (GlobalSearch) open a chapter or the PYQ bank.
     if (resolvedSection === "academy") setAcademyDeepLink(null);
+    // The assistant seed: a question from the home screen's DAK AI chips is
+    // asked the moment the chat opens. Plain navigation clears any stale seed.
+    if (resolvedSection === "assistant") setAssistantSeed(assistantSeedQuestion ?? null);
     setActiveSection(resolvedSection);
     setMobileNavOpen(false);
     if (typeof window !== "undefined") {
@@ -428,6 +434,7 @@ export default function Home() {
                   role={role}
                   onNavigate={navigateTo}
                   onOpenBusinessFeature={(f) => navigateTo("business", f)}
+                  onAskAI={(q) => navigateTo("assistant", undefined, q)}
                 />
               )}
               {activeSection === "academy" && (
@@ -439,11 +446,11 @@ export default function Home() {
               )}
               {activeSection === "bookings" && <BookingsDesk />}
               {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
-              {activeSection === "pincode" && <PincodeFinderPage />}
-              {activeSection === "barcode" && <BarcodeFinderPage />}
-              {activeSection === "notifications" && <OfficialNotificationsPage />}
+              {activeSection === "pincode" && <PincodeFinderPage onBack={() => navigateTo("dashboard")} />}
+              {activeSection === "barcode" && <BarcodeFinderPage onBack={() => navigateTo("dashboard")} />}
+              {activeSection === "notifications" && <OfficialNotificationsPage onBack={() => navigateTo("dashboard")} />}
               {activeSection === "developer" && <DeveloperConsole onClose={() => navigateTo("settings")} />}
-              {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} onClose={() => navigateTo("dashboard")} />}
+              {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} onClose={() => navigateTo("dashboard")} initialQuestion={assistantSeed ?? undefined} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} onBack={() => navigateTo("dashboard")} />}
               {activeSection === "calculators" && <CalculatorsHub onNavigate={(s) => navigateTo(s as SectionId)} />}
               {activeSection === "calendar" && <PostalCalendar onBack={() => navigateTo("dashboard")} />}

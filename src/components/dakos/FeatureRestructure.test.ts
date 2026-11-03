@@ -35,10 +35,9 @@ describe("Citizen is completely removed", () => {
 describe("Find Post Office — an independent feature under its everyday name", () => {
   it("is a top-level section alongside Business and Academy", () => {
     expect(page).toContain('{ id: "pincode", label: "Find Post Office", icon: MapPin');
-    expect(page).toContain('{activeSection === "pincode" && <PincodeFinderPage />}');
-    expect(dashboard).toContain('id: "pincode"');
-    expect(dashboard).toContain('label: "Find Post Office"');
+    expect(page).toContain('{activeSection === "pincode" && <PincodeFinderPage onBack={() => navigateTo("dashboard")} />}');
     expect(pincodePage).toContain(">Find Post Office</h1>");
+    expect(pincodePage).toContain('label="Dashboard"');
   });
 
   it("mounts the live post-office lookup with its official-verification boundary", () => {
@@ -53,8 +52,8 @@ describe("Find Post Office — an independent feature under its everyday name", 
 describe("Barcode Finder — an independent feature, honest about iOS", () => {
   it("is a top-level section alongside Business and Academy", () => {
     expect(page).toContain('{ id: "barcode", label: "Barcode Finder", icon: ScanBarcode');
-    expect(page).toContain('{activeSection === "barcode" && <BarcodeFinderPage />}');
-    expect(dashboard).toContain('id: "barcode"');
+    expect(page).toContain('{activeSection === "barcode" && <BarcodeFinderPage onBack={() => navigateTo("dashboard")} />}');
+    expect(barcodePage).toContain('label="Dashboard"');
   });
 
   it("says up front that iOS does not support live scanning — typing works everywhere", () => {
@@ -82,9 +81,8 @@ describe("Barcode Finder — an independent feature, honest about iOS", () => {
 describe("Notifications — official India Post notifications only", () => {
   it("is an independent top-level section alongside Business and Academy", () => {
     expect(page).toContain('{ id: "notifications", label: "Notifications", icon: Bell');
-    expect(page).toContain('{activeSection === "notifications" && <OfficialNotificationsPage />}');
-    expect(dashboard).toContain('id: "notifications"');
-    expect(dashboard).toContain("Official India Post notices");
+    expect(page).toContain('{activeSection === "notifications" && <OfficialNotificationsPage onBack={() => navigateTo("dashboard")} />}');
+    expect(notificationsPage).toContain('label="Dashboard"');
   });
 
   it("the app-generated live feed is gone — the bell carries official orders only", () => {

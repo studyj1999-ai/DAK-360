@@ -21,6 +21,7 @@ import {
   resetNotificationState,
   subscribeNotificationState,
 } from "@/lib/notificationStore";
+import BackBar from "./BackBar";
 
 /* ─────────────────────────────────────────────────────────────────────
  * Independent feature — Official Notifications.
@@ -34,7 +35,7 @@ import {
 
 const PAGE_LIMIT = 40;
 
-export default function OfficialNotificationsPage() {
+export default function OfficialNotificationsPage({ onBack }: { onBack?: () => void }) {
   const [filter, setFilter] = useState<"all" | "new">("all");
   const official = useOfficialOrders();
   const notifState = useSyncExternalStore(
@@ -58,6 +59,7 @@ export default function OfficialNotificationsPage() {
 
   return (
     <div className="min-w-0 max-w-full space-y-3">
+      {onBack && <BackBar onBack={onBack} label="Dashboard" />}
       {/* ── identity header ── */}
       <div className="flex items-center gap-2.5">
         <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 flex items-center justify-center shadow-md dak-glow">

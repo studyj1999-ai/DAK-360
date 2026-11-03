@@ -19,12 +19,14 @@ export type ProductCategory =
   | "KVP"
   | "SSA"
   | "PPF"
+  | "MSSC"
+  | "PMC"
   | "PLI"
   | "RPLI"
   | "IPPB"
   | "Postal Services";
 
-export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics" | "Tax Benefit" | "Long Term";
+export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics" | "Tax Benefit" | "Long Term" | "Women" | "Short Term" | "Benefit" | "Children";
 
 export interface ProductFAQ {
   q: string;
@@ -73,7 +75,7 @@ export interface Product {
 }
 
 // ============================================================================
-// PRODUCTS DATA (12 products)
+// PRODUCTS DATA (14 products)
 // ============================================================================
 
 export const products: Product[] = [
@@ -104,7 +106,7 @@ export const products: Product[] = [
       { name: "Initial deposit (₹500 minimum)", required: true },
       { name: "Nomination form (Form 1 or 2)", required: false, notes: "Recommended" },
     ],
-    interestRate: "4.0% p.a. (Q3 FY26)",
+    interestRate: "4.0% p.a. (Q3 FY27)",
     interestRateValue: 4.0,
     compounding: "Yearly (calculated on min balance 10th-31st of each month)",
     minInvestment: "₹500",
@@ -160,7 +162,7 @@ export const products: Product[] = [
       { name: "Nomination form", required: false, notes: "Recommended" },
       { name: "Monthly deposit mandate (SB debit or cash)", required: true },
     ],
-    interestRate: "6.7% p.a. (Q3 FY26)",
+    interestRate: "6.7% p.a. (Q3 FY27)",
     interestRateValue: 6.7,
     compounding: "Quarterly",
     minInvestment: "₹100/month (multiples of ₹10)",
@@ -215,7 +217,7 @@ export const products: Product[] = [
       { name: "TD Account Opening Form", required: true },
       { name: "Lump-sum deposit (cheque/cash/NEFT)", required: true },
     ],
-    interestRate: "6.9%-7.5% p.a. (Q3 FY26, varies by tenure)",
+    interestRate: "6.9%-7.5% p.a. (Q3 FY27, varies by tenure)",
     interestRateValue: 7.4,
     compounding: "Quarterly",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -269,7 +271,7 @@ export const products: Product[] = [
       { name: "MIS Account Opening Form", required: true },
       { name: "Lump-sum deposit (₹1,000 to ₹9,00,000)", required: true },
     ],
-    interestRate: "7.4% p.a. (Q3 FY26)",
+    interestRate: "7.4% p.a. (Q3 FY27)",
     interestRateValue: 7.4,
     compounding: "Monthly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
@@ -323,7 +325,7 @@ export const products: Product[] = [
       { name: "Existing POSB Savings Account passbook", required: true },
       { name: "For retired employees: retirement certificate", required: false, notes: "If availing 55+/50+ relaxation" },
     ],
-    interestRate: "8.2% p.a. (Q3 FY26)",
+    interestRate: "8.2% p.a. (Q3 FY27)",
     interestRateValue: 8.2,
     compounding: "Quarterly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
@@ -380,7 +382,7 @@ export const products: Product[] = [
       { name: "NSC Purchase Form (NC-71)", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.7% p.a. (Q3 FY26, compounded semi-annually)",
+    interestRate: "7.7% p.a. (Q3 FY27, compounded semi-annually)",
     interestRateValue: 7.7,
     compounding: "Semi-annually",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -437,7 +439,7 @@ export const products: Product[] = [
       { name: "KVP Purchase Form", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.5% p.a. (Q3 FY26, doubles in 115 months)",
+    interestRate: "7.5% p.a. (Q3 FY27, doubles in 115 months)",
     interestRateValue: 7.4,
     compounding: "Yearly",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -477,7 +479,7 @@ export const products: Product[] = [
     color: "#dc2626",
     tagline: "For your daughter's education and marriage",
     overview:
-      "Sukanya Samriddhi Yojana (SSY) is a flagship government scheme for the girl child, launched on 22 January 2015 as part of the Beti Bachao Beti Padhao campaign. A guardian opens an account for a girl child below 10 years. The current interest rate is 8.3% p.a. (Q1 FY27) — among the highest in small savings schemes. Deposits can be made for 15 years; the account matures after 21 years. Annual deposit: ₹250 to ₹1,50,000. Investment qualifies for Section 80C. Interest is tax-free (EEE status: Exempt-Exempt-Exempt). Premature withdrawal allowed for higher education (up to 50% of balance) after the girl turns 18. Account can be transferred to another post office/bank. Normal closure at 21 years; for marriage, can be closed after the girl turns 18.",
+      "Sukanya Samriddhi Yojana (SSY) is a flagship government scheme for the girl child, launched on 22 January 2015 as part of the Beti Bachao Beti Padhao campaign. A guardian opens an account for a girl child below 10 years. The current interest rate is 8.2% p.a. (Q3 FY27) — among the highest in small savings schemes. Deposits can be made for 15 years; the account matures after 21 years. Annual deposit: ₹250 to ₹1,50,000. Investment qualifies for Section 80C. Interest is tax-free (EEE status: Exempt-Exempt-Exempt). Premature withdrawal allowed for higher education (up to 50% of balance) after the girl turns 18. Account can be transferred to another post office/bank. Normal closure at 21 years; for marriage, can be closed after the girl turns 18.",
     eligibility: [
       "Girl child below 10 years of age (born after 2 December 2003)",
       "Guardian (parent or legal guardian) opens the account",
@@ -493,7 +495,7 @@ export const products: Product[] = [
       { name: "SSA Account Opening Form (SB-9)", required: true },
       { name: "Initial deposit (₹250+)", required: true },
     ],
-    interestRate: "8.2% p.a. (Q3 FY26) — highest among small savings",
+    interestRate: "8.2% p.a. (Q3 FY27) — highest among small savings",
     interestRateValue: 8.2,
     compounding: "Yearly",
     minInvestment: "₹250/year",
@@ -515,7 +517,7 @@ export const products: Product[] = [
       { q: "Can SSA be transferred to another bank?", a: "Yes, SSA can be transferred between post offices and authorized banks free of cost. The interest rate remains the same." },
     ],
     references: [
-      { title: "SB Order — SSY interest rate revision Q1 FY27 (8.3%)", source: "Directorate of Posts", date: "2025-04-01" },
+      { title: "SB Order — SSY interest rate, 8.2% (Q3 FY27)", source: "Directorate of Posts", date: "2026-10-01" },
       { title: "Sukanya Samriddhi Account Rules, 2016", source: "Ministry of Finance" },
       { title: "Beti Bachao Beti Padhao Campaign", source: "Ministry of Women and Child Development", date: "2015-01-22" },
     ],
@@ -533,7 +535,7 @@ export const products: Product[] = [
     tags: ["Savings", "Tax Benefit", "Long Term"],
     tagline: "15-year tax-free wealth creation with EEE status",
     overview: "The Public Provident Fund (PPF) is a 15-year long-term savings scheme offered by India Post, backed by the Government of India. It offers tax-free interest and maturity (EEE status — Exempt Exempt Exempt). PPF is one of the most popular tax-saving instruments under Section 80C of the Income Tax Act, with a maximum annual deposit of Rs. 1.5 lakh. The account can be extended in 5-year blocks after maturity. Loans are available from the 3rd to 6th year, and partial withdrawals are allowed from the 7th year onwards.",
-    interestRate: "7.1% p.a. (Q3 FY26, compounded yearly)",
+    interestRate: "7.1% p.a. (Q3 FY27, compounded yearly)",
     interestRateValue: 7.1,
     compounding: "yearly",
     minInvestment: "\u20B9500/year",
@@ -563,7 +565,7 @@ export const products: Product[] = [
     faqs: [
       {
         q: "What is the PPF interest rate for 2025-26?",
-        a: "7.1% per annum (compounded yearly), effective Q3 FY26. The rate is revised quarterly by the Ministry of Finance.",
+        a: "7.1% per annum (compounded yearly), effective Q3 FY27. The rate is revised quarterly by the Ministry of Finance.",
       },
       {
         q: "Can I withdraw PPF before 15 years?",
@@ -584,6 +586,112 @@ export const products: Product[] = [
       { title: "Section 80C, Income Tax Act", source: "Income Tax Department" },
     ],
     lastUpdated: "2026-06-01",
+  },
+  {
+    id: "prod-mssc",
+    code: "MSSC",
+    name: "Mahila Samman Savings Certificate",
+    fullName: "Mahila Samman Savings Certificate (MSSC)",
+    shortName: "MSSC",
+    category: "MSSC",
+    tags: ["Savings", "Women", "Short Term"],
+    icon: "👩",
+    color: "#7c3aed",
+    tagline: "A 2-year certificate for women, at a high short-term rate",
+    overview:
+      "The Mahila Samman Savings Certificate was announced in the Union Budget 2023-24 and launched on 31 March 2023. It is a 2-year certificate exclusively for women depositors — any woman can open one for herself, and a guardian can open one for a minor girl. Interest compounds quarterly at 7.5% p.a., one of the highest short-term declared rates in the small-savings shelf. The deposit cap is ₹2 lakh in a financial year, in aggregate across all MSSC accounts of the depositor. Premature closure is allowed after 6 months from opening — in that case the deposit is returned with interest at the SB rate for the elapsed period. On maturity at 2 years the full amount is payable at the counter; in case of death, the nominee claims with the certificate and death certificate.",
+    eligibility: [
+      "Any woman — resident Indian, any age",
+      "A guardian can open for a minor girl",
+      "Maximum ₹2,00,000 in a financial year, in aggregate across all MSSC accounts",
+      "Multiple accounts allowed within the ₹2 lakh yearly aggregate cap",
+    ],
+    documents: [
+      { name: "Aadhaar card", required: true },
+      { name: "PAN card or Form 60", required: true },
+      { name: "Passport-size photograph", required: true },
+      { name: "Initial deposit (₹1,000 minimum)", required: true },
+      { name: "Nomination form", required: false, notes: "Recommended" },
+    ],
+    interestRate: "7.5% p.a. (Q3 FY27, compounded quarterly)",
+    interestRateValue: 7.5,
+    compounding: "quarterly",
+    minInvestment: "₹1,000",
+    maxInvestment: "₹2,00,000 per financial year (aggregate across accounts)",
+    tenure: "2 years (24 months, fixed)",
+    taxBenefit: false,
+    riskLevel: "Sovereign Guaranteed",
+    claimProcess: [
+      "On maturity (2 years): encash the certificate at any post office — the full maturity value is paid at the counter",
+      "Premature closure (after 6 months): deposit returned with interest at the SB rate for the period elapsed",
+      "Death before maturity: nominee claims with the certificate and death certificate; payable within 7 working days",
+      "Transfer between post offices follows the same CBS transfer route as other certificates",
+    ],
+    faqs: [
+      { q: "Who can open MSSC?", a: "Any woman for herself, and a guardian for a minor girl. Men cannot open one — the scheme is exclusively for women depositors." },
+      { q: "How many MSSC accounts can I hold?", a: "More than one, but the total deposit across all MSSC accounts is capped at ₹2 lakh per financial year." },
+      { q: "Can I close it before 2 years?", a: "Yes, after 6 months from opening. You get the deposit back with interest at the SB rate (4.0% p.a.) for the elapsed period — not the full 7.5%." },
+      { q: "Is there a Section 80C benefit?", a: "No — MSSC does not carry an 80C deduction. Its edge is the short 2-year tenure at a high declared rate." },
+    ],
+    references: [
+      { title: "Mahila Samman Savings Certificate Scheme, 2023", source: "Ministry of Finance, Gazette notification", date: "2023-03-31" },
+      { title: "India Post Saving Schemes", source: "indiapost.gov.in", url: "https://www.indiapost.gov.in/banking-services/savings" },
+      { title: "Government of India — Small Savings Rates, Q3 FY 2026-27", source: "Department of Economic Affairs", date: "2026-10-01" },
+    ],
+    lastUpdated: "2026-10-31",
+  },
+  {
+    id: "prod-pmc",
+    code: "PMC",
+    name: "PM CARES for Children",
+    fullName: "PM CARES for Children Scheme",
+    shortName: "PM CARES",
+    category: "PMC",
+    tags: ["Benefit", "Children"],
+    icon: "🧒",
+    color: "#0f766e",
+    tagline: "A ₹10 lakh corpus for children orphaned by COVID-19 — served by the post office",
+    overview:
+      "The PM CARES for Children Scheme was announced on 29 May 2021 for children who lost both parents, or the surviving parent, or legal guardian, or adoptive parent(s) to COVID-19 between 11 March 2020 and 28 February 2022. Each eligible child receives a corpus of ₹10 lakh from the PM CARES Fund, held in the child's name and administered through the Department of Posts as a savings-certificate-style account. The child receives a monthly stipend of ₹4,000 from the corpus until the age of 18, and the corpus matures and is paid out when the child turns 23. There is no declared public interest rate on this corpus — it is a benefit scheme, not an openable deposit product: no member of the public can deposit into it. The post office's role is account keeping, maturity payout and claim processing.",
+    eligibility: [
+      "Children who lost both parents, or the surviving parent, or legal guardian, or adoptive parent(s), to COVID-19",
+      "The loss must fall between 11 March 2020 and 28 February 2022",
+      "Passport-size photo, death certificate(s) of the parent(s), and the child's Aadhaar are the working papers",
+      "Not openable by the general public — enrolment is departmental",
+    ],
+    documents: [
+      { name: "Death certificate(s) of parent(s)/guardian, naming COVID-19", required: true },
+      { name: "Child's Aadhaar", required: true },
+      { name: "Child's birth certificate (age proof)", required: true },
+      { name: "Nominee/guardian KYC where the child is a minor", required: true },
+    ],
+    interestRate: "No declared public rate — a ₹10 lakh benefit corpus, not a deposit product",
+    interestRateValue: null,
+    compounding: "Not applicable",
+    minInvestment: "Not openable by the public — corpus contributed by the PM CARES Fund",
+    maxInvestment: "₹10,00,000 corpus per eligible child (fixed)",
+    tenure: "Monthly ₹4,000 stipend till 18 · corpus matures at 23",
+    taxBenefit: false,
+    riskLevel: "Sovereign Guaranteed",
+    claimProcess: [
+      "Enrolment is departmental — the district administration verifies the COVID-19 orphan status",
+      "The corpus is held in the child's name at the post office from enrolment",
+      "A monthly stipend of ₹4,000 is paid from the corpus until the child turns 18",
+      "The corpus is paid out on the child turning 23 — the post office settles it like a certificate maturity",
+      "On death before maturity, the balance follows the certificate claim route with the death certificate",
+    ],
+    faqs: [
+      { q: "Can I open a PM CARES for Children account?", a: "No. It is not a deposit product — the corpus is contributed by the PM CARES Fund for children orphaned by COVID-19. The post office keeps the account and pays it out." },
+      { q: "What does the child receive?", a: "A monthly stipend of ₹4,000 until the age of 18, and the ₹10 lakh corpus when they turn 23." },
+      { q: "What interest does it earn?", a: "No public rate is declared for this corpus — it is a benefit scheme, so it is not quoted alongside the small-savings rates." },
+      { q: "What is the post office's role?", a: "Account keeping, the monthly stipend disbursement, and the maturity payout at 23 — the same counter that serves the certificate schemes." },
+    ],
+    references: [
+      { title: "PM CARES for Children Scheme — announcement", source: "Prime Minister's Office", date: "2021-05-29" },
+      { title: "PM CARES for Children Scheme — operational guidelines", source: "Department of Posts", date: "2021-06" },
+      { title: "India Post Saving Schemes", source: "indiapost.gov.in", url: "https://www.indiapost.gov.in/banking-services/savings" },
+    ],
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-pli",
@@ -728,8 +836,8 @@ export const products: Product[] = [
       { name: "Passport-size photograph (captured at branch)", required: false },
       { name: "Address proof (Aadhaar serves as address proof)", required: false },
     ],
-    interestRate: "2.0% p.a. (Q1 FY27) — Regular Savings; 2.5% for Premium Savings",
-    interestRateValue: 2.0,
+    interestRate: "4.0% p.a. — savings balance (Q3 FY27)",
+    interestRateValue: 4.0,
     compounding: "Yearly",
     minInvestment: "₹0 (zero balance account available)",
     maxInvestment: "₹2,00,000 (payments bank limit per RBI)",
@@ -1136,8 +1244,13 @@ export const historicalRates: HistoricalRate[] = [
   { quarter: "Q2 FY25", date: "2024-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
   { quarter: "Q3 FY25", date: "2024-10-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
   { quarter: "Q4 FY25", date: "2025-01-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
-  { quarter: "Q1 FY27", date: "2025-04-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.3 },
-  { quarter: "Q1 FY27", date: "2025-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.5, KVP: 7.5, PPF: 7.1, SSA: 8.3 },
+  { quarter: "Q1 FY26", date: "2025-04-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
+  { quarter: "Q2 FY26", date: "2025-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
+  { quarter: "Q3 FY26", date: "2025-10-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
+  { quarter: "Q4 FY26", date: "2026-01-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
+  { quarter: "Q1 FY27", date: "2026-04-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
+  { quarter: "Q2 FY27", date: "2026-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
+  { quarter: "Q3 FY27", date: "2026-10-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
 ];
 
 // ============================================================================
@@ -1368,7 +1481,7 @@ export function recommendSchemes(profile: CustomerProfile): SchemeRecommendation
       scheme: "SSA",
       principal: deposit / 12,
       years: Math.min(profile.duration, 21),
-      annualRate: 8.3,
+      annualRate: 8.2,
       isMonthlyDeposit: true,
     });
     const finalRow = projection[projection.length - 1];
@@ -1380,7 +1493,7 @@ export function recommendSchemes(profile: CustomerProfile): SchemeRecommendation
       matchScore: 98,
       reasons: [
         "Specifically designed for girl child's education and marriage",
-        "Highest interest rate among small savings (8.3% p.a.)",
+        "Highest interest rate among small savings (8.2% p.a.)",
         "EEE tax status — investment, interest, maturity all tax-free",
         `Account can be opened for your daughter (age ${profile.girlChildAge} < 10)`,
         "Premature withdrawal allowed for higher education after she turns 18",
@@ -1388,7 +1501,7 @@ export function recommendSchemes(profile: CustomerProfile): SchemeRecommendation
       projectedValue: finalRow.balance,
       projectedInterest: finalRow.totalInterest,
       taxSaving: Math.min(deposit, 150000) * (parseInt(profile.taxBracket) / 100),
-      customerExplanation: `Sir/Madam, for your daughter's future, Sukanya Samriddhi Yojana is the BEST scheme in India today. You deposit ₹${deposit.toLocaleString("en-IN")}/year for 15 years, and at 8.3% interest (highest among all government schemes), your daughter will get ₹${finalRow.balance.toLocaleString("en-IN")} when she turns 21. The entire amount — what you invest, the interest, and the maturity — is completely TAX-FREE. No other scheme gives this triple benefit. You can also withdraw up to 50% for her college education after she turns 18.`,
+      customerExplanation: `Sir/Madam, for your daughter's future, Sukanya Samriddhi Yojana is the BEST scheme in India today. You deposit ₹${deposit.toLocaleString("en-IN")}/year for 15 years, and at 8.2% interest (among the highest in all government schemes), your daughter will get ₹${finalRow.balance.toLocaleString("en-IN")} when she turns 21. The entire amount — what you invest, the interest, and the maturity — is completely TAX-FREE. No other scheme gives this triple benefit. You can also withdraw up to 50% for her college education after she turns 18.`,
     });
   }
 

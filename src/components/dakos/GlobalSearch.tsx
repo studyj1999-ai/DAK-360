@@ -159,7 +159,7 @@ export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyD
       { q: "What is the maximum weight of a letter?", a: "A letter can weigh up to 2 kg." },
       { q: "Where should I affix postage stamps?", a: "Right-hand top corner of the address side." },
       { q: "How long does Speed Post take?", a: "24-72 hours for domestic delivery." },
-      { q: "What savings schemes does India Post offer?", a: "9 schemes: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF." },
+      { q: "What savings schemes does India Post offer?", a: "All of them: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF, MSSC — plus the IPPB payments-bank shelf and PM CARES for Children." },
       { q: "How do I open Sukanya Samriddhi account?", a: "Visit post office with child's birth certificate + parent's Aadhaar/PAN." },
     ];
     faqs.forEach((f) => {

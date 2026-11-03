@@ -32,6 +32,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { academyLibraryStats } from "@/data/academyLibrary";
+import BackBar from "./BackBar";
 import { type UserRole } from "@/data/dakOSData";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
 import { orderToNotification, recentOrdersForBell } from "@/lib/officialOrders";
@@ -166,6 +167,9 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
+      {/* The way back — pinned, one tap away */}
+      {onNavigate && <BackBar onBack={() => onNavigate("dashboard")} label="Dashboard" />}
+
       {/* Header */}
       <header className="flex items-center justify-between gap-3 px-1">
         <div className="flex items-center gap-2.5">

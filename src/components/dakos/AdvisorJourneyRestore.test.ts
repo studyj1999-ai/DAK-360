@@ -27,7 +27,7 @@ describe("restored Advisor and current-rate journey", () => {
   });
 
   it("records the current rate window and explicit next-period start", () => {
-    expect(rates).toContain('effectiveTo: "2026-09-30"');
-    expect(rates).toContain('nextPeriodStarts: "2026-10-01"');
+    expect(rates).toContain('effectiveTo: "2026-12-31"');
+    expect(rates).toContain('nextPeriodStarts: "2027-01-01"');
   });
 });
