@@ -141,11 +141,11 @@ function DateStamp() {
   const year = String(today.getFullYear());
 
   return (
-    <div className="relative h-[300px] w-[300px] sm:h-[340px] sm:w-[340px] flex items-center justify-center scale-[0.8] sm:scale-100">
+    <div className="relative h-[265px] w-[265px] sm:h-[300px] sm:w-[300px] flex items-center justify-center scale-[0.85] sm:scale-100">
       {/* Rotating dashed honour ring — the classic rotating date stamp */}
       <motion.div
         className="absolute rounded-full border-2 border-dashed"
-        style={{ width: 300, height: 300, borderColor: "rgba(245, 197, 66, 0.45)" }}
+        style={{ width: 265, height: 265, borderColor: "rgba(245, 197, 66, 0.45)" }}
         animate={{ rotate: 360 }}
         transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
       />
@@ -153,16 +153,16 @@ function DateStamp() {
       <div
         className="absolute rounded-full"
         style={{
-          width: 260,
-          height: 260,
+          width: 235,
+          height: 235,
           background: "radial-gradient(circle, rgba(16,41,92,0.08) 0%, transparent 70%)",
           filter: "blur(8px)",
         }}
       />
 
       <motion.svg
-        width="230"
-        height="230"
+        width="205"
+        height="205"
         viewBox="0 0 200 200"
         className="relative z-10 max-w-full h-auto"
         initial={{ scale: 0.85, opacity: 0, rotate: -8 }}
@@ -172,7 +172,9 @@ function DateStamp() {
       >
         <defs>
           <path id="stampTopArc" d="M 32,100 A 68,68 0 0,1 168,100" fill="none" />
-          <path id="stampBottomArc" d="M 32,100 A 68,68 0 0,0 168,100" fill="none" />
+          {/* Bottom arc sits slightly wider (r=74) than the top so भारतीय डाक
+              clears the डाक सेवा · जन सेवा caption inside — no overlap. */}
+          <path id="stampBottomArc" d="M 26,100 A 74,74 0 0,0 174,100" fill="none" />
           <linearGradient id="stampInk" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#E04658" />
             <stop offset="50%" stopColor="#C8102E" />
@@ -188,25 +190,25 @@ function DateStamp() {
         </text>
         <text x="34" y="106" textAnchor="middle" fontSize="13" fill="#F6E8D6" fontWeight="700">★</text>
         <text x="166" y="106" textAnchor="middle" fontSize="13" fill="#F6E8D6" fontWeight="700">★</text>
-        <text fontSize="11" fontWeight="700" fill="#F6E8D6" letterSpacing="2.5" fontFamily="Inter, system-ui, sans-serif">
+        <text fontSize="10" fontWeight="700" fill="#F6E8D6" letterSpacing="1.5" fontFamily="Inter, system-ui, sans-serif">
           <textPath href="#stampBottomArc" startOffset="50%" textAnchor="middle">भारतीय डाक</textPath>
         </text>
 
-        <text x="100" y="82" textAnchor="middle" fontSize="10" fontWeight="700" fill="#F5C542" letterSpacing="2" fontFamily="Inter, system-ui, sans-serif">
+        <text x="100" y="80" textAnchor="middle" fontSize="10" fontWeight="700" fill="#F5C542" letterSpacing="2" fontFamily="Inter, system-ui, sans-serif">
           DAK 360
         </text>
-        <line x1="58" y1="89" x2="142" y2="89" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
-        <text x="100" y="110" textAnchor="middle" fontSize="20" fontWeight="900" fill="#FFFFFF" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
+        <line x1="58" y1="87" x2="142" y2="87" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
+        <text x="100" y="108" textAnchor="middle" fontSize="20" fontWeight="900" fill="#FFFFFF" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
           {dayMonth}
         </text>
-        <text x="100" y="126" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" letterSpacing="3" fontFamily="Inter, system-ui, sans-serif">
+        <text x="100" y="123" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" letterSpacing="3" fontFamily="Inter, system-ui, sans-serif">
           {year}
         </text>
-        <line x1="58" y1="133" x2="142" y2="133" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
-        <text x="100" y="146" textAnchor="middle" fontSize="8" fontWeight="700" fill="#F5C542" letterSpacing="1.5" fontFamily="Inter, system-ui, sans-serif">
+        <line x1="58" y1="128" x2="142" y2="128" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
+        <text x="100" y="140" textAnchor="middle" fontSize="8" fontWeight="700" fill="#F5C542" letterSpacing="1.5" fontFamily="Inter, system-ui, sans-serif">
           KNOWLEDGE PLATFORM
         </text>
-        <text x="100" y="158" textAnchor="middle" fontSize="7" fontWeight="600" fill="#F6E8D6" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif" opacity="0.85">
+        <text x="100" y="150" textAnchor="middle" fontSize="7" fontWeight="600" fill="#F6E8D6" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif" opacity="0.85">
           डाक सेवा · जन सेवा
         </text>
       </motion.svg>
