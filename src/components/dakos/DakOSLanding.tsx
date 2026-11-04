@@ -1,3 +1,7 @@
+/* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN —
+ * additions only, never restyle/reorder/rewrite existing elements.
+ * Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching
+ * anything. */
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
