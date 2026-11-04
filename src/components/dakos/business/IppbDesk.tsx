@@ -2,13 +2,14 @@
 
 import { HeartPulse } from "lucide-react";
 import HealthCoverGuide from "../HealthCoverGuide";
+import IppbGuide from "./IppbGuide";
 
 /* ─────────────────────────────────────────────────────────────────────
- * Business · IPPB — India Post Payments Bank. All health content in
- * the app lives in this one file inside Business: the health-cover
- * shelf IPPB actually offers at the postal counter, arranged as
- * expandable scheme rows with inline calculators. Facts anchored to
- * IPPB's public material; the postal counter is the bridge, never the
+ * Business · IPPB — India Post Payments Bank. The complete module:
+ * health cover first (the shelf IPPB actually offers at the postal
+ * counter), then the full guide — accounts, services, limits, exam
+ * facts. Facts anchored to IPPB's public material and the app's
+ * verified product book; the postal counter is the bridge, never the
  * promise — IPPB distributes, it never writes insurance.
  * ───────────────────────────────────────────────────────────────────── */
 
@@ -23,12 +24,16 @@ export default function IppbDesk() {
           <HeartPulse className="h-5 w-5 text-white" />
         </div>
         <div>
-          <h1 className="text-base font-bold">IPPB · Health Cover</h1>
-          <p className="text-[11px] text-muted-foreground">India Post Payments Bank — health protection at the counter</p>
+          <h1 className="text-base font-bold">IPPB · Complete Guide</h1>
+          <p className="text-[11px] text-muted-foreground">India Post Payments Bank — accounts, services &amp; health cover</p>
         </div>
       </div>
 
       <HealthCoverGuide />
+
+      {/* The complete IPPB module — accounts, services, limits, exam facts.
+          Added below the health shelf; nothing above is altered. */}
+      <IppbGuide />
     </div>
   );
 }

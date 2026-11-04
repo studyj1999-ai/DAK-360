@@ -90,8 +90,8 @@ const BUSINESS_FEATURES: Array<{
   },
   {
     id: "ippb",
-    label: "IPPB Health Cover",
-    desc: "Health plans at the counter",
+    label: "IPPB Guide",
+    desc: "Complete banking module",
     icon: HeartPulse,
     gradient: "from-rose-500 to-emerald-500",
     tint: "border-emerald-200/70",
