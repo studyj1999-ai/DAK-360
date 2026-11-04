@@ -158,7 +158,7 @@ export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyD
     const faqs = [
       { q: "What is the maximum weight of a letter?", a: "A letter can weigh up to 2 kg." },
       { q: "Where should I affix postage stamps?", a: "Right-hand top corner of the address side." },
-      { q: "How long does Speed Post take?", a: "24-72 hours for domestic delivery." },
+      { q: "How long does Speed Post take?", a: "24-72 hours domestic — guaranteed next-day (D+1) on 24 Speed Post and 2-day (D+2) on 48 Speed Post, metro-to-metro." },
       { q: "What savings schemes does India Post offer?", a: "All of them: SB, RD, TD, MIS, SCSS, NSC, KVP, SSA, PPF, MSSC — plus the IPPB payments-bank shelf and PM CARES for Children." },
       { q: "How do I open Sukanya Samriddhi account?", a: "Visit post office with child's birth certificate + parent's Aadhaar/PAN." },
     ];
