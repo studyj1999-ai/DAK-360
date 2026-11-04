@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Landmark,
   ExternalLink,
+  Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhyDak360 from "./WhyDak360";
@@ -210,6 +211,76 @@ function DateStamp() {
 }
 
 /* ─────────────────────────────────────────────────────────────────────
+ * Landscape advisory — a quiet notice under the date-stamp emblem telling
+ * every visitor that DAK 360 reads best in landscape. When a phone is held
+ * upright, the icon gently tips sideways as a rotate-your-device cue.
+ * ───────────────────────────────────────────────────────────────────── */
+
+function LandscapeAdvisory() {
+  const [portraitPhone, setPortraitPhone] = useState(false);
+
+  useEffect(() => {
+    const orientation = window.matchMedia("(orientation: portrait)");
+    const touch = window.matchMedia("(pointer: coarse)");
+    const narrow = window.matchMedia("(max-width: 767px)");
+    // A phone held upright: portrait AND either a touch screen or a narrow
+    // window (pointer type isn't reported consistently everywhere).
+    const update = () =>
+      setPortraitPhone(
+        orientation.matches && (touch.matches || narrow.matches)
+      );
+    update();
+    orientation.addEventListener("change", update);
+    touch.addEventListener("change", update);
+    narrow.addEventListener("change", update);
+    return () => {
+      orientation.removeEventListener("change", update);
+      touch.removeEventListener("change", update);
+      narrow.removeEventListener("change", update);
+    };
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 1.15 }}
+      className="mt-7 sm:mt-9 flex flex-col items-center text-center"
+      role="note"
+      aria-label="Viewing recommendation: DAK 360 is best experienced in landscape orientation"
+    >
+      <div
+        className="inline-flex items-center gap-2.5 rounded-full border px-4 py-2 backdrop-blur-md"
+        style={{
+          borderColor: "rgba(245,197,66,0.42)",
+          background: "rgba(255,255,255,0.06)",
+        }}
+      >
+        <motion.span
+          className="flex items-center justify-center"
+          animate={portraitPhone ? { rotate: [0, 90, 90, 0] } : { rotate: 0 }}
+          transition={
+            portraitPhone
+              ? { duration: 2.4, repeat: Infinity, times: [0, 0.4, 0.75, 1], ease: "easeInOut" }
+              : undefined
+          }
+        >
+          <Smartphone className="h-4 w-4" style={{ color: GOLD }} />
+        </motion.span>
+        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
+          {portraitPhone ? "Rotate for the best view" : "Best experienced in landscape"}
+        </span>
+      </div>
+      <p className="mt-2.5 max-w-[300px] text-[11px] leading-relaxed text-white/65">
+        {portraitPhone
+          ? "Turn your phone sideways — DAK 360's tables, rate cards and workspaces open up beautifully in landscape."
+          : "Wider screens give every rate card, table and workspace its full width — exactly the way DAK 360 was designed to read."}
+      </p>
+    </motion.div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────────
  * Government header — tricolor top edge, navy band, sticky
  * ───────────────────────────────────────────────────────────────────── */
 
@@ -391,8 +462,10 @@ function Hero({ onEnter }: { onEnter: () => void }) {
             position as desktop's right column); scaled to fit narrow phones.
             Was `hidden sm:flex`, which hid the emblem entirely on portrait
             mobiles because Tailwind's sm breakpoint is width-based (640px). */}
-        <div className="flex justify-center items-center py-2 sm:py-4">
+        <div className="flex flex-col justify-center items-center py-2 sm:py-4">
           <DateStamp />
+          {/* Landscape disclaimer — quietly captioned right under the stamp */}
+          <LandscapeAdvisory />
         </div>
       </div>
 
