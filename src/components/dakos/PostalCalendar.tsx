@@ -11,7 +11,7 @@ import BackBar from "./BackBar";
 
 const typeColors: Record<HolidayEntry["type"], string> = {
   Gazetted: "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300 border-red-300 dark:border-red-900",
-  Restricted: "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border-amber-300 dark:border-amber-900",
+  Restricted: "bg-amber-100 text-amber-700 dark:bg-amber-950/25 dark:text-amber-300 border-amber-300 dark:border-amber-900",
   "Postal Holiday": "bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300 border-purple-300 dark:border-purple-900",
   "Exam Date": "bg-blue-100 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 border-blue-300 dark:border-blue-900",
   "Important Date": "bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300 border-green-300 dark:border-green-900",

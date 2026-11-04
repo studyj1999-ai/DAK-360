@@ -59,6 +59,7 @@ import OfficialNotificationsPage from "@/components/dakos/OfficialNotificationsP
 import DeveloperConsole from "@/components/dakos/DeveloperConsole";
 import GlobalSearch from "@/components/dakos/GlobalSearch";
 import DakOSLanding from "@/components/dakos/DakOSLanding";
+import ThemeToggle from "@/components/dakos/ThemeToggle";
 
 export type SectionId =
   | "dashboard" | "assistant" | "exam" | "learning"
@@ -385,6 +386,8 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-1.5">
+            {/* Light/dark quick switch — sun on light, moon on dark, one tap flips */}
+            <ThemeToggle />
             {/* Global Search button — Ctrl+K / Cmd+K shortcut */}
             <Button
               variant="ghost"

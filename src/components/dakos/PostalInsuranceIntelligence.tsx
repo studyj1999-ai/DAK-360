@@ -77,7 +77,7 @@ const SCHEMES: Scheme[] = [
     name: "Suraksha", fullName: "Whole Life Assurance", hindi: "सुरक्षा",
     tagline: "Lifelong protection with the highest PLI bonus",
     pitch: "Your family is protected for life — and every year your policy earns ₹76 for every ₹1,000 insured, guaranteed by the Government of India.",
-    accent: "#C2410C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
+    accent: "#C2410C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Sum assured + full accrued bonus paid at age 80 or on earlier death.",
@@ -98,7 +98,7 @@ const SCHEMES: Scheme[] = [
     name: "Santosh", fullName: "Endowment Assurance", hindi: "संतोष",
     tagline: "Choose your maturity age, receive a guaranteed lump sum",
     pitch: "Pick the age you want your money back — at 35, 40, 45, 50, 55, 58 or 60 — and every year your cover earns ₹52 per ₹1,000 assured. Most popular PLI plan.",
-    accent: "#EA580C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
+    accent: "#EA580C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Sum assured + full accrued bonus paid at your chosen maturity age.",
@@ -119,7 +119,7 @@ const SCHEMES: Scheme[] = [
     name: "Suvidha", fullName: "Convertible Whole Life Assurance", hindi: "सुविधा",
     tagline: "Whole life cover now — convert to endowment when ready",
     pitch: "Start with the higher whole-life bonus (₹76/₹1,000/yr), then convert to an endowment plan after 5-6 years once you've decided your target maturity age.",
-    accent: "#B45309", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/40",
+    accent: "#B45309", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/25",
     entryMin: 19, entryMax: 50, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Whole life before conversion; endowment maturity at chosen age after conversion.",
@@ -139,7 +139,7 @@ const SCHEMES: Scheme[] = [
     name: "Sumangal", fullName: "Anticipated Endowment Assurance", hindi: "सुमंगल",
     tagline: "Money back at life milestones — children, education, marriage",
     pitch: "Receive 20% of your sum assured every 5 years. The final instalment with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
-    accent: "#D97706", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/40",
+    accent: "#D97706", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/25",
     entryMin: 19, entryMax: 40, saMin: 20000, saMax: 5000000,
     bonusRate: 48, terms: [15, 20],
     moneyBack: [
@@ -163,7 +163,7 @@ const SCHEMES: Scheme[] = [
     name: "Yugal Suraksha", fullName: "Joint Life Endowment Assurance", hindi: "युगल सुरक्षा",
     tagline: "One policy protecting both lives in a government-employee family",
     pitch: "Both spouses covered under one policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
-    accent: "#9A3412", textClass: "text-orange-800 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
+    accent: "#9A3412", textClass: "text-orange-800 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
     entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Full SA + bonus on first maturity age or on death of either life.",
@@ -183,7 +183,7 @@ const SCHEMES: Scheme[] = [
     name: "Children Policy", fullName: "PLI Children Endowment", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — premiums waived if parent dies",
     pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
-    accent: "#E67E22", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
+    accent: "#E67E22", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
     entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000,
     bonusRate: 52,
     maturityNote: "SA + bonus paid at child's maturity age. Parent is policyholder.",
@@ -573,7 +573,7 @@ function PremiumSourceBadge({ fromReferenceTable, tolerancePercent }: { fromRefe
       Reference table · ±{tolerancePercent}%
     </Badge>
   ) : (
-    <Badge variant="outline" className="h-5 border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-2 text-[9px] text-amber-800 dark:text-amber-300">
+    <Badge variant="outline" className="h-5 border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/25 px-2 text-[9px] text-amber-800 dark:text-amber-300">
       Indicative · ±{tolerancePercent}%
     </Badge>
   );
@@ -1189,7 +1189,7 @@ function SchemeDetailPanel({
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/40 p-4 text-center">
+                <div className="rounded-2xl border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-center">
                   <p className="text-[11px] leading-5 text-amber-900 dark:text-amber-200">
                     No maturity option is available for entry age {entryAge} — the entry window for {scheme.name} is {scheme.entryMin}–{scheme.entryMax}.
                   </p>
@@ -1219,7 +1219,7 @@ function SchemeDetailPanel({
               </div>
 
               {/* Estimate methodology disclosure */}
-              <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-950/40 p-3.5">
+              <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-950/25 p-3.5">
                 <div className="flex items-start gap-2.5">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
                   <div>
@@ -1257,7 +1257,7 @@ function SchemeDetailPanel({
           </div>
           {/* Surrender & loan rules */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-950/40 p-3.5">
+            <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-950/25 p-3.5">
               <div className="flex items-center gap-2 mb-1.5">
                 <WalletCards className="h-4 w-4 text-amber-700 dark:text-amber-300" />
                 <p className="text-[11px] font-black text-amber-900 dark:text-amber-200">Surrender</p>
@@ -1417,7 +1417,7 @@ function SchemeCard({
                   variant="outline"
                   className={`h-4.5 px-1.5 text-[8px] ${
                     verdict.eligible === true ? "border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300"
-                    : verdict.eligible === false ? "border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
+                    : verdict.eligible === false ? "border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/25 text-amber-800 dark:text-amber-300"
                     : "border-border bg-muted text-muted-foreground"
                   }`}
                 >
@@ -1485,7 +1485,7 @@ function SchemeCard({
                   <IndianRupee className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-300" />
                   <span className="text-[9px] text-muted-foreground">From {formatInr(effectiveSa)} SA</span>
                   <span className="ml-auto text-[11px] font-black text-emerald-700 dark:text-emerald-300">{formatInr(startingPremium.monthlyPremium)}/mo</span>
-                  <Badge variant="outline" className="h-4 border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-1.5 text-[8px] text-amber-800 dark:text-amber-300">
+                  <Badge variant="outline" className="h-4 border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/25 px-1.5 text-[8px] text-amber-800 dark:text-amber-300">
                     {startingPremium.fromReferenceTable ? "ref table" : `±${startingPremium.tolerancePercent}%`}
                   </Badge>
                 </div>
@@ -1608,7 +1608,7 @@ function CompareMatrix({
                       variant="outline"
                       className={`h-5 px-2 text-[9px] ${
                         r.verdict.eligible === true ? "border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300"
-                        : r.verdict.eligible === false ? "border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
+                        : r.verdict.eligible === false ? "border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/25 text-amber-800 dark:text-amber-300"
                         : "border-border bg-muted text-muted-foreground"
                       }`}
                     >
@@ -1622,7 +1622,7 @@ function CompareMatrix({
                     {r.startingMonthlyPremium !== null ? (
                       <span className="flex items-center justify-end gap-1">
                         {formatInr(r.startingMonthlyPremium)}
-                        <Badge variant="outline" className="h-4 px-1.5 text-[8px] border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">
+                        <Badge variant="outline" className="h-4 px-1.5 text-[8px] border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/25 text-amber-800 dark:text-amber-300">
                           {r.startingPremiumIsReference ? "ref" : "est"}
                         </Badge>
                       </span>

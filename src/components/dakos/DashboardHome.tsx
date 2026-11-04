@@ -70,7 +70,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "DOB check, premiums & claims",
     icon: ShieldCheck,
     gradient: "from-rose-500 to-orange-500",
-    tint: "border-rose-200/70 dark:border-rose-800/60",
+    tint: "border-rose-200/70 dark:border-rose-400/20",
   },
   {
     id: "savings",
@@ -78,7 +78,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "All schemes + IPPB & PMC — today's rates, claim steps",
     icon: TrendingUp,
     gradient: "from-teal-500 to-cyan-500",
-    tint: "border-teal-200/70 dark:border-teal-800/60",
+    tint: "border-teal-200/70 dark:border-teal-400/20",
   },
   {
     id: "advisory",
@@ -86,7 +86,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "DOB + amount → best schemes",
     icon: Sparkles,
     gradient: "from-emerald-500 to-teal-500",
-    tint: "border-emerald-200/70 dark:border-emerald-800/60",
+    tint: "border-emerald-200/70 dark:border-emerald-400/20",
   },
   {
     id: "ippb",
@@ -94,7 +94,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "Complete banking module",
     icon: HeartPulse,
     gradient: "from-rose-500 to-emerald-500",
-    tint: "border-emerald-200/70 dark:border-emerald-800/60",
+    tint: "border-emerald-200/70 dark:border-emerald-400/20",
   },
 ];
 
@@ -182,9 +182,9 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
   return (
     <main className="min-w-0 max-w-full">
       {/* soft light backdrop — earlier colours with a slight bluish tint */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/90 dark:from-sky-950/40 via-white dark:via-background to-white dark:to-background" />
-      <div className="pointer-events-none fixed -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-sky-100/70 dark:bg-sky-950/40 blur-3xl" />
-      <div className="pointer-events-none fixed -right-32 top-40 -z-10 h-80 w-80 rounded-full bg-emerald-50/80 dark:bg-emerald-950/40 blur-3xl" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/90 dark:from-background via-white dark:via-background to-white dark:to-background" />
+      <div className="pointer-events-none fixed -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-sky-100/70 dark:bg-slate-800/25 blur-3xl" />
+      <div className="pointer-events-none fixed -right-32 top-40 -z-10 h-80 w-80 rounded-full bg-emerald-50/80 dark:bg-slate-800/20 blur-3xl" />
 
       <div className="mx-auto w-full max-w-5xl space-y-6">
         {/* ── greeting header ── */}
@@ -344,7 +344,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
               {...cardAnim(8)}
               whileTap={{ scale: 0.98 }}
               onClick={() => onNavigate("assistant")}
-              className="group flex w-full min-w-0 items-center gap-3 rounded-xl border border-violet-200/70 bg-gradient-to-br from-violet-50 to-white p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-violet-900/60 dark:from-violet-950/30 dark:to-background"
+              className="group flex w-full min-w-0 items-center gap-3 rounded-xl border border-violet-200/70 bg-gradient-to-br from-violet-50 to-white p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-violet-400/20 dark:from-slate-800/40 dark:to-card"
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-md dak-glow">
                 <Bot className="h-[18px] w-[18px]" />

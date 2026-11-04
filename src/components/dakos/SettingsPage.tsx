@@ -127,7 +127,13 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
       setInstallPrompt(e);
     };
     window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+    // stay in sync when the header sun/moon quick-toggle flips the theme
+    const onThemeChange = () => setTheme(readTheme());
+    window.addEventListener("dakos-theme-change", onThemeChange);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("dakos-theme-change", onThemeChange);
+    };
   }, []);
 
   // keep "system" live when the device flips between light and dark
@@ -248,6 +254,7 @@ function AppearanceTab({ theme, onChoose }: { theme: ThemeMode; onChoose: (m: Th
     { id: "dark", label: "Dark", desc: "Deep ink — kind to night-shift eyes", icon: Moon },
     { id: "system", label: "System", desc: "Follows your device setting", icon: Monitor },
   ];
+  const activeDesc = options.find((o) => o.id === theme)?.desc ?? "Follows your device setting";
   return (
     <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
       <div className="border-b border-border bg-muted/30 px-5 py-4">
@@ -258,37 +265,34 @@ function AppearanceTab({ theme, onChoose }: { theme: ThemeMode; onChoose: (m: Th
           Saved on this device and applied before the app paints — pick once and every screen follows, instantly.
         </p>
       </div>
-      <div className="grid gap-2.5 p-5 sm:grid-cols-3">
-        {options.map((o) => {
-          const Icon = o.icon;
-          const active = theme === o.id;
-          return (
-            <button
-              key={o.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onChoose(o.id)}
-              className={`rounded-2xl border p-3.5 text-left transition-all ${
-                active
-                  ? "border-primary shadow-md ring-1 ring-primary/30"
-                  : "border-border hover:border-primary/40"
-              } ${o.id === "dark" && active ? "bg-slate-950" : o.id === "light" && active ? "bg-amber-50 dark:bg-amber-950/20" : "bg-muted/20"}`}
-            >
-              <div className="flex items-center justify-between">
-                <span className={`grid h-9 w-9 place-items-center rounded-xl ${o.id === "dark" ? "bg-slate-800 text-slate-100" : o.id === "light" ? "bg-amber-100 text-amber-700" : "bg-gradient-to-br from-amber-100 to-slate-800 text-foreground"} shadow-sm`}>
-                  <Icon className="h-4.5 w-4.5" />
-                </span>
-                {active && <Badge className="h-5 px-1.5 text-[9px]">Active</Badge>}
-              </div>
-              <p className="mt-2.5 text-xs font-bold">{o.label}</p>
-              <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">{o.desc}</p>
-            </button>
-          );
-        })}
-      </div>
-      <div className="border-t border-border bg-muted/20 px-5 py-3">
-        <p className="text-[10px] leading-4 text-muted-foreground">
-          Dark mode re-inks every screen — cards, charts, calculators and the Academy reader — using the same postal-red accent on a deep charcoal ground.
+      {/* Compact one-line picker — the active mode fills with the accent and its
+          icon (sun / moon / monitor) marks the choice. No big preview boxes. */}
+      <div className="p-4">
+        <div className="grid w-full max-w-sm grid-cols-3 gap-1 rounded-full border border-border bg-muted/30 p-1" role="radiogroup" aria-label="Theme mode">
+          {options.map((o) => {
+            const Icon = o.icon;
+            const active = theme === o.id;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => onChoose(o.id)}
+                className={`flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold transition-all ${
+                  active
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2.5 text-[10px] leading-4 text-muted-foreground">
+          {activeDesc}. Every screen re-inks instantly — cards, charts, calculators and the Academy reader — postal-red accent on a deep graphite ground.
         </p>
       </div>
     </section>
@@ -308,7 +312,9 @@ function WorkspaceTab({ role, onChoose }: { role: UserRole; onChoose: (r: UserRo
           Choose how you use DAK 360. The role is saved on this device, appears in the home greeting, and DAK AI tailors its answers to it — every workspace stays open to everyone.
         </p>
       </div>
-      <div className="space-y-2 p-5">
+      {/* Compact one-line-per-role list — icon, label, description and a
+          check indicator on the active row. No tall boxes. */}
+      <div className="space-y-1.5 p-4">
         {(Object.keys(ROLE_META) as UserRole[]).map((r) => {
           const meta = ROLE_META[r];
           const Icon = meta.icon;
@@ -318,19 +324,18 @@ function WorkspaceTab({ role, onChoose }: { role: UserRole; onChoose: (r: UserRo
               key={r}
               type="button"
               aria-pressed={active}
+              title={meta.desc}
               onClick={() => onChoose(r)}
-              className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all ${
-                active ? "border-primary shadow-sm ring-1 ring-primary/30" : "border-border hover:border-primary/40"
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active
+                  ? "border-primary/60 bg-primary/5 shadow-sm"
+                  : "border-border hover:border-primary/40"
               }`}
             >
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${active ? "dak-gradient text-white" : "bg-muted text-muted-foreground"}`}>
-                <Icon className="h-4 w-4" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-bold">{meta.label}</span>
-                <span className="mt-0.5 block text-[10px] leading-[1.5] text-muted-foreground">{meta.desc}</span>
-              </span>
-              {active && <CheckCheck className="h-4 w-4 shrink-0 text-primary" />}
+              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{meta.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{meta.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
             </button>
           );
         })}
