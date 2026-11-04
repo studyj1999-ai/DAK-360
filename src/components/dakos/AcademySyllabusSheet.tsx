@@ -116,12 +116,12 @@ export default function AcademySyllabusSheet({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]">
-              <ClipboardList className="h-3.5 w-3.5" /> Official syllabus — every topic listed
+              <ClipboardList className="h-3.5 w-3.5" /> Official syllabus — every postal topic listed
             </div>
             <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
             <p className="mt-3 text-sm leading-6 text-slate-100/85">
               {comingSoon
-                ? "The standing official PA/SA LDCE syllabus — every paper, part, topic group and single topic copied word-for-word, each with a study note and a YouTube class to watch. The last cycle's exam day has passed; this sheet stays ready for the next cycle. Study materials are being added gradually; nothing from another exam's shelf is shown inside it."
+                ? "The standing official PA/SA LDCE pattern with the postal-knowledge syllabus — every postal paper part, topic group and single topic copied word-for-word, each with a study note and a YouTube class to watch. The general-studies and arithmetic half of Paper I is general exam practice, so it stays out of this postal sheet. The last cycle's exam day has passed; this sheet stays ready for the next cycle. Study materials are being added gradually; nothing from another exam's shelf is shown inside it."
                 : "The complete official pattern with every paper, part, topic group and single topic — copied word-for-word from the syllabus, then made visual. Tap any group to expand it; topics that have a lesson open it directly."}
             </p>
           </div>
@@ -139,10 +139,11 @@ export default function AcademySyllabusSheet({
         <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
           <ClipboardList className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           <p className="leading-6">
-            <span className="font-black">Study materials being added gradually.</span> The pattern and syllabus below are real and
-            official — every topic carries a study note and a YouTube class — while the PA/SA chapter series, PYQ sets and
-            typing-test guidance are still being written. This track borrows nothing from the MTS · Postman · Mail Guard shelf —
-            study that complete track from the exam picker until the PA/SA series lands.
+            <span className="font-black">Study materials being added gradually.</span> The pattern and the postal syllabus below
+            are real and official — every postal topic carries a study note and a YouTube class — while the PA/SA chapter series,
+            PYQ sets and typing-test guidance are still being written. The general-studies and arithmetic half of Paper I is
+            general exam practice, not postal material, so it is not carried here. This track borrows nothing from the
+            MTS · Postman · Mail Guard shelf — study that complete track from the exam picker until the PA/SA series lands.
           </p>
         </div>
       )}
@@ -241,11 +242,11 @@ export default function AcademySyllabusSheet({
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md">
             <CheckCircle2 className="h-4 w-4" aria-hidden />
           </span>
-          <p className="text-base font-black">Nothing missed — {totalTopics} topics, word-for-word</p>
+          <p className="text-base font-black">Nothing missed — {totalTopics} postal topics, word-for-word</p>
         </div>
         <p className="mt-3 text-muted-foreground">
           {comingSoon
-            ? "Every topic above is copied word-for-word from the official PA/SA LDCE syllabus — the paper structure, parts, question counts, per-topic question spread, marks, duration and the DEST parameters. Each topic carries a study note and a YouTube class; the dedicated chapter series is being added gradually."
+            ? "Every topic above is copied word-for-word from the official PA/SA LDCE syllabus — the paper structure, parts, question counts, per-topic question spread, marks, duration and the DEST parameters. Each postal topic carries a study note and a YouTube class; the general-studies and arithmetic half of Paper I is general exam practice and stays out of this postal shelf. The dedicated chapter series is being added gradually."
             : "Every topic above is copied word-for-word from the official syllabus of this recruitment — the paper structure, parts, question counts, per-topic question spread, marks, duration and the North-East and skill-test exceptions. Topics that a manual lesson teaches carry an Open lesson button; general awareness, arithmetic, the language test and the skill test honestly say so instead of pretending to have lessons."}
         </p>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">

@@ -100,8 +100,9 @@ function PaSaVideoRoute({ examTrack }: { examTrack: ExamTrack }) {
             </div>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">{examTrack.shortLabel} — video classes</h1>
             <p className="mt-2 max-w-2xl text-[13px] leading-6 text-white/85">
-              Every official topic of this exam&apos;s syllabus, one small row at a time — tap a group, then tap a topic to read
-              its note and watch its YouTube class. The dedicated PA/SA video series is being added gradually; until it lands,
+              Every postal topic of this exam&apos;s syllabus, one small row at a time — tap a group, then tap a topic to read
+              its note and watch its YouTube class. The general-studies and arithmetic half of Paper I is general exam practice,
+              so it stays out of this postal shelf. The dedicated PA/SA video series is being added gradually; until it lands,
               each topic links to a class for exactly that topic. Nothing from the MTS · Postman · Mail Guard course is shown
               inside this track.
             </p>

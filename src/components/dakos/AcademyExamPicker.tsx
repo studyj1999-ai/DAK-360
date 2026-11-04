@@ -94,7 +94,7 @@ export default function AcademyExamPicker({
                     )}
                   </div>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                    {available ? track.tagline : "Official syllabus in — every topic with a study note and a YouTube class; the dedicated PA/SA series is being added gradually."}
+                    {available ? track.tagline : "Official postal syllabus in — every postal topic with a study note and a YouTube class; the dedicated PA/SA series is being added gradually."}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] font-bold">
                     <span className="rounded-full border px-2.5 py-1 text-muted-foreground">

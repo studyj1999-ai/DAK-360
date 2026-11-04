@@ -121,7 +121,7 @@ export default function AcademyExamHome({
             <h1 className="mt-3.5 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
             <p className="mt-3 text-sm leading-6 text-white/85">
               {comingSoon
-                ? "The official syllabus, exam pattern and the DEST pass-zone are ready in the Syllabus door — every topic with a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually. Until then, study the complete MTS · Postman · Mail Guard track beside this one; nothing is borrowed between tracks."
+                ? "The official exam pattern and the DEST pass-zone are ready in the Syllabus door — every postal topic with a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually. Until then, study the complete MTS · Postman · Mail Guard track beside this one; nothing is borrowed between tracks."
                 : examTrack.description}
             </p>
           </div>
@@ -235,11 +235,12 @@ export default function AcademyExamHome({
               </div>
             </div>
             <p className="text-sm leading-6 text-muted-foreground">
-              The syllabus sheet already carries every official PA/SA topic with a study note and a YouTube class. The dedicated
-              chapter series, PYQ sets and typing-test guidance are being written gradually — until they land, this track shows
-              no chapters. The MTS · Postman · Mail Guard track beside it is complete with {academyLibraryStats.chapters} chapters,
-              {" "}{academyLibraryStats.rules} rules and {academyLibraryStats.pyqs} PYQs; study it from the exam picker while the
-              PA/SA series grows here.
+              The syllabus sheet carries the postal-knowledge topics of the official PA/SA syllabus — each with a study note and a
+              YouTube class; the general-studies and arithmetic half of Paper I is general exam practice, so it stays out of this
+              postal shelf. The dedicated chapter series, PYQ sets and typing-test guidance are being written gradually — until
+              they land, this track shows no chapters. The MTS · Postman · Mail Guard track beside it is complete with
+              {academyLibraryStats.chapters} chapters, {academyLibraryStats.rules} rules and {academyLibraryStats.pyqs} PYQs;
+              study it from the exam picker while the PA/SA series grows here.
             </p>
             <button
               type="button"

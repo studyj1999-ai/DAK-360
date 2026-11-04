@@ -967,7 +967,7 @@ const paSaPapers: SyllabusPaper[] = [
         label: "Part B — Arithmetic, Awareness & Reasoning",
         headline: "50 marks · 50 questions of 1 mark each",
         plain:
-          "10 questions of general awareness, 20 questions of basic arithmetic and 20 questions of reasoning and analytical ability — one mark each, no postal manual teaches these, so they are practised separately.",
+          "10 questions of general awareness, 20 questions of basic arithmetic and 20 questions of reasoning and analytical ability — one mark each. No postal manual teaches these, and this track carries no study topics for them; they are practised as general exam preparation, outside the postal shelf.",
         marks: 50,
         questions: 50,
       },
@@ -1072,102 +1072,6 @@ const paSaPapers: SyllabusPaper[] = [
           },
         ],
       },
-      {
-        label: "General Awareness / Knowledge",
-        count: "10 questions",
-        questions: 10,
-        source: "Syllabus — general studies",
-        note: "The syllabus specifies two questions from each topic.",
-        items: [
-          {
-            label: "Indian Geography",
-            note: "States and capitals, rivers and their basins, mountain ranges, coastal plains, neighbouring countries and important locations — the map of India as every exam expects it. Two questions come from this topic, usually direct facts, so a single well-revised map list covers them.",
-            videoQuery: "Indian geography for competitive exams",
-          },
-          {
-            label: "Civics",
-            note: "The Constitution's key features — fundamental rights and duties, the Union and State government structure, Parliament, the judiciary and citizenship. Keep the important Articles and the landmark amendments at your fingertips; two questions test exactly this range.",
-            videoQuery: "Indian civics polity for competitive exams",
-          },
-          {
-            label: "General knowledge",
-            note: "Current national and international affairs, important days, awards, sports, books and famous personalities — the everyday facts a well-read candidate absorbs from the news. Two questions with a wide range: steady reading is the only strategy.",
-            videoQuery: "general knowledge for competitive exams",
-          },
-          {
-            label: "Indian culture & freedom struggle",
-            note: "The major movements — 1857, the moderate and extremist phases, non-cooperation, civil disobedience and Quit India — with their leaders, dates and outcomes, plus India's cultural heritage in dance, music, art and festivals. Two questions reward a clean timeline and a few cultural milestones.",
-            videoQuery: "Indian freedom struggle culture for exams",
-          },
-          {
-            label: "Ethics and morale study",
-            note: "Right conduct in public service — honesty, integrity, impartiality, responsibility and respect for the citizen. A postal employee handles money and mail daily, so the questions come as situations: what is the correct, honest action? Judge every option against the citizen's trust.",
-            videoQuery: "ethics integrity public service exam",
-          },
-        ],
-      },
-      {
-        label: "Basic Arithmetic",
-        count: "20 questions",
-        questions: 20,
-        source: "Syllabus — mathematics",
-        note: "The syllabus specifies two to three questions from each topic.",
-        items: [
-          {
-            label: "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
-            note: "The exact order of solving any sum: Brackets first, Orders (powers and roots) next, then Division, Multiplication, Addition and Subtraction. Every simplification question is BODMAS in disguise; drill mixed-operation sums daily until the order is instinct.",
-            videoQuery: "BODMAS simplification tricks",
-          },
-          {
-            label: "Percentage",
-            note: "Parts per hundred — converting fractions and decimals to percentages, increase and decrease, and successive changes. Percentage feeds profit-and-loss, interest and data interpretation, so accuracy here lifts the whole arithmetic section.",
-            videoQuery: "percentage short tricks",
-          },
-          {
-            label: "Profit and loss",
-            note: "Cost price, selling price, profit percent and loss percent — the shopkeeper arithmetic of buying and selling, including discounts and marked prices. Learn the two core relations cold: profit or loss percent is always calculated on the cost price.",
-            videoQuery: "profit and loss short tricks",
-          },
-          {
-            label: "Simple interest",
-            note: "Interest = Principal x Rate x Time divided by 100 — the plain interest formula with no compounding. Questions give any three of the four quantities and ask for the fourth, so practise rearranging the formula in every direction.",
-            videoQuery: "simple interest short tricks",
-          },
-          {
-            label: "Average",
-            note: "The equal-share value of a group — total divided by count — including combined groups, missing values and speed averages. Watch the classic traps: averaging averages, and adding a new member that shifts the mean.",
-            videoQuery: "average short tricks",
-          },
-          {
-            label: "Time and work",
-            note: "How long a job takes when people work together — the unit-rate method (one day's work per person) solves every variant, including pipes filling and emptying tanks. If A finishes in a days, A does 1/a of the work per day; add the rates when they work together.",
-            videoQuery: "time and work short tricks",
-          },
-          {
-            label: "Time and distance",
-            note: "Speed = Distance / Time — uniform motion, trains crossing poles and platforms, boats with and against the stream, and average speed over a journey. Draw the motion as a simple line and the relation becomes visible.",
-            videoQuery: "time speed distance trains short tricks",
-          },
-          {
-            label: "Unitary method",
-            note: "Find the value of one unit first, then scale to many — the method behind direct and inverse proportion questions. It also powers time-and-work and time-and-distance sums, so master it before the shortcuts.",
-            videoQuery: "unitary method short tricks",
-          },
-        ],
-      },
-      {
-        label: "Reasoning and Analytical Ability",
-        count: "20 questions",
-        questions: 20,
-        source: "Syllabus — reasoning",
-        items: [
-          {
-            label: "Reasoning and Analytical Ability (Non Verbal / Pictorial)",
-            note: "Picture-based reasoning — series of figures, analogy of shapes, mirror and water images, paper folding and cutting, embedded figures and pattern completion. No words are involved; practise daily with timed sets until the transformations become recognisable at a glance. This single official row carries 20 of the 100 questions — the biggest block in Part B.",
-            videoQuery: "non verbal reasoning pictorial series tricks",
-          },
-        ],
-      },
     ],
   },
   {
@@ -1213,9 +1117,9 @@ export const examTracks: ExamTrack[] = [
     shortLabel: "PA · SA",
     title: "Postal Assistant / Sorting Assistant",
     status: "coming-soon",
-    tagline: "Official syllabus with notes and YouTube classes — series being added gradually",
+    tagline: "Official postal syllabus with notes and YouTube classes — series being added gradually",
     description:
-      "The PA/SA LDCE track: one competitive Paper I of 100 questions in 120 minutes (Part A postal knowledge with IT, Part B arithmetic, awareness and reasoning) plus the qualifying data-entry skill test — no language paper since 2024. The complete official syllabus is in the Syllabus sheet, every topic carrying a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track.",
+      "The PA/SA LDCE track: one competitive Paper I of 100 questions in 120 minutes (Part A postal knowledge with IT, Part B arithmetic, awareness and reasoning) plus the qualifying data-entry skill test — no language paper since 2024. The Syllabus sheet carries the postal-knowledge half of the official LDCE syllabus, every postal topic with a study note and a YouTube class to watch; the general-studies and arithmetic half of Paper I belongs to general exam practice, not to this postal shelf. The dedicated chapter series and PYQ sets are being added gradually; nothing from the MTS · Postman · Mail Guard shelf is shown inside this track.",
     bookIds: [],
     papers: paSaPapers,
     pyqExamCodes: ["PA", "SA"],

@@ -66,7 +66,7 @@ function saveExamTrackId(id: ExamTrackId) {
 }
 
 export const academyWorkspaceLibraryDescription =
-  "Study pages arranged exam-wise: the Academy opens on the exam picker — MTS / Postman / Mail Guard (complete today) or PA / SA (its official LDCE syllabus is in with a study note and a YouTube class for every topic; its chapter series is being added gradually, and nothing is borrowed from another exam). Each exam shows its own study materials arranged paper by paper from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII, plus its syllabus and PYQ bank. Every chapter opens instantly as a complete colorful lesson.";
+  "Study pages arranged exam-wise: the Academy opens on the exam picker — MTS / Postman / Mail Guard (complete today) or PA / SA (its postal-knowledge LDCE syllabus is in with a study note and a YouTube class for every postal topic; its chapter series is being added gradually, and nothing is borrowed from another exam). Each exam shows its own study materials arranged paper by paper from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII, plus its syllabus and PYQ bank. Every chapter opens instantly as a complete colorful lesson.";
 
 export default function AcademyWorkspace({
   initialChapterId,
