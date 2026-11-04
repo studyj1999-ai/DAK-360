@@ -418,9 +418,9 @@ export default function IppbGuide() {
       <motion.div {...fade(7)}>
         <Card className="border-violet-300/60 bg-violet-50/50 p-3 dark:border-violet-900 dark:bg-violet-950/20">
           <div className="mb-2 flex items-center gap-1.5">
-            <GraduationCap className="h-3.5 w-3.5 text-violet-600" />
+            <GraduationCap className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-violet-800 dark:text-violet-200">Exam corner — rapid-fire facts</h3>
-            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0 border-violet-400/50 text-violet-600 dark:text-violet-300">10 one-liners</Badge>
+            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0 border-violet-400/50 dark:border-violet-700 text-violet-600 dark:text-violet-300">10 one-liners</Badge>
           </div>
           <div className="grid gap-1.5 sm:grid-cols-2">
             {EXAM_FACTS.map((f, i) => (

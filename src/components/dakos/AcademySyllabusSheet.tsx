@@ -601,7 +601,7 @@ function PatternFactsCard({ pattern }: { pattern: PaSaPatternFacts }) {
         {/* Qualifying marks */}
         <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
           <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
-            <Trophy className="h-4 w-4 text-amber-600" aria-hidden /> Qualifying marks
+            <Trophy className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden /> Qualifying marks
           </h3>
           <p className="mt-2 text-[10px] font-black uppercase tracking-[0.12em] text-muted-foreground">Paper I</p>
           <ul className="mt-1.5 space-y-1">
@@ -626,12 +626,12 @@ function PatternFactsCard({ pattern }: { pattern: PaSaPatternFacts }) {
         {/* How selection works */}
         <div className="rounded-[1.75rem] border bg-card p-5 shadow-sm sm:p-6">
           <h3 className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.1em]">
-            <Trophy className="h-4 w-4 text-indigo-600" aria-hidden /> How selection works
+            <Trophy className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden /> How selection works
           </h3>
           <ul className="mt-4 space-y-2">
             {pattern.selectionNotes.map((note) => (
               <li key={note} className="flex items-start gap-2.5 rounded-xl border bg-background/60 p-3 text-xs font-semibold leading-5">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600" aria-hidden />
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden />
                 <span>{note}</span>
               </li>
             ))}

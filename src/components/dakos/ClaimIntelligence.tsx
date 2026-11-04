@@ -265,7 +265,7 @@ function ClaimEstimatorWrapper() {
             amount + account date + DOB — maturity claim, months served, premature door
           </p>
         </div>
-        <Badge variant="outline" className="h-4 shrink-0 px-1.5 py-0 text-[8px] border-teal-400/50 text-teal-700 dark:text-teal-300">EXPANDABLE</Badge>
+        <Badge variant="outline" className="h-4 shrink-0 px-1.5 py-0 text-[8px] border-teal-400/50 dark:border-teal-700/50 text-teal-700 dark:text-teal-300">EXPANDABLE</Badge>
         <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence initial={false}>
@@ -551,7 +551,7 @@ export default function ClaimIntelligence({ onOpenInsurance }: Props) {
                       <div className="space-y-1">
                         {currentClaim.notes.map((note, i) => (
                           <div key={i} className="flex items-start gap-2 text-xs">
-                            <ChevronRight className="h-3 w-3 text-amber-600 flex-shrink-0 mt-0.5" />
+                            <ChevronRight className="h-3 w-3 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                             <span>{note}</span>
                           </div>
                         ))}

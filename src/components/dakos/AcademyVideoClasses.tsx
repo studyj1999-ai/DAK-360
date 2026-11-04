@@ -771,7 +771,7 @@ function ClassNotesPanel({
           <p className="text-[10px] font-black uppercase tracking-[0.12em] text-violet-600 dark:text-violet-400">Key rules to remember</p>
           <ol className="mt-2 space-y-2.5">
             {rules.map((rule, i) => (
-              <li key={rule.ruleNumber} className="relative rounded-xl border-l-2 border-violet-400 bg-card px-3.5 py-2.5 pl-4">
+              <li key={rule.ruleNumber} className="relative rounded-xl border-l-2 border-violet-400 dark:border-violet-700 bg-card px-3.5 py-2.5 pl-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-violet-500/15 text-[10px] font-black text-violet-700 dark:text-violet-300">
                     {i + 1}

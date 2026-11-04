@@ -156,7 +156,7 @@ export function PostOfficeLookup() {
                   <div className="text-[10px] text-muted-foreground truncate">{po.district}, {po.state}</div>
                 </div>
                 {po.deliveryStatus === "Delivery" && (
-                  <Badge variant="outline" className="text-[8px] py-0 border-emerald-500/40 text-emerald-600">Delivery</Badge>
+                  <Badge variant="outline" className="text-[8px] py-0 border-emerald-500/40 text-emerald-600 dark:text-emerald-400">Delivery</Badge>
                 )}
               </div>
               <div className="mt-1 text-[9px] text-muted-foreground">

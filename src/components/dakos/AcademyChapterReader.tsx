@@ -388,7 +388,7 @@ export default function AcademyChapterReader({
                       <span className="font-mono text-[10px] text-muted-foreground">{rule.source}</span>
                     </div>
                     <div className="space-y-2.5 p-4 sm:p-5">
-                      <p className="border-l-2 border-teal-400 pl-3 text-sm font-semibold leading-7 italic">{rule.ruleText}</p>
+                      <p className="border-l-2 border-teal-400 dark:border-teal-700 pl-3 text-sm font-semibold leading-7 italic">{rule.ruleText}</p>
                       <p className="text-sm leading-7 text-muted-foreground">
                         <span className="font-black text-teal-700 dark:text-teal-300">In plain words — </span>
                         {rule.plainExplanation}
@@ -442,7 +442,7 @@ export default function AcademyChapterReader({
                       >
                         {open ? (
                           <>
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> Hide answer
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Hide answer
                           </>
                         ) : (
                           <>

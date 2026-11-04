@@ -164,7 +164,7 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <h2 className="text-sm font-black">Customer Advisor</h2>
-              <Badge variant="outline" className="h-5 border-emerald-300 bg-white/70 px-1.5 text-[8px] text-emerald-800 dark:bg-background/40 dark:text-emerald-200">PRELIMINARY VIEW</Badge>
+              <Badge variant="outline" className="h-5 border-emerald-300 dark:border-emerald-800 bg-white/70 px-1.5 text-[8px] text-emerald-800 dark:bg-background/40 dark:text-emerald-200">PRELIMINARY VIEW</Badge>
             </div>
             <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
               Enter the customer&apos;s date of birth and amount — suitable schemes appear instantly. PLI/RPLI remain in Postal Insurance Intelligence.
@@ -278,7 +278,7 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
       {canAdvise && best.length > 0 && (
         <section className="space-y-2.5">
           <h3 className="flex items-center gap-1.5 text-xs font-bold">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             Recommended for this customer
           </h3>
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">

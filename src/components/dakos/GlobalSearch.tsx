@@ -218,11 +218,11 @@ export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyD
   };
 
   const typeColors = {
-    chapter: "text-orange-600",
-    pyq: "text-amber-600",
-    knowledge: "text-blue-600",
-    product: "text-emerald-600",
-    faq: "text-purple-600",
+    chapter: "text-orange-600 dark:text-orange-400",
+    pyq: "text-amber-600 dark:text-amber-400",
+    knowledge: "text-blue-600 dark:text-blue-400",
+    product: "text-emerald-600 dark:text-emerald-400",
+    faq: "text-purple-600 dark:text-purple-400",
   };
 
   return (

@@ -127,15 +127,15 @@ const VERDICT_META: Record<Verdict, { icon: typeof CheckCircle2; label: string; 
   },
   restricted: {
     icon: AlertTriangle, label: "With conditions",
-    cls: "border-amber-400/60 bg-amber-50/60 dark:bg-amber-950/20",
+    cls: "border-amber-400/60 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-950/20",
     chip: "bg-amber-500/10 border-amber-500/40 text-amber-700 dark:text-amber-300",
-    rowOn: "border-amber-400/60",
+    rowOn: "border-amber-400/60 dark:border-amber-700",
   },
   prohibited: {
     icon: Ban, label: "Prohibited",
-    cls: "border-red-400/60 bg-red-50/60 dark:bg-red-950/20",
+    cls: "border-red-400/60 dark:border-red-700 bg-red-50/60 dark:bg-red-950/20",
     chip: "bg-red-500/10 border-red-500/40 text-red-700 dark:text-red-400",
-    rowOn: "border-red-400/60",
+    rowOn: "border-red-400/60 dark:border-red-700",
   },
 };
 

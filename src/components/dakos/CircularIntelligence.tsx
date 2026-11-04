@@ -111,7 +111,7 @@ export default function CircularIntelligence({ onXpEarn, onBack }: Props) {
                       </span>
                       <Badge variant="outline" className="text-[10px] py-0">indiapost.gov.in</Badge>
                       {official.status === "live" && (
-                        <Badge variant="outline" className="text-[10px] py-0 text-emerald-600">{official.orders.length} documents</Badge>
+                        <Badge variant="outline" className="text-[10px] py-0 text-emerald-600 dark:text-emerald-400">{official.orders.length} documents</Badge>
                       )}
                     </div>
                     <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform flex-shrink-0 ${ordersOpen ? "rotate-180" : ""}`} />
@@ -245,7 +245,7 @@ export default function CircularIntelligence({ onXpEarn, onBack }: Props) {
                                     <ul className="space-y-0.5 text-xs">
                                       {c.impactAnalysis.keyChanges.map((k, idx) => (
                                         <li key={idx} className="flex items-start gap-1">
-                                          <ArrowRight className="h-3 w-3 mt-0.5 text-orange-600 flex-shrink-0" />
+                                          <ArrowRight className="h-3 w-3 mt-0.5 text-orange-600 dark:text-orange-400 flex-shrink-0" />
                                           <span>{k}</span>
                                         </li>
                                       ))}
@@ -258,7 +258,7 @@ export default function CircularIntelligence({ onXpEarn, onBack }: Props) {
                                     <ul className="space-y-0.5 text-xs">
                                       {c.impactAnalysis.actionRequired.map((a, idx) => (
                                         <li key={idx} className="flex items-start gap-1">
-                                          <CheckCircle2 className="h-3 w-3 mt-0.5 text-red-600 flex-shrink-0" />
+                                          <CheckCircle2 className="h-3 w-3 mt-0.5 text-red-600 dark:text-red-400 flex-shrink-0" />
                                           <span>{a}</span>
                                         </li>
                                       ))}
@@ -330,7 +330,7 @@ export default function CircularIntelligence({ onXpEarn, onBack }: Props) {
                 This reference screen previously animated a fabricated extraction result. It no longer claims that a file was uploaded, OCR&apos;d or added to a knowledge graph.
               </p>
               <div className="border-2 border-dashed border-amber-300 dark:border-amber-800 rounded-xl p-8 text-center bg-amber-50/50 dark:bg-amber-950/10">
-                <AlertTriangle className="h-7 w-7 mx-auto text-amber-600 mb-2" />
+                <AlertTriangle className="h-7 w-7 mx-auto text-amber-600 dark:text-amber-400 mb-2" />
                 <p className="font-semibold text-sm">Manual import is not active yet</p>
                 <p className="text-xs text-muted-foreground mt-1 max-w-lg mx-auto">
                   A real version needs secure file storage, OCR/extraction, source review, approval and backend persistence. Until then, use the library as reference only and verify documents at the official India Post source.

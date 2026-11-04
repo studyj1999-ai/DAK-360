@@ -340,20 +340,20 @@ export default function DeveloperConsole({ onClose }: Props) {
                     <div className="mt-2 space-y-0.5">
                       <div className="flex items-center gap-1.5 text-[10px]">
                         {deliveryStatus.emailSent ? (
-                          <><CheckCircle2 className="h-3 w-3 text-green-600" /> <span className="text-green-600">Email delivered</span></>
+                          <><CheckCircle2 className="h-3 w-3 text-green-600 dark:text-green-400" /> <span className="text-green-600 dark:text-green-400">Email delivered</span></>
                         ) : (
-                          <><AlertCircle className="h-3 w-3 text-amber-600" /> <span className="text-amber-600">Email not configured</span></>
+                          <><AlertCircle className="h-3 w-3 text-amber-600 dark:text-amber-400" /> <span className="text-amber-600 dark:text-amber-400">Email not configured</span></>
                         )}
                       </div>
                       <div className="flex items-center gap-1.5 text-[10px]">
                         {deliveryStatus.smsSent ? (
-                          <><CheckCircle2 className="h-3 w-3 text-green-600" /> <span className="text-green-600">SMS delivered</span></>
+                          <><CheckCircle2 className="h-3 w-3 text-green-600 dark:text-green-400" /> <span className="text-green-600 dark:text-green-400">SMS delivered</span></>
                         ) : (
-                          <><AlertCircle className="h-3 w-3 text-amber-600" /> <span className="text-amber-600">SMS not configured</span></>
+                          <><AlertCircle className="h-3 w-3 text-amber-600 dark:text-amber-400" /> <span className="text-amber-600 dark:text-amber-400">SMS not configured</span></>
                         )}
                       </div>
                       {deliveryStatus.warning && (
-                        <p className="text-[9px] text-amber-600 mt-1">
+                        <p className="text-[9px] text-amber-600 dark:text-amber-400 mt-1">
                           {deliveryStatus.warning}
                         </p>
                       )}
@@ -450,7 +450,7 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant="outline" className="text-[9px] py-0 border-green-400 text-green-600">
+          <Badge variant="outline" className="text-[9px] py-0 border-green-400 dark:border-green-700 text-green-600 dark:text-green-400">
             <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> Admin Authenticated
           </Badge>
           <Button size="sm" variant="ghost" onClick={onLogout}>
@@ -720,7 +720,7 @@ function KnowledgeUploadPanel() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      className="h-6 w-6 p-0 text-muted-foreground hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20"
+                      className="h-6 w-6 p-0 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20"
                       onClick={() => deleteDoc(doc.id, doc.filename)}
                       disabled={loading}
                       title="Remove from knowledge index"
@@ -976,7 +976,7 @@ function LivePingPanel() {
             </div>
             <div className="flex items-center gap-1.5 flex-shrink-0">
               {p.keyPreview && <code className="text-[9px] text-muted-foreground">{p.keyPreview}</code>}
-              <Badge variant="outline" className={`text-[9px] py-0 ${p.configured ? "border-green-400 text-green-600" : "border-slate-400 text-slate-500"}`}>
+              <Badge variant="outline" className={`text-[9px] py-0 ${p.configured ? "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400" : "border-slate-400 dark:border-slate-600 text-slate-500 dark:text-slate-400"}`}>
                 {p.configured ? "key set" : "no key"}
               </Badge>
             </div>
@@ -996,7 +996,7 @@ function LivePingPanel() {
                 <span className="font-semibold text-xs">{id}</span>
                 <div className="flex items-center gap-1.5">
                   {typeof p.latencyMs === "number" && <Badge variant="outline" className="text-[9px] py-0">{p.latencyMs}ms</Badge>}
-                  <Badge variant="outline" className={`text-[9px] py-0 ${p.ok ? "border-green-400 text-green-600" : "border-red-400 text-red-600"}`}>
+                  <Badge variant="outline" className={`text-[9px] py-0 ${p.ok ? "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400" : "border-red-400 dark:border-red-700 text-red-600 dark:text-red-400"}`}>
                     {p.ok ? <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> : <AlertCircle className="h-2.5 w-2.5 mr-0.5" />} {p.ok ? "alive" : "failed"}
                   </Badge>
                 </div>
@@ -1022,7 +1022,7 @@ function SecurityRow({ label, ok, okText, badText }: { label: string; ok: boolea
   return (
     <div className="flex items-center justify-between gap-2 p-2 rounded-md border border-border text-xs">
       <span className="font-semibold">{label}</span>
-      <Badge variant="outline" className={`text-[9px] py-0 ${ok ? "border-green-400 text-green-600" : "border-amber-400 text-amber-600"}`}>
+      <Badge variant="outline" className={`text-[9px] py-0 ${ok ? "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400" : "border-amber-400 dark:border-amber-700 text-amber-600 dark:text-amber-400"}`}>
         {ok ? <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> : <AlertCircle className="h-2.5 w-2.5 mr-0.5" />} {ok ? okText : badText}
       </Badge>
     </div>
@@ -1136,13 +1136,13 @@ function SessionSecurityPanel() {
             <div key={p.id} className="p-2 rounded-md border border-border text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-semibold">{p.name}</span>
-                <Badge variant="outline" className={`text-[9px] py-0 ${p.configured ? "border-green-400 text-green-600" : "border-slate-400 text-slate-500"}`}>
+                <Badge variant="outline" className={`text-[9px] py-0 ${p.configured ? "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400" : "border-slate-400 dark:border-slate-600 text-slate-500 dark:text-slate-400"}`}>
                   {p.configured ? "key set" : "no key"}
                 </Badge>
               </div>
               <div className="text-[10px] text-muted-foreground mt-0.5">models: {p.model}</div>
               {p.lastDiagnostic && (
-                <div className={`text-[10px] mt-0.5 ${p.lastDiagnostic.ok ? "text-green-600" : "text-red-600"}`}>
+                <div className={`text-[10px] mt-0.5 ${p.lastDiagnostic.ok ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
                   last call: {p.lastDiagnostic.ok ? `ok via ${p.lastDiagnostic.usedModel}` : `failed after ${p.lastDiagnostic.tried} attempt(s)${p.lastDiagnostic.lastError ? ` — ${p.lastDiagnostic.lastError}` : ""}`}
                 </div>
               )}
@@ -1314,10 +1314,10 @@ function ProviderHealthPanel() {
                 variant="outline"
                 className={`text-[9px] py-0 ${
                   p.status === "active"
-                    ? "border-green-400 text-green-600"
+                    ? "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400"
                     : p.status === "external"
-                    ? "border-blue-400 text-blue-600"
-                    : "border-red-400 text-red-600"
+                    ? "border-blue-400 dark:border-blue-700 text-blue-600 dark:text-blue-400"
+                    : "border-red-400 dark:border-red-700 text-red-600 dark:text-red-400"
                 }`}
               >
                 {p.status === "active" && <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" />}
@@ -1369,8 +1369,8 @@ function APIConfigPanel() {
                 variant="outline"
                 className={`text-[9px] py-0 font-mono ${
                   e.method === "GET"
-                    ? "border-blue-400 text-blue-600"
-                    : "border-green-400 text-green-600"
+                    ? "border-blue-400 dark:border-blue-700 text-blue-600 dark:text-blue-400"
+                    : "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400"
                 }`}
               >
                 {e.method}
@@ -1491,7 +1491,7 @@ function DiagnosticsPanel() {
               <div className="font-semibold text-xs">{c.name}</div>
               <div className="text-[10px] text-muted-foreground">{c.detail}</div>
             </div>
-            <Badge variant="outline" className={`text-[9px] py-0 ${c.status === "pass" ? "border-green-400 text-green-600" : "border-red-400 text-red-600"}`}>
+            <Badge variant="outline" className={`text-[9px] py-0 ${c.status === "pass" ? "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400" : "border-red-400 dark:border-red-700 text-red-600 dark:text-red-400"}`}>
               {c.status === "pass" ? <CheckCircle2 className="h-2.5 w-2.5 mr-0.5" /> : <AlertCircle className="h-2.5 w-2.5 mr-0.5" />} {c.status}
             </Badge>
           </div>
@@ -1568,7 +1568,7 @@ function FeatureBuilderPanel() {
             <div className="flex items-center justify-between gap-2 mb-1.5">
               <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Feature specification</span>
               <Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={copySpec}>
-                {copied ? <><CheckCircle2 className="h-3 w-3 mr-1 text-green-600" /> Copied</> : <><Copy className="h-3 w-3 mr-1" /> Copy spec</>}
+                {copied ? <><CheckCircle2 className="h-3 w-3 mr-1 text-green-600 dark:text-green-400" /> Copied</> : <><Copy className="h-3 w-3 mr-1" /> Copy spec</>}
               </Button>
             </div>
             <pre className="text-xs whitespace-pre-wrap font-sans">{response}</pre>

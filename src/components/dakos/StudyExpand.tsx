@@ -26,37 +26,37 @@ type Accent = "violet" | "sky" | "emerald" | "rose" | "amber" | "indigo";
 const ACCENTS: Record<Accent, { wrap: string; chip: string; num: string; head: string }> = {
   violet: {
     wrap: "border-violet-300/60 dark:border-violet-900/60",
-    chip: "bg-violet-500/10 text-violet-600 dark:text-violet-300 border-violet-400/40",
+    chip: "bg-violet-500/10 text-violet-600 dark:text-violet-300 border-violet-400/40 dark:border-violet-700",
     num: "from-violet-500 to-purple-600",
     head: "text-violet-700 dark:text-violet-300",
   },
   sky: {
     wrap: "border-sky-300/60 dark:border-sky-900/60",
-    chip: "bg-sky-500/10 text-sky-600 dark:text-sky-300 border-sky-400/40",
+    chip: "bg-sky-500/10 text-sky-600 dark:text-sky-300 border-sky-400/40 dark:border-sky-700",
     num: "from-sky-500 to-cyan-600",
     head: "text-sky-700 dark:text-sky-300",
   },
   emerald: {
     wrap: "border-emerald-300/60 dark:border-emerald-900/60",
-    chip: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-400/40",
+    chip: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border-emerald-400/40 dark:border-emerald-700",
     num: "from-emerald-500 to-teal-600",
     head: "text-emerald-700 dark:text-emerald-300",
   },
   rose: {
     wrap: "border-rose-300/60 dark:border-rose-900/60",
-    chip: "bg-rose-500/10 text-rose-600 dark:text-rose-300 border-rose-400/40",
+    chip: "bg-rose-500/10 text-rose-600 dark:text-rose-300 border-rose-400/40 dark:border-rose-700",
     num: "from-rose-500 to-pink-600",
     head: "text-rose-700 dark:text-rose-300",
   },
   amber: {
     wrap: "border-amber-300/60 dark:border-amber-900/60",
-    chip: "bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-400/40",
+    chip: "bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-400/40 dark:border-amber-700",
     num: "from-amber-500 to-orange-600",
     head: "text-amber-700 dark:text-amber-300",
   },
   indigo: {
     wrap: "border-indigo-300/60 dark:border-indigo-900/60",
-    chip: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-400/40",
+    chip: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border-indigo-400/40 dark:border-indigo-700",
     num: "from-indigo-500 to-violet-600",
     head: "text-indigo-700 dark:text-indigo-300",
   },

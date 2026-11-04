@@ -366,7 +366,7 @@ function NotificationsTab() {
       </div>
       <div className="space-y-2.5 p-5">
         <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <CheckCheck className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -385,7 +385,7 @@ function NotificationsTab() {
         </div>
 
         <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-600">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
             <RotateCcw className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -473,7 +473,7 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
 
         {/* offline cache */}
         <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-500/10 text-sky-600">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
             <Eraser className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -489,7 +489,7 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
 
         {/* reset */}
         <div className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50/50 p-3 dark:border-red-900 dark:bg-red-950/20">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-500/10 text-red-600">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-500/10 text-red-600 dark:text-red-400">
             <RotateCcw className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -498,7 +498,7 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
               Clears theme, role, notification history and other dakos keys — the app returns to its first-run state.
             </p>
           </div>
-          <Button size="sm" variant="outline" className="shrink-0 h-8 border-red-300 text-red-700 hover:bg-red-100 dark:border-red-800 dark:text-red-300" onClick={resetAll}>
+          <Button size="sm" variant="outline" className="shrink-0 h-8 border-red-300 text-red-700 hover:bg-red-100 dark:hover:bg-red-950/30 dark:border-red-800 dark:text-red-300" onClick={resetAll}>
             Reset
           </Button>
         </div>
@@ -548,7 +548,7 @@ function AboutTab({
                 <Badge variant="outline" className="text-[10px] py-0">
                   <WifiOff className="h-2.5 w-2.5 mr-1" /> PWA · works offline
                 </Badge>
-                <Badge variant="outline" className="text-[10px] py-0 text-emerald-700 border-emerald-400 dark:text-emerald-300">
+                <Badge variant="outline" className="text-[10px] py-0 text-emerald-700 border-emerald-400 dark:border-emerald-700 dark:text-emerald-300">
                   Free · no ads
                 </Badge>
                 <Badge variant="outline" className="text-[10px] py-0">
@@ -618,7 +618,7 @@ function AboutTab({
                 {installing ? "Installing…" : "Install"}
               </Button>
             )}
-            {installed && <CheckCheck className="h-4 w-4 shrink-0 text-emerald-600" />}
+            {installed && <CheckCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
           </div>
 
           {/* official links */}

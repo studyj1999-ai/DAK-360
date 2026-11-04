@@ -256,7 +256,7 @@ export default function ArticleDecoder() {
 
         {scanError && (
           <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-amber-300/60 bg-amber-50/60 p-2 dark:border-amber-900 dark:bg-amber-950/20">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-600" />
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-600 dark:text-amber-400" />
             <p className="text-[10px] leading-4">{scanError}</p>
           </div>
         )}
@@ -269,7 +269,7 @@ export default function ArticleDecoder() {
                 <div className="text-[9px] font-bold uppercase tracking-widest text-sky-700 dark:text-sky-300">
                   The number on your screen
                 </div>
-                <Badge variant="outline" className="h-3.5 px-1 text-[8px] py-0 border-sky-400/50 text-sky-600 dark:text-sky-300">
+                <Badge variant="outline" className="h-3.5 px-1 text-[8px] py-0 border-sky-400/50 dark:border-sky-700 text-sky-600 dark:text-sky-300">
                   {source === "camera" ? "via camera scan" : "typed"}
                 </Badge>
               </div>
@@ -280,7 +280,7 @@ export default function ArticleDecoder() {
                 <Badge variant="outline" className="h-4 px-1.5 text-[9px] py-0">{cls.label}</Badge>
                 <div className="flex-1" />
                 <Button size="sm" variant="outline" className="h-6 px-2 text-[10px]" onClick={copyValue}>
-                  {copied ? <Check className="mr-1 h-3 w-3 text-emerald-600" /> : <Copy className="mr-1 h-3 w-3" />}
+                  {copied ? <Check className="mr-1 h-3 w-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="mr-1 h-3 w-3" />}
                   {copied ? "Copied" : "Copy number"}
                 </Button>
                 {trackable && (
@@ -323,7 +323,7 @@ export default function ArticleDecoder() {
                       <CheckCircle2 className="h-2.5 w-2.5" /> S10 check digit matches — the number is internally consistent
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-red-400/50 bg-red-500/10 px-2 py-0.5 text-[8px] font-bold text-red-600 dark:text-red-400">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-red-400/50 dark:border-red-700 bg-red-500/10 px-2 py-0.5 text-[8px] font-bold text-red-600 dark:text-red-400">
                       <AlertTriangle className="h-2.5 w-2.5" /> Check digit should be {result.expectedCheckDigit} — likely a typo; re-scan or re-read
                     </span>
                   )}
@@ -353,7 +353,7 @@ export default function ArticleDecoder() {
               </div>
             ) : (
               <div className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-amber-300/60 bg-amber-50/60 p-2 dark:border-amber-900 dark:bg-amber-950/20">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-600" />
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-600 dark:text-amber-400" />
                 <p className="text-[10px] leading-4">{result.problem}</p>
               </div>
             )}
@@ -469,7 +469,7 @@ export default function ArticleDecoder() {
       />
 
       <p className="px-1 flex items-center gap-1 text-[9px] leading-3.5 text-muted-foreground">
-        <CheckCircle2 className="h-2.5 w-2.5 flex-shrink-0 text-emerald-600" />
+        <CheckCircle2 className="h-2.5 w-2.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
         Numbering pattern: the UPU S10 standard used by postal operators worldwide. Live status always
         comes from the official tracker — this tool decodes, it does not track.
       </p>

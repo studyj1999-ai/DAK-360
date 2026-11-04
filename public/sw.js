@@ -3,7 +3,9 @@
 // assets. It deliberately does NOT cache API routes (/api/*) so circulars,
 // knowledge search, and AI responses are never served stale.
 
-const CACHE_NAME = "dakos-static-v2";
+// Bump this whenever a deploy must invalidate previously cached static
+// assets for returning visitors (the activate handler purges older names).
+const CACHE_NAME = "dakos-static-v3";
 const PRECACHE_URLS = ["/manifest.json", "/icons/india-post-mark.svg"];
 
 self.addEventListener("install", (event) => {
@@ -31,9 +33,17 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Static, fingerprinted Next.js assets: cache-first (they never change
-  // under the same filename, so this is safe and fast).
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+  // CSS/JS code chunks are served under stable filenames in dev builds, so
+  // cache-first would keep handing back stale code after a fix. They are
+  // excluded here and fall through to the network-first branch below — the
+  // cache still backs them up offline, so the app shell keeps working.
+  const isCodeChunk =
+    url.pathname.startsWith("/_next/static/css/") || url.pathname.startsWith("/_next/static/chunks/");
+
+  // Other static, fingerprinted Next.js assets (media, wasm) and icons:
+  // cache-first (they never change under the same filename, so this is
+  // safe and fast).
+  if (!isCodeChunk && (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/"))) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

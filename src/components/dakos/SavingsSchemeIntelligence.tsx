@@ -380,7 +380,7 @@ function SchemeCalc({ code }: { code: PostalCalculatorCode }) {
                     <p className="text-[8px] font-bold uppercase text-muted-foreground">today</p>
                     <p className="text-sm font-black tabular-nums">{inr(amount)}</p>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-lime-600" />
+                  <ArrowRight className="h-4 w-4 text-lime-600 dark:text-lime-400" />
                   <div className="flex-1 text-right">
                     <p className="text-[8px] font-bold uppercase text-muted-foreground">{formatTenure(months)} later</p>
                     <p className="text-sm font-black tabular-nums text-lime-700 dark:text-lime-300">{inr(result.maturityValue)}</p>
@@ -441,7 +441,7 @@ function IppbCalc() {
               {[10000, 50000, 100000, 200000].map((chip) => (
                 <button key={chip} type="button" onClick={() => setBalanceStr(String(chip))}
                   className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold transition-colors ${
-                    balanceStr === String(chip) ? "border-red-600 bg-red-600 text-white" : "border-border bg-card text-muted-foreground hover:border-red-400"
+                    balanceStr === String(chip) ? "border-red-600 bg-red-600 text-white" : "border-border bg-card text-muted-foreground hover:border-red-400 dark:hover:border-red-700"
                   }`}>
                   {inr(chip)}
                 </button>
@@ -546,7 +546,7 @@ function SchemeRow({ product }: { product: Product }) {
             <span className="text-xs font-black leading-tight">{product.code === "SSA" ? "SSA" : product.code}</span>
             <span className="truncate text-[10px] font-semibold text-muted-foreground">· {product.shortName}</span>
             {product.taxBenefit && (
-              <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-violet-400/50 text-violet-700 dark:text-violet-300">80C</Badge>
+              <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-violet-400/50 dark:border-violet-700/50 text-violet-700 dark:text-violet-300">80C</Badge>
             )}
           </div>
           <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">{product.tagline}</p>
@@ -587,7 +587,7 @@ function SchemeRow({ product }: { product: Product }) {
                   <ul className="space-y-1">
                     {product.eligibility.map((line) => (
                       <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
-                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
                         {line}
                       </li>
                     ))}
@@ -642,7 +642,7 @@ function IppbRow({ product }: { product: Product }) {
   const tone = CARD_TONES.IPPB;
 
   return (
-    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-red-500/40 shadow-md" : "border-border bg-card hover:border-red-400/30"}`}>
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-red-500/40 shadow-md" : "border-border bg-card hover:border-red-400/30 dark:hover:border-red-700/30"}`}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -656,7 +656,7 @@ function IppbRow({ product }: { product: Product }) {
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
             <span className="text-xs font-black leading-tight">IPPB</span>
             <span className="truncate text-[10px] font-semibold text-muted-foreground">· India Post Payments Bank</span>
-            <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-red-400/50 text-red-700 dark:text-red-300">PAYMENTS BANK</Badge>
+            <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-red-400/50 dark:border-red-700/50 text-red-700 dark:text-red-300">PAYMENTS BANK</Badge>
           </div>
           <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">{product.tagline}</p>
         </div>
@@ -697,7 +697,7 @@ function IppbRow({ product }: { product: Product }) {
                   <ul className="space-y-1">
                     {product.eligibility.map((line) => (
                       <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
-                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
                         {line}
                       </li>
                     ))}
@@ -796,7 +796,7 @@ function PmcRow({ product }: { product: Product }) {
                   <ul className="space-y-1">
                     {product.eligibility.map((line) => (
                       <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
-                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
                         {line}
                       </li>
                     ))}
@@ -1301,7 +1301,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
           </div>
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
             <h2 className="text-sm font-black">Savings Schemes</h2>
-            <Badge variant="outline" className="h-5 border-teal-300 bg-white/70 px-1.5 text-[8px] text-teal-800 dark:bg-background/40 dark:text-teal-200">SAVINGS ONLY</Badge>
+            <Badge variant="outline" className="h-5 border-teal-300 dark:border-teal-800 bg-white/70 px-1.5 text-[8px] text-teal-800 dark:bg-background/40 dark:text-teal-200">SAVINGS ONLY</Badge>
           </div>
           {/* View switcher — schemes / compare / claims; wraps to its own row on phones */}
           <div className="flex shrink-0 gap-1 rounded-lg border border-border bg-card p-0.5 sm:ml-auto">
@@ -1356,7 +1356,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
           {/* IPPB — the payments-bank shelf */}
           <div className="pt-1">
             <div className="mb-1.5 flex items-center gap-1.5">
-              <Smartphone className="h-3.5 w-3.5 text-red-600" />
+              <Smartphone className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
               <h3 className="text-[10px] font-bold uppercase tracking-[0.14em] text-red-700 dark:text-red-300">IPPB — the payments-bank shelf</h3>
               <span className="text-[9px] text-muted-foreground">savings, doorstep banking, and its own claim route</span>
             </div>
@@ -1407,7 +1407,7 @@ export default function SavingsSchemeIntelligence({ onOpenInsurance }: Props) {
                       <td className="p-2 text-muted-foreground">{interestPaid(p)}</td>
                       <td className="p-2 text-muted-foreground">{p.minInvestment}</td>
                       <td className="p-2 text-muted-foreground">{p.tenure}</td>
-                      <td className="p-2">{p.taxBenefit ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : <span className="text-muted-foreground">—</span>}</td>
+                      <td className="p-2">{p.taxBenefit ? <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> : <span className="text-muted-foreground">—</span>}</td>
                     </tr>
                   );
                 })}

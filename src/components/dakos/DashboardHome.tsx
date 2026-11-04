@@ -70,7 +70,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "DOB check, premiums & claims",
     icon: ShieldCheck,
     gradient: "from-rose-500 to-orange-500",
-    tint: "border-rose-200/70",
+    tint: "border-rose-200/70 dark:border-rose-800/60",
   },
   {
     id: "savings",
@@ -78,7 +78,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "All schemes + IPPB & PMC — today's rates, claim steps",
     icon: TrendingUp,
     gradient: "from-teal-500 to-cyan-500",
-    tint: "border-teal-200/70",
+    tint: "border-teal-200/70 dark:border-teal-800/60",
   },
   {
     id: "advisory",
@@ -86,7 +86,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "DOB + amount → best schemes",
     icon: Sparkles,
     gradient: "from-emerald-500 to-teal-500",
-    tint: "border-emerald-200/70",
+    tint: "border-emerald-200/70 dark:border-emerald-800/60",
   },
   {
     id: "ippb",
@@ -94,7 +94,7 @@ const BUSINESS_FEATURES: Array<{
     desc: "Complete banking module",
     icon: HeartPulse,
     gradient: "from-rose-500 to-emerald-500",
-    tint: "border-emerald-200/70",
+    tint: "border-emerald-200/70 dark:border-emerald-800/60",
   },
 ];
 
@@ -182,9 +182,9 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
   return (
     <main className="min-w-0 max-w-full">
       {/* soft light backdrop — earlier colours with a slight bluish tint */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/90 via-white to-white" />
-      <div className="pointer-events-none fixed -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-sky-100/70 blur-3xl" />
-      <div className="pointer-events-none fixed -right-32 top-40 -z-10 h-80 w-80 rounded-full bg-emerald-50/80 blur-3xl" />
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/90 dark:from-sky-950/40 via-white dark:via-background to-white dark:to-background" />
+      <div className="pointer-events-none fixed -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-sky-100/70 dark:bg-sky-950/40 blur-3xl" />
+      <div className="pointer-events-none fixed -right-32 top-40 -z-10 h-80 w-80 rounded-full bg-emerald-50/80 dark:bg-emerald-950/40 blur-3xl" />
 
       <div className="mx-auto w-full max-w-5xl space-y-6">
         {/* ── greeting header ── */}
@@ -233,7 +233,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
           >
             <div>
               <h2 className="flex items-center gap-2 text-sm font-bold">
-                <Users className="h-4 w-4 text-emerald-600" />
+                <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 Serve customers
                 <span className="text-[11px] font-semibold text-muted-foreground">— Business workspace</span>
               </h2>

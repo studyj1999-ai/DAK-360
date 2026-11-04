@@ -4,8 +4,9 @@ import { useEffect } from "react";
 
 /**
  * Registers the minimal DAK 360 service worker (public/sw.js).
- * The SW only cache-first's fingerprinted /_next/static assets and /icons —
- * it never intercepts API routes, so data always comes from the network.
+ * The SW cache-first's fingerprinted media/icons and network-first's CSS/JS
+ * chunks (with a cache fallback, so offline still works) — it never
+ * intercepts API routes, so data always comes from the network.
  */
 export default function ServiceWorkerRegister() {
   useEffect(() => {

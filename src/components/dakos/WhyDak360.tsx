@@ -35,6 +35,14 @@ const SAFFRON = "#FF9933";
 const INDIA_GREEN = "#138808";
 const GOLD = "#F5C542";
 
+/* Dark-mode-aware text colors — these CSS vars resolve to the identical hex
+   in light mode (light rendering unchanged) and lift to readable tints in
+   dark mode. Definitions live in globals.css. */
+const NAVY_TEXT = "var(--why-navy-text)";
+function greenText(accent: string): string {
+  return accent === INDIA_GREEN ? "var(--why-green-text)" : accent;
+}
+
 /* Real counts, verified from the app's own data files:
  *   academyChapters.ts → 34 chapters, 101 embedded PYQs
  *   examKnowledgeBank.ts → 95 PYQs + 34 study notes
@@ -176,7 +184,7 @@ function WhyChip({ children, accent }: { children: React.ReactNode; accent: stri
   return (
     <span
       className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em]"
-      style={{ borderColor: `${accent}55`, color: accent, background: `${accent}0D` }}
+      style={{ borderColor: `${accent}55`, color: greenText(accent), background: `${accent}0D` }}
     >
       {children}
     </span>
@@ -190,19 +198,19 @@ function MarkCell({ level, note }: { level: "yes" | "partial" | "no"; note: stri
     <div className="flex items-start gap-2">
       <span
         className="grid h-5 w-5 shrink-0 place-items-center rounded-full"
-        style={{ background: `${m.color}18`, color: m.color }}
+        style={{ background: `${m.color}18`, color: greenText(m.color) }}
         aria-label={m.label}
       >
         <Icon className="h-3 w-3" strokeWidth={3} />
       </span>
-      <span className="min-w-0 text-[10px] leading-3.5 text-slate-600">{note}</span>
+      <span className="min-w-0 text-[10px] leading-3.5 text-slate-600 dark:text-slate-400">{note}</span>
     </div>
   );
 }
 
 export default function WhyDak360({ onNavigate }: { onNavigate?: (section: string) => void }) {
   return (
-    <section className="relative bg-white py-16 md:py-20 overflow-hidden">
+    <section className="relative bg-white dark:bg-card py-16 md:py-20 overflow-hidden">
       {/* faint watermark — postal ledger texture */}
       <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -224,10 +232,10 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
           <WhyChip accent={POST_RED}>
             <ShieldQuestion className="h-3 w-3" /> The honest question
           </WhyChip>
-          <h2 className="mt-4 text-3xl sm:text-4xl font-black tracking-tight leading-[1.15]" style={{ color: NAVY }}>
+          <h2 className="mt-4 text-3xl sm:text-4xl font-black tracking-tight leading-[1.15]" style={{ color: NAVY_TEXT }}>
             Why open DAK-360 when the official app already exists?
           </h2>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
             Because the official app is a <b>transaction form</b> — it books what you already understand.
             DAK-360 is the <b>mastery layer</b> — it builds the understanding itself. Aspirants study here,
             counter staff verify here, families decide here. The two apps are not rivals; they are different tools
@@ -241,12 +249,12 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto mt-8 grid max-w-4xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm md:grid-cols-2"
+          className="mx-auto mt-8 grid max-w-4xl overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/60 shadow-sm md:grid-cols-2"
         >
-          <div className="bg-slate-50 p-5">
-            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Dak Sewa does this</div>
-            <div className="mt-1 text-lg font-black text-slate-800">Books the article</div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+          <div className="bg-slate-50 dark:bg-slate-900/60 p-5">
+            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Dak Sewa does this</div>
+            <div className="mt-1 text-lg font-black text-slate-800 dark:text-slate-200">Books the article</div>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
               Booking, tracking, complaints — the official pipeline, done officially.
             </p>
           </div>
@@ -270,22 +278,22 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
           className="mt-10"
         >
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-lg font-black" style={{ color: NAVY }}>
+            <h3 className="text-lg font-black" style={{ color: NAVY_TEXT }}>
               Capability, side by side
             </h3>
-            <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-wider text-slate-500">
-              <span className="inline-flex items-center gap-1"><Check className="h-3 w-3" style={{ color: INDIA_GREEN }} /> Full</span>
+            <div className="flex items-center gap-3 text-[9px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1"><Check className="h-3 w-3" style={{ color: greenText(INDIA_GREEN) }} /> Full</span>
               <span className="inline-flex items-center gap-1"><Minus className="h-3 w-3" style={{ color: SAFFRON }} /> Partial</span>
-              <span className="inline-flex items-center gap-1"><X className="h-3 w-3 text-red-700" /> None</span>
+              <span className="inline-flex items-center gap-1"><X className="h-3 w-3 text-red-700 dark:text-red-300" /> None</span>
             </div>
           </div>
 
-          <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200">
+          <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/60">
             {/* header row */}
-            <div className="grid grid-cols-[1.3fr_1fr_1fr] border-b border-slate-200 bg-slate-50 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500">
+            <div className="grid grid-cols-[1.3fr_1fr_1fr] border-b border-slate-200 dark:border-slate-700/60 bg-slate-50 dark:bg-slate-900/60 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               <div className="px-4 py-2.5">Capability</div>
-              <div className="px-4 py-2.5 border-l border-slate-200">Dak Sewa (official)</div>
-              <div className="px-4 py-2.5 border-l border-slate-200 text-white" style={{ background: NAVY }}>
+              <div className="px-4 py-2.5 border-l border-slate-200 dark:border-slate-700/60">Dak Sewa (official)</div>
+              <div className="px-4 py-2.5 border-l border-slate-200 dark:border-slate-700/60 text-white" style={{ background: NAVY }}>
                 DAK-360
               </div>
             </div>
@@ -296,15 +304,15 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
                 transition={{ duration: 0.4, delay: i * 0.04 }}
-                className={`grid grid-cols-[1.3fr_1fr_1fr] border-b border-slate-100 ${i % 2 === 1 ? "bg-slate-50/50" : "bg-white"}`}
+                className={`grid grid-cols-[1.3fr_1fr_1fr] border-b border-slate-100 dark:border-slate-800 ${i % 2 === 1 ? "bg-slate-50/50 dark:bg-slate-900/40" : "bg-white dark:bg-card"}`}
               >
-                <div className="px-4 py-3 text-xs font-semibold leading-snug text-slate-800">{row.capability}</div>
-                <div className="border-l border-slate-100 px-4 py-3"><MarkCell level={row.official} note={row.officialNote} /></div>
-                <div className="border-l border-slate-100 px-4 py-3 bg-blue-50/30"><MarkCell level={row.dak360} note={row.dak360Note} /></div>
+                <div className="px-4 py-3 text-xs font-semibold leading-snug text-slate-800 dark:text-slate-200">{row.capability}</div>
+                <div className="border-l border-slate-100 dark:border-slate-800 px-4 py-3"><MarkCell level={row.official} note={row.officialNote} /></div>
+                <div className="border-l border-slate-100 dark:border-slate-800 px-4 py-3 bg-blue-50/30 dark:bg-blue-950/20"><MarkCell level={row.dak360} note={row.dak360Note} /></div>
               </motion.div>
             ))}
           </div>
-          <p className="mt-2 text-center text-[10px] text-slate-500">
+          <p className="mt-2 text-center text-[10px] text-slate-500 dark:text-slate-400">
             Assessed honestly — the official app keeps the transactions; the depth lives here.
           </p>
         </motion.div>
@@ -317,7 +325,7 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6 }}
             className="text-center text-lg font-black"
-            style={{ color: NAVY }}
+            style={{ color: NAVY_TEXT }}
           >
             Four reasons people open DAK-360 daily
           </motion.h3>
@@ -331,35 +339,35 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.55, delay: i * 0.08 }}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-card p-5 shadow-sm transition-shadow hover:shadow-md"
                 >
                   <div className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${p.accent}, ${p.accent}33)` }} aria-hidden />
                   <div className="flex items-start gap-3">
                     <div
                       className="grid h-11 w-11 shrink-0 place-items-center rounded-xl"
-                      style={{ background: `${p.accent}15`, color: p.accent }}
+                      style={{ background: `${p.accent}15`, color: greenText(p.accent) }}
                     >
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[9px] font-black uppercase tracking-[0.2em]" style={{ color: p.accent }}>
+                      <div className="text-[9px] font-black uppercase tracking-[0.2em]" style={{ color: greenText(p.accent) }}>
                         {p.kicker}
                       </div>
-                      <div className="mt-0.5 text-sm font-black leading-tight" style={{ color: NAVY }}>
+                      <div className="mt-0.5 text-sm font-black leading-tight" style={{ color: NAVY_TEXT }}>
                         {p.title}
                       </div>
                     </div>
                   </div>
-                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-700">
+                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800/60 px-2.5 py-1 text-[10px] font-bold text-slate-700 dark:text-slate-300">
                     {p.stat}
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-600">{p.copy}</p>
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{p.copy}</p>
                   {onNavigate && (
                     <button
                       type="button"
                       onClick={() => onNavigate(p.nav)}
                       className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold hover:underline"
-                      style={{ color: p.accent === GOLD ? "#B8860B" : p.accent }}
+                      style={{ color: p.accent === GOLD ? "var(--why-gold-text)" : greenText(p.accent) }}
                     >
                       {p.navLabel} →
                     </button>
@@ -378,15 +386,15 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
           transition={{ duration: 0.6 }}
           className="mt-12 flex flex-col items-center gap-3 text-center"
         >
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-bold text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
             <span>{REAL_NUMBERS.workspaces} workspaces</span>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300 dark:text-slate-600">•</span>
             <span>{REAL_NUMBERS.calculators} calculators</span>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300 dark:text-slate-600">•</span>
             <span>{REAL_NUMBERS.pyqs}+ previous-year questions</span>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300 dark:text-slate-600">•</span>
             <span>{REAL_NUMBERS.studyNotes} study notes</span>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300 dark:text-slate-600">•</span>
             <span>works offline</span>
           </div>
           {onNavigate && (
@@ -400,7 +408,7 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
               Step inside DAK-360
             </Button>
           )}
-          <p className="max-w-xl text-[10px] leading-relaxed text-slate-500">
+          <p className="max-w-xl text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
             Independent and unaffiliated with the Department of Posts. Every rate, rule and date shown in the app
             carries its reviewed first-party source — the same honesty you just read above.
           </p>

@@ -148,7 +148,7 @@ export default function DobInput({
         </button>
       </div>
       {error ? (
-        <p className="mt-1.5 text-[9px] font-bold text-amber-700">{errorText}</p>
+        <p className="mt-1.5 text-[9px] font-bold text-amber-700 dark:text-amber-300">{errorText}</p>
       ) : (
         <p className="mt-1.5 text-[9px] font-semibold text-muted-foreground">
           {mode === "type" ? hintType : hintCalendar}

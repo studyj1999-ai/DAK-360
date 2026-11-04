@@ -421,7 +421,7 @@ export default function Home() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora bg-[linear-gradient(180deg,#EDF3FE_0%,#F5F8FF_55%,#FCFDFF_100%)]">
+        <main className="flex-1 overflow-y-auto dak-scroll p-4 lg:p-6 dak-aurora bg-[linear-gradient(180deg,#EDF3FE_0%,#F5F8FF_55%,#FCFDFF_100%)] dark:bg-[linear-gradient(180deg,var(--card)_0%,var(--background)_55%,var(--background)_100%)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSection}
@@ -611,8 +611,8 @@ export default function Home() {
                                 <Badge variant="outline" className="text-[8px] py-0 font-black text-primary border-primary/40">NEW</Badge>
                               )}
                               {n.circle && <Badge variant="outline" className="text-[8px] py-0">{n.circle}</Badge>}
-                              {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 border-red-500/40">Critical</Badge>}
-                              {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 border-orange-500/40">High</Badge>}
+                              {n.priority === "critical" && <Badge variant="outline" className="text-[8px] py-0 text-red-600 dark:text-red-400 border-red-500/40">Critical</Badge>}
+                              {n.priority === "high" && <Badge variant="outline" className="text-[8px] py-0 text-orange-600 dark:text-orange-400 border-orange-500/40">High</Badge>}
                             </div>
                             <div className="font-semibold text-xs flex items-center gap-1">
                             {n.title}

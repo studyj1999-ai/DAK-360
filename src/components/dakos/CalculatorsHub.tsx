@@ -243,7 +243,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
           <div className="grid grid-cols-2 gap-2">
             <div className="p-3 rounded-lg border border-border bg-muted/30">
               <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Interest Earned</div>
-              <div className="text-lg font-bold text-green-600 flex items-center gap-0.5">
+              <div className="text-lg font-bold text-green-600 dark:text-green-400 flex items-center gap-0.5">
                 +<IndianRupee className="h-4 w-4" />
                 {result.interestEarned.toLocaleString("en-IN")}
               </div>
@@ -253,7 +253,7 @@ function SchemeCalculator({ schemeCode }: { schemeCode: Exclude<CalcType, "PLI" 
                 <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">
                   {scheme.code === "SCSS" ? "Quarterly Payout" : "Monthly Payout"}
                 </div>
-                <div className="text-lg font-bold text-orange-600 flex items-center gap-0.5">
+                <div className="text-lg font-bold text-orange-600 dark:text-orange-400 flex items-center gap-0.5">
                   <IndianRupee className="h-4 w-4" />
                   {result.periodicPayout.toLocaleString("en-IN")}
                 </div>

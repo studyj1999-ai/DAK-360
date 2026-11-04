@@ -243,7 +243,7 @@ export default function DeliveryClockGuide() {
       <motion.div {...fade(7)}>
         <Card className="border-emerald-300/50 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/20">
           <div className="mb-1.5 flex items-center gap-1.5">
-            <Banknote className="h-3.5 w-3.5 text-emerald-600" />
+            <Banknote className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-200">The money-back promise</h3>
           </div>
           <p className="text-[10px] leading-4">
@@ -322,7 +322,7 @@ export default function DeliveryClockGuide() {
       <motion.div {...fade(9)}>
         <Card className="border-amber-300/60 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/20">
           <div className="mb-1.5 flex items-center gap-1.5">
-            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+            <AlertTriangle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200">Honest corner — before you promise a date</h3>
           </div>
           <ul className="space-y-1.5">
@@ -346,9 +346,9 @@ export default function DeliveryClockGuide() {
       <motion.div {...fade(10)}>
         <Card className="border-violet-300/60 bg-violet-50/50 p-3 dark:border-violet-900 dark:bg-violet-950/20">
           <div className="mb-2 flex items-center gap-1.5">
-            <GraduationCap className="h-3.5 w-3.5 text-violet-600" />
+            <GraduationCap className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-violet-800 dark:text-violet-200">Exam corner — rapid-fire facts</h3>
-            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0 border-violet-400/50 text-violet-600 dark:text-violet-300">8 one-liners</Badge>
+            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0 border-violet-400/50 dark:border-violet-700 text-violet-600 dark:text-violet-300">8 one-liners</Badge>
           </div>
           <div className="grid gap-1.5 sm:grid-cols-2">
             {EXAM_FACTS.map((f, i) => (

@@ -277,7 +277,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
       {isEmo && emoQuote && (
         <Card className="p-2.5">
           <div className="mb-2 flex items-center justify-between gap-2">
-            <h4 className="text-xs font-bold"><Banknote className="mr-1 inline h-3.5 w-3.5 text-emerald-600" />eMO rate calculator</h4>
+            <h4 className="text-xs font-bold"><Banknote className="mr-1 inline h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />eMO rate calculator</h4>
             <Badge variant="outline" className="shrink-0 text-[9px]">💸 money counter</Badge>
           </div>
 
@@ -337,7 +337,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
                     <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                       Sending {rupees(emoQuote.amount)} — {emoQuote.units} × ₹20 unit{emoQuote.units === 1 ? "" : "s"}
                     </div>
-                    <div className="text-2xl font-black text-emerald-600 leading-tight">{rupees(emoQuote.total)}</div>
+                    <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 leading-tight">{rupees(emoQuote.total)}</div>
                     <div className="text-[10px] text-muted-foreground">amount + commission, payable at the counter</div>
                   </div>
                   <div className="text-right">
@@ -348,11 +348,11 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
                 </div>
                 <div className="rounded-lg border border-border bg-card p-2 text-[10px] leading-4">
                   <p className="flex items-start gap-1.5">
-                    <Receipt className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                    <Receipt className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     <span>{emoQuote.methodNote}</span>
                   </p>
                   <p className="mt-1 flex items-start gap-1.5">
-                    <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                    <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     <span>{emoQuote.effectiveNote}</span>
                   </p>
                 </div>
@@ -474,11 +474,11 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
                 className="flex w-full items-center justify-between gap-2 text-left"
               >
                 <span className="flex items-center gap-1.5 text-[11px] font-bold">
-                  <Ruler className="h-3.5 w-3.5 text-violet-600" />
+                  <Ruler className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
                   Volumetric weight check
                   <span className="text-[9px] font-semibold text-muted-foreground">— big but light parcels</span>
                 </span>
-                <span className="text-[9px] font-bold text-violet-600">{showVolumetric ? "HIDE" : "OPEN"}</span>
+                <span className="text-[9px] font-bold text-violet-600 dark:text-violet-400">{showVolumetric ? "HIDE" : "OPEN"}</span>
               </button>
               {showVolumetric && (
                 <div className="mt-2 space-y-2">
@@ -501,7 +501,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
                             : "border-border bg-card hover:border-violet-400"
                         }`}
                       >
-                        <div className={`text-[11px] font-bold leading-tight ${parcelShape === s.id ? "text-violet-600" : ""}`}>{s.label}</div>
+                        <div className={`text-[11px] font-bold leading-tight ${parcelShape === s.id ? "text-violet-600 dark:text-violet-400" : ""}`}>{s.label}</div>
                         <div className="text-[9px] leading-3 text-muted-foreground">{s.hint}</div>
                       </button>
                     ))}
@@ -536,17 +536,17 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
                     )}
                   </div>
                   {vol.volumetricKg !== null && (
-                    <div className="rounded-lg border border-violet-300 bg-card p-2">
+                    <div className="rounded-lg border border-violet-300 dark:border-violet-800 bg-card p-2">
                       <div className="flex items-center justify-between gap-2">
                         <div className="text-[10px] text-muted-foreground">{vol.formulaNote}</div>
-                        <div className="text-sm font-black text-violet-600">{vol.volumetricKg.toFixed(2)} kg</div>
+                        <div className="text-sm font-black text-violet-600 dark:text-violet-400">{vol.volumetricKg.toFixed(2)} kg</div>
                       </div>
                       {billable && (
                         <p className="mt-1 flex items-start gap-1.5 text-[10px] leading-4">
                           {billable.basis === "volumetric" ? (
-                            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-amber-600" />
+                            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-amber-600 dark:text-amber-400" />
                           ) : (
-                            <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                            <CheckCircle2 className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
                           )}
                           <span>
                             {billable.note}
@@ -605,7 +605,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
                     <span>{quote.methodNote}</span>
                   </p>
                   <p className="mt-1 flex items-start gap-1.5">
-                    <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                    <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     <span>{quote.effectiveNote}</span>
                   </p>
                   {quote.warnings.map((w) => (
@@ -678,7 +678,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
               <span>{quote.methodNote}</span>
             </p>
             <p className="mt-1 flex items-start gap-1.5">
-              <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+              <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>{quote.effectiveNote}</span>
             </p>
           </div>
@@ -709,7 +709,7 @@ function ServiceStandardsCard() {
       <div className="rounded-xl border border-sky-500/25 bg-sky-500/[0.04] p-2.5">
         <div className="mb-2 flex items-center justify-between gap-2">
           <h4 className="flex items-center gap-1.5 text-xs font-bold">
-            <Timer className="h-3.5 w-3.5 text-sky-600" />
+            <Timer className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
             Service Standards — booking to delivery
           </h4>
           <Badge variant="outline" className="shrink-0 text-[9px]">official</Badge>
@@ -768,7 +768,7 @@ function ServiceStandardsCard() {
       <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.04] p-2.5">
         <div className="mb-2 flex items-center justify-between gap-2">
           <h4 className="flex items-center gap-1.5 text-xs font-bold">
-            <Percent className="h-3.5 w-3.5 text-emerald-600" />
+            <Percent className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             Discounts on parcel tariffs
           </h4>
           <Badge variant="outline" className="shrink-0 text-[9px]">save more</Badge>

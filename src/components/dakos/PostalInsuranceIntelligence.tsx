@@ -77,7 +77,7 @@ const SCHEMES: Scheme[] = [
     name: "Suraksha", fullName: "Whole Life Assurance", hindi: "सुरक्षा",
     tagline: "Lifelong protection with the highest PLI bonus",
     pitch: "Your family is protected for life — and every year your policy earns ₹76 for every ₹1,000 insured, guaranteed by the Government of India.",
-    accent: "#C2410C", textClass: "text-orange-700", bgClass: "bg-orange-50",
+    accent: "#C2410C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Sum assured + full accrued bonus paid at age 80 or on earlier death.",
@@ -98,7 +98,7 @@ const SCHEMES: Scheme[] = [
     name: "Santosh", fullName: "Endowment Assurance", hindi: "संतोष",
     tagline: "Choose your maturity age, receive a guaranteed lump sum",
     pitch: "Pick the age you want your money back — at 35, 40, 45, 50, 55, 58 or 60 — and every year your cover earns ₹52 per ₹1,000 assured. Most popular PLI plan.",
-    accent: "#EA580C", textClass: "text-orange-700", bgClass: "bg-orange-50",
+    accent: "#EA580C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Sum assured + full accrued bonus paid at your chosen maturity age.",
@@ -119,7 +119,7 @@ const SCHEMES: Scheme[] = [
     name: "Suvidha", fullName: "Convertible Whole Life Assurance", hindi: "सुविधा",
     tagline: "Whole life cover now — convert to endowment when ready",
     pitch: "Start with the higher whole-life bonus (₹76/₹1,000/yr), then convert to an endowment plan after 5-6 years once you've decided your target maturity age.",
-    accent: "#B45309", textClass: "text-amber-700", bgClass: "bg-amber-50",
+    accent: "#B45309", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/40",
     entryMin: 19, entryMax: 50, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Whole life before conversion; endowment maturity at chosen age after conversion.",
@@ -139,7 +139,7 @@ const SCHEMES: Scheme[] = [
     name: "Sumangal", fullName: "Anticipated Endowment Assurance", hindi: "सुमंगल",
     tagline: "Money back at life milestones — children, education, marriage",
     pitch: "Receive 20% of your sum assured every 5 years. The final instalment with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
-    accent: "#D97706", textClass: "text-amber-700", bgClass: "bg-amber-50",
+    accent: "#D97706", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/40",
     entryMin: 19, entryMax: 40, saMin: 20000, saMax: 5000000,
     bonusRate: 48, terms: [15, 20],
     moneyBack: [
@@ -163,7 +163,7 @@ const SCHEMES: Scheme[] = [
     name: "Yugal Suraksha", fullName: "Joint Life Endowment Assurance", hindi: "युगल सुरक्षा",
     tagline: "One policy protecting both lives in a government-employee family",
     pitch: "Both spouses covered under one policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
-    accent: "#9A3412", textClass: "text-orange-800", bgClass: "bg-orange-50",
+    accent: "#9A3412", textClass: "text-orange-800 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
     entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Full SA + bonus on first maturity age or on death of either life.",
@@ -183,7 +183,7 @@ const SCHEMES: Scheme[] = [
     name: "Children Policy", fullName: "PLI Children Endowment", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — premiums waived if parent dies",
     pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
-    accent: "#E67E22", textClass: "text-orange-700", bgClass: "bg-orange-50",
+    accent: "#E67E22", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/40",
     entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000,
     bonusRate: 52,
     maturityNote: "SA + bonus paid at child's maturity age. Parent is policyholder.",
@@ -204,7 +204,7 @@ const SCHEMES: Scheme[] = [
     name: "Gram Suraksha", fullName: "RPLI Whole Life Assurance", hindi: "ग्राम सुरक्षा",
     tagline: "Lifelong rural protection — ₹60 earned per ₹1,000 insured",
     pitch: "Designed for rural residents and Gramin Dak Sevaks — lower premiums than PLI, with ₹60 bonus per ₹1,000 per year guaranteed by the Government of India.",
-    accent: "#15803D", textClass: "text-green-700", bgClass: "bg-green-50",
+    accent: "#15803D", textClass: "text-green-700 dark:text-green-300", bgClass: "bg-green-50 dark:bg-green-950/40",
     entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000,
     bonusRate: 60,
     maturityNote: "SA + accrued bonus payable at age 80 or on earlier death.",
@@ -225,7 +225,7 @@ const SCHEMES: Scheme[] = [
     name: "Gram Santosh", fullName: "RPLI Endowment Assurance", hindi: "ग्राम संतोष",
     tagline: "Rural savings plan — choose maturity and grow your money",
     pitch: "India's most accessible endowment plan for rural families. Pick your maturity age, pay affordable premiums, and receive a lump sum with years of guaranteed bonus.",
-    accent: "#047857", textClass: "text-emerald-700", bgClass: "bg-emerald-50",
+    accent: "#047857", textClass: "text-emerald-700 dark:text-emerald-300", bgClass: "bg-emerald-50 dark:bg-emerald-950/40",
     entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000,
     bonusRate: 48, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "SA + full accrued bonus paid at chosen maturity age.",
@@ -245,7 +245,7 @@ const SCHEMES: Scheme[] = [
     name: "Gram Suvidha", fullName: "RPLI Convertible WLA", hindi: "ग्राम सुविधा",
     tagline: "Rural whole life — convert to endowment at your convenience",
     pitch: "Start with the whole-life bonus rate, then convert to an endowment plan after 5-6 years. Perfect for GDS and rural residents who want flexibility first.",
-    accent: "#0F766E", textClass: "text-teal-700", bgClass: "bg-teal-50",
+    accent: "#0F766E", textClass: "text-teal-700 dark:text-teal-300", bgClass: "bg-teal-50 dark:bg-teal-950/40",
     entryMin: 19, entryMax: 50, saMin: 10000, saMax: 1000000,
     bonusRate: 60,
     maturityNote: "Whole life until conversion; endowment maturity after conversion.",
@@ -264,7 +264,7 @@ const SCHEMES: Scheme[] = [
     name: "Gram Sumangal", fullName: "RPLI Anticipated Endowment", hindi: "ग्राम सुमंगल",
     tagline: "Regular payouts every 5 years — tailored for rural milestones",
     pitch: "Rural families can now plan education, weddings and home improvements with 20% cash back every 5 years, plus a final payout with full bonus at end of term.",
-    accent: "#4D7C0F", textClass: "text-lime-700", bgClass: "bg-lime-50",
+    accent: "#4D7C0F", textClass: "text-lime-700 dark:text-lime-300", bgClass: "bg-lime-50 dark:bg-lime-950/40",
     entryMin: 19, entryMax: 45, saMin: 10000, saMax: 1000000,
     bonusRate: 45, terms: [15, 20],
     moneyBack: [
@@ -287,7 +287,7 @@ const SCHEMES: Scheme[] = [
     name: "Gram Priya", fullName: "10-Year Rural Insurance", hindi: "ग्राम प्रिया",
     tagline: "Fastest return in RPLI — money back in just 10 years",
     pitch: "Need returns quickly? Receive 20% at year 4, 20% at year 7, and the final 60% with bonus at year 10. Designed for rural households with a 10-year planning horizon.",
-    accent: "#2E7D32", textClass: "text-green-700", bgClass: "bg-green-50",
+    accent: "#2E7D32", textClass: "text-green-700 dark:text-green-300", bgClass: "bg-green-50 dark:bg-green-950/40",
     entryMin: 18, entryMax: 45, saMin: 10000, saMax: 1000000,
     bonusRate: 45, terms: [10],
     moneyBack: [{ year: 4, pct: 20 }, { year: 7, pct: 20 }, { year: 10, pct: 60 }],
@@ -308,7 +308,7 @@ const SCHEMES: Scheme[] = [
     name: "Bal Jeevan Bima", fullName: "RPLI Children Policy", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — affordable rural child cover",
     pitch: "RPLI policyholders can protect their children from age 5. If the parent passes away, all future premiums are waived — the child's cover stays active.",
-    accent: "#16A34A", textClass: "text-green-700", bgClass: "bg-green-50",
+    accent: "#16A34A", textClass: "text-green-700 dark:text-green-300", bgClass: "bg-green-50 dark:bg-green-950/40",
     entryMin: 5, entryMax: 20, saMin: 10000, saMax: 300000,
     bonusRate: 48,
     maturityNote: "SA + bonus paid at child's maturity age.",
@@ -519,7 +519,7 @@ function DataCell({ label, value, green }: { label: string; value: string; green
   return (
     <div className="rounded-xl border border-border bg-card px-2.5 py-2">
       <p className="text-[9px] leading-3 text-muted-foreground">{label}</p>
-      <p className={`mt-1 text-xs font-black leading-4 ${green ? "text-emerald-700" : ""}`}>{value}</p>
+      <p className={`mt-1 text-xs font-black leading-4 ${green ? "text-emerald-700 dark:text-emerald-300" : ""}`}>{value}</p>
     </div>
   );
 }
@@ -554,7 +554,7 @@ function DocList({ docs, claimType }: { docs: string[]; claimType: ClaimType }) 
                 className="flex w-full items-start gap-2.5 rounded-xl border border-transparent p-2 text-left transition hover:border-border hover:bg-muted/40"
               >
                 {done
-                  ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50" />}
                 <span className={`text-[11px] leading-4 ${done ? "text-muted-foreground line-through" : ""}`}>{d}</span>
               </button>
@@ -569,11 +569,11 @@ function DocList({ docs, claimType }: { docs: string[]; claimType: ClaimType }) 
 /** Premium badge: green when from the verified reference table, amber when indicative. */
 function PremiumSourceBadge({ fromReferenceTable, tolerancePercent }: { fromReferenceTable: boolean; tolerancePercent: number }) {
   return fromReferenceTable ? (
-    <Badge variant="outline" className="h-5 border-emerald-400 bg-emerald-50 px-2 text-[9px] text-emerald-800">
+    <Badge variant="outline" className="h-5 border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 px-2 text-[9px] text-emerald-800 dark:text-emerald-300">
       Reference table · ±{tolerancePercent}%
     </Badge>
   ) : (
-    <Badge variant="outline" className="h-5 border-amber-400 bg-amber-50 px-2 text-[9px] text-amber-800">
+    <Badge variant="outline" className="h-5 border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 px-2 text-[9px] text-amber-800 dark:text-amber-300">
       Indicative · ±{tolerancePercent}%
     </Badge>
   );
@@ -618,7 +618,7 @@ function PayoutFlow({
               transition={{ delay: 0.25 + i * 0.18, duration: 0.4 }}
             >
               <div
-                className="z-10 grid h-5 w-5 place-items-center rounded-full border-[3px] bg-white"
+                className="z-10 grid h-5 w-5 place-items-center rounded-full border-[3px] bg-white dark:bg-card"
                 style={{ borderColor: m.isMaturity ? accent : `${accent}aa` }}
               />
               <p className="mt-2 text-[11px] font-black" style={{ color: accent }}>
@@ -629,7 +629,7 @@ function PayoutFlow({
                 {m.pct}% = {formatInr((sumAssured * m.pct) / 100)}
               </p>
               {m.isMaturity && (
-                <p className="mt-1 text-[9px] font-bold text-emerald-700">+ full accrued bonus</p>
+                <p className="mt-1 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">+ full accrued bonus</p>
               )}
             </motion.div>
           ))}
@@ -729,7 +729,7 @@ function LifeTimeline({
                 )}
               </div>
               <div className="w-[74px] shrink-0">
-                <p className="text-[10px] font-black text-emerald-700">₹{scheme.bonusRate}/₹1k</p>
+                <p className="text-[10px] font-black text-emerald-700 dark:text-emerald-300">₹{scheme.bonusRate}/₹1k</p>
                 <p className="text-[8px] text-muted-foreground">bonus per yr</p>
               </div>
             </div>
@@ -810,10 +810,10 @@ function LadderCard({
               green
             />
           </div>
-          <div className="flex items-center gap-1.5 rounded-xl border border-emerald-100 bg-emerald-50 px-2.5 py-2">
-            <TrendingUp className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-1.5 rounded-xl border border-emerald-100 dark:border-emerald-900/50 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-2">
+            <TrendingUp className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span className="text-[10px] text-muted-foreground">Est. gain vs outlay</span>
-            <span className="ml-auto text-[11px] font-black text-emerald-700">{gain > 0 ? "+" : ""}{formatInr(gain)}</span>
+            <span className="ml-auto text-[11px] font-black text-emerald-700 dark:text-emerald-300">{gain > 0 ? "+" : ""}{formatInr(gain)}</span>
           </div>
           <p className="text-[9px] leading-[13px] text-muted-foreground">{row.premium.methodNote}</p>
         </div>
@@ -897,7 +897,7 @@ function AgeOptionRow({
             {formatInr(row.premium.billedPerPeriod)}
             <span className="text-[9px] font-normal text-muted-foreground">/{periodShort}</span>
           </span>
-          <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[10px] font-black tabular-nums text-emerald-700">
+          <span className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[10px] font-black tabular-nums text-emerald-700 dark:text-emerald-300">
             {formatInrCompact(est.maturityEstimate)} @ {row.maturityAge}
           </span>
         </span>
@@ -1189,8 +1189,8 @@ function SchemeDetailPanel({
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/60 p-4 text-center">
-                  <p className="text-[11px] leading-5 text-amber-900">
+                <div className="rounded-2xl border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/40 p-4 text-center">
+                  <p className="text-[11px] leading-5 text-amber-900 dark:text-amber-200">
                     No maturity option is available for entry age {entryAge} — the entry window for {scheme.name} is {scheme.entryMin}–{scheme.entryMax}.
                   </p>
                 </div>
@@ -1198,11 +1198,11 @@ function SchemeDetailPanel({
 
               {/* EA reference-table verification strip */}
               {scheme.hasPremiumTable && eaPlans.length > 0 && (
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5">
-                  <p className="mb-1.5 text-[11px] font-black text-emerald-900">Reference-table check (PLI EA, ages 19–36)</p>
+                <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-3.5">
+                  <p className="mb-1.5 text-[11px] font-black text-emerald-900 dark:text-emerald-200">Reference-table check (PLI EA, ages 19–36)</p>
                   <div className="flex flex-wrap gap-x-4 gap-y-1">
                     {eaPlans.map((p) => (
-                      <span key={p.maturityAge} className="text-[10px] text-emerald-800">
+                      <span key={p.maturityAge} className="text-[10px] text-emerald-800 dark:text-emerald-300">
                         <b>Mature @ {p.maturityAge}:</b> {formatInr(p.monthlyPremium)}/mo → {formatInr(p.bonus.maturityEstimate)}
                       </span>
                     ))}
@@ -1211,20 +1211,20 @@ function SchemeDetailPanel({
               )}
 
               {/* Maturity note */}
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+              <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/40 p-3.5">
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-600" />
-                  <p className="text-[11px] leading-5 text-emerald-900">{scheme.maturityNote}</p>
+                  <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <p className="text-[11px] leading-5 text-emerald-900 dark:text-emerald-200">{scheme.maturityNote}</p>
                 </div>
               </div>
 
               {/* Estimate methodology disclosure */}
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-3.5">
+              <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-950/40 p-3.5">
                 <div className="flex items-start gap-2.5">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300" />
                   <div>
-                    <p className="text-[11px] font-black text-amber-900">How these numbers are produced</p>
-                    <p className="mt-1 text-[10px] leading-4 text-amber-900">{INDICATIVE_DISCLOSURE}</p>
+                    <p className="text-[11px] font-black text-amber-900 dark:text-amber-200">How these numbers are produced</p>
+                    <p className="mt-1 text-[10px] leading-4 text-amber-900 dark:text-amber-200">{INDICATIVE_DISCLOSURE}</p>
                   </div>
                 </div>
               </div>
@@ -1245,35 +1245,35 @@ function SchemeDetailPanel({
             ))}
           </ul>
           {/* Tax benefits — the same rules for every policy */}
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+          <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/60 dark:bg-emerald-950/40 p-3.5">
             <div className="mb-1.5 flex items-center gap-2">
-              <ReceiptText className="h-4 w-4 text-emerald-700" />
-              <p className="text-[11px] font-black text-emerald-900">Tax benefits on every policy</p>
+              <ReceiptText className="h-4 w-4 text-emerald-700 dark:text-emerald-300" />
+              <p className="text-[11px] font-black text-emerald-900 dark:text-emerald-200">Tax benefits on every policy</p>
             </div>
-            <p className="text-[11px] leading-5 text-emerald-900">
+            <p className="text-[11px] leading-5 text-emerald-900 dark:text-emerald-200">
               Premiums paid qualify for deduction under Section 80C of the Income Tax Act (within the overall limit), and the
               maturity, money-back and death proceeds are tax-free under Section 10(10D), subject to its conditions.
             </p>
           </div>
           {/* Surrender & loan rules */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-3.5">
+            <div className="rounded-2xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-950/40 p-3.5">
               <div className="flex items-center gap-2 mb-1.5">
-                <WalletCards className="h-4 w-4 text-amber-700" />
-                <p className="text-[11px] font-black text-amber-900">Surrender</p>
+                <WalletCards className="h-4 w-4 text-amber-700 dark:text-amber-300" />
+                <p className="text-[11px] font-black text-amber-900 dark:text-amber-200">Surrender</p>
               </div>
-              <p className="text-[11px] leading-4 text-amber-900">
+              <p className="text-[11px] leading-4 text-amber-900 dark:text-amber-200">
                 {scheme.surrenderAfterYrs
                   ? `Allowed after ${scheme.surrenderAfterYrs} completed years with at least 36 premiums paid.`
                   : "Not applicable for this policy."}
               </p>
             </div>
-            <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-3.5">
+            <div className="rounded-2xl border border-blue-200 dark:border-blue-800/60 bg-blue-50/60 dark:bg-blue-950/40 p-3.5">
               <div className="flex items-center gap-2 mb-1.5">
-                <Landmark className="h-4 w-4 text-blue-700" />
-                <p className="text-[11px] font-black text-blue-900">Loan</p>
+                <Landmark className="h-4 w-4 text-blue-700 dark:text-blue-300" />
+                <p className="text-[11px] font-black text-blue-900 dark:text-blue-200">Loan</p>
               </div>
-              <p className="text-[11px] leading-4 text-blue-900">
+              <p className="text-[11px] leading-4 text-blue-900 dark:text-blue-200">
                 {scheme.loanAfterYrs
                   ? `Up to ${scheme.loanPct}% of surrender value after ${scheme.loanAfterYrs} completed years. Interest: 10% p.a.`
                   : "Not applicable for this policy."}
@@ -1416,8 +1416,8 @@ function SchemeCard({
                 <Badge
                   variant="outline"
                   className={`h-4.5 px-1.5 text-[8px] ${
-                    verdict.eligible === true ? "border-emerald-400 bg-emerald-50 text-emerald-800"
-                    : verdict.eligible === false ? "border-amber-400 bg-amber-50 text-amber-800"
+                    verdict.eligible === true ? "border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300"
+                    : verdict.eligible === false ? "border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
                     : "border-border bg-muted text-muted-foreground"
                   }`}
                 >
@@ -1463,17 +1463,17 @@ function SchemeCard({
               {verdict && verdict.eligible !== null && (
                 <div className="mb-3 flex items-start gap-2 rounded-xl border border-border/70 bg-card/60 px-3 py-2">
                   {verdict.eligible === true
-                    ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                    : <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />}
+                    ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    : <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />}
                   <p className="text-[10px] leading-[14px] text-muted-foreground">{verdict.reason}</p>
                 </div>
               )}
 
               {/* Alternative suggestion */}
               {alternative && (
-                <div className="mb-3 flex items-center gap-2 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/50 px-3 py-2">
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-                  <p className="text-[10px] leading-4 text-emerald-900">
+                <div className="mb-3 flex items-center gap-2 rounded-xl border border-dashed border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 px-3 py-2">
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-300" />
+                  <p className="text-[10px] leading-4 text-emerald-900 dark:text-emerald-200">
                     Closest open option: <b>{alternative.label}</b> (entry to {alternative.entryMax}).
                   </p>
                 </div>
@@ -1482,10 +1482,10 @@ function SchemeCard({
               {/* Indicative starting premium quick-stat */}
               {startingPremium && (
                 <div className="mb-3 flex items-center gap-2 rounded-xl border border-border/70 bg-card px-3 py-2">
-                  <IndianRupee className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+                  <IndianRupee className="h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-300" />
                   <span className="text-[9px] text-muted-foreground">From {formatInr(effectiveSa)} SA</span>
-                  <span className="ml-auto text-[11px] font-black text-emerald-700">{formatInr(startingPremium.monthlyPremium)}/mo</span>
-                  <Badge variant="outline" className="h-4 border-amber-300 bg-amber-50 px-1.5 text-[8px] text-amber-800">
+                  <span className="ml-auto text-[11px] font-black text-emerald-700 dark:text-emerald-300">{formatInr(startingPremium.monthlyPremium)}/mo</span>
+                  <Badge variant="outline" className="h-4 border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-1.5 text-[8px] text-amber-800 dark:text-amber-300">
                     {startingPremium.fromReferenceTable ? "ref table" : `±${startingPremium.tolerancePercent}%`}
                   </Badge>
                 </div>
@@ -1607,22 +1607,22 @@ function CompareMatrix({
                     <Badge
                       variant="outline"
                       className={`h-5 px-2 text-[9px] ${
-                        r.verdict.eligible === true ? "border-emerald-400 bg-emerald-50 text-emerald-800"
-                        : r.verdict.eligible === false ? "border-amber-400 bg-amber-50 text-amber-800"
+                        r.verdict.eligible === true ? "border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300"
+                        : r.verdict.eligible === false ? "border-amber-400 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300"
                         : "border-border bg-muted text-muted-foreground"
                       }`}
                     >
                       {r.verdict.chip}
                     </Badge>
                     {r.verdict.eligible === false && alt && (
-                      <p className="mt-1 text-[8px] text-emerald-800">→ {alt.label.split(" — ")[0]}</p>
+                      <p className="mt-1 text-[8px] text-emerald-800 dark:text-emerald-300">→ {alt.label.split(" — ")[0]}</p>
                     )}
                   </td>
                   <td className="p-3 text-right font-black tabular-nums">
                     {r.startingMonthlyPremium !== null ? (
                       <span className="flex items-center justify-end gap-1">
                         {formatInr(r.startingMonthlyPremium)}
-                        <Badge variant="outline" className="h-4 px-1.5 text-[8px] border-amber-300 bg-amber-50 text-amber-800">
+                        <Badge variant="outline" className="h-4 px-1.5 text-[8px] border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">
                           {r.startingPremiumIsReference ? "ref" : "est"}
                         </Badge>
                       </span>
@@ -1634,14 +1634,14 @@ function CompareMatrix({
                   <td className="p-3 text-right">
                     {r.bestMaturity ? (
                       <span className="tabular-nums">
-                        <b className="text-emerald-700">{formatInr(r.bestMaturity.value)}</b>
+                        <b className="text-emerald-700 dark:text-emerald-300">{formatInr(r.bestMaturity.value)}</b>
                         <span className="text-[9px] text-muted-foreground"> @ {r.bestMaturity.atAge} ({r.bestMaturity.termYears}y)</span>
                       </span>
                     ) : (
                       <span className="text-muted-foreground">—</span>
                     )}
                   </td>
-                  <td className="p-3 text-center">{r.moneyBack ? <BadgeCheck className="mx-auto h-4 w-4 text-violet-600" /> : "—"}</td>
+                  <td className="p-3 text-center">{r.moneyBack ? <BadgeCheck className="mx-auto h-4 w-4 text-violet-600 dark:text-violet-400" /> : "—"}</td>
                   <td className="p-3 text-center text-[10px] text-muted-foreground">
                     {r.loanAfterYrs ? `${r.loanAfterYrs}y / ` : "— / "}{r.surrenderAfterYrs ? `${r.surrenderAfterYrs}y` : "—"}
                   </td>
@@ -2131,8 +2131,8 @@ export default function PostalInsuranceIntelligence() {
                     ? "border-orange-800 text-white shadow-lg shadow-orange-900/25"
                     : "border-emerald-800 text-white shadow-lg shadow-emerald-900/25"
                   : f === "PLI"
-                    ? "border-border bg-card text-muted-foreground hover:border-orange-300"
-                    : "border-border bg-card text-muted-foreground hover:border-emerald-300"
+                    ? "border-border bg-card text-muted-foreground hover:border-orange-300 dark:hover:border-orange-800"
+                    : "border-border bg-card text-muted-foreground hover:border-emerald-300 dark:hover:border-emerald-800"
               }`}
               style={activeFamily ? { background: f === "PLI" ? "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)" : "linear-gradient(135deg, #166534 0%, #065F46 100%)" } : {}}
             >
@@ -2343,8 +2343,8 @@ export default function PostalInsuranceIntelligence() {
                 <span
                   key={v.key}
                   className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
-                    v.eligible === true ? "bg-emerald-500/15 text-emerald-700"
-                    : v.eligible === false ? "bg-amber-500/15 text-amber-700"
+                    v.eligible === true ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : v.eligible === false ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
                     : "bg-muted text-muted-foreground"
                   }`}
                   title={v.reason}

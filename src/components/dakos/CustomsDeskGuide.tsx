@@ -271,7 +271,7 @@ export default function CustomsDeskGuide() {
                         >
                           <div className="flex items-start gap-2">
                             {on ? (
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600" />
+                              <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                             ) : (
                               <Circle className="mt-0.5 h-4 w-4 flex-shrink-0 text-muted-foreground" />
                             )}
@@ -289,7 +289,7 @@ export default function CustomsDeskGuide() {
 
                   {allReady ? (
                     <div className="mt-2 flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 p-2">
-                      <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <p className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                         Customs-ready. Book it — and keep the receipt.
                       </p>
@@ -627,7 +627,7 @@ export default function CustomsDeskGuide() {
       <motion.div {...fade(10)}>
         <Card className="border-amber-300/60 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/20">
           <div className="mb-1.5 flex items-center gap-1.5">
-            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+            <AlertTriangle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-200">Honest corner — the limits of any guide</h3>
           </div>
           <ul className="space-y-1.5">
@@ -651,9 +651,9 @@ export default function CustomsDeskGuide() {
       <motion.div {...fade(11)}>
         <Card className="border-violet-300/60 bg-violet-50/50 p-3 dark:border-violet-900 dark:bg-violet-950/20">
           <div className="mb-2 flex items-center gap-1.5">
-            <GraduationCap className="h-3.5 w-3.5 text-violet-600" />
+            <GraduationCap className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-violet-800 dark:text-violet-200">Exam corner — rapid-fire facts</h3>
-            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0 border-violet-400/50 text-violet-600 dark:text-violet-300">8 one-liners</Badge>
+            <Badge variant="outline" className="ml-auto h-3.5 px-1 text-[8px] py-0 border-violet-400/50 dark:border-violet-700 text-violet-600 dark:text-violet-300">8 one-liners</Badge>
           </div>
           <div className="grid gap-1.5 sm:grid-cols-2">
             {EXAM_FACTS.map((f, i) => (
