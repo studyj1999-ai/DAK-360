@@ -6,8 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+          --font-sans: var(--font-geist-sans);
+          --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,78 +45,492 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.99 0.005 30);
+  --foreground: oklch(0.18 0.02 30);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.18 0.02 30);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.18 0.02 30);
+  /* India Post red-orange brand palette */
+  --primary: oklch(0.48 0.22 27);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.02 50);
+  --secondary-foreground: oklch(0.30 0.05 30);
+  --muted: oklch(0.96 0.01 50);
+  --muted-foreground: oklch(0.52 0.02 40);
+  --accent: oklch(0.92 0.04 50);
+  --accent-foreground: oklch(0.30 0.08 30);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+  --border: oklch(0.90 0.01 50);
+  --input: oklch(0.92 0.01 50);
+  --ring: oklch(0.55 0.18 27);
+  --chart-1: oklch(0.55 0.22 27);
+  --chart-2: oklch(0.65 0.18 50);
+  --chart-3: oklch(0.70 0.15 80);
+  --chart-4: oklch(0.50 0.12 145);
+  --chart-5: oklch(0.60 0.20 305);
+  --sidebar: oklch(0.985 0.005 30);
+  --sidebar-foreground: oklch(0.18 0.02 30);
+  --sidebar-primary: oklch(0.48 0.22 27);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent: oklch(0.95 0.02 40);
+  --sidebar-accent-foreground: oklch(0.30 0.08 30);
+  --sidebar-border: oklch(0.90 0.01 50);
+  --sidebar-ring: oklch(0.55 0.18 27);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+  --background: oklch(0.16 0.015 30);
+  --foreground: oklch(0.96 0.01 50);
+  --card: oklch(0.20 0.02 30);
+  --card-foreground: oklch(0.96 0.01 50);
+  --popover: oklch(0.22 0.025 30);
+  --popover-foreground: oklch(0.96 0.01 50);
+  --primary: oklch(0.65 0.22 27);
+  --primary-foreground: oklch(0.15 0.02 30);
+  --secondary: oklch(0.26 0.03 30);
+  --secondary-foreground: oklch(0.96 0.01 50);
+  --muted: oklch(0.24 0.02 30);
+  --muted-foreground: oklch(0.70 0.02 50);
+  --accent: oklch(0.30 0.05 30);
+  --accent-foreground: oklch(0.96 0.01 50);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.65 0.22 27);
+  --chart-1: oklch(0.65 0.24 27);
+  --chart-2: oklch(0.70 0.18 50);
+  --chart-3: oklch(0.75 0.15 80);
+  --chart-4: oklch(0.62 0.16 145);
+  --chart-5: oklch(0.65 0.22 305);
+  --sidebar: oklch(0.20 0.02 30);
+  --sidebar-foreground: oklch(0.96 0.01 50);
+  --sidebar-primary: oklch(0.65 0.22 27);
+  --sidebar-primary-foreground: oklch(0.96 0.01 50);
+  --sidebar-accent: oklch(0.26 0.03 30);
+  --sidebar-accent-foreground: oklch(0.96 0.01 50);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-ring: oklch(0.65 0.22 27);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+          body {
+            @apply bg-background text-foreground;
+          }
+}
+
+
+.academy-study-reader {
+        font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+        font-feature-settings: "kern" 1, "liga" 1, "cv11" 1;
+        letter-spacing: -0.01em;
+}
+.academy-study-reader h1,
+.academy-study-reader h2,
+.academy-study-reader h3,
+.academy-study-reader h4,
+.academy-study-reader h5,
+.academy-study-reader h6,
+.academy-study-reader button,
+.academy-study-reader summary {
+        font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+        letter-spacing: -0.035em;
+}
+
+/* India Post theme helpers */
+.dak-gradient {
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 50%, #f59e0b 100%);
+}
+.dak-gradient-soft {
+  background: linear-gradient(135deg, oklch(0.96 0.04 30) 0%, oklch(0.96 0.04 50) 100%);
+}
+.dak-card-hover {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dak-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px oklch(0.48 0.22 27 / 0.25);
+}
+.dak-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.dak-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dak-scroll::-webkit-scrollbar-thumb {
+  background: oklch(0.55 0.18 27 / 0.4);
+  border-radius: 4px;
+}
+.dak-scroll::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.55 0.18 27 / 0.7);
+}
+
+/* DAK 360 Tab System — modern pill design replacing horizontal scroll */
+.dak-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: oklch(0.96 0.01 0 / 1);
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dak-tabs::-webkit-scrollbar { display: none; }
+.dark .dak-tabs { background: oklch(0.2 0.01 0 / 1); }
+
+.dak-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  color: oklch(0.5 0.02 0 / 1);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+.dak-tab:hover {
+  background: oklch(0.9 0.01 0 / 1);
+  color: oklch(0.3 0.02 0 / 1);
+}
+.dark .dak-tab:hover {
+  background: oklch(0.25 0.01 0 / 1);
+  color: oklch(0.85 0.01 0 / 1);
+}
+.dak-tab-active {
+  background: oklch(0.48 0.22 27 / 1);
+  color: white;
+  box-shadow: 0 2px 8px -2px oklch(0.48 0.22 27 / 0.4);
+}
+.dak-tab-active:hover {
+  background: oklch(0.48 0.22 27 / 0.9);
+  color: white;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DAK 360 FUTURISTIC DESIGN SYSTEM — v2.0
+   Glassmorphism · Glow · Animated gradients · Micro-interactions
+   ═══════════════════════════════════════════════════════════ */
+
+/* Glassmorphism cards */
+.dak-glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.08);
+}
+.dark .dak-glass {
+  background: rgba(20, 20, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.3);
+}
+
+/* Glow effects */
+.dak-glow {
+  box-shadow: 0 0 20px -2px oklch(0.48 0.22 27 / 0.3), 0 0 40px -8px oklch(0.48 0.22 27 / 0.15);
+}
+.dak-glow-primary {
+  box-shadow: 0 0 24px -2px oklch(0.48 0.22 27 / 0.4), 0 0 48px -10px oklch(0.48 0.22 27 / 0.2);
+}
+.dak-glow-green {
+  box-shadow: 0 0 16px -2px oklch(0.6 0.2 145 / 0.4);
+}
+.dak-glow-amber {
+  box-shadow: 0 0 16px -2px oklch(0.7 0.15 85 / 0.4);
+}
+
+/* Animated gradient background — no overflow:hidden (allows scrolling) */
+.dak-aurora {
+  position: relative;
+}
+.dak-aurora::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  /* Postal palette — navy, postal red, gold, India green — kept faint
+     so light cards stay readable. Same existing drift, recolored. */
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    oklch(0.45 0.16 262 / 0.05),
+    oklch(0.55 0.2 27 / 0.045),
+    oklch(0.82 0.14 85 / 0.05),
+    oklch(0.6 0.15 150 / 0.045),
+    oklch(0.45 0.16 262 / 0.05)
+  );
+  animation: dak-aurora-spin 20s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+.dak-aurora > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes dak-aurora-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Shimmer effect for loading */
+.dak-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.dak-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  animation: dak-shimmer-sweep 2s infinite;
+}
+@keyframes dak-shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Pulse glow for active elements */
+.dak-pulse-glow {
+  animation: dak-pulse-glow-anim 2s ease-in-out infinite;
+}
+@keyframes dak-pulse-glow-anim {
+  0%, 100% { box-shadow: 0 0 12px -2px oklch(0.48 0.22 27 / 0.3); }
+  50% { box-shadow: 0 0 24px -2px oklch(0.48 0.22 27 / 0.5); }
+}
+
+/* Smooth entrance animations */
+.dak-fade-up {
+  animation: dak-fade-up-anim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dak-fade-up-anim {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dak-fade-in {
+  animation: dak-fade-in-anim 0.3s ease forwards;
+}
+@keyframes dak-fade-in-anim {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dak-scale-in {
+  animation: dak-scale-in-anim 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dak-scale-in-anim {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Premium card with gradient border */
+.dak-premium-card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.dak-premium-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(135deg, oklch(0.48 0.22 27 / 0.3), transparent 40%, transparent 60%, oklch(0.65 0.18 50 / 0.2));
+  border-radius: inherit;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Futuristic badge */
+.dak-badge-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  background: oklch(0.48 0.22 27 / 0.1);
+  color: oklch(0.48 0.22 27 / 1);
+  border: 1px solid oklch(0.48 0.22 27 / 0.2);
+}
+.dark .dak-badge-glow {
+  background: oklch(0.65 0.22 27 / 0.15);
+  color: oklch(0.75 0.18 27 / 1);
+  border-color: oklch(0.65 0.22 27 / 0.3);
+}
+
+/* Neon text effect */
+.dak-neon-text {
+  text-shadow: 0 0 8px oklch(0.48 0.22 27 / 0.4), 0 0 16px oklch(0.48 0.22 27 / 0.2);
+}
+
+/* Hover lift with glow */
+.dak-lift {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dak-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px -8px oklch(0.48 0.22 27 / 0.2), 0 0 20px -4px oklch(0.48 0.22 27 / 0.15);
+}
+
+/* Grid pattern background */
+.dak-grid-bg {
+  background-image:
+    linear-gradient(oklch(0.48 0.22 27 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.48 0.22 27 / 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dot pattern background */
+.dak-dot-bg {
+  background-image: radial-gradient(circle, oklch(0.48 0.22 27 / 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Gradient text */
+.dak-text-gradient {
+  background: linear-gradient(135deg, oklch(0.48 0.22 27 / 1), oklch(0.65 0.18 50 / 1), oklch(0.7 0.15 85 / 1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animated gradient text — shifts hue continuously for cinematic hero headlines */
+.dak-text-gradient-animated {
+  background: linear-gradient(
+    90deg,
+    oklch(0.65 0.24 27 / 1),
+    oklch(0.7 0.22 50 / 1),
+    oklch(0.75 0.18 85 / 1),
+    oklch(0.65 0.2 30 / 1),
+    oklch(0.55 0.24 350 / 1),
+    oklch(0.65 0.24 27 / 1)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: dak-gradient-shift 6s linear infinite;
+}
+@keyframes dak-gradient-shift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Floating animation */
+.dak-float {
+  animation: dak-float-anim 3s ease-in-out infinite;
+}
+@keyframes dak-float-anim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Slide-in from left */
+.dak-slide-left {
+  animation: dak-slide-left-anim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dak-slide-left-anim {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Stagger children */
+.dak-stagger > * {
+  opacity: 0;
+  animation: dak-fade-up-anim 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.dak-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.dak-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.dak-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.dak-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.dak-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.dak-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.dak-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.dak-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Scroll-triggered reveal (Intersection Observer friendly) */
+.dak-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dak-reveal.dak-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium button */
+.dak-btn-premium {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, oklch(0.48 0.22 27 / 1), oklch(0.55 0.2 35 / 1));
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px -2px oklch(0.48 0.22 27 / 0.4);
+}
+.dak-btn-premium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+.dak-btn-premium:hover::before {
+  left: 100%;
+}
+.dak-btn-premium:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -4px oklch(0.48 0.22 27 / 0.5);
+}
+
+/* Animated border gradient */
+.dak-border-anim {
+  position: relative;
+  border-radius: 0.5rem;
+}
+.dak-border-anim::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle, 0deg), transparent 60%, oklch(0.48 0.22 27 / 0.5));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: dak-border-rotate 4s linear infinite;
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes dak-border-rotate {
+  to { --angle: 360deg; }
 }
