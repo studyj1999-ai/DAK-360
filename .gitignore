@@ -64,3 +64,6 @@ download/
 examples/
 Caddyfile
 *.pid
+
+# sandbox / dev artifacts
+skills/
