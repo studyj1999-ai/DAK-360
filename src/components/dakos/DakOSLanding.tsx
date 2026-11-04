@@ -5,13 +5,7 @@ import { motion, useInView } from "framer-motion";
 import {
   Mail,
   ArrowRight,
-  Calculator,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  BookOpen,
   Landmark,
-  Search,
   ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -143,10 +137,12 @@ function DateStamp() {
 
   return (
     <div className="relative h-[300px] w-[300px] sm:h-[340px] sm:w-[340px] flex items-center justify-center scale-[0.8] sm:scale-100">
-      {/* Static dashed honour ring */}
-      <div
+      {/* Rotating dashed honour ring — the classic rotating date stamp */}
+      <motion.div
         className="absolute rounded-full border-2 border-dashed"
-        style={{ width: 300, height: 300, borderColor: "rgba(245, 197, 66, 0.35)" }}
+        style={{ width: 300, height: 300, borderColor: "rgba(245, 197, 66, 0.45)" }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
       />
       {/* Soft static navy halo — quiet, no pulse */}
       <div
@@ -266,16 +262,7 @@ const HEADLINE_LINES = [
   [{ t: "served", accent: false }, { t: "with", accent: false }, { t: "integrity.", accent: true }],
 ];
 
-function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: string) => void }) {
-  const quickActions = [
-    { label: "Check postage rates", section: "bookings", icon: Calculator, color: "#C4B5FD" },
-    { label: "Check PLI by date of birth", section: "business", icon: ShieldCheck, color: GOLD },
-    { label: "Find a post office", section: "pincode", icon: MapPin, color: "#F9A8D4" },
-    { label: "Scan or type an article number", section: "barcode", icon: Search, color: "#7DD3FC" },
-    { label: "Study postal exams", section: "academy", icon: BookOpen, color: SAFFRON },
-    { label: "Ask DAK AI", section: "assistant", icon: Sparkles, color: "#A5B4FC" },
-  ];
-
+function Hero({ onEnter }: { onEnter: () => void }) {
   let wordIndex = 0;
   return (
     <section
@@ -398,36 +385,6 @@ function Hero({ onEnter, onNavigate }: { onEnter: () => void; onNavigate?: (s: s
               <ArrowRight className="h-4 w-4" />
             </motion.button>
           </motion.div>
-
-          {/* Quick actions — one click to a real feature */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.45 }}
-            className="mt-9"
-          >
-            <div className="text-[9px] uppercase tracking-[0.22em] text-white/45 font-bold mb-2.5">
-              Popular services
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {quickActions.map((qa) => {
-                const QIcon = qa.icon;
-                return (
-                  <motion.button
-                    key={qa.label}
-                    onClick={() => onNavigate?.(qa.section)}
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] backdrop-blur-sm px-3 py-2 text-xs font-semibold text-white/85 hover:border-white/35 hover:bg-white/10 transition-colors"
-                  >
-                    <QIcon className="h-3.5 w-3.5" style={{ color: qa.color }} />
-                    {qa.label}
-                    <ArrowRight className="h-3 w-3 text-white/40" />
-                  </motion.button>
-                );
-              })}
-            </div>
-          </motion.div>
         </div>
 
         {/* Date stamp — after the copy column on every screen size (same
@@ -545,7 +502,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) =
   return (
     <div className="bg-white text-slate-900">
       <GovtHeader onEnter={handleEnter} />
-      <Hero onEnter={handleEnter} onNavigate={onNavigate} />
+      <Hero onEnter={handleEnter} />
       <WhyDak360 onNavigate={onNavigate} />
       <GovtFooter />
     </div>

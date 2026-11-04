@@ -5,13 +5,10 @@ import {
   BookOpenCheck,
   Check,
   Compass,
-  Crosshair,
   GraduationCap,
   Minus,
-  MoonStar,
   ShieldQuestion,
   Sparkles,
-  Sun,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -171,31 +168,6 @@ const PILLARS = [
     copy: "DAK AI answers plain-language questions from postal manuals, the Post Office Guide and the knowledge bank — with the engine shown on every reply. If the network drops, the knowledge bank still answers.",
     nav: "assistant",
     navLabel: "Talk to DAK AI",
-  },
-];
-
-/* ── A day with DAK-360 — the loop that an official app cannot offer ── */
-const DAY_LOOP = [
-  {
-    icon: Sun,
-    time: "06:00",
-    label: "Morning drill",
-    copy: "One chapter and a 10-question PYQ set before breakfast — the streak compounds.",
-    accent: SAFFRON,
-  },
-  {
-    icon: Crosshair,
-    time: "Any shift",
-    label: "At the counter",
-    copy: "Rate, scheme or claim doubt — answered in seconds, with the rule and the source.",
-    accent: POST_RED,
-  },
-  {
-    icon: MoonStar,
-    time: "20:00",
-    label: "Evening review",
-    copy: "Wrong answers file themselves for revision; tomorrow's drill picks them up first.",
-    accent: NAVY,
   },
 ];
 
@@ -396,55 +368,6 @@ export default function WhyDak360({ onNavigate }: { onNavigate?: (section: strin
             })}
           </div>
         </div>
-
-        {/* ── 5. The daily loop ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.7 }}
-          className="mt-14 rounded-2xl p-6 text-white"
-          style={{ background: `linear-gradient(150deg, ${NAVY} 0%, #16337A 60%, #0B2A5B 100%)` }}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-lg font-black">A day with DAK-360 — the loop no form can offer</h3>
-            <WhyChip accent={GOLD}>The habit engine</WhyChip>
-          </div>
-
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
-            {DAY_LOOP.map((d, i) => {
-              const Icon = d.icon;
-              return (
-                <motion.div
-                  key={d.time}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 + i * 0.1 }}
-                  className="relative rounded-xl border border-white/15 bg-white/[0.06] p-4"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg" style={{ background: `${d.accent}26`, color: d.accent === NAVY ? GOLD : d.accent }}>
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/50">{d.time}</div>
-                      <div className="text-xs font-black">{d.label}</div>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-white/70">{d.copy}</p>
-                  {i < DAY_LOOP.length - 1 && (
-                    <div className="absolute -right-1.5 top-1/2 hidden h-3 w-3 -translate-y-1/2 rotate-45 border-t border-r border-white/25 md:block" aria-hidden />
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <p className="mt-4 text-center text-[11px] text-white/55">
-            Transactions end when the article is delivered. Mastery compounds every single day.
-          </p>
-        </motion.div>
 
         {/* ── 6. The closing CTA ── */}
         <motion.div
