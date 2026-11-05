@@ -45,7 +45,13 @@ export default function DakAssistant({ role, onXpEarn, onClose, initialQuestion 
     setLoading(true);
     try {
       const history = messages.slice(-8).map(({ role: messageRole, content }) => ({ role: messageRole, content }));
-      const response = await fetch("/api/study-assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, history, role }) });
+      // Answer-style preference from Settings → Workspace (balanced is the default)
+      let aiStyle = "balanced";
+      try {
+        const saved = localStorage.getItem("dakos-ai-style");
+        if (saved === "brief" || saved === "balanced" || saved === "detailed" || saved === "exam") aiStyle = saved;
+      } catch { /* private mode */ }
+      const response = await fetch("/api/study-assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, history, role, style: aiStyle }) });
       const data = await response.json();
       if (!response.ok || !data.reply) throw new Error(data.error || "No assistant reply");
       setMessages((current) => [...current, { role: "assistant", content: data.reply, ts: Date.now(), actionType: data.actionType || "general", aiProvider: data.aiProvider, knowledgeBankHits: data.knowledgeBankHits, liveWebHits: data.liveWebHits, externalApiHits: data.externalApiHits }]);

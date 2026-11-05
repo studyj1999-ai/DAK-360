@@ -52,7 +52,7 @@ Use short headings and compact bullets only when they improve readability. Keep 
 
 export async function POST(req: NextRequest) {
   try {
-    const { message, history = [], role = "ASPIRANT" } = await req.json();
+    const { message, history = [], role = "ASPIRANT", style = "balanced" } = await req.json();
 
     if (!message || typeof message !== "string") {
       return NextResponse.json(
@@ -308,7 +308,17 @@ export async function POST(req: NextRequest) {
     const roleKey = String(role).toUpperCase();
     const roleContext = `Current user role: ${role}. Tailor response depth accordingly — ${ROLE_GUIDANCE[roleKey] || "answer in plain, correct language suited to the question."}`;
 
-    const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext +
+    // ─── Answer-style preference (set in Settings → Workspace) ─────────────
+    const STYLE_GUIDANCE: Record<string, string> = {
+      brief: "ANSWER LENGTH: BRIEF — lead with the direct answer in one or two sentences, then at most three tight bullets. No preamble, no recap. Never exceed roughly 120 words unless a table is essential.",
+      balanced: "ANSWER LENGTH: BALANCED — a short direct answer first, then a compact explanation with the key rule numbers or steps. Roughly 150–250 words.",
+      detailed: "ANSWER LENGTH: DETAILED — a direct answer, then a structured explanation: background, rule references, worked example where useful, and common mistakes. Roughly 300–450 words.",
+      exam: "ANSWER EXAM-FOCUS — frame the answer the way an examiner marks it: the precise rule/section, one-line memory hook, one likely PYQ angle, and a 20-word revision note at the end.",
+    };
+    const styleKey = String(style).toLowerCase();
+    const styleContext = STYLE_GUIDANCE[styleKey] ? `\n\n${STYLE_GUIDANCE[styleKey]}` : "";
+
+    const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext + styleContext +
       (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK 360 Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
       (knowledgeBankContext ? `\n\nYou also have context from the DAK 360 Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
       (externalApiContext ? `\n\nYou also have LIVE EXTERNAL API RESULTS — real-time data fetched from free public APIs. Use this for: pincode/post office lookups (India Post API), weather (Open-Meteo), Indian public holidays (Nager.Date), and IFSC bank code lookup (Razorpay). Present this data directly to the user in a clean format:${externalApiContext}` : "") +

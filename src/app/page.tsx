@@ -148,6 +148,13 @@ export default function Home() {
     queueMicrotask(() => {
       setRole(loadRole());
       setHydrated(true);
+      // Start-screen preference (Settings → Appearance): open straight into
+      // the dashboard instead of the landing page when the user chose it.
+      try {
+        if (localStorage.getItem("dakos-start-screen") === "dashboard") {
+          setActiveSection((current) => (current === "landing" ? "dashboard" : current));
+        }
+      } catch { /* private mode */ }
     });
   }, []);
 

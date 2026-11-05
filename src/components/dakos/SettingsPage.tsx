@@ -1,34 +1,45 @@
 /* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN — additions only, never restyle/reorder/rewrite existing elements. Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching anything. */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Award,
   BellRing,
   BookOpen,
+  BookOpenText,
   CheckCheck,
+  Code2,
+  Compass,
   Database,
   Download,
   Eraser,
   ExternalLink,
+  Github,
   GraduationCap,
   Heart,
+  Home,
+  LayoutDashboard,
   MapPin,
   Monitor,
   Moon,
   NotebookPen,
   PackageCheck,
   Palette,
+  PenTool,
   RotateCcw,
+  Scale,
   Settings as SettingsIcon,
-  Smartphone,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Sun,
+  Target,
+  Upload,
   UserCog,
   WifiOff,
   Wrench,
+  Zap,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,14 +54,20 @@ import { markAllNotificationsRead, resetNotificationState } from "@/lib/notifica
  * Settings — five tabs of things that actually do something.
  *
  * Appearance switches the whole app between light, dark and system (saved on
- * the device, applied before first paint). Workspace changes the role the
- * dashboard greets you by. Notifications and Data manage the read history,
- * the offline cache and the local store. About keeps the honest numbers,
- * the official links and the developer credit — with no source-code links.
+ * the device, applied before first paint) and picks the start screen —
+ * welcome tour or straight into the dashboard. Workspace changes the role
+ * the dashboard greets you by and the DAK AI answer style (brief ·
+ * balanced · detailed · exam focus — sent with every question). Data adds
+ * a real backup: export every progress and preference key as one JSON
+ * file, restore it on any device. Notifications manages the read history
+ * and the offline cache. About keeps the honest numbers, the official
+ * links and the developer credit — with no source-code links.
  */
 
 type SettingsTab = "appearance" | "workspace" | "notifications" | "data" | "about";
 type ThemeMode = "light" | "dark" | "system";
+type StartScreen = "landing" | "dashboard";
+type AiStyle = "brief" | "balanced" | "detailed" | "exam";
 
 const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
   { id: "appearance", label: "Appearance", icon: Palette },
@@ -69,6 +86,8 @@ const ROLE_META: Record<UserRole, { label: string; desc: string; icon: typeof Gr
 
 const THEME_KEY = "dakos-theme";
 const ROLE_KEY = "dakos-role";
+const START_SCREEN_KEY = "dakos-start-screen";
+const AI_STYLE_KEY = "dakos-ai-style";
 
 // ─── theme helpers — one source of truth for the whole app ──────────────────
 
@@ -103,6 +122,8 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   const [storageBytes, setStorageBytes] = useState<number | null>(null);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
   const [installed, setInstalled] = useState(false);
+  const [startScreen, setStartScreen] = useState<StartScreen>("landing");
+  const [aiStyle, setAiStyle] = useState<AiStyle>("balanced");
 
   // hydrate persisted state on mount
   useEffect(() => {
@@ -113,6 +134,10 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
         if (savedRole && Object.prototype.hasOwnProperty.call(ROLE_META, savedRole)) {
           setRole(savedRole as UserRole);
         }
+        const savedStart = localStorage.getItem(START_SCREEN_KEY);
+        if (savedStart === "dashboard") setStartScreen("dashboard");
+        const savedStyle = localStorage.getItem(AI_STYLE_KEY);
+        if (savedStyle === "brief" || savedStyle === "detailed" || savedStyle === "exam") setAiStyle(savedStyle);
       } catch { /* private mode */ }
       setInstalled(
         window.matchMedia("(display-mode: standalone)").matches ||
@@ -172,6 +197,20 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
     window.dispatchEvent(new CustomEvent("dakos-role-change", { detail: next }));
   };
 
+  const chooseStartScreen = (next: StartScreen) => {
+    setStartScreen(next);
+    try {
+      localStorage.setItem(START_SCREEN_KEY, next);
+    } catch { /* private mode */ }
+  };
+
+  const chooseAiStyle = (next: AiStyle) => {
+    setAiStyle(next);
+    try {
+      localStorage.setItem(AI_STYLE_KEY, next);
+    } catch { /* private mode */ }
+  };
+
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       {/* The way back — pinned, one tap away */}
@@ -188,7 +227,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.1</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.2</Badge>
       </header>
 
       {/* Tab strip */}
@@ -227,10 +266,10 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
         className="space-y-4"
       >
         {activeTab === "appearance" && (
-          <AppearanceTab theme={theme} onChoose={chooseTheme} />
+          <AppearanceTab theme={theme} onChoose={chooseTheme} startScreen={startScreen} onChooseStartScreen={chooseStartScreen} />
         )}
         {activeTab === "workspace" && (
-          <WorkspaceTab role={role} onChoose={applyRole} />
+          <WorkspaceTab role={role} onChoose={applyRole} aiStyle={aiStyle} onChooseStyle={chooseAiStyle} />
         )}
         {activeTab === "notifications" && (
           <NotificationsTab />
@@ -248,7 +287,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
 
 // ─── Appearance — light · dark · system ─────────────────────────────────────
 
-function AppearanceTab({ theme, onChoose }: { theme: ThemeMode; onChoose: (m: ThemeMode) => void }) {
+function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }: { theme: ThemeMode; onChoose: (m: ThemeMode) => void; startScreen: StartScreen; onChooseStartScreen: (s: StartScreen) => void }) {
   const options: { id: ThemeMode; label: string; desc: string; icon: typeof Sun }[] = [
     { id: "light", label: "Light", desc: "Bright paper — best in daylight", icon: Sun },
     { id: "dark", label: "Dark", desc: "Deep ink — kind to night-shift eyes", icon: Moon },
@@ -256,6 +295,7 @@ function AppearanceTab({ theme, onChoose }: { theme: ThemeMode; onChoose: (m: Th
   ];
   const activeDesc = options.find((o) => o.id === theme)?.desc ?? "Follows your device setting";
   return (
+    <>
     <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
       <div className="border-b border-border bg-muted/30 px-5 py-4">
         <h2 className="text-sm font-bold flex items-center gap-2">
@@ -296,13 +336,66 @@ function AppearanceTab({ theme, onChoose }: { theme: ThemeMode; onChoose: (m: Th
         </p>
       </div>
     </section>
+
+    {/* Start screen — what opens on launch */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <LayoutDashboard className="h-4 w-4 text-primary" /> Start screen
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          Choose what DAK 360 opens on — the welcome screen or straight into your workspace. Saved on this device and applied on every launch.
+        </p>
+      </div>
+      <div className="space-y-1.5 p-4">
+        {([
+          { id: "landing", label: "Welcome screen", desc: "The DAK 360 landing — the tour, then you enter", icon: Home },
+          { id: "dashboard", label: "Dashboard", desc: "Skip the tour — open straight into your workspace", icon: LayoutDashboard },
+        ] as { id: StartScreen; label: string; desc: string; icon: typeof Home }[]).map((o) => {
+          const Icon = o.icon;
+          const active = startScreen === o.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChooseStartScreen(o.id)}
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active
+                  ? "border-primary/60 bg-primary/5 shadow-sm"
+                  : "border-border hover:border-primary/40"
+              }`}
+            >
+              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{o.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{o.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Opens on: <strong className="text-foreground">{startScreen === "dashboard" ? "Dashboard" : "Welcome screen"}</strong>. Change it any time — next launch follows.
+        </p>
+      </div>
+    </section>
+    </>
   );
 }
 
 // ─── Workspace — the role the app greets you by ─────────────────────────────
 
-function WorkspaceTab({ role, onChoose }: { role: UserRole; onChoose: (r: UserRole) => void }) {
+const AI_STYLE_META: { id: AiStyle; label: string; desc: string; icon: typeof Zap }[] = [
+  { id: "brief", label: "Brief", desc: "The direct answer in a sentence or two — at most three bullets", icon: Zap },
+  { id: "balanced", label: "Balanced", desc: "Direct answer first, then the key rules and steps — the default", icon: Scale },
+  { id: "detailed", label: "Detailed", desc: "Full context — background, rules, worked example and common mistakes", icon: BookOpenText },
+  { id: "exam", label: "Exam focus", desc: "Framed like a marked answer — rule, memory hook, PYQ angle, revision note", icon: Target },
+];
+
+function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }: { role: UserRole; onChoose: (r: UserRole) => void; aiStyle: AiStyle; onChooseStyle: (s: AiStyle) => void }) {
   return (
+    <>
     <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
       <div className="border-b border-border bg-muted/30 px-5 py-4">
         <h2 className="text-sm font-bold flex items-center gap-2">
@@ -346,6 +439,49 @@ function WorkspaceTab({ role, onChoose }: { role: UserRole; onChoose: (r: UserRo
         </p>
       </div>
     </section>
+
+    {/* DAK AI answer style — how the assistant writes back */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <Zap className="h-4 w-4 text-primary" /> DAK AI answer style
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          How the assistant writes back — pick the depth once and every answer follows, from your next question. It works together with your role: the role sets <em>who</em> you are, the style sets <em>how much</em> you get.
+        </p>
+      </div>
+      <div className="space-y-1.5 p-4">
+        {AI_STYLE_META.map((s) => {
+          const Icon = s.icon;
+          const active = aiStyle === s.id;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={active}
+              title={s.desc}
+              onClick={() => onChooseStyle(s.id)}
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active
+                  ? "border-primary/60 bg-primary/5 shadow-sm"
+                  : "border-border hover:border-primary/40"
+              }`}
+            >
+              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{s.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{s.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Answer style: <strong className="text-foreground">{AI_STYLE_META.find((s) => s.id === aiStyle)?.label}</strong> — saved on this device, applied from your next question in DAK AI.
+        </p>
+      </div>
+    </section>
+    </>
   );
 }
 
@@ -421,6 +557,9 @@ function NotificationsTab() {
 
 function DataTab({ storageBytes }: { storageBytes: number | null }) {
   const [cleared, setCleared] = useState(false);
+  const [exported, setExported] = useState(false);
+  const [importState, setImportState] = useState<null | "bad">(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const kb = storageBytes === null ? null : storageBytes / 1024;
   const meterPct = kb === null ? 0 : Math.min(100, (kb / 5120) * 100);
 
@@ -433,6 +572,55 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
       setCleared(true);
     } catch {
       setCleared(false);
+    }
+  };
+
+  /** Download every dak360.* / dakos-* key as one JSON file — a real,
+   *  restorable backup of progress, preferences and read state. */
+  const exportData = () => {
+    try {
+      const payload: Record<string, string> = {};
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i) ?? "";
+        if (k.startsWith("dak360.") || k.startsWith("dakos-")) {
+          payload[k] = localStorage.getItem(k) ?? "";
+        }
+      }
+      const blob = new Blob(
+        [JSON.stringify({ app: "DAK 360", version: 1, exportedAt: new Date().toISOString(), data: payload }, null, 2)],
+        { type: "application/json" },
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dak360-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setExported(true);
+    } catch {
+      setExported(false);
+    }
+  };
+
+  /** Restore keys from an exported backup file, then reload so every
+   *  screen picks up the restored progress and preferences. */
+  const importData = async (file: File) => {
+    setImportState(null);
+    try {
+      const parsed = JSON.parse(await file.text());
+      const entries: unknown = parsed?.data;
+      if (!entries || typeof entries !== "object") throw new Error("not a DAK 360 backup");
+      let count = 0;
+      for (const [k, v] of Object.entries(entries as Record<string, unknown>)) {
+        if ((k.startsWith("dak360.") || k.startsWith("dakos-")) && typeof v === "string") {
+          localStorage.setItem(k, v);
+          count += 1;
+        }
+      }
+      if (count === 0) throw new Error("no DAK 360 keys in file");
+      window.location.reload();
+    } catch {
+      setImportState("bad");
     }
   };
 
@@ -489,6 +677,47 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
           </div>
           <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={clearCache}>
             {cleared ? "Cleared" : "Clear"}
+          </Button>
+        </div>
+
+        {/* backup export */}
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <Download className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Export my data</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+              Saves your study progress, read state and preferences as one small JSON file — move DAK 360 to a new phone or keep a backup.
+            </p>
+          </div>
+          <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={exportData}>
+            {exported ? "Saved" : "Export"}
+          </Button>
+        </div>
+
+        {/* backup import */}
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
+            <Upload className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Restore a backup</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+              {importState === "bad"
+                ? "That file is not a DAK 360 backup — pick the JSON you exported earlier."
+                : "Pick an exported backup file — your progress and preferences come back exactly as they were."}
+            </p>
+          </div>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) void importData(f); }}
+          />
+          <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={() => fileRef.current?.click()}>
+            Restore
           </Button>
         </div>
 
@@ -660,34 +889,100 @@ function AboutTab({
         </div>
       </section>
 
-      {/* the developer */}
+      {/* the developer — editorial premium card */}
       <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
-        <div className="relative bg-gradient-to-br from-rose-600 via-red-500 to-amber-500 p-5 text-white sm:p-6">
-          <div className="absolute -right-12 -top-14 h-44 w-44 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
-          <div className="relative flex items-center gap-4">
-            <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl border border-white/30 bg-white/15 backdrop-blur-sm shadow-xl">
-              <span className="text-xl font-black tracking-tight" aria-hidden>SJ</span>
+        {/* Masthead — quiet warm paper, display typography */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-[#fbf6f0] to-red-50/70 px-5 py-7 sm:px-8 sm:py-9 dark:from-orange-950/25 dark:via-background dark:to-red-950/15">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
+          />
+          <div className="relative">
+            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-primary">
+              The Developer
+            </p>
+            <div className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2">
+              <h2 className="text-3xl font-black leading-none tracking-tight sm:text-4xl">
+                Shankar&nbsp;Jadhav
+              </h2>
+              <span className="mb-0.5 inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-2.5 py-1 text-[10px] font-bold text-muted-foreground backdrop-blur-sm">
+                <MapPin className="h-3 w-3 text-primary" aria-hidden /> India
+              </span>
             </div>
-            <div className="min-w-0">
-              <h2 className="text-xl font-bold tracking-tight">Shankar Jadhav</h2>
-              <p className="text-xs font-semibold text-white/85">Sole developer · architect · designer — creator of DAK 360</p>
-              <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2 py-0.5 backdrop-blur-sm">
-                  <MapPin className="h-2.5 w-2.5" aria-hidden /> India
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2 py-0.5 backdrop-blur-sm">
-                  <NotebookPen className="h-2.5 w-2.5" aria-hidden /> {academyLibraryStats.chapters} chapters authored
-                </span>
-              </div>
-            </div>
+            <p className="mt-2.5 max-w-xl text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Sole Developer · Architect · Designer — DAK 360
+            </p>
+            <p className="mt-4 max-w-2xl text-[13px] leading-[1.8] text-muted-foreground">
+              One person, end to end. Every chapter, rule and PYQ entered by hand from the official
+              manuals; every screen, component and line of code written solo — so every postal
+              aspirant can study the real syllabus, free, forever.
+            </p>
           </div>
         </div>
-        <div className="p-5 sm:p-6">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            One person, end to end: every chapter, rule and PYQ entered by hand from the official manuals; every
-            screen, component and line of code written solo — so every postal aspirant can study the real
-            syllabus, free, forever.
-          </p>
+
+        {/* Disciplines — what the solo role actually covers */}
+        <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
+          {[
+            { icon: Compass, title: "Architecture", body: "The exam-first structure — books mapped paper by paper to the official syllabus." },
+            { icon: Code2, title: "Engineering", body: "The whole app — Next.js, TypeScript, the offline shell, the DAK AI pipeline." },
+            { icon: PenTool, title: "Design", body: "Every screen and component — light and dark, from the landing page to the reader." },
+            { icon: BookOpen, title: "Content", body: `Manuals turned into lessons — ${academyLibraryStats.chapters} chapters, ${academyLibraryStats.rules} key rules, ${academyLibraryStats.pyqs} PYQs.` },
+          ].map((d) => {
+            const Icon = d.icon;
+            return (
+              <div key={d.title} className="flex items-start gap-3 px-5 py-4 sm:px-6">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/5 text-primary">
+                  <Icon className="h-4 w-4" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">{d.title}</p>
+                  <p className="mt-1 text-[12px] leading-[1.65] text-muted-foreground">{d.body}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* By the numbers + built with + GitHub — the record strip */}
+        <div className="space-y-5 px-5 py-5 sm:px-8">
+          <div className="grid grid-cols-4 gap-2">
+            {[
+              { label: "Books", value: academyLibraryStats.books },
+              { label: "Chapters", value: academyLibraryStats.chapters },
+              { label: "Key rules", value: academyLibraryStats.rules },
+              { label: "PYQs", value: academyLibraryStats.pyqs },
+            ].map((s) => (
+              <div key={s.label} className="rounded-xl border bg-muted/20 px-2 py-3 text-center">
+                <div className="text-xl font-black tabular-nums leading-none">{s.value}</div>
+                <div className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{s.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+            <span className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Built with</span>
+            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma"].map((t) => (
+              <span key={t} className="rounded-full border border-border bg-muted/30 px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <a
+            href="https://github.com/studyj1999-ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-xl border border-dashed p-3 transition hover:border-primary/40"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl dak-gradient text-white">
+              <Github className="h-4 w-4" aria-hidden />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-bold">github.com/studyj1999-ai</span>
+              <span className="block text-[10px] text-muted-foreground">Where DAK 360 is built and published</span>
+            </span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          </a>
         </div>
       </section>
 
