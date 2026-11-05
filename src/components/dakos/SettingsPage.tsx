@@ -27,6 +27,7 @@ import {
   PackageCheck,
   Palette,
   PenTool,
+  Play,
   RotateCcw,
   Scale,
   Settings as SettingsIcon,
@@ -88,6 +89,13 @@ const THEME_KEY = "dakos-theme";
 const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
+
+// ─── Google Play listing ──────────────────────────────────────────────────────
+// The day the store release goes live, paste the listing URL here and the
+// Google Play row in Settings → About flips from the Soon mark to a live link
+// on its own. Expected shape (package chosen when packaging the store build):
+// https://play.google.com/store/apps/details?id=com.dak360.app
+const PLAY_STORE_URL: string | null = null;
 
 // ─── theme helpers — one source of truth for the whole app ──────────────────
 
@@ -227,7 +235,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.5</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.6</Badge>
       </header>
 
       {/* Tab strip */}
@@ -419,7 +427,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.5", date: "5 Nov 2026", current: true,
+    version: "v1.6", date: "5 Nov 2026", current: true,
+    title: "Install without a store — Play-ready",
+    changes: [
+      { kind: "new", text: "Settings → About — a Google Play row joins the install card. It carries the store link the day the listing goes live; until then it honestly says Soon instead of opening a dead page" },
+      { kind: "new", text: "App icons rebuilt as real PNGs — 512, 192 and a maskable — alongside the SVG original, which is what the Play Store and every phone installer expect" },
+      { kind: "content", text: "The install card now says it in words: the full app installs straight from the page — no store, no account, no download wait" },
+    ],
+  },
+  {
+    version: "v1.5", date: "5 Nov 2026",
     title: "The calculator you pick is the calculator you see",
     changes: [
       { kind: "new", text: "Calculators — once you pick a scheme the big grid collapses into a one-line chip rail pinned under the back bar, so the selector and the calculation share the first screen instead of hiding the results below the fold" },
@@ -984,19 +1001,19 @@ function AboutTab({
           </h2>
         </div>
         <div className="space-y-2.5 p-5">
-          {/* install */}
+          {/* install — the store-free path: the full app, straight from the page */}
           <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl dak-gradient text-white">
               <Download className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold">Install as an app</p>
+              <p className="text-xs font-bold">Install as an app — no store needed</p>
               <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
                 {installed
                   ? "Already installed — you are running the standalone app."
                   : installPrompt
-                    ? "One tap here — DAK 360 gets its own icon and opens full-screen."
-                    : "Use your browser menu → “Add to Home screen” — it opens full-screen, works offline."}
+                    ? "One tap — DAK 360 gets its own icon and opens full-screen. No store, no account."
+                    : "No store, no account — browser menu → “Add to Home screen” gives the full app, offline."}
               </p>
             </div>
             {installPrompt && !installed && (
@@ -1005,6 +1022,32 @@ function AboutTab({
               </Button>
             )}
             {installed && <CheckCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
+          </div>
+
+          {/* Google Play — the store release. The row carries the listing link
+              the day it goes live (PLAY_STORE_URL up top); until then it says
+              Soon rather than promising a page it can't open. */}
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <Play className="h-4 w-4" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-bold">Google Play</p>
+              <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+                {PLAY_STORE_URL
+                  ? "The official Android release — installs and updates from the Play Store."
+                  : "Coming soon — the Android release is being prepared for the Play Store. The link lands here the day it goes live."}
+              </p>
+            </div>
+            {PLAY_STORE_URL ? (
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                <Button size="sm" variant="outline" className="h-8">Open</Button>
+              </a>
+            ) : (
+              <span className="shrink-0 rounded-full border border-amber-400/60 bg-amber-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                Soon
+              </span>
+            )}
           </div>
 
           {/* official links */}
