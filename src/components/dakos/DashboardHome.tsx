@@ -17,7 +17,6 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
-  Target,
   TrendingUp,
   Users,
   Wrench,
@@ -109,11 +108,10 @@ const ROLE_HOME: Record<UserRole, {
 }> = {
   ASPIRANT: {
     edgeDesc: "Exam preparation — the Academy, the PYQ bank and the arithmetic the paper actually asks.",
-    cards: [
-      { icon: GraduationCap, title: "PYQ bank — chapter-wise", desc: "Real questions with verified answers and source notes", to: "academy", gradient: "from-orange-400 to-amber-500" },
-      { icon: Target, title: "Mock tests & analytics", desc: "Practice papers, then see your weak chapters", to: "academy", gradient: "from-rose-500 to-red-500" },
-      { icon: Calculator, title: "Exam arithmetic practice", desc: "Rate and premium sums the way the paper asks them", to: "calculators", gradient: "from-sky-500 to-blue-600" },
-    ],
+    // No shortcut cards: an aspirant card is only shown when it opens the
+    // exact promised destination — the generic Academy/Calculators hops
+    // did not, so they were removed rather than kept as dead promises.
+    cards: [],
     aiPrompts: [
       "Explain the 23 postal circles with a mnemonic",
       "Give me a PYQ-style question on Speed Post tariffs",
@@ -282,7 +280,10 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
           </div>
         </section>
 
-        {/* ── your role's edge — the advantages that come with the selected workspace role ── */}
+        {/* ── your role's edge — the advantages that come with the selected workspace role.
+            Rendered only when the role has cards that open their exact promised
+            destination; a role with no honest shortcuts shows no section at all. ── */}
+        {home.cards.length > 0 && (
         <section>
           <motion.div
             initial={{ opacity: 0, y: 6 }}
@@ -325,6 +326,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
             })}
           </div>
         </section>
+        )}
 
         {/* ── DAK AI — the feature, not just a link. Role-tuned prompt chips open the chat with the question already asked ── */}
         <section>

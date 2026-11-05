@@ -16,10 +16,8 @@ import {
   Download,
   Eraser,
   ExternalLink,
-  Github,
   GraduationCap,
   Heart,
-  History,
   Home,
   LayoutDashboard,
   MapPin,
@@ -229,7 +227,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.3</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.4</Badge>
       </header>
 
       {/* Tab strip */}
@@ -421,7 +419,18 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.3", date: "5 Nov 2026", current: true,
+    version: "v1.4", date: "5 Nov 2026", current: true,
+    title: "Every section finds its way back",
+    changes: [
+      { kind: "new", text: "Back button in the top bar of every section — Academy, Business, Bookings, Calculators and the rest all return to the dashboard in one tap" },
+      { kind: "fixed", text: "Dashboard shortcut cards that promised more than they opened — removed; a card is only shown when it opens its exact destination" },
+      { kind: "fixed", text: "Version history list removed from Settings — the Software update card keeps the current build and what's new, phone-style" },
+      { kind: "fixed", text: "GitHub links removed — the app stays self-contained; nothing points outside the app from About" },
+      { kind: "content", text: "Built-with now lists the full real stack, not just the foundations" },
+    ],
+  },
+  {
+    version: "v1.3", date: "5 Nov 2026",
     title: "The changelog, managed like a real product",
     changes: [
       { kind: "new", text: "Software update page — up-to-date status and \u201cWhat\u2019s new\u201d, laid out like a phone\u2019s settings" },
@@ -942,7 +951,7 @@ function AboutTab({
         </div>
         <div className="border-t border-border bg-muted/20 px-5 py-3">
           <p className="text-[10px] leading-4 text-muted-foreground">
-            Updates arrive silently — refresh or reopen the app and you are on the latest build. Every release is preserved on GitHub the moment it ships.
+            Updates arrive silently — refresh or reopen the app and you are on the latest build.
           </p>
         </div>
       </section>
@@ -1084,81 +1093,17 @@ function AboutTab({
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <span className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Built with</span>
-            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma"].map((t) => (
+            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline"].map((t) => (
               <span key={t} className="rounded-full border border-border bg-muted/30 px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                 {t}
               </span>
             ))}
           </div>
 
-          <a
-            href="https://github.com/studyj1999-ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-dashed p-3 transition hover:border-primary/40"
-          >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl dak-gradient text-white">
-              <Github className="h-4 w-4" aria-hidden />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-bold">github.com/studyj1999-ai</span>
-              <span className="block text-[10px] text-muted-foreground">Where DAK 360 is built and published</span>
-            </span>
-            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
-          </a>
-        </div>
-      </section>
-
-      {/* version history — what shipped, when; preserved on GitHub as releases */}
-      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
-        <div className="border-b border-border bg-muted/30 px-5 py-4">
-          <h2 className="text-sm font-bold flex items-center gap-2">
-            <History className="h-4 w-4 text-primary" /> Version history
-          </h2>
-          <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
-            Every DAK 360 release, newest first — the same record is preserved on GitHub as tagged releases.
-          </p>
-        </div>
-        <ol className="divide-y divide-border">
-          {RELEASES.map((v) => (
-            <li key={v.version} className={`px-5 py-4 ${v.current ? "bg-primary/[0.04]" : ""}`}>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className={`rounded-full border px-2 py-0.5 text-[10px] font-black tabular-nums ${v.current ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-muted/30 text-muted-foreground"}`}>
-                  {v.version}
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{v.date}</span>
-                {v.current && (
-                  <span className="ml-auto rounded-full border border-primary/60 bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-primary">
-                    This build
-                  </span>
-                )}
-              </div>
-              <p className="mt-2 text-xs font-bold">{v.title}</p>
-              <ul className="mt-2 space-y-2">
-                {v.changes.map((c) => {
-                  const meta = CHANGE_KIND_META[c.kind];
-                  return (
-                    <li key={c.text} className="flex items-start gap-2.5">
-                      <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}>
-                        {meta.label}
-                      </span>
-                      <span className="min-w-0 flex-1 text-[11px] leading-[1.65] text-muted-foreground">{c.text}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <div className="border-t border-border bg-muted/20 px-5 py-3">
-          <a
-            href="https://github.com/studyj1999-ai/DAK-360/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-muted-foreground transition hover:text-primary"
-          >
-            <Github className="h-3 w-3" aria-hidden /> Every version preserved on GitHub — releases
-          </a>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">DAK 360</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">Postal knowledge, services &amp; learning — in one app, free, no ads.</p>
+          </div>
         </div>
       </section>
 
