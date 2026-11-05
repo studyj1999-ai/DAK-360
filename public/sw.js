@@ -5,8 +5,8 @@
 
 // Bump this whenever a deploy must invalidate previously cached static
 // assets for returning visitors (the activate handler purges older names).
-const CACHE_NAME = "dakos-static-v12";
-const PRECACHE_URLS = ["/manifest.json", "/icons/india-post-mark.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png"];
+const CACHE_NAME = "dakos-static-v13";
+const PRECACHE_URLS = ["/manifest.json", "/offline.html", "/icons/india-post-mark.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -58,7 +58,9 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Everything else (pages, data): network-first, cache as a fallback only
-  // so a flaky connection doesn't produce a blank screen.
+  // so a flaky connection doesn't produce a blank screen. Navigations that
+  // have never been cached fall back to the branded offline page instead of
+  // the browser's error screen — the installed app itself works offline.
   event.respondWith(
     fetch(request)
       .then((response) => {
@@ -66,6 +68,12 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
         return response;
       })
-      .catch(() => caches.match(request))
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          if (request.mode === "navigate") return caches.match("/offline.html");
+          return Response.error();
+        })
+      )
   );
 });

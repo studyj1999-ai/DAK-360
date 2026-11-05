@@ -43,6 +43,19 @@ export const metadata: Metadata = {
     "IPPB",
   ],
   authors: [{ name: "Shankar Jadhav" }],
+  // Browser tab icon (PNG favicon — supported by every modern browser) and the
+  // iOS home-screen icon: Safari ignores manifest icons and reads
+  // apple-touch-icon instead — without this, iPhone users get a screenshot
+  // tile instead of the DAK 360 post mark.
+  icons: {
+    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "DAK 360",
+  },
 };
 
 export const viewport: Viewport = {

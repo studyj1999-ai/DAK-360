@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Bot, RefreshCw, Send, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
 import { type UserRole } from "@/data/dakOSData";
+import { searchKnowledgeBase } from "@/data/examKnowledgeBank";
 
 interface Props { role: UserRole; onXpEarn: (amount: number, reason?: string) => void; onClose?: () => void; initialQuestion?: string; }
 
@@ -31,7 +31,6 @@ export default function DakAssistant({ role, onXpEarn, onClose, initialQuestion 
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { toast } = useToast();
   void role;
   void onXpEarn;
 
@@ -56,8 +55,34 @@ export default function DakAssistant({ role, onXpEarn, onClose, initialQuestion 
       if (!response.ok || !data.reply) throw new Error(data.error || "No assistant reply");
       setMessages((current) => [...current, { role: "assistant", content: data.reply, ts: Date.now(), actionType: data.actionType || "general", aiProvider: data.aiProvider, knowledgeBankHits: data.knowledgeBankHits, liveWebHits: data.liveWebHits, externalApiHits: data.externalApiHits }]);
     } catch (error) {
+      // Network unreachable — offline or the server is down. The app still
+      // answers: the same knowledge bank the server searches runs right here
+      // on the device, so DAK AI keeps working with no connection at all.
       console.error("DAK AI request failed:", error);
-      toast({ title: "DAK AI is unavailable right now", description: "Please try your question again in a moment.", variant: "destructive" });
+      const { notes, pyqs } = searchKnowledgeBase(text);
+      let reply: string;
+      if (notes.length > 0) {
+        const note = notes[0];
+        reply = `**${note.topic}** — from the on-device knowledge bank\n\n`;
+        reply += note.keyPoints.slice(0, 5).map((point) => `• ${point}`).join("\n");
+        if (note.rules.length > 0) {
+          reply += `\n\n**${note.rules[0].ruleNumber}** (${note.rules[0].manual}): ${note.rules[0].plainExplanation}`;
+        }
+        if (note.memoryTrick) reply += `\n\nMemory hook: ${note.memoryTrick}`;
+        reply += `\n\nYou are offline — this is the knowledge-bank answer. Reconnect for the full DAK AI engine.`;
+      } else if (pyqs.length > 0) {
+        const pyq = pyqs[0];
+        reply = `**Related PYQ — ${pyq.circle} ${pyq.year}, ${pyq.subject}**\n\n${pyq.question}\n\n**Answer: ${pyq.correctOptionLetter}. ${pyq.options[pyq.correctOptionIndex]}**\nWhy: ${pyq.explanation}\n\nYou are offline — this is from the on-device PYQ bank. Reconnect for the full DAK AI engine.`;
+      } else {
+        reply = "You are offline, and the on-device knowledge bank has nothing on this. Ask again once the network is back — DAK AI answers in full the moment you reconnect.";
+      }
+      setMessages((current) => [...current, {
+        role: "assistant",
+        content: reply,
+        ts: Date.now(),
+        aiProvider: "none",
+        knowledgeBankHits: { notes: notes.length, pyqs: pyqs.length },
+      }]);
     } finally { setLoading(false); inputRef.current?.focus(); }
   };
 

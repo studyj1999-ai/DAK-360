@@ -235,7 +235,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.6</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.7</Badge>
       </header>
 
       {/* Tab strip */}
@@ -427,7 +427,18 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.6", date: "5 Nov 2026", current: true,
+    version: "v1.7", date: "5 Nov 2026", current: true,
+    title: "The PWA, finished properly",
+    changes: [
+      { kind: "new", text: "DAK AI answers offline — the knowledge bank the server searches now runs on your device, so questions still get real answers with no connection, badged “Offline knowledge mode”" },
+      { kind: "new", text: "A branded offline page replaces the browser error screen on a cold load with no cache — with one tap to retry once the network returns" },
+      { kind: "fixed", text: "iPhone installs get the real DAK 360 post mark on the home screen — apple-touch-icon and standalone iOS tags were missing" },
+      { kind: "fixed", text: "Manifest completed for installers and store tooling — app id, language, categories and real screenshots in the install sheet" },
+      { kind: "content", text: "Install and Play copy made exact: the app installs from the page with no store and no account, offline included; Play is on the roadmap, not “coming soon”" },
+    ],
+  },
+  {
+    version: "v1.6", date: "5 Nov 2026",
     title: "Install without a store — Play-ready",
     changes: [
       { kind: "new", text: "Settings → About — a Google Play row joins the install card. It carries the store link the day the listing goes live; until then it honestly says Soon instead of opening a dead page" },
@@ -1013,7 +1024,7 @@ function AboutTab({
                   ? "Already installed — you are running the standalone app."
                   : installPrompt
                     ? "One tap — DAK 360 gets its own icon and opens full-screen. No store, no account."
-                    : "No store, no account — browser menu → “Add to Home screen” gives the full app, offline."}
+                    : "From your browser menu — “Install app” on desktop, “Add to Home screen” on phone. No store, no account; works offline."}
               </p>
             </div>
             {installPrompt && !installed && (
@@ -1036,7 +1047,7 @@ function AboutTab({
               <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
                 {PLAY_STORE_URL
                   ? "The official Android release — installs and updates from the Play Store."
-                  : "Coming soon — the Android release is being prepared for the Play Store. The link lands here the day it goes live."}
+                  : "On the roadmap — a Play Store release comes later. Until then the app installs directly from this page; the link lands here the day it goes live."}
               </p>
             </div>
             {PLAY_STORE_URL ? (
