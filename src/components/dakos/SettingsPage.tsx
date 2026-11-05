@@ -33,7 +33,6 @@ import {
   Scale,
   Settings as SettingsIcon,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Sun,
   Target,
@@ -47,6 +46,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { academyLibraryStats } from "@/data/academyLibrary";
 import BackBar from "./BackBar";
+import GetAppCard from "./GetAppCard";
 import { type UserRole } from "@/data/dakOSData";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
 import { orderToNotification, recentOrdersForBell } from "@/lib/officialOrders";
@@ -229,8 +229,13 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.3</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.4</Badge>
       </header>
+
+      {/* The front door — install + web app, before any tab (owner request
+          5 Nov: whoever opens Settings for any reason sees first that DAK 360
+          installs as a real app, and where the web app lives) */}
+      <GetAppCard installPrompt={installPrompt} installed={installed} onInstalled={() => { setInstalled(true); setInstallPrompt(null); }} />
 
       {/* Tab strip */}
       <div className="flex items-center gap-1.5 overflow-x-auto dak-scroll border-b border-border pb-2" role="tablist" aria-label="Settings sections">
@@ -280,7 +285,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
           <DataTab storageBytes={storageBytes} />
         )}
         {activeTab === "about" && (
-          <AboutTab onNavigate={onNavigate} installPrompt={installPrompt} installed={installed} onInstalled={() => { setInstalled(true); setInstallPrompt(null); }} />
+          <AboutTab onNavigate={onNavigate} />
         )}
       </motion.div>
     </div>
@@ -421,7 +426,18 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.3", date: "5 Nov 2026", current: true,
+    version: "v1.4", date: "5 Nov 2026", current: true,
+    title: "Install like a real app — the front door and the offline layer",
+    changes: [
+      { kind: "new", text: "“Get DAK 360” — the install + web-app card is the first thing Settings shows, before any tab" },
+      { kind: "new", text: "The brand mark unified — the rotating date stamp, centre without a date, is now the DAK 360 logo" },
+      { kind: "fixed", text: "Honour ring tightened on the landing emblem and the new logo — smaller, closer to the red rim" },
+      { kind: "new", text: "PWA completed honestly — real PNG icons, a brand offline page, a store-grade manifest with screenshots" },
+      { kind: "new", text: "DAK AI offline fallback — the knowledge bank answers from the device when the network fails" },
+    ],
+  },
+  {
+    version: "v1.3", date: "5 Nov 2026",
     title: "The changelog, managed like a real product",
     changes: [
       { kind: "new", text: "Software update page — up-to-date status and \u201cWhat\u2019s new\u201d, laid out like a phone\u2019s settings" },
@@ -814,28 +830,8 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
 
 // ─── About — the app, install, links, the developer ─────────────────────────
 
-function AboutTab({
-  onNavigate, installPrompt, installed, onInstalled,
-}: {
-  onNavigate?: (s: any) => void;
-  installPrompt: any;
-  installed: boolean;
-  onInstalled: () => void;
-}) {
+function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
   const activeTrack = { title: "MTS / Postman / Mail Guard" };
-  const [installing, setInstalling] = useState(false);
-
-  const install = async () => {
-    if (!installPrompt) return;
-    setInstalling(true);
-    try {
-      await installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
-      if (choice?.outcome === "accepted") onInstalled();
-    } finally {
-      setInstalling(false);
-    }
-  };
 
   return (
     <>
@@ -947,41 +943,19 @@ function AboutTab({
         </div>
       </section>
 
-      {/* install + links */}
+      {/* official links — install now lives on the front-door card above the
+          tabs (owner request 5 Nov: one clear entrance, no duplicate two
+          screens in) */}
       <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
         <div className="border-b border-border bg-muted/30 px-5 py-4">
           <h2 className="text-sm font-bold flex items-center gap-2">
-            <Smartphone className="h-4 w-4 text-primary" /> Install &amp; links
+            <ExternalLink className="h-4 w-4 text-primary" /> Official links
           </h2>
         </div>
         <div className="space-y-2.5 p-5">
-          {/* install */}
-          <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl dak-gradient text-white">
-              <Download className="h-4 w-4" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold">Install as an app</p>
-              <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
-                {installed
-                  ? "Already installed — you are running the standalone app."
-                  : installPrompt
-                    ? "One tap here — DAK 360 gets its own icon and opens full-screen."
-                    : "Use your browser menu → “Add to Home screen” — it opens full-screen, works offline."}
-              </p>
-            </div>
-            {installPrompt && !installed && (
-              <Button size="sm" className="shrink-0 h-8" onClick={install} disabled={installing}>
-                {installing ? "Installing…" : "Install"}
-              </Button>
-            )}
-            {installed && <CheckCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
-          </div>
-
           {/* official links */}
           <div className="grid gap-2 sm:grid-cols-2">
             {[
-              { label: "dak-360.vercel.app", note: "Live app — open or share", href: "https://dak-360.vercel.app" },
               { label: "Official India Post", note: "Department of Posts website", href: "https://www.indiapost.gov.in/" },
               { label: "PLI Customer Portal", note: "Policy service and premium payment", href: "https://pli.indiapost.gov.in/" },
               { label: "CPGRAMS Grievances", note: "Lodge and track complaints", href: "https://pgportal.gov.in/" },

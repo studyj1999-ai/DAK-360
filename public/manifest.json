@@ -1,7 +1,11 @@
 {
+  "id": "/",
   "name": "DAK 360 — Postal Knowledge, Services & Learning",
   "short_name": "DAK 360",
   "description": "Postal Knowledge, Services & Learning — exam prep, knowledge engine, circulars, and PLI/RPLI tools in one app.",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "productivity", "books"],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,22 +14,44 @@
   "theme_color": "#dc2626",
   "icons": [
     {
-      "src": "/icons/india-post-mark.svg",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/india-post-mark.svg",
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/india-post-mark.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "/icons/dak360-stamp.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/dashboard-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "description": "The dashboard — every DAK 360 workspace one tap away"
+    },
+    {
+      "src": "/screenshots/academy-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "description": "Academy — the exam-prep workspace with the knowledge bank"
     }
   ]
 }

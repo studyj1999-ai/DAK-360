@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <path id="stampTopArc" d="M 32,100 A 68,68 0 0,1 168,100" fill="none"/>
+    <path id="stampBottomArc" d="M 26,100 A 74,74 0 0,0 174,100" fill="none"/>
+    <linearGradient id="stampInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E04658"/>
+      <stop offset="50%" stop-color="#C8102E"/>
+      <stop offset="100%" stop-color="#8E1230"/>
+    </linearGradient>
+    <radialGradient id="navyBg" cx="35%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#16337A"/>
+      <stop offset="60%" stop-color="#10295C"/>
+      <stop offset="100%" stop-color="#0A1F44"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="200" height="200" fill="url(#navyBg)"/>
+
+  <circle cx="100" cy="100" r="92" fill="none" stroke="url(#stampInk)" stroke-width="3.5"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="url(#stampInk)" stroke-width="1.2" opacity="0.7"/>
+
+  <text font-size="14" font-weight="800" fill="#F6E8D6" letter-spacing="3.5" font-family="Inter, system-ui, sans-serif">
+    <textPath href="#stampTopArc" startOffset="50%" text-anchor="middle">INDIA POST</textPath>
+  </text>
+  <text x="34" y="106" text-anchor="middle" font-size="13" fill="#F6E8D6" font-weight="700">★</text>
+  <text x="166" y="106" text-anchor="middle" font-size="13" fill="#F6E8D6" font-weight="700">★</text>
+  <text font-size="10" font-weight="700" fill="#F6E8D6" letter-spacing="1.5" font-family="Inter, system-ui, sans-serif">
+    <textPath href="#stampBottomArc" startOffset="50%" text-anchor="middle">भारतीय डाक</textPath>
+  </text>
+
+  <line x1="52" y1="85" x2="148" y2="85" stroke="#F5C542" stroke-width="0.6" opacity="0.7"/>
+  <text x="100" y="113" text-anchor="middle" font-size="22" font-weight="900" fill="#F5C542" letter-spacing="1.5" font-family="Inter, system-ui, sans-serif">DAK 360</text>
+  <line x1="52" y1="127" x2="148" y2="127" stroke="#F5C542" stroke-width="0.6" opacity="0.7"/>
+
+  <text x="100" y="141" text-anchor="middle" font-size="8" font-weight="700" fill="#F5C542" letter-spacing="1.5" font-family="Inter, system-ui, sans-serif">KNOWLEDGE PLATFORM</text>
+  <text x="100" y="151" text-anchor="middle" font-size="7" font-weight="600" fill="#F6E8D6" letter-spacing="1" font-family="Inter, system-ui, sans-serif" opacity="0.85">डाक सेवा · जन सेवा</text>
+</svg>
