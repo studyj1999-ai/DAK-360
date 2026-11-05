@@ -77,7 +77,7 @@ const SCHEMES: Scheme[] = [
     name: "Suraksha", fullName: "Whole Life Assurance", hindi: "सुरक्षा",
     tagline: "Lifelong protection with the highest PLI bonus",
     pitch: "Your family is protected for life — and every year your policy earns ₹76 for every ₹1,000 insured, guaranteed by the Government of India.",
-    accent: "#B91C1C", textClass: "text-red-700 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
+    accent: "#B91C1C", textClass: "text-red-800 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Sum assured + full accrued bonus paid at age 80 or on earlier death.",
@@ -98,7 +98,7 @@ const SCHEMES: Scheme[] = [
     name: "Santosh", fullName: "Endowment Assurance", hindi: "संतोष",
     tagline: "Choose your maturity age, receive a guaranteed lump sum",
     pitch: "Pick the age you want your money back — at 35, 40, 45, 50, 55, 58 or 60 — and every year your cover earns ₹52 per ₹1,000 assured. Most popular PLI plan.",
-    accent: "#D8232A", textClass: "text-red-600 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
+    accent: "#D8232A", textClass: "text-red-800 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Sum assured + full accrued bonus paid at your chosen maturity age.",
@@ -119,7 +119,7 @@ const SCHEMES: Scheme[] = [
     name: "Suvidha", fullName: "Convertible Whole Life Assurance", hindi: "सुविधा",
     tagline: "Whole life cover now — convert to endowment when ready",
     pitch: "Start with the higher whole-life bonus (₹76/₹1,000/yr), then convert to an endowment plan after 5-6 years once you've decided your target maturity age.",
-    accent: "#C41E24", textClass: "text-red-700 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
+    accent: "#C41E24", textClass: "text-red-900 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 19, entryMax: 50, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Whole life before conversion; endowment maturity at chosen age after conversion.",
@@ -139,7 +139,7 @@ const SCHEMES: Scheme[] = [
     name: "Sumangal", fullName: "Anticipated Endowment Assurance", hindi: "सुमंगल",
     tagline: "Money back at life milestones — children, education, marriage",
     pitch: "Receive 20% of your sum assured at each official milestone. The final instalment with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
-    accent: "#DC2626", textClass: "text-red-600 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
+    accent: "#DC2626", textClass: "text-red-700 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 19, entryMax: 45, saMin: 20000, saMax: 5000000,
     bonusRate: 48, terms: [15, 20],
     moneyBack: [
@@ -164,7 +164,7 @@ const SCHEMES: Scheme[] = [
     name: "Yugal Suraksha", fullName: "Joint Life Endowment Assurance", hindi: "युगल सुरक्षा",
     tagline: "One eligible spouse is enough — both lives covered",
     pitch: "One spouse eligible for PLI is enough — both lives are then covered under a single policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
-    accent: "#991B1B", textClass: "text-red-800 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
+    accent: "#991B1B", textClass: "text-red-900 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Full SA + bonus on first maturity age or on death of either life.",
@@ -184,7 +184,7 @@ const SCHEMES: Scheme[] = [
     name: "Children Policy", fullName: "PLI Children Endowment", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — premiums waived if parent dies",
     pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
-    accent: "#E4323E", textClass: "text-red-600 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
+    accent: "#E4323E", textClass: "text-red-800 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000,
     bonusRate: 52,
     maturityNote: "SA + bonus paid at child's maturity age. Parent is policyholder.",
@@ -290,7 +290,7 @@ const SCHEMES: Scheme[] = [
     name: "Gram Priya", fullName: "10-Year Rural Insurance", hindi: "ग्राम प्रिया",
     tagline: "Fastest return in RPLI — money back in just 10 years",
     pitch: "Need returns quickly? Receive 20% at year 4, 20% at year 7, and the final 60% with bonus at year 10. Designed for rural households with a 10-year planning horizon.",
-    accent: "#2E7D32", textClass: "text-green-700 dark:text-green-300", bgClass: "bg-green-50 dark:bg-green-950/40",
+    accent: "#2E7D32", textClass: "text-[#2E7D32] dark:text-green-300", bgClass: "bg-green-50 dark:bg-green-950/40",
     entryMin: 18, entryMax: 45, saMin: 10000, saMax: 1000000,
     bonusRate: 45, terms: [10],
     moneyBack: [{ year: 4, pct: 20 }, { year: 7, pct: 20 }, { year: 10, pct: 60 }],
@@ -312,7 +312,7 @@ const SCHEMES: Scheme[] = [
     name: "Bal Jeevan Bima", fullName: "RPLI Children Policy", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — affordable rural child cover",
     pitch: "RPLI policyholders can protect their children from age 5. If the parent passes away, all future premiums are waived — the child's cover stays active.",
-    accent: "#16A34A", textClass: "text-green-700 dark:text-green-300", bgClass: "bg-green-50 dark:bg-green-950/40",
+    accent: "#16A34A", textClass: "text-green-600 dark:text-green-300", bgClass: "bg-green-50 dark:bg-green-950/40",
     entryMin: 5, entryMax: 20, saMin: 10000, saMax: 300000,
     bonusRate: 48,
     maturityNote: "SA + bonus paid at child's maturity age.",
@@ -587,16 +587,17 @@ function PremiumSourceBadge({ fromReferenceTable, tolerancePercent }: { fromRefe
 // ─── Payout timeline infographic (money-back milestones) ─────────────────────
 
 function PayoutFlow({
-  milestones, sumAssured, accent, entryAge,
+  milestones, sumAssured, accent, entryAge, textClass,
 }: {
   milestones: { year: number; pct: number; isMaturity: boolean }[];
   sumAssured: number;
   accent: string;
   entryAge: number;
+  textClass: string;
 }) {
   return (
     <div className="rounded-2xl border p-4" style={{ borderColor: `${accent}35`, backgroundColor: `${accent}08` }}>
-      <p className="mb-4 text-[11px] font-black uppercase tracking-[0.14em]" style={{ color: accent }}>
+      <p className={`mb-4 text-[11px] font-black uppercase tracking-[0.14em] ${textClass}`}>
         Payout timeline for {formatInr(sumAssured)} sum assured
       </p>
       <div className="relative">
@@ -626,7 +627,7 @@ function PayoutFlow({
                 className="z-10 grid h-5 w-5 place-items-center rounded-full border-[3px] bg-white dark:bg-card"
                 style={{ borderColor: m.isMaturity ? accent : `${accent}aa` }}
               />
-              <p className="mt-2 text-[11px] font-black" style={{ color: accent }}>
+              <p className={`mt-2 text-[11px] font-black ${textClass}`}>
                 {m.isMaturity ? "Maturity" : `Year ${m.year}`}
               </p>
               <p className="text-[9px] text-muted-foreground">age {entryAge + m.year}</p>
@@ -691,7 +692,7 @@ function LifeTimeline({
           return (
             <div key={scheme.id} className="flex items-center gap-2">
               <div className="w-[86px] shrink-0 text-right">
-                <p className="truncate text-[11px] font-black" style={{ color: scheme.accent }}>{scheme.name}</p>
+                <p className={`truncate text-[11px] font-black ${scheme.textClass}`}>{scheme.name}</p>
                 {isChild && <p className="text-[8px] text-muted-foreground">child cover</p>}
               </div>
               <div className="relative h-8 flex-1 rounded-lg bg-muted/50">
@@ -724,7 +725,7 @@ function LifeTimeline({
                   </div>
                 </motion.div>
                 {/* age label */}
-                <span className="absolute -top-0.5 text-[9px] font-black tabular-nums" style={{ left: `${Math.min(x(maturityAge) + 2, 84)}%`, color: scheme.accent }}>
+                <span className={`absolute -top-0.5 text-[9px] font-black tabular-nums ${scheme.textClass}`} style={{ left: `${Math.min(x(maturityAge) + 2, 84)}%` }}>
                   @ {maturityAge}
                 </span>
                 {premiumCease && premiumCease < maturityAge && (
@@ -782,7 +783,7 @@ function LadderCard({
     <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
       <div className="flex items-center justify-between gap-2 px-4 py-2.5" style={{ backgroundColor: `${accent}12` }}>
         <div className="flex items-center gap-2">
-          <span className="text-sm font-black" style={{ color: accent }}>{row.label}</span>
+          <span className={`text-sm font-black ${scheme.textClass}`}>{row.label}</span>
           <span className="text-[10px] text-muted-foreground">{row.termYears} yr cover</span>
         </div>
         <PremiumSourceBadge fromReferenceTable={row.premium.fromReferenceTable} tolerancePercent={row.premium.tolerancePercent} />
@@ -847,6 +848,7 @@ function LadderCard({
               sumAssured={sumAssured}
               accent={accent}
               entryAge={entryAge}
+              textClass={scheme.textClass}
             />
           )}
         </div>
@@ -895,7 +897,7 @@ function AgeOptionRow({
         >
           <ChevronRight className="h-4.5 w-4.5" />
         </motion.span>
-        <span className="text-[13px] font-black" style={{ color: scheme.accent }}>{row.label}</span>
+        <span className={`text-[13px] font-black ${scheme.textClass}`}>{row.label}</span>
         <span className="shrink-0 text-[10px] text-muted-foreground">{row.termYears}-yr cover</span>
         <span className="ml-auto flex shrink-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
           <span className="text-[11px] font-black tabular-nums text-foreground">
@@ -953,7 +955,7 @@ function ClaimValueEstimator({ scheme, entryAge, sa }: { scheme: Scheme; entryAg
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <BarChart3 className="h-4.5 w-4.5" style={{ color: scheme.accent }} />
         <p className="text-[13px] font-black">Claim value estimator</p>
-        <Badge variant="outline" className="ml-auto h-5 px-2 py-0 text-[9px]" style={{ borderColor: `${scheme.accent}55`, color: scheme.accent }}>
+        <Badge variant="outline" className={`ml-auto h-5 px-2 py-0 text-[9px] ${scheme.textClass}`} style={{ borderColor: `${scheme.accent}55` }}>
           DOB · SA · YEARS
         </Badge>
       </div>
@@ -1120,7 +1122,7 @@ function SchemeDetailPanel({
         className="rounded-2xl border-l-4 border-y border-r px-4 py-3.5"
         style={{ borderLeftColor: scheme.accent, borderColor: `${scheme.accent}40`, backgroundColor: `${scheme.accent}0D` }}
       >
-        <p className="text-xs leading-5 font-semibold" style={{ color: scheme.accent }}>
+        <p className={`text-xs leading-5 font-semibold ${scheme.textClass}`}>
           {scheme.pitch}
         </p>
       </div>
@@ -1404,11 +1406,11 @@ function SchemeCard({
         <div className="flex items-center gap-3 py-2.5 pl-4 pr-3">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span className="text-[18px] font-black leading-none tracking-tight" style={{ color: scheme.accent }}>{scheme.hindi}</span>
+              <span className={`text-[18px] font-black leading-none tracking-tight ${scheme.textClass}`}>{scheme.hindi}</span>
               <span className="text-xs font-bold text-foreground/80">{scheme.name}</span>
               <span
-                className="rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider"
-                style={{ backgroundColor: `${scheme.accent}14`, color: scheme.accent }}
+                className={`rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider ${scheme.textClass}`}
+                style={{ backgroundColor: `${scheme.accent}14` }}
               >
                 {typeLabel(scheme)}
               </span>
@@ -1439,7 +1441,7 @@ function SchemeCard({
           </div>
           <div className="shrink-0 rounded-lg border border-border bg-card px-2.5 py-1.5 text-center">
             <p className="text-[7.5px] font-bold uppercase leading-2.5 text-muted-foreground">bonus/₹1k</p>
-            <p className="text-base font-black leading-5" style={{ color: scheme.accent }}>₹{scheme.bonusRate}</p>
+            <p className={`text-base font-black leading-5 ${scheme.textClass}`}>₹{scheme.bonusRate}</p>
             <p className="text-[7.5px] leading-2.5 text-muted-foreground">per year</p>
           </div>
           <motion.span

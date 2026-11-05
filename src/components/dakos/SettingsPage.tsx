@@ -227,7 +227,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.4</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.4.1</Badge>
       </header>
 
       {/* Tab strip */}
@@ -419,7 +419,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.4", date: "5 Nov 2026", current: true,
+    version: "v1.4.1", date: "5 Nov 2026", current: true,
+    title: "PLI policies read as calm as RPLI",
+    changes: [
+      { kind: "fixed", text: "PLI policy cards — scheme names, pitch lines, bonus figures and age labels now sit in the same deep postal-maroon tone RPLI always had, instead of shouting bright red" },
+      { kind: "fixed", text: "Dark mode — the same texts lift to a soft red that stays readable on the graphite canvas" },
+      { kind: "content", text: "RPLI untouched in light mode — its greens keep the exact shades you already know" },
+    ],
+  },
+  {
+    version: "v1.4", date: "5 Nov 2026",
     title: "Every section finds its way back",
     changes: [
       { kind: "new", text: "Back button in the top bar of every section — Academy, Business, Bookings, Calculators and the rest all return to the dashboard in one tap" },
