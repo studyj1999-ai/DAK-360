@@ -18,6 +18,7 @@ import {
   Github,
   GraduationCap,
   Heart,
+  History,
   Home,
   LayoutDashboard,
   MapPin,
@@ -391,6 +392,40 @@ const AI_STYLE_META: { id: AiStyle; label: string; desc: string; icon: typeof Za
   { id: "balanced", label: "Balanced", desc: "Direct answer first, then the key rules and steps — the default", icon: Scale },
   { id: "detailed", label: "Detailed", desc: "Full context — background, rules, worked example and common mistakes", icon: BookOpenText },
   { id: "exam", label: "Exam focus", desc: "Framed like a marked answer — rule, memory hook, PYQ angle, revision note", icon: Target },
+];
+
+/** What shipped, when — mirrored on GitHub as tagged releases (v1.0 · v1.1 · v1.2). */
+const VERSION_HISTORY: { version: string; date: string; title: string; items: string[]; current?: boolean }[] = [
+  {
+    version: "v1.2", date: "5 Nov 2026", current: true,
+    title: "Settings that actually do something",
+    items: [
+      "DAK AI answer style — brief, balanced, detailed or exam focus, saved on the device",
+      "Start screen choice — the welcome tour or straight into the dashboard",
+      "Backup export & restore — one JSON file carries progress to any device",
+      "The developer card rebuilt — display typography and live library numbers",
+    ],
+  },
+  {
+    version: "v1.1", date: "4–5 Nov 2026",
+    title: "Match the official record",
+    items: [
+      "Full-app dark mode — deep graphite canvas, 290+ dark variants, sun/moon toggle",
+      "Speed Post rebuilt on the official 24/48-hour guaranteed delivery tiers",
+      "Academy — franking solution in the payment chapter; PA/SA syllabus trimmed to postal topics",
+      "PLI/RPLI — India-Post-red identity, SovereignTrustBand, three misinformation fixes from official PDFs",
+    ],
+  },
+  {
+    version: "v1.0", date: "30 Oct 2026",
+    title: "First release",
+    items: [
+      "The complete app in one build — Academy, Bookings, Business, every finder and calculator",
+      "DAK AI with the three-layer engine and the knowledge bank",
+      "Four workspace roles and on-device reading progress",
+      "PWA — installable, works offline",
+    ],
+  },
 ];
 
 function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }: { role: UserRole; onChoose: (r: UserRole) => void; aiStyle: AiStyle; onChooseStyle: (s: AiStyle) => void }) {
@@ -982,6 +1017,54 @@ function AboutTab({
               <span className="block text-[10px] text-muted-foreground">Where DAK 360 is built and published</span>
             </span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+          </a>
+        </div>
+      </section>
+
+      {/* version history — what shipped, when; preserved on GitHub as releases */}
+      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/30 px-5 py-4">
+          <h2 className="text-sm font-bold flex items-center gap-2">
+            <History className="h-4 w-4 text-primary" /> Version history
+          </h2>
+          <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+            Every DAK 360 release, newest first — the same record is preserved on GitHub as tagged releases.
+          </p>
+        </div>
+        <ol className="divide-y divide-border">
+          {VERSION_HISTORY.map((v) => (
+            <li key={v.version} className={`px-5 py-4 ${v.current ? "bg-primary/[0.04]" : ""}`}>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className={`rounded-full border px-2 py-0.5 text-[10px] font-black tabular-nums ${v.current ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-muted/30 text-muted-foreground"}`}>
+                  {v.version}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{v.date}</span>
+                {v.current && (
+                  <span className="ml-auto rounded-full border border-primary/60 bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-primary">
+                    This build
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 text-xs font-bold">{v.title}</p>
+              <ul className="mt-1.5 space-y-1">
+                {v.items.map((it) => (
+                  <li key={it} className="flex gap-2 text-[11px] leading-[1.6] text-muted-foreground">
+                    <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-primary/70" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <div className="border-t border-border bg-muted/20 px-5 py-3">
+          <a
+            href="https://github.com/studyj1999-ai/DAK-360/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-muted-foreground transition hover:text-primary"
+          >
+            <Github className="h-3 w-3" aria-hidden /> Every version preserved on GitHub — releases
           </a>
         </div>
       </section>
