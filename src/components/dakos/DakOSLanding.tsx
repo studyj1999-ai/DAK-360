@@ -142,19 +142,22 @@ function DateStamp() {
 
   return (
     <div className="relative h-[265px] w-[265px] sm:h-[300px] sm:w-[300px] flex items-center justify-center scale-[0.85] sm:scale-100">
-      {/* Rotating dashed honour ring — the classic rotating date stamp */}
+      {/* Rotating dashed honour ring — hugging the stamp's red circle tight
+          (owner request 5 Nov, second pass: smaller still, closer to the red
+          rim — ring Ø202 against the stamp's Ø189, a ~3px air gap, the way a
+          real rim wears its reeding), the classic rotating date stamp */}
       <motion.div
         className="absolute rounded-full border-2 border-dashed"
-        style={{ width: 265, height: 265, borderColor: "rgba(245, 197, 66, 0.45)" }}
+        style={{ width: 202, height: 202, borderColor: "rgba(245, 197, 66, 0.45)" }}
         animate={{ rotate: 360 }}
         transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
       />
-      {/* Soft static navy halo — quiet, no pulse */}
+      {/* Soft static navy halo — quiet, no pulse, kept inside the ring */}
       <div
         className="absolute rounded-full"
         style={{
-          width: 235,
-          height: 235,
+          width: 196,
+          height: 196,
           background: "radial-gradient(circle, rgba(16,41,92,0.08) 0%, transparent 70%)",
           filter: "blur(8px)",
         }}

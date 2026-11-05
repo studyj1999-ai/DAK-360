@@ -7,6 +7,7 @@ import { ArrowLeft, Bot, RefreshCw, Send, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { type UserRole } from "@/data/dakOSData";
+import { searchKnowledgeBase } from "@/data/examKnowledgeBank";
 
 interface Props { role: UserRole; onXpEarn: (amount: number, reason?: string) => void; onClose?: () => void; initialQuestion?: string; }
 
@@ -56,8 +57,32 @@ export default function DakAssistant({ role, onXpEarn, onClose, initialQuestion 
       if (!response.ok || !data.reply) throw new Error(data.error || "No assistant reply");
       setMessages((current) => [...current, { role: "assistant", content: data.reply, ts: Date.now(), actionType: data.actionType || "general", aiProvider: data.aiProvider, knowledgeBankHits: data.knowledgeBankHits, liveWebHits: data.liveWebHits, externalApiHits: data.externalApiHits }]);
     } catch (error) {
+      // Network failed — offline or flaky. Fall back to the exam knowledge
+      // bank bundled inside the app: the same notes and PYQs the server
+      // layers into its answers, answered locally and honestly labelled.
       console.error("DAK AI request failed:", error);
-      toast({ title: "DAK AI is unavailable right now", description: "Please try your question again in a moment.", variant: "destructive" });
+      const local = searchKnowledgeBase(text);
+      if (local.notes.length > 0 || local.pyqs.length > 0) {
+        const lines: string[] = [];
+        if (local.notes.length > 0) {
+          const note = local.notes[0];
+          lines.push(`**${note.topic}** — from the DAK 360 study notes (${note.paper})`);
+          note.keyPoints.slice(0, 5).forEach((point) => lines.push(`• ${point}`));
+          note.rules.slice(0, 2).forEach((r) => lines.push(`**Rule ${r.ruleNumber}** (${r.manual}): ${r.ruleText}`));
+          if (note.memoryTrick) lines.push(`Memory hook: ${note.memoryTrick}`);
+        }
+        if (local.pyqs.length > 0) {
+          const pyq = local.pyqs[0];
+          lines.push("");
+          lines.push(`**PYQ — ${pyq.circle} ${pyq.year}, Q${pyq.questionNumber}:** ${pyq.question}`);
+          lines.push(`Answer: ${pyq.options[pyq.correctOptionIndex]} — ${pyq.explanation}`);
+        }
+        lines.push("");
+        lines.push("(Offline knowledge mode — answered on-device from the knowledge bank; the live engines are unreachable.)");
+        setMessages((current) => [...current, { role: "assistant", content: lines.join("\n"), ts: Date.now(), actionType: local.notes.length > 0 ? "learning" : "exam", aiProvider: "none", knowledgeBankHits: { notes: local.notes.length, pyqs: local.pyqs.length } }]);
+      } else {
+        toast({ title: "DAK AI is unreachable", description: "You appear to be offline, and this question is not in the on-device knowledge bank.", variant: "destructive" });
+      }
     } finally { setLoading(false); inputRef.current?.focus(); }
   };
 

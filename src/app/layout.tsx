@@ -27,6 +27,15 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "DAK 360 — Postal Knowledge, Services & Learning",
   manifest: "/manifest.json",
+  icons: {
+    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "DAK 360",
+  },
   description:
     "Postal Knowledge, Services & Learning. Unified platform for postal aspirants, employees, trainers, administrators, and knowledge managers. AI-powered knowledge engine, exam intelligence, learning suite, circular intelligence, analytics, calculators, and knowledge graph.",
   keywords: [
