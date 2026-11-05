@@ -69,8 +69,8 @@ const BUSINESS_FEATURES: Array<{
     label: "PLI / RPLI Insurance",
     desc: "DOB check, premiums & claims",
     icon: ShieldCheck,
-    gradient: "from-rose-500 to-orange-500",
-    tint: "border-rose-200/70 dark:border-rose-400/20",
+    gradient: "from-red-600 to-red-800",
+    tint: "border-red-200/70 dark:border-red-400/20",
   },
   {
     id: "savings",

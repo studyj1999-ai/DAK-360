@@ -55,7 +55,7 @@ const CALCULATORS: CalcMeta[] = [
   { code: "SSY", name: "SSY Calculator", icon: "👧", description: "Sukanya Samriddhi Yojana", color: "from-amber-500 to-orange-500" },
   { code: "MSSC", name: "MSSC Calculator", icon: "👩", description: "Mahila Samman Savings Certificate", color: "from-fuchsia-500 to-purple-600" },
   { code: "SB", name: "SB Calculator", icon: "🏦", description: "Savings Bank interest", color: "from-yellow-500 to-red-500" },
-  { code: "PLI", name: "PLI Calculator", icon: "🛡️", description: "Eligibility & official quote", color: "from-red-500 to-amber-500" },
+  { code: "PLI", name: "PLI Calculator", icon: "🛡️", description: "Eligibility & official quote", color: "from-red-600 to-red-800" },
   { code: "RPLI", name: "RPLI Calculator", icon: "🛡️", description: "Rural eligibility & official quote", color: "from-rose-500 to-orange-500" },
 ];
 

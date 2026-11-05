@@ -77,7 +77,7 @@ const SCHEMES: Scheme[] = [
     name: "Suraksha", fullName: "Whole Life Assurance", hindi: "सुरक्षा",
     tagline: "Lifelong protection with the highest PLI bonus",
     pitch: "Your family is protected for life — and every year your policy earns ₹76 for every ₹1,000 insured, guaranteed by the Government of India.",
-    accent: "#C2410C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
+    accent: "#B91C1C", textClass: "text-red-700 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Sum assured + full accrued bonus paid at age 80 or on earlier death.",
@@ -98,7 +98,7 @@ const SCHEMES: Scheme[] = [
     name: "Santosh", fullName: "Endowment Assurance", hindi: "संतोष",
     tagline: "Choose your maturity age, receive a guaranteed lump sum",
     pitch: "Pick the age you want your money back — at 35, 40, 45, 50, 55, 58 or 60 — and every year your cover earns ₹52 per ₹1,000 assured. Most popular PLI plan.",
-    accent: "#EA580C", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
+    accent: "#D8232A", textClass: "text-red-600 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Sum assured + full accrued bonus paid at your chosen maturity age.",
@@ -111,7 +111,7 @@ const SCHEMES: Scheme[] = [
       "Loan up to 90% of surrender value after 3 completed years",
       "Premium commitments clearly predictable from day one",
       "Tax benefit on premium (Sec 80C) · tax-free maturity (Sec 10(10D))",
-      "Widely accepted as collateral at most nationalised banks",
+      "Widely accepted as collateral — the policy can be assigned to a bank or financial institution for a loan (official facility)",
     ],
   },
   {
@@ -119,7 +119,7 @@ const SCHEMES: Scheme[] = [
     name: "Suvidha", fullName: "Convertible Whole Life Assurance", hindi: "सुविधा",
     tagline: "Whole life cover now — convert to endowment when ready",
     pitch: "Start with the higher whole-life bonus (₹76/₹1,000/yr), then convert to an endowment plan after 5-6 years once you've decided your target maturity age.",
-    accent: "#B45309", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/25",
+    accent: "#C41E24", textClass: "text-red-700 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 19, entryMax: 50, saMin: 20000, saMax: 5000000,
     bonusRate: 76,
     maturityNote: "Whole life before conversion; endowment maturity at chosen age after conversion.",
@@ -138,21 +138,22 @@ const SCHEMES: Scheme[] = [
     id: "pli-aea", family: "PLI", policyClass: "AEA",
     name: "Sumangal", fullName: "Anticipated Endowment Assurance", hindi: "सुमंगल",
     tagline: "Money back at life milestones — children, education, marriage",
-    pitch: "Receive 20% of your sum assured every 5 years. The final instalment with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
-    accent: "#D97706", textClass: "text-amber-700 dark:text-amber-300", bgClass: "bg-amber-50 dark:bg-amber-950/25",
-    entryMin: 19, entryMax: 40, saMin: 20000, saMax: 5000000,
+    pitch: "Receive 20% of your sum assured at each official milestone. The final instalment with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
+    accent: "#DC2626", textClass: "text-red-600 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
+    entryMin: 19, entryMax: 45, saMin: 20000, saMax: 5000000,
     bonusRate: 48, terms: [15, 20],
     moneyBack: [
       { year: 6, pct: 20 }, { year: 9, pct: 20 }, { year: 12, pct: 20 }, { year: 15, pct: 40 },
     ],
-    maturityNote: "Money back every 5 years (20% each) + final instalment with full bonus at end of term.",
+    maturityNote: "20% at each official milestone + the final instalment with full bonus at end of term.",
     loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
     hasPremiumTable: false,
     features: [
-      "20% of sum assured paid every 5 years during the policy term",
+      "20% of sum assured paid at each official milestone during the term",
       "Final payout: remaining SA share + full accrued bonus",
       "Terms: 15 years or 20 years (choose at inception)",
-      "Maximum entry age 40 years",
+      "Ages 41–45: 15-year term only — the 20-year term closes at entry 40 (official rule)",
+      "On death: full SA + bonus — survival benefits already paid are not deducted (official)",
       "Bonus: ₹48 per ₹1,000 SA per year",
       "No medical exam for SA up to ₹25 lakh",
       "Best suited for planning children's education and wedding milestones",
@@ -161,16 +162,16 @@ const SCHEMES: Scheme[] = [
   {
     id: "pli-ys", family: "PLI", policyClass: "YS",
     name: "Yugal Suraksha", fullName: "Joint Life Endowment Assurance", hindi: "युगल सुरक्षा",
-    tagline: "One policy protecting both lives in a government-employee family",
-    pitch: "Both spouses covered under one policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
-    accent: "#9A3412", textClass: "text-orange-800 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
+    tagline: "One eligible spouse is enough — both lives covered",
+    pitch: "One spouse eligible for PLI is enough — both lives are then covered under a single policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
+    accent: "#991B1B", textClass: "text-red-800 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000,
     bonusRate: 52, maturityAges: [35, 40, 45, 50, 55, 58, 60],
     maturityNote: "Full SA + bonus on first maturity age or on death of either life.",
     loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
     hasPremiumTable: false,
     features: [
-      "Both spouses must be central government employees or eligible categories",
+      "One spouse must be eligible for PLI — both lives are then covered (official rule)",
       "Bonus: ₹52 per ₹1,000 SA per year (same as Santosh/EA)",
       "Death benefit: full SA + bonus paid immediately to survivor",
       "Survivor's cover continues until maturity",
@@ -183,7 +184,7 @@ const SCHEMES: Scheme[] = [
     name: "Children Policy", fullName: "PLI Children Endowment", hindi: "बाल जीवन बीमा",
     tagline: "Secure your child's future — premiums waived if parent dies",
     pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
-    accent: "#E67E22", textClass: "text-orange-700 dark:text-orange-300", bgClass: "bg-orange-50 dark:bg-orange-950/25",
+    accent: "#E4323E", textClass: "text-red-600 dark:text-red-300", bgClass: "bg-red-50 dark:bg-red-950/25",
     entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000,
     bonusRate: 52,
     maturityNote: "SA + bonus paid at child's maturity age. Parent is policyholder.",
@@ -192,6 +193,7 @@ const SCHEMES: Scheme[] = [
     features: [
       "Cover for up to 2 children of a PLI policyholder",
       "Child entry age: 5 to 20 years — the child's age decides eligibility",
+      "Parent (policyholder) must be 45 or younger — official rule",
       "Maximum sum assured per child: ₹3 lakh",
       "No medical examination required for the child",
       "On parent's death: future premiums waived, child's cover continues",
@@ -262,22 +264,23 @@ const SCHEMES: Scheme[] = [
   {
     id: "rpli-aea", family: "RPLI", policyClass: "AEA",
     name: "Gram Sumangal", fullName: "RPLI Anticipated Endowment", hindi: "ग्राम सुमंगल",
-    tagline: "Regular payouts every 5 years — tailored for rural milestones",
-    pitch: "Rural families can now plan education, weddings and home improvements with 20% cash back every 5 years, plus a final payout with full bonus at end of term.",
+    tagline: "Regular payouts at every official milestone — tailored for rural milestones",
+    pitch: "Rural families can now plan education, weddings and home improvements with 20% cash back at each official milestone, plus a final payout with full bonus at end of term.",
     accent: "#4D7C0F", textClass: "text-lime-700 dark:text-lime-300", bgClass: "bg-lime-50 dark:bg-lime-950/40",
     entryMin: 19, entryMax: 45, saMin: 10000, saMax: 1000000,
     bonusRate: 45, terms: [15, 20],
     moneyBack: [
       { year: 6, pct: 20 }, { year: 9, pct: 20 }, { year: 12, pct: 20 }, { year: 15, pct: 40 },
     ],
-    maturityNote: "20% SA every 5 years + final instalment with full bonus.",
+    maturityNote: "20% SA at each official milestone + final instalment with full bonus.",
     loanAfterYrs: 3, surrenderAfterYrs: 3, loanPct: 90,
     hasPremiumTable: false,
     features: [
-      "Money back every 5 years (20% of SA each time)",
+      "20% of SA paid at each official milestone during the term",
       "Final payout: remaining SA share + full accrued bonus",
       "Terms: 15 years or 20 years",
-      "Entry up to age 45 years",
+      "Ages 41–45: 15-year term only — the 20-year term closes at entry 40 (official rule)",
+      "On death: full SA + bonus — survival benefits already paid are not deducted (official)",
       "Bonus: ₹45 per ₹1,000 SA per year",
       "SA range: ₹10,000 to ₹10 lakh",
     ],
@@ -301,6 +304,7 @@ const SCHEMES: Scheme[] = [
       "Bonus: ₹45 per ₹1,000 SA per year",
       "SA range: ₹10,000 to ₹10 lakh",
       "No medical exam for SA up to ₹5 lakh",
+      "No interest on premium arrears for up to 1 year in natural calamities — flood, drought, earthquake, cyclone (official)",
     ],
   },
   {
@@ -317,6 +321,7 @@ const SCHEMES: Scheme[] = [
     features: [
       "Up to 2 children of an RPLI policyholder can be covered",
       "Child entry age: 5 to 20 years — the child's age decides eligibility",
+      "Parent (policyholder) must be 45 or younger — official rule",
       "Maximum sum assured: ₹3 lakh per child",
       "No medical exam required for the child",
       "On parent's death: premiums waived; cover continues to maturity",
@@ -336,7 +341,7 @@ const FAMILY_META: Record<InsuranceFamily, {
   bonusRange: string;
 }> = {
   PLI: {
-    originNote: "Started on 1 February 1884 — the oldest life insurer in India, protecting government families for more than 140 years.",
+    originNote: "Introduced on 1 February 1884 with the approval of the Secretary of State — India's oldest life insurer, 142 years young.",
     policiesValue: "50 lakh+",
     policiesLabel: "policies in force",
     policiesAsOn: "India Post figure as on 31.03.2021",
@@ -344,7 +349,7 @@ const FAMILY_META: Record<InsuranceFamily, {
     bonusRange: "₹48 – ₹76",
   },
   RPLI: {
-    originNote: "Introduced on 24 March 1995 after the Malhotra Committee (1993) found that only 22% of rural India had any life cover.",
+    originNote: "Introduced on 24 March 1995 on the Malhotra Committee's advice — it had found that only 22% of India's insurable population carried any life cover (1993).",
     policiesValue: "1.46 cr+",
     policiesLabel: "policies issued",
     policiesAsOn: "India Post figure as on 31.03.2017",
@@ -412,7 +417,7 @@ const PLI_RPLI_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "What happens if I miss a premium?",
-    a: "The policy lapses, but it can be revived within 5 years by paying the pending premiums at your post office. Do not let it lapse — revived policies regain full benefits.",
+    a: "A policy lapses after 6 unpaid premiums if it was in force for less than 3 years, and after 12 unpaid premiums if it was in force for more than 3 years. A lapsed policy can be revived within 5 years by paying the pending premiums at your post office.",
   },
   {
     q: "How fast is a claim paid?",
@@ -497,7 +502,7 @@ function verdictFor(scheme: Scheme, verdicts: EligibilityVerdict[]): Eligibility
 
 /** The family accent used by section bands and the switcher. */
 function familyAccent(family: InsuranceFamily): string {
-  return family === "PLI" ? "#C2410C" : "#15803D";
+  return family === "PLI" ? "#D8232A" : "#15803D";
 }
 
 // ─── DOB entry — the shared DobInput field ──────────────────────────────────
@@ -636,7 +641,7 @@ function PayoutFlow({
         </div>
       </div>
       <p className="mt-4 text-[10px] text-muted-foreground">
-        Survival benefits paid every 5 years; the final instalment carries the full accrued bonus. Official AEA / Gram Priya structures.
+        Survival benefits are paid at the official milestones for each plan; the final instalment carries the full accrued bonus. Official AEA / Gram Priya structures.
       </p>
     </div>
   );
@@ -1542,7 +1547,7 @@ function CompareMatrix({
                 label: r.label.split(" — ")[0],
                 value: Math.round(r.startingMonthlyPremium ?? 0),
                 note: `${r.startingPremiumIsReference ? "reference table" : "indicative estimate"} · bonus ₹${r.bonusRate}/₹1k`,
-                color: SCHEMES.find((s) => schemeKey(s) === r.key)?.accent ?? "#ea580c",
+                color: SCHEMES.find((s) => schemeKey(s) === r.key)?.accent ?? "#d8232a",
               }))}
             unit=" /mo"
             barHeight="h-2.5"
@@ -1570,7 +1575,7 @@ function CompareMatrix({
               label: r.label.split(" — ")[0],
               value: r.bonusRate,
               note: `${r.label} · entry ${r.entryWindow}`,
-              color: SCHEMES.find((s) => schemeKey(s) === r.key)?.accent ?? "#ea580c",
+              color: SCHEMES.find((s) => schemeKey(s) === r.key)?.accent ?? "#d8232a",
             }))}
             unit=" /₹1k"
             barHeight="h-2.5"
@@ -2046,6 +2051,117 @@ function FaqBand({ family }: { family: InsuranceFamily }) {
   );
 }
 
+// ─── Sovereign trust band — the official-record strip under the hero ────────
+// Every line below is verbatim-close to an official document (PLI / RPLI
+// customer-portal introduction PDFs or the Malhotra Committee report) — the
+// premium trust story told with zero invented facts.
+
+const TRUST_ICONS = { Landmark, Users, TrendingUp, BarChart3, ShieldCheck } as const;
+type TrustIcon = keyof typeof TRUST_ICONS;
+
+const SOVEREIGN_TRUST: Record<InsuranceFamily, {
+  kicker: string;
+  title: string;
+  chips: Array<{ icon: TrustIcon; label: string; value: string; note: string }>;
+  quote: string;
+  quoteSource: string;
+}> = {
+  PLI: {
+    kicker: "The sovereign edge",
+    title: "Why PLI stands in a class of its own — on official record",
+    chips: [
+      {
+        icon: "Landmark",
+        label: "Exempted insurer",
+        value: "Sec 118(c), Insurance Act 1938 · Sec 44(d), LIC Act 1956",
+        note: "PLI is an exempted insurer under both Acts — the official customer-portal document.",
+      },
+      {
+        icon: "Users",
+        label: "1894 — a first for India",
+        value: "Covered female employees when no other insurer would",
+        note: "In 1894 PLI extended cover to female employees of the P&T Department — at a time when no other insurance company covered female lives.",
+      },
+      {
+        icon: "TrendingUp",
+        label: "Cover ceiling",
+        value: "₹4,000 in 1884 → ₹50 lakh today",
+        note: "The sum-assured ceiling has grown with the nation — official introduction document.",
+      },
+    ],
+    quote: "PLI is the only insurer in the Indian Life Insurance market today which gives the higher return (bonus) with the low premium charged for any product in the market.",
+    quoteSource: "Directorate of Postal Life Insurance — official customer-portal document",
+  },
+  RPLI: {
+    kicker: "The rural mandate",
+    title: "Why RPLI exists — the official record",
+    chips: [
+      {
+        icon: "BarChart3",
+        label: "The 1993 finding",
+        value: "Only 22% of insurable India had life cover",
+        note: "The Malhotra Committee found only 22% of the insurable population had been insured — RPLI was the Government's answer.",
+      },
+      {
+        icon: "Users",
+        label: "Prime objective",
+        value: "Rural public — weaker sections & women first",
+        note: "To provide insurance cover to the rural public in general and to benefit weaker sections and women workers of rural areas in particular.",
+      },
+      {
+        icon: "Landmark",
+        label: "Delivered through",
+        value: "The vast rural post-office network",
+        note: "Extended to rural areas from 24.03.1995 mainly because of the vast network of Post Offices and low cost of operations.",
+      },
+    ],
+    quote: "Rural Branch Postmasters who enjoy a position of trust in the community have the capacity to canvass life insurance business within their respective areas.",
+    quoteSource: "Malhotra Committee — Official Committee for Reforms in the Insurance Sector, 1993",
+  },
+};
+
+function SovereignTrustBand({ family }: { family: InsuranceFamily }) {
+  const accent = familyAccent(family);
+  const data = SOVEREIGN_TRUST[family];
+  return (
+    <div className="mt-3 overflow-hidden rounded-2xl border bg-card shadow-sm" style={{ borderColor: `${accent}35` }}>
+      <div className="px-4 pb-1 pt-3.5" style={{ background: `${accent}0A` }}>
+        <div className="flex items-center gap-2.5">
+          <span
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg"
+            style={{ backgroundColor: `${accent}14`, border: `1px solid ${accent}33` }}
+          >
+            <ShieldCheck className="h-4 w-4" style={{ color: accent }} />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[8.5px] font-black uppercase tracking-[0.16em]" style={{ color: accent }}>{data.kicker}</p>
+            <h3 className="text-[13px] font-black leading-tight">{data.title}</h3>
+          </div>
+        </div>
+      </div>
+      <div className="grid gap-2.5 px-4 py-3.5 sm:grid-cols-3">
+        {data.chips.map((c) => {
+          const Icon = TRUST_ICONS[c.icon];
+          return (
+            <div key={c.label} className="rounded-xl border border-border/70 bg-background/40 p-3">
+              <div className="flex items-center gap-2">
+                <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} />
+                <p className="text-[10px] font-black uppercase tracking-[0.1em] text-muted-foreground">{c.label}</p>
+              </div>
+              <p className="mt-1.5 text-[12px] font-black leading-4" style={{ color: accent }}>{c.value}</p>
+              <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{c.note}</p>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mx-4 mb-3.5 rounded-xl border-l-[3px] bg-muted/40 px-3.5 py-2.5" style={{ borderColor: accent }}>
+        <p className="text-[11px] font-semibold leading-4 italic text-foreground/90">“{data.quote}”</p>
+        <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.1em] text-muted-foreground">— {data.quoteSource}</p>
+      </div>
+    </div>
+  );
+}
+
 // ─── Main component ──────────────────────────────────────────────────────────
 
 type MatrixView = "cards" | "compare" | "timeline";
@@ -2128,13 +2244,13 @@ export default function PostalInsuranceIntelligence() {
               className={`relative overflow-hidden rounded-2xl border px-3.5 py-3 text-left transition-all ${
                 activeFamily
                   ? f === "PLI"
-                    ? "border-orange-800 text-white shadow-lg shadow-orange-900/25"
+                    ? "border-red-800 text-white shadow-lg shadow-red-900/25"
                     : "border-emerald-800 text-white shadow-lg shadow-emerald-900/25"
                   : f === "PLI"
-                    ? "border-border bg-card text-muted-foreground hover:border-orange-300 dark:hover:border-orange-800"
+                    ? "border-border bg-card text-muted-foreground hover:border-red-300 dark:hover:border-red-800"
                     : "border-border bg-card text-muted-foreground hover:border-emerald-300 dark:hover:border-emerald-800"
               }`}
-              style={activeFamily ? { background: f === "PLI" ? "linear-gradient(135deg, #C2410C 0%, #7C2D12 100%)" : "linear-gradient(135deg, #166534 0%, #065F46 100%)" } : {}}
+              style={activeFamily ? { background: f === "PLI" ? "linear-gradient(135deg, #D8232A 0%, #7A1A1E 100%)" : "linear-gradient(135deg, #166534 0%, #065F46 100%)" } : {}}
             >
               {activeFamily && (
                 <div
@@ -2171,7 +2287,7 @@ export default function PostalInsuranceIntelligence() {
         className="relative mt-3 overflow-hidden rounded-3xl"
         style={{
           background: family === "PLI"
-            ? "linear-gradient(135deg, #C2410C 0%, #7C2D12 60%, #431407 100%)"
+            ? "linear-gradient(135deg, #D8232A 0%, #C41E24 60%, #7A1A1E 100%)"
             : "linear-gradient(135deg, #14532D 0%, #065F46 60%, #022C22 100%)",
         }}
       >
@@ -2227,6 +2343,9 @@ export default function PostalInsuranceIntelligence() {
 
         </div>
       </div>
+
+      {/* ── SOVEREIGN TRUST BAND — the official-record strip under the hero ─ */}
+      <SovereignTrustBand family={family} />
 
       {/* ── DOB CHECK CARD — a separate card to check, built from small cards ── */}
       <div className="mt-3 rounded-3xl border bg-card px-4 py-4 shadow-sm sm:px-5">

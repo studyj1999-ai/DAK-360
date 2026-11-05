@@ -32,7 +32,7 @@ interface Props {
  * Business keeps what it owns: PLI/RPLI insurance, the savings schemes
  * with their claims, the customer advisor and the IPPB health shelf. */
 const FEATURES: Array<{ id: Feature; label: string; desc: string; icon: any; gradient: string }> = [
-  { id: "insurance", label: "PLI / RPLI Insurance", desc: "DOB check, premiums, maturity & claims", icon: ShieldCheck, gradient: "from-rose-500 to-orange-500" },
+  { id: "insurance", label: "PLI / RPLI Insurance", desc: "DOB check, premiums, maturity & claims", icon: ShieldCheck, gradient: "from-red-600 to-red-800" },
   { id: "savings", label: "Savings & Claims", desc: "All schemes + IPPB & PMC, current rates, claim procedures", icon: TrendingUp, gradient: "from-teal-500 to-cyan-500" },
   { id: "advisory", label: "Customer Advisor", desc: "DOB + amount → suitable schemes", icon: Sparkles, gradient: "from-emerald-500 to-teal-500" },
   { id: "ippb", label: "IPPB Guide", desc: "Complete module — accounts, services & health cover", icon: HeartPulse, gradient: "from-rose-500 to-emerald-500" },

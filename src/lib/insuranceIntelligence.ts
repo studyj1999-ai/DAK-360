@@ -403,7 +403,7 @@ export const POSTAL_POLICY_LIMITS: Record<string, PolicyLimits> = {
   "PLI-WLA":    { entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000, premiumCeasingAge: 60 },
   "PLI-EA":     { entryMin: 19, entryMax: 55, saMin: 20000, saMax: 5000000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
   "PLI-CWLA":   { entryMin: 19, entryMax: 50, saMin: 20000, saMax: 5000000, premiumCeasingAge: 60 },
-  "PLI-AEA":    { entryMin: 19, entryMax: 40, saMin: 20000, saMax: 5000000, terms: [15, 20] },
+  "PLI-AEA":    { entryMin: 19, entryMax: 45, saMin: 20000, saMax: 5000000, terms: [15, 20] }, // official: 40 for the 20-yr term, 45 for the 15-yr term — the ladder's entryAge+term≤60 cap reproduces this
   "PLI-YS":     { entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
   "PLI-CHILD":  { entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000, terms: [10, 15, 20], childAgeBased: true },
   "RPLI-WLA":   { entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000, premiumCeasingAge: 60 },
@@ -789,10 +789,14 @@ export interface MoneyBackMilestone {
   isMaturity: boolean;
 }
 
-/** AEA 15-year: 20% at 6/9/12 + 40% at maturity. AEA 20-year: 20% at 6/9/12/15 + 20% at maturity. */
+/**
+ * Official survival-benefit schedules (PLI & RPLI customer-portal documents):
+ * AEA 15-year: 20% at 6/9/12 + 40% with bonus at maturity.
+ * AEA 20-year: 20% at 8/12/16 + 40% with bonus at maturity.
+ */
 export function aeaMoneyBackSchedule(termYears: number): MoneyBackMilestone[] {
   if (termYears === 20) {
-    return [6, 9, 12, 15].map((year) => ({ year, pct: 20, isMaturity: false })).concat({ year: 20, pct: 20, isMaturity: true });
+    return [8, 12, 16].map((year) => ({ year, pct: 20, isMaturity: false })).concat({ year: 20, pct: 40, isMaturity: true });
   }
   return [6, 9, 12].map((year) => ({ year, pct: 20, isMaturity: false })).concat({ year: 15, pct: 40, isMaturity: true });
 }
