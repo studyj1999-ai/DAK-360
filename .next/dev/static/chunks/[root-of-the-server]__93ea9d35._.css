@@ -6474,6 +6474,10 @@
     white-space: pre-wrap;
   }
 
+  .text-\[\#2E7D32\] {
+    color: #2e7d32;
+  }
+
   .text-\[\#F5C542\] {
     color: #f5c542;
   }
@@ -6826,6 +6830,10 @@
 
   .text-red-800 {
     color: var(--color-red-800);
+  }
+
+  .text-red-900 {
+    color: var(--color-red-900);
   }
 
   .text-red-950 {

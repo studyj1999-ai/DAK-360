@@ -73,7 +73,7 @@ const SCHEMES = [
         tagline: "Lifelong protection with the highest PLI bonus",
         pitch: "Your family is protected for life — and every year your policy earns ₹76 for every ₹1,000 insured, guaranteed by the Government of India.",
         accent: "#B91C1C",
-        textClass: "text-red-700 dark:text-red-300",
+        textClass: "text-red-800 dark:text-red-300",
         bgClass: "bg-red-50 dark:bg-red-950/25",
         entryMin: 19,
         entryMax: 55,
@@ -105,7 +105,7 @@ const SCHEMES = [
         tagline: "Choose your maturity age, receive a guaranteed lump sum",
         pitch: "Pick the age you want your money back — at 35, 40, 45, 50, 55, 58 or 60 — and every year your cover earns ₹52 per ₹1,000 assured. Most popular PLI plan.",
         accent: "#D8232A",
-        textClass: "text-red-600 dark:text-red-300",
+        textClass: "text-red-800 dark:text-red-300",
         bgClass: "bg-red-50 dark:bg-red-950/25",
         entryMin: 19,
         entryMax: 55,
@@ -146,7 +146,7 @@ const SCHEMES = [
         tagline: "Whole life cover now — convert to endowment when ready",
         pitch: "Start with the higher whole-life bonus (₹76/₹1,000/yr), then convert to an endowment plan after 5-6 years once you've decided your target maturity age.",
         accent: "#C41E24",
-        textClass: "text-red-700 dark:text-red-300",
+        textClass: "text-red-900 dark:text-red-300",
         bgClass: "bg-red-50 dark:bg-red-950/25",
         entryMin: 19,
         entryMax: 50,
@@ -177,7 +177,7 @@ const SCHEMES = [
         tagline: "Money back at life milestones — children, education, marriage",
         pitch: "Receive 20% of your sum assured at each official milestone. The final instalment with the full accrued bonus arrives at maturity — ready exactly when your biggest life events need it.",
         accent: "#DC2626",
-        textClass: "text-red-600 dark:text-red-300",
+        textClass: "text-red-700 dark:text-red-300",
         bgClass: "bg-red-50 dark:bg-red-950/25",
         entryMin: 19,
         entryMax: 45,
@@ -232,7 +232,7 @@ const SCHEMES = [
         tagline: "One eligible spouse is enough — both lives covered",
         pitch: "One spouse eligible for PLI is enough — both lives are then covered under a single policy. If either life is lost, the survivor receives the full sum assured and bonus immediately — and continues their own cover.",
         accent: "#991B1B",
-        textClass: "text-red-800 dark:text-red-300",
+        textClass: "text-red-900 dark:text-red-300",
         bgClass: "bg-red-50 dark:bg-red-950/25",
         entryMin: 21,
         entryMax: 45,
@@ -272,7 +272,7 @@ const SCHEMES = [
         tagline: "Secure your child's future — premiums waived if parent dies",
         pitch: "Cover up to 2 children under your PLI. If you pass away during the term, all future premiums are waived and the child's cover remains intact until maturity.",
         accent: "#E4323E",
-        textClass: "text-red-600 dark:text-red-300",
+        textClass: "text-red-800 dark:text-red-300",
         bgClass: "bg-red-50 dark:bg-red-950/25",
         entryMin: 5,
         entryMax: 20,
@@ -461,7 +461,7 @@ const SCHEMES = [
         tagline: "Fastest return in RPLI — money back in just 10 years",
         pitch: "Need returns quickly? Receive 20% at year 4, 20% at year 7, and the final 60% with bonus at year 10. Designed for rural households with a 10-year planning horizon.",
         accent: "#2E7D32",
-        textClass: "text-green-700 dark:text-green-300",
+        textClass: "text-[#2E7D32] dark:text-green-300",
         bgClass: "bg-green-50 dark:bg-green-950/40",
         entryMin: 18,
         entryMax: 45,
@@ -510,7 +510,7 @@ const SCHEMES = [
         tagline: "Secure your child's future — affordable rural child cover",
         pitch: "RPLI policyholders can protect their children from age 5. If the parent passes away, all future premiums are waived — the child's cover stays active.",
         accent: "#16A34A",
-        textClass: "text-green-700 dark:text-green-300",
+        textClass: "text-green-600 dark:text-green-300",
         bgClass: "bg-green-50 dark:bg-green-950/40",
         entryMin: 5,
         entryMax: 20,
@@ -960,7 +960,7 @@ _c2 = DocList;
 }
 _c3 = PremiumSourceBadge;
 // ─── Payout timeline infographic (money-back milestones) ─────────────────────
-function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
+function PayoutFlow({ milestones, sumAssured, accent, entryAge, textClass }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "rounded-2xl border p-4",
         style: {
@@ -969,10 +969,7 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
         },
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                className: "mb-4 text-[11px] font-black uppercase tracking-[0.14em]",
-                style: {
-                    color: accent
-                },
+                className: `mb-4 text-[11px] font-black uppercase tracking-[0.14em] ${textClass}`,
                 children: [
                     "Payout timeline for ",
                     (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInr"])(sumAssured),
@@ -980,7 +977,7 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 599,
+                lineNumber: 600,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -993,7 +990,7 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 604,
+                        lineNumber: 605,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1021,7 +1018,7 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 605,
+                        lineNumber: 606,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1051,18 +1048,15 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 625,
+                                        lineNumber: 626,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "mt-2 text-[11px] font-black",
-                                        style: {
-                                            color: accent
-                                        },
+                                        className: `mt-2 text-[11px] font-black ${textClass}`,
                                         children: m.isMaturity ? "Maturity" : `Year ${m.year}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 629,
+                                        lineNumber: 630,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1073,7 +1067,7 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 632,
+                                        lineNumber: 633,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1088,7 +1082,7 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 633,
+                                        lineNumber: 634,
                                         columnNumber: 15
                                     }, this),
                                     m.isMaturity && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1096,24 +1090,24 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                                         children: "+ full accrued bonus"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 637,
+                                        lineNumber: 638,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, m.year, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 617,
+                                lineNumber: 618,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 615,
+                        lineNumber: 616,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 602,
+                lineNumber: 603,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1121,13 +1115,13 @@ function PayoutFlow({ milestones, sumAssured, accent, entryAge }) {
                 children: "Survival benefits are paid at the official milestones for each plan; the final instalment carries the full accrued bonus. Official AEA / Gram Priya structures."
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 643,
+                lineNumber: 644,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 598,
+        lineNumber: 599,
         columnNumber: 5
     }, this);
 }
@@ -1154,12 +1148,12 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                             className: "h-4.5 w-4.5 text-primary"
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 673,
+                            lineNumber: 674,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 672,
+                        lineNumber: 673,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1173,7 +1167,7 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 676,
+                                lineNumber: 677,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1181,19 +1175,19 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                 children: "Every eligible policy drawn to scale: bar = cover, node = money back"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 677,
+                                lineNumber: 678,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 675,
+                        lineNumber: 676,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 671,
+                lineNumber: 672,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1214,14 +1208,11 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                 className: "w-[86px] shrink-0 text-right",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "truncate text-[11px] font-black",
-                                        style: {
-                                            color: scheme.accent
-                                        },
+                                        className: `truncate text-[11px] font-black ${scheme.textClass}`,
                                         children: scheme.name
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 694,
+                                        lineNumber: 695,
                                         columnNumber: 17
                                     }, this),
                                     isChild && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1229,13 +1220,13 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                         children: "child cover"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 695,
+                                        lineNumber: 696,
                                         columnNumber: 29
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 693,
+                                lineNumber: 694,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1266,7 +1257,7 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 699,
+                                        lineNumber: 700,
                                         columnNumber: 17
                                     }, this),
                                     premiumCease && premiumCease < maturityAge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1279,12 +1270,12 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                             title: "Premiums stop at 60"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 710,
+                                            lineNumber: 711,
                                             columnNumber: 21
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 709,
+                                        lineNumber: 710,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1316,24 +1307,23 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                                 className: "h-1 w-1 rounded-full bg-white"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 723,
+                                                lineNumber: 724,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 722,
+                                            lineNumber: 723,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 714,
+                                        lineNumber: 715,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "absolute -top-0.5 text-[9px] font-black tabular-nums",
+                                        className: `absolute -top-0.5 text-[9px] font-black tabular-nums ${scheme.textClass}`,
                                         style: {
-                                            left: `${Math.min(x(maturityAge) + 2, 84)}%`,
-                                            color: scheme.accent
+                                            left: `${Math.min(x(maturityAge) + 2, 84)}%`
                                         },
                                         children: [
                                             "@ ",
@@ -1341,7 +1331,7 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 727,
+                                        lineNumber: 728,
                                         columnNumber: 17
                                     }, this),
                                     premiumCease && premiumCease < maturityAge && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1352,13 +1342,13 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                         children: "pay→60"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 731,
+                                        lineNumber: 732,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 697,
+                                lineNumber: 698,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1373,7 +1363,7 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 737,
+                                        lineNumber: 738,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1381,25 +1371,25 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                         children: "bonus per yr"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 738,
+                                        lineNumber: 739,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 736,
+                                lineNumber: 737,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, scheme.id, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 692,
+                        lineNumber: 693,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 681,
+                lineNumber: 682,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1422,7 +1412,7 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                 className: "h-1.5 w-px bg-border"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 749,
+                                lineNumber: 750,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1430,18 +1420,18 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                                 children: a
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 750,
+                                lineNumber: 751,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, a, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 748,
+                        lineNumber: 749,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 746,
+                lineNumber: 747,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1449,13 +1439,13 @@ function LifeTimeline({ schemes, verdicts, entryAge }) {
                 children: "WLA-type bars show cover to 80 with premiums stopping at 60 (tick mark). EA-type bars show the longest available maturity age for your entry age."
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 754,
+                lineNumber: 755,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 670,
+        lineNumber: 671,
         columnNumber: 5
     }, this);
 }
@@ -1496,14 +1486,11 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                         className: "flex items-center gap-2",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                className: "text-sm font-black",
-                                style: {
-                                    color: accent
-                                },
+                                className: `text-sm font-black ${scheme.textClass}`,
                                 children: row.label
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 785,
+                                lineNumber: 786,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1514,13 +1501,13 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 786,
+                                lineNumber: 787,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 784,
+                        lineNumber: 785,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(PremiumSourceBadge, {
@@ -1528,13 +1515,13 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                         tolerancePercent: row.premium.tolerancePercent
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 788,
+                        lineNumber: 789,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 783,
+                lineNumber: 784,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1554,7 +1541,7 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 795,
+                                        lineNumber: 796,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1569,13 +1556,13 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 800,
+                                                lineNumber: 801,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 798,
+                                        lineNumber: 799,
                                         columnNumber: 13
                                     }, this),
                                     !row.premium.fromReferenceTable && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1588,13 +1575,13 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 803,
+                                        lineNumber: 804,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 794,
+                                lineNumber: 795,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1605,7 +1592,7 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         value: `${row.premium.premiumTermYears} yrs${row.premiumCeasingAge ? ` (to ${row.premiumCeasingAge})` : ""}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 809,
+                                        lineNumber: 810,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -1613,7 +1600,7 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         value: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInr"])(row.premium.totalOutlay)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 810,
+                                        lineNumber: 811,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -1621,7 +1608,7 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         value: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInr"])(row.premium.annualOutlay)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 811,
+                                        lineNumber: 812,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -1630,13 +1617,13 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         green: true
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 812,
+                                        lineNumber: 813,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 808,
+                                lineNumber: 809,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1646,7 +1633,7 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         className: "h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 819,
+                                        lineNumber: 820,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1654,7 +1641,7 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         children: "Est. gain vs outlay"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 820,
+                                        lineNumber: 821,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1665,13 +1652,13 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 821,
+                                        lineNumber: 822,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 818,
+                                lineNumber: 819,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1679,13 +1666,13 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                 children: row.premium.methodNote
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 823,
+                                lineNumber: 824,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 793,
+                        lineNumber: 794,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1702,7 +1689,7 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 829,
+                                        lineNumber: 830,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$dakos$2f$infographics$2f$InfographicKit$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DonutChart"], {
@@ -1715,41 +1702,42 @@ function LadderCard({ row, scheme, accent, entryAge, sumAssured }) {
                                         formatValue: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInrCompact"]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 834,
+                                        lineNumber: 835,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 828,
+                                lineNumber: 829,
                                 columnNumber: 11
                             }, this),
                             row.moneyBack && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(PayoutFlow, {
                                 milestones: row.moneyBack,
                                 sumAssured: sumAssured,
                                 accent: accent,
-                                entryAge: entryAge
+                                entryAge: entryAge,
+                                textClass: scheme.textClass
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 845,
+                                lineNumber: 846,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 827,
+                        lineNumber: 828,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 791,
+                lineNumber: 792,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 782,
+        lineNumber: 783,
         columnNumber: 5
     }, this);
 }
@@ -1792,23 +1780,20 @@ _c6 = LadderCard;
                             className: "h-4.5 w-4.5"
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 896,
+                            lineNumber: 898,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 890,
+                        lineNumber: 892,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                        className: "text-[13px] font-black",
-                        style: {
-                            color: scheme.accent
-                        },
+                        className: `text-[13px] font-black ${scheme.textClass}`,
                         children: row.label
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 898,
+                        lineNumber: 900,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1819,7 +1804,7 @@ _c6 = LadderCard;
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 899,
+                        lineNumber: 901,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1837,13 +1822,13 @@ _c6 = LadderCard;
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 903,
+                                        lineNumber: 905,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 901,
+                                lineNumber: 903,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1855,19 +1840,19 @@ _c6 = LadderCard;
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 905,
+                                lineNumber: 907,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 900,
+                        lineNumber: 902,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 883,
+                lineNumber: 885,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -1905,28 +1890,28 @@ _c6 = LadderCard;
                             sumAssured: sumAssured
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 923,
+                            lineNumber: 925,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 922,
+                        lineNumber: 924,
                         columnNumber: 13
                     }, this)
                 }, "age-detail", false, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 914,
+                    lineNumber: 916,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 912,
+                lineNumber: 914,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 881,
+        lineNumber: 883,
         columnNumber: 5
     }, this);
 }
@@ -1973,7 +1958,7 @@ _c7 = AgeOptionRow;
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 954,
+                        lineNumber: 956,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1981,26 +1966,25 @@ _c7 = AgeOptionRow;
                         children: "Claim value estimator"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 955,
+                        lineNumber: 957,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
                         variant: "outline",
-                        className: "ml-auto h-5 px-2 py-0 text-[9px]",
+                        className: `ml-auto h-5 px-2 py-0 text-[9px] ${scheme.textClass}`,
                         style: {
-                            borderColor: `${scheme.accent}55`,
-                            color: scheme.accent
+                            borderColor: `${scheme.accent}55`
                         },
                         children: "DOB · SA · YEARS"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 956,
+                        lineNumber: 958,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 953,
+                lineNumber: 955,
                 columnNumber: 7
             }, this),
             entryAge === null ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2014,12 +1998,12 @@ _c7 = AgeOptionRow;
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 963,
+                    lineNumber: 965,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 962,
+                lineNumber: 964,
                 columnNumber: 9
             }, this) : est ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "space-y-3.5",
@@ -2032,7 +2016,7 @@ _c7 = AgeOptionRow;
                                 children: "Claim lands in policy year"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 971,
+                                lineNumber: 973,
                                 columnNumber: 13
                             }, this),
                             yearChips.map((y)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2046,13 +2030,13 @@ _c7 = AgeOptionRow;
                                     children: y
                                 }, y, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 973,
+                                    lineNumber: 975,
                                     columnNumber: 15
                                 }, this))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 970,
+                        lineNumber: 972,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2076,7 +2060,7 @@ _c7 = AgeOptionRow;
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 991,
+                                                lineNumber: 993,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2087,12 +2071,12 @@ _c7 = AgeOptionRow;
                                                     className: "tabular-nums"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 993,
+                                                    lineNumber: 995,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 992,
+                                                lineNumber: 994,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2106,13 +2090,13 @@ _c7 = AgeOptionRow;
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 995,
+                                                lineNumber: 997,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 990,
+                                        lineNumber: 992,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2124,7 +2108,7 @@ _c7 = AgeOptionRow;
                                                 green: true
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1001,
+                                                lineNumber: 1003,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -2132,7 +2116,7 @@ _c7 = AgeOptionRow;
                                                 value: years >= __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["TERMINAL_BONUS_MIN_TERM_YEARS"] ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInr"])(est.terminalBonus) : "needs 20-yr term"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1002,
+                                                lineNumber: 1004,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -2141,7 +2125,7 @@ _c7 = AgeOptionRow;
                                                 green: true
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1003,
+                                                lineNumber: 1005,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -2149,13 +2133,13 @@ _c7 = AgeOptionRow;
                                                 value: `${entryAge} → ${entryAge + years}`
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1004,
+                                                lineNumber: 1006,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1000,
+                                        lineNumber: 1002,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2167,13 +2151,13 @@ _c7 = AgeOptionRow;
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1007,
+                                        lineNumber: 1009,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 989,
+                                lineNumber: 991,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2191,7 +2175,7 @@ _c7 = AgeOptionRow;
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1016,
+                                                lineNumber: 1018,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$dakos$2f$infographics$2f$InfographicKit$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DonutChart"], {
@@ -2222,13 +2206,13 @@ _c7 = AgeOptionRow;
                                                 formatValue: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInrCompact"]
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1019,
+                                                lineNumber: 1021,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1015,
+                                        lineNumber: 1017,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2239,7 +2223,7 @@ _c7 = AgeOptionRow;
                                                 children: "Claim value grows every year"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1036,
+                                                lineNumber: 1038,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$dakos$2f$infographics$2f$InfographicKit$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["HBarList"], {
@@ -2253,31 +2237,31 @@ _c7 = AgeOptionRow;
                                                 barHeight: "h-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1039,
+                                                lineNumber: 1041,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1035,
+                                        lineNumber: 1037,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1014,
+                                lineNumber: 1016,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 987,
+                        lineNumber: 989,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 968,
+                lineNumber: 970,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "rounded-2xl border border-dashed border-border p-5 text-center",
@@ -2286,18 +2270,18 @@ _c7 = AgeOptionRow;
                     children: "Pick a policy year above — the claim values appear here."
                 }, void 0, false, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 1055,
+                    lineNumber: 1057,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1054,
+                lineNumber: 1056,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 952,
+        lineNumber: 954,
         columnNumber: 5
     }, this);
 }
@@ -2351,14 +2335,14 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                     className: "h-4 w-4"
                 }, void 0, false, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 1111,
+                    lineNumber: 1113,
                     columnNumber: 7
                 }, this),
                 label
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-            lineNumber: 1103,
+            lineNumber: 1105,
             columnNumber: 5
         }, this);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2372,19 +2356,16 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                     backgroundColor: `${scheme.accent}0D`
                 },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                    className: "text-xs leading-5 font-semibold",
-                    style: {
-                        color: scheme.accent
-                    },
+                    className: `text-xs leading-5 font-semibold ${scheme.textClass}`,
                     children: scheme.pitch
                 }, void 0, false, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 1123,
+                    lineNumber: 1125,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1119,
+                lineNumber: 1121,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2395,7 +2376,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                         value: `${scheme.entryMin} – ${scheme.entryMax} yrs${scheme.policyClass === "CHILD" ? " (child)" : ""}`
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1130,
+                        lineNumber: 1132,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -2403,7 +2384,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                         value: `${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInr"])(scheme.saMin)} – ${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInr"])(scheme.saMax)}`
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1131,
+                        lineNumber: 1133,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -2412,7 +2393,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                         green: true
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1132,
+                        lineNumber: 1134,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DataCell, {
@@ -2420,13 +2401,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                         value: scheme.loanAfterYrs ? `${scheme.loanAfterYrs} years (up to ${scheme.loanPct}%)` : "Not available"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1133,
+                        lineNumber: 1135,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1129,
+                lineNumber: 1131,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2438,7 +2419,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1140,
+                lineNumber: 1142,
                 columnNumber: 7
             }, this),
             tab === "plans" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2455,12 +2436,12 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 1151,
+                            lineNumber: 1153,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1150,
+                        lineNumber: 1152,
                         columnNumber: 13
                     }, this),
                     entryAge !== null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -2473,7 +2454,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         children: "Premium frequency:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1159,
+                                        lineNumber: 1161,
                                         columnNumber: 17
                                     }, this),
                                     FREQUENCIES.map((f)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2490,7 +2471,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                             ]
                                         }, f, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1161,
+                                            lineNumber: 1163,
                                             columnNumber: 19
                                         }, this)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2502,13 +2483,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1173,
+                                        lineNumber: 1175,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1158,
+                                lineNumber: 1160,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SectionLabel, {
@@ -2521,7 +2502,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1179,
+                                lineNumber: 1181,
                                 columnNumber: 15
                             }, this),
                             ladder.length > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2535,12 +2516,12 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         onToggle: ()=>setOpenAge((prev)=>prev === row.label ? null : row.label)
                                     }, row.label, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1185,
+                                        lineNumber: 1187,
                                         columnNumber: 21
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1183,
+                                lineNumber: 1185,
                                 columnNumber: 17
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "rounded-2xl border border-dashed border-amber-300 dark:border-amber-800 bg-amber-50/60 dark:bg-amber-950/25 p-4 text-center",
@@ -2559,12 +2540,12 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1198,
+                                    lineNumber: 1200,
                                     columnNumber: 19
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1197,
+                                lineNumber: 1199,
                                 columnNumber: 17
                             }, this),
                             scheme.hasPremiumTable && eaPlans.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2575,7 +2556,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         children: "Reference-table check (PLI EA, ages 19–36)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1207,
+                                        lineNumber: 1209,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2591,7 +2572,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 1211,
+                                                        lineNumber: 1213,
                                                         columnNumber: 25
                                                     }, this),
                                                     " ",
@@ -2601,18 +2582,18 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                 ]
                                             }, p.maturityAge, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1210,
+                                                lineNumber: 1212,
                                                 columnNumber: 23
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1208,
+                                        lineNumber: 1210,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1206,
+                                lineNumber: 1208,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2624,7 +2605,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                             className: "mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-600 dark:text-emerald-400"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1221,
+                                            lineNumber: 1223,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2632,18 +2613,18 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                             children: scheme.maturityNote
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1222,
+                                            lineNumber: 1224,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1220,
+                                    lineNumber: 1222,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1219,
+                                lineNumber: 1221,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2655,7 +2636,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                             className: "mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-300"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1229,
+                                            lineNumber: 1231,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2665,7 +2646,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                     children: "How these numbers are produced"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 1231,
+                                                    lineNumber: 1233,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2673,24 +2654,24 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                     children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["INDICATIVE_DISCLOSURE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 1232,
+                                                    lineNumber: 1234,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1230,
+                                            lineNumber: 1232,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1228,
+                                    lineNumber: 1230,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1227,
+                                lineNumber: 1229,
                                 columnNumber: 15
                             }, this)
                         ]
@@ -2698,7 +2679,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1148,
+                lineNumber: 1150,
                 columnNumber: 9
             }, this),
             tab === "features" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2716,7 +2697,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1247,
+                                        lineNumber: 1249,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2724,18 +2705,18 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         children: f
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1248,
+                                        lineNumber: 1250,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, f, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1246,
+                                lineNumber: 1248,
                                 columnNumber: 15
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1244,
+                        lineNumber: 1246,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2748,7 +2729,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         className: "h-4 w-4 text-emerald-700 dark:text-emerald-300"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1255,
+                                        lineNumber: 1257,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2756,13 +2737,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         children: "Tax benefits on every policy"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1256,
+                                        lineNumber: 1258,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1254,
+                                lineNumber: 1256,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2770,13 +2751,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                 children: "Premiums paid qualify for deduction under Section 80C of the Income Tax Act (within the overall limit), and the maturity, money-back and death proceeds are tax-free under Section 10(10D), subject to its conditions."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1258,
+                                lineNumber: 1260,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1253,
+                        lineNumber: 1255,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2792,7 +2773,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                 className: "h-4 w-4 text-amber-700 dark:text-amber-300"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1267,
+                                                lineNumber: 1269,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2800,13 +2781,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                 children: "Surrender"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1268,
+                                                lineNumber: 1270,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1266,
+                                        lineNumber: 1268,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2814,13 +2795,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         children: scheme.surrenderAfterYrs ? `Allowed after ${scheme.surrenderAfterYrs} completed years with at least 36 premiums paid.` : "Not applicable for this policy."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1270,
+                                        lineNumber: 1272,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1265,
+                                lineNumber: 1267,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2833,7 +2814,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                 className: "h-4 w-4 text-blue-700 dark:text-blue-300"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1278,
+                                                lineNumber: 1280,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2841,13 +2822,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                                 children: "Loan"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1279,
+                                                lineNumber: 1281,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1277,
+                                        lineNumber: 1279,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2855,25 +2836,25 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         children: scheme.loanAfterYrs ? `Up to ${scheme.loanPct}% of surrender value after ${scheme.loanAfterYrs} completed years. Interest: 10% p.a.` : "Not applicable for this policy."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1281,
+                                        lineNumber: 1283,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1276,
+                                lineNumber: 1278,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1264,
+                        lineNumber: 1266,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1243,
+                lineNumber: 1245,
                 columnNumber: 9
             }, this),
             tab === "claims" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2913,7 +2894,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                         className: "h-3.5 w-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1310,
+                                        lineNumber: 1312,
                                         columnNumber: 19
                                     }, this),
                                     " ",
@@ -2921,13 +2902,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                 ]
                             }, ct, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1301,
+                                lineNumber: 1303,
                                 columnNumber: 17
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1295,
+                        lineNumber: 1297,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ClaimValueEstimator, {
@@ -2936,7 +2917,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                         sa: effectiveSa
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1317,
+                        lineNumber: 1319,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$dakos$2f$infographics$2f$InfographicKit$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ProcessFlow"], {
@@ -2961,7 +2942,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1320,
+                        lineNumber: 1322,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2974,7 +2955,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1332,
+                                lineNumber: 1334,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(DocList, {
@@ -2982,13 +2963,13 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                 claimType: claimType
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1333,
+                                lineNumber: 1335,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1331,
+                        lineNumber: 1333,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -3002,7 +2983,7 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                 className: "mr-1.5 h-4 w-4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1344,
+                                lineNumber: 1346,
                                 columnNumber: 13
                             }, this),
                             "Official ",
@@ -3012,25 +2993,25 @@ function SchemeDetailPanel({ scheme, entryAge, sa, frequency }) {
                                 className: "ml-1 h-3.5 w-3.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1346,
+                                lineNumber: 1348,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1337,
+                        lineNumber: 1339,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1293,
+                lineNumber: 1295,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1117,
+        lineNumber: 1119,
         columnNumber: 5
     }, this);
 }
@@ -3085,7 +3066,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1402,
+                        lineNumber: 1404,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3098,14 +3079,11 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         className: "flex flex-wrap items-baseline gap-x-2 gap-y-0.5",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "text-[18px] font-black leading-none tracking-tight",
-                                                style: {
-                                                    color: scheme.accent
-                                                },
+                                                className: `text-[18px] font-black leading-none tracking-tight ${scheme.textClass}`,
                                                 children: scheme.hindi
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1407,
+                                                lineNumber: 1409,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3113,19 +3091,18 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                                 children: scheme.name
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1408,
+                                                lineNumber: 1410,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider",
+                                                className: `rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider ${scheme.textClass}`,
                                                 style: {
-                                                    backgroundColor: `${scheme.accent}14`,
-                                                    color: scheme.accent
+                                                    backgroundColor: `${scheme.accent}14`
                                                 },
                                                 children: typeLabel(scheme)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1409,
+                                                lineNumber: 1411,
                                                 columnNumber: 15
                                             }, this),
                                             scheme.moneyBack && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3133,7 +3110,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                                 children: "pays as it grows"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1416,
+                                                lineNumber: 1418,
                                                 columnNumber: 17
                                             }, this),
                                             verdict && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -3142,13 +3119,13 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                                 children: verdict.chip
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1421,
+                                                lineNumber: 1423,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1406,
+                                        lineNumber: 1408,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3156,7 +3133,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         children: scheme.tagline
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1433,
+                                        lineNumber: 1435,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3173,7 +3150,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1435,
+                                                lineNumber: 1437,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3181,7 +3158,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                                 children: "·"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1436,
+                                                lineNumber: 1438,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3193,19 +3170,19 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1437,
+                                                lineNumber: 1439,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1434,
+                                        lineNumber: 1436,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1405,
+                                lineNumber: 1407,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3216,21 +3193,18 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         children: "bonus/₹1k"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1441,
+                                        lineNumber: 1443,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-base font-black leading-5",
-                                        style: {
-                                            color: scheme.accent
-                                        },
+                                        className: `text-base font-black leading-5 ${scheme.textClass}`,
                                         children: [
                                             "₹",
                                             scheme.bonusRate
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1442,
+                                        lineNumber: 1444,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3238,13 +3212,13 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         children: "per year"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1443,
+                                        lineNumber: 1445,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1440,
+                                lineNumber: 1442,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
@@ -3259,24 +3233,24 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1450,
+                                    lineNumber: 1452,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1445,
+                                lineNumber: 1447,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1404,
+                        lineNumber: 1406,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1393,
+                lineNumber: 1395,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -3314,13 +3288,13 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         className: "mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1471,
+                                        lineNumber: 1473,
                                         columnNumber: 23
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$triangle$2d$alert$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__AlertTriangle$3e$__["AlertTriangle"], {
                                         className: "mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1472,
+                                        lineNumber: 1474,
                                         columnNumber: 23
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3328,13 +3302,13 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         children: verdict.reason
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1473,
+                                        lineNumber: 1475,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1469,
+                                lineNumber: 1471,
                                 columnNumber: 17
                             }, this),
                             alternative && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3344,7 +3318,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         className: "h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-300"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1480,
+                                        lineNumber: 1482,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3355,7 +3329,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                                 children: alternative.label
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1482,
+                                                lineNumber: 1484,
                                                 columnNumber: 42
                                             }, this),
                                             " (entry to ",
@@ -3364,13 +3338,13 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1481,
+                                        lineNumber: 1483,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1479,
+                                lineNumber: 1481,
                                 columnNumber: 17
                             }, this),
                             startingPremium && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3380,7 +3354,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         className: "h-3.5 w-3.5 shrink-0 text-emerald-700 dark:text-emerald-300"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1490,
+                                        lineNumber: 1492,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3392,7 +3366,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1491,
+                                        lineNumber: 1493,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3403,7 +3377,7 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1492,
+                                        lineNumber: 1494,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -3412,13 +3386,13 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                         children: startingPremium.fromReferenceTable ? "ref table" : `±${startingPremium.tolerancePercent}%`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1493,
+                                        lineNumber: 1495,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1489,
+                                lineNumber: 1491,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SchemeDetailPanel, {
@@ -3428,29 +3402,29 @@ function SchemeCard({ scheme, verdict, allVerdicts, entryAge, sa, frequency, sel
                                 frequency: frequency
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1499,
+                                lineNumber: 1501,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1466,
+                        lineNumber: 1468,
                         columnNumber: 13
                     }, this)
                 }, "scheme-detail", false, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 1458,
+                    lineNumber: 1460,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1456,
+                lineNumber: 1458,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1386,
+        lineNumber: 1388,
         columnNumber: 5
     }, this);
 }
@@ -3483,12 +3457,12 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                     className: "h-4.5 w-4.5 text-primary"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1534,
+                                    lineNumber: 1536,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1533,
+                                lineNumber: 1535,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3503,7 +3477,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1537,
+                                        lineNumber: 1539,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3511,19 +3485,19 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "Longest available maturity option at this age and sum assured"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1540,
+                                        lineNumber: 1542,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1536,
+                                lineNumber: 1538,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1532,
+                        lineNumber: 1534,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$dakos$2f$infographics$2f$InfographicKit$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["HBarList"], {
@@ -3537,7 +3511,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                         barHeight: "h-2.5"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1543,
+                        lineNumber: 1545,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3545,13 +3519,13 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                         children: "Monthly-billed first-year premium — compare the cost before you compare the bonus."
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1555,
+                        lineNumber: 1557,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1531,
+                lineNumber: 1533,
                 columnNumber: 9
             }, this),
             eligibleRows.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3566,12 +3540,12 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                     className: "h-4.5 w-4.5 text-primary"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1566,
+                                    lineNumber: 1568,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1565,
+                                lineNumber: 1567,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3581,7 +3555,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "FY 2026-27 bonus rate — ₹ earned per ₹1,000 assured per year"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1569,
+                                        lineNumber: 1571,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3589,19 +3563,19 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "Declared by the Directorate · Gazette Notification No. 12 dated 16.01.2026"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1570,
+                                        lineNumber: 1572,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1568,
+                                lineNumber: 1570,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1564,
+                        lineNumber: 1566,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$dakos$2f$infographics$2f$InfographicKit$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["HBarList"], {
@@ -3615,13 +3589,13 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                         barHeight: "h-2.5"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1573,
+                        lineNumber: 1575,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1563,
+                lineNumber: 1565,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3638,7 +3612,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "Scheme"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1591,
+                                        lineNumber: 1593,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -3649,7 +3623,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1592,
+                                        lineNumber: 1594,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -3661,7 +3635,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1593,
+                                        lineNumber: 1595,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -3669,7 +3643,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "Bonus ₹/1k/yr"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1594,
+                                        lineNumber: 1596,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -3677,7 +3651,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "Best maturity"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1595,
+                                        lineNumber: 1597,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -3685,7 +3659,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "Money back"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1596,
+                                        lineNumber: 1598,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -3693,25 +3667,25 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                         children: "Loan / Surrender"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1597,
+                                        lineNumber: 1599,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
                                         className: "p-3"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1598,
+                                        lineNumber: 1600,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1590,
+                                lineNumber: 1592,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 1589,
+                            lineNumber: 1591,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -3732,7 +3706,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                     children: r.label.split(" — ")[0]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 1608,
+                                                    lineNumber: 1610,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3740,13 +3714,13 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                     children: r.label.split(" — ")[1] ?? ""
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 1609,
+                                                    lineNumber: 1611,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1607,
+                                            lineNumber: 1609,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -3758,7 +3732,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                     children: r.verdict.chip
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 1612,
+                                                    lineNumber: 1614,
                                                     columnNumber: 21
                                                 }, this),
                                                 r.verdict.eligible === false && alt && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3769,13 +3743,13 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 1623,
+                                                    lineNumber: 1625,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1611,
+                                            lineNumber: 1613,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -3790,25 +3764,25 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                         children: r.startingPremiumIsReference ? "ref" : "est"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 1630,
+                                                        lineNumber: 1632,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1628,
+                                                lineNumber: 1630,
                                                 columnNumber: 23
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "text-muted-foreground",
                                                 children: "—"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1635,
+                                                lineNumber: 1637,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1626,
+                                            lineNumber: 1628,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -3819,7 +3793,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1638,
+                                            lineNumber: 1640,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -3832,7 +3806,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                         children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$insuranceIntelligence$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatInr"])(r.bestMaturity.value)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 1642,
+                                                        lineNumber: 1644,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3846,25 +3820,25 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 1643,
+                                                        lineNumber: 1645,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1641,
+                                                lineNumber: 1643,
                                                 columnNumber: 23
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "text-muted-foreground",
                                                 children: "—"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1646,
+                                                lineNumber: 1648,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1639,
+                                            lineNumber: 1641,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -3873,12 +3847,12 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                 className: "mx-auto h-4 w-4 text-violet-600 dark:text-violet-400"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1649,
+                                                lineNumber: 1651,
                                                 columnNumber: 66
                                             }, this) : "—"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1649,
+                                            lineNumber: 1651,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -3889,7 +3863,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1650,
+                                            lineNumber: 1652,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -3901,35 +3875,35 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                                                 children: "Open"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 1655,
+                                                lineNumber: 1657,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1653,
+                                            lineNumber: 1655,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, r.key, true, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1606,
+                                    lineNumber: 1608,
                                     columnNumber: 17
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 1601,
+                            lineNumber: 1603,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 1588,
+                    lineNumber: 1590,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1587,
+                lineNumber: 1589,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3940,7 +3914,7 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                         children: "est"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1672,
+                        lineNumber: 1674,
                         columnNumber: 25
                     }, this),
                     " are indicative (±",
@@ -3950,20 +3924,20 @@ function CompareMatrix({ family, entryAge, sa, frequency, verdicts, onOpenScheme
                         children: "ref"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1672,
+                        lineNumber: 1674,
                         columnNumber: 123
                     }, this),
                     " marks the verified PLI EA reference table. Maturity projections use the declared FY 2026-27 bonus held constant — future bonuses are re-declared every year."
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1671,
+                lineNumber: 1673,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1528,
+        lineNumber: 1530,
         columnNumber: 5
     }, this);
 }
@@ -4017,7 +3991,7 @@ function CheckRing({ value, max, label, sublabel, from, to }) {
                                             stopColor: from
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1700,
+                                            lineNumber: 1702,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
@@ -4025,18 +3999,18 @@ function CheckRing({ value, max, label, sublabel, from, to }) {
                                             stopColor: to
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1701,
+                                            lineNumber: 1703,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1699,
+                                    lineNumber: 1701,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1698,
+                                lineNumber: 1700,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -4048,7 +4022,7 @@ function CheckRing({ value, max, label, sublabel, from, to }) {
                                 strokeWidth: thickness
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1704,
+                                lineNumber: 1706,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].circle, {
@@ -4076,13 +4050,13 @@ function CheckRing({ value, max, label, sublabel, from, to }) {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1705,
+                                lineNumber: 1707,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1697,
+                        lineNumber: 1699,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4095,12 +4069,12 @@ function CheckRing({ value, max, label, sublabel, from, to }) {
                                         value: value
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1717,
+                                        lineNumber: 1719,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1716,
+                                    lineNumber: 1718,
                                     columnNumber: 13
                                 }, this),
                                 sublabel && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4108,24 +4082,24 @@ function CheckRing({ value, max, label, sublabel, from, to }) {
                                     children: sublabel
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1719,
+                                    lineNumber: 1721,
                                     columnNumber: 26
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 1715,
+                            lineNumber: 1717,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1714,
+                        lineNumber: 1716,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1696,
+                lineNumber: 1698,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -4133,13 +4107,13 @@ function CheckRing({ value, max, label, sublabel, from, to }) {
                 children: label
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1723,
+                lineNumber: 1725,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1695,
+        lineNumber: 1697,
         columnNumber: 5
     }, this);
 }
@@ -4168,7 +4142,7 @@ function CollapseBand({ icon, kicker, title, meta, accent, children }) {
                         children: icon
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1752,
+                        lineNumber: 1754,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4179,7 +4153,7 @@ function CollapseBand({ icon, kicker, title, meta, accent, children }) {
                                 children: kicker
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1759,
+                                lineNumber: 1761,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4187,13 +4161,13 @@ function CollapseBand({ icon, kicker, title, meta, accent, children }) {
                                 children: title
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1760,
+                                lineNumber: 1762,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1758,
+                        lineNumber: 1760,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4201,7 +4175,7 @@ function CollapseBand({ icon, kicker, title, meta, accent, children }) {
                         children: meta
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1762,
+                        lineNumber: 1764,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
@@ -4219,18 +4193,18 @@ function CollapseBand({ icon, kicker, title, meta, accent, children }) {
                             className: "h-4 w-4"
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 1771,
+                            lineNumber: 1773,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1765,
+                        lineNumber: 1767,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1746,
+                lineNumber: 1748,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -4263,23 +4237,23 @@ function CollapseBand({ icon, kicker, title, meta, accent, children }) {
                         children: children
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1784,
+                        lineNumber: 1786,
                         columnNumber: 13
                     }, this)
                 }, "collapse-band-body", false, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 1776,
+                    lineNumber: 1778,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1774,
+                lineNumber: 1776,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1745,
+        lineNumber: 1747,
         columnNumber: 5
     }, this);
 }
@@ -4302,7 +4276,7 @@ function EligibilityPanel({ family }) {
             }
         }, void 0, false, {
             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-            lineNumber: 1804,
+            lineNumber: 1806,
             columnNumber: 13
         }, void 0),
         kicker: "Official eligibility",
@@ -4341,12 +4315,12 @@ function EligibilityPanel({ family }) {
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1832,
+                                            lineNumber: 1834,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1828,
+                                        lineNumber: 1830,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4354,7 +4328,7 @@ function EligibilityPanel({ family }) {
                                         children: c.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1834,
+                                        lineNumber: 1836,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
@@ -4372,18 +4346,18 @@ function EligibilityPanel({ family }) {
                                             className: "h-3.5 w-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1843,
+                                            lineNumber: 1845,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1837,
+                                        lineNumber: 1839,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1821,
+                                lineNumber: 1823,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -4416,29 +4390,29 @@ function EligibilityPanel({ family }) {
                                         children: c.note
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1856,
+                                        lineNumber: 1858,
                                         columnNumber: 21
                                     }, this)
                                 }, `elig-note-${c.label}`, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1848,
+                                    lineNumber: 1850,
                                     columnNumber: 19
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1846,
+                                lineNumber: 1848,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, c.label, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1816,
+                        lineNumber: 1818,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1811,
+                lineNumber: 1813,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4449,7 +4423,7 @@ function EligibilityPanel({ family }) {
                         children: family === "PLI" ? "Not sure if your employer counts? The PLI counter at a Head Post Office confirms eligibility in minutes." : "No income proof is needed for RPLI — your rural address is the eligibility key."
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1868,
+                        lineNumber: 1870,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -4468,25 +4442,25 @@ function EligibilityPanel({ family }) {
                                 className: "h-3 w-3"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1881,
+                                lineNumber: 1883,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1873,
+                        lineNumber: 1875,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1867,
+                lineNumber: 1869,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1802,
+        lineNumber: 1804,
         columnNumber: 5
     }, this);
 }
@@ -4507,7 +4481,7 @@ function HowToBuyBand({ family }) {
             }
         }, void 0, false, {
             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-            lineNumber: 1898,
+            lineNumber: 1900,
             columnNumber: 13
         }, void 0),
         kicker: "Getting started",
@@ -4541,7 +4515,7 @@ function HowToBuyBand({ family }) {
                                         children: i + 1
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1921,
+                                        lineNumber: 1923,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4549,7 +4523,7 @@ function HowToBuyBand({ family }) {
                                         children: step.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1927,
+                                        lineNumber: 1929,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
@@ -4567,18 +4541,18 @@ function HowToBuyBand({ family }) {
                                             className: "h-3.5 w-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 1936,
+                                            lineNumber: 1938,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1930,
+                                        lineNumber: 1932,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1914,
+                                lineNumber: 1916,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -4611,29 +4585,29 @@ function HowToBuyBand({ family }) {
                                         children: step.note
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 1949,
+                                        lineNumber: 1951,
                                         columnNumber: 21
                                     }, this)
                                 }, `step-note-${step.title}`, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 1941,
+                                    lineNumber: 1943,
                                     columnNumber: 19
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1939,
+                                lineNumber: 1941,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, step.title, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1909,
+                        lineNumber: 1911,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1905,
+                lineNumber: 1907,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4653,13 +4627,13 @@ function HowToBuyBand({ family }) {
                                 className: "ml-1.5 h-3.5 w-3.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1969,
+                                lineNumber: 1971,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1961,
+                        lineNumber: 1963,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -4674,25 +4648,25 @@ function HowToBuyBand({ family }) {
                                 className: "ml-1.5 h-3.5 w-3.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 1979,
+                                lineNumber: 1981,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 1971,
+                        lineNumber: 1973,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 1960,
+                lineNumber: 1962,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1896,
+        lineNumber: 1898,
         columnNumber: 5
     }, this);
 }
@@ -4713,7 +4687,7 @@ function FaqBand({ family }) {
             }
         }, void 0, false, {
             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-            lineNumber: 1996,
+            lineNumber: 1998,
             columnNumber: 13
         }, void 0),
         kicker: "Questions & answers",
@@ -4746,7 +4720,7 @@ function FaqBand({ family }) {
                                     children: f.q
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2018,
+                                    lineNumber: 2020,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
@@ -4764,18 +4738,18 @@ function FaqBand({ family }) {
                                         className: "h-4 w-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2027,
+                                        lineNumber: 2029,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2021,
+                                    lineNumber: 2023,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 2011,
+                            lineNumber: 2013,
                             columnNumber: 15
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -4808,34 +4782,34 @@ function FaqBand({ family }) {
                                     children: f.a
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2040,
+                                    lineNumber: 2042,
                                     columnNumber: 21
                                 }, this)
                             }, "faq-answer", false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2032,
+                                lineNumber: 2034,
                                 columnNumber: 19
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 2030,
+                            lineNumber: 2032,
                             columnNumber: 15
                         }, this)
                     ]
                 }, f.q, true, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 2006,
+                    lineNumber: 2008,
                     columnNumber: 13
                 }, this);
             })
         }, void 0, false, {
             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-            lineNumber: 2002,
+            lineNumber: 2004,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 1994,
+        lineNumber: 1996,
         columnNumber: 5
     }, this);
 }
@@ -4936,12 +4910,12 @@ function SovereignTrustBand({ family }) {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2134,
+                                lineNumber: 2136,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 2130,
+                            lineNumber: 2132,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4955,7 +4929,7 @@ function SovereignTrustBand({ family }) {
                                     children: data.kicker
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2137,
+                                    lineNumber: 2139,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -4963,24 +4937,24 @@ function SovereignTrustBand({ family }) {
                                     children: data.title
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2138,
+                                    lineNumber: 2140,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 2136,
+                            lineNumber: 2138,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 2129,
+                    lineNumber: 2131,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2128,
+                lineNumber: 2130,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5000,7 +4974,7 @@ function SovereignTrustBand({ family }) {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2148,
+                                        lineNumber: 2150,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5008,13 +4982,13 @@ function SovereignTrustBand({ family }) {
                                         children: c.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2149,
+                                        lineNumber: 2151,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2147,
+                                lineNumber: 2149,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5025,7 +4999,7 @@ function SovereignTrustBand({ family }) {
                                 children: c.value
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2151,
+                                lineNumber: 2153,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5033,19 +5007,19 @@ function SovereignTrustBand({ family }) {
                                 children: c.note
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2152,
+                                lineNumber: 2154,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, c.label, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2146,
+                        lineNumber: 2148,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2142,
+                lineNumber: 2144,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5063,7 +5037,7 @@ function SovereignTrustBand({ family }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2158,
+                        lineNumber: 2160,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5074,19 +5048,19 @@ function SovereignTrustBand({ family }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2159,
+                        lineNumber: 2161,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2157,
+                lineNumber: 2159,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 2127,
+        lineNumber: 2129,
         columnNumber: 5
     }, this);
 }
@@ -5214,7 +5188,7 @@ function PostalInsuranceIntelligence() {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2256,
+                                lineNumber: 2258,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5226,12 +5200,12 @@ function PostalInsuranceIntelligence() {
                                             className: "h-5 w-5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 2263,
+                                            lineNumber: 2265,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2262,
+                                        lineNumber: 2264,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5245,7 +5219,7 @@ function PostalInsuranceIntelligence() {
                                                         children: f
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 2267,
+                                                        lineNumber: 2269,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -5256,13 +5230,13 @@ function PostalInsuranceIntelligence() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 2268,
+                                                        lineNumber: 2270,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2266,
+                                                lineNumber: 2268,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5270,7 +5244,7 @@ function PostalInsuranceIntelligence() {
                                                 children: f === "PLI" ? "Postal Life Insurance" : "Rural Postal Life Insurance"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2272,
+                                                lineNumber: 2274,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5285,31 +5259,31 @@ function PostalInsuranceIntelligence() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2275,
+                                                lineNumber: 2277,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2265,
+                                        lineNumber: 2267,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2261,
+                                lineNumber: 2263,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, f, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2239,
+                        lineNumber: 2241,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2232,
+                lineNumber: 2234,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5326,7 +5300,7 @@ function PostalInsuranceIntelligence() {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2295,
+                        lineNumber: 2297,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5334,7 +5308,7 @@ function PostalInsuranceIntelligence() {
                         children: family === "PLI" ? "1884" : "1995"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2300,
+                        lineNumber: 2302,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5349,12 +5323,12 @@ function PostalInsuranceIntelligence() {
                                             className: "h-7 w-7 text-white"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 2308,
+                                            lineNumber: 2310,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2307,
+                                        lineNumber: 2309,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5368,7 +5342,7 @@ function PostalInsuranceIntelligence() {
                                                         children: family === "PLI" ? "डाक जीवन बीमा" : "ग्रामीण डाक जीवन बीमा"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 2312,
+                                                        lineNumber: 2314,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -5379,13 +5353,13 @@ function PostalInsuranceIntelligence() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 2315,
+                                                        lineNumber: 2317,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2311,
+                                                lineNumber: 2313,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5393,7 +5367,7 @@ function PostalInsuranceIntelligence() {
                                                 children: family === "PLI" ? "Postal Life Insurance — government-backed cover for eligible employees" : "Rural Postal Life Insurance — government-backed cover for rural India"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2317,
+                                                lineNumber: 2319,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5401,19 +5375,19 @@ function PostalInsuranceIntelligence() {
                                                 children: meta.originNote
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2322,
+                                                lineNumber: 2324,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2310,
+                                        lineNumber: 2312,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2306,
+                                lineNumber: 2308,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5429,7 +5403,7 @@ function PostalInsuranceIntelligence() {
                                                     className: "h-3 w-3 text-amber-300"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 2333,
+                                                    lineNumber: 2335,
                                                     columnNumber: 119
                                                 }, void 0)
                                             },
@@ -5440,7 +5414,7 @@ function PostalInsuranceIntelligence() {
                                                     className: "h-3 w-3 text-emerald-300"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 2334,
+                                                    lineNumber: 2336,
                                                     columnNumber: 79
                                                 }, void 0)
                                             },
@@ -5451,7 +5425,7 @@ function PostalInsuranceIntelligence() {
                                                     className: "h-3 w-3 text-amber-300"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 2335,
+                                                    lineNumber: 2337,
                                                     columnNumber: 70
                                                 }, void 0)
                                             },
@@ -5462,14 +5436,14 @@ function PostalInsuranceIntelligence() {
                                                     className: "h-3 w-3 text-emerald-300"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 2336,
+                                                    lineNumber: 2338,
                                                     columnNumber: 81
                                                 }, void 0)
                                             }
                                         ]
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2330,
+                                        lineNumber: 2332,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5480,32 +5454,32 @@ function PostalInsuranceIntelligence() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2339,
+                                        lineNumber: 2341,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2329,
+                                lineNumber: 2331,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2304,
+                        lineNumber: 2306,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2286,
+                lineNumber: 2288,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SovereignTrustBand, {
                 family: family
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2348,
+                lineNumber: 2350,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5523,12 +5497,12 @@ function PostalInsuranceIntelligence() {
                                     className: "h-5 w-5"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2358,
+                                    lineNumber: 2360,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2354,
+                                lineNumber: 2356,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -5536,13 +5510,13 @@ function PostalInsuranceIntelligence() {
                                 children: "Check premiums for your age"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2360,
+                                lineNumber: 2362,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2353,
+                        lineNumber: 2355,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5557,12 +5531,12 @@ function PostalInsuranceIntelligence() {
                                     maxDate: dobMaxDate
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2369,
+                                    lineNumber: 2371,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2368,
+                                lineNumber: 2370,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5575,14 +5549,14 @@ function PostalInsuranceIntelligence() {
                                                 className: "mr-0.5 inline h-3 w-3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2380,
+                                                lineNumber: 2382,
                                                 columnNumber: 15
                                             }, this),
                                             "Sum assured to price"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2379,
+                                        lineNumber: 2381,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5601,7 +5575,7 @@ function PostalInsuranceIntelligence() {
                                                     children: s >= 100000 ? `${s / 100000}L` : `${s / 1000}k`
                                                 }, s, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 2385,
+                                                    lineNumber: 2387,
                                                     columnNumber: 17
                                                 }, this)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5613,19 +5587,19 @@ function PostalInsuranceIntelligence() {
                                                 className: "h-10 w-28 rounded-lg border bg-background px-2.5 text-[11px] font-bold tabular-nums placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2399,
+                                                lineNumber: 2401,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2383,
+                                        lineNumber: 2385,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2378,
+                                lineNumber: 2380,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5638,14 +5612,14 @@ function PostalInsuranceIntelligence() {
                                                 className: "mr-1 inline h-3 w-3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2413,
+                                                lineNumber: 2415,
                                                 columnNumber: 15
                                             }, this),
                                             "Premium frequency"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2412,
+                                        lineNumber: 2414,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5660,24 +5634,24 @@ function PostalInsuranceIntelligence() {
                                                 children: f === "Half-yearly" ? "Half-yr" : f
                                             }, f, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2418,
+                                                lineNumber: 2420,
                                                 columnNumber: 17
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2416,
+                                        lineNumber: 2418,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2411,
+                                lineNumber: 2413,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2366,
+                        lineNumber: 2368,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5689,7 +5663,7 @@ function PostalInsuranceIntelligence() {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2436,
+                        lineNumber: 2438,
                         columnNumber: 9
                     }, this),
                     entryAge !== null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5704,7 +5678,7 @@ function PostalInsuranceIntelligence() {
                                 to: "#d97706"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2443,
+                                lineNumber: 2445,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CheckRing, {
@@ -5716,7 +5690,7 @@ function PostalInsuranceIntelligence() {
                                 to: "#059669"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2444,
+                                lineNumber: 2446,
                                 columnNumber: 13
                             }, this),
                             cheapestPremium !== null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5730,7 +5704,7 @@ function PostalInsuranceIntelligence() {
                                                 children: "Cheapest cover from"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2448,
+                                                lineNumber: 2450,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5741,13 +5715,13 @@ function PostalInsuranceIntelligence() {
                                                         value: cheapestPremium
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                        lineNumber: 2450,
+                                                        lineNumber: 2452,
                                                         columnNumber: 22
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2449,
+                                                lineNumber: 2451,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5758,13 +5732,13 @@ function PostalInsuranceIntelligence() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                lineNumber: 2452,
+                                                lineNumber: 2454,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2447,
+                                        lineNumber: 2449,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -5776,13 +5750,13 @@ function PostalInsuranceIntelligence() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2454,
+                                        lineNumber: 2456,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2446,
+                                lineNumber: 2448,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5797,24 +5771,24 @@ function PostalInsuranceIntelligence() {
                                         ]
                                     }, v.key, true, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2462,
+                                        lineNumber: 2464,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2460,
+                                lineNumber: 2462,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2442,
+                        lineNumber: 2444,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2351,
+                lineNumber: 2353,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5849,20 +5823,20 @@ function PostalInsuranceIntelligence() {
                                 className: "h-4 w-4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2499,
+                                lineNumber: 2501,
                                 columnNumber: 15
                             }, this),
                             v.label
                         ]
                     }, v.id, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2488,
+                        lineNumber: 2490,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2480,
+                lineNumber: 2482,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -5899,13 +5873,13 @@ function PostalInsuranceIntelligence() {
                                                     children: "— tap a policy to see all ages"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                                    lineNumber: 2514,
+                                                    lineNumber: 2516,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 2512,
+                                            lineNumber: 2514,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5916,13 +5890,13 @@ function PostalInsuranceIntelligence() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 2516,
+                                            lineNumber: 2518,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2511,
+                                    lineNumber: 2513,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5938,18 +5912,18 @@ function PostalInsuranceIntelligence() {
                                             onSelect: ()=>toggle(scheme.id)
                                         }, scheme.id, false, {
                                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                            lineNumber: 2522,
+                                            lineNumber: 2524,
                                             columnNumber: 19
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2520,
+                                    lineNumber: 2522,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 2510,
+                            lineNumber: 2512,
                             columnNumber: 13
                         }, this),
                         view === "compare" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5963,12 +5937,12 @@ function PostalInsuranceIntelligence() {
                                 onOpenScheme: openSchemeFromMatrix
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2541,
+                                lineNumber: 2543,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 2540,
+                            lineNumber: 2542,
                             columnNumber: 13
                         }, this),
                         view === "timeline" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5980,7 +5954,7 @@ function PostalInsuranceIntelligence() {
                                         className: "mx-auto mb-2 h-6 w-6 text-muted-foreground"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2557,
+                                        lineNumber: 2559,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5988,7 +5962,7 @@ function PostalInsuranceIntelligence() {
                                         children: "Enter a date of birth to draw the life-of-cover map"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2558,
+                                        lineNumber: 2560,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5996,13 +5970,13 @@ function PostalInsuranceIntelligence() {
                                         children: "Every eligible scheme is drawn to scale from today's age to 80 — cover bars, premium stops and maturity points."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2559,
+                                        lineNumber: 2561,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2556,
+                                lineNumber: 2558,
                                 columnNumber: 17
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(LifeTimeline, {
                                 schemes: schemes,
@@ -6010,23 +5984,23 @@ function PostalInsuranceIntelligence() {
                                 entryAge: entryAge
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2564,
+                                lineNumber: 2566,
                                 columnNumber: 17
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                            lineNumber: 2554,
+                            lineNumber: 2556,
                             columnNumber: 13
                         }, this)
                     ]
                 }, `${view}-${family}`, true, {
                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                    lineNumber: 2507,
+                    lineNumber: 2509,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2506,
+                lineNumber: 2508,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6036,27 +6010,27 @@ function PostalInsuranceIntelligence() {
                         family: family
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2575,
+                        lineNumber: 2577,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(HowToBuyBand, {
                         family: family
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2576,
+                        lineNumber: 2578,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FaqBand, {
                         family: family
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2577,
+                        lineNumber: 2579,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2574,
+                lineNumber: 2576,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6071,12 +6045,12 @@ function PostalInsuranceIntelligence() {
                                     className: "h-4 w-4 text-primary"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                    lineNumber: 2584,
+                                    lineNumber: 2586,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2583,
+                                lineNumber: 2585,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6086,7 +6060,7 @@ function PostalInsuranceIntelligence() {
                                         children: "Official India Post resources"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2587,
+                                        lineNumber: 2589,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6094,19 +6068,19 @@ function PostalInsuranceIntelligence() {
                                         children: "Always confirm figures on the official portal before you commit."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2588,
+                                        lineNumber: 2590,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2586,
+                                lineNumber: 2588,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2582,
+                        lineNumber: 2584,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6151,18 +6125,18 @@ function PostalInsuranceIntelligence() {
                                         className: "h-3 w-3"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                        lineNumber: 2603,
+                                        lineNumber: 2605,
                                         columnNumber: 22
                                     }, this)
                                 ]
                             }, url, true, {
                                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                                lineNumber: 2601,
+                                lineNumber: 2603,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2591,
+                        lineNumber: 2593,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -6180,19 +6154,19 @@ function PostalInsuranceIntelligence() {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                        lineNumber: 2607,
+                        lineNumber: 2609,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-                lineNumber: 2581,
+                lineNumber: 2583,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/PostalInsuranceIntelligence.tsx",
-        lineNumber: 2230,
+        lineNumber: 2232,
         columnNumber: 5
     }, this);
 }
