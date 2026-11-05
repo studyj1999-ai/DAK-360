@@ -369,7 +369,7 @@ export default function Home() {
           })()}
           {/* Version watermark below Settings */}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
-            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.4.1</div>
+            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.5</div>
             <div className="text-[9px] text-slate-400">DAK 360</div>
           </div>
         </div>

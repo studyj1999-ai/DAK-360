@@ -227,7 +227,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.4.1</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.5</Badge>
       </header>
 
       {/* Tab strip */}
@@ -419,7 +419,18 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.4.1", date: "5 Nov 2026", current: true,
+    version: "v1.5", date: "5 Nov 2026", current: true,
+    title: "The calculator you pick is the calculator you see",
+    changes: [
+      { kind: "new", text: "Calculators — once you pick a scheme the big grid collapses into a one-line chip rail pinned under the back bar, so the selector and the calculation share the first screen instead of hiding the results below the fold" },
+      { kind: "new", text: "Scheme cards everywhere in Calculators are small and tight — icon and code, one line — and the active calculator wears its own colour strip" },
+      { kind: "faster", text: "Every calculator now opens on a representative amount (₹5 lakh MIS, ₹1 lakh TD, ₹1.5 lakh PPF) instead of the bare minimum, so the first result is meaningful" },
+      { kind: "fixed", text: "Booking Rates rows carry their price on the right spine — ₹2.50, ₹5 / 20 g, from ₹28 — one glance, the same pattern the savings rows always had" },
+      { kind: "fixed", text: "Switching calculators from the chip rail keeps the panel in view — no more scrolling blind" },
+    ],
+  },
+  {
+    version: "v1.4.1", date: "5 Nov 2026",
     title: "PLI policies read as calm as RPLI",
     changes: [
       { kind: "fixed", text: "PLI policy cards — scheme names, pitch lines, bonus figures and age labels now sit in the same deep postal-maroon tone RPLI always had, instead of shouting bright red" },
