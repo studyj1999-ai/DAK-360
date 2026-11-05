@@ -9,6 +9,7 @@ import {
   BookOpen,
   BookOpenText,
   CheckCheck,
+  CloudDownload,
   Code2,
   Compass,
   Database,
@@ -228,7 +229,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.2</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.3</Badge>
       </header>
 
       {/* Tab strip */}
@@ -394,36 +395,71 @@ const AI_STYLE_META: { id: AiStyle; label: string; desc: string; icon: typeof Za
   { id: "exam", label: "Exam focus", desc: "Framed like a marked answer — rule, memory hook, PYQ angle, revision note", icon: Target },
 ];
 
-/** What shipped, when — mirrored on GitHub as tagged releases (v1.0 · v1.1 · v1.2). */
-const VERSION_HISTORY: { version: string; date: string; title: string; items: string[]; current?: boolean }[] = [
+/**
+ * The changelog — managed like a real product. Every release is one entry,
+ * every change is filed under exactly one of five kinds, and the same note
+ * ships to three places at once: this card, the git tag, and the GitHub
+ * release. Newest first; the current build carries the "This build" mark.
+ */
+type ChangeKind = "new" | "faster" | "fixed" | "rates" | "content";
+
+const CHANGE_KIND_META: Record<ChangeKind, { label: string; chip: string }> = {
+  new: { label: "New", chip: "border-primary/50 bg-primary/10 text-primary" },
+  faster: { label: "Faster", chip: "border-amber-400/60 bg-amber-400/10 text-amber-700 dark:text-amber-300" },
+  fixed: { label: "Fixed", chip: "border-red-400/60 bg-red-400/10 text-red-700 dark:text-red-300" },
+  rates: { label: "Rates", chip: "border-emerald-400/60 bg-emerald-400/10 text-emerald-700 dark:text-emerald-300" },
+  content: { label: "Content", chip: "border-violet-400/60 bg-violet-400/10 text-violet-700 dark:text-violet-300" },
+};
+
+interface ReleaseEntry {
+  version: string;
+  date: string;
+  title: string;
+  current?: boolean;
+  changes: { kind: ChangeKind; text: string }[];
+}
+
+const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.2", date: "5 Nov 2026", current: true,
+    version: "v1.3", date: "5 Nov 2026", current: true,
+    title: "The changelog, managed like a real product",
+    changes: [
+      { kind: "new", text: "Software update page — up-to-date status and \u201cWhat\u2019s new\u201d, laid out like a phone\u2019s settings" },
+      { kind: "new", text: "Every change now filed under one of five kinds — New, Faster, Fixed, Rates, Content" },
+      { kind: "content", text: "v1.0–v1.2 histories rebuilt from the git record — real dates, real commits, no filler" },
+    ],
+  },
+  {
+    version: "v1.2", date: "5 Nov 2026",
     title: "Settings that actually do something",
-    items: [
-      "DAK AI answer style — brief, balanced, detailed or exam focus, saved on the device",
-      "Start screen choice — the welcome tour or straight into the dashboard",
-      "Backup export & restore — one JSON file carries progress to any device",
-      "The developer card rebuilt — display typography and live library numbers",
+    changes: [
+      { kind: "new", text: "DAK AI answer style — brief, balanced, detailed or exam focus, saved on the device" },
+      { kind: "new", text: "Start screen choice — the welcome tour or straight into the dashboard" },
+      { kind: "new", text: "Backup export & restore — one JSON file carries progress to any device" },
+      { kind: "new", text: "The developer card rebuilt — display typography and live library numbers" },
     ],
   },
   {
     version: "v1.1", date: "4–5 Nov 2026",
     title: "Match the official record",
-    items: [
-      "Full-app dark mode — deep graphite canvas, 290+ dark variants, sun/moon toggle",
-      "Speed Post rebuilt on the official 24/48-hour guaranteed delivery tiers",
-      "Academy — franking solution in the payment chapter; PA/SA syllabus trimmed to postal topics",
-      "PLI/RPLI — India-Post-red identity, SovereignTrustBand, three misinformation fixes from official PDFs",
+    changes: [
+      { kind: "new", text: "Full-app dark mode — deep graphite canvas, 290+ dark variants, sun/moon toggle" },
+      { kind: "rates", text: "Speed Post rebuilt on the official 24/48-hour guaranteed D+1/D+2 tiers from indiapost.gov.in" },
+      { kind: "content", text: "Franking solution in the payment chapter; PA/SA syllabus trimmed to postal topics" },
+      { kind: "fixed", text: "Three PLI/RPLI misinformation items corrected from official portal PDFs — AEA money-back schedule, Sumangal entry window, Yugal Suraksha spouse rule" },
+      { kind: "fixed", text: "Three-layer AI engine hardened for serverless — no more empty replies on cold starts" },
     ],
   },
   {
     version: "v1.0", date: "30 Oct 2026",
     title: "First release",
-    items: [
-      "The complete app in one build — Academy, Bookings, Business, every finder and calculator",
-      "DAK AI with the three-layer engine and the knowledge bank",
-      "Four workspace roles and on-device reading progress",
-      "PWA — installable, works offline",
+    changes: [
+      { kind: "new", text: "The complete app in one build — Academy, Bookings, Business, every finder and calculator" },
+      { kind: "new", text: "DAK AI with the three-layer engine and the knowledge bank" },
+      { kind: "new", text: "Four workspace roles — Aspirant, Employee, Customer, Admin" },
+      { kind: "new", text: "PWA — installable, works offline" },
+      { kind: "fixed", text: "Barcode and Article Finder camera on real devices" },
+      { kind: "content", text: "All POSB schemes brought to current rates; the colourful infographic chapter reader" },
     ],
   },
 ];
@@ -859,6 +895,58 @@ function AboutTab({
         </div>
       </section>
 
+      {/* software update — the phone-style status + what's new */}
+      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/30 px-5 py-4">
+          <h2 className="text-sm font-bold flex items-center gap-2">
+            <CloudDownload className="h-4 w-4 text-primary" /> Software update
+          </h2>
+        </div>
+        <div className="p-5 space-y-4">
+          {/* status row */}
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <CheckCheck className="h-5 w-5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold">DAK 360 is up to date</p>
+              <p className="text-[11px] text-muted-foreground">{RELEASES[0].version} · built {RELEASES[0].date}</p>
+            </div>
+            <span className="shrink-0 rounded-full border border-primary/60 bg-primary/10 px-2.5 py-1 text-[10px] font-black tabular-nums text-primary">
+              {RELEASES[0].version}
+            </span>
+          </div>
+
+          <div className="border-t border-border" />
+
+          {/* what's new in this build */}
+          <div>
+            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
+              What&apos;s new in {RELEASES[0].version}
+            </p>
+            <p className="mt-1 text-xs font-bold">{RELEASES[0].title}</p>
+            <ul className="mt-2.5 space-y-2">
+              {RELEASES[0].changes.map((c) => {
+                const meta = CHANGE_KIND_META[c.kind];
+                return (
+                  <li key={c.text} className="flex items-start gap-2.5">
+                    <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}>
+                      {meta.label}
+                    </span>
+                    <span className="min-w-0 flex-1 text-[11px] leading-[1.65] text-muted-foreground">{c.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-border bg-muted/20 px-5 py-3">
+          <p className="text-[10px] leading-4 text-muted-foreground">
+            Updates arrive silently — refresh or reopen the app and you are on the latest build. Every release is preserved on GitHub the moment it ships.
+          </p>
+        </div>
+      </section>
+
       {/* install + links */}
       <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
         <div className="border-b border-border bg-muted/30 px-5 py-4">
@@ -1032,7 +1120,7 @@ function AboutTab({
           </p>
         </div>
         <ol className="divide-y divide-border">
-          {VERSION_HISTORY.map((v) => (
+          {RELEASES.map((v) => (
             <li key={v.version} className={`px-5 py-4 ${v.current ? "bg-primary/[0.04]" : ""}`}>
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className={`rounded-full border px-2 py-0.5 text-[10px] font-black tabular-nums ${v.current ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-muted/30 text-muted-foreground"}`}>
@@ -1046,13 +1134,18 @@ function AboutTab({
                 )}
               </div>
               <p className="mt-2 text-xs font-bold">{v.title}</p>
-              <ul className="mt-1.5 space-y-1">
-                {v.items.map((it) => (
-                  <li key={it} className="flex gap-2 text-[11px] leading-[1.6] text-muted-foreground">
-                    <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-primary/70" />
-                    {it}
-                  </li>
-                ))}
+              <ul className="mt-2 space-y-2">
+                {v.changes.map((c) => {
+                  const meta = CHANGE_KIND_META[c.kind];
+                  return (
+                    <li key={c.text} className="flex items-start gap-2.5">
+                      <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}>
+                        {meta.label}
+                      </span>
+                      <span className="min-w-0 flex-1 text-[11px] leading-[1.65] text-muted-foreground">{c.text}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </li>
           ))}
