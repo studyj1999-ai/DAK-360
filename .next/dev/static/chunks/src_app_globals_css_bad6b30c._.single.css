@@ -1477,6 +1477,10 @@
     height: 18px;
   }
 
+  .h-\[26px\] {
+    height: 26px;
+  }
+
   .h-\[54px\] {
     height: 54px;
   }
@@ -1733,6 +1737,14 @@
     max-width: 88%;
   }
 
+  .max-w-\[92px\] {
+    max-width: 92px;
+  }
+
+  .max-w-\[104px\] {
+    max-width: 104px;
+  }
+
   .max-w-\[300px\] {
     max-width: 300px;
   }
@@ -1911,6 +1923,14 @@
 
   .resize-none {
     resize: none;
+  }
+
+  .scroll-mt-2 {
+    scroll-margin-top: calc(var(--spacing) * 2);
+  }
+
+  .scroll-mt-14 {
+    scroll-margin-top: calc(var(--spacing) * 14);
   }
 
   .scroll-mt-24 {
@@ -8753,6 +8773,12 @@
   @media (min-width: 48rem) {
     .md\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .md\:grid-cols-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
 

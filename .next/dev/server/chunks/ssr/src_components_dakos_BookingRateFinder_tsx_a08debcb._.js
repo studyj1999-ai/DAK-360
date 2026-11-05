@@ -73,7 +73,8 @@ const FLAT_ROWS = [
             "Write inside, fold and seal the flaps",
             "Drop it in the box — no envelope needed"
         ],
-        priceHint: "₹2.50 each"
+        priceHint: "₹2.50",
+        hintCaption: "each"
     },
     {
         id: "postcard",
@@ -89,7 +90,8 @@ const FLAT_ROWS = [
             "Write the message on the reverse",
             "Address side up — the stamp rides there"
         ],
-        priceHint: "50 paise each"
+        priceHint: "50 paise",
+        hintCaption: "each"
     }
 ];
 const EMO_ROW = {
@@ -102,23 +104,46 @@ const EMO_ROW = {
     needsBand: false,
     weightChips: [],
     counterSteps: EMO_COUNTER_STEPS,
-    priceHint: "₹1 per ₹20 sent",
+    priceHint: "₹1 / ₹20",
+    hintCaption: "commission",
     isEmo: true
 };
 const PRICE_HINTS = {
-    letter: "₹5 per 20 g",
-    "book-post": "₹4 per 50 g",
-    "gyan-post": "₹20 up to 300 g",
-    parcel: "slabs × destination band",
-    "speed-document": "₹19 local · ₹47 India",
-    "speed-parcel": "express · tracked · POD ₹10"
+    letter: {
+        hint: "₹5 / 20 g",
+        caption: "starting at"
+    },
+    "book-post": {
+        hint: "₹4 / 50 g",
+        caption: "starting at"
+    },
+    "gyan-post": {
+        hint: "₹20",
+        caption: "up to 300 g"
+    },
+    parcel: {
+        hint: "from ₹28",
+        caption: "slabs × band"
+    },
+    "speed-document": {
+        hint: "from ₹19",
+        caption: "₹47 all-India"
+    },
+    "speed-parcel": {
+        hint: "from ₹28",
+        caption: "tracked · POD ₹10"
+    }
 };
 const DESK_ROWS = [
     ...FLAT_ROWS,
-    ...__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BOOKING_SERVICES_META"].map((s)=>({
+    ...__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BOOKING_SERVICES_META"].map((s)=>{
+        const p = PRICE_HINTS[s.id];
+        return {
             ...s,
-            priceHint: PRICE_HINTS[s.id] ?? ""
-        })),
+            priceHint: p?.hint ?? "",
+            hintCaption: p?.caption
+        };
+    }),
     EMO_ROW
 ];
 const rupees = (n)=>`₹${n.toLocaleString("en-IN", {
@@ -146,7 +171,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 children: "Weight slab"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 171,
+                                lineNumber: 178,
                                 columnNumber: 13
                             }, this),
                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DESTINATION_BANDS"].map((b)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -154,18 +179,18 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                     children: b.label
                                 }, b.id, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 173,
+                                    lineNumber: 180,
                                     columnNumber: 15
                                 }, this))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 170,
+                        lineNumber: 177,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                    lineNumber: 169,
+                    lineNumber: 176,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -180,7 +205,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: s.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 184,
+                                        lineNumber: 191,
                                         columnNumber: 17
                                     }, this),
                                     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DESTINATION_BANDS"].map((b)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -188,13 +213,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                             children: rupees(s[keyOf[b.id]])
                                         }, b.id, false, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 186,
+                                            lineNumber: 193,
                                             columnNumber: 19
                                         }, this))
                                 ]
                             }, s.maxGrams, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 183,
+                                lineNumber: 190,
                                 columnNumber: 15
                             }, this);
                         }),
@@ -206,7 +231,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                     children: "Each addl. 1 kg after 5 kg"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 194,
+                                    lineNumber: 201,
                                     columnNumber: 13
                                 }, this),
                                 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DESTINATION_BANDS"].map((b)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -214,30 +239,30 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: rupees(addlPerKg[b.id])
                                     }, b.id, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 196,
+                                        lineNumber: 203,
                                         columnNumber: 15
                                     }, this))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 193,
+                            lineNumber: 200,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                    lineNumber: 179,
+                    lineNumber: 186,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-            lineNumber: 168,
+            lineNumber: 175,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-        lineNumber: 167,
+        lineNumber: 174,
         columnNumber: 5
     }, this);
 }
@@ -328,7 +353,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 272,
+                        lineNumber: 279,
                         columnNumber: 9
                     }, this),
                     svc.description,
@@ -336,7 +361,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 271,
+                lineNumber: 278,
                 columnNumber: 7
             }, this),
             isEmo && emoQuote && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -352,14 +377,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "mr-1 inline h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 280,
+                                        lineNumber: 287,
                                         columnNumber: 47
                                     }, this),
                                     "eMO rate calculator"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 280,
+                                lineNumber: 287,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -368,13 +393,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 children: "💸 money counter"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 281,
+                                lineNumber: 288,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 279,
+                        lineNumber: 286,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -389,14 +414,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 className: "mr-1 inline h-3 w-3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 286,
+                                                lineNumber: 293,
                                                 columnNumber: 46
                                             }, this),
                                             "Amount to send (₹)"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 286,
+                                        lineNumber: 293,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -410,7 +435,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "mt-1 h-9 text-xs"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 287,
+                                        lineNumber: 294,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -425,18 +450,18 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 ]
                                             }, chip, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 299,
+                                                lineNumber: 306,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 297,
+                                        lineNumber: 304,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 285,
+                                lineNumber: 292,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -447,7 +472,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: "How the commission works"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 315,
+                                        lineNumber: 322,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -455,7 +480,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: "₹1 for every ₹20 or part thereof — so ₹100 costs ₹5, ₹501 costs ₹26 (26 units)."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 316,
+                                        lineNumber: 323,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -463,7 +488,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: "Need to send more?"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 317,
+                                        lineNumber: 324,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -477,19 +502,19 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 318,
+                                        lineNumber: 325,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 314,
+                                lineNumber: 321,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 284,
+                        lineNumber: 291,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -502,7 +527,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                     children: emoQuote.methodNote
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 325,
+                                    lineNumber: 332,
                                     columnNumber: 17
                                 }, this),
                                 emoQuote.warnings.map((w)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -512,26 +537,26 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 className: "mt-0.5 h-3 w-3 shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 328,
+                                                lineNumber: 335,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: w
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 329,
+                                                lineNumber: 336,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, w, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 327,
+                                        lineNumber: 334,
                                         columnNumber: 19
                                     }, this))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 324,
+                            lineNumber: 331,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "space-y-2",
@@ -553,7 +578,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 337,
+                                                    lineNumber: 344,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -561,7 +586,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: rupees(emoQuote.total)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 340,
+                                                    lineNumber: 347,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -569,13 +594,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: "amount + commission, payable at the counter"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 341,
+                                                    lineNumber: 348,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 336,
+                                            lineNumber: 343,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -586,7 +611,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: "commission"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 344,
+                                                    lineNumber: 351,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -594,7 +619,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: rupees(emoQuote.commission)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 345,
+                                                    lineNumber: 352,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -602,19 +627,19 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: "₹1 per ₹20 or part"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 346,
+                                                    lineNumber: 353,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 343,
+                                            lineNumber: 350,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 335,
+                                    lineNumber: 342,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -627,20 +652,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     className: "mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 351,
+                                                    lineNumber: 358,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: emoQuote.methodNote
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 352,
+                                                    lineNumber: 359,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 350,
+                                            lineNumber: 357,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -650,43 +675,43 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     className: "mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 355,
+                                                    lineNumber: 362,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: emoQuote.effectiveNote
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 356,
+                                                    lineNumber: 363,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 354,
+                                            lineNumber: 361,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 349,
+                                    lineNumber: 356,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 334,
+                            lineNumber: 341,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 322,
+                        lineNumber: 329,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 278,
+                lineNumber: 285,
                 columnNumber: 9
             }, this),
             !isEmo && !isFlat && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Card"], {
@@ -703,7 +728,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 369,
+                                lineNumber: 376,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -715,13 +740,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 370,
+                                lineNumber: 377,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 368,
+                        lineNumber: 375,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -736,14 +761,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 className: "mr-1 inline h-3 w-3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 375,
+                                                lineNumber: 382,
                                                 columnNumber: 46
                                             }, this),
                                             "Weight (grams)"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 375,
+                                        lineNumber: 382,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -756,7 +781,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "mt-1 h-9 text-xs"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 376,
+                                        lineNumber: 383,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -768,18 +793,18 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 children: chip >= 1000 ? `${chip / 1000}kg` : `${chip}g`
                                             }, chip, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 387,
+                                                lineNumber: 394,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 385,
+                                        lineNumber: 392,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 374,
+                                lineNumber: 381,
                                 columnNumber: 13
                             }, this),
                             svc.needsBand ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -791,14 +816,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 className: "mr-1 inline h-3 w-3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 406,
+                                                lineNumber: 413,
                                                 columnNumber: 48
                                             }, this),
                                             "Destination band"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 406,
+                                        lineNumber: 413,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -813,7 +838,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: b.label
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 419,
+                                                        lineNumber: 426,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -821,24 +846,24 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: b.hint
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 420,
+                                                        lineNumber: 427,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, b.id, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 409,
+                                                lineNumber: 416,
                                                 columnNumber: 21
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 407,
+                                        lineNumber: 414,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 405,
+                                lineNumber: 412,
                                 columnNumber: 15
                             }, this) : svc.id === "speed-document" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 children: [
@@ -849,14 +874,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 className: "mr-1 inline h-3 w-3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 427,
+                                                lineNumber: 434,
                                                 columnNumber: 48
                                             }, this),
                                             "Delivery distance"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 427,
+                                        lineNumber: 434,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -882,7 +907,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: opt.label
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 443,
+                                                        lineNumber: 450,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -890,30 +915,30 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: opt.hint
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 444,
+                                                        lineNumber: 451,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, String(opt.id), true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 433,
+                                                lineNumber: 440,
                                                 columnNumber: 21
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 428,
+                                        lineNumber: 435,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 426,
+                                lineNumber: 433,
                                 columnNumber: 15
                             }, this) : null
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 373,
+                        lineNumber: 380,
                         columnNumber: 11
                     }, this),
                     svc.id === "speed-parcel" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -926,7 +951,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 className: "mt-0.5 h-3.5 w-3.5 accent-primary"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 455,
+                                lineNumber: 462,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -937,7 +962,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: "Add Proof of Delivery (₹10 per article)"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 462,
+                                        lineNumber: 469,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -945,19 +970,19 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: "Signed delivery confirmation, charged in addition to Speed Post charges."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 463,
+                                        lineNumber: 470,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 461,
+                                lineNumber: 468,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 454,
+                        lineNumber: 461,
                         columnNumber: 13
                     }, this),
                     isParcelFamily && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -975,7 +1000,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 className: "h-3.5 w-3.5 text-violet-600 dark:text-violet-400"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 477,
+                                                lineNumber: 484,
                                                 columnNumber: 19
                                             }, this),
                                             "Volumetric weight check",
@@ -984,13 +1009,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 children: "— big but light parcels"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 479,
+                                                lineNumber: 486,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 476,
+                                        lineNumber: 483,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -998,13 +1023,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: showVolumetric ? "HIDE" : "OPEN"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 481,
+                                        lineNumber: 488,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 471,
+                                lineNumber: 478,
                                 columnNumber: 15
                             }, this),
                             showVolumetric && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1019,7 +1044,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 children: "higher"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 486,
+                                                lineNumber: 493,
                                                 columnNumber: 42
                                             }, this),
                                             " of gross and volumetric weight. Volumetric weight = volume ÷ ",
@@ -1028,7 +1053,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 485,
+                                        lineNumber: 492,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1054,7 +1079,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: s.label
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 504,
+                                                        lineNumber: 511,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1062,18 +1087,18 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: s.hint
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 505,
+                                                        lineNumber: 512,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, s.id, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 494,
+                                                lineNumber: 501,
                                                 columnNumber: 23
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 489,
+                                        lineNumber: 496,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1087,7 +1112,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Length (cm)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 513,
+                                                            lineNumber: 520,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -1099,13 +1124,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             className: "mt-0.5 h-8 text-xs"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 514,
+                                                            lineNumber: 521,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 512,
+                                                    lineNumber: 519,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1115,7 +1140,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Breadth (cm)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 517,
+                                                            lineNumber: 524,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -1127,13 +1152,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             className: "mt-0.5 h-8 text-xs"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 518,
+                                                            lineNumber: 525,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 516,
+                                                    lineNumber: 523,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1143,7 +1168,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Height (cm)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 521,
+                                                            lineNumber: 528,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -1155,13 +1180,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             className: "mt-0.5 h-8 text-xs"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 522,
+                                                            lineNumber: 529,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 520,
+                                                    lineNumber: 527,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
@@ -1174,7 +1199,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Outer diameter (cm)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 528,
+                                                            lineNumber: 535,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -1186,13 +1211,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             className: "mt-0.5 h-8 text-xs"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 529,
+                                                            lineNumber: 536,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 527,
+                                                    lineNumber: 534,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1202,7 +1227,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Roll length (cm)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 532,
+                                                            lineNumber: 539,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Input"], {
@@ -1214,20 +1239,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             className: "mt-0.5 h-8 text-xs"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 533,
+                                                            lineNumber: 540,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 531,
+                                                    lineNumber: 538,
                                                     columnNumber: 25
                                                 }, this)
                                             ]
                                         }, void 0, true)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 509,
+                                        lineNumber: 516,
                                         columnNumber: 19
                                     }, this),
                                     vol.volumetricKg !== null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1241,7 +1266,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: vol.formulaNote
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 541,
+                                                        lineNumber: 548,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1252,13 +1277,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 542,
+                                                        lineNumber: 549,
                                                         columnNumber: 25
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 540,
+                                                lineNumber: 547,
                                                 columnNumber: 23
                                             }, this),
                                             billable && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1268,13 +1293,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         className: "mt-0.5 h-3 w-3 shrink-0 text-amber-600 dark:text-amber-400"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 547,
+                                                        lineNumber: 554,
                                                         columnNumber: 29
                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"], {
                                                         className: "mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 549,
+                                                        lineNumber: 556,
                                                         columnNumber: 29
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1284,13 +1309,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 551,
+                                                        lineNumber: 558,
                                                         columnNumber: 27
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 545,
+                                                lineNumber: 552,
                                                 columnNumber: 25
                                             }, this),
                                             vol.warnings.map((w)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1300,38 +1325,38 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             className: "mt-0.5 h-3 w-3 shrink-0"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 559,
+                                                            lineNumber: 566,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: w
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 560,
+                                                            lineNumber: 567,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, w, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 558,
+                                                    lineNumber: 565,
                                                     columnNumber: 25
                                                 }, this))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 539,
+                                        lineNumber: 546,
                                         columnNumber: 21
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 484,
+                                lineNumber: 491,
                                 columnNumber: 17
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 470,
+                        lineNumber: 477,
                         columnNumber: 13
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1344,7 +1369,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "mt-0.5 h-3 w-3 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 574,
+                                        lineNumber: 581,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1355,13 +1380,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 575,
+                                        lineNumber: 582,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 573,
+                                lineNumber: 580,
                                 columnNumber: 15
                             }, this),
                             !ready ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1373,7 +1398,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 579,
+                                lineNumber: 586,
                                 columnNumber: 15
                             }, this) : quote && quote.baseAmount > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "space-y-2",
@@ -1388,7 +1413,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: quote.slabLabel
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 586,
+                                                        lineNumber: 593,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1396,7 +1421,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: rupees(quote.baseAmount)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 589,
+                                                        lineNumber: 596,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1404,13 +1429,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: "verified tariff"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 590,
+                                                        lineNumber: 597,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 585,
+                                                lineNumber: 592,
                                                 columnNumber: 19
                                             }, this),
                                             quote.totalWithGst !== null && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1427,13 +1452,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                                 children: rupees(quote.totalWithGst)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                                lineNumber: 595,
+                                                                lineNumber: 602,
                                                                 columnNumber: 71
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 594,
+                                                        lineNumber: 601,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1441,19 +1466,19 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         children: "indicative payable"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 597,
+                                                        lineNumber: 604,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 593,
+                                                lineNumber: 600,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 584,
+                                        lineNumber: 591,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1466,20 +1491,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         className: "mt-0.5 h-3 w-3 shrink-0 text-primary"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 604,
+                                                        lineNumber: 611,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: quote.methodNote
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 605,
+                                                        lineNumber: 612,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 603,
+                                                lineNumber: 610,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1489,20 +1514,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                         className: "mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 608,
+                                                        lineNumber: 615,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: quote.effectiveNote
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 609,
+                                                        lineNumber: 616,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 607,
+                                                lineNumber: 614,
                                                 columnNumber: 19
                                             }, this),
                                             quote.warnings.map((w)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1512,32 +1537,32 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             className: "mt-0.5 h-3 w-3 shrink-0"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 613,
+                                                            lineNumber: 620,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: w
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 614,
+                                                            lineNumber: 621,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, w, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 612,
+                                                    lineNumber: 619,
                                                     columnNumber: 21
                                                 }, this))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 602,
+                                        lineNumber: 609,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 583,
+                                lineNumber: 590,
                                 columnNumber: 15
                             }, this) : quote ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "space-y-1.5",
@@ -1551,7 +1576,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 621,
+                                        lineNumber: 628,
                                         columnNumber: 17
                                     }, this),
                                     quote.warnings.map((w)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1561,20 +1586,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     className: "mt-0.5 h-3 w-3 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 624,
+                                                    lineNumber: 631,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: w
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 625,
+                                                    lineNumber: 632,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, w, true, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 623,
+                                            lineNumber: 630,
                                             columnNumber: 19
                                         }, this)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1582,26 +1607,26 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: quote.methodNote
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 628,
+                                        lineNumber: 635,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 620,
+                                lineNumber: 627,
                                 columnNumber: 15
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                 className: "text-[10px] leading-4 text-muted-foreground",
                                 children: "Enter a valid weight to see the rate."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 631,
+                                lineNumber: 638,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 571,
+                        lineNumber: 578,
                         columnNumber: 11
                     }, this),
                     parcelTable && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1616,7 +1641,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "h-3.5 w-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 643,
+                                        lineNumber: 650,
                                         columnNumber: 17
                                     }, this),
                                     showTable ? "Hide" : "View",
@@ -1626,7 +1651,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 638,
+                                lineNumber: 645,
                                 columnNumber: 15
                             }, this),
                             showTable && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1639,7 +1664,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         activeWeight: volActive && billable ? billable.billableGrams : weight
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 648,
+                                        lineNumber: 655,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1647,30 +1672,30 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: "GST is stated as applicable over these rates; value-added services are charged separately. Source: S.O. 4241(E), Gazette dated 31.07.2026."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 649,
+                                        lineNumber: 656,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 647,
+                                lineNumber: 654,
                                 columnNumber: 17
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 637,
+                        lineNumber: 644,
                         columnNumber: 13
                     }, this),
                     (svc.id === "parcel" || svc.id === "speed-parcel") && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ServiceStandardsCard, {}, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 658,
+                        lineNumber: 665,
                         columnNumber: 66
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 367,
+                lineNumber: 374,
                 columnNumber: 9
             }, this),
             isFlat && quote && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1686,7 +1711,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: quote.slabLabel
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 667,
+                                        lineNumber: 674,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1694,7 +1719,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: rupees(quote.baseAmount)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 668,
+                                        lineNumber: 675,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1702,13 +1727,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         children: "verified tariff"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 669,
+                                        lineNumber: 676,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 666,
+                                lineNumber: 673,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1717,20 +1742,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                     "one flat price —",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 672,
+                                        lineNumber: 679,
                                         columnNumber: 31
                                     }, this),
                                     "no weight steps"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 671,
+                                lineNumber: 678,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 665,
+                        lineNumber: 672,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1743,20 +1768,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "mt-0.5 h-3 w-3 shrink-0 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 677,
+                                        lineNumber: 684,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: quote.methodNote
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 678,
+                                        lineNumber: 685,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 676,
+                                lineNumber: 683,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1766,32 +1791,32 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "mt-0.5 h-3 w-3 shrink-0 text-emerald-600 dark:text-emerald-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 681,
+                                        lineNumber: 688,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         children: quote.effectiveNote
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 682,
+                                        lineNumber: 689,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 680,
+                                lineNumber: 687,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 675,
+                        lineNumber: 682,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 664,
+                lineNumber: 671,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1804,7 +1829,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 children: i + 1
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 692,
+                                lineNumber: 699,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1812,24 +1837,24 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 children: step
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 693,
+                                lineNumber: 700,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, step, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 691,
+                        lineNumber: 698,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 689,
+                lineNumber: 696,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-        lineNumber: 269,
+        lineNumber: 276,
         columnNumber: 5
     }, this);
 }
@@ -1852,14 +1877,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "h-3.5 w-3.5 text-sky-600 dark:text-sky-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 712,
+                                        lineNumber: 719,
                                         columnNumber: 13
                                     }, this),
                                     "Service Standards — booking to delivery"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 711,
+                                lineNumber: 718,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1868,13 +1893,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 children: "official"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 715,
+                                lineNumber: 722,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 710,
+                        lineNumber: 717,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1891,7 +1916,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 children: "Category"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 721,
+                                                lineNumber: 728,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -1899,18 +1924,18 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 children: "Delivery time"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 722,
+                                                lineNumber: 729,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 720,
+                                        lineNumber: 727,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 719,
+                                    lineNumber: 726,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -1922,7 +1947,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: row.category
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 728,
+                                                    lineNumber: 735,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1930,29 +1955,29 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: row.time
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 729,
+                                                    lineNumber: 736,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, row.category, true, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 727,
+                                            lineNumber: 734,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 725,
+                                    lineNumber: 732,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 718,
+                            lineNumber: 725,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 717,
+                        lineNumber: 724,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1962,20 +1987,20 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 className: "mt-0.5 h-3 w-3 shrink-0"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 736,
+                                lineNumber: 743,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PARCEL_SERVICE_STANDARDS"].branchOfficeNote
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 737,
+                                lineNumber: 744,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 735,
+                        lineNumber: 742,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1987,14 +2012,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 className: `h-3 w-3 transition-transform ${showLocal ? "rotate-180" : ""}`
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 744,
+                                lineNumber: 751,
                                 columnNumber: 11
                             }, this),
                             showLocal ? "Hide" : "What counts as “Local”?"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 739,
+                        lineNumber: 746,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -2024,36 +2049,36 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                             children: i + 1
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 758,
+                                            lineNumber: 765,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: line
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 759,
+                                            lineNumber: 766,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, i, true, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 757,
+                                    lineNumber: 764,
                                     columnNumber: 17
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 749,
+                            lineNumber: 756,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 747,
+                        lineNumber: 754,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 709,
+                lineNumber: 716,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2069,14 +2094,14 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                         className: "h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 771,
+                                        lineNumber: 778,
                                         columnNumber: 13
                                     }, this),
                                     "Discounts on parcel tariffs"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 770,
+                                lineNumber: 777,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2085,13 +2110,13 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 children: "save more"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 774,
+                                lineNumber: 781,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 769,
+                        lineNumber: 776,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2099,7 +2124,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                         children: "Walk-in customer — daily revenue"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 776,
+                        lineNumber: 783,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2116,7 +2141,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 children: "Daily bookings"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 781,
+                                                lineNumber: 788,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2124,18 +2149,18 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                 children: "Discount"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 782,
+                                                lineNumber: 789,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 780,
+                                        lineNumber: 787,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 779,
+                                    lineNumber: 786,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -2147,7 +2172,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: row.daily
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 788,
+                                                    lineNumber: 795,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2155,29 +2180,29 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                     children: row.discount
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 789,
+                                                    lineNumber: 796,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, row.daily, true, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 787,
+                                            lineNumber: 794,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 785,
+                                    lineNumber: 792,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 778,
+                            lineNumber: 785,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 777,
+                        lineNumber: 784,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2185,7 +2210,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                         children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PARCEL_WALKIN_DISCOUNTS"].note
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 795,
+                        lineNumber: 802,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2197,7 +2222,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                 className: `h-3 w-3 transition-transform ${showContract ? "rotate-180" : ""}`
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 801,
+                                lineNumber: 808,
                                 columnNumber: 11
                             }, this),
                             showContract ? "Hide" : "View",
@@ -2205,7 +2230,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 796,
+                        lineNumber: 803,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -2242,7 +2267,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Monthly revenue"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 817,
+                                                            lineNumber: 824,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2250,7 +2275,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Credit"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 818,
+                                                            lineNumber: 825,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2258,18 +2283,18 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                             children: "Advance"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                            lineNumber: 819,
+                                                            lineNumber: 826,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                    lineNumber: 816,
+                                                    lineNumber: 823,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 815,
+                                                lineNumber: 822,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -2281,7 +2306,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                                 children: row.monthly
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                                lineNumber: 825,
+                                                                lineNumber: 832,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2289,7 +2314,7 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                                 children: row.credit
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                                lineNumber: 826,
+                                                                lineNumber: 833,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2297,29 +2322,29 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                                                 children: row.advance
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                                lineNumber: 827,
+                                                                lineNumber: 834,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, row.monthly, true, {
                                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                        lineNumber: 824,
+                                                        lineNumber: 831,
                                                         columnNumber: 23
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 822,
+                                                lineNumber: 829,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 814,
+                                        lineNumber: 821,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 813,
+                                    lineNumber: 820,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2327,30 +2352,30 @@ function SlabTable({ slabs, addlPerKg, activeBand, activeWeight }) {
                                     children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$bookingRates$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PARCEL_CONTRACT_DISCOUNTS"].note
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 833,
+                                    lineNumber: 840,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 806,
+                            lineNumber: 813,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 804,
+                        lineNumber: 811,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 768,
+                lineNumber: 775,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-        lineNumber: 707,
+        lineNumber: 714,
         columnNumber: 5
     }, this);
 }
@@ -2362,7 +2387,7 @@ function DeskSectionLabel({ icon: Icon, title, note }) {
                 className: "h-3.5 w-3.5 flex-shrink-0 text-primary"
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 845,
+                lineNumber: 852,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2370,14 +2395,14 @@ function DeskSectionLabel({ icon: Icon, title, note }) {
                 children: title
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 846,
+                lineNumber: 853,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "h-px flex-1 bg-border"
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 847,
+                lineNumber: 854,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2385,13 +2410,13 @@ function DeskSectionLabel({ icon: Icon, title, note }) {
                 children: note
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 848,
+                lineNumber: 855,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-        lineNumber: 844,
+        lineNumber: 851,
         columnNumber: 5
     }, this);
 }
@@ -2412,12 +2437,12 @@ function BookingRateFinder() {
                                 className: "h-[18px] w-[18px]"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 864,
+                                lineNumber: 871,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 863,
+                            lineNumber: 870,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2431,7 +2456,7 @@ function BookingRateFinder() {
                                             children: "Booking Rates — what does it cost?"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 868,
+                                            lineNumber: 875,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2440,13 +2465,13 @@ function BookingRateFinder() {
                                             children: "CALCULATED IN-APP"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 869,
+                                            lineNumber: 876,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 867,
+                                    lineNumber: 874,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2454,24 +2479,24 @@ function BookingRateFinder() {
                                     children: "The pricing side of the desk — nothing else. Every booking type sits below with its own rate finder right inside it: tap one, enter the details, and the verified current tariff is calculated here in the app, with the full breakdown shown. For what you may post and how, use the Send Checker — this page answers the price question only."
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 871,
+                                    lineNumber: 878,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                            lineNumber: 866,
+                            lineNumber: 873,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                    lineNumber: 862,
+                    lineNumber: 869,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 861,
+                lineNumber: 868,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(DeskSectionLabel, {
@@ -2480,7 +2505,7 @@ function BookingRateFinder() {
                 note: "tap a type — its rate finder is inside"
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 882,
+                lineNumber: 889,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2501,7 +2526,7 @@ function BookingRateFinder() {
                                         children: svc.icon
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 894,
+                                        lineNumber: 901,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2512,38 +2537,59 @@ function BookingRateFinder() {
                                                 children: svc.title
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 898,
+                                                lineNumber: 905,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "mt-0.5 truncate text-[9px] leading-3 text-muted-foreground",
-                                                children: [
-                                                    svc.priceHint,
-                                                    " — ",
-                                                    svc.description
-                                                ]
-                                            }, void 0, true, {
+                                                children: svc.description
+                                            }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                                lineNumber: 899,
+                                                lineNumber: 906,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 897,
+                                        lineNumber: 904,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "max-w-[104px] shrink-0 text-right",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                className: "truncate text-[10px] font-black leading-4 text-primary tabular-nums",
+                                                children: svc.priceHint
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
+                                                lineNumber: 911,
+                                                columnNumber: 19
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                className: "truncate text-[8px] leading-3 text-muted-foreground",
+                                                children: svc.hintCaption ?? "starting at"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
+                                                lineNumber: 912,
+                                                columnNumber: 19
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
+                                        lineNumber: 910,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
                                         className: `h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 901,
+                                        lineNumber: 914,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 888,
+                                lineNumber: 895,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -2570,34 +2616,34 @@ function BookingRateFinder() {
                                             svc: svc
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                            lineNumber: 912,
+                                            lineNumber: 925,
                                             columnNumber: 23
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                        lineNumber: 911,
+                                        lineNumber: 924,
                                         columnNumber: 21
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                    lineNumber: 905,
+                                    lineNumber: 918,
                                     columnNumber: 19
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 903,
+                                lineNumber: 916,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, svc.id, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 887,
+                        lineNumber: 894,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 883,
+                lineNumber: 890,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2608,7 +2654,7 @@ function BookingRateFinder() {
                         children: "Reference sources:"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 930,
+                        lineNumber: 943,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -2622,13 +2668,13 @@ function BookingRateFinder() {
                                 className: "h-2.5 w-2.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 931,
+                                lineNumber: 944,
                                 columnNumber: 160
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 931,
+                        lineNumber: 944,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -2642,13 +2688,13 @@ function BookingRateFinder() {
                                 className: "h-2.5 w-2.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 932,
+                                lineNumber: 945,
                                 columnNumber: 160
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 932,
+                        lineNumber: 945,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -2662,13 +2708,13 @@ function BookingRateFinder() {
                                 className: "h-2.5 w-2.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 933,
+                                lineNumber: 946,
                                 columnNumber: 150
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 933,
+                        lineNumber: 946,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -2682,13 +2728,13 @@ function BookingRateFinder() {
                                 className: "h-2.5 w-2.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 934,
+                                lineNumber: 947,
                                 columnNumber: 162
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 934,
+                        lineNumber: 947,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -2702,25 +2748,25 @@ function BookingRateFinder() {
                                 className: "h-2.5 w-2.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                                lineNumber: 935,
+                                lineNumber: 948,
                                 columnNumber: 174
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                        lineNumber: 935,
+                        lineNumber: 948,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-                lineNumber: 929,
+                lineNumber: 942,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/BookingRateFinder.tsx",
-        lineNumber: 860,
+        lineNumber: 867,
         columnNumber: 5
     }, this);
 }

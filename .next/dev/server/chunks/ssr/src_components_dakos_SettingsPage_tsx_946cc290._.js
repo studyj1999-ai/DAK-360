@@ -32,6 +32,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$package$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__PackageCheck$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/package-check.js [app-ssr] (ecmascript) <export default as PackageCheck>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$palette$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Palette$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/palette.js [app-ssr] (ecmascript) <export default as Palette>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$pen$2d$tool$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__PenTool$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/pen-tool.js [app-ssr] (ecmascript) <export default as PenTool>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/play.js [app-ssr] (ecmascript) <export default as Play>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$ccw$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCcw$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/rotate-ccw.js [app-ssr] (ecmascript) <export default as RotateCcw>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$scale$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Scale$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/scale.js [app-ssr] (ecmascript) <export default as Scale>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/settings.js [app-ssr] (ecmascript) <export default as Settings>");
@@ -117,6 +118,12 @@ const THEME_KEY = "dakos-theme";
 const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
+// ─── Google Play listing ──────────────────────────────────────────────────────
+// The day the store release goes live, paste the listing URL here and the
+// Google Play row in Settings → About flips from the Soon mark to a live link
+// on its own. Expected shape (package chosen when packaging the store build):
+// https://play.google.com/store/apps/details?id=com.dak360.app
+const PLAY_STORE_URL = null;
 // ─── theme helpers — one source of truth for the whole app ──────────────────
 function readTheme() {
     if ("TURBOPACK compile-time truthy", 1) return "system";
@@ -225,7 +232,7 @@ function SettingsPage({ onNavigate } = {}) {
                 label: "Dashboard"
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 217,
+                lineNumber: 225,
                 columnNumber: 22
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
@@ -240,12 +247,12 @@ function SettingsPage({ onNavigate } = {}) {
                                     className: "h-4.5 w-4.5 text-white"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 223,
+                                    lineNumber: 231,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 222,
+                                lineNumber: 230,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -255,7 +262,7 @@ function SettingsPage({ onNavigate } = {}) {
                                         children: "Settings"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 226,
+                                        lineNumber: 234,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -263,34 +270,34 @@ function SettingsPage({ onNavigate } = {}) {
                                         children: "Appearance · workspace · notifications · data · about"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 227,
+                                        lineNumber: 235,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 225,
+                                lineNumber: 233,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 221,
+                        lineNumber: 229,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
                         variant: "outline",
                         className: "text-[10px] py-0",
-                        children: "v1.4.1"
+                        children: "v1.6"
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 230,
+                        lineNumber: 238,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 220,
+                lineNumber: 228,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -314,20 +321,20 @@ function SettingsPage({ onNavigate } = {}) {
                                 className: "h-3.5 w-3.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 254,
+                                lineNumber: 262,
                                 columnNumber: 15
                             }, this),
                             t.label
                         ]
                     }, t.id, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 239,
+                        lineNumber: 247,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 234,
+                lineNumber: 242,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -351,7 +358,7 @@ function SettingsPage({ onNavigate } = {}) {
                         onChooseStartScreen: chooseStartScreen
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 269,
+                        lineNumber: 277,
                         columnNumber: 11
                     }, this),
                     activeTab === "workspace" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(WorkspaceTab, {
@@ -361,19 +368,19 @@ function SettingsPage({ onNavigate } = {}) {
                         onChooseStyle: chooseAiStyle
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 272,
+                        lineNumber: 280,
                         columnNumber: 11
                     }, this),
                     activeTab === "notifications" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(NotificationsTab, {}, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 275,
+                        lineNumber: 283,
                         columnNumber: 11
                     }, this),
                     activeTab === "data" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(DataTab, {
                         storageBytes: storageBytes
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 278,
+                        lineNumber: 286,
                         columnNumber: 11
                     }, this),
                     activeTab === "about" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(AboutTab, {
@@ -386,19 +393,19 @@ function SettingsPage({ onNavigate } = {}) {
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 281,
+                        lineNumber: 289,
                         columnNumber: 11
                     }, this)
                 ]
             }, activeTab, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 261,
+                lineNumber: 269,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-        lineNumber: 215,
+        lineNumber: 223,
         columnNumber: 5
     }, this);
 }
@@ -440,14 +447,14 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                         className: "h-4 w-4 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 302,
+                                        lineNumber: 310,
                                         columnNumber: 11
                                     }, this),
                                     " Theme"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 301,
+                                lineNumber: 309,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -455,13 +462,13 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                 children: "Saved on this device and applied before the app paints — pick once and every screen follows, instantly."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 304,
+                                lineNumber: 312,
                                 columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 300,
+                        lineNumber: 308,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -485,20 +492,20 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                                 className: "h-3.5 w-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 328,
+                                                lineNumber: 336,
                                                 columnNumber: 17
                                             }, this),
                                             o.label
                                         ]
                                     }, o.id, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 316,
+                                        lineNumber: 324,
                                         columnNumber: 15
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 311,
+                                lineNumber: 319,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -509,19 +516,19 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 334,
+                                lineNumber: 342,
                                 columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 310,
+                        lineNumber: 318,
                         columnNumber: 7
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 299,
+                lineNumber: 307,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -537,14 +544,14 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                         className: "h-4 w-4 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 344,
+                                        lineNumber: 352,
                                         columnNumber: 11
                                     }, this),
                                     " Start screen"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 343,
+                                lineNumber: 351,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -552,13 +559,13 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                 children: "Choose what DAK 360 opens on — the welcome screen or straight into your workspace. Saved on this device and applied on every launch."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 346,
+                                lineNumber: 354,
                                 columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 342,
+                        lineNumber: 350,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -589,7 +596,7 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                         className: `h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 377,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -597,7 +604,7 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                         children: o.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 370,
+                                        lineNumber: 378,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -605,26 +612,26 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                         children: o.desc
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 371,
+                                        lineNumber: 379,
                                         columnNumber: 15
                                     }, this),
                                     active && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCheck$3e$__["CheckCheck"], {
                                         className: "h-3.5 w-3.5 shrink-0 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 372,
+                                        lineNumber: 380,
                                         columnNumber: 26
                                     }, this)
                                 ]
                             }, o.id, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 358,
+                                lineNumber: 366,
                                 columnNumber: 13
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 350,
+                        lineNumber: 358,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -638,25 +645,25 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }) {
                                     children: startScreen === "dashboard" ? "Dashboard" : "Welcome screen"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 379,
+                                    lineNumber: 387,
                                     columnNumber: 21
                                 }, this),
                                 ". Change it any time — next launch follows."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                            lineNumber: 378,
+                            lineNumber: 386,
                             columnNumber: 9
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 377,
+                        lineNumber: 385,
                         columnNumber: 7
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 341,
+                lineNumber: 349,
                 columnNumber: 5
             }, this)
         ]
@@ -713,9 +720,55 @@ const CHANGE_KIND_META = {
 };
 const RELEASES = [
     {
-        version: "v1.4.1",
+        version: "v1.6",
         date: "5 Nov 2026",
         current: true,
+        title: "Install without a store — Play-ready",
+        changes: [
+            {
+                kind: "new",
+                text: "Settings → About — a Google Play row joins the install card. It carries the store link the day the listing goes live; until then it honestly says Soon instead of opening a dead page"
+            },
+            {
+                kind: "new",
+                text: "App icons rebuilt as real PNGs — 512, 192 and a maskable — alongside the SVG original, which is what the Play Store and every phone installer expect"
+            },
+            {
+                kind: "content",
+                text: "The install card now says it in words: the full app installs straight from the page — no store, no account, no download wait"
+            }
+        ]
+    },
+    {
+        version: "v1.5",
+        date: "5 Nov 2026",
+        title: "The calculator you pick is the calculator you see",
+        changes: [
+            {
+                kind: "new",
+                text: "Calculators — once you pick a scheme the big grid collapses into a one-line chip rail pinned under the back bar, so the selector and the calculation share the first screen instead of hiding the results below the fold"
+            },
+            {
+                kind: "new",
+                text: "Scheme cards everywhere in Calculators are small and tight — icon and code, one line — and the active calculator wears its own colour strip"
+            },
+            {
+                kind: "faster",
+                text: "Every calculator now opens on a representative amount (₹5 lakh MIS, ₹1 lakh TD, ₹1.5 lakh PPF) instead of the bare minimum, so the first result is meaningful"
+            },
+            {
+                kind: "fixed",
+                text: "Booking Rates rows carry their price on the right spine — ₹2.50, ₹5 / 20 g, from ₹28 — one glance, the same pattern the savings rows always had"
+            },
+            {
+                kind: "fixed",
+                text: "Switching calculators from the chip rail keeps the panel in view — no more scrolling blind"
+            }
+        ]
+    },
+    {
+        version: "v1.4.1",
+        date: "5 Nov 2026",
         title: "PLI policies read as calm as RPLI",
         changes: [
             {
@@ -876,14 +929,14 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         className: "h-4 w-4 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 491,
+                                        lineNumber: 519,
                                         columnNumber: 11
                                     }, this),
                                     " Workspace role"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 490,
+                                lineNumber: 518,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -891,13 +944,13 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                 children: "Choose how you use DAK 360. The role is saved on this device, appears in the home greeting, and DAK AI tailors its answers to it — every workspace stays open to everyone."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 493,
+                                lineNumber: 521,
                                 columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 489,
+                        lineNumber: 517,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -917,7 +970,7 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         className: `h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 517,
+                                        lineNumber: 545,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -925,7 +978,7 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         children: meta.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 518,
+                                        lineNumber: 546,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -933,26 +986,26 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         children: meta.desc
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 519,
+                                        lineNumber: 547,
                                         columnNumber: 15
                                     }, this),
                                     active && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCheck$3e$__["CheckCheck"], {
                                         className: "h-3.5 w-3.5 shrink-0 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 520,
+                                        lineNumber: 548,
                                         columnNumber: 26
                                     }, this)
                                 ]
                             }, r, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 505,
+                                lineNumber: 533,
                                 columnNumber: 13
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 499,
+                        lineNumber: 527,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -966,25 +1019,25 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                     children: ROLE_META[role].label
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 527,
+                                    lineNumber: 555,
                                     columnNumber: 25
                                 }, this),
                                 ". Switching changes the greeting and how DAK AI answers — it never locks a tool away."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                            lineNumber: 526,
+                            lineNumber: 554,
                             columnNumber: 9
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 525,
+                        lineNumber: 553,
                         columnNumber: 7
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 488,
+                lineNumber: 516,
                 columnNumber: 5
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1000,14 +1053,14 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         className: "h-4 w-4 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 536,
+                                        lineNumber: 564,
                                         columnNumber: 11
                                     }, this),
                                     " DAK AI answer style"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 535,
+                                lineNumber: 563,
                                 columnNumber: 9
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1018,7 +1071,7 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         children: "who"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 539,
+                                        lineNumber: 567,
                                         columnNumber: 162
                                     }, this),
                                     " you are, the style sets ",
@@ -1026,20 +1079,20 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         children: "how much"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 539,
+                                        lineNumber: 567,
                                         columnNumber: 199
                                     }, this),
                                     " you get."
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 538,
+                                lineNumber: 566,
                                 columnNumber: 9
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 534,
+                        lineNumber: 562,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1058,7 +1111,7 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         className: `h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 559,
+                                        lineNumber: 587,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1066,7 +1119,7 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         children: s.label
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 560,
+                                        lineNumber: 588,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1074,26 +1127,26 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                         children: s.desc
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 561,
+                                        lineNumber: 589,
                                         columnNumber: 15
                                     }, this),
                                     active && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCheck$3e$__["CheckCheck"], {
                                         className: "h-3.5 w-3.5 shrink-0 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 562,
+                                        lineNumber: 590,
                                         columnNumber: 26
                                     }, this)
                                 ]
                             }, s.id, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 547,
+                                lineNumber: 575,
                                 columnNumber: 13
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 542,
+                        lineNumber: 570,
                         columnNumber: 7
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1107,25 +1160,25 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }) {
                                     children: AI_STYLE_META.find((s)=>s.id === aiStyle)?.label
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 569,
+                                    lineNumber: 597,
                                     columnNumber: 25
                                 }, this),
                                 " — saved on this device, applied from your next question in DAK AI."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                            lineNumber: 568,
+                            lineNumber: 596,
                             columnNumber: 9
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 567,
+                        lineNumber: 595,
                         columnNumber: 7
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 533,
+                lineNumber: 561,
                 columnNumber: 5
             }, this)
         ]
@@ -1151,14 +1204,14 @@ function NotificationsTab() {
                                 className: "h-4 w-4 text-primary"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 591,
+                                lineNumber: 619,
                                 columnNumber: 11
                             }, this),
                             " Notifications"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 590,
+                        lineNumber: 618,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1170,13 +1223,13 @@ function NotificationsTab() {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 593,
+                        lineNumber: 621,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 589,
+                lineNumber: 617,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1191,12 +1244,12 @@ function NotificationsTab() {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 600,
+                                    lineNumber: 628,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 599,
+                                lineNumber: 627,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1207,7 +1260,7 @@ function NotificationsTab() {
                                         children: "Mark every order as read"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 603,
+                                        lineNumber: 631,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1215,13 +1268,13 @@ function NotificationsTab() {
                                         children: "Clears the unread count on the bell — the orders stay in the list with their PDF links."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 604,
+                                        lineNumber: 632,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 602,
+                                lineNumber: 630,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1236,13 +1289,13 @@ function NotificationsTab() {
                                 children: done === "read" ? "Done" : "Mark read"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 606,
+                                lineNumber: 634,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 598,
+                        lineNumber: 626,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1254,12 +1307,12 @@ function NotificationsTab() {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 619,
+                                    lineNumber: 647,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 618,
+                                lineNumber: 646,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1270,7 +1323,7 @@ function NotificationsTab() {
                                         children: "Reset read & dismissed history"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 622,
+                                        lineNumber: 650,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1278,13 +1331,13 @@ function NotificationsTab() {
                                         children: "Everything you dismissed comes back and shows as unread — useful for a fresh drill of the latest orders."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 623,
+                                        lineNumber: 651,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 621,
+                                lineNumber: 649,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1299,19 +1352,19 @@ function NotificationsTab() {
                                 children: done === "reset" ? "Done" : "Reset"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 625,
+                                lineNumber: 653,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 617,
+                        lineNumber: 645,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 597,
+                lineNumber: 625,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1321,18 +1374,18 @@ function NotificationsTab() {
                     children: "Read and dismissed state lives only on this device — nothing about your reading is sent anywhere."
                 }, void 0, false, {
                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                    lineNumber: 637,
+                    lineNumber: 665,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 636,
+                lineNumber: 664,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-        lineNumber: 588,
+        lineNumber: 616,
         columnNumber: 5
     }, this);
 }
@@ -1431,14 +1484,14 @@ function DataTab({ storageBytes }) {
                                 className: "h-4 w-4 text-primary"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 733,
+                                lineNumber: 761,
                                 columnNumber: 11
                             }, this),
                             " Data & storage"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 732,
+                        lineNumber: 760,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1446,13 +1499,13 @@ function DataTab({ storageBytes }) {
                         children: "Everything DAK 360 saves — reading progress, preferences, read state — lives on this device. Nothing is uploaded."
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 735,
+                        lineNumber: 763,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 731,
+                lineNumber: 759,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1469,7 +1522,7 @@ function DataTab({ storageBytes }) {
                                         children: "Local storage used"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 743,
+                                        lineNumber: 771,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1477,13 +1530,13 @@ function DataTab({ storageBytes }) {
                                         children: kb === null ? "—" : kb < 1024 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 744,
+                                        lineNumber: 772,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 742,
+                                lineNumber: 770,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1495,12 +1548,12 @@ function DataTab({ storageBytes }) {
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 749,
+                                    lineNumber: 777,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 748,
+                                lineNumber: 776,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1508,13 +1561,13 @@ function DataTab({ storageBytes }) {
                                 children: "Meter scaled against a 5 MB budget — the typical browser allowance. Study progress and preferences together usually stay well under 1 MB."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 751,
+                                lineNumber: 779,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 741,
+                        lineNumber: 769,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1526,12 +1579,12 @@ function DataTab({ storageBytes }) {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 759,
+                                    lineNumber: 787,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 758,
+                                lineNumber: 786,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1542,7 +1595,7 @@ function DataTab({ storageBytes }) {
                                         children: "Clear offline cache"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 762,
+                                        lineNumber: 790,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1550,13 +1603,13 @@ function DataTab({ storageBytes }) {
                                         children: "Drops the cached app shell and icons; they re-download fresh on the next visit. Your progress and settings stay untouched."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 763,
+                                        lineNumber: 791,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 761,
+                                lineNumber: 789,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1567,13 +1620,13 @@ function DataTab({ storageBytes }) {
                                 children: cleared ? "Cleared" : "Clear"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 767,
+                                lineNumber: 795,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 757,
+                        lineNumber: 785,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1585,12 +1638,12 @@ function DataTab({ storageBytes }) {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 775,
+                                    lineNumber: 803,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 774,
+                                lineNumber: 802,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1601,7 +1654,7 @@ function DataTab({ storageBytes }) {
                                         children: "Export my data"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 778,
+                                        lineNumber: 806,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1609,13 +1662,13 @@ function DataTab({ storageBytes }) {
                                         children: "Saves your study progress, read state and preferences as one small JSON file — move DAK 360 to a new phone or keep a backup."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 779,
+                                        lineNumber: 807,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 777,
+                                lineNumber: 805,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1626,13 +1679,13 @@ function DataTab({ storageBytes }) {
                                 children: exported ? "Saved" : "Export"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 783,
+                                lineNumber: 811,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 773,
+                        lineNumber: 801,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1644,12 +1697,12 @@ function DataTab({ storageBytes }) {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 791,
+                                    lineNumber: 819,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 790,
+                                lineNumber: 818,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1660,7 +1713,7 @@ function DataTab({ storageBytes }) {
                                         children: "Restore a backup"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 794,
+                                        lineNumber: 822,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1668,13 +1721,13 @@ function DataTab({ storageBytes }) {
                                         children: importState === "bad" ? "That file is not a DAK 360 backup — pick the JSON you exported earlier." : "Pick an exported backup file — your progress and preferences come back exactly as they were."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 795,
+                                        lineNumber: 823,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 793,
+                                lineNumber: 821,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1688,7 +1741,7 @@ function DataTab({ storageBytes }) {
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 801,
+                                lineNumber: 829,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1699,13 +1752,13 @@ function DataTab({ storageBytes }) {
                                 children: "Restore"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 808,
+                                lineNumber: 836,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 789,
+                        lineNumber: 817,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1717,12 +1770,12 @@ function DataTab({ storageBytes }) {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 816,
+                                    lineNumber: 844,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 815,
+                                lineNumber: 843,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1733,7 +1786,7 @@ function DataTab({ storageBytes }) {
                                         children: "Reset app preferences"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 819,
+                                        lineNumber: 847,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1741,13 +1794,13 @@ function DataTab({ storageBytes }) {
                                         children: "Clears theme, role, notification history and other dakos keys — the app returns to its first-run state."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 820,
+                                        lineNumber: 848,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 818,
+                                lineNumber: 846,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1758,25 +1811,25 @@ function DataTab({ storageBytes }) {
                                 children: "Reset"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 824,
+                                lineNumber: 852,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 814,
+                        lineNumber: 842,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 739,
+                lineNumber: 767,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-        lineNumber: 730,
+        lineNumber: 758,
         columnNumber: 5
     }, this);
 }
@@ -1814,12 +1867,12 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "DAK"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 865,
+                                        lineNumber: 893,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 864,
+                                    lineNumber: 892,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1830,7 +1883,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                             children: "DAK 360"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 868,
+                                            lineNumber: 896,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1838,7 +1891,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                             children: "Postal knowledge, services & learning — in one app"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 869,
+                                            lineNumber: 897,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1852,14 +1905,14 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                             className: "h-2.5 w-2.5 mr-1"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                            lineNumber: 872,
+                                                            lineNumber: 900,
                                                             columnNumber: 19
                                                         }, this),
                                                         " PWA · works offline"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                    lineNumber: 871,
+                                                    lineNumber: 899,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1868,7 +1921,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                     children: "Free · no ads"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                    lineNumber: 874,
+                                                    lineNumber: 902,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1879,37 +1932,37 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                             className: "h-2.5 w-2.5 mr-1"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                            lineNumber: 878,
+                                                            lineNumber: 906,
                                                             columnNumber: 19
                                                         }, this),
                                                         " Active development"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                    lineNumber: 877,
+                                                    lineNumber: 905,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 870,
+                                            lineNumber: 898,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 867,
+                                    lineNumber: 895,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                            lineNumber: 863,
+                            lineNumber: 891,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 862,
+                        lineNumber: 890,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1924,14 +1977,14 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "exam by exam, paper by paper"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 887,
+                                        lineNumber: 915,
                                         columnNumber: 85
                                     }, this),
                                     ". Around the Academy: postal tools for business, pincode and barcode finders, official notifications and calculators, plus the DAK AI assistant. Everything opens instantly and your progress stays on your device."
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 885,
+                                lineNumber: 913,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1966,7 +2019,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 className: "h-4 w-4 mx-auto mb-1 text-primary"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 902,
+                                                lineNumber: 930,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1974,7 +2027,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: s.value
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 903,
+                                                lineNumber: 931,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1982,19 +2035,19 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: s.label
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 904,
+                                                lineNumber: 932,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, s.label, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 901,
+                                        lineNumber: 929,
                                         columnNumber: 17
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 892,
+                                lineNumber: 920,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2004,7 +2057,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         className: "h-3 w-3 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 910,
+                                        lineNumber: 938,
                                         columnNumber: 13
                                     }, this),
                                     "Studying now: ",
@@ -2013,19 +2066,19 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 909,
+                                lineNumber: 937,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 884,
+                        lineNumber: 912,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 861,
+                lineNumber: 889,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -2040,19 +2093,19 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                     className: "h-4 w-4 text-primary"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 920,
+                                    lineNumber: 948,
                                     columnNumber: 13
                                 }, this),
                                 " Software update"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                            lineNumber: 919,
+                            lineNumber: 947,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 918,
+                        lineNumber: 946,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2068,12 +2121,12 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                             "aria-hidden": true
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 927,
+                                            lineNumber: 955,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 926,
+                                        lineNumber: 954,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2084,7 +2137,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: "DAK 360 is up to date"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 930,
+                                                lineNumber: 958,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2096,13 +2149,13 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 931,
+                                                lineNumber: 959,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 929,
+                                        lineNumber: 957,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2110,20 +2163,20 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: RELEASES[0].version
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 933,
+                                        lineNumber: 961,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 925,
+                                lineNumber: 953,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "border-t border-border"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 938,
+                                lineNumber: 966,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2136,7 +2189,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 942,
+                                        lineNumber: 970,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2144,7 +2197,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: RELEASES[0].title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 945,
+                                        lineNumber: 973,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -2159,7 +2212,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                         children: meta.label
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                        lineNumber: 951,
+                                                        lineNumber: 979,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2167,31 +2220,31 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                         children: c.text
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                        lineNumber: 954,
+                                                        lineNumber: 982,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, c.text, true, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 950,
+                                                lineNumber: 978,
                                                 columnNumber: 19
                                             }, this);
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 946,
+                                        lineNumber: 974,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 941,
+                                lineNumber: 969,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 923,
+                        lineNumber: 951,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2201,18 +2254,18 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                             children: "Updates arrive silently — refresh or reopen the app and you are on the latest build."
                         }, void 0, false, {
                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                            lineNumber: 962,
+                            lineNumber: 990,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 961,
+                        lineNumber: 989,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 917,
+                lineNumber: 945,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -2227,19 +2280,19 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                     className: "h-4 w-4 text-primary"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                    lineNumber: 972,
+                                    lineNumber: 1000,
                                     columnNumber: 13
                                 }, this),
                                 " Install & links"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                            lineNumber: 971,
+                            lineNumber: 999,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 970,
+                        lineNumber: 998,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2254,12 +2307,12 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 979,
+                                            lineNumber: 1007,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 978,
+                                        lineNumber: 1006,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2267,24 +2320,24 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "text-xs font-bold",
-                                                children: "Install as an app"
+                                                children: "Install as an app — no store needed"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 982,
+                                                lineNumber: 1010,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "mt-0.5 text-[10px] leading-[1.5] text-muted-foreground",
-                                                children: installed ? "Already installed — you are running the standalone app." : installPrompt ? "One tap here — DAK 360 gets its own icon and opens full-screen." : "Use your browser menu → “Add to Home screen” — it opens full-screen, works offline."
+                                                children: installed ? "Already installed — you are running the standalone app." : installPrompt ? "One tap — DAK 360 gets its own icon and opens full-screen. No store, no account." : "No store, no account — browser menu → “Add to Home screen” gives the full app, offline."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 983,
+                                                lineNumber: 1011,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 981,
+                                        lineNumber: 1009,
                                         columnNumber: 13
                                     }, this),
                                     installPrompt && !installed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2295,20 +2348,76 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: installing ? "Installing…" : "Install"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 992,
+                                        lineNumber: 1020,
                                         columnNumber: 15
                                     }, this),
                                     installed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCheck$3e$__["CheckCheck"], {
                                         className: "h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 996,
+                                        lineNumber: 1024,
                                         columnNumber: 27
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 977,
+                                lineNumber: 1005,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__["Play"], {
+                                            className: "h-4 w-4"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/dakos/SettingsPage.tsx",
+                                            lineNumber: 1032,
+                                            columnNumber: 15
+                                        }, this)
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/dakos/SettingsPage.tsx",
+                                        lineNumber: 1031,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "min-w-0 flex-1",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                className: "text-xs font-bold",
+                                                children: "Google Play"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/dakos/SettingsPage.tsx",
+                                                lineNumber: 1035,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                className: "mt-0.5 text-[10px] leading-[1.5] text-muted-foreground",
+                                                children: ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : "Coming soon — the Android release is being prepared for the Play Store. The link lands here the day it goes live."
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/dakos/SettingsPage.tsx",
+                                                lineNumber: 1036,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/dakos/SettingsPage.tsx",
+                                        lineNumber: 1034,
+                                        columnNumber: 13
+                                    }, this),
+                                    ("TURBOPACK compile-time falsy", 0) ? /*#__PURE__*/ "TURBOPACK unreachable" : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "shrink-0 rounded-full border border-amber-400/60 bg-amber-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300",
+                                        children: "Soon"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/dakos/SettingsPage.tsx",
+                                        lineNumber: 1047,
+                                        columnNumber: 15
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/dakos/SettingsPage.tsx",
+                                lineNumber: 1030,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2346,7 +2455,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                     className: "h-4 w-4 mr-3 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                    lineNumber: 1009,
+                                                    lineNumber: 1063,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2357,7 +2466,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                             children: l.label
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                            lineNumber: 1011,
+                                                            lineNumber: 1065,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2365,29 +2474,29 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                             children: l.note
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                            lineNumber: 1012,
+                                                            lineNumber: 1066,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                    lineNumber: 1010,
+                                                    lineNumber: 1064,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 1008,
+                                            lineNumber: 1062,
                                             columnNumber: 17
                                         }, this)
                                     }, l.label, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1007,
+                                        lineNumber: 1061,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1000,
+                                lineNumber: 1054,
                                 columnNumber: 11
                             }, this),
                             onNavigate && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2399,7 +2508,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         className: "h-4 w-4 shrink-0 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1025,
+                                        lineNumber: 1079,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2407,7 +2516,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "Developer tools — knowledge upload, diagnostics"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1026,
+                                        lineNumber: 1080,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2415,25 +2524,25 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "Open"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1027,
+                                        lineNumber: 1081,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1020,
+                                lineNumber: 1074,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 975,
+                        lineNumber: 1003,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 969,
+                lineNumber: 997,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -2447,7 +2556,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                 className: "pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1037,
+                                lineNumber: 1091,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2458,7 +2567,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "The Developer"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1042,
+                                        lineNumber: 1096,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2469,7 +2578,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: "Shankar Jadhav"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 1046,
+                                                lineNumber: 1100,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2480,20 +2589,20 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                         "aria-hidden": true
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                        lineNumber: 1050,
+                                                        lineNumber: 1104,
                                                         columnNumber: 17
                                                     }, this),
                                                     " India"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 1049,
+                                                lineNumber: 1103,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1045,
+                                        lineNumber: 1099,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2501,7 +2610,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "Sole Developer · Architect · Designer — DAK 360"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1053,
+                                        lineNumber: 1107,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2509,19 +2618,19 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "One person, end to end. Every chapter, rule and PYQ entered by hand from the official manuals; every screen, component and line of code written solo — so every postal aspirant can study the real syllabus, free, forever."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1056,
+                                        lineNumber: 1110,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1041,
+                                lineNumber: 1095,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 1036,
+                        lineNumber: 1090,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2559,12 +2668,12 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                             "aria-hidden": true
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 1076,
+                                            lineNumber: 1130,
                                             columnNumber: 19
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1075,
+                                        lineNumber: 1129,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2575,7 +2684,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: d.title
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 1079,
+                                                lineNumber: 1133,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2583,25 +2692,25 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: d.body
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 1080,
+                                                lineNumber: 1134,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1078,
+                                        lineNumber: 1132,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, d.title, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1074,
+                                lineNumber: 1128,
                                 columnNumber: 15
                             }, this);
                         })
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 1065,
+                        lineNumber: 1119,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2634,7 +2743,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: s.value
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 1097,
+                                                lineNumber: 1151,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2642,18 +2751,18 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                                 children: s.label
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                                lineNumber: 1098,
+                                                lineNumber: 1152,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, s.label, true, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1096,
+                                        lineNumber: 1150,
                                         columnNumber: 15
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1089,
+                                lineNumber: 1143,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2664,7 +2773,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "Built with"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1104,
+                                        lineNumber: 1158,
                                         columnNumber: 13
                                     }, this),
                                     [
@@ -2685,13 +2794,13 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                             children: t
                                         }, t, false, {
                                             fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                            lineNumber: 1106,
+                                            lineNumber: 1160,
                                             columnNumber: 15
                                         }, this))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1103,
+                                lineNumber: 1157,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2702,7 +2811,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "DAK 360"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1113,
+                                        lineNumber: 1167,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2710,25 +2819,25 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                         children: "Postal knowledge, services & learning — in one app, free, no ads."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                        lineNumber: 1114,
+                                        lineNumber: 1168,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1112,
+                                lineNumber: 1166,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 1088,
+                        lineNumber: 1142,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 1034,
+                lineNumber: 1088,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
@@ -2738,7 +2847,7 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                         children: "Sources: Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) & VII, POSB scheme rules, and the India Post website. DAK 360 is an independent educational project — not affiliated with the Department of Posts. Always verify critical rules in the official publications."
                     }, void 0, false, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 1121,
+                        lineNumber: 1175,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2748,20 +2857,20 @@ function AboutTab({ onNavigate, installPrompt, installed, onInstalled }) {
                                 className: "h-3 w-3 text-red-500"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                                lineNumber: 1127,
+                                lineNumber: 1181,
                                 columnNumber: 11
                             }, this),
                             " Built by Shankar Jadhav · 2026"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                        lineNumber: 1126,
+                        lineNumber: 1180,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/dakos/SettingsPage.tsx",
-                lineNumber: 1120,
+                lineNumber: 1174,
                 columnNumber: 7
             }, this)
         ]
