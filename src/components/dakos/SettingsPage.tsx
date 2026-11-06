@@ -235,7 +235,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.9</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.10</Badge>
       </header>
 
       {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
@@ -437,7 +437,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.9", date: "6 Nov 2026", current: true,
+    version: "v1.10", date: "6 Nov 2026", current: true,
+    title: "The whole platform, told inside the app",
+    changes: [
+      { kind: "new", text: "Get DAK 360 front door — an Android APK row joins install and the web app: PWABuilder packages the live PWA into a real, signed APK, free and with no store account — a direct download for any Android phone" },
+      { kind: "content", text: "Built-with now names the whole platform — the Go 1.22 backend, Docker, Render, Vercel and GitHub join the list, the same deployment architecture the repository documents" },
+      { kind: "content", text: "The Engineering card says it in prose too — Next.js and TypeScript on Vercel, a Go backend in Docker on Render, the offline shell and the DAK AI pipeline, versioned on GitHub" },
+    ],
+  },
+  {
+    version: "v1.9", date: "6 Nov 2026",
     title: "The way back, named and placed like every feature",
     changes: [
       { kind: "fixed", text: "The back button is gone from the main bar — the top strip carries only the section name, search and the bell; the way back is a named row in the page, the pattern every feature already used (owner request)" },
@@ -1118,7 +1127,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
         <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
           {[
             { icon: Compass, title: "Architecture", body: "The exam-first structure — books mapped paper by paper to the official syllabus." },
-            { icon: Code2, title: "Engineering", body: "The whole app — Next.js, TypeScript, the offline shell, the DAK AI pipeline." },
+            { icon: Code2, title: "Engineering", body: "The whole app — Next.js and TypeScript on Vercel, a Go backend in Docker on Render, the offline shell and the DAK AI pipeline — versioned on GitHub." },
             { icon: PenTool, title: "Design", body: "Every screen and component — light and dark, from the landing page to the reader." },
             { icon: BookOpen, title: "Content", body: `Manuals turned into lessons — ${academyLibraryStats.chapters} chapters, ${academyLibraryStats.rules} key rules, ${academyLibraryStats.pyqs} PYQs.` },
           ].map((d) => {
@@ -1155,7 +1164,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <span className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Built with</span>
-            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline"].map((t) => (
+            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline", "Go 1.22 backend", "Docker", "Render", "Vercel", "GitHub"].map((t) => (
               <span key={t} className="rounded-full border border-border bg-muted/30 px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                 {t}
               </span>

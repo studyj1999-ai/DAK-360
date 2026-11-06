@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCheck, Copy, Download, ExternalLink, Globe, Smartphone } from "lucide-react";
+import { CheckCheck, Copy, Download, ExternalLink, FileDown, Globe, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import DateStampLogo from "./DateStampLogo";
@@ -14,6 +14,11 @@ import DateStampLogo from "./DateStampLogo";
  * ───────────────────────────────────────────────────────────────────── */
 
 const WEB_APP_URL = "https://dak-360.vercel.app";
+
+/** The APK route — PWABuilder packages the live PWA into a real, signed APK
+ *  (free, no store account). The reportcard link lands on the DAK 360
+ *  manifest, one tap from the Android package download. */
+const APK_BUILDER_URL = "https://pwabuilder.com/reportcard?site=https%3A%2F%2Fdak-360.vercel.app";
 
 /** Per-platform install path, computed on the device (never during SSR). */
 function detectInstallHint(): string {
@@ -151,6 +156,26 @@ export default function GetAppCard({
           <a href={WEB_APP_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
             <Button size="sm" variant="outline" className="h-8">
               <ExternalLink className="h-3.5 w-3.5" /> Open
+            </Button>
+          </a>
+        </div>
+        {/* Android APK row — a real, signed APK built from the live PWA
+            (PWABuilder, free). For any Android phone that wants a file, not
+            a store — the same app, packaged. */}
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <FileDown className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Android APK</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+              <span className="block truncate font-semibold text-foreground/80">PWABuilder — free, signed</span>
+              <span className="hidden truncate sm:block">the live app packaged as a real APK — no store account</span>
+            </p>
+          </div>
+          <a href={APK_BUILDER_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
+            <Button size="sm" variant="outline" className="h-8">
+              <FileDown className="h-3.5 w-3.5" /> Get APK
             </Button>
           </a>
         </div>
