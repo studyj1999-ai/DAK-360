@@ -12,6 +12,12 @@
       "n": "user",
       "t": 1793978151408,
       "anon": true
+    },
+    {
+      "h": "1td8upi1vw9n83",
+      "n": "Door Verify",
+      "t": 1793978231888,
+      "sig": "sig-test-2"
     }
   ]
 }
