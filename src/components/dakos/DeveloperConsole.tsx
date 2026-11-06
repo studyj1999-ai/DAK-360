@@ -13,6 +13,7 @@ import {
   Sparkles,
   RefreshCw,
   Bot,
+  BookUser,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -31,6 +32,7 @@ import { Label } from "@/components/ui/label";
 import BackBar from "./BackBar";
 
 type DevTab =
+  | "doorbook"
   | "knowledge"
   | "vector"
   | "search"
@@ -414,9 +416,10 @@ export default function DeveloperConsole({ onClose }: Props) {
 // ============================================================================
 
 function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLogout: () => void; onClose?: () => void }) {
-  const [tab, setTab] = useState<DevTab>("knowledge");
+  const [tab, setTab] = useState<DevTab>("doorbook");
 
   const TABS: Array<{ id: DevTab; label: string; icon: any }> = [
+    { id: "doorbook", label: "Door Book", icon: BookUser },
     { id: "knowledge", label: "Knowledge Upload", icon: Upload },
     { id: "vector", label: "Vector DB Status", icon: Database },
     { id: "search", label: "Search Tester", icon: Search },
@@ -432,9 +435,9 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
 
   return (
     <div className="space-y-3">
-      {/* Sticky back row — pinned so the way back to Settings stays one tap
-          away anywhere in the console (the header below scrolls away). */}
-      {onClose && <BackBar onBack={onClose} label="Settings" />}
+      {/* Sticky back row — the console opens from the sidebar now, so the
+          way back is the Dashboard (one named row, the app's pattern). */}
+      {onClose && <BackBar onBack={onClose} label="Dashboard" />}
 
       {/* Header */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -445,7 +448,7 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           <div>
             <h1 className="text-lg font-bold tracking-tight">Developer Console</h1>
             <p className="text-[10px] text-muted-foreground">
-              Admin-only · Knowledge ingestion · System health · Feature builder
+              Admin-only · Door Book · Knowledge ingestion · System health
             </p>
           </div>
         </div>
@@ -492,6 +495,7 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.15 }}
         >
+          {tab === "doorbook" && <DoorBookPanel />}
           {tab === "knowledge" && <KnowledgeUploadPanel />}
           {tab === "vector" && <VectorDBPanel />}
           {tab === "search" && <KnowledgeSearchPanel />}
@@ -507,6 +511,156 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
       </AnimatePresence>
       </AdminTokenContext.Provider>
     </div>
+  );
+}
+
+// ============================================================================
+// PANEL: Door Book — the visitor register (owner request 6 Nov)
+// ============================================================================
+
+interface DoorEntry {
+  name: string;
+  firstSeen: number;
+}
+
+function DoorBookPanel() {
+  const adminToken = useContext(AdminTokenContext);
+  const [entries, setEntries] = useState<DoorEntry[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/visit/admin", { headers: adminHeaders(adminToken) });
+      const data = await res.json();
+      if (data.status === "success") {
+        setEntries(data.entries as DoorEntry[]);
+      } else {
+        setError(data.error || "The register could not be read.");
+      }
+    } catch {
+      setError("The register could not be read right now.");
+    }
+    setLoading(false);
+  }, [adminToken]);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const res = await fetch("/api/visit/admin", { headers: adminHeaders(adminToken) });
+        const data = await res.json();
+        if (mounted) {
+          if (data.status === "success") setEntries(data.entries as DoorEntry[]);
+          else setError(data.error || "The register could not be read.");
+          setLoading(false);
+        }
+      } catch {
+        if (mounted) {
+          setError("The register could not be read right now.");
+          setLoading(false);
+        }
+      }
+    })();
+    return () => { mounted = false; };
+  }, [adminToken]);
+
+  const fmt = (t: number) =>
+    new Date(t).toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+
+  const latest = entries && entries.length ? entries[0].firstSeen : null;
+
+  return (
+    <Card className="p-4">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0A1F44] text-[#F5C542] shrink-0">
+            <BookUser className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-bold text-sm">The Door Book — Visitor Register</h3>
+            <p className="text-[10px] text-muted-foreground">
+              Every name signed at the door, newest first — admin's eyes only
+            </p>
+          </div>
+        </div>
+        <Button size="sm" variant="ghost" onClick={load} className="shrink-0">
+          <RefreshCw className={`h-3 w-3 mr-1 ${loading ? "animate-spin" : ""}`} /> Refresh
+        </Button>
+      </div>
+
+      {loading && (
+        <div className="p-6 text-center text-xs text-muted-foreground">Opening the register…</div>
+      )}
+
+      {!loading && error && (
+        <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" /> {error}
+        </div>
+      )}
+
+      {!loading && !error && entries && entries.length === 0 && (
+        <div className="rounded-lg border border-dashed p-6 text-center">
+          <BookUser className="mx-auto h-6 w-6 text-muted-foreground/50" />
+          <p className="mt-2 text-xs font-semibold">No names yet</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">
+            The register opens with the first visitor — share the app and watch it fill.
+          </p>
+        </div>
+      )}
+
+      {!loading && !error && entries && entries.length > 0 && (
+        <>
+          <div className="grid grid-cols-2 gap-2 mb-4">
+            <div className="p-2 rounded-md bg-muted/30 text-center">
+              <div className="text-lg font-bold">{entries.length}</div>
+              <div className="text-[9px] uppercase text-muted-foreground">Signatures</div>
+            </div>
+            <div className="p-2 rounded-md bg-muted/30 text-center">
+              <div className="text-[13px] font-bold leading-[1.9]">{fmt(latest!)}</div>
+              <div className="text-[9px] uppercase text-muted-foreground">Latest signature</div>
+            </div>
+          </div>
+
+          <div className="max-h-96 overflow-y-auto dak-scroll rounded-lg border divide-y">
+            {entries.map((e, i) => (
+              <div key={`${e.name}-${e.firstSeen}-${i}`} className="flex items-center gap-3 px-3 py-2.5">
+                <span
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-black text-white"
+                  style={{
+                    background:
+                      i < 3
+                        ? "linear-gradient(135deg, #C8102E, #8E1230)"
+                        : "linear-gradient(135deg, #16337A, #0A1F44)",
+                    border: i < 3 ? "1px solid rgba(245,197,66,0.5)" : "none",
+                  }}
+                  aria-hidden
+                >
+                  {e.name.charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-bold">{e.name}</p>
+                  <p className="text-[10px] text-muted-foreground">{fmt(e.firstSeen)}</p>
+                </div>
+                {i === 0 && (
+                  <Badge variant="outline" className="shrink-0 py-0 text-[8px] font-black uppercase tracking-wider border-[#F5C542]/60 text-[#B8860B] dark:text-[#F5C542]">
+                    Latest
+                  </Badge>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </Card>
   );
 }
 

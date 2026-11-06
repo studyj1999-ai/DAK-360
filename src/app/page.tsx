@@ -368,7 +368,7 @@ export default function Home() {
           })()}
           {/* Version watermark below Settings */}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
-            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.11</div>
+            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.12</div>
             <div className="text-[9px] text-slate-400">DAK 360</div>
           </div>
         </div>
@@ -467,7 +467,7 @@ export default function Home() {
               {activeSection === "pincode" && <PincodeFinderPage onBack={() => navigateTo("dashboard")} />}
               {activeSection === "barcode" && <BarcodeFinderPage onBack={() => navigateTo("dashboard")} />}
               {activeSection === "notifications" && <OfficialNotificationsPage onBack={() => navigateTo("dashboard")} />}
-              {activeSection === "developer" && <DeveloperConsole onClose={() => navigateTo("settings")} />}
+              {activeSection === "developer" && <DeveloperConsole onClose={() => navigateTo("dashboard")} />}
               {activeSection === "assistant" && <DakAssistant role={role} onXpEarn={addXp} onClose={() => navigateTo("dashboard")} initialQuestion={assistantSeed ?? undefined} />}
               {activeSection === "circulars" && <CircularIntelligence onXpEarn={addXp} onBack={() => navigateTo("dashboard")} />}
               {activeSection === "calculators" && <CalculatorsHub onNavigate={(s) => navigateTo(s as SectionId)} />}

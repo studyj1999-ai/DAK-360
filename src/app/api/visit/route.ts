@@ -1,26 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { checkName } from '@/lib/nameGuard'
+import { appendSignature, hasSigned } from '@/server/doorbook/ledger'
 
 /* ═══════════════════════════════════════════════════════════════════
- * DAK 360 — the Door Book count
+ * DAK 360 — the Door Book
  *
- * Every first sign at the door increments one anonymous counter:
- * how many people have walked in. No names, no IPs, no ids stored —
- * the payload is a non-reversible 16-char hash used only to ignore
- * duplicate pings within this process's lifetime.
+ * Every first sign at the door counts once and records the name in the
+ * owner's private register (register.json on the private `doorbook`
+ * branch — admin-only view via the Developer section):
  *
- *  • POST /api/visit { h: "hash" }  → count one signature → { count }
- *  • GET  /api/visit                → read the count → { count }
+ *  • POST /api/visit { h, n }  → validate server-side, dedupe by hash,
+ *    append to the register, count → { count }
+ *  • GET  /api/visit           → the anonymous count → { count }
+ *
+ * The count rides the no-account counter; the names ride the repo.
+ * The hash is a non-reversible fingerprint of the name — dedupe only.
  * ═══════════════════════════════════════════════════════════════════ */
 
 export const runtime = 'nodejs'
 
 const ABACUS = 'https://abacus.jasoncameron.dev'
 const NS = 'dak360_door'
-const KEY = 'signatures-door'
+const KEY = 'signatures-main'
 
-/** Hashes seen recently in this process — a best-effort dedupe so a
- *  double-tap or replayed request does not count twice. Resets on
- *  cold start, which is honest for an anonymous tally. */
+/** Hashes seen recently in this process — first line of dedupe. */
 const seen = new Set<string>()
 
 async function readCount(): Promise<number> {
@@ -58,12 +61,30 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}))
     const h = typeof body?.h === 'string' ? body.h.slice(0, 32) : ''
+    const n = typeof body?.n === 'string' ? body.n : ''
 
     if (!/^[a-z0-9]{4,32}$/.test(h)) {
       return NextResponse.json({ error: 'bad hash' }, { status: 400 })
     }
+
+    // The name is re-validated on the server — the client's word is not
+    // enough. Abusive or junk input is refused the same gentle way.
+    const checked = checkName(n)
+    if (!checked.ok) {
+      return NextResponse.json({ error: 'name not accepted' }, { status: 400 })
+    }
+
+    // Dedupe: this process, then the register itself (survives restarts)
     if (seen.has(h)) {
-      // Duplicate ping — return the current count without counting again
+      try {
+        return NextResponse.json({ count: await readCount(), deduped: true })
+      } catch {
+        return NextResponse.json({ count: -1, deduped: true })
+      }
+    }
+    const inRegister = await hasSigned(h)
+    if (inRegister === true) {
+      seen.add(h)
       try {
         return NextResponse.json({ count: await readCount(), deduped: true })
       } catch {
@@ -71,8 +92,17 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const count = await increment()
+    // Count first (the number must never lag the ledger), then record.
+    // If the ledger write fails, the count still stands — the welcome
+    // moment works and the admin sees the honest count.
+    let count = -1
+    try {
+      count = await increment()
+    } catch { /* counter unreachable — continue to the ledger */ }
+
     seen.add(h)
+    await appendSignature({ h, n: checked.name, t: Date.now() }).catch(() => false)
+
     return NextResponse.json({ count })
   } catch {
     return NextResponse.json({ count: -1 })

@@ -82,11 +82,13 @@ export default function NameGateDialog({ onDone }: { onDone: () => void }) {
     setSigned(res.name);
     const first = storeSignedName(res.name);
     if (first) {
-      // One anonymous count per first signature — never blocks the door
+      // One count and one register entry per first signature — the name
+      // travels to the postmaster's private register (admin-only view);
+      // the door opens regardless of the network's mood.
       fetch("/api/visit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ h: nameHash(res.name) }),
+        body: JSON.stringify({ h: nameHash(res.name), n: res.name }),
       })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d && typeof d.count === "number" && d.count > 0) setVisitorNo(d.count); })
@@ -182,9 +184,9 @@ export default function NameGateDialog({ onDone }: { onDone: () => void }) {
                 transition={{ delay: 0.3, duration: 0.45 }}
                 className="mt-2 max-w-[19rem] text-[11.5px] leading-relaxed text-white/65"
               >
-                Every post office keeps a register at the door. Yours stays on this
-                device — only an anonymous count travels on, so we know how many
-                walked in.
+                Every post office keeps a register at the door. The postmaster keeps
+                yours privately — never shared, never sold — and greets you by it
+                next time.
               </motion.p>
             </div>
 
@@ -274,7 +276,7 @@ export default function NameGateDialog({ onDone }: { onDone: () => void }) {
                 <span style={{ color: SAFFRON }}>●</span>
                 <span style={{ color: GOLD }}>●</span>
                 <span style={{ color: INDIA_GREEN }}>●</span>
-                <span className="ml-1">Stays on your device · anonymous count only</span>
+                <span className="ml-1">Postmaster's private register · never shared</span>
               </div>
             </motion.div>
           </div>

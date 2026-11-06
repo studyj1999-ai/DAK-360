@@ -38,7 +38,6 @@ import {
   Upload,
   UserCog,
   WifiOff,
-  Wrench,
   Zap,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -235,7 +234,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.11</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.12</Badge>
       </header>
 
       {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
@@ -437,7 +436,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.11", date: "6 Nov 2026", current: true,
+    version: "v1.12", date: "6 Nov 2026", current: true,
+    title: "The postmaster's copy of the Door Book",
+    changes: [
+      { kind: "new", text: "The Developer Console opens on the Door Book — after admin login, the register itself: every name signed at the door, newest first, with first-seen times and the live count — the admin's eyes only" },
+      { kind: "new", text: "The names now travel to the postmaster's private register (a private ledger on the repository's doorbook branch) — the copy at the door says it honestly: kept privately, never shared, never sold" },
+      { kind: "fixed", text: "The Developer Console has one entrance — the sidebar's locked gate; its old doorway in Settings is gone, and the way back from the console reads Dashboard, matching the app's named-row pattern (owner request)" },
+    ],
+  },
+  {
+    version: "v1.11", date: "6 Nov 2026",
     title: "The Door Book — every visitor signs at the door",
     changes: [
       { kind: "new", text: "A name register at the door of the app — Enter now opens the Door Book, a postal-heritage signing moment: your good name, validated gently (letters, 1–3 words; abuse and placeholders politely refused), remembered on your device" },
@@ -1087,17 +1095,9 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
             ))}
           </div>
 
-          {onNavigate && (
-            <button
-              type="button"
-              onClick={() => onNavigate("developer")}
-              className="flex w-full items-center gap-2.5 rounded-xl border border-dashed p-3 text-left text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            >
-              <Wrench className="h-4 w-4 shrink-0 text-primary" />
-              <span className="flex-1">Developer tools — knowledge upload, diagnostics</span>
-              <span className="text-[10px] font-black uppercase tracking-wider text-primary">Open</span>
-            </button>
-          )}
+          {/* The Developer Console lives in the sidebar (admin login) —
+              its old doorway here was removed (owner request 6 Nov):
+              one entrance, the sidebar's locked gate. */}
         </div>
       </section>
 
