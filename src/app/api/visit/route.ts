@@ -21,7 +21,7 @@ export const runtime = 'nodejs'
 
 const ABACUS = 'https://abacus.jasoncameron.dev'
 const NS = 'dak360_door'
-const KEY = 'signatures-main'
+const KEY = 'signatures-launch'
 
 /** Hashes seen recently in this process — first line of dedupe. */
 const seen = new Set<string>()
