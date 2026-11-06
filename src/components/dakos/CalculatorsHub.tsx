@@ -85,6 +85,13 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
 
   return (
     <div className="space-y-3">
+      {/* Back to the dashboard at the hub level — the named row every feature
+          uses, in the content area (owner request 6 Nov). When a calculator
+          is active, its own "All calculators" row (with the chip rail) shows
+          instead — exactly one back row at a time. */}
+      {!active && onNavigate && (
+        <BackBar onBack={() => onNavigate("dashboard")} label="Dashboard" />
+      )}
       <header className="flex items-center gap-3">
         <div className="h-8 w-8 rounded-lg dak-gradient flex items-center justify-center shadow-lg shadow-primary/30">
           <Calculator className="h-6 w-6 text-white" />

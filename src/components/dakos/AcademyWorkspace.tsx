@@ -71,11 +71,14 @@ export const academyWorkspaceLibraryDescription =
 export default function AcademyWorkspace({
   initialChapterId,
   initialView,
+  onBack,
 }: {
   /** Deep link from GlobalSearch — open this chapter's lesson directly. */
   initialChapterId?: string;
   /** Deep link from GlobalSearch — open a named view (PYQ bank / syllabus / video classes). */
   initialView?: "syllabus" | "pyqbank" | "videoclasses";
+  /** Back to the dashboard — the shelf-level back row (owner request 6 Nov). */
+  onBack?: () => void;
 } = {}) {
   // Deep links arrive via a keyed remount (page.tsx switches the component
   // key per deep-link nonce), so the chapter is resolved once at mount —
@@ -151,10 +154,14 @@ export default function AcademyWorkspace({
   return (
     <div className="min-w-0 max-w-full">
       {/* Sticky back row — pinned to the top of the scroll area so the way
-          back (to the exam home, or to all exams) stays one tap away even
-          deep inside a long sheet. Chapter lessons are excluded: the reader
-          carries its own sticky reading bar with the same back road. */}
-      {view !== "exams" && view !== "chapter" && (
+          back stays one tap away even deep inside a long sheet. At the exam
+          shelf (top level) the row leads to the dashboard — the same named
+          row every feature uses, never an icon in the main bar. Chapter
+          lessons are excluded: the reader carries its own sticky reading bar
+          with the same back road. */}
+      {view === "chapter" ? null : view === "exams" ? (
+        onBack && <BackBar onBack={onBack} label="Dashboard" />
+      ) : (
         <BackBar onBack={back} label={backLabel} />
       )}
 

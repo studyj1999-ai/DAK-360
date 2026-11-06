@@ -235,7 +235,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.8</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.9</Badge>
       </header>
 
       {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
@@ -437,7 +437,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.8", date: "6 Nov 2026", current: true,
+    version: "v1.9", date: "6 Nov 2026", current: true,
+    title: "The way back, named and placed like every feature",
+    changes: [
+      { kind: "fixed", text: "The back button is gone from the main bar — the top strip carries only the section name, search and the bell; the way back is a named row in the page, the pattern every feature already used (owner request)" },
+      { kind: "fixed", text: "DAK AI — back moves out of the chat header into the standard “← Dashboard” row; the header keeps only New chat" },
+      { kind: "new", text: "Academy's exam shelf, Business, Bookings and Calculators each carry their own Dashboard back row at the top level — one named row at a time, the deeper levels keep their own (All exams, All tools, All booking tools, All calculators)" },
+    ],
+  },
+  {
+    version: "v1.8", date: "6 Nov 2026",
     title: "Get DAK 360 — the front door of Settings",
     changes: [
       { kind: "new", text: "Settings now opens on Get DAK 360 — the brand mark, the install row and the web app, before any tab; whoever comes in for any reason sees first that DAK 360 installs as a real app" },

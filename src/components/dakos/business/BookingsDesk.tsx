@@ -73,7 +73,7 @@ const META_BY_ID: Record<DeskTool, { label: string; icon: typeof Send; gradient:
   clock: { label: "Delivery Clock", icon: Timer, gradient: "from-amber-500 to-orange-600" },
 };
 
-export default function BookingsDesk() {
+export default function BookingsDesk({ onBack }: { onBack?: () => void }) {
   const [tool, setTool] = useState<DeskTool>("home");
 
   const openTool = (t: DeskTool) => {
@@ -84,6 +84,10 @@ export default function BookingsDesk() {
   if (tool === "home") {
     return (
       <div className="min-w-0 max-w-full space-y-3">
+        {/* Back to the dashboard — the named row every feature uses, in the
+            content area (owner request 6 Nov); each tool page carries its own
+            "All booking tools" row, so exactly one back row shows at a time. */}
+        {onBack && <BackBar onBack={onBack} label="Dashboard" />}
         <div className="flex items-center gap-2.5">
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-500 flex items-center justify-center shadow-md dak-glow">
             <Send className="h-5 w-5 text-white" />

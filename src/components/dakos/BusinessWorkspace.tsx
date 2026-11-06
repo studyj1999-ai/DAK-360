@@ -49,6 +49,10 @@ export default function BusinessWorkspace({ role, onXpEarn, onNavigate, initialF
   if (feature === "home") {
     return (
       <div className="min-w-0 max-w-full space-y-3">
+        {/* Back to the dashboard — the named row every feature uses, in the
+            content area (owner request 6 Nov); the tool page below carries
+            its own "All tools" row, so exactly one back row shows at a time. */}
+        {onNavigate && <BackBar onBack={() => onNavigate("dashboard")} label="Dashboard" />}
         <div className="flex items-center gap-2.5">
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center shadow-md dak-glow">
             <Users className="h-5 w-5 text-white" />

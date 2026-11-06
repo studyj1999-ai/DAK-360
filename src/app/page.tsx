@@ -23,7 +23,6 @@ import {
   ChevronRight,
   ExternalLink,
   Lock,
-  ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -369,7 +368,7 @@ export default function Home() {
           })()}
           {/* Version watermark below Settings */}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
-            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.5</div>
+            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.9</div>
             <div className="text-[9px] text-slate-400">DAK 360</div>
           </div>
         </div>
@@ -390,21 +389,12 @@ export default function Home() {
             <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
-            {/* Back to dashboard — shown in every section except home, so the
-                way back is always one tap away even where a tool has no back
-                bar of its own (Academy home, Business, Bookings, Calculators). */}
-            {activeSection !== "dashboard" && (
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white"
-                onClick={() => navigateTo("dashboard")}
-                aria-label="Back to Dashboard"
-                title="Back to Dashboard"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </Button>
-            )}
+            {/* Back to dashboard lives in each feature's own named back
+                row below this bar (owner request 6 Nov) — the main bar shows
+                only the section title, search and the bell. Every section
+                carries its BackBar: Settings, Find Post Office, Barcode,
+                Notifications, Calendar, Circulars, DAK AI, Developer and the
+                home levels of Academy, Business, Bookings, Calculators. */}
             <span className="text-sm font-bold tracking-tight text-white">{currentTitle}</span>
           </div>
 
@@ -469,9 +459,10 @@ export default function Home() {
                   key={academyDeepLink ? `academy-deep-${academyDeepLink.nonce}` : "academy"}
                   initialChapterId={academyDeepLink?.chapterId}
                   initialView={academyDeepLink?.view}
+                  onBack={() => navigateTo("dashboard")}
                 />
               )}
-              {activeSection === "bookings" && <BookingsDesk />}
+              {activeSection === "bookings" && <BookingsDesk onBack={() => navigateTo("dashboard")} />}
               {activeSection === "business" && <BusinessWorkspace key={businessInitialFeature ?? "home"} role={role} onXpEarn={addXp} onNavigate={navigateTo} initialFeature={businessInitialFeature} />}
               {activeSection === "pincode" && <PincodeFinderPage onBack={() => navigateTo("dashboard")} />}
               {activeSection === "barcode" && <BarcodeFinderPage onBack={() => navigateTo("dashboard")} />}
