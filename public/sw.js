@@ -5,7 +5,7 @@
 
 // Bump this whenever a deploy must invalidate previously cached static
 // assets for returning visitors (the activate handler purges older names).
-const CACHE_NAME = "dakos-static-v13";
+const CACHE_NAME = "dakos-static-v14";
 const PRECACHE_URLS = ["/manifest.json", "/offline.html", "/icons/india-post-mark.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
