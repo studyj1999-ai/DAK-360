@@ -37,6 +37,7 @@ export interface Signature {
 
 interface LedgerFile {
   v: number
+  note?: string
   signatures: Signature[]
 }
 

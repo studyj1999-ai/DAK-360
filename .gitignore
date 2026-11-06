@@ -10,3 +10,4 @@ dev.log
 db/
 upload/
 next-env.d.ts
+*.tsbuildinfo

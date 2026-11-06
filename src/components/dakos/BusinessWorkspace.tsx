@@ -23,7 +23,7 @@ export type Feature =
 interface Props {
   role: string;
   onXpEarn: (amount: number, reason?: string) => void;
-  onNavigate?: (section: "calculators") => void;
+  onNavigate?: (section: "calculators" | "dashboard") => void;
   initialFeature?: Feature;
 }
 
