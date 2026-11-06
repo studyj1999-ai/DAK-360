@@ -1,0 +1,5 @@
+{
+  "v": 1,
+  "note": "DAK 360 Door Book \u2014 the visitor register. Appended by POST /api/visit on each first signature; read by the admin console. Names are the owner's private data \u2014 rotate the ledger token before ever making this repo public.",
+  "signatures": []
+}
