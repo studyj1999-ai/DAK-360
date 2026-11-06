@@ -14,10 +14,10 @@
       "anon": true
     },
     {
-      "h": "1td8upi1vw9n83",
-      "n": "Door Verify",
+      "h": "",
+      "n": "user",
       "t": 1793978231888,
-      "sig": "sig-test-2"
+      "anon": true
     }
   ]
 }
