@@ -34,6 +34,7 @@ export type BusinessFeatureId =
 type SectionId =
   | "dashboard"
   | "academy"
+  | "circulars"
   | "bookings"
   | "business"
   | "pincode"

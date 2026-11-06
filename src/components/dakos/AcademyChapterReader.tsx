@@ -6,18 +6,23 @@
  * One chapter, arranged as a colorful infographic lesson page:
  * a slim sticky reading bar, a gradient chapter hero with the
  * syllabus position strip, an animated "at a glance" stat row,
- * and ten clearly-labelled study sections in a centered reading
- * column (start here → why it exists → real example → color-coded
- * workflow → deep dive → numbered rules → exam focus → PYQs →
- * sticky-note memory tricks → one-minute revision), closing with
- * prev/next navigation. Every block carries its own color so the
- * page reads like a printed infographic poster.
+ * and up to twelve clearly-labelled study sections in a centered
+ * reading column (start here → why it exists → real example →
+ * color-coded workflow → digital diagrams & official data →
+ * deep dive → official-volume extracts → numbered rules → exam
+ * focus → PYQs → sticky-note memory tricks → one-minute
+ * revision), closing with prev/next navigation. The premium
+ * sections (diagrams, official volumes) appear when the chapter
+ * carries a visual pack / study pack. Every block carries its own
+ * color so the page reads like a printed infographic poster.
  */
 
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  BarChart3,
+  BookMarked,
   BookOpen,
   Check,
   CheckCircle2,
@@ -45,6 +50,12 @@ import {
   type AcademyBook,
   type ExamTrack,
 } from "@/data/academyLibrary";
+import { getChapterVisualPack } from "@/data/academyDiagrams";
+import { getStudyPack } from "@/data/academyStudyPacks";
+import {
+  ChapterDiagramBoard,
+  OfficialVolumesBlock,
+} from "@/components/dakos/infographics/ChapterDiagrams";
 import { StatTile } from "@/components/dakos/infographics/InfographicKit";
 
 const SECTION_ANCHORS = [
@@ -52,7 +63,9 @@ const SECTION_ANCHORS = [
   { id: "why", label: "Why it exists" },
   { id: "example", label: "Real example" },
   { id: "workflow", label: "Workflow" },
+  { id: "diagrams", label: "Diagrams & data" },
   { id: "deep", label: "Deep dive" },
+  { id: "volumes", label: "Official volumes" },
   { id: "rules", label: "Rules" },
   { id: "exam", label: "Exam focus" },
   { id: "pyq", label: "PYQ practice" },
@@ -163,6 +176,39 @@ export default function AcademyChapterReader({
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
 }) {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+
+  // Premium upgrade layers: the visual pack (infographic diagrams +
+  // official data) and the study pack (official-volume extracts, tables,
+  // extra rules and extra PYQs) enrich this chapter's lesson.
+  const visualPack = getChapterVisualPack(chapter.id);
+  const studyPack = getStudyPack(chapter.id);
+  const showDiagrams = !!visualPack;
+  const showVolumes = !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
+
+  // Section numbering adapts to which premium sections this chapter has.
+  const sectionNumbers = (() => {
+    let n = 0;
+    const nums = {
+      start: ++n,
+      why: ++n,
+      example: ++n,
+      workflow: ++n,
+      diagrams: showDiagrams ? ++n : 0,
+      deep: ++n,
+      volumes: showVolumes ? ++n : 0,
+      rules: ++n,
+      exam: ++n,
+      pyq: ++n,
+      tricks: ++n,
+      revision: ++n,
+    };
+    return nums;
+  })();
+
+  const anchors = SECTION_ANCHORS.filter(
+    (anchor) =>
+      (anchor.id !== "diagrams" || showDiagrams) && (anchor.id !== "volumes" || showVolumes)
+  );
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -281,8 +327,8 @@ export default function AcademyChapterReader({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Chapter at a glance">
         <StatTile icon={<Clock3 className="h-5 w-5" />} value={minutes} suffix=" min" label="Reading time" from="#f59e0b" to="#f97316" />
         <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.visualWorkflow.length} label="Workflow steps" from="#e11d48" to="#f43f5e" />
-        <StatTile icon={<Scale className="h-5 w-5" />} value={chapter.importantRules.length} label="Key rules" from="#0d9488" to="#10b981" />
-        <StatTile icon={<NotebookPen className="h-5 w-5" />} value={chapter.pyqs.length} label="PYQ practice" from="#7c3aed" to="#c026d3" />
+        <StatTile icon={<Scale className="h-5 w-5" />} value={chapter.importantRules.length + (studyPack?.extraRules.length ?? 0)} label="Key rules" from="#0d9488" to="#10b981" />
+        <StatTile icon={<NotebookPen className="h-5 w-5" />} value={chapter.pyqs.length + (studyPack?.extraPyqs.length ?? 0)} label="PYQ practice" from="#7c3aed" to="#c026d3" />
       </div>
 
       {/* ── Reading body: sidebar + centered column ────────────────────── */}
@@ -290,7 +336,7 @@ export default function AcademyChapterReader({
         <nav aria-label="On this page" className="sticky top-24 hidden w-44 shrink-0 xl:block">
           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">On this page</p>
           <ol className="mt-3 space-y-1.5">
-            {SECTION_ANCHORS.map((anchor, i) => (
+            {anchors.map((anchor, i) => (
               <li key={anchor.id}>
                 <a
                   href={`#${anchor.id}`}
@@ -356,9 +402,22 @@ export default function AcademyChapterReader({
             </ol>
           </section>
 
-          {/* 05 — Deep dive */}
+          {/* 05 — Digital diagrams & official data (premium pack) */}
+          {visualPack && (
+            <section id="diagrams" className="scroll-mt-24 space-y-4">
+              <SectionHeading
+                index={sectionNumbers.diagrams}
+                label={`Diagrams & official data (${visualPack.diagrams.length})`}
+                icon={BarChart3}
+                tint="bg-teal-500/15 text-teal-600 dark:text-teal-300"
+              />
+              <ChapterDiagramBoard pack={visualPack} />
+            </section>
+          )}
+
+          {/* 06 — Deep dive */}
           <section id="deep" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={5} label="The complete chapter" icon={BookOpen} tint="bg-slate-500/15 text-slate-600 dark:text-slate-300" />
+            <SectionHeading index={sectionNumbers.deep} label="The complete chapter" icon={BookOpen} tint="bg-amber-500/15 text-amber-600 dark:text-amber-300" />
             <div className={`rounded-2xl border bg-card p-5 shadow-sm sm:p-7 ${book.palette.edge} border-l-4`}>
               <div className="space-y-5">
                 {paragraphs.map((paragraph, i) => (
@@ -366,15 +425,36 @@ export default function AcademyChapterReader({
                     {paragraph}
                   </p>
                 ))}
+                {studyPack?.deepDiveAddendum.map((block) => (
+                  <div key={block.heading} className="rounded-xl border border-border/70 bg-muted/30 p-4 sm:p-5">
+                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">
+                      Study deeper — {block.heading}
+                    </p>
+                    <p className="mt-2 text-[15px] leading-8 text-foreground/90">{block.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
 
-          {/* 06 — Rules: numbered color-coded medallions */}
+          {/* 07 — From the official volumes (study pack) */}
+          {showVolumes && studyPack && (
+            <section id="volumes" className="scroll-mt-24 space-y-4">
+              <SectionHeading
+                index={sectionNumbers.volumes}
+                label={`From the official volumes (${studyPack.officialExtracts.length + studyPack.officialTables.length})`}
+                icon={BookMarked}
+                tint="bg-violet-500/15 text-violet-600 dark:text-violet-300"
+              />
+              <OfficialVolumesBlock pack={studyPack} />
+            </section>
+          )}
+
+          {/* 08 — Rules: numbered color-coded medallions */}
           <section id="rules" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={6} label={`Rules that matter (${chapter.importantRules.length})`} icon={Scale} tint="bg-teal-500/15 text-teal-600 dark:text-teal-300" />
+            <SectionHeading index={sectionNumbers.rules} label={`Rules that matter (${chapter.importantRules.length + (studyPack?.extraRules.length ?? 0)})`} icon={Scale} tint="bg-teal-500/15 text-teal-600 dark:text-teal-300" />
             <div className="space-y-3">
-              {chapter.importantRules.map((rule, i) => {
+              {[...chapter.importantRules, ...(studyPack?.extraRules ?? [])].map((rule, i) => {
                 const tint = STEP_TINTS[i % STEP_TINTS.length];
                 return (
                   <div key={rule.ruleNumber} className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
@@ -400,9 +480,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 07 — Exam focus: numbered target list */}
+          {/* 09 — Exam focus: numbered target list */}
           <section id="exam" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={7} label="Exam focus" icon={GraduationCap} tint="bg-red-500/15 text-red-600 dark:text-red-300" />
+            <SectionHeading index={sectionNumbers.exam} label="Exam focus" icon={GraduationCap} tint="bg-red-500/15 text-red-600 dark:text-red-300" />
             <div className="rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-rose-50/60 p-5 shadow-sm dark:border-red-900/60 dark:from-red-950/30 dark:to-rose-950/20 sm:p-6">
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-700 dark:text-red-300">What the examiner checks</p>
               <ul className="mt-3 space-y-2.5">
@@ -418,11 +498,11 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 08 — PYQ practice: numbered question chips */}
+          {/* 10 — PYQ practice: numbered question chips */}
           <section id="pyq" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={8} label={`PYQ practice (${chapter.pyqs.length})`} icon={NotebookPen} tint="bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" />
+            <SectionHeading index={sectionNumbers.pyq} label={`PYQ practice (${chapter.pyqs.length + (studyPack?.extraPyqs.length ?? 0)})`} icon={NotebookPen} tint="bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" />
             <div className="space-y-3">
-              {chapter.pyqs.map((pyq, i) => {
+              {[...chapter.pyqs, ...(studyPack?.extraPyqs ?? [])].map((pyq, i) => {
                 const open = !!revealed[String(i)];
                 return (
                   <div key={`${pyq.year}-${i}`} className="overflow-hidden rounded-2xl border border-emerald-200/80 bg-card shadow-sm dark:border-emerald-900/50">
@@ -469,9 +549,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 09 — Memory tricks: colorful sticky-note pinboard */}
+          {/* 11 — Memory tricks: colorful sticky-note pinboard */}
           <section id="tricks" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={9} label="Memory tricks" icon={Lightbulb} tint="bg-orange-500/15 text-orange-600 dark:text-orange-300" />
+            <SectionHeading index={sectionNumbers.tricks} label="Memory tricks" icon={Lightbulb} tint="bg-orange-500/15 text-orange-600 dark:text-orange-300" />
             <ul className="grid gap-3.5 sm:grid-cols-2">
               {chapter.memoryTricks.map((trick, i) => {
                 const tint = TRICK_TINTS[i % TRICK_TINTS.length];
@@ -491,9 +571,9 @@ export default function AcademyChapterReader({
             </ul>
           </section>
 
-          {/* 10 — One-minute revision */}
+          {/* 12 — One-minute revision */}
           <section id="revision" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={10} label="One-minute revision" icon={Timer} tint={book.palette.badge} />
+            <SectionHeading index={sectionNumbers.revision} label="One-minute revision" icon={Timer} tint={book.palette.badge} />
             <div className={`overflow-hidden rounded-2xl bg-gradient-to-br ${book.palette.gradient} p-5 text-white shadow-lg sm:p-6`}>
               <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-white/85">
                 <Timer className="h-3.5 w-3.5" /> 60-second recap

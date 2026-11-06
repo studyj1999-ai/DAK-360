@@ -37,10 +37,11 @@ import {
 import AcademyChapterReader from "@/components/dakos/AcademyChapterReader";
 import AcademyExamHome from "@/components/dakos/AcademyExamHome";
 import AcademyExamPicker from "@/components/dakos/AcademyExamPicker";
+import AcademyGkMathsNotes from "@/components/dakos/AcademyGkMathsNotes";
 import AcademySyllabusSheet from "@/components/dakos/AcademySyllabusSheet";
 import AcademyVideoClasses from "@/components/dakos/AcademyVideoClasses";
 
-type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank" | "videoclasses";
+type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank" | "videoclasses" | "gkmaths";
 
 const EXAM_TRACK_STORAGE_KEY = "dak360.academy.examTrack.v1";
 
@@ -143,7 +144,7 @@ export default function AcademyWorkspace({
   }
 
   const back = () => {
-    if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses") setView("exam");
+    if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses" || view === "gkmaths") setView("exam");
     else if (view === "exam") setView("exams");
     window.scrollTo({ top: 0 });
   };
@@ -187,6 +188,7 @@ export default function AcademyWorkspace({
           onOpenSyllabus={() => setView("syllabus")}
           onOpenPyqBank={() => setView("pyqbank")}
           onOpenVideoClasses={() => setView("videoclasses")}
+          onOpenGkMaths={() => setView("gkmaths")}
           onOpenChapter={openChapter}
           onResetProgress={resetProgress}
         />
@@ -211,6 +213,7 @@ export default function AcademyWorkspace({
       {view === "syllabus" && <AcademySyllabusSheet examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "pyqbank" && <PyqBank examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "videoclasses" && <AcademyVideoClasses examTrack={examTrack} onOpenChapter={openChapter} />}
+      {view === "gkmaths" && <AcademyGkMathsNotes />}
       </section>
     </div>
   );
