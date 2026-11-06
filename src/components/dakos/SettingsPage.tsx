@@ -235,7 +235,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.10</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.11</Badge>
       </header>
 
       {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
@@ -437,7 +437,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.10", date: "6 Nov 2026", current: true,
+    version: "v1.11", date: "6 Nov 2026", current: true,
+    title: "The Door Book — every visitor signs at the door",
+    changes: [
+      { kind: "new", text: "A name register at the door of the app — Enter now opens the Door Book, a postal-heritage signing moment: your good name, validated gently (letters, 1–3 words; abuse and placeholders politely refused), remembered on your device" },
+      { kind: "new", text: "The dashboard greets you by name — Good morning, Padma — the personal touch over the old role label; every path into the app (Enter and the landing shortcuts) passes the register exactly once" },
+      { kind: "new", text: "One anonymous count per first signature — no names, no ids — so the door knows how many people walked in; you see your own visitor number the moment you sign" },
+    ],
+  },
+  {
+    version: "v1.10", date: "6 Nov 2026",
     title: "The whole platform, told inside the app",
     changes: [
       { kind: "new", text: "Get DAK 360 front door — an Android APK row joins install and the web app: PWABuilder packages the live PWA into a real, signed APK, free and with no store account — a direct download for any Android phone" },

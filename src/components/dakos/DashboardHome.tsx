@@ -1,7 +1,9 @@
 /* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN — additions only, never restyle/reorder/rewrite existing elements. Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching anything. */
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { getStoredName } from "@/lib/nameGuard";
 import {
   ArrowRight,
   Bell,
@@ -169,6 +171,12 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
   const hour = new Date().getHours();
   const greeting =
     hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
+  /* The name from the Door Book — read after mount so SSR and the first
+   * paint agree; it greets the person, falling back to the role label. */
+  const [visitorName, setVisitorName] = useState<string | null>(null);
+  useEffect(() => {
+    queueMicrotask(() => setVisitorName(getStoredName()));
+  }, []);
   const profile = roleProfiles.find((item) => item.id === role);
   const home = ROLE_HOME[role] ?? ROLE_HOME.ASPIRANT;
   const dateLine = new Date().toLocaleDateString("en-IN", {
@@ -199,7 +207,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
             <div className="min-w-0">
               <h1 className="truncate text-lg font-black tracking-tight">
                 {greeting}
-                {profile ? `, ${profile.label}` : ""}
+                {visitorName ? `, ${visitorName.split(" ")[0]}` : profile ? `, ${profile.label}` : ""}
               </h1>
               <p className="text-xs text-muted-foreground">{dateLine} · What would you like to do?</p>
             </div>
