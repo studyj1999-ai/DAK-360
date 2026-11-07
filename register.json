@@ -1,5 +1,59 @@
 {
   "v": 1,
   "note": "DAK 360 Door Book — the visitor register. Appended by POST /api/visit on each first signature; read by the admin console. Names are the owner's private data — rotate the ledger token before ever making this repo public.",
-  "signatures": []
+  "signatures": [
+    {
+      "h": "wvtkmdvebr08",
+      "n": "Shankar",
+      "t": 1793976567446
+    },
+    {
+      "h": "",
+      "n": "user",
+      "t": 1793978151408,
+      "anon": true
+    },
+    {
+      "h": "",
+      "n": "user",
+      "t": 1793978231888,
+      "anon": true
+    },
+    {
+      "h": "",
+      "n": "user",
+      "t": 1793978275962,
+      "anon": true
+    },
+    {
+      "h": "",
+      "n": "user",
+      "t": 1793978281029,
+      "anon": true
+    },
+    {
+      "h": "",
+      "n": "user",
+      "t": 1793978316768,
+      "anon": true
+    },
+    {
+      "h": "sx4lga17w8jrx",
+      "n": "Hi",
+      "t": 1793979775495,
+      "sig": "d88b6326-6f24-41ad-8e74-85ef8845d7ba"
+    },
+    {
+      "h": "1cfcivp1ytyd7j",
+      "n": "Ravi",
+      "t": 1793979805587,
+      "sig": "d88b6326-6f24-41ad-8e74-85ef8845d7ba"
+    },
+    {
+      "h": "1bvbhj711i1w1l",
+      "n": "Verifier",
+      "t": 1793981131241,
+      "sig": "9ed4beb0-1b91-41a2-a13c-d14a0044e396"
+    }
+  ]
 }
