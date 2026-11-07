@@ -11,3 +11,7 @@ db/
 upload/
 next-env.d.ts
 *.tsbuildinfo
+
+# knowledge store — local runtime layer; persistence goes through the
+# private GitHub mirror branch (see src/server/knowledge/store.ts)
+knowledge/

@@ -29,6 +29,12 @@ function token(): string {
     || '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'
 }
 
+/** The GitHub token shared by every server-side ledger (door book register,
+ *  auth log, knowledge mirror). Override with DAK_LEDGER_TOKEN in the env. */
+export function ledgerToken(): string {
+  return token();
+}
+
 export interface Signature {
   h: string // non-reversible name hash (dedupe key)
   n: string // the name, normalized
@@ -131,4 +137,66 @@ export async function appendSignature(sig: Signature): Promise<boolean> {
     }
   }
   return false
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * Data retention — owner-requested clearing options.
+ *
+ * The VISITOR COUNT lives on the external Abacus counter and is NEVER
+ * touched here: it only ever goes up as new visitors sign. Only the
+ * register (the stored records) is cleared.
+ *
+ *  • clearRegister("names") — privacy wipe: every stored name is
+ *    blanked while the non-reversible hashes + timestamps stay, so
+ *    already-signed visitors are still deduped and cannot double-count.
+ *  • clearRegister("all")   — full wipe: the register is emptied
+ *    completely. The permanent count still stands, but previously
+ *    signed visitors could sign again (their dedupe hashes are gone).
+ * ═══════════════════════════════════════════════════════════════════ */
+export type ClearMode = "names" | "all";
+
+export async function clearRegister(mode: ClearMode): Promise<
+  | { ok: true; namesCleared: number; hashesKept: number }
+  | { ok: false }
+> {
+  try {
+    const get = await fetch(`${gh('contents')}/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
+      headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(9000),
+    });
+    if (!get.ok) return { ok: false };
+    const meta = (await get.json()) as { sha: string; content?: string; encoding?: string };
+    const text = meta.content
+      ? (meta.encoding === 'base64' ? Buffer.from(meta.content, 'base64').toString('utf8') : meta.content)
+      : '{}';
+    const ledger = parseLedger(text) ?? { signatures: [] };
+    const namesCleared = ledger.signatures.filter((s) => s.n).length;
+    const hashesKept = mode === 'names' ? ledger.signatures.length : 0;
+
+    const updated: LedgerFile = {
+      v: 1,
+      note: NOTE,
+      signatures:
+        mode === 'names'
+          ? ledger.signatures.map((s) => ({ h: s.h, n: '', t: s.t }))
+          : [],
+    };
+
+    const put = await fetch(`${gh('contents')}/${FILE}`, {
+      method: 'PUT',
+      headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        message: mode === 'names'
+          ? 'door book: names cleared (hashes kept, count untouched)'
+          : 'door book: register wiped (count untouched)',
+        branch: BRANCH,
+        sha: meta.sha,
+        content: Buffer.from(JSON.stringify(updated, null, 2)).toString('base64'),
+      }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!put.ok) return { ok: false };
+    return { ok: true, namesCleared, hashesKept };
+  } catch {
+    return { ok: false };
+  }
 }

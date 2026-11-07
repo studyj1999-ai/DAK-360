@@ -8,6 +8,7 @@ import {
   getAdminContact,
 } from "@/lib/auth";
 import { deliverOTP } from "@/lib/otp-delivery";
+import { logAuthEvent } from "@/server/authlog/ledger";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -57,6 +58,7 @@ export async function POST(req: NextRequest) {
       }
 
       if (!verifyPassword(password, storedHash)) {
+        await logAuthEvent("password_fail", "Wrong admin password entered at the gate").catch(() => {});
         await new Promise((resolve) => setTimeout(resolve, 500));
         return NextResponse.json(
           { status: "error", error: "Invalid credentials." },
@@ -70,6 +72,10 @@ export async function POST(req: NextRequest) {
 
       // Send the OTP code via REAL Email + SMS (or dev-console fallback)
       const delivery = await deliverOTP(code);
+      await logAuthEvent(
+        "password_ok",
+        `Password accepted — OTP issued (${delivery.email ? "email" : ""}${delivery.email && delivery.sms ? " + " : ""}${delivery.sms ? "sms" : ""}${delivery.devFallback ? "server console (dev)" : ""})`
+      ).catch(() => {});
       if (!delivery.email && !delivery.sms && !delivery.devFallback) {
         // No challenge is issued — there is nothing to clear.
         return NextResponse.json(
@@ -128,6 +134,7 @@ export async function POST(req: NextRequest) {
       const result = verifyOTP(otp, challenge);
 
       if (!result.valid) {
+        await logAuthEvent("otp_fail", result.reason || "OTP verification failed").catch(() => {});
         await new Promise((resolve) => setTimeout(resolve, 300));
         return NextResponse.json(
           {
@@ -140,6 +147,7 @@ export async function POST(req: NextRequest) {
       }
 
       const token = generateToken();
+      await logAuthEvent("otp_ok", "OTP verified — admin session issued (1 hour)").catch(() => {});
 
       return NextResponse.json({
         status: "success",
