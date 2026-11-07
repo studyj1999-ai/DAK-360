@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhyDak360 from "./WhyDak360";
+import NameGateDialog from "./NameGateDialog";
+import { getStoredName } from "@/lib/nameGuard";
 
 /* ─────────────────────────────────────────────────────────────────────
  * DAK 360 — Landing (restored classic intro)
@@ -577,16 +579,40 @@ function GovtFooter() {
  * ───────────────────────────────────────────────────────────────────── */
 
 export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) => void }) {
+  /* The Door Book — every path into the app passes the register once.
+   * A signed visitor walks straight through; a first-timer signs their
+   * name (validated, respectful), then continues to wherever they were
+   * headed. The gate target is remembered so feature shortcuts from
+   * the marketing section land where they pointed. */
+  const [gateTarget, setGateTarget] = useState<string | null>(null);
+
+  const throughDoor = (target: string) => {
+    if (getStoredName()) {
+      onNavigate(target);
+      return;
+    }
+    setGateTarget(target);
+  };
+
   const handleEnter = () => {
-    onNavigate("dashboard");
+    throughDoor("dashboard");
   };
 
   return (
     <div className="bg-white text-slate-900">
       <GovtHeader onEnter={handleEnter} />
       <Hero onEnter={handleEnter} />
-      <WhyDak360 onNavigate={onNavigate} />
+      <WhyDak360 onNavigate={(s) => throughDoor(s)} />
       <GovtFooter />
+      {gateTarget !== null && (
+        <NameGateDialog
+          onDone={() => {
+            const target = gateTarget;
+            setGateTarget(null);
+            onNavigate(target);
+          }}
+        />
+      )}
     </div>
   );
 }

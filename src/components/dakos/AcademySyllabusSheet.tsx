@@ -111,7 +111,7 @@ export default function AcademySyllabusSheet({
   return (
     <div className="space-y-5">
       {/* ── Hero — the whole exam on one poster ─────────────────────────── */}
-      <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 p-6 text-white shadow-xl sm:p-8">
+      <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-red-800 via-rose-600 to-amber-500 p-6 text-white shadow-xl sm:p-8">
         <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -119,7 +119,7 @@ export default function AcademySyllabusSheet({
               <ClipboardList className="h-3.5 w-3.5" /> Official syllabus — every postal topic listed
             </div>
             <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
-            <p className="mt-3 text-sm leading-6 text-slate-100/85">
+            <p className="mt-3 text-sm leading-6 text-white/85">
               {comingSoon
                 ? "The standing official PA/SA LDCE pattern with the postal-knowledge syllabus — every postal paper part, topic group and single topic copied word-for-word, each with a study note and a YouTube class to watch. The general-studies and arithmetic half of Paper I is general exam practice, so it stays out of this postal sheet. The last cycle's exam day has passed; this sheet stays ready for the next cycle. Study materials are being added gradually; nothing from another exam's shelf is shown inside it."
                 : "The complete official pattern with every paper, part, topic group and single topic — copied word-for-word from the syllabus, then made visual. Tap any group to expand it; topics that have a lesson open it directly."}
@@ -224,7 +224,7 @@ export default function AcademySyllabusSheet({
           <PaperCard
             key={paper.code}
             paper={paper}
-            accent={index % 2 === 0 ? "from-slate-700 to-slate-500" : "from-rose-500 to-orange-400"}
+            accent={index % 2 === 0 ? "from-violet-600 to-fuchsia-500" : "from-rose-500 to-orange-400"}
             groupKey={`${paper.code}`}
             openGroups={openGroups}
             onToggleGroup={toggleGroup}

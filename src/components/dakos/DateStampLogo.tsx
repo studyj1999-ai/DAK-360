@@ -123,7 +123,7 @@ export default function DateStampLogo({
   if (tile) {
     return (
       <div
-        className={`relative flex items-center justify-center overflow-hidden rounded-[22%] ${className}`}
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[22%] ${className}`}
         style={{
           width: size,
           height: size,
@@ -137,7 +137,7 @@ export default function DateStampLogo({
   }
 
   return (
-    <div className={`relative flex items-center justify-center ${className}`} style={{ width: size, height: size }}>
+    <div className={`relative flex shrink-0 items-center justify-center ${className}`} style={{ width: size, height: size }}>
       {body}
     </div>
   );

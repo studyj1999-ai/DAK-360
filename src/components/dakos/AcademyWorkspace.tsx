@@ -37,10 +37,11 @@ import {
 import AcademyChapterReader from "@/components/dakos/AcademyChapterReader";
 import AcademyExamHome from "@/components/dakos/AcademyExamHome";
 import AcademyExamPicker from "@/components/dakos/AcademyExamPicker";
+import AcademyGkMathsNotes from "@/components/dakos/AcademyGkMathsNotes";
 import AcademySyllabusSheet from "@/components/dakos/AcademySyllabusSheet";
 import AcademyVideoClasses from "@/components/dakos/AcademyVideoClasses";
 
-type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank" | "videoclasses";
+type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank" | "videoclasses" | "gkmaths";
 
 const EXAM_TRACK_STORAGE_KEY = "dak360.academy.examTrack.v1";
 
@@ -71,11 +72,14 @@ export const academyWorkspaceLibraryDescription =
 export default function AcademyWorkspace({
   initialChapterId,
   initialView,
+  onBack,
 }: {
   /** Deep link from GlobalSearch — open this chapter's lesson directly. */
   initialChapterId?: string;
   /** Deep link from GlobalSearch — open a named view (PYQ bank / syllabus / video classes). */
   initialView?: "syllabus" | "pyqbank" | "videoclasses";
+  /** Back to the dashboard — the shelf-level back row (owner request 6 Nov). */
+  onBack?: () => void;
 } = {}) {
   // Deep links arrive via a keyed remount (page.tsx switches the component
   // key per deep-link nonce), so the chapter is resolved once at mount —
@@ -140,7 +144,7 @@ export default function AcademyWorkspace({
   }
 
   const back = () => {
-    if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses") setView("exam");
+    if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses" || view === "gkmaths") setView("exam");
     else if (view === "exam") setView("exams");
     window.scrollTo({ top: 0 });
   };
@@ -151,10 +155,14 @@ export default function AcademyWorkspace({
   return (
     <div className="min-w-0 max-w-full">
       {/* Sticky back row — pinned to the top of the scroll area so the way
-          back (to the exam home, or to all exams) stays one tap away even
-          deep inside a long sheet. Chapter lessons are excluded: the reader
-          carries its own sticky reading bar with the same back road. */}
-      {view !== "exams" && view !== "chapter" && (
+          back stays one tap away even deep inside a long sheet. At the exam
+          shelf (top level) the row leads to the dashboard — the same named
+          row every feature uses, never an icon in the main bar. Chapter
+          lessons are excluded: the reader carries its own sticky reading bar
+          with the same back road. */}
+      {view === "chapter" ? null : view === "exams" ? (
+        onBack && <BackBar onBack={onBack} label="Dashboard" />
+      ) : (
         <BackBar onBack={back} label={backLabel} />
       )}
 
@@ -180,6 +188,7 @@ export default function AcademyWorkspace({
           onOpenSyllabus={() => setView("syllabus")}
           onOpenPyqBank={() => setView("pyqbank")}
           onOpenVideoClasses={() => setView("videoclasses")}
+          onOpenGkMaths={() => setView("gkmaths")}
           onOpenChapter={openChapter}
           onResetProgress={resetProgress}
         />
@@ -204,6 +213,7 @@ export default function AcademyWorkspace({
       {view === "syllabus" && <AcademySyllabusSheet examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "pyqbank" && <PyqBank examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "videoclasses" && <AcademyVideoClasses examTrack={examTrack} onOpenChapter={openChapter} />}
+      {view === "gkmaths" && <AcademyGkMathsNotes />}
       </section>
     </div>
   );

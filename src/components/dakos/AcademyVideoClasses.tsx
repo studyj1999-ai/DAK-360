@@ -33,6 +33,7 @@ import {
   MousePointerClick,
   NotebookPen,
   Play,
+  ShieldCheck,
   Users,
   Youtube,
 } from "lucide-react";
@@ -92,7 +93,7 @@ function PaSaVideoRoute({ examTrack }: { examTrack: ExamTrack }) {
   return (
     <div className="space-y-4">
       {/* ── Compact hero — the PA/SA video route ─────────────────────── */}
-      <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 p-5 text-white shadow-xl">
+      <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-500 to-green-500 p-5 text-white shadow-xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]">
@@ -302,6 +303,9 @@ function MtsVideoRoute({
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
               <Youtube className="h-3.5 w-3.5" /> Video classes — mapped to the syllabus
             </div>
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/40 bg-emerald-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-emerald-50 backdrop-blur-sm">
+              <ShieldCheck className="h-3.5 w-3.5" /> Links re-verified · classes arranged in syllabus order
+            </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Watch the syllabus, read the notes</h1>
             <p className="mt-2 text-[13px] leading-6 text-white/85">
               The free YouTube classes of {videoChannel.name} ({videoChannel.handle}), arranged unit by unit along the

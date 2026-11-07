@@ -17,6 +17,13 @@ import nodemailer from "nodemailer";
 interface DeliveryResult {
   email: boolean;
   sms: boolean;
+  /**
+   * Development fallback: true when neither email nor SMS gateway is
+   * configured and the OTP was printed to the server console instead.
+   * Only active in the absence of real delivery credentials — production
+   * deployments with EMAIL_APP_PASSWORD / MSG91_AUTH_KEY never use it.
+   */
+  devFallback: boolean;
   errors: string[];
 }
 
@@ -145,9 +152,34 @@ export async function deliverOTP(otp: string): Promise<DeliveryResult> {
     errors.push(`SMS: ${smsResult.error}`);
   }
 
+  // A channel is truly usable only when BOTH the destination and its gateway
+  // credentials exist. Otherwise it reports "not configured" above.
+  const emailConfigured = Boolean(email && process.env.EMAIL_APP_PASSWORD);
+  const smsConfigured = Boolean(mobile && process.env.MSG91_AUTH_KEY);
+
+  // No gateway has full credentials → development fallback: print the OTP to
+  // the server console. The code is only visible to whoever has access to the
+  // server/dev.log — for this project that is the owner — which keeps 2FA
+  // meaningful (password + server access) until real credentials are provided.
+  if (!emailResult.success && !smsResult.success && !emailConfigured && !smsConfigured) {
+    console.log(
+      `[DAK 360 DEV] Admin login OTP: ${otp} — printed to server console because ` +
+        `no email/SMS gateway is configured. Set EMAIL_USER + EMAIL_APP_PASSWORD ` +
+        `(Gmail app password) or MSG91_AUTH_KEY in .env for real delivery.`,
+    );
+    return {
+      email: false,
+      sms: false,
+      devFallback: true,
+      errors: [],
+    };
+  }
+
+  // Credentials exist but a send failed — report honestly, no fallback.
   return {
     email: emailResult.success,
     sms: smsResult.success,
+    devFallback: false,
     errors,
   };
 }

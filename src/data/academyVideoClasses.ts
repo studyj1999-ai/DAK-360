@@ -77,7 +77,7 @@ export const videoUnits: VideoUnit[] = [
     id: "unit-intro",
     label: "Start here — know your exam",
     source: "Syllabus overview",
-    accent: "#64748b",
+    accent: "#7c3aed",
     syllabusTopics: [
       "The four-paper pattern",
       "How the free course is arranged",
