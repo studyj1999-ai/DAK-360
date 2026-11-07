@@ -17,3 +17,10 @@ next-env.d.ts
 # Root-anchored so it ignores <root>/knowledge/ (runtime data) but never
 # src/server/knowledge/ (source code).
 /knowledge/
+
+# wider env variants & OS noise (added with the verbatim dictionary session)
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

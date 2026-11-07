@@ -750,17 +750,10 @@ function ClassNotesPanel({
   chapter: AcademyChapter;
   onOpenChapter: () => void;
 }) {
-  // Dictionary chapters (ch-34) carry their rules as definition cards —
-  // show the first three dictionary rules there instead of the empty list.
-  const rules: Array<{ ruleNumber: string; ruleText: string; plainExplanation: string; source: string }> =
-    chapter.definitionRules?.length
-      ? chapter.definitionRules.slice(0, 3).map((r) => ({
-          ruleNumber: r.rule,
-          ruleText: r.text,
-          plainExplanation: r.title,
-          source: "Postal Manual Vol V, Chapter I",
-        }))
-      : chapter.importantRules.slice(0, 3);
+  // Verbatim-dictionary chapters preview their first definitions; others
+  // keep the summarised key rules.
+  const firstDefs = chapter.vol5Definitions?.filter((d) => !d.deleted).slice(0, 3);
+  const rules = chapter.vol5Definitions ? [] : (chapter.importantRules ?? []).slice(0, 3);
   return (
     <div className="mt-3 space-y-4 rounded-2xl border border-border/80 bg-gradient-to-br from-muted/30 via-background to-background p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
@@ -780,8 +773,26 @@ function ClassNotesPanel({
         </p>
       </div>
 
-      {/* Key rules — quote-styled, numbered */}
-      {rules.length > 0 && (
+      {/* Key rules — quote-styled, numbered (verbatim dictionary preview when present) */}
+      {firstDefs && firstDefs.length > 0 ? (
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.12em] text-violet-600 dark:text-violet-400">Definitions straight from the book</p>
+          <ol className="mt-2 space-y-2.5">
+            {firstDefs.map((d, i) => (
+              <li key={d.number} className="relative rounded-xl border-l-2 border-violet-400 dark:border-violet-700 bg-card px-3.5 py-2.5 pl-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-violet-500/15 text-[10px] font-black text-violet-700 dark:text-violet-300">
+                    {i + 1}
+                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">Rule {d.number} — {d.term}</span>
+                </div>
+                <p className="mt-1 text-sm font-bold leading-6">{d.text}</p>
+                <p className="mt-1 text-[10px] font-semibold italic text-muted-foreground/80">Postal Manual Vol V, Chapter I — word by word</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : rules.length > 0 && (
         <div>
           <p className="text-[10px] font-black uppercase tracking-[0.12em] text-violet-600 dark:text-violet-400">Key rules to remember</p>
           <ol className="mt-2 space-y-2.5">

@@ -183,8 +183,8 @@ export function chapterWordCount(chapter: AcademyChapter): number {
     chapter.detailedExplanation,
     chapter.oneMinuteRevision,
     ...chapter.visualWorkflow,
-    ...chapter.importantRules.flatMap((r) => [r.ruleText, r.plainExplanation]),
-    ...(chapter.definitionRules ?? []).flatMap((r) => [r.rule, r.title, r.text]),
+    ...(chapter.vol5Definitions?.flatMap((d) => [d.term, d.text, ...(d.subs ?? []).flatMap((s) => [s.label ?? "", s.text])]) ?? []),
+    ...(chapter.importantRules?.flatMap((r) => [r.ruleText, r.plainExplanation]) ?? []),
     ...chapter.pyqs.flatMap((q) => [q.question, q.answer, q.explanation]),
     ...chapter.memoryTricks,
     ...chapter.examFocus,
@@ -193,9 +193,9 @@ export function chapterWordCount(chapter: AcademyChapter): number {
 }
 
 /** Total examinable rule cards for a chapter — classic rule cards plus
- *  dictionary cards for chapters built as a per-rule dictionary. */
+ *  verbatim dictionary definitions for chapters built as a dictionary. */
 export function chapterRuleCount(chapter: AcademyChapter): number {
-  return chapter.importantRules.length + (chapter.definitionRules?.length ?? 0);
+  return (chapter.importantRules?.length ?? 0) + (chapter.vol5Definitions?.length ?? 0);
 }
 
 /** Reading minutes at a comfortable study pace (words per minute). */
@@ -280,7 +280,7 @@ export function searchChapters(query: string, limit = 12): ChapterSearchHit[] {
   const hits: ChapterSearchHit[] = [];
   for (const book of academyBooks) {
     for (const chapter of book.chapters) {
-      const haystack = `${chapter.syllabusTopic} ${chapter.beginnerExplanation} ${chapter.detailedExplanation} ${(chapter.definitionRules ?? []).map((r) => `${r.rule} ${r.title} ${r.text}`).join(" ")}`.toLowerCase();
+      const haystack = `${chapter.syllabusTopic} ${chapter.beginnerExplanation} ${chapter.detailedExplanation} ${(chapter.vol5Definitions ?? []).map((d) => `${d.number} ${d.term} ${d.text}`).join(" ")}`.toLowerCase();
       const at = haystack.indexOf(q);
       if (at >= 0) {
         const start = Math.max(0, chapter.beginnerExplanation.toLowerCase().indexOf(q));

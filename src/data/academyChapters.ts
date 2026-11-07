@@ -1,6 +1,10 @@
 /**
  * DAK 360 — Digital Postal Academy Educational Chapters
  *
+ * Verbatim book extracts (e.g. the complete Postal Manual Vol V Chapter I
+ * dictionary) are supplied by ./academyVol5Definitions and attached to the
+ * relevant chapter via the optional `vol5Definitions` field.
+ *
  * Educational content derived from:
  *   - Post Office Guide Part I (PO Guide Part I)
  *   - Postal Manual Volume V (PO & RMS General Regulations)
@@ -20,12 +24,12 @@
  *   - Source citations reference manual name + page where available
  */
 
+import { vol5Definitions, type Vol5Definition } from "./academyVol5Definitions";
+
 // ============================================================================
 // TYPES
 // ============================================================================
 
-import type { DefinitionRuleEntry } from "@/data/academyDefinitionsDictionary";
-import { definitionsDictionary } from "@/data/academyDefinitionsDictionary";
 
 export type ExamCode =
   | "MTS"
@@ -63,21 +67,20 @@ export interface AcademyChapter {
   realPostalExample: string;
   visualWorkflow: string[];
   detailedExplanation: string;
-  importantRules: ImportantRule[];
+
+  /** Editorially summarised rules. Omitted when the chapter carries a verbatim
+   *  book extract instead (see `vol5Definitions`). */
+  importantRules?: ImportantRule[];
+
+  /** Complete verbatim dictionary (Postal Manual Vol V Chapter I), rendered
+   *  word by word — one card per definition, sub-clauses shown separately. */
+  vol5Definitions?: Vol5Definition[];
+
   examFocus: string[];
   pyqs: PreviousYearQuestion[];
   memoryTricks: string[];
   oneMinuteRevision: string;
-
-  /** Chapters built as a per-rule card dictionary (e.g. the Vol V Chapter I
-   *  definitions) carry their rules here instead — the reader then shows a
-   * card gallery in place of the deep-dive paragraph wall, and nothing is
-   * repeated across sections. */
-  definitionRules?: DefinitionRuleEntry[];
 }
-
-// Re-export so consumers can import the dictionary types from the chapters module.
-export type { DefinitionRuleEntry, DefinitionGroupMeta } from "@/data/academyDefinitionsDictionary";
 
 // ============================================================================
 // HELPER — small inline builders keep the data file readable
@@ -4010,8 +4013,8 @@ export const academyChapters: AcademyChapter[] = [
   // ==========================================================================
   // CHAPTER 34 — The Definitions Dictionary: Postal Manual Vol V, Chapter I
   // (Postal Manual Volume V, Chapter I, Rules 1-57-A)
-  // Presented as ONE CARD PER RULE (definitionRules) — no paragraph wall, no
-  // repetition across sections. The deep-dive and the "rules that matter"
+  // Presented as ONE CARD PER RULE (vol5Definitions, verbatim from the book)
+  // — no paragraph wall, no repetition across sections. The deep-dive and the "rules that matter"
   // blocks are intentionally empty for this chapter: the 74 dictionary cards
   // ARE the chapter (14 marks: 7 questions x 2 marks, Paper I Part-A).
   // ==========================================================================
@@ -4040,6 +4043,11 @@ export const academyChapters: AcademyChapter[] = [
     detailedExplanation:
       "Volume V teaches procedure; Chapter I first fixes the words the procedures use. A 'set' of a Mail Office is not a 'set' of a section; a 'due' bag is hunted as missing while an 'unusual' bag is not; a 'station article' is delivered, a 'sorting article' is forwarded. The dictionary exists so that these distinctions never blur — and the examiner tests them straight. This page therefore departs from the normal chapter layout: in place of the deep-dive paragraph block, the complete dictionary is rendered in the next section as a card gallery — rule after rule, family by family, exactly in the manual's own order.",
     importantRules: [],
+    // The complete dictionary — every definition of Postal Manual Vol V,
+    // Chapter I, reproduced word by word from the uploaded book PDF (see
+    // ./academyVol5Definitions). Rendered as one card per rule; the book's
+    // sub-clauses appear as separate blocks inside each card.
+    vol5Definitions,
     examFocus: [
       "Define Postmaster-General (all four ranks plus the includes clause) and Superintendent (with the first-class-Postmaster inclusion)",
       "Sort the bag family into due bags versus non-due/unusual mails with the exceptions (registered bag always made; parcel bag never due)",
@@ -4086,6 +4094,5 @@ export const academyChapters: AcademyChapter[] = [
     ],
     oneMinuteRevision:
       "Sixty seconds on the dictionary: recite the six families in order — people and offices; mail-side offices; the travelling side; sets, trips and stations; the bundle and bag family; orders, lists and quality words. Then open any three cards at random and restate each definition aloud in one sentence. The 74 cards above are the entire syllabus for this chapter — no other section repeats them, so all your revision happens right there in the gallery.",
-    definitionRules: definitionsDictionary,
   },
 ];

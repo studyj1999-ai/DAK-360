@@ -44,7 +44,8 @@ type SectionId =
   | "calculators"
   | "assistant"
   | "settings"
-  | "calendar";
+  | "calendar"
+  | "circulars";
 
 interface Props {
   role: UserRole;
