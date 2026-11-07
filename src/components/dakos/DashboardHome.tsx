@@ -38,6 +38,7 @@ type SectionId =
   | "pincode"
   | "barcode"
   | "notifications"
+  | "circulars"
   | "calculators"
   | "assistant"
   | "settings"

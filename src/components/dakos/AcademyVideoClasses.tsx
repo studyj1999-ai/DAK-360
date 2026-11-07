@@ -746,7 +746,17 @@ function ClassNotesPanel({
   chapter: AcademyChapter;
   onOpenChapter: () => void;
 }) {
-  const rules = chapter.importantRules.slice(0, 3);
+  // Dictionary chapters (ch-34) carry their rules as definition cards —
+  // show the first three dictionary rules there instead of the empty list.
+  const rules: Array<{ ruleNumber: string; ruleText: string; plainExplanation: string; source: string }> =
+    chapter.definitionRules?.length
+      ? chapter.definitionRules.slice(0, 3).map((r) => ({
+          ruleNumber: r.rule,
+          ruleText: r.text,
+          plainExplanation: r.title,
+          source: "Postal Manual Vol V, Chapter I",
+        }))
+      : chapter.importantRules.slice(0, 3);
   return (
     <div className="mt-3 space-y-4 rounded-2xl border border-border/80 bg-gradient-to-br from-muted/30 via-background to-background p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
