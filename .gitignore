@@ -1,3 +1,27 @@
 skills/
 node_modules/
+agent-ctx/
+tool-results/
+
+# runtime artifacts — never commit these (they are build output and local data)
+.env
+.next/
+dev.log
+db/
+upload/
+next-env.d.ts
+*.tsbuildinfo
+
+# knowledge store — local runtime layer; persistence goes through the
+# private GitHub mirror branch (see src/server/knowledge/store.ts).
+# Root-anchored so it ignores <root>/knowledge/ (runtime data) but never
+# src/server/knowledge/ (source code).
+/knowledge/
+
+# wider env variants & OS noise (added with the verbatim dictionary session)
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
 .scratch/

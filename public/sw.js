@@ -1,27 +1,12 @@
-// DAK 360 service worker — the offline layer.
-// Strategy:
-//   • /api/* is never intercepted — circulars, knowledge search and AI
-//     answers must always hit the network so data is never served stale.
-//   • Code chunks (css/, chunks/) are network-first with a cache backup —
-//     their filenames are stable in dev builds, so cache-first could hand
-//     back stale code after a fix.
-//   • Other fingerprinted assets (/_next/static media, /icons) are
-//     cache-first — they never change under the same filename.
-//   • Everything else (pages, data) is network-first with a cache fallback,
-//     so a flaky connection never produces a blank screen. A page navigation
-//     that was never cached ends on the brand offline page.
-// Bump CACHE_NAME whenever a deploy must invalidate previously cached static
+// DAK 360 service worker — intentionally minimal.
+// Goal: let the app be "installed" and survive a flaky connection for static
+// assets. It deliberately does NOT cache API routes (/api/*) so circulars,
+// knowledge search, and AI responses are never served stale.
+
+// Bump this whenever a deploy must invalidate previously cached static
 // assets for returning visitors (the activate handler purges older names).
-const CACHE_NAME = "dakos-static-v9";
-const PRECACHE_URLS = [
-  "/manifest.json",
-  "/offline.html",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/icon-maskable-512.png",
-  "/icons/apple-touch-icon.png",
-  "/icons/dak360-stamp.svg",
-];
+const CACHE_NAME = "dakos-static-v18";
+const PRECACHE_URLS = ["/manifest.json", "/offline.html", "/icons/india-post-mark.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -73,9 +58,9 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Everything else (pages, data): network-first, cache as a fallback only
-  // so a flaky connection doesn't produce a blank screen. A navigation that
-  // was never cached ends on the brand offline page instead of a browser
-  // error — the visitor is told what to do, in DAK 360's own colours.
+  // so a flaky connection doesn't produce a blank screen. Navigations that
+  // have never been cached fall back to the branded offline page instead of
+  // the browser's error screen — the installed app itself works offline.
   event.respondWith(
     fetch(request)
       .then((response) => {
@@ -84,9 +69,11 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       .catch(() =>
-        caches
-          .match(request)
-          .then((cached) => cached || (request.mode === "navigate" ? caches.match("/offline.html") : undefined))
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          if (request.mode === "navigate") return caches.match("/offline.html");
+          return Response.error();
+        })
       )
   );
 });

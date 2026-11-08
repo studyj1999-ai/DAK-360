@@ -33,6 +33,7 @@ import {
   MousePointerClick,
   NotebookPen,
   Play,
+  ShieldCheck,
   Users,
   Youtube,
 } from "lucide-react";
@@ -92,7 +93,7 @@ function PaSaVideoRoute({ examTrack }: { examTrack: ExamTrack }) {
   return (
     <div className="space-y-4">
       {/* ── Compact hero — the PA/SA video route ─────────────────────── */}
-      <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 p-5 text-white shadow-xl">
+      <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-500 to-green-500 p-5 text-white shadow-xl">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em]">
@@ -302,6 +303,9 @@ function MtsVideoRoute({
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
               <Youtube className="h-3.5 w-3.5" /> Video classes — mapped to the syllabus
             </div>
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/40 bg-emerald-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-emerald-50 backdrop-blur-sm">
+              <ShieldCheck className="h-3.5 w-3.5" /> Links re-verified · classes arranged in syllabus order
+            </span>
             <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Watch the syllabus, read the notes</h1>
             <p className="mt-2 text-[13px] leading-6 text-white/85">
               The free YouTube classes of {videoChannel.name} ({videoChannel.handle}), arranged unit by unit along the
@@ -746,7 +750,10 @@ function ClassNotesPanel({
   chapter: AcademyChapter;
   onOpenChapter: () => void;
 }) {
-  const rules = chapter.importantRules.slice(0, 3);
+  // Verbatim-dictionary chapters preview their first definitions; others
+  // keep the summarised key rules.
+  const firstDefs = chapter.vol5Definitions?.filter((d) => !d.deleted).slice(0, 3);
+  const rules = chapter.vol5Definitions ? [] : (chapter.importantRules ?? []).slice(0, 3);
   return (
     <div className="mt-3 space-y-4 rounded-2xl border border-border/80 bg-gradient-to-br from-muted/30 via-background to-background p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
@@ -766,8 +773,26 @@ function ClassNotesPanel({
         </p>
       </div>
 
-      {/* Key rules — quote-styled, numbered */}
-      {rules.length > 0 && (
+      {/* Key rules — quote-styled, numbered (verbatim dictionary preview when present) */}
+      {firstDefs && firstDefs.length > 0 ? (
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.12em] text-violet-600 dark:text-violet-400">Definitions straight from the book</p>
+          <ol className="mt-2 space-y-2.5">
+            {firstDefs.map((d, i) => (
+              <li key={d.number} className="relative rounded-xl border-l-2 border-violet-400 dark:border-violet-700 bg-card px-3.5 py-2.5 pl-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded bg-violet-500/15 text-[10px] font-black text-violet-700 dark:text-violet-300">
+                    {i + 1}
+                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">Rule {d.number} — {d.term}</span>
+                </div>
+                <p className="mt-1 text-sm font-bold leading-6">{d.text}</p>
+                <p className="mt-1 text-[10px] font-semibold italic text-muted-foreground/80">Postal Manual Vol V, Chapter I — word by word</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : rules.length > 0 && (
         <div>
           <p className="text-[10px] font-black uppercase tracking-[0.12em] text-violet-600 dark:text-violet-400">Key rules to remember</p>
           <ol className="mt-2 space-y-2.5">
