@@ -40,6 +40,7 @@ type SectionId =
   | "notifications"
   | "calculators"
   | "assistant"
+  | "circulars"
   | "settings"
   | "calendar";
 

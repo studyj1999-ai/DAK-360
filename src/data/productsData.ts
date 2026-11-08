@@ -26,7 +26,7 @@ export type ProductCategory =
   | "IPPB"
   | "Postal Services";
 
-export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics" | "Tax Benefit" | "Long Term" | "Women" | "Short Term" | "Benefit" | "Children";
+export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics" | "Express" | "Tax Benefit" | "Long Term" | "Women" | "Short Term" | "Benefit" | "Children";
 
 export interface ProductFAQ {
   q: string;

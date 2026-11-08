@@ -75,6 +75,74 @@ const STEP_TINTS = [
   { badge: "from-orange-400 to-rose-500", edge: "border-orange-300/70 dark:border-orange-700/50" },
 ] as const;
 
+/* ── Rule-card tint cycle ─────────────────────────────────────────────
+   Every numbered rule/clause card picks its own soft light tint from a
+   rotating palette (amber → rose → teal → violet → cyan → lime →
+   orange → fuchsia), each with a matching dark-mode variant, so a long
+   rule list reads like a row of pastel index cards instead of one flat
+   teal block. The verbatim book text inside each card is split on blank
+   lines — every sub-clause / proviso / Note becomes its own indented
+   italic block with clear spacing between them. */
+
+const RULE_TINTS = [
+  {
+    edge: "border-amber-300/80 dark:border-amber-800/60",
+    head: "border-amber-200/70 bg-amber-50/80 dark:border-amber-900/50 dark:bg-amber-950/30",
+    label: "text-amber-800 dark:text-amber-200",
+    quote: "border-amber-400 dark:border-amber-700",
+    plain: "text-amber-700 dark:text-amber-300",
+  },
+  {
+    edge: "border-rose-300/80 dark:border-rose-800/60",
+    head: "border-rose-200/70 bg-rose-50/80 dark:border-rose-900/50 dark:bg-rose-950/30",
+    label: "text-rose-800 dark:text-rose-200",
+    quote: "border-rose-400 dark:border-rose-700",
+    plain: "text-rose-700 dark:text-rose-300",
+  },
+  {
+    edge: "border-teal-300/80 dark:border-teal-800/60",
+    head: "border-teal-200/70 bg-teal-50/80 dark:border-teal-900/50 dark:bg-teal-950/30",
+    label: "text-teal-800 dark:text-teal-200",
+    quote: "border-teal-400 dark:border-teal-700",
+    plain: "text-teal-700 dark:text-teal-300",
+  },
+  {
+    edge: "border-violet-300/80 dark:border-violet-800/60",
+    head: "border-violet-200/70 bg-violet-50/80 dark:border-violet-900/50 dark:bg-violet-950/30",
+    label: "text-violet-800 dark:text-violet-200",
+    quote: "border-violet-400 dark:border-violet-700",
+    plain: "text-violet-700 dark:text-violet-300",
+  },
+  {
+    edge: "border-cyan-300/80 dark:border-cyan-800/60",
+    head: "border-cyan-200/70 bg-cyan-50/80 dark:border-cyan-900/50 dark:bg-cyan-950/30",
+    label: "text-cyan-800 dark:text-cyan-200",
+    quote: "border-cyan-400 dark:border-cyan-700",
+    plain: "text-cyan-700 dark:text-cyan-300",
+  },
+  {
+    edge: "border-lime-300/80 dark:border-lime-800/60",
+    head: "border-lime-200/70 bg-lime-50/80 dark:border-lime-900/50 dark:bg-lime-950/30",
+    label: "text-lime-800 dark:text-lime-200",
+    quote: "border-lime-400 dark:border-lime-700",
+    plain: "text-lime-700 dark:text-lime-300",
+  },
+  {
+    edge: "border-orange-300/80 dark:border-orange-800/60",
+    head: "border-orange-200/70 bg-orange-50/80 dark:border-orange-900/50 dark:bg-orange-950/30",
+    label: "text-orange-800 dark:text-orange-200",
+    quote: "border-orange-400 dark:border-orange-700",
+    plain: "text-orange-700 dark:text-orange-300",
+  },
+  {
+    edge: "border-fuchsia-300/80 dark:border-fuchsia-800/60",
+    head: "border-fuchsia-200/70 bg-fuchsia-50/80 dark:border-fuchsia-900/50 dark:bg-fuchsia-950/30",
+    label: "text-fuchsia-800 dark:text-fuchsia-200",
+    quote: "border-fuchsia-400 dark:border-fuchsia-700",
+    plain: "text-fuchsia-700 dark:text-fuchsia-300",
+  },
+] as const;
+
 const TRICK_TINTS = [
   {
     note: "from-amber-100 via-yellow-50 to-orange-50 dark:from-amber-950/40 dark:via-yellow-950/20 dark:to-orange-950/10",
@@ -375,22 +443,27 @@ export default function AcademyChapterReader({
             <SectionHeading index={6} label={`Rules that matter (${chapter.importantRules.length})`} icon={Scale} tint="bg-teal-500/15 text-teal-600 dark:text-teal-300" />
             <div className="space-y-3">
               {chapter.importantRules.map((rule, i) => {
-                const tint = STEP_TINTS[i % STEP_TINTS.length];
+                const tint = RULE_TINTS[i % RULE_TINTS.length];
+                const blocks = rule.ruleText.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
                 return (
-                  <div key={rule.ruleNumber} className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 bg-teal-50/70 px-4 py-2.5 dark:border-teal-900/50 dark:bg-teal-950/25">
-                      <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200">
-                        <span className={`grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br ${tint.badge} text-[10px] font-black text-white shadow-sm`} aria-hidden>
+                  <div key={rule.ruleNumber} className={`overflow-hidden rounded-2xl border bg-card shadow-sm ${tint.edge}`}>
+                    <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${tint.head}`}>
+                      <span className={`inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] ${tint.label}`}>
+                        <span className={`grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br ${STEP_TINTS[i % STEP_TINTS.length].badge} text-[10px] font-black text-white shadow-sm`} aria-hidden>
                           {i + 1}
                         </span>
                         <Scale className="h-3.5 w-3.5" /> {rule.ruleNumber}
                       </span>
                       <span className="font-mono text-[10px] text-muted-foreground">{rule.source}</span>
                     </div>
-                    <div className="space-y-2.5 p-4 sm:p-5">
-                      <p className="border-l-2 border-teal-400 dark:border-teal-700 pl-3 text-sm font-semibold leading-7 italic">{rule.ruleText}</p>
+                    <div className="space-y-3.5 p-4 sm:p-5">
+                      {blocks.map((block, bi) => (
+                        <p key={bi} className={`border-l-2 ${tint.quote} pl-3 text-sm font-semibold leading-7 italic`}>
+                          {block}
+                        </p>
+                      ))}
                       <p className="text-sm leading-7 text-muted-foreground">
-                        <span className="font-black text-teal-700 dark:text-teal-300">In plain words — </span>
+                        <span className={`font-black ${tint.plain}`}>In plain words — </span>
                         {rule.plainExplanation}
                       </p>
                     </div>
