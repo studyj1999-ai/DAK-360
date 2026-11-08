@@ -457,32 +457,7 @@ export const studyPacksPoGuideA: StudyPack[] = [
         source: "PO Guide Part I (conditions of transmission)",
       },
     ],
-    extraRules: [
-      {
-        ruleNumber: "PO Guide Part I, Clause 17 — live creatures",
-        ruleText:
-          "Live animals may not be sent by post, except bees, leeches, silkworms, and parasites and destroyers of noxious insects for scientific purposes, which may be transmitted under permit.",
-        plainExplanation:
-          "The exam trap is the exception list — memorise bees, leeches, silkworms plus the scientific-parasites clause, and remember the permit.",
-        source: "PO Guide Part I, Section I, Clause 17",
-      } as ImportantRule,
-      {
-        ruleNumber: "PO Guide Part I, Clause 26 — manner of address",
-        ruleText:
-          "The address must be written legibly with the PIN code, parallel to the length of the cover, leaving a clear margin at the top for stamps and postmarks; the sender's name and address should appear on the article.",
-        plainExplanation:
-          "Right place, right direction, PIN below the post town, and room at the top for the stamps.",
-        source: "PO Guide Part I, Section I, Clause 26",
-      } as ImportantRule,
-      {
-        ruleNumber: "PO Guide Part I, Clause 29 — definite address",
-        ruleText:
-          "Articles tendered for registration, insurance, value-payable transmission or money orders will not be accepted unless they are definitely addressed to a particular person or firm.",
-        plainExplanation:
-          "Special services demand a real addressee — no 'Poste Restante' and no post office addresses for registered or insured mail.",
-        source: "PO Guide Part I, Section I, Clause 29",
-      } as ImportantRule,
-    ],
+    extraRules: [],
     extraPyqs: [
       {
         year: 2021,

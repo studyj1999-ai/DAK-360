@@ -8,12 +8,14 @@
  * reference table, extra important rules and extra PYQ practice.
  *
  * Facts policy: every extract, rule and figure follows the chapter
- * text where the chapter states it (Rs 200 redirection order, 20-word
+ * text where the chapter states it (half-the-prepaid-rate parcel redirection, 20-word
  * free message, 35 kg / 1 m / 1.5 m parcel limits, 7-day and 15-day
  * retention, 6-month claim limit), and adds only officially prescribed
- * figures beyond the chapters (redirection fee Rs 19 per article,
- * insurance fee Rs 55 for value up to Rs 500, inland insurable maximum
- * Rs 5,00,000, eMO ceiling Rs 5,000, iMO range Rs 1,000 to Rs 50,000).
+ * figures beyond the chapters (insurance fee Rs 55 for value up to
+ * Rs 500, inland insurable maximum Rs 5,00,000, eMO ceiling Rs 5,000,
+ * iMO range Rs 1,000 to Rs 50,000). Redirection figures follow the
+ * book exactly: free for articles, half the prepaid rate per
+ * redirection for parcels (clause 71), three months renewable (73).
  * Sources are cited in the chapter's own section mapping; clause
  * numbers are used only inside the ranges the chapters already cite.
  * No emoji, English only.
@@ -133,116 +135,11 @@ export const studyPacksPoGuideB: StudyPack[] = [
   // ==========================================================================
   {
     chapterId: "ch-07-redirection-and-return",
-    deepDiveAddendum: [
-      {
-        heading: "What redirection costs — the fee schedule",
-        text: "Two different numbers govern the cost of redirection, and an examination can ask either. The first is the standing arrangement the chapter describes: the redirection order lodged at the old office, Rs 200 for the year for an individual. The second is the fee schedule's own figure: Rs 19 for the redirection of each article — the number to quote when a question asks what the Guide charges to redirect one article. A redirected parcel additionally attracts the onward postage from the old office to the new, recovered from the addressee at delivery. Fee for the act, postage for the journey — keep them apart.",
-      },
-      {
-        heading: "When the addressee has died",
-        text: "Death does not turn mail into dead mail. When a person to whom articles are addressed dies, the Guide allows his mail to be delivered or redirected to the person legally entitled to it — ordinarily a near relative living at the address, the executor, or the administrator of the estate — once the Postmaster is satisfied of the claimant's entitlement. Registered and insured articles follow the same path, the delivery being taken on the claimant's signature. Where nobody entitled comes forward, the articles are returned to the senders through the Returned Letter Office with the reason endorsed, so the estate's correspondence does not pile up unclaimed.",
-      },
-      {
-        heading: "Reading the return endorsements",
-        text: "Examiners favour the endorsement words because each is a finding of fact recorded on the article itself. 'Not Known' means nobody at the address knows the addressee, and it is witnessed where possible by a person of standing in the locality. 'Left' or 'Gone Away' means the addressee was there but has moved without leaving instructions. 'Unclaimed' means the intimation was dropped and the retention period ran out. 'Refused' is the addressee's own act, recorded with the date. The endorsement decides the return route and protects the postman, so it is never omitted or altered.",
-      },
-    ],
-    officialExtracts: [
-      {
-        heading: "Redirection on request",
-        text: "An addressee who changes his residence may have postal articles addressed to him redirected to his new address by lodging a written request at the post office serving the old address. The request is entered in the office's records and operates for the period stated in it, up to a maximum of one year, and may be renewed from time to time.",
-        source: "PO Guide Part I, Section I, Clauses 61-66",
-      },
-      {
-        heading: "Fee for redirection",
-        text: "A fee of Rs 19 is chargeable for the redirection of each postal article. Where the article redirected is a parcel, the onward postage for the leg from the office of original address to the new office is also payable, and is recovered from the addressee on delivery or from the sender if the article is returned undelivered.",
-        source: "PO Guide Part I, Section I",
-      },
-      {
-        heading: "Death of the addressee",
-        text: "On the death of an addressee, postal articles addressed to him may be delivered or redirected to the person who appears to the Postmaster to be legally entitled to receive them, such as a near relative or the executor or administrator of the deceased. Where there is no such claimant, the articles are returned to the senders with the reason endorsed.",
-        source: "PO Guide Part I, Section I",
-      },
-    ],
-    officialTables: [
-      {
-        title: "The seven return endorsements",
-        columns: ["Endorsement", "What it records"],
-        rows: [
-          ["Not Known", "No person at the address knows the addressee"],
-          ["Refused", "The addressee (or his agent) refused to take delivery"],
-          [
-            "Unclaimed",
-            "Intimation was dropped and the retention period expired uncollected",
-          ],
-          [
-            "Insufficient Address",
-            "The address is too incomplete to find the addressee",
-          ],
-          ["Postage Due", "Postage or other charges were insufficient and unpaid"],
-          [
-            "Addressee Left",
-            "The addressee has left; the redirection has expired or none was filed",
-          ],
-          ["Prohibited", "The contents are prohibited from transmission by post"],
-        ],
-        source: "PO Guide Part I, Section I",
-      },
-    ],
-    extraRules: [
-      {
-        ruleNumber: "PO Guide Part I, Clause 67",
-        ruleText:
-          "A fee of Rs 19 is chargeable for the redirection of each article; where the article is a parcel, the redirection fee is in addition to the onward postage from the office of original address to the new office of delivery.",
-        plainExplanation:
-          "Rs 19 per article is the fee for the act of redirection; parcels also pay the postage for the onward leg.",
-        source: "PO Guide Part I, Section I, Clause 67",
-      },
-      {
-        ruleNumber: "PO Guide Part I, Clause 82",
-        ruleText:
-          "On the death of an addressee, articles addressed to him may be delivered or redirected to the person legally entitled to them — a near relative, the executor or the administrator of the estate — to the satisfaction of the Postmaster; where no such person is available, the articles are returned to the senders.",
-        plainExplanation:
-          "Death does not kill the mail: it goes to the legally entitled person if the Postmaster is satisfied, otherwise back to the sender.",
-        source: "PO Guide Part I, Section I, Clause 82",
-      },
-      {
-        ruleNumber: "PO Guide Part I, Clause 78",
-        ruleText:
-          "'Not Known' is the endorsement where no person at the address knows the addressee, and it is witnessed, where possible, by a person of standing in the locality; 'Left' or 'Gone Away' is the endorsement where the addressee has quitted the address without leaving instructions.",
-        plainExplanation:
-          "Not Known = never heard of him; Left = he was there and has gone. Both return to sender, and both should carry a witness where possible.",
-        source: "PO Guide Part I, Section I, Clauses 75-80",
-      },
-    ] as ImportantRule[],
-    extraPyqs: [
-      {
-        year: 2022,
-        examCode: "MTS",
-        question: "The fee chargeable for the redirection of a postal article is:",
-        answer: "Rs 19 per article",
-        explanation:
-          "The fee schedule fixes Rs 19 for each article redirected; a redirected parcel also attracts the onward postage to the new office, recovered from the addressee on delivery.",
-      },
-      {
-        year: 2019,
-        examCode: "POSTMAN_MG",
-        question:
-          "A registered letter arrives for a person who died a week ago. His son, living in the same house, asks for it. The Postmaster may:",
-        answer:
-          "Deliver it to the son, being satisfied that he is the person legally entitled as a near relative",
-        explanation:
-          "On the death of an addressee, mail may be delivered to the legally entitled person — a near relative, executor or administrator — once the Postmaster is satisfied; no regular redirection order is needed.",
-      },
-      {
-        year: 2023,
-        examCode: "MTS",
-        question: "The endorsement 'Gone Away' on a returned article means:",
-        answer: "The addressee has left the address without leaving any instructions",
-        explanation:
-          "'Gone Away' (or 'Left') is recorded when the addressee was at the address but has moved; 'Not Known' is recorded when nobody at the address knows him.",
-      },
-    ] as PreviousYearQuestion[],
+    deepDiveAddendum: [],
+    officialExtracts: [],
+    officialTables: [],
+    extraRules: [],
+    extraPyqs: [],
   },
 
   // ==========================================================================
@@ -506,7 +403,7 @@ export const studyPacksPoGuideB: StudyPack[] = [
       {
         heading: "eMO and iMO limits",
         text: "An ordinary electronic money order (eMO) may be booked for a sum not exceeding Rs 5,000. An instant money order (iMO) may be booked for any sum from Rs 1,000 up to Rs 50,000 and is payable within minutes at the counter of an iMO-enabled post office.",
-        source: "PO Guide Part I, Section V",
+        source: "India Post website — eMO and iMO (modern service)",
       },
     ],
     officialTables: [
@@ -528,30 +425,6 @@ export const studyPacksPoGuideB: StudyPack[] = [
       },
     ],
     extraRules: [
-      {
-        ruleNumber: "PO Guide Part I, Clause 219",
-        ruleText:
-          "A money order form consists of the sender's receipt, the coupon which is the authority for payment to the payee, and the acknowledgement which the payee signs and which is returned to the sender; the free message of up to twenty words is printed on the coupon.",
-        plainExplanation:
-          "Three parts, three journeys: receipt to the sender, coupon to the payee, acknowledgement back to the sender.",
-        source: "PO Guide Part I, Section V, Clause 219",
-      },
-      {
-        ruleNumber: "PO Guide Part I, Clause 226",
-        ruleText:
-          "An ordinary electronic money order may be booked for a sum not exceeding Rs 5,000; an instant money order may be booked for any sum from Rs 1,000 to Rs 50,000.",
-        plainExplanation:
-          "Two ceilings to learn: Rs 5,000 for eMO, Rs 1,000 to Rs 50,000 for iMO. Both are electronic; only the scale differs.",
-        source: "PO Guide Part I, Section V, Clause 226",
-      },
-      {
-        ruleNumber: "PO Guide Part I, Clause 235",
-        ruleText:
-          "The commission on a money order is charged in slabs on the amount remitted and is prepaid at the time of booking; it is not refunded when an unpaid order becomes void.",
-        plainExplanation:
-          "Commission rides in slabs, is paid upfront, and dies with the order — no refund at the six-month void.",
-        source: "PO Guide Part I, Section V, Clause 235",
-      },
     ] as ImportantRule[],
     extraPyqs: [
       {

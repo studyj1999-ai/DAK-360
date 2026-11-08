@@ -573,6 +573,14 @@ export const academyChapters: AcademyChapter[] = [
           "Everything of value — money metals, gems, ornaments, notes — travels by inland post only when insured; learn the Explanation's inclusions and exclusions.",
         source: "PO Guide Part I, Section I — Clause 17",
       },
+      {
+        ruleNumber: "PO Guide Part I — Clause 90",
+        ruleText:
+          "In cases where the transmission or delivery of letters would be delayed by the dispatch or delivery at the same time of books pattern or sample packets (other than registered newspapers) or parcels, such articles may be held back in the office of posting for a period not exceeding one day. These articles, excepting parcels, may also be held over till the next delivery in the office of delivery.",
+        plainExplanation:
+          "Letters first: book-pattern, sample packets and parcels may wait up to one day at posting so letters are not delayed.",
+        source: "PO Guide Part I, Section I — Clause 90",
+      },
     ],
     examFocus: [
       "Packing for transit: strong covers, no special precautions for fragile articles, wax-cloth as an inside cover (clause 15)",
@@ -580,6 +588,7 @@ export const academyChapters: AcademyChapter[] = [
       "Sealing wax on unregistered articles: when seals are justified and the tissue-paper precaution, especially for hot climates (clause 16)",
       "Which classes of valuables travel by the inland post only when insured, and what the appended Explanation includes or excludes (clause 17)",
       "The Explanation's definitions — articles of gold or silver, coin, currency notes, jewellery including watch cases (clause 17)",
+      "Clause 90: letters first — book-pattern, sample packets and parcels may be held back up to one day at the office of posting",
     ],
     pyqs: [
       {
@@ -730,6 +739,22 @@ export const academyChapters: AcademyChapter[] = [
           "Refusal or addressee-not-found: detention up to 7 days, then return to the office of posting; 'Refused' is recorded if detention was requested.",
         source: "PO Guide Part I, Section I — Clause 37",
       },
+      {
+        ruleNumber: "PO Guide Part I — Clause 50",
+        ruleText:
+          "The addressee of an article is not bound to pay the amount due on it to the Post Office if he does not want to take delivery of it. In this case the word \"Refused\" will be written by the Postman across the cover.",
+        plainExplanation:
+          "No take, no pay — the postman writes 'Refused' across the cover and the article returns.",
+        source: "PO Guide Part I, Section I — Clause 50",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Clause 89",
+        ruleText:
+          "Articles addressed to deceased persons are ordinarily dealt with in the same manner as unclaimed articles. Postmasters are, however, authorized to exercise their discretion in delivering such articles to any near relative of the deceased who may have applied for them or who may desire to receive them, so long as the articles are uninsured and do not appear to contain any valuable property and there is no doubt as to the title of the applicant to receive such articles and there is no counter-claimant or likelihood of dispute. In all other cases, applications in respect of such articles should be addressed to the Head of the Circle concerned.\n\nNOTE: Please also see Clause 230.",
+        plainExplanation:
+          "Deceased addressee: unclaimed treatment — but a near relative may receive it if uninsured, no valuables, no dispute; else the Head of the Circle decides.",
+        source: "PO Guide Part I, Section I — Clause 89",
+      },
     ],
     examFocus: [
       "Letter-box posting: permitted classes, prepayment of postage and late fee, the machine-franking bar (clause 18)",
@@ -740,6 +765,8 @@ export const academyChapters: AcademyChapter[] = [
       "Stamps: adherence to the article and top-right position (clause 23); no stamp-lookalikes on the address side (clause 24); minimum number of stamps (clause 25)",
       "Definition of delivery under the Post Office Act (clause 35)",
       "Registered delivery against signed receipt; refusal or addressee not found — 7-day detention, return to the office of posting, 'Refused' remark (clauses 36-37)",
+      "Clause 50: refusal — the postman writes 'Refused' across the cover; no delivery, no payment",
+      "Clause 89: deceased addressees — unclaimed treatment, near-relative discretion for uninsured articles, else the Head of the Circle",
     ],
     pyqs: [
       {
@@ -795,106 +822,151 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Redirection & Return",
     chapterNumber: 7,
     beginnerExplanation:
-      "Sometimes mail is correctly addressed but the addressee has moved. Rather than return the article to the sender, the post office can forward it to the new address — this is called 'redirection'. Conversely, when mail is undeliverable (wrong address, addressee not found, refused, or insufficient postage), it must be sent back to the sender — this is 'return'. Both processes are part of the daily routine at every post office, and they have specific fees, time limits, and endorsement rules. A customer who moves can file a 'redirection request' at his old post office, and his mail will be forwarded to the new address for up to one year.",
+      "Sometimes mail is correctly addressed but the addressee has moved. Rather than return the article to the sender, the post office can forward it to the new address — this is called 'redirection'. Conversely, when mail is undeliverable (wrong address, addressee not found, refused, or insufficient postage), it must be sent back to the sender — this is 'return'. Both processes are part of the daily routine at every post office, and they have specific fees, time limits, and endorsement rules. A customer who moves leaves written instructions at both offices (the one he leaves and the one he goes to), and his mail is redirected to the new address — the instruction holds for three months, renewable, exactly as the book's clause 73 prints it.",
     whyThisTopicExists:
       "India is a country where people move often — for jobs, marriage, education. Without a redirection facility, every move would mean lost mail. The Department therefore allows an addressee to file a change-of-address with his old post office; for a small fee (per quarter or year), all his mail is forwarded to the new address. The return facility exists for the opposite case: when mail cannot be delivered at all (wrong PIN, addressee not known, refused, or postage insufficient), the article must come back to the sender — otherwise the Department is stuck with crores of undeliverable articles piling up. Both processes keep the network clean and ensure that mail either reaches or comes back, but is never silently lost.",
     realPostalExample:
-      "Mr. Sharma lived in Pune for 30 years and then moved to Bangalore to live with his son. He filed a 'Redirection of Postal Articles' application at the Pune HPO, paying Rs 200 for one year's redirection. For the next 12 months, every letter, packet, and parcel addressed to his Pune address is automatically re-bagged at Pune HPO and dispatched to his Bangalore address. A redirected letter bears a 'Redirected from Pune to Bangalore' stamp. Meanwhile, a letter that arrives at Pune for someone who never lived there is endorsed 'Not Known' and returned to the sender via the RLO.",
+      "Mr. Sharma lived in Pune for thirty years and then moved to Bangalore to live with his son. Under clause 72 he furnishes written instructions at BOTH offices — the Pune office he is leaving and the Bangalore office he is going to — simple and direct, stating whether they apply to all postal articles and to whom (clause 72(1)); anything in the nature of a tour programme would not be attended to. Thereafter every letter addressed to his Pune address is redirected free of charge to Bangalore (clause 67); his parcels pay further postage of half the prepaid rate for each redirection, on his written instruction (clause 71); and his instruction holds for three months, renewed within that time, or it lapses (clause 73). A parcel that reaches Pune after the instruction has lapsed is kept in deposit seven days while enquiries are made; failing the addressee, it goes to the Returned Letter Office (clause 74(b)) — which opens the cover if the sender is not outside, and returns it to him (clause 75), the sender paying any sum due on it (clause 76).",
     visualWorkflow: [
-      "Addressee files Redirection Request (Form CP-1) at old office with new address",
-      "Office records the new address in the Redirection Register",
-      "All incoming mail for the addressee is intercepted during sorting",
-      "Article endorsed with 'Redirected to <new address>' stamp",
-      "Additional postage (if any) collected on delivery (for parcels / VPP)",
-      "Article re-dispatched to the new destination office",
-      "If undeliverable at new address too, returned to original sender via RLO",
+      "Addressee furnishes written instructions at BOTH offices — the one he leaves and the one he goes to (Clause 72(1))",
+      "Instruction must be simple and direct — complicated, conditional or tour-programme instructions are not attended to (Clause 72(1))",
+      "Mail for him is redirected free to another post office while he is elsewhere — but never after tender, never in transit (Clauses 67-68)",
+      "Unopened articles re-posted or returned to the postman travel free; opened ones are charged as fresh postings (Clauses 69-70)",
+      "Parcels pay further postage of half the prepaid rate each redirection, on written instruction (Clause 71)",
+      "The instruction lives three months, renewable within that time (Clause 73)",
+      "Undeliverable at the new place: seven days in deposit, then sender-named articles return direct and the rest go to the RLO (Clause 74)",
     ],
     detailedExplanation:
-      "Redirection and return are the two safety valves of the postal system: redirection keeps mail moving forward to a new address; return brings undeliverable mail back to the sender. Both processes are governed by clauses 61-99 of the PO Guide Part I.\n\nRedirection. An addressee who moves to a new address within India can file a 'Redirection Request' (Form CP-1) at the post office serving his old address. The request must specify the new address, the period of redirection (up to 1 year, renewable), and the names of all family members whose mail is to be redirected. A redirection fee is charged (currently Rs 200 for one year for individuals; concessional rates for senior citizens and certain categories). Once registered, the office note 'Redirect to <new address>' against the addressee's name in the beat book.\n\nWhen an article arrives for the redirected addressee, the postman or the sorting assistant endorses it 'Redirected from <old> to <new>' and re-dispatches it. The redirection is free for letters and book packets (within India). For parcels, an additional redirection postage is charged at the rate applicable from the old office to the new office, and is collected on delivery (or from the sender, if undeliverable).\n\nPeriod of redirection. A redirection is valid for a maximum of 12 months. It can be renewed. After expiry, articles are returned to the sender as 'Addressee Left'.\n\nWhat can be redirected. Letters, letter cards, postcards, packets, and parcels can be redirected. Registered newspapers can be redirected for one issue only. Insured articles can be redirected only if the new address is in the same Circle.\n\nReturn. An article is returned to the sender in the following cases: (a) addressee not found at the address ('Not Known'); (b) addressee refused delivery ('Refused'); (c) addressee absent for more than 7 days after intimation ('Unclaimed'); (d) insufficient address ('Insufficient Address'); (e) insufficient postage ('Postage Due'); (f) redirection period expired ('Addressee Left'); (g) article prohibited ('Prohibited Article').\n\nProcedure for return. The postman endorses the article with the reason for return, dates it, and signs it. If possible, a witness (often a neighbour) signs for 'Not Known' or 'Refused'. The article is then sent to the Returned Letter Office (RLO) of the destination Circle. The RLO examines the article, opens it if necessary to find the sender's address (in the presence of a gazetted officer), and re-dispatches it to the sender.\n\nReturned Letter Office (RLO). Every major Circle has an RLO. It is the central clearing house for undeliverable mail. Articles received at the RLO are sorted by the sender's address; if the address is found inside, the article is returned; if not, it is kept for 6 months (or as prescribed) and then disposed of by destruction (for printed matter) or auction (for goods of value).\n\nFee for return. Return is generally free for letters and book packets. For parcels and insured articles, a return fee (equal to the original postage) is charged to the sender and collected from him on delivery of the returned article.\n\nDead Letter Office. Articles that cannot be returned to the sender (because the sender's address is not available even after opening) are sent to the Dead Letter Office. After a prescribed retention (typically 6 months), they are destroyed or auctioned.\n\nIntimation of non-delivery. The sender can file an enquiry (Form CP-2) about a non-delivered registered article. If the article has been returned, the office informs the sender; if still in the system, a search is initiated.",
-    importantRules: [
+      "This chapter is the book's safety-valve pair — clauses 67 to 73 forward what cannot be delivered at the addressed office, and clauses 74 to 76 bring back what cannot be delivered anywhere. Study it as two locks, each with its own key numbers.\n\nThe redirection lock (Clauses 67-73). The base rule is generous: an article that cannot be delivered because the addressee is elsewhere is redirected free to another post office for delivery to him — with two hard bars. First, once the article or a notice of its arrival has been tendered to the addressee, it will never be redirected (clause 67(2)); second, it cannot be intercepted and re-directed while in transit — the only place redirection happens is the post office to which it is addressed (clause 68). Free re-transmission after delivery is conditional: by an officer of the Post Office it is always free; by an agent of the addressee it is free only if the article is unopened and either returned to the postman or re-posted at the place of delivery — an unregistered article may be re-posted, a registered article must come back to the postman with the receipt unsigned (clause 69); and a postmaster so authorized by the Head of the Circle may require a receipt at the time of delivery (clause 69(2)). The penalty arm follows: an article re-posted after opening, or re-posted anywhere other than the place of delivery, is treated as posted for the first time and charged accordingly (clause 70). Parcels are the exception to the free rule — each redirection of a parcel charges further postage of half the prepaid rate, except where the original and substituted addresses are within the same office's delivery area or the same post town, and only on the addressee's or his agent's written instruction; no fee is recovered from the sender when an unclaimed or refused parcel returns within the same area, troop parcels are free, and the clause carries its two Notes (clause 71). The household side of redirection is clause 72: instructions at both offices, simple and direct, stating whether they apply to all articles and to whom; and inland letter-mail will not be redirected to places not served by the inland post without express written instructions and fulfilment of the foreign-post conditions (clause 72(2)). The whole instruction lives three months unless renewed — the number the examiner repeats — with a longer period allowed only for persons leaving India (clause 73).\n\nThe return lock (Clauses 74-76). The book's detention ladder: illegible articles and lost wrappers go at once to the Returned Letter Office unless fully prepaid with the sender outside, when they return to the sender; unknown or departed addressees mean seven days in deposit, then sender-named articles return direct and the rest go to the RLO; redirected-and-undeliverable articles are not kept in deposit at all; telegrams wait three days; newspaper packets go back after seven; and refused articles, persons gone from India, and deceased addressees with no one to deliver to go at once to the RLO — with the printed exceptions for refused unregistered articles and refused insured/registered articles returning direct to the office of posting, and the Note defining 'office of posting' (clause 74). At the RLO, further endeavours are made to find addressees; sender-named covers go back; unnamed covers are opened to find the sender; the untraceable are detained the certain fixed period and disposed of (clause 75). And the sender pays: any postage or other sum due on the undelivered or refused article is owed by the sender, with clause 52's remedy behind it (clause 76).\n\nA modern note, clearly marked as such: today the Department also runs redirection against current fee schedules notified from time to time — but every question in this syllabus is answered from the clauses above, exactly as the 1985 Guide prints them.",    importantRules: [
       {
-        ruleNumber: "PO Guide Part I, Clause 61-66",
+        ruleNumber: "PO Guide Part I — Clause 67",
         ruleText:
-          "An addressee may have articles redirected to another address by filing a redirection request and paying the prescribed fee.",
+          "(1) A postal article which cannot be delivered by the post office, to which it is addressed owing to the addressee being elsewhere may be redirected, free of charge, save as otherwise provided in clause 71 to another post office for delivery to him.\n\n(2) If a postal article or a notice of the arrival has once been tendered to the addressee by the post office, it will not be re-directed to his address elsewhere.",
         plainExplanation:
-          "Redirection is a paid service. File Form CP-1, pay the fee, and your mail follows you to the new address for up to 1 year.",
-        source: "PO Guide Part I, Section I, Clauses 61-66",
+          "Free forwarding when the addressee is elsewhere — but once tendered, never redirected (clause 67(2)).",
+        source: "PO Guide Part I, Section I — Clause 67",
       },
       {
-        ruleNumber: "PO Guide Part I, Clause 67",
-        ruleText: "Redirection of parcels attracts additional postage from the old to the new office.",
-        plainExplanation:
-          "For letters and packets, redirection within India is free. For parcels, additional postage is charged from old office to new office, payable by the addressee on delivery.",
-        source: "PO Guide Part I, Section I, Clause 67",
-      },
-      {
-        ruleNumber: "PO Guide Part I, Clause 75-80",
+        ruleNumber: "PO Guide Part I — Clause 68",
         ruleText:
-          "Articles that cannot be delivered shall be returned to the sender through the Returned Letter Office, with the reason endorsed.",
+          "A postal article cannot be intercepted and re-directed while in transit. It can only be re-directed at the post office to which it is addressed.",
         plainExplanation:
-          "Every undeliverable article must carry a clear endorsement: Not Known, Refused, Unclaimed, Insufficient Address, etc. The endorsement is the legal reason for return.",
-        source: "PO Guide Part I, Section I, Clauses 75-80",
+          "No intercepting mail mid-journey — redirection happens only at the addressed office.",
+        source: "PO Guide Part I, Section I — Clause 68",
       },
       {
-        ruleNumber: "PO Guide Part I, Clause 81",
-        ruleText: "If the sender's address cannot be found on the article, it shall be sent to the Dead Letter Office.",
+        ruleNumber: "PO Guide Part I — Clause 69",
+        ruleText:
+          "(1) Save as otherwise provided in clause 71 a postal article redirected to any place served by the inland post by an officer of the Post Office or by an agent of the addressee after its delivery will be transmitted by post free of charge in respect of such further transmission; provided that :-\n\n(i) in the case of an unregistered article redirected by an agent of the addressee, the article has not been opened and has been either returned to the postman or re-posted at the place of delivery; and\n\n(ii) in the case of a registered article re-directed by an agent of the addressee, the article has not been opened and has been returned to the postman at the place of delivery with the receipt unsigned.\n\n(2) Where a Postal article is re-directed to any place under sub-clause (1), the Postmaster at such place may, if authorized by a general or special order in this behalf issued by the Head of the Circle require the addressee of the re-directed article to give, at the time of delivery a receipt for such article.",
         plainExplanation:
-          "If even opening the article does not reveal the sender, it goes to the Dead Letter Office for retention and eventual destruction or auction.",
-        source: "PO Guide Part I, Section I, Clause 81",
+          "Free onward transmission only if unopened — returned to the postman, or re-posted unopened at the place of delivery.",
+        source: "PO Guide Part I, Section I — Clause 69",
       },
       {
-        ruleNumber: "PO Guide Part I, Clause 79",
-        ruleText: "Refused articles must be endorsed 'Refused' with date and, where possible, a witness.",
+        ruleNumber: "PO Guide Part I — Clause 70",
+        ruleText:
+          "A postal article reposted after having been opened or reposted at any place other than the place at which it was delivered, will be treated as a postal article posted for the first time and charged with postage accordingly. A registered article of which delivery has been taken can be re-posted only under the conditions prescribed for the posting of registered articles for the first time, except that subject to the provisions of clause 71 no fresh charge will be made on account of postage if the article has not been opened.",
         plainExplanation:
-          "A refusal endorsement without a witness can be challenged. Best practice is to get a neighbour or witness to sign.",
-        source: "PO Guide Part I, Section I, Clause 79",
+          "Open it and re-post it — treated as a fresh posting with fresh postage; unopened escapes the charge.",
+        source: "PO Guide Part I, Section I — Clause 70",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Clause 71",
+        ruleText:
+          "A parcel re-directed to any place served by the inland post will except where the original address and the substituted address are within the delivery area of the same post office or are within the same post town, be chargeable in respect of each re-direction with further postage amounting to half the prepaid rate. Such re-direction is not, however, undertaken unless the addressee or his agent gives written instruction in the matter.\n\nNOTE 1: No re-direction fee will be recovered from the sender where a parcel has been returned as unclaimed or refused for delivery to him within the delivery area of the post office of issue or the same post town. In other cases, a redirection fee amounting to half the prepaid rate is chargeable from the sender in respect of each redirection.\n\nNOTE 2: No redirection fee will be charged on inland parcels addressed to troops, and such parcels when redirected within India will be transmitted free of any further charge.",
+        plainExplanation:
+          "Parcel redirection costs half the prepaid rate each time — excepted: same office or post town, troop parcels, and unclaimed/refused returns to the sender.",
+        source: "PO Guide Part I, Section I — Clause 71",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Clause 72",
+        ruleText:
+          "(1) Persons changing their address should furnish the post office both at the place which they are leaving and at the place to which they are going with written instructions regarding the disposal of postal articles (including money orders) received to their address. The instruction must be simple and direct, and must state whether they are intended to apply to all postal articles, and whether the postal articles referred to are postal articles addressed to the person giving the instruction only, or also to members of his family or household. Complicated or conditional instructions or anything in the nature of a tour programme will not be attended to.\n\n(2) ARTICLES OF THE LETTER MAIL ORIGINALLY POSTED FOR TRANSMISSION BY THE INLAND POST WILL NOT BE REDIRECTED TO PLACES NOT SERVED BY THE INLAND POST — (i) Without express instructions from the addressee in writing to this effect and (ii) unless the conditions required for transmission by the Foreign Post are fulfilled. Persons leaving India are therefore advised to leave their written instructions or to appoint an agent in India to receive any letters or other articles that may arrive for them after departure. Unpaid or insufficiently paid inland packets will not be redirected to foreign countries unless fully prepaid at the rate applicable to such packets for transmission by the Foreign Post.\n\nNOTE: The Indian Post Office is not responsible for any action taken by the country of destination on an inland article received by it in contravention of the regulations of that country.",
+        plainExplanation:
+          "Leave written instructions at BOTH offices — the one you leave and the one you go to; simple and direct, or it will not be attended to.",
+        source: "PO Guide Part I, Section I — Clause 72",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Clause 73",
+        ruleText:
+          "Separate written instructions are required for every change of address; and instructions will not ordinarily be attended to for a longer period than three months, unless renewed within that time except in the case of persons leaving India when a longer period may be specified, if desired.",
+        plainExplanation:
+          "Three months is the life of a redirection instruction — renew it or it lapses; persons leaving India may specify longer.",
+        source: "PO Guide Part I, Section I — Clause 73",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Clause 74",
+        ruleText:
+          "The following rules govern the treatment of undeliverable articles in post offices :-\n\n(a) Articles, the addresses of which are so illegible or incomplete as to render delivery impossible or whose wrappers get lost or detached, are sent at once to the Returned Letter Office for disposal, except when they are fully prepaid and the name and address of the sender appear on the outside when they are returned to the sender.\n\n(b) Articles, the addressees of which are not known or have left the station of address without intimating their fresh address to the post office or are not found at the address given on articles are ordinarily kept in deposit in the head, sub or branch post office to which they are addressed, for a period of seven days after all enquiries to find the addressee have proved unsuccessful. After seven days, articles (including insured articles) which bear clearly on the outside the names and addresses of the senders and on which no postage or other sum is due to be recovered, are returned direct to the senders, while other articles, are forwarded to the Returned Letter Office for disposal. If an article has been redirected to the post office at which it is found to be undeliverable, it is not kept in deposit, after it has been ascertained that the addressee cannot be found.\n\n(c) Undelivered telegrams, which are in course of transmission by post, are kept in the post office to which they are addressed for a period of three days from the date on which they reach that office, and are then returned to the telegraph office by which they were posted.\n\n(d) Undelivered packets of registered newspapers are returned direct to the sender after 7 days.\n\n(e) An undelivered postal article, of which the addressee —\n\n(i) has refused or omitted to take delivery after due notice has been given to him by the post office,\n\n(ii) is known to have gone away from India without leaving instructions at the post office as to the redirection of his correspondence, or\n\n(iii) is dead and there is no person to whom the article could properly be delivered, is not detained in the post office to which it is addressed, but is sent at once to the Returned Letter Office, with the following exceptions :-\n\n(1) Refused unregistered articles which bear clearly on the outside the name and address of the sender, are returned direct to the office of posting by head and sub-offices except that articles on which postage or any sum is due to be recovered, are sent to the head office by those sub-offices not authorized to make daily dispatches to the Returned Letter Office.\n\n(2) Unclaimed and refused insured articles and refused uninsured registered articles (including V.P. articles) are returned at once direct to the offices of posting for delivery to the sender. If the senders of articles so returned to the office of posting cannot be found, the articles are then sent to the Returned Letter Office.\n\nNOTE: The expression \"office of posting\" means the delivery post office which serves the address of the sender.",
+        plainExplanation:
+          "The detention ladder: seven days for unknown addressees, three days for telegrams, seven for newspaper packets; refusals, emigrants-from-India and the deceased go at once to the RLO.",
+        source: "PO Guide Part I, Section I — Clause 74",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Clause 75",
+        ruleText:
+          "(1) In the Returned Letter Office, further endeavours are made to find the addressees of articles other than refused articles or articles addressed to deceased persons. If the addressees cannot be found, those articles which bear the name of the sender in the cover are returned to the office of posting for delivery to the sender. Those which do not bear the name of sender on the cover are opened, for the purpose of ascertaining the name and address of the sender; if the necessary information is found, the article are returned to the sender; if it cannot be found, they are disposed of in the Returned Letter Office after being detained for a certain fixed period.\n\n(2) Refused articles and articles addressed to deceased persons are treated in the Returned Letter Office, in the same manner as articles the addresses of which cannot be found.",
+        plainExplanation:
+          "In the RLO: sender-named covers go back; unnamed covers are opened to find the sender; the untraceable are detained the fixed period and disposed of.",
+        source: "PO Guide Part I, Section I — Clause 75",
+      },
+      {
+        ruleNumber: "PO Guide Part I — Clause 76",
+        ruleText:
+          "The sender is bound to pay any postage or other sum due on the undelivered or refused articles returned to him by the post office. In the case of refusal to pay the amount due the post office has the remedy described in clause 52.",
+        plainExplanation:
+          "Returned or refused — the sender still pays what is due; the office recovers it as clause 52 allows.",
+        source: "PO Guide Part I, Section I — Clause 76",
       },
     ],
     examFocus: [
-      "Differentiate redirection (forward to new address) vs return (back to sender)",
-      "Know the redirection fee structure (Rs 200 per year for individuals)",
-      "List the seven reasons for return: Not Known, Refused, Unclaimed, Insufficient Address, Postage Due, Addressee Left, Prohibited",
-      "Role of RLO (Returned Letter Office) and Dead Letter Office",
-      "Free redirection for letters/packets; paid for parcels (old-to-new postage)",
-      "Maximum redirection period: 1 year, renewable",
+      "Clause 67: free redirection when the addressee is elsewhere — but never after the article has once been tendered (67(2))",
+      "Clause 68: no interception in transit; redirection only at the post office to which it is addressed",
+      "Clause 69: free re-transmission only if unopened — returned to the postman, or re-posted unopened at the place of delivery",
+      "Clause 70: opened or re-posted elsewhere = a fresh posting, charged with postage accordingly",
+      "Clause 71: parcel redirection fee = half the prepaid rate, each redirection — excepted: same office or post town, troop parcels, unclaimed/refused returns to sender",
+      "Clause 73: three months' validity, renewable — the number the examiner loves",
+      "Clause 74's detention ladder: seven days unknown addressee, three days telegrams, seven days newspaper packets; refusals, gone-from-India and deceased go at once to the RLO",
+      "Clauses 75-76: the RLO opens sender-less covers to find the sender; the sender pays all dues on returned articles",
     ],
     pyqs: [
       {
         year: 2024,
         examCode: "PA",
         question:
-          "An addressee has filed a redirection request valid for 1 year. After the period expires, articles arriving for him will be:",
-        answer: "Returned to the sender as 'Addressee Left'",
+          "Per the PO Guide Part I, a redirection instruction is ordinarily attended to for not longer than:",
+        answer: "Three months, unless renewed within that time",
         explanation:
-          "Once the redirection period expires, the addressee is presumed to have left. Articles are returned to the sender with endorsement 'Addressee Left' or 'Gone Away'.",
+          "Clause 73: separate written instructions for every change of address; only persons leaving India may specify a longer period.",
       },
       {
         year: 2022,
         examCode: "MTS",
-        question: "The postman endorses an article 'Not Known'. This means:",
-        answer: "The addressee is not known at the address given",
+        question:
+          "A postal article can be intercepted and re-directed while in transit. True or false?",
+        answer: "False — it can only be re-directed at the post office to which it is addressed",
         explanation:
-          "'Not Known' is the standard endorsement when no one at the address knows the addressee. A witness (usually a neighbour) signs the endorsement.",
+          "Clause 68 fixes the place of redirection: the addressed office, never mid-journey.",
       },
       {
         year: 2023,
         examCode: "POSTMAN_MG",
         question:
-          "What happens to an article where neither the addressee nor the sender can be traced even after opening?",
-        answer: "Sent to the Dead Letter Office for retention and eventual disposal",
+          "In the Returned Letter Office, an article whose cover bears no sender name is:",
+        answer: "Opened to ascertain the name and address of the sender",
         explanation:
-          "Per clause 81, articles with no traceable sender are sent to the Dead Letter Office. After the prescribed retention (typically 6 months), they are destroyed or auctioned.",
+          "Clause 75(1): if the information is found, it is returned to the sender; if not, it is detained for the certain fixed period and disposed of in the RLO.",
       },
     ],
     memoryTricks: [
       "Redirection = Forward. Return = Backward. Always.",
-      "Seven return reasons: 'Not-Refused-Unclaimed-Insufficient-Due-Left-Prohibited' (N-R-U-I-D-L-P).",
-      "RLO = Returned Letter Office. DLO = Dead Letter Office (the 'last resort').",
-      "1 year for redirection, 6 months for RLO/DLO retention.",
-      "Parcels pay extra for redirection; letters/packets go free.",
+      "Clause 67(2)'s bar: 'tendered once — never redirected'.",
+      "Fee memory: parcels pay HALF the prepaid rate per redirection; letters ride free (clause 71 vs 67).",
+      "Detention ladder 7-3-7: seven days addressee, three days telegram, seven days newspapers (clause 74).",
+      "The RLO opens what the cover hides — no sender outside, open inside (clause 75).",
     ],
     oneMinuteRevision:
-      "Redirection forwards mail to a new address (Form CP-1, Rs 200/year, max 1 year, free for letters/packets, paid for parcels). Return brings undeliverable mail back to sender via the Returned Letter Office with reasons endorsed: Not Known, Refused, Unclaimed, Insufficient Address, Postage Due, Addressee Left, Prohibited. If sender not traceable even after opening, article goes to Dead Letter Office for retention (6 months) and destruction or auction. Witness signature required for Refused and Not Known.",
+      "Redirection (clauses 67-73): free to another post office when the addressee is elsewhere — never after tender, never in transit (only at the addressed office, clause 68); free re-transmission only unopened (69); opened or re-posted elsewhere = fresh postage (70); parcels pay half the prepaid rate per redirection except same office/town and troop parcels (71); instructions at BOTH offices, simple and direct (72); valid three months, renewable (73). Return (clauses 74-76): illegible articles at once to the RLO unless fully prepaid with sender outside; unknown addressees kept seven days, then sender-named go direct and the rest to the RLO; telegrams three days; newspaper packets seven days; refused, gone-from-India, deceased — at once to the RLO (74). The RLO opens sender-less covers; untraceable ones are detained the fixed period and disposed of (75). The sender pays all dues on returned articles (76)."
   },
 
   // ==========================================================================
@@ -1190,6 +1262,14 @@ export const academyChapters: AcademyChapter[] = [
           "After 6 months, an unpaid MO is cancelled. The sender must apply for refund; commission is not refunded.",
         source: "PO Guide Part I, Section V, Clause 230",
       },
+      {
+        ruleNumber: "PO Guide Part I — Clause 47",
+        ruleText:
+          "(1) The payment of a money order will ordinarily be made at the address of the payee on his signing the money order and acknowledgement and returning them to the postman. The coupon should be retained by the payee.\n\n(2) If the money order is payable to a person who is not permanently residing within the jurisdiction of the office of payment or personally not known to the postmaster or any of his subordinates, the money order will be paid only on satisfactory proof of the identity of the claimant with the person named in the money order.\n\n(3) Special arrangements are available at important post offices for the payment of money orders by cheque or postal pay order or by book adjustment in the case of firms, business houses, Government offices, etc., which receive a large number of Money orders or where the amount of money orders payable to a single person exceeds Rs. 100.\n\nNOTE: A payee cannot have payment of money orders both by cheque and by postal pay order.\n\n(4) A money order exceeding Rs. 500 is not normally paid by the Village Postman and the payment of such money order will be made at the window of the post office for which intimation will be sent through the Village Postman.\n\nNOTE: In certain cases money orders up to Rupees 2000 are paid by the village Postman.",
+        plainExplanation:
+          "Payee signs and returns the money order and acknowledgement; identity proof for unknown payees; over Rs. 500 the village postman does not pay — the window does.",
+        source: "PO Guide Part I, Section I — Clause 47",
+      },
     ],
     examFocus: [
       "Differentiate Ordinary MO, eMO, TMO (discontinued), IPO, IPPB MO",
@@ -1199,6 +1279,7 @@ export const academyChapters: AcademyChapter[] = [
       "Retention: 7 days at destination, then 'Unpaid'; 6 months then 'Void'",
       "Stop-payment: only before delivery, on written request, with fee",
       "IPO: fixed denominations, valid 6 months, used for govt fees",
+      "Clause 47: money order payment — payee signs and returns the money order and acknowledgement; identity proof for unknown payees; over Rs. 500 the village postman does not pay",
     ],
     pyqs: [
       {
@@ -3205,12 +3286,12 @@ export const academyChapters: AcademyChapter[] = [
         source: "Postal Manual Vol V, Chapter I, Rule 57",
       },
       {
-        ruleNumber: "PO Guide Part I — Rural facilities",
+        ruleNumber: "PO Guide Part I — Clause 91",
         ruleText:
-          "Postmen in rural areas provide facilities including collection and delivery of mail, acceptance of savings bank transactions, pension and DBT disbursement, and booking of money orders.",
+          "In addition to their regular delivery work, village postmen carry a small stock of postage stamps and stationery of the more frequently utilized denominations for sale to the rural public. They also, keep a stock of the commonly required postal forms like acknowledgement forms. Money Order forms may also be obtained from them on payment of ten paise for each form. Village postmen are, also, authorized to book registered letters and post cards tendered to them for dispatch for which a receipt will be issued by them and to collect letters tendered to them for dispatch.",
         plainExplanation:
-          "The village postman is a walking post office + bank branch — that is why his duties are a full syllabus topic.",
-        source: "Post Office Guide Part I — Facilities provided by postmen in rural areas",
+          "The village postman is a walking counter: stamps, forms, MO forms at ten paise, registered booking with receipt, and letter collection.",
+        source: "PO Guide Part I, Section I — Clause 91",
       },
     ],
 
@@ -3221,6 +3302,7 @@ export const academyChapters: AcademyChapter[] = [
       "Distinguish late letters from too late letters (Rule 56-A)",
       "Explain the same-day disposal of mis-sent and mis-directed articles (Rule 57)",
       "List the facilities provided by the village postman in rural areas (mail, savings, pensions, money orders)",
+      "Clause 91 (PO Guide): the village postman as a walking counter — stamps, forms, MO forms at ten paise, registered booking with receipt",
     ],
 
     pyqs: [

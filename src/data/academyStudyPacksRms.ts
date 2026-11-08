@@ -822,10 +822,6 @@ export const studyPacksRms: StudyPack[] = [
         heading: "Facing and the shape of a good beat",
         text: "Two mechanical operations decide whether delivery flows or jams. Facing turns every article address-side-up with all addresses lying the same way, so a sorter reads a whole tray at a glance instead of flipping envelopes. Beat-wise sorting then gives each postman only his own area's articles. The beats themselves are drawn to be compact and connected, following natural street lines, starting and ending at sensible points, and never overlapping — an overlap means either double delivery or double confusion. The same word 'beat' means something different in the RMS, where it is the stretch of a railway or steamer line a section works; the exam loves this exact distinction.",
       },
-      {
-        heading: "The village postman — the government on two wheels",
-        text: "In much of rural India the postman — today very often the Gramin Dak Sevak — is the only government officer a villager sees all week. Along a beat that may cross several hamlets he collects and delivers mail, sells postage stamps and postal stationery, accepts savings bank deposits and withdrawals, distributes small savings forms, books money orders, and disburses pensions and DBT payments. For many villagers he is, in practical terms, their bank branch and information desk. That is why the PO Guide lists 'facilities provided by postmen in rural areas' as a syllabus topic in its own right: the village postman is a counter, a bank and a post office moving on two wheels.",
-      },
     ],
     officialExtracts: [
       {
@@ -838,40 +834,8 @@ export const studyPacksRms: StudyPack[] = [
         text: "Late letters — those posted after the hour fixed for the closing of a despatch but before the despatch leaves — are separately stamped and attached to the correct despatch.",
         source: "Postal Manual Vol V, Rule 56-A",
       },
-      {
-        heading: "Mis-sent and mis-directed articles",
-        text: "Mis-sent and mis-directed articles must be re-labelled and returned to the correct stream of mail the same day.",
-        source: "Postal Manual Vol V, Rule 57",
-      },
     ],
     officialTables: [
-      {
-        title: "The village postman's kit of facilities",
-        columns: ["Facility", "What he does on the beat"],
-        rows: [
-          [
-            "Mail",
-            "Collects from village letter boxes and delivers to every hamlet on the beat",
-          ],
-          [
-            "Savings",
-            "Accepts deposits and withdrawals, distributes small savings forms",
-          ],
-          [
-            "Pension and DBT",
-            "Disburses payments to villagers along the route",
-          ],
-          [
-            "Money orders",
-            "Books new money orders and pays incoming ones",
-          ],
-          [
-            "Stamps and stationery",
-            "Sells postage stamps and postal forms",
-          ],
-        ],
-        source: "Post Office Guide Part I — facilities provided by postmen in rural areas",
-      },
     ],
     extraRules: [
       {
