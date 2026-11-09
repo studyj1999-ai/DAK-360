@@ -17,6 +17,7 @@
 
 import { useState } from "react";
 import {
+  BarChart3,
   BookOpen,
   CalendarDays,
   CheckCircle2,
@@ -51,6 +52,7 @@ import {
   type PaSaPatternFacts,
   type SyllabusGroup,
   type SyllabusPaper,
+  type SyllabusPart,
   type SyllabusTopic,
 } from "@/data/academyLibrary";
 
@@ -59,8 +61,8 @@ const GROUP_COLORS: Record<string, string> = {
   "Post Office Guide Part I": "#e11d48",
   "Post Office Guide Part II": "#be123c",
   "Postal Manual Volume V": "#8b5cf6",
-  "Postal Manual Volume VI · Part III": "#f97316",
-  "Postal Manual Volume VII": "#6366f1",
+  "Postal Manual Volume VI – Part III": "#f97316",
+  "Postal Manual Vol. VII": "#6366f1",
   "General Awareness": "#f59e0b",
   "Basic Arithmetic": "#10b981",
   /* PA/SA LDCE syllabus groups */
@@ -96,6 +98,12 @@ export default function AcademySyllabusSheet({
   const totalQuestions = papers.reduce((sum, p) => sum + (p.questionsNumeric ?? 0), 0);
   const totalTopics = syllabusTopicCount(papers);
 
+  // The syllabus reads two ways: arranged exactly as the official notification
+  // prints it (papers, parts, manuals, lettered topics — the default), or as
+  // the visual poster below. The PA/SA track keeps its poster sheet as before.
+  const [viewMode, setViewMode] = useState<"notification" | "poster">("notification");
+  const noticeMode = !isPaSa && viewMode === "notification";
+
   // Expandable groups — every group starts collapsed, one tap opens it.
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const toggleGroup = (key: string) =>
@@ -111,7 +119,7 @@ export default function AcademySyllabusSheet({
   return (
     <div className="space-y-5">
       {/* ── Hero — the whole exam on one poster ─────────────────────────── */}
-      <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600 p-6 text-white shadow-xl sm:p-8">
+      <div className="overflow-hidden rounded-[2rem] bg-gradient-to-br from-red-800 via-rose-600 to-amber-500 p-6 text-white shadow-xl sm:p-8">
         <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -119,7 +127,7 @@ export default function AcademySyllabusSheet({
               <ClipboardList className="h-3.5 w-3.5" /> Official syllabus — every postal topic listed
             </div>
             <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
-            <p className="mt-3 text-sm leading-6 text-slate-100/85">
+            <p className="mt-3 text-sm leading-6 text-white/85">
               {comingSoon
                 ? "The standing official PA/SA LDCE pattern with the postal-knowledge syllabus — every postal paper part, topic group and single topic copied word-for-word, each with a study note and a YouTube class to watch. The general-studies and arithmetic half of Paper I is general exam practice, so it stays out of this postal sheet. The last cycle's exam day has passed; this sheet stays ready for the next cycle. Study materials are being added gradually; nothing from another exam's shelf is shown inside it."
                 : "The complete official pattern with every paper, part, topic group and single topic — copied word-for-word from the syllabus, then made visual. Tap any group to expand it; topics that have a lesson open it directly."}
@@ -148,8 +156,46 @@ export default function AcademySyllabusSheet({
         </div>
       )}
 
-      {/* ── The exam at a glance — infographic strip ─────────────────────── */}
+      {/* ── View switch — the notification arrangement or the visual poster ── */}
+      {!isPaSa && (
+        <div className="flex flex-col items-center gap-2">
+          <div className="inline-flex rounded-2xl border bg-card p-1 shadow-sm" role="tablist" aria-label="Syllabus view">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={noticeMode}
+              onClick={() => setViewMode("notification")}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[11px] font-black uppercase tracking-wider transition ${
+                noticeMode ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <FileText className="h-3.5 w-3.5" aria-hidden /> Official notification
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!noticeMode}
+              onClick={() => setViewMode("poster")}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-[11px] font-black uppercase tracking-wider transition ${
+                !noticeMode ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <BarChart3 className="h-3.5 w-3.5" aria-hidden /> Visual poster
+            </button>
+          </div>
+          <p className="max-w-md text-center text-[11px] font-semibold leading-4 text-muted-foreground">
+            {noticeMode
+              ? "Arranged exactly as printed in the official notification — papers, parts, manuals and every topic, letter by letter."
+              : "The same syllabus as a visual poster — marks donuts, allocation bars and expandable topic groups."}
+          </p>
+        </div>
+      )}
+
+      {noticeMode ? (
+        <NotificationSyllabus papers={papers} onOpenChapter={onOpenChapter} />
+      ) : (
       <>
+      {/* ── The exam at a glance — infographic strip ─────────────────────── */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <StatTile icon={<Target className="h-5 w-5" aria-hidden />} value={totalMarks} suffix=" marks" label="Total marks" from="#e11d48" to="#f59e0b" />
           <StatTile icon={<Timer className="h-5 w-5" aria-hidden />} value={totalMinutes} suffix=" min" label="Total exam time" from="#6366f1" to="#8b5cf6" />
@@ -202,8 +248,6 @@ export default function AcademySyllabusSheet({
             </p>
           </div>
         </div>
-      </>
-
       {/* ── Paper cards — the full official topic list, expandable ───────── */}
       <div className="flex items-center justify-between px-1">
         <h2 className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
@@ -224,7 +268,7 @@ export default function AcademySyllabusSheet({
           <PaperCard
             key={paper.code}
             paper={paper}
-            accent={index % 2 === 0 ? "from-slate-700 to-slate-500" : "from-rose-500 to-orange-400"}
+            accent={index % 2 === 0 ? "from-violet-600 to-fuchsia-500" : "from-rose-500 to-orange-400"}
             groupKey={`${paper.code}`}
             openGroups={openGroups}
             onToggleGroup={toggleGroup}
@@ -235,6 +279,8 @@ export default function AcademySyllabusSheet({
 
       {/* ── The standing pattern facts — no language paper, qualifying, selection */}
       {pattern && <PatternFactsCard pattern={pattern} />}
+      </>
+      )}
 
       {/* ── Completeness footer — the honest source line ────────────────── */}
       <div className="rounded-[1.75rem] border border-emerald-500/25 bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-transparent p-5 text-sm leading-6 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-transparent sm:p-6">
@@ -663,5 +709,229 @@ function MiniStat({ icon, label, value }: { icon: React.ReactNode; label: string
       </p>
       <p className="mt-0.5 text-sm font-black tabular-nums">{value}</p>
     </div>
+  );
+}
+
+/* ══ Official notification view — the syllabus exactly as the notification
+   prints it: paper headings with duration and audience lines, Part-A /
+   Part-B with their own maximum-marks lines, each manual with its question
+   count, and every single topic letter by letter (a, b, c …). Every topic
+   still deep-links into the Academy lesson that teaches it. ─────────────── */
+
+const NOTICE_LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
+
+function NotificationSyllabus({
+  papers,
+  onOpenChapter,
+}: {
+  papers: SyllabusPaper[];
+  onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
+}) {
+  return (
+    <div className="grid gap-4 sm:gap-5">
+      {papers.map((paper, index) => (
+        <NoticePaper
+          key={paper.code}
+          paper={paper}
+          accent={index % 2 === 0 ? "from-violet-600 to-fuchsia-500" : "from-rose-500 to-orange-400"}
+          onOpenChapter={onOpenChapter}
+        />
+      ))}
+    </div>
+  );
+}
+
+function NoticePaper({
+  paper,
+  accent,
+  onOpenChapter,
+}: {
+  paper: SyllabusPaper;
+  accent: string;
+  onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
+}) {
+  const heading = paper.noticeHeading ?? `${paper.code.replace("_", " ")}: ${paper.title}`;
+  const durationLine = paper.noticeDuration ?? `(Duration: ${paper.minutesNumeric} Minutes)`;
+  const audienceLine = paper.noticeAudience ?? paper.audience;
+
+  // Paper I prints its marks part by part; the other papers print one line.
+  const partGroups = (code: "A" | "B") => paper.groups.filter((group) => group.partLabel === code);
+  const looseGroups = paper.parts ? paper.groups.filter((group) => !group.partLabel) : paper.groups;
+
+  return (
+    <article className="relative overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <span className={`absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b ${accent}`} aria-hidden />
+      <div className="space-y-4 p-5 pl-6 sm:p-6 sm:pl-7">
+        {/* Document header — centred, exactly as the notification prints it */}
+        <header className="border-b border-dashed pb-4">
+          <h3 className="text-center text-xl font-black leading-tight tracking-tight sm:text-2xl">{heading}</h3>
+          <div className="mt-2 space-y-0.5 text-center">
+            <p className="text-[13px] font-semibold text-muted-foreground">{durationLine}</p>
+            <p className="text-[13px] font-semibold text-muted-foreground">{audienceLine}</p>
+          </div>
+          {!paper.parts && (
+            <div className="mt-2.5 text-center">
+              <p className="text-sm font-black">Maximum Marks – {paper.marksNumeric}</p>
+              {paper.questionsNumeric ? (
+                <p className="text-xs font-bold text-muted-foreground">[{paper.questionsNumeric} questions of 2 marks each]</p>
+              ) : null}
+            </div>
+          )}
+        </header>
+
+        {/* Paper I — Part-A and Part-B, each with its own marks lines */}
+        {paper.parts?.map((part) => (
+          <NoticePart key={part.label} part={part}>
+            {partGroups(part.code ?? "A").map((group) => (
+              <NoticeGroup key={`${paper.code}-${group.label}`} group={group} onOpenChapter={onOpenChapter} />
+            ))}
+          </NoticePart>
+        ))}
+
+        {/* Papers without parts — the manuals follow the heading directly */}
+        {(!paper.parts || looseGroups.length > 0) && (
+          <div className="space-y-3">
+            {looseGroups.map((group) => (
+              <NoticeGroup key={`${paper.code}-${group.label}`} group={group} onOpenChapter={onOpenChapter} />
+            ))}
+          </div>
+        )}
+
+        {paper.skillTest && (
+          <KeyDepressionMeter target={paper.skillTest.target} low={paper.skillTest.low} high={paper.skillTest.high} />
+        )}
+      </div>
+    </article>
+  );
+}
+
+function NoticePart({ part, children }: { part: SyllabusPart; children: React.ReactNode }) {
+  return (
+    <section className="rounded-2xl border bg-background/60 p-4 sm:p-5">
+      <div className="text-center">
+        <h4 className="text-base font-black tracking-tight">Part-{part.code}</h4>
+        <p className="mt-1 text-sm font-black">Maximum Marks – {part.marks}</p>
+        <p className="mt-0.5 text-xs font-bold text-muted-foreground">[{part.questions} questions of 2 marks each]</p>
+      </div>
+      <div className="mt-4 space-y-3">{children}</div>
+    </section>
+  );
+}
+
+function NoticeGroup({
+  group,
+  onOpenChapter,
+}: {
+  group: SyllabusGroup;
+  onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
+}) {
+  const color = groupColor(group);
+  return (
+    <div className="overflow-hidden rounded-2xl border">
+      <div
+        className="flex flex-wrap items-center gap-2 border-b px-4 py-3"
+        style={{ background: `${color}14`, borderColor: `${color}40` }}
+      >
+        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden />
+        <h5 className="min-w-0 flex-1 text-sm font-black tracking-tight" style={{ color }}>
+          {group.label}
+        </h5>
+        {group.count && (
+          <span className="shrink-0 text-xs font-black tabular-nums" style={{ color }}>
+            — {group.count}
+          </span>
+        )}
+      </div>
+      <div className="bg-card px-2.5 py-3 sm:px-4">
+        {group.note && (
+          <p className="px-1.5 pb-2 text-xs font-semibold italic leading-5 text-muted-foreground">{group.note}</p>
+        )}
+        <ol className="space-y-0.5">
+          {group.items.map((item, index) => (
+            <NoticeTopic
+              key={item.label}
+              letter={NOTICE_LETTERS[index] ?? String(index + 1)}
+              item={item}
+              color={color}
+              onOpenChapter={onOpenChapter}
+            />
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+function NoticeTopic({
+  letter,
+  item,
+  color,
+  onOpenChapter,
+}: {
+  letter: string;
+  item: SyllabusTopic;
+  color: string;
+  onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
+}) {
+  const lessons = (item.chapterIds ?? [])
+    .map((chapterId) => {
+      const book = findBookOfChapter(chapterId);
+      const chapter = book?.chapters.find((c) => c.id === chapterId);
+      return book && chapter ? { book, chapter } : null;
+    })
+    .filter((entry): entry is { book: AcademyBook; chapter: AcademyChapter } => entry !== null);
+
+  return (
+    <li className="rounded-xl px-1.5 py-2 transition hover:bg-muted/40 sm:px-2">
+      <div className="flex items-start gap-2.5">
+        <span className="mt-0.5 w-4 shrink-0 text-right text-xs font-black tabular-nums" style={{ color }}>
+          {letter})
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-bold leading-6">{item.label}</p>
+          {item.reference && (
+            <p className="mt-0.5 text-xs italic leading-5 text-muted-foreground">(Reference: {item.reference})</p>
+          )}
+          {item.note && <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.note}</p>}
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {item.marks !== undefined && (
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-black text-muted-foreground">
+                {item.marks} marks
+              </span>
+            )}
+            {lessons.length > 0 ? (
+              lessons.map(({ book, chapter }) => (
+                <button
+                  key={`${item.label}-${chapter.id}`}
+                  type="button"
+                  onClick={() => onOpenChapter(book, chapter)}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black transition hover:opacity-80 ${book.palette.chip}`}
+                >
+                  <BookOpen className="h-3 w-3" aria-hidden />
+                  Open lesson · {book.shortTitle}
+                </button>
+              ))
+            ) : item.marks === undefined && !item.videoQuery ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-[10px] font-black text-muted-foreground">
+                <Sparkles className="h-3 w-3" aria-hidden />
+                From the syllabus — practice separately
+              </span>
+            ) : null}
+            {item.videoQuery && (
+              <a
+                href={`https://www.youtube.com/results?search_query=${encodeURIComponent(item.videoQuery)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full bg-red-500/10 px-2.5 py-1 text-[10px] font-black text-red-700 transition hover:bg-red-500/20 dark:text-red-300"
+                aria-label={`Watch a YouTube class for ${item.label}`}
+              >
+                <Youtube className="h-3 w-3" aria-hidden />
+                Watch on YouTube
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </li>
   );
 }

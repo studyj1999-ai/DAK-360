@@ -1,0 +1,1275 @@
+/**
+ * DAK 360 — Academy Diagram Packs · Post Office Guide Part I
+ * ─────────────────────────────────────────────────────────────────────
+ * Visual packs for Academy chapters ch-01 … ch-10 — the core of the
+ * Post Office Guide Part I (organisation, article classes, registration,
+ * postage payment, conditions of transmission, posting and delivery,
+ * redirection and return, insurance, inland parcels, money orders).
+ *
+ * Facts policy: every figure below is verifiable from the Post Office
+ * Guide Part I, the Postal Manual Volumes V / VI or the official India
+ * Post website (indiapost.gov.in). No emoji, English only, source cited
+ * on every stat.
+ */
+
+import type { ChapterVisualPack } from "./academyDiagrams";
+
+// ============================================================================
+// CHAPTER 1 — Organization of the Department & Types of Post Offices
+// (PO Guide Part I, Section I, Clauses 1-2; Postal Manual Vol V Ch. I)
+// ============================================================================
+
+const ch01: ChapterVisualPack = {
+  chapterId: "ch-01-organization-types-of-offices",
+  diagrams: [
+    {
+      kind: "hierarchy",
+      id: "ch01-command-tree",
+      title: "From the Directorate to the village Branch Office",
+      caption:
+        "The whole chain of command in one tree: Directorate at the top, Circles and Regions in the middle, and the three classes of post offices at the bottom.",
+      tone: "rose",
+      root: {
+        label: "Department of Posts",
+        sub: "Ministry of Communications, Government of India",
+      },
+      branches: [
+        {
+          label: "Postal Directorate",
+          sub: "New Delhi",
+          children: [
+            {
+              label: "DG Posts",
+              sub: "Apex head; ex-officio Chairman of the Postal Services Board",
+            },
+            {
+              label: "Postal Services Board",
+              sub: "Chairman plus seven Members",
+            },
+            {
+              label: "DDGs, Directors and ADGs",
+              sub: "Functional support at Headquarters",
+            },
+          ],
+        },
+        {
+          label: "23 Circles + Base Circle",
+          sub: "Each headed by a Chief Postmaster General",
+          children: [
+            { label: "54 Regions", sub: "Each headed by a Postmaster General" },
+            { label: "Postal Divisions", sub: "Headed by SSPOs or SPI" },
+            { label: "RMS Divisions", sub: "Headed by SSRM or SRM" },
+          ],
+        },
+        {
+          label: "Post offices",
+          sub: "1,64,999 in all — the largest postal network in the world",
+          children: [
+            { label: "Head Offices", sub: "Accounts offices for their groups" },
+            { label: "Sub-Offices", sub: "In account with a Head Office" },
+            { label: "Branch Offices", sub: "The village-level touch points" },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch01-three-office-types",
+      title: "Head Office, Sub-Office, Branch Office",
+      caption:
+        "The three classes of post offices side by side: who keeps whose accounts, who heads each office, and where each class is usually found.",
+      tone: "teal",
+      columns: [
+        {
+          label: "Head Office (HO)",
+          sub: "First or second class",
+          rows: [
+            "Accounts office for its group of SOs and BOs",
+            "Supplies stamps and cash; audits subordinate offices",
+            "Headed by a Head Postmaster (Chief Postmaster at a GPO)",
+            "Found at district headquarters and large towns",
+          ],
+        },
+        {
+          label: "Sub-Office (SO)",
+          sub: "Subordinate to an HO",
+          rows: [
+            "In account with its Head Office",
+            "Does counter business, savings bank and money orders",
+            "Headed by a Sub-Postmaster",
+            "Found at taluka headquarters and towns",
+          ],
+        },
+        {
+          label: "Branch Office (BO)",
+          sub: "The smallest of the three",
+          rows: [
+            "In direct account with an HO or an SO",
+            "Handles letters, small savings and money order booking",
+            "Headed by a Branch Postmaster",
+            "Found in villages",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "statgrid",
+      id: "ch01-network-figures",
+      title: "The network in figures",
+      caption:
+        "The scale that makes India Post the largest postal network in the world, from total offices down to regions.",
+      tone: "emerald",
+      stats: [
+        { label: "Post offices", value: "1,64,999" },
+        { label: "Rural offices", value: "1,49,385" },
+        { label: "Urban offices", value: "15,614" },
+        { label: "Postal circles", value: "23 + Base Circle" },
+        { label: "Regions", value: "54" },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Post offices on the ground",
+      value: "1,64,999",
+      numeric: 164999,
+      sub: "The largest postal network in the world",
+      source: "India Post — official network figures (indiapost.gov.in)",
+    },
+    {
+      label: "Rural post offices",
+      value: "1,49,385",
+      numeric: 149385,
+      sub: "About nine in every ten offices",
+      source: "India Post — official network figures (indiapost.gov.in)",
+    },
+    {
+      label: "Urban post offices",
+      value: "15,614",
+      numeric: 15614,
+      source: "India Post — official network figures (indiapost.gov.in)",
+    },
+    {
+      label: "Postal circles",
+      value: "23",
+      numeric: 23,
+      sub: "Plus the Base Circle for the Army Postal Service",
+      source: "India Post — Organisation (official website)",
+    },
+    {
+      label: "Regions",
+      value: "54",
+      numeric: 54,
+      sub: "Each headed by a Postmaster General",
+      source: "India Post — Organisation (official website)",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 2 — Postal Articles: Definition & Types
+// (PO Guide Part I, Section II)
+// ============================================================================
+
+const ch02: ChapterVisualPack = {
+  chapterId: "ch-02-postal-articles-definition-types",
+  diagrams: [
+    {
+      kind: "matrix",
+      id: "ch02-class-limits",
+      title: "The classes of postal articles",
+      caption:
+        "Every counter class with its weight or size limit, its enclosure rule and how its postage is fixed.",
+      tone: "violet",
+      columns: ["Article", "Limit", "Enclosures", "Postage"],
+      rows: [
+        {
+          label: "Letter",
+          sub: "Closed cover",
+          cells: ["2 kg", "Yes, in a sealed cover", "Full letter rate"],
+        },
+        {
+          label: "Letter card",
+          sub: "Folded once, gummed",
+          cells: ["Single sheet", "No enclosures", "Pre-paid in the price"],
+        },
+        {
+          label: "Postcard",
+          sub: "Single card",
+          cells: ["14 x 9 cm", "Message on the reverse", "Fixed pre-paid"],
+        },
+        {
+          label: "Book packet",
+          sub: "Printed books and periodicals",
+          cells: ["5 kg", "Printed matter only", "Concessional rate"],
+        },
+        {
+          label: "Pattern and sample packet",
+          sub: "Trade samples",
+          cells: ["2 kg", "Samples of merchandise", "Below the letter rate"],
+        },
+        {
+          label: "Parcel",
+          sub: "Goods and merchandise",
+          cells: ["Up to 35 kg", "Contents declared at booking", "Weight and distance"],
+        },
+        {
+          label: "Registered newspaper",
+          sub: "Posted by the publisher",
+          cells: ["Bulk issues", "Whole issues in bulk", "Concessional on registration"],
+        },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch02-three-letter-forms",
+      title: "Letter vs letter card vs postcard",
+      caption:
+        "The three everyday forms of written communication compared on cover, enclosures, payment and priority.",
+      tone: "amber",
+      columns: [
+        {
+          label: "Letter",
+          sub: "The classic form",
+          rows: [
+            "Sealed envelope or cover",
+            "Enclosures allowed",
+            "Postage by stamps or franking",
+            "Highest priority among paper mail",
+          ],
+        },
+        {
+          label: "Letter card",
+          sub: "Letter without an envelope",
+          rows: [
+            "Sheet folded once, gummed flaps",
+            "No enclosures",
+            "Postage printed on the card",
+            "Pre-paid — nothing to affix",
+          ],
+        },
+        {
+          label: "Postcard",
+          sub: "Card without an envelope",
+          rows: [
+            "Single card, no cover",
+            "Message on one half, address on the other",
+            "Fixed pre-paid postage",
+            "Cheapest open communication",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "flow",
+      id: "ch02-counter-classify",
+      title: "How the counter fixes the class",
+      caption:
+        "The steps by which a counter assistant turns a customer's article into a correctly classed, correctly priced postal article.",
+      tone: "teal",
+      steps: [
+        { label: "Ask the contents", sub: "The class depends on what is inside" },
+        { label: "Check weight and size", sub: "Against the limits for that class" },
+        { label: "Fix the category", sub: "Letter, card, packet, parcel or periodical" },
+        { label: "Calculate the postage", sub: "Type plus weight slab plus distance" },
+        { label: "Affix payment", sub: "Stamps or a franked impression" },
+        { label: "Join the right stream", sub: "Letter, parcel or periodical mail bag" },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Letter weight limit",
+      value: "2 kg",
+      sub: "Per inland letter",
+      source: "PO Guide Part I, Section II (weight limits)",
+    },
+    {
+      label: "Book packet limit",
+      value: "5 kg",
+      sub: "Printed books and periodicals",
+      source: "PO Guide Part I, Section II (weight limits)",
+    },
+    {
+      label: "Postcard size",
+      value: "14 x 9 cm",
+      sub: "The prescribed single-card size",
+      source: "PO Guide Part I, Section II (postcards)",
+    },
+    {
+      label: "Blind literature",
+      value: "Postage free",
+      sub: "Books and papers embossed for the blind",
+      source: "PO Guide Part I, Section II (blind literature packets)",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 3 — Registration of Postal Articles
+// (PO Guide Part I, Section II, Clauses 162-171)
+// ============================================================================
+
+const ch03: ChapterVisualPack = {
+  chapterId: "ch-03-registration-of-articles",
+  diagrams: [
+    {
+      kind: "flow",
+      id: "ch03-registered-journey",
+      title: "The registered journey — booking to signature",
+      caption:
+        "How one registered article travels from the counter, through sealed bundles and signed exchanges, into the addressee's hands.",
+      tone: "rose",
+      steps: [
+        { label: "Presented at the counter", sub: "Never dropped in a letter box" },
+        { label: "Postage plus Rs 19 fee prepaid", sub: "Both, at the time of booking" },
+        { label: "'R' label affixed", sub: "With a unique registration number" },
+        { label: "Register entry and FR-1 receipt", sub: "The receipt is the proof of posting" },
+        { label: "Sealed bundle with the AR-1 list", sub: "Registered mail travels on its own list" },
+        { label: "Signed count at every exchange", sub: "The chain of custody" },
+        { label: "Personal delivery", sub: "Against the addressee's signature" },
+        { label: "Absent? Seven days' grace", sub: "Then back to the sender via the RLO" },
+      ],
+    },
+    {
+      kind: "matrix",
+      id: "ch03-fee-card",
+      title: "The fee card of registered post",
+      caption:
+        "Fees, caps and time limits for registered articles, from the ordinary registration fee to the six-month claim window.",
+      tone: "teal",
+      columns: ["Item", "Present figure", "Notes"],
+      rows: [
+        {
+          label: "Ordinary registration fee",
+          sub: "Inland",
+          cells: ["Rs 19", "Prepaid with the postage"],
+        },
+        {
+          label: "Speed Post registration",
+          sub: "Express stream",
+          cells: ["Rs 32", "Late fee after the cut-off"],
+        },
+        {
+          label: "Acknowledgement (A/D)",
+          sub: "Optional facility",
+          cells: ["Rs 5", "Green card signed by the addressee, posted back"],
+        },
+        {
+          label: "Compensation cap",
+          sub: "Ordinary registered article",
+          cells: ["Rs 1,000", "Or the actual value, whichever is less"],
+        },
+        {
+          label: "Claim window",
+          sub: "For loss of the article",
+          cells: ["6 months", "From booking, with the original receipt"],
+        },
+        {
+          label: "Retention at the delivery office",
+          sub: "Addressee absent",
+          cells: ["7 days", "Then return via the RLO"],
+        },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch03-ordinary-vs-registered",
+      title: "Ordinary post vs registered post",
+      caption:
+        "What the extra fee actually buys: proof, tracking, personal delivery and a claim route if the worst happens.",
+      tone: "amber",
+      columns: [
+        {
+          label: "Ordinary article",
+          sub: "Posted as usual",
+          rows: [
+            "Letter box or counter",
+            "No proof of posting",
+            "Dropped in the addressee's letter box",
+            "No claim if lost",
+          ],
+        },
+        {
+          label: "Registered article",
+          sub: "Booked on payment of the fee",
+          rows: [
+            "Counter booking only",
+            "FR-1 receipt with a unique number",
+            "Personal delivery against signature",
+            "Compensation up to Rs 1,000",
+          ],
+        },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Registration fee",
+      value: "Rs 19",
+      numeric: 19,
+      sub: "Ordinary inland registration",
+      source: "PO Guide Part I, Section II — fees as notified",
+    },
+    {
+      label: "Speed Post registration",
+      value: "Rs 32",
+      numeric: 32,
+      sub: "Plus late fee after the cut-off",
+      source: "PO Guide Part I, Section II — fees as notified",
+    },
+    {
+      label: "Acknowledgement due fee",
+      value: "Rs 5",
+      numeric: 5,
+      sub: "The A/D card signed by the addressee",
+      source: "PO Guide Part I, Section II — fees as notified",
+    },
+    {
+      label: "Compensation cap",
+      value: "Rs 1,000",
+      numeric: 1000,
+      sub: "Or the actual value, whichever is less",
+      source: "PO Guide Part I, Section II, Clause 170",
+    },
+    {
+      label: "Claim window",
+      value: "6 months",
+      numeric: 6,
+      sub: "From the date of booking, with the receipt",
+      source: "PO Guide Part I, Section II, Clause 170",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 4 — Postage & Payment Methods
+// (PO Guide Part I, Section I, Clauses 9-14)
+// ============================================================================
+
+const ch04: ChapterVisualPack = {
+  chapterId: "ch-04-postage-payment-methods",
+  diagrams: [
+    {
+      kind: "flow",
+      id: "ch04-pay-instruments",
+      title: "Choosing the payment instrument",
+      caption:
+        "How senders pick between stamps, stationery, franking and deposit accounts as their mail volume grows.",
+      tone: "violet",
+      steps: [
+        { label: "Individuals: adhesive stamps", sub: "Affixed and cancelled at booking" },
+        { label: "Everyday users: stamped stationery", sub: "The stamp impressed on the item itself" },
+        { label: "Medium business: franking machine", sub: "Value die plus licence die" },
+        { label: "Bulk mailers: deposit account", sub: "Minimum Rs 5,000, debited daily" },
+        { label: "Franked mail: same day, licensed window", sub: "Never a letter box" },
+        { label: "End-of-day reconciliation", sub: "Stamps, meters and statements" },
+      ],
+    },
+    {
+      kind: "matrix",
+      id: "ch04-pay-toolbox",
+      title: "The payment toolbox",
+      caption:
+        "Every official way to pay postage, who each method suits, and what proof of payment it leaves behind.",
+      tone: "orange",
+      columns: ["Method", "Best for", "Proof of payment"],
+      rows: [
+        {
+          label: "Adhesive stamps",
+          sub: "The classic method",
+          cells: ["Individuals", "Cancelled stamps on the article"],
+        },
+        {
+          label: "Stamped stationery",
+          sub: "Pre-stamped envelopes and cards",
+          cells: ["Everyday users", "Stamp impressed on the item itself"],
+        },
+        {
+          label: "Franking machine",
+          sub: "Licensed by the Department",
+          cells: ["Medium businesses", "Value die and licence die impressions"],
+        },
+        {
+          label: "Postage Deposit Account",
+          sub: "Minimum Rs 5,000",
+          cells: ["Banks, LIC, government departments", "Daily statement debited in the books"],
+        },
+        {
+          label: "Prepaid cash",
+          sub: "For bulk drop-offs",
+          cells: ["Bulk mailers at the counter", "Marked Postage Prepaid Cash"],
+        },
+      ],
+    },
+    {
+      kind: "timeline",
+      id: "ch04-franking-licence",
+      title: "The franking licence route",
+      caption:
+        "The five stages from an online application to a working franking machine, in about fifteen days.",
+      tone: "emerald",
+      events: [
+        {
+          when: "Day 1",
+          label: "Online application",
+          sub: "India Post website, Franking Machine Licence page",
+        },
+        {
+          when: "With the form",
+          label: "Documents and fee",
+          sub: "Business registration certificate and passport-size photograph",
+        },
+        {
+          when: "Same visit",
+          label: "Submission at the nearest post office",
+          sub: "Application and documents handed over the counter",
+        },
+        {
+          when: "About 15 days",
+          label: "Licence issued",
+          sub: "Approval usually takes about a fortnight",
+        },
+        {
+          when: "After approval",
+          label: "Machine in place",
+          sub: "Buy from India Post or an authorised dealer, or use the subscription service",
+        },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Postage Deposit Account minimum",
+      value: "Rs 5,000",
+      numeric: 5000,
+      sub: "Opening deposit for bulk mailers",
+      source: "PO Guide Part I / India Post — business rules for bulk mailers",
+    },
+    {
+      label: "Deficient postage",
+      value: "Double",
+      sub: "Charged on delivery when prepayment falls short",
+      source: "PO Guide Part I, Section I (unpaid and insufficiently paid articles)",
+    },
+    {
+      label: "Franking licence approval",
+      value: "About 15 days",
+      numeric: 15,
+      sub: "Online application, submitted at the nearest office",
+      source: "India Post website — Franking Machine Licence",
+    },
+    {
+      label: "Dies in a franking impression",
+      value: "2",
+      numeric: 2,
+      sub: "Value die plus licence die; only one licence die per article",
+      source: "PO Guide Part I, Section I, Clause 11(7)",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 5 — Conditions for Transmission by Post
+// (PO Guide Part I, Section I, Clauses 15-26)
+// ============================================================================
+
+const ch05: ChapterVisualPack = {
+  chapterId: "ch-05-conditions-for-transmission",
+  diagrams: [
+    {
+      kind: "compare",
+      id: "ch05-prohibited-restricted",
+      title: "Prohibited vs restricted",
+      caption:
+        "The two lists every counter works from: what can never be posted, and what can be posted only under stated conditions.",
+      tone: "rose",
+      columns: [
+        {
+          label: "Prohibited",
+          sub: "Cannot be posted at all",
+          rows: [
+            "Explosives, inflammables and dangerous substances",
+            "Obscene articles, prints and photographs",
+            "Lottery tickets and lottery advertisements",
+            "Live animals",
+            "Detained at the RLO; sender may face prosecution",
+          ],
+        },
+        {
+          label: "Restricted",
+          sub: "Allowed only under conditions",
+          rows: [
+            "Gold, silver and jewellery — by insured post only",
+            "Medicines — with a valid prescription",
+            "Live bees, leeches and silkworms — under a Circle permit",
+            "Perishables — ventilated packing, clearly marked",
+            "Refused at the counter or returned with the reason endorsed",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "flow",
+      id: "ch05-counter-gates",
+      title: "The gates at the counter",
+      caption:
+        "The sequence of checks a counter assistant runs before an article is accepted into the post.",
+      tone: "teal",
+      steps: [
+        { label: "Ask the contents", sub: "And inspect the packing" },
+        { label: "Prohibited list", sub: "Explosives, obscene matter, live animals" },
+        { label: "Restricted list", sub: "Insurance, prescription, permit or packing" },
+        { label: "Size and weight limits", sub: "For the class of article" },
+        { label: "Address and PIN", sub: "Legible, complete, with PIN code" },
+        { label: "Refuse and explain, or book", sub: "Under the correct category" },
+      ],
+    },
+    {
+      kind: "matrix",
+      id: "ch05-weight-packing",
+      title: "Weight, size and packing gates",
+      caption:
+        "The limit and the packing rule for each class of article, from a 2 kg letter to a 35 kg parcel.",
+      tone: "amber",
+      columns: ["Category", "Limit", "Packing rule"],
+      rows: [
+        {
+          label: "Letter",
+          sub: "Closed communication",
+          cells: ["2 kg", "Strong cover, sealed"],
+        },
+        {
+          label: "Book packet",
+          sub: "Printed books and periodicals",
+          cells: ["5 kg", "Stout cover for printed matter"],
+        },
+        {
+          label: "Pattern and sample packet",
+          sub: "Trade samples",
+          cells: ["2 kg", "Samples packed flat and safe"],
+        },
+        {
+          label: "Parcel",
+          sub: "Goods and merchandise",
+          cells: ["Up to 35 kg", "Wood, hardboard or canvas, strapped"],
+        },
+        {
+          label: "Postcard",
+          sub: "Single card",
+          cells: ["14 x 9 cm", "No cover — address on the card"],
+        },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Pattern and sample packet limit",
+      value: "2 kg",
+      source: "PO Guide Part I, Section II (weight limits)",
+    },
+    {
+      label: "PIN code introduced",
+      value: "1972",
+      numeric: 1972,
+      sub: "Six digits; mandatory on every address",
+      source: "India Post — PIN code history",
+    },
+    {
+      label: "Zones in the PIN",
+      value: "9",
+      numeric: 9,
+      sub: "First digit; 9 is the functional Army zone",
+      source: "India Post — PIN code structure",
+    },
+    {
+      label: "Live creatures permitted",
+      value: "Bees, leeches, silkworms",
+      sub: "Under a Circle permit; parasites for science too",
+      source: "PO Guide Part I, Section I, Clause 17 context",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 6 — Posting & Delivery
+// (PO Guide Part I, Section I, Clauses 5, 22, 35-37)
+// ============================================================================
+
+const ch06: ChapterVisualPack = {
+  chapterId: "ch-06-posting-and-delivery",
+  diagrams: [
+    {
+      kind: "flow",
+      id: "ch06-letter-day",
+      title: "One day in the life of a letter",
+      caption:
+        "The full journey of an ordinary letter from a street letter box to the addressee's door, in a single day.",
+      tone: "emerald",
+      steps: [
+        { label: "Dropped in a letter box", sub: "Before the last clearance" },
+        { label: "Cleared at fixed times", sub: "By the BDA or the postman" },
+        { label: "Date-stamped at the parent office", sub: "The official date of posting" },
+        { label: "Sorted and bagged", sub: "Bundles tied, bag sealed with its label" },
+        { label: "Carried onward", sub: "Mail van, train or air" },
+        { label: "Received and verified", sub: "Counted against the dispatch list" },
+        { label: "Sorted to the beat", sub: "The postman's fixed round" },
+        { label: "Delivered", sub: "Registered articles against signature" },
+      ],
+    },
+    {
+      kind: "timeline",
+      id: "ch06-day-clock",
+      title: "The clock behind the mail",
+      caption:
+        "The timetable that keeps a nationwide network synchronised, from the 6 AM arrival of the morning mail to the late-fee cut-off.",
+      tone: "rose",
+      events: [
+        { when: "6:00 AM", label: "Morning mail arrives", sub: "At the delivery office" },
+        { when: "8:00 AM", label: "Beat sorting done", sub: "The postman arranges his articles" },
+        { when: "9:00 AM", label: "The beat begins", sub: "Delivery rounds start" },
+        { when: "7 AM to 5 PM", label: "Letter box clearances", sub: "Three to four rounds a day in cities" },
+        { when: "30 min before closing", label: "Late-fee cut-off", sub: "Later bookings attract the late fee" },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch06-registered-vs-unregistered",
+      title: "Two ways in, two ways out",
+      caption:
+        "How unregistered and registered mail differ at both ends of the journey — at posting and at delivery.",
+      tone: "violet",
+      columns: [
+        {
+          label: "Unregistered mail",
+          sub: "The ordinary stream",
+          rows: [
+            "Letter box or counter",
+            "Date stamp is the only record",
+            "Dropped in the addressee's letter box",
+            "No claim if lost",
+          ],
+        },
+        {
+          label: "Registered mail",
+          sub: "The accountable stream",
+          rows: [
+            "Counter only — never a letter box",
+            "Receipt with a unique number",
+            "Personal delivery against signature",
+            "Absent: intimation slip and 7 days' retention",
+          ],
+        },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Letter box clearances",
+      value: "3 to 4 a day",
+      sub: "Cities; once or twice in rural areas",
+      source: "PO Guide Part I, Section I — letter boxes (as practised)",
+    },
+    {
+      label: "Retention of a registered article",
+      value: "7 days",
+      numeric: 7,
+      sub: "After the intimation slip is dropped",
+      source: "PO Guide Part I, Section I (delivery procedure)",
+    },
+    {
+      label: "Daily mail traffic",
+      value: "About 17 crore",
+      numeric: 170000000,
+      sub: "Articles handled every day",
+      source: "Department of Posts — daily traffic estimate",
+    },
+    {
+      label: "Late-fee cut-off",
+      value: "30 minutes",
+      numeric: 30,
+      sub: "Typically before the closing hour",
+      source: "Departmental counter practice",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 7 — Redirection & Return
+// (PO Guide Part I, Section I, Clauses 61-81)
+// ============================================================================
+// CHAPTER 7 — Redirection & Return
+// (PO Guide Part I, Section I, Clauses 67-76)
+// ============================================================================
+
+const ch07: ChapterVisualPack = {
+  chapterId: "ch-07-redirection-and-return",
+  diagrams: [
+    {
+      kind: "flow",
+      id: "ch07-detention-ladder",
+      title: "The undeliverable ladder (Clause 74)",
+      caption:
+        "The book's own rules for undeliverable articles — how long each kind waits, and where it goes next.",
+      tone: "teal",
+      steps: [
+        { label: "Illegible or wrapper lost", sub: "At once to the RLO — unless fully prepaid with the sender outside (74(a))" },
+        { label: "Addressee not known or left", sub: "Seven days in deposit after all enquiries fail (74(b))" },
+        { label: "Sender named on the outside", sub: "Returned direct to the sender after seven days (74(b))" },
+        { label: "Sender not named", sub: "Forwarded to the Returned Letter Office (74(b))" },
+        { label: "Refused, gone from India, or deceased", sub: "At once to the RLO — not detained (74(e))" },
+        { label: "Telegrams in transmission by post", sub: "Kept three days, then back to the posting telegraph office (74(c))" },
+        { label: "Newspaper packets", sub: "Returned direct to the sender after 7 days (74(d))" },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch07-redirection-return",
+      title: "Redirection vs return (as the book prints them)",
+      caption:
+        "Clauses 67-73 forward; clauses 74-76 send back. Every figure below is the book's own.",
+      tone: "amber",
+      columns: [
+        {
+          label: "Redirection (67-73)",
+          sub: "Forward, free while elsewhere",
+          rows: [
+            "Free to another post office when the addressee is elsewhere (67)",
+            "Never after tender; never in transit — only at the addressed office (67(2), 68)",
+            "Parcels: half the prepaid rate each redirection, on written instruction (71)",
+            "Instructions at BOTH offices, valid three months, renewable (72-73)",
+          ],
+        },
+        {
+          label: "Return (74-76)",
+          sub: "Back to the sender",
+          rows: [
+            "Seven days' deposit for unknown addressees (74(b))",
+            "Sender-named articles return direct; the rest to the RLO (74(b))",
+            "The RLO opens sender-less covers to find the sender (75)",
+            "The sender pays every sum due on returned articles (76)",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "timeline",
+      id: "ch07-instruction-clock",
+      title: "Life of a redirection instruction (Clause 73)",
+      caption:
+        "From the day the instructions are lodged at both offices to the day they lapse.",
+      tone: "fuchsia",
+      events: [
+        { when: "Day 1", label: "Instructions lodged", sub: "At both offices — leaving and going (72)" },
+        { when: "Weeks 1-12", label: "Mail follows", sub: "Articles redirected free; parcels pay half the prepaid rate (67, 71)" },
+        { when: "Month 3", label: "Lapse", sub: "Not attended to beyond three months unless renewed (73)" },
+        { when: "After lapse", label: "Undeliverable again", sub: "Seven days' deposit, then the RLO route (74(b))" },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Parcel redirection fee",
+      value: "Half the prepaid rate",
+      sub: "Each redirection, on written instruction — excepted: same office or post town, troop parcels",
+      source: "PO Guide Part I, Section I — Clause 71",
+    },
+    {
+      label: "Redirection instruction validity",
+      value: "3 months",
+      numeric: 3,
+      sub: "Renewable within that time; longer only for persons leaving India",
+      source: "PO Guide Part I, Section I — Clause 73",
+    },
+    {
+      label: "Deposit for unknown addressees",
+      value: "7 days",
+      numeric: 7,
+      sub: "After all enquiries have proved unsuccessful",
+      source: "PO Guide Part I, Section I — Clause 74(b)",
+    },
+    {
+      label: "Undelivered telegrams",
+      value: "3 days",
+      numeric: 3,
+      sub: "Then returned to the telegraph office by which they were posted",
+      source: "PO Guide Part I, Section I — Clause 74(c)",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 8 — Insurance of Postal Articles
+// (PO Guide Part I, Section II, Clauses 172-185)
+// ============================================================================
+
+const ch08: ChapterVisualPack = {
+  chapterId: "ch-08-insurance-of-articles",
+  diagrams: [
+    {
+      kind: "flow",
+      id: "ch08-insured-route",
+      title: "The insured route — declared value to sealed delivery",
+      caption:
+        "How an insured article is booked, sealed with the Department's seal, carried in its own bundle and delivered against two signatures.",
+      tone: "rose",
+      steps: [
+        { label: "Brought open to the counter", sub: "Never sealed at home" },
+        { label: "Value declared in writing", sub: "On Form F-1" },
+        { label: "Fees prepaid", sub: "Postage, Rs 19 registration, 1% insurance" },
+        { label: "'INSURED' label affixed", sub: "With a unique insurance number" },
+        { label: "Sealed at the counter", sub: "With the Department's insurance seal" },
+        { label: "Separate insured bundle", sub: "Travels with the AR-3 list" },
+        { label: "Counted at every exchange", sub: "Any gap triggers immediate inquiry" },
+        { label: "Delivered personally", sub: "Addressee and a witness sign" },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch08-registered-vs-insured",
+      title: "Registered vs insured",
+      caption:
+        "Registration buys proof and tracking; insurance buys the full declared value — the two compared on cover, fee and delivery.",
+      tone: "emerald",
+      columns: [
+        {
+          label: "Registered",
+          sub: "Proof and tracking",
+          rows: [
+            "Compensation capped at Rs 1,000",
+            "Fee Rs 19",
+            "Signature of the addressee at delivery",
+            "Optional for most articles",
+          ],
+        },
+        {
+          label: "Insured",
+          sub: "Cover for the full value",
+          rows: [
+            "Compensation up to the declared value",
+            "Fee 1% of value, minimum Rs 25",
+            "Addressee plus a witness sign the book",
+            "Compulsory for gold, silver, jewellery, precious stones",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "matrix",
+      id: "ch08-fee-safeguards",
+      title: "Fees and safeguards",
+      caption:
+        "The fee card and the protective rules that make insured post the safest mode for valuables.",
+      tone: "violet",
+      columns: ["Item", "Present rule", "Why it matters"],
+      rows: [
+        {
+          label: "Insurance fee",
+          sub: "Charged on declared value",
+          cells: ["1% of declared value", "Minimum Rs 25 at present"],
+        },
+        {
+          label: "Registration fee",
+          sub: "Paid with the insurance fee",
+          cells: ["Rs 19", "Prepaid with the postage"],
+        },
+        {
+          label: "Compensation",
+          sub: "If lost in transit",
+          cells: ["The declared value", "Under-declaration caps the claim"],
+        },
+        {
+          label: "Claim window",
+          sub: "For loss or damage",
+          cells: ["6 months", "With the original V-1 receipt"],
+        },
+        {
+          label: "Delivery signatures",
+          sub: "Insurance Delivery Book",
+          cells: ["Addressee and witness", "Both sign Form MS-7"],
+        },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Insurance fee",
+      value: "1% of value",
+      sub: "Of the declared value, at present",
+      source: "PO Guide Part I, Section II — fees as notified",
+    },
+    {
+      label: "Compensation basis",
+      value: "Declared value",
+      sub: "Under-declaration is the sender's risk",
+      source: "PO Guide Part I, Section II, Clause 182",
+    },
+    {
+      label: "VPP parcels",
+      value: "Auto-insured",
+      sub: "Up to the value-payable amount, no separate fee",
+      source: "PO Guide Part I, Section II (value payable post)",
+    },
+    {
+      label: "Claim window",
+      value: "6 months",
+      numeric: 6,
+      sub: "With the original V-1 receipt",
+      source: "PO Guide Part I, Section II, Clause 182 context",
+    },
+    {
+      label: "Signatures at insured delivery",
+      value: "Addressee + witness",
+      sub: "In the Insurance Delivery Book (MS-7)",
+      source: "PO Guide Part I, Section II (insured delivery)",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 9 — Parcel Post: Inland
+// (PO Guide Part I, Section II, Clauses 142-160)
+// ============================================================================
+
+const ch09: ChapterVisualPack = {
+  chapterId: "ch-09-parcel-post-inland",
+  diagrams: [
+    {
+      kind: "matrix",
+      id: "ch09-parcel-gates",
+      title: "The parcel gates",
+      caption:
+        "Every limit an inland parcel must clear: weight, dimensions, girth and the weight slabs of the two classes.",
+      tone: "orange",
+      columns: ["Limit", "Figure", "Note"],
+      rows: [
+        {
+          label: "Maximum weight",
+          sub: "Ordinary inland parcel",
+          cells: ["35 kg", "Subject to parcel class and train capacity"],
+        },
+        {
+          label: "Book packets as parcels",
+          sub: "Printed matter above packet weight",
+          cells: ["5 kg", "Sent at the second class rate"],
+        },
+        {
+          label: "Any one dimension",
+          sub: "Length, breadth or depth",
+          cells: ["1 m", "Oversized parcels are refused"],
+        },
+        {
+          label: "Length and girth",
+          sub: "Taken together",
+          cells: ["1.5 m", "The sum of the two"],
+        },
+        {
+          label: "First class weight slab",
+          sub: "Postage steps by",
+          cells: ["500 g", "Second class works on 1 kg slabs"],
+        },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch09-two-classes",
+      title: "First class vs second class parcels",
+      caption:
+        "The two classes of inland parcels compared on contents, carriage, priority and the slab on which postage is counted.",
+      tone: "teal",
+      columns: [
+        {
+          label: "First class",
+          sub: "Priority stream",
+          rows: [
+            "Ordinary goods parcels",
+            "Passenger train guard or mail van",
+            "Priority handling at every stage",
+            "500 g weight slabs",
+          ],
+        },
+        {
+          label: "Second class",
+          sub: "Economy stream",
+          rows: [
+            "Book packets and printed papers above packet weight",
+            "Goods train or surface mail",
+            "Cheaper rate, slower carriage",
+            "1 kg weight slabs",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "flow",
+      id: "ch09-parcel-journey",
+      title: "Parcel counter to doorstep",
+      caption:
+        "The route of an inland parcel from the packing stage, through the parcel bag, to the addressee or back to the sender.",
+      tone: "lime",
+      steps: [
+        { label: "Packed stout for transit", sub: "Wood, hardboard or strong canvas" },
+        { label: "Weighed at the parcel counter", sub: "Contents, size and packing checked" },
+        { label: "Postage fixed", sub: "Weight slab multiplied by distance slab" },
+        { label: "Entered in the Parcel Register", sub: "CP-3 receipt issued" },
+        { label: "Travels in a parcel bag", sub: "Separate from the letter mail" },
+        { label: "Delivered", sub: "At the counter or by the parcel postman" },
+        { label: "Unclaimed?", sub: "Intimation at 7 days, return at 15" },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Maximum parcel weight",
+      value: "35 kg",
+      numeric: 35,
+      sub: "Ordinary inland parcels",
+      source: "PO Guide Part I, Section II, Clause 142",
+    },
+    {
+      label: "Any one dimension",
+      value: "1 m",
+      sub: "Length, breadth or depth",
+      source: "PO Guide Part I, Section II, Clauses 142-146",
+    },
+    {
+      label: "Length and girth",
+      value: "1.5 m",
+      sub: "The two taken together",
+      source: "PO Guide Part I, Section II, Clauses 142-146",
+    },
+    {
+      label: "Retention then return",
+      value: "7 / 15 days",
+      sub: "Second intimation at 7, return at 15",
+      source: "PO Guide Part I, Section II, Clause 160",
+    },
+  ],
+};
+
+// ============================================================================
+// CHAPTER 10 — Money Order Service
+// (PO Guide Part I, Section V, Clauses 216-242)
+// ============================================================================
+
+const ch10: ChapterVisualPack = {
+  chapterId: "ch-10-money-order-service",
+  diagrams: [
+    {
+      kind: "flow",
+      id: "ch10-emo-journey",
+      title: "eMO — cash to doorstep",
+      caption:
+        "How one electronic money order moves from Form MO-1 at the booking counter to cash in the payee's hands.",
+      tone: "amber",
+      steps: [
+        { label: "Form MO-1 completed", sub: "With a 20-word free message" },
+        { label: "Cash plus commission paid", sub: "At the booking counter" },
+        { label: "MO-2 receipt issued", sub: "Bearing a unique MO number" },
+        { label: "Transmitted electronically", sub: "Over CBS to the destination" },
+        { label: "Coupon printed", sub: "Routed to the delivery beat" },
+        { label: "Cash delivered at the door", sub: "Signature, or thumb with a witness" },
+        { label: "Acknowledgement back to sender", sub: "Proof of payment" },
+      ],
+    },
+    {
+      kind: "timeline",
+      id: "ch10-mo-milestones",
+      title: "Money order milestones",
+      caption:
+        "The service that began in 1880 has moved from the telegraph to CBS electronics and biometric doorstep banking.",
+      tone: "rose",
+      events: [
+        { when: "1880", label: "Service begins", sub: "Cash reaches the doorstep by post" },
+        { when: "Until 2013", label: "The telegraphic era", sub: "TMO paid the same day over the telegraph" },
+        { when: "2013", label: "Telegraph closes", sub: "TMO withdrawn; eMO over CBS takes over" },
+        { when: "2018", label: "IPPB launched", sub: "Postmen deliver cash with biometric devices" },
+        { when: "Today", label: "One family of services", sub: "eMO, IPO and IPPB doorstep remittance" },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch10-emo-vs-ipo",
+      title: "eMO vs Indian Postal Order",
+      caption:
+        "The doorstep electronic money order and the fixed-denomination postal order compared on amount, form and payment.",
+      tone: "violet",
+      columns: [
+        {
+          label: "Electronic MO",
+          sub: "Person to person, at the door",
+          rows: [
+            "Up to Rs 5,000 an order",
+            "Booked on Form MO-1 with a 20-word message",
+            "Cash delivered at the door; signature or thumb with witness",
+            "Unpaid after 6 months: void, refund to the sender",
+          ],
+        },
+        {
+          label: "Indian Postal Order",
+          sub: "Fixed denominations",
+          rows: [
+            "Rs 1 to Rs 100, pre-printed",
+            "Payee's name written in by the purchaser",
+            "Encashed at any post office against signature",
+            "Valid six months from the last day of the issue month",
+          ],
+        },
+      ],
+    },
+  ],
+  officialData: [
+    {
+      label: "Single order maximum",
+      value: "Rs 5,000",
+      numeric: 5000,
+      sub: "The most one money order can carry",
+      source: "PO Guide Part I, Section V — money order limits",
+    },
+    {
+      label: "Free message",
+      value: "20 words",
+      numeric: 20,
+      sub: "Printed on the coupon for the payee",
+      source: "PO Guide Part I, Section V, Clause 218",
+    },
+    {
+      label: "Unpaid becomes void",
+      value: "6 months",
+      numeric: 6,
+      sub: "Refund to the sender on application",
+      source: "PO Guide Part I, Section V, Clause 230",
+    },
+    {
+      label: "Service began",
+      value: "1880",
+      numeric: 1880,
+      sub: "Cash remittance through the post",
+      source: "Department of Posts — service history",
+    },
+    {
+      label: "IPO validity",
+      value: "6 months",
+      numeric: 6,
+      sub: "From the last day of the issue month",
+      source: "PO Guide Part I, Section V (postal orders)",
+    },
+  ],
+};
+
+// ============================================================================
+// REGISTRY EXPORT — chapters ch-01 to ch-10, in book order
+// ============================================================================
+
+export const visualPacksPoGuide: ChapterVisualPack[] = [
+  ch01,
+  ch02,
+  ch03,
+  ch04,
+  ch05,
+  ch06,
+  ch07,
+  ch08,
+  ch09,
+  ch10,
+];

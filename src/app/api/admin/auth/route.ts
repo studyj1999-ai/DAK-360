@@ -8,6 +8,7 @@ import {
   getAdminContact,
 } from "@/lib/auth";
 import { deliverOTP } from "@/lib/otp-delivery";
+import { logAuthEvent } from "@/server/authlog/ledger";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -22,7 +23,9 @@ export const maxDuration = 30;
  *   → Verifies password server-side (SHA-256)
  *   → Generates 6-digit OTP + signed challenge (stateless — safe across
  *     serverless instances; the OTP code itself is never returned)
- *   → Sends OTP via REAL Email (Nodemailer/Gmail SMTP) + REAL SMS (MSG91)
+ *   → Sends OTP via REAL Email (Nodemailer/Gmail SMTP) + REAL SMS (MSG91);
+ *     when no gateway credentials exist, falls back to the server console
+ *     (dev mode) so the owner can still complete 2FA
  *   → Returns masked contact info + otpChallenge (NOT the OTP)
  *
  * Step 2: OTP verification
@@ -55,6 +58,7 @@ export async function POST(req: NextRequest) {
       }
 
       if (!verifyPassword(password, storedHash)) {
+        await logAuthEvent("password_fail", "Wrong admin password entered at the gate").catch(() => {});
         await new Promise((resolve) => setTimeout(resolve, 500));
         return NextResponse.json(
           { status: "error", error: "Invalid credentials." },
@@ -66,9 +70,13 @@ export async function POST(req: NextRequest) {
       const { code, challenge } = generateOTP();
       const contact = getAdminContact();
 
-      // Send the OTP code via REAL Email + SMS
+      // Send the OTP code via REAL Email + SMS (or dev-console fallback)
       const delivery = await deliverOTP(code);
-      if (!delivery.email && !delivery.sms) {
+      await logAuthEvent(
+        "password_ok",
+        `Password accepted — OTP issued (${delivery.email ? "email" : ""}${delivery.email && delivery.sms ? " + " : ""}${delivery.sms ? "sms" : ""}${delivery.devFallback ? "server console (dev)" : ""})`
+      ).catch(() => {});
+      if (!delivery.email && !delivery.sms && !delivery.devFallback) {
         // No challenge is issued — there is nothing to clear.
         return NextResponse.json(
           { status: "error", error: "OTP delivery is not configured. Contact the administrator." },
@@ -93,7 +101,9 @@ export async function POST(req: NextRequest) {
         },
       };
 
-      if (delivery.email && delivery.sms) {
+      if (delivery.devFallback) {
+        response.message = "No email/SMS gateway configured — the one-time code was printed to the server console (dev mode).";
+      } else if (delivery.email && delivery.sms) {
         response.message = "OTP sent to your registered mobile and email.";
       } else if (delivery.email) {
         response.message = "OTP sent to your email. (SMS gateway not configured — check server logs.)";
@@ -124,6 +134,7 @@ export async function POST(req: NextRequest) {
       const result = verifyOTP(otp, challenge);
 
       if (!result.valid) {
+        await logAuthEvent("otp_fail", result.reason || "OTP verification failed").catch(() => {});
         await new Promise((resolve) => setTimeout(resolve, 300));
         return NextResponse.json(
           {
@@ -136,6 +147,7 @@ export async function POST(req: NextRequest) {
       }
 
       const token = generateToken();
+      await logAuthEvent("otp_ok", "OTP verified — admin session issued (1 hour)").catch(() => {});
 
       return NextResponse.json({
         status: "success",

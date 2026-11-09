@@ -13,6 +13,7 @@ import {
   Sparkles,
   RefreshCw,
   Bot,
+  BookUser,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -22,6 +23,14 @@ import {
   Eye,
   EyeOff,
   Copy,
+  HardDrive,
+  KeyRound,
+  ClipboardPaste,
+  FileText,
+  Globe,
+  Server,
+  Smartphone,
+  UserX,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -31,6 +40,8 @@ import { Label } from "@/components/ui/label";
 import BackBar from "./BackBar";
 
 type DevTab =
+  | "doorbook"
+  | "data-manager"
   | "knowledge"
   | "vector"
   | "search"
@@ -414,9 +425,11 @@ export default function DeveloperConsole({ onClose }: Props) {
 // ============================================================================
 
 function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLogout: () => void; onClose?: () => void }) {
-  const [tab, setTab] = useState<DevTab>("knowledge");
+  const [tab, setTab] = useState<DevTab>("doorbook");
 
   const TABS: Array<{ id: DevTab; label: string; icon: any }> = [
+    { id: "doorbook", label: "Door Book", icon: BookUser },
+    { id: "data-manager", label: "Data Manager", icon: HardDrive },
     { id: "knowledge", label: "Knowledge Upload", icon: Upload },
     { id: "vector", label: "Vector DB Status", icon: Database },
     { id: "search", label: "Search Tester", icon: Search },
@@ -432,9 +445,9 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
 
   return (
     <div className="space-y-3">
-      {/* Sticky back row — pinned so the way back to Settings stays one tap
-          away anywhere in the console (the header below scrolls away). */}
-      {onClose && <BackBar onBack={onClose} label="Settings" />}
+      {/* Sticky back row — the console opens from the sidebar now, so the
+          way back is the Dashboard (one named row, the app's pattern). */}
+      {onClose && <BackBar onBack={onClose} label="Dashboard" />}
 
       {/* Header */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -445,7 +458,7 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           <div>
             <h1 className="text-lg font-bold tracking-tight">Developer Console</h1>
             <p className="text-[10px] text-muted-foreground">
-              Admin-only · Knowledge ingestion · System health · Feature builder
+              Admin-only · Door Book · Knowledge ingestion · System health
             </p>
           </div>
         </div>
@@ -492,7 +505,9 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.15 }}
         >
-          {tab === "knowledge" && <KnowledgeUploadPanel />}
+          {tab === "doorbook" && <DoorBookPanel />}
+          {tab === "data-manager" && <DataManagerPanel onNavigate={setTab} />}
+          {tab === "knowledge" && <KnowledgeUploadPanel onNavigate={setTab} />}
           {tab === "vector" && <VectorDBPanel />}
           {tab === "search" && <KnowledgeSearchPanel />}
           {tab === "providers" && <ProviderHealthPanel />}
@@ -511,16 +526,595 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
 }
 
 // ============================================================================
+// PANEL: Door Book — the visitor register (owner request 6 Nov)
+// ============================================================================
+
+interface DoorEntry {
+  name: string;
+  firstSeen: number;
+}
+
+function DoorBookPanel() {
+  const adminToken = useContext(AdminTokenContext);
+  const [entries, setEntries] = useState<DoorEntry[] | null>(null);
+  const [counter, setCounter] = useState<number | null>(null);
+  const [anonymised, setAnonymised] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/visit/admin", { headers: adminHeaders(adminToken) });
+      const data = await res.json();
+      if (data.status === "success") {
+        setEntries(data.entries as DoorEntry[]);
+        setCounter(typeof data.counter === "number" ? data.counter : null);
+        setAnonymised(data.anonymised || 0);
+      } else {
+        setError(data.error || "The register could not be read.");
+      }
+    } catch {
+      setError("The register could not be read right now.");
+    }
+    setLoading(false);
+  }, [adminToken]);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const res = await fetch("/api/visit/admin", { headers: adminHeaders(adminToken) });
+        const data = await res.json();
+        if (mounted) {
+          if (data.status === "success") {
+            setEntries(data.entries as DoorEntry[]);
+            setCounter(typeof data.counter === "number" ? data.counter : null);
+            setAnonymised(data.anonymised || 0);
+          } else setError(data.error || "The register could not be read.");
+          setLoading(false);
+        }
+      } catch {
+        if (mounted) {
+          setError("The register could not be read right now.");
+          setLoading(false);
+        }
+      }
+    })();
+    return () => { mounted = false; };
+  }, [adminToken]);
+
+  const fmt = (t: number) =>
+    new Date(t).toLocaleString("en-IN", {
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+
+  const latest = entries && entries.length ? entries[0].firstSeen : null;
+
+  return (
+    <Card className="p-4">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0A1F44] text-[#F5C542] shrink-0">
+            <BookUser className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <h3 className="font-bold text-sm">The Door Book — Visitor Register</h3>
+            <p className="text-[10px] text-muted-foreground">
+              Every name signed at the door, newest first — admin's eyes only
+            </p>
+          </div>
+        </div>
+        <Button size="sm" variant="ghost" onClick={load} className="shrink-0">
+          <RefreshCw className={`h-3 w-3 mr-1 ${loading ? "animate-spin" : ""}`} /> Refresh
+        </Button>
+      </div>
+
+      {loading && (
+        <div className="p-6 text-center text-xs text-muted-foreground">Opening the register…</div>
+      )}
+
+      {!loading && error && (
+        <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" /> {error}
+        </div>
+      )}
+
+      {!loading && !error && entries && entries.length === 0 && (
+        <div className="rounded-lg border border-dashed p-6 text-center">
+          <BookUser className="mx-auto h-6 w-6 text-muted-foreground/50" />
+          <p className="mt-2 text-xs font-semibold">No names yet</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">
+            The register opens with the first visitor — share the app and watch it fill.
+          </p>
+        </div>
+      )}
+
+      {!loading && !error && entries && entries.length > 0 && (
+        <>
+          <div className="grid grid-cols-3 gap-2 mb-4">
+            <div className="p-2 rounded-md bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/20 border border-amber-200/60 dark:border-amber-900/50 text-center">
+              <div className="text-lg font-black tabular-nums text-[#B8860B] dark:text-[#F5C542]">
+                {counter === null ? "—" : counter < 0 ? "···" : counter}
+              </div>
+              <div className="text-[9px] uppercase text-muted-foreground">Visitors — permanent</div>
+            </div>
+            <div className="p-2 rounded-md bg-muted/30 text-center">
+              <div className="text-lg font-bold">{entries.length}</div>
+              <div className="text-[9px] uppercase text-muted-foreground">Names stored</div>
+            </div>
+            <div className="p-2 rounded-md bg-muted/30 text-center">
+              <div className="text-[13px] font-bold leading-[1.9]">{fmt(latest!)}</div>
+              <div className="text-[9px] uppercase text-muted-foreground">Latest signature</div>
+            </div>
+          </div>
+          {anonymised > 0 && (
+            <p className="mb-3 text-[10px] text-muted-foreground">
+              + {anonymised} anonymised signature{anonymised !== 1 ? "s" : ""} (names cleared earlier — still counted, still deduped).
+            </p>
+          )}
+
+          <div className="max-h-96 overflow-y-auto dak-scroll rounded-lg border divide-y">
+            {entries.map((e, i) => (
+              <div key={`${e.name}-${e.firstSeen}-${i}`} className="flex items-center gap-3 px-3 py-2.5">
+                <span
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[11px] font-black text-white"
+                  style={{
+                    background:
+                      i < 3
+                        ? "linear-gradient(135deg, #C8102E, #8E1230)"
+                        : "linear-gradient(135deg, #16337A, #0A1F44)",
+                    border: i < 3 ? "1px solid rgba(245,197,66,0.5)" : "none",
+                  }}
+                  aria-hidden
+                >
+                  {e.name.charAt(0).toUpperCase()}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-bold">{e.name}</p>
+                  <p className="text-[10px] text-muted-foreground">{fmt(e.firstSeen)}</p>
+                </div>
+                {i === 0 && (
+                  <Badge variant="outline" className="shrink-0 py-0 text-[8px] font-black uppercase tracking-wider border-[#F5C542]/60 text-[#B8860B] dark:text-[#F5C542]">
+                    Latest
+                  </Badge>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </Card>
+  );
+}
+
+// ============================================================================
+// PANEL: Data Manager — every store DAK 360 keeps, real numbers, working
+// controls. Owner request: delete the DATA, keep the COUNTS (the visitor
+// total lives on a separate counter and only ever goes up).
+// ============================================================================
+
+function DataManagerPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => void }) {
+  const adminToken = useContext(AdminTokenContext);
+  const [door, setDoor] = useState<{ counter: number; named: number; anonymised: number } | null>(null);
+  const [doorError, setDoorError] = useState<string | null>(null);
+  const [log, setLog] = useState<{ events: Array<{ t: number; type: string; detail: string }>; capacity: number } | null>(null);
+  const [logError, setLogError] = useState<string | null>(null);
+  const [kstat, setKstat] = useState<any>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const loadAll = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/visit/admin", { headers: adminHeaders(adminToken) });
+      const data = await res.json();
+      if (data.status === "success") {
+        setDoor({ counter: data.counter, named: (data.entries || []).length, anonymised: data.anonymised || 0 });
+        setDoorError(null);
+      } else setDoorError(data.error || "The register could not be read.");
+    } catch { setDoorError("The register could not be read right now."); }
+    try {
+      const res = await fetch("/api/admin/authlog", { headers: adminHeaders(adminToken) });
+      const data = await res.json();
+      if (data.status === "success") {
+        setLog({ events: data.events || [], capacity: data.capacity });
+        setLogError(null);
+      } else setLogError(data.error || "The login log could not be read.");
+    } catch { setLogError("The login log could not be read right now."); }
+    try {
+      const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
+      const data = await res.json();
+      if (data.status === "success") setKstat(data.data);
+    } catch { /* surfaced by the knowledge card */ }
+    setLoading(false);
+  }, [adminToken]);
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const [dRes, lRes, kRes] = await Promise.all([
+          fetch("/api/visit/admin", { headers: adminHeaders(adminToken) }),
+          fetch("/api/admin/authlog", { headers: adminHeaders(adminToken) }),
+          fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) }),
+        ]);
+        const d = await dRes.json().catch(() => null);
+        if (mounted && d?.status === "success") setDoor({ counter: d.counter, named: (d.entries || []).length, anonymised: d.anonymised || 0 });
+        else if (mounted) setDoorError(d?.error || "The register could not be read.");
+        const l = await lRes.json().catch(() => null);
+        if (mounted && l?.status === "success") setLog({ events: l.events || [], capacity: l.capacity });
+        else if (mounted) setLogError(l?.error || "The login log could not be read.");
+        const k = await kRes.json().catch(() => null);
+        if (mounted && k?.status === "success") setKstat(k.data);
+      } catch {
+        if (mounted) { setDoorError("Data could not be read right now."); setLogError("Data could not be read right now."); }
+      }
+      if (mounted) setLoading(false);
+    })();
+    return () => { mounted = false; };
+  }, [adminToken]);
+
+  const post = async (url: string, body: any): Promise<any> => {
+    const res = await fetch(url, { method: "POST", headers: adminHeaders(adminToken, true), body: JSON.stringify(body) });
+    return res.json().catch(() => null);
+  };
+
+  /* ── Door Book: delete data, keep the count ── */
+  const clearNames = async () => {
+    if (!window.confirm(
+      "Delete every stored visitor NAME?\n\n" +
+      "• The permanent visitor count is NOT touched — it keeps growing.\n" +
+      "• Dedupe hashes stay, so visitors already counted cannot be counted twice.\n" +
+      "• The Door Book will no longer show names (only the running total)."
+    )) return;
+    setBusy("clear-names"); setFlash(null);
+    const data = await post("/api/visit/admin", { action: "clear-names" });
+    setBusy(null);
+    if (data?.status === "success") {
+      setFlash({ ok: true, text: data.message });
+      loadAll();
+    } else setFlash({ ok: false, text: data?.error || "The register could not be cleared." });
+  };
+
+  const wipeAll = async () => {
+    if (!window.confirm(
+      "WIPE the whole visitor register?\n\n" +
+      "• Names AND dedupe hashes are deleted.\n" +
+      "• The permanent visitor count still stands and keeps growing.\n" +
+      "• Visitors who signed before could sign again (their dedupe memory is gone)."
+    )) return;
+    setBusy("wipe-all"); setFlash(null);
+    const data = await post("/api/visit/admin", { action: "wipe-all" });
+    setBusy(null);
+    if (data?.status === "success") {
+      setFlash({ ok: true, text: data.message });
+      loadAll();
+    } else setFlash({ ok: false, text: data?.error || "The register could not be wiped." });
+  };
+
+  /* ── Login log: clear when it grows ── */
+  const clearLoginLog = async () => {
+    if (!window.confirm("Clear the admin login log? Every recorded login step is deleted. New logins keep recording from now on.")) return;
+    setBusy("clear-log"); setFlash(null);
+    const data = await post("/api/admin/authlog", { action: "clear" });
+    setBusy(null);
+    if (data?.status === "success") {
+      setFlash({ ok: true, text: data.message });
+      loadAll();
+    } else setFlash({ ok: false, text: data?.error || "The log could not be cleared." });
+  };
+
+  /* ── Knowledge: rebuild / wipe ── */
+  const reindex = async () => {
+    setBusy("reindex"); setFlash(null);
+    const data = await post("/api/knowledge/ingest", { action: "reindex" });
+    setBusy(null);
+    if (data?.status === "success") {
+      setFlash({ ok: true, text: data.data?.message || "Index rebuilt." });
+      loadAll();
+    } else setFlash({ ok: false, text: data?.error || "Reindex failed." });
+  };
+
+  const clearKnowledge = async () => {
+    if (!window.confirm(
+      "Delete EVERY uploaded manual?\n\n" +
+      "• Removed from the server disk AND the permanent mirror.\n" +
+      "• The built-in Exam Knowledge Bank (PYQs + notes) is untouched — DAK AI keeps working."
+    )) return;
+    setBusy("clear-knowledge"); setFlash(null);
+    const data = await post("/api/knowledge/ingest", { action: "clear-all" });
+    setBusy(null);
+    if (data?.status === "success") {
+      setFlash({ ok: true, text: data.data?.message || "Knowledge store cleared." });
+      loadAll();
+    } else setFlash({ ok: false, text: data?.error || "Clear failed." });
+  };
+
+  const fmt = (t: number) =>
+    new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+
+  const eventStyle = (type: string) => {
+    switch (type) {
+      case "password_ok": return { label: "Password accepted", cls: "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400" };
+      case "password_fail": return { label: "Wrong password", cls: "border-red-400 dark:border-red-700 text-red-600 dark:text-red-400" };
+      case "otp_ok": return { label: "Login success", cls: "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400" };
+      case "otp_fail": return { label: "OTP failed", cls: "border-amber-400 dark:border-amber-700 text-amber-600 dark:text-amber-400" };
+      default: return { label: type, cls: "border-slate-400 dark:border-slate-600 text-slate-500 dark:text-slate-400" };
+    }
+  };
+
+  const kb = kstat?.health?.diskBytes ? kstat.health.diskBytes / 1024 : 0;
+  const kDocs = Math.max(kstat?.totalDocuments || 0, kstat?.health?.diskDocs || 0);
+  const kMirror = kstat?.mirror?.fileCount || 0;
+  const kEmpty = kDocs === 0 && kMirror === 0;
+
+  return (
+    <div className="space-y-3">
+      {/* Where everything lives — the map that answers "why is storage empty" */}
+      <Card className="p-4">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0A1F44] text-[#F5C542] shrink-0">
+              <HardDrive className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <h3 className="font-bold text-sm">Data Manager</h3>
+              <p className="text-[10px] text-muted-foreground">
+                Every byte DAK 360 keeps — delete the data you want; the visitor count never resets
+              </p>
+            </div>
+          </div>
+          <Button size="sm" variant="ghost" onClick={loadAll} className="shrink-0">
+            <RefreshCw className={`h-3 w-3 mr-1 ${loading ? "animate-spin" : ""}`} /> Refresh
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {[
+            { icon: Smartphone, title: "Visitors' devices", body: "Study progress & preferences — stays on each user's own phone, never sent anywhere" },
+            { icon: Server, title: "Server disk", body: "Manuals + index for this instance. Serverless hosts reset it on every deploy" },
+            { icon: Globe, title: "GitHub private store", body: "Permanent mirror: manuals, the door register, the login log" },
+            { icon: HardDrive, title: "Visitor counter", body: "The running total — only ever goes up as visitors sign, never resets" },
+          ].map((s) => (
+            <div key={s.title} className="p-2.5 rounded-lg border border-border bg-muted/20">
+              <s.icon className="h-3.5 w-3.5 text-primary mb-1.5" aria-hidden />
+              <p className="text-[11px] font-bold leading-tight">{s.title}</p>
+              <p className="mt-1 text-[9px] leading-[1.5] text-muted-foreground">{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {flash && (
+        <div className={`p-3 rounded-lg border text-xs flex items-start gap-2 ${flash.ok ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900 text-green-700 dark:text-green-300" : "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300"}`}>
+          {flash.ok ? <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" /> : <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />}
+          {flash.text}
+        </div>
+      )}
+
+      {/* ── Door Book ── */}
+      <Card className="p-4">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <BookUser className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="font-bold text-sm">Door Book — visitor data</h3>
+          </div>
+          {onNavigate && (
+            <Button size="sm" variant="ghost" className="shrink-0 h-7 text-[10px]" onClick={() => onNavigate("doorbook")}>
+              Open register →
+            </Button>
+          )}
+        </div>
+
+        {doorError ? (
+          <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" /> {doorError}
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-3 gap-2 mb-3">
+              <div className="p-2 rounded-md bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/20 border border-amber-200/60 dark:border-amber-900/50 text-center">
+                <div className="text-2xl font-black tabular-nums text-[#B8860B] dark:text-[#F5C542]">
+                  {door === null ? "—" : door.counter < 0 ? "···" : door.counter}
+                </div>
+                <div className="text-[9px] uppercase text-muted-foreground">Total visitors — permanent</div>
+              </div>
+              <div className="p-2 rounded-md bg-muted/30 text-center">
+                <div className="text-2xl font-black tabular-nums">{door === null ? "—" : door.named}</div>
+                <div className="text-[9px] uppercase text-muted-foreground">Names stored</div>
+              </div>
+              <div className="p-2 rounded-md bg-muted/30 text-center">
+                <div className="text-2xl font-black tabular-nums">{door === null ? "—" : door.anonymised}</div>
+                <div className="text-[9px] uppercase text-muted-foreground">Dedupe hashes kept</div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-3 p-2.5 rounded-lg border border-border">
+                <UserX className="h-4 w-4 text-primary shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold">Delete names — keep the count</p>
+                  <p className="text-[10px] leading-[1.5] text-muted-foreground">
+                    Privacy wipe: every stored visitor name is deleted. The permanent count keeps growing, and dedupe hashes stay so nobody is counted twice.
+                  </p>
+                </div>
+                <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={clearNames} disabled={busy !== null || (door?.named ?? 0) === 0}>
+                  {busy === "clear-names" ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : <UserX className="h-3 w-3 mr-1" />} Clear names
+                </Button>
+              </div>
+              <div className="flex items-center gap-3 p-2.5 rounded-lg border border-red-200 bg-red-50/40 dark:border-red-900 dark:bg-red-950/20">
+                <Trash2 className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold">Wipe register completely</p>
+                  <p className="text-[10px] leading-[1.5] text-muted-foreground">
+                    Names and dedupe hashes all go. The permanent visitor count still stands — only re-signing by old visitors becomes possible.
+                  </p>
+                </div>
+                <Button
+                  size="sm" variant="outline"
+                  className="shrink-0 h-8 border-red-300 text-red-700 hover:bg-red-100 dark:hover:bg-red-950/30 dark:border-red-800 dark:text-red-300"
+                  onClick={wipeAll}
+                  disabled={busy !== null || ((door?.named ?? 0) === 0 && (door?.anonymised ?? 0) === 0)}
+                >
+                  {busy === "wipe-all" ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : <Trash2 className="h-3 w-3 mr-1" />} Wipe all
+                </Button>
+              </div>
+            </div>
+          </>
+        )}
+      </Card>
+
+      {/* ── Admin login activity ── */}
+      <Card className="p-4">
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <div className="flex items-center gap-2 min-w-0">
+            <KeyRound className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="font-bold text-sm">Admin login activity</h3>
+          </div>
+          <Badge variant="outline" className="shrink-0 text-[9px] py-0">
+            keeps last {log?.capacity ?? 150}
+          </Badge>
+        </div>
+        <p className="text-[10px] leading-[1.5] text-muted-foreground mb-3">
+          Every admin login step (password checks, OTP issues, successes, failures) — capped, so it can never grow unbounded. Clear it whenever you want.
+        </p>
+
+        {logError ? (
+          <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" /> {logError}
+          </div>
+        ) : !log || log.events.length === 0 ? (
+          <div className="rounded-lg border border-dashed p-4 text-center">
+            <KeyRound className="mx-auto h-5 w-5 text-muted-foreground/50" />
+            <p className="mt-1.5 text-xs font-semibold">No login activity recorded yet</p>
+            <p className="mt-1 text-[10px] text-muted-foreground">The next admin login (this one included) will appear here.</p>
+          </div>
+        ) : (
+          <>
+            <div className="max-h-56 overflow-y-auto dak-scroll rounded-lg border divide-y mb-2">
+              {log.events.map((e, i) => {
+                const st = eventStyle(e.type);
+                return (
+                  <div key={`${e.t}-${i}`} className="flex items-center gap-2.5 px-3 py-2">
+                    <Badge variant="outline" className={`shrink-0 text-[8px] py-0 font-black uppercase tracking-wide ${st.cls}`}>{st.label}</Badge>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[11px] font-semibold">{e.detail}</p>
+                      <p className="text-[9px] text-muted-foreground">{fmt(e.t)}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <Button size="sm" variant="outline" className="h-8 w-full" onClick={clearLoginLog} disabled={busy !== null}>
+              {busy === "clear-log" ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" /> Clearing…</> : <><Trash2 className="h-3 w-3 mr-1" /> Clear login log</>}
+            </Button>
+          </>
+        )}
+      </Card>
+
+      {/* ── Knowledge storage ── */}
+      <Card className="p-4">
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <div className="flex items-center gap-2 min-w-0">
+            <Database className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="font-bold text-sm">Knowledge storage — manuals &amp; guides</h3>
+          </div>
+          {onNavigate && (
+            <Button size="sm" variant="ghost" className="shrink-0 h-7 text-[10px]" onClick={() => onNavigate("knowledge")}>
+              Upload a manual →
+            </Button>
+          )}
+        </div>
+
+        {kstat ? (
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-3">
+              <div className="p-2 rounded-md bg-muted/30 text-center">
+                <div className="text-lg font-bold tabular-nums">{kDocs}</div>
+                <div className="text-[9px] uppercase text-muted-foreground">Manuals on server</div>
+              </div>
+              <div className="p-2 rounded-md bg-muted/30 text-center">
+                <div className="text-lg font-bold tabular-nums">{kstat.totalChunks || 0}</div>
+                <div className="text-[9px] uppercase text-muted-foreground">Search chunks</div>
+              </div>
+              <div className="p-2 rounded-md bg-muted/30 text-center">
+                <div className="text-lg font-bold tabular-nums">{kb < 1024 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`}</div>
+                <div className="text-[9px] uppercase text-muted-foreground">Disk used</div>
+              </div>
+              <div className="p-2 rounded-md bg-muted/30 text-center">
+                <div className="text-lg font-bold tabular-nums">{kMirror}</div>
+                <div className="text-[9px] uppercase text-muted-foreground">Mirror copies (permanent)</div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 mb-3">
+              <SecurityRow
+                label="Server disk writable (uploads land instantly)"
+                ok={!!kstat.health?.writable}
+                okText="writable"
+                badText="read-only — mirror only"
+              />
+              <SecurityRow
+                label="Permanent GitHub mirror reachable"
+                ok={!!kstat.mirror?.available}
+                okText={kstat.mirror?.available ? `${kMirror} file(s) mirrored` : "offline"}
+                badText="unreachable"
+              />
+            </div>
+
+            {kEmpty && (
+              <div className="mb-3 p-3 rounded-lg border border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20 text-[10px] leading-[1.6] text-amber-800 dark:text-amber-300">
+                <strong>Why storage looks empty:</strong> the knowledge layer starts empty — it fills only with manuals you upload
+                (Knowledge Upload tab). Every upload is also mirrored to the private GitHub store automatically, so it survives
+                server resets. Until then, DAK AI answers from the built-in Exam Knowledge Bank.
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-2">
+              <Button size="sm" variant="outline" className="h-8" onClick={reindex} disabled={busy !== null}>
+                {busy === "reindex" ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" /> Rebuilding…</> : <><RefreshCw className="h-3 w-3 mr-1" /> Rebuild index</>}
+              </Button>
+              <Button
+                size="sm" variant="outline"
+                className="h-8 border-red-300 text-red-700 hover:bg-red-100 dark:hover:bg-red-950/30 dark:border-red-800 dark:text-red-300"
+                onClick={clearKnowledge}
+                disabled={busy !== null || (kDocs === 0 && kMirror === 0)}
+              >
+                {busy === "clear-knowledge" ? <><Loader2 className="h-3 w-3 mr-1 animate-spin" /> Clearing…</> : <><Trash2 className="h-3 w-3 mr-1" /> Delete ALL manuals</>}
+              </Button>
+            </div>
+          </>
+        ) : (
+          <p className="text-xs text-muted-foreground text-center py-4">{loading ? "Reading the knowledge store…" : "Knowledge status unavailable."}</p>
+        )}
+      </Card>
+    </div>
+  );
+}
+
+// ============================================================================
 // PANEL: Knowledge Upload (PDF Ingestion)
 // ============================================================================
 
-function KnowledgeUploadPanel() {
+function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => void }) {
   const adminToken = useContext(AdminTokenContext);
   const [category, setCategory] = useState("manuals");
+  const [mode, setMode] = useState<"file" | "paste">("file");
   const [extractedText, setExtractedText] = useState("");
   const [filename, setFilename] = useState("");
+  const [pasteName, setPasteName] = useState("");
   const [status, setStatus] = useState("");
+  const [extractMeta, setExtractMeta] = useState<string>("");
   const [loading, setLoading] = useState(false);
+  const [extracting, setExtracting] = useState(false);
+  const [ingested, setIngested] = useState<{ chunks: number; mirrored: boolean } | null>(null);
   const [docs, setDocs] = useState<any[]>([]);
 
   const categories = [
@@ -536,7 +1130,6 @@ function KnowledgeUploadPanel() {
     } catch {}
   }, [adminToken]);
 
-  // Load docs on mount (async IIFE to avoid setState-in-effect warning)
   useEffect(() => {
     let mounted = true;
     (async () => {
@@ -549,46 +1142,78 @@ function KnowledgeUploadPanel() {
     return () => { mounted = false; };
   }, [adminToken]);
 
+  /** Extract ALL text from a PDF in the browser (pdf.js with its worker —
+   *  the reliable path). Falls back with a clear message for scanned PDFs. */
+  const extractPdf = async (file: File) => {
+    setExtracting(true);
+    setStatus(`Extracting text from ${file.name}…`);
+    setExtractMeta("");
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdfjs = await import("pdfjs-dist/build/pdf.mjs");
+      // The worker must be pinned to the exact same version as the main
+      // bundle — without it pdf.js falls back to a fragile fake worker.
+      (pdfjs as any).GlobalWorkerOptions.workerSrc =
+        `https://cdn.jsdelivr.net/npm/pdfjs-dist@${(pdfjs as any).version}/build/pdf.worker.min.mjs`;
+      const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+      let text = "";
+      let emptyPages = 0;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const pageText = content.items.map((item: any) => item.str).join(" ").replace(/\s+/g, " ").trim();
+        if (pageText.length < 10) emptyPages += 1;
+        text += `\n=== PAGE ${i} ===\n${pageText}\n`;
+      }
+      setExtractedText(text);
+      const words = text.split(/\s+/).filter(Boolean).length;
+      setExtractMeta(`${pdf.numPages} pages · ${text.length.toLocaleString()} characters · ~${words.toLocaleString()} words`);
+      if (emptyPages === pdf.numPages) {
+        setStatus("This PDF has no selectable text — it looks like a scan. Use the Paste text tab instead (type or paste the content).");
+      } else if (emptyPages > 0) {
+        setStatus(`Extracted ${pdf.numPages - emptyPages}/${pdf.numPages} pages with text (${emptyPages} scanned page(s) came out empty). Review and edit below before ingesting.`);
+      } else {
+        setStatus(`All text extracted from ${pdf.numPages} pages. Review, edit if needed, then ingest.`);
+      }
+    } catch (err: unknown) {
+      setStatus(`PDF extraction failed: ${err instanceof Error ? err.message : "unknown error"}. Use the Paste text tab to add the content manually.`);
+    } finally {
+      setExtracting(false);
+    }
+  };
+
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setFilename(file.name);
-    setStatus(`Extracting text from ${file.name}...`);
+    setIngested(null);
 
-    // Use pdf.js to extract text client-side (PDFs only)
     if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
-      try {
-        const arrayBuffer = await file.arrayBuffer();
-        // Dynamic import of pdfjs-dist (worker runs in browser)
-        const pdfjs = await import("pdfjs-dist/build/pdf.mjs");
-        const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
-        let text = "";
-        for (let i = 1; i <= pdf.numPages; i++) {
-          const page = await pdf.getPage(i);
-          const content = await page.getTextContent();
-          const pageText = content.items.map((item: any) => item.str).join(" ");
-          text += `\n=== PAGE ${i} ===\n${pageText}\n`;
-        }
-        setExtractedText(text);
-        setStatus(`Extracted ${text.length.toLocaleString()} characters from ${pdf.numPages} pages`);
-      } catch (err: unknown) {
-        setStatus(`PDF extraction failed: ${err instanceof Error ? err.message : "unknown error"}. For scanned PDFs, manual text paste is required.`);
-      }
+      await extractPdf(file);
+    } else if (file.size > 20 * 1024 * 1024) {
+      setStatus("File is larger than 20 MB — split it or paste the important sections instead.");
     } else {
-      // Plain text file
-      const text = await file.text();
-      setExtractedText(text);
-      setStatus(`Loaded ${text.length.toLocaleString()} characters`);
+      // Plain text / markdown
+      try {
+        const text = await file.text();
+        setExtractedText(text);
+        setExtractMeta(`${text.length.toLocaleString()} characters`);
+        setStatus(`Loaded ${text.length.toLocaleString()} characters. Review, edit if needed, then ingest.`);
+      } catch {
+        setStatus("Could not read that file. Use the Paste text tab instead.");
+      }
     }
   };
 
   const upload = async () => {
-    if (!extractedText || !filename) {
-      setStatus("Please select a file first");
+    const effectiveName = mode === "paste" ? pasteName : filename;
+    if (!extractedText || !effectiveName) {
+      setStatus(mode === "paste" ? "Give the text a name first (e.g. PO Guide Part I)." : "Please select a file first.");
       return;
     }
     setLoading(true);
-    setStatus("Uploading to knowledge layer...");
+    setIngested(null);
+    setStatus("Ingesting — chunking, embedding, indexing and mirroring…");
     try {
       const res = await fetch("/api/knowledge/ingest", {
         method: "POST",
@@ -596,16 +1221,19 @@ function KnowledgeUploadPanel() {
         body: JSON.stringify({
           action: "upload",
           category,
-          filename,
+          filename: effectiveName.endsWith(".txt") || effectiveName.endsWith(".pdf") || effectiveName.endsWith(".md") ? effectiveName : `${effectiveName}.txt`,
           content: extractedText,
           source: "Developer Console upload",
         }),
       });
       const data = await res.json();
       if (data.status === "success") {
-        setStatus(`Successfully ingested ${data.data.chunkCount} chunks into ${category}/`);
+        setStatus(`✓ ${data.data.message}`);
+        setIngested({ chunks: data.data.chunkCount, mirrored: !!data.data.mirrored });
         setExtractedText("");
         setFilename("");
+        setPasteName("");
+        setExtractMeta("");
         loadDocs();
       } else {
         setStatus(`Error: ${data.error}`);
@@ -617,8 +1245,8 @@ function KnowledgeUploadPanel() {
     }
   };
 
-  const deleteDoc = async (docId: string, filename: string) => {
-    if (!window.confirm(`Remove "${filename}" from the knowledge index?`)) return;
+  const deleteDoc = async (docId: string, docFilename: string) => {
+    if (!window.confirm(`Remove "${docFilename}" from the knowledge store? It is deleted from the server disk AND the permanent mirror.`)) return;
     setLoading(true);
     try {
       const res = await fetch("/api/knowledge/ingest", {
@@ -627,7 +1255,7 @@ function KnowledgeUploadPanel() {
         body: JSON.stringify({ action: "delete", docId }),
       });
       const data = await res.json();
-      setStatus(data.status === "success" ? `Removed ${filename} from the index.` : `Error: ${data.error}`);
+      setStatus(data.status === "success" ? `Removed ${docFilename} — index, server disk and mirror.` : `Error: ${data.error}`);
       if (data.status === "success") loadDocs();
     } catch (err: unknown) {
       setStatus(`Error: ${err instanceof Error ? err.message : "delete failed"}`);
@@ -636,16 +1264,38 @@ function KnowledgeUploadPanel() {
     }
   };
 
+  const activeName = mode === "paste" ? pasteName : filename;
+
   return (
     <div className="space-y-3">
       <Card className="p-4">
-        <div className="flex items-center gap-2 mb-3">
-          <Upload className="h-4 w-4 text-primary" />
-          <h3 className="font-bold text-sm">Upload PDF to Knowledge Layer</h3>
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <div className="flex items-center gap-2 min-w-0">
+            <Upload className="h-4 w-4 text-primary shrink-0" />
+            <h3 className="font-bold text-sm">Add a manual or guide</h3>
+          </div>
+          {onNavigate && (
+            <Button size="sm" variant="ghost" className="shrink-0 h-7 text-[10px]" onClick={() => onNavigate("data-manager")}>
+              Data Manager →
+            </Button>
+          )}
         </div>
-        <p className="text-xs text-muted-foreground mb-3">
-          Upload postal PDFs (manuals, circulars, guides). System extracts text, chunks it, generates embeddings, and adds to the centralized knowledge layer. Knowledge is shared across all modes + DAK AI.
+        <p className="text-[10px] leading-[1.5] text-muted-foreground mb-3">
+          Upload a PDF / TXT / MD or paste any text — ALL the text is extracted, chunked and embedded into the knowledge
+          layer that DAK AI searches. Every upload is also mirrored to the private GitHub store, so it survives server
+          resets and redeploys.
         </p>
+
+        {/* mode switch */}
+        <div className="dak-tabs mb-3">
+          <button className={`dak-tab ${mode === "file" ? "dak-tab-active" : ""}`} onClick={() => { setMode("file"); setStatus(""); }}>
+            <FileText className="h-3.5 w-3.5" /> Upload file
+          </button>
+          <button className={`dak-tab ${mode === "paste" ? "dak-tab-active" : ""}`} onClick={() => { setMode("paste"); setStatus(""); }}>
+            <ClipboardPaste className="h-3.5 w-3.5" /> Paste text
+          </button>
+        </div>
+
         <div className="space-y-3">
           <div>
             <Label className="text-xs">Category</Label>
@@ -659,31 +1309,88 @@ function KnowledgeUploadPanel() {
               ))}
             </select>
           </div>
+
+          {mode === "file" ? (
+            <div>
+              <Label className="text-xs">PDF or text file</Label>
+              <input
+                type="file"
+                accept=".pdf,.txt,.md"
+                onChange={handleFile}
+                disabled={extracting}
+                className="w-full mt-1 text-xs file:mr-2 file:px-3 file:py-1.5 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+              />
+              {filename && <p className="text-[10px] text-muted-foreground mt-1">Selected: {filename}</p>}
+            </div>
+          ) : (
+            <div>
+              <Label className="text-xs">Name this text</Label>
+              <Input
+                placeholder="e.g. PO Guide Part I — Chapter 1"
+                value={pasteName}
+                onChange={(e) => setPasteName(e.target.value)}
+                className="mt-1"
+              />
+            </div>
+          )}
+
           <div>
-            <Label className="text-xs">PDF or Text File</Label>
-            <input
-              type="file"
-              accept=".pdf,.txt,.md"
-              onChange={handleFile}
-              className="w-full mt-1 text-xs file:mr-2 file:px-3 file:py-1.5 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
-            />
-            {filename && <p className="text-[10px] text-muted-foreground mt-1">Selected: {filename}</p>}
-          </div>
-          <div>
-            <Label className="text-xs">Extracted Text Preview ({extractedText.length.toLocaleString()} chars)</Label>
+            <div className="flex items-center justify-between gap-2">
+              <Label className="text-xs">
+                {mode === "file" ? "Extracted text (editable)" : "Paste the text here"}
+              </Label>
+              {extractMeta && <span className="text-[9px] text-muted-foreground">{extractMeta}</span>}
+            </div>
             <textarea
-              value={extractedText.slice(0, 2000) + (extractedText.length > 2000 ? "..." : "")}
-              readOnly
-              className="w-full mt-1 h-24 p-2 text-[10px] font-mono rounded-md border border-border bg-muted/30 resize-none"
-              placeholder="Extracted text will appear here..."
+              value={extractedText}
+              onChange={(e) => { setExtractedText(e.target.value); setIngested(null); }}
+              placeholder={
+                mode === "paste"
+                  ? "Paste any manual, guide, circular or notes here — everything pasted becomes searchable knowledge for DAK AI…"
+                  : "Extracted text will appear here — you can clean it up before ingesting…"
+              }
+              className="w-full mt-1 h-40 p-2 text-[11px] font-mono rounded-md border border-border bg-muted/30 resize-y"
+              disabled={extracting}
             />
+            <p className="mt-1 text-[9px] text-muted-foreground">
+              {extractedText.length.toLocaleString()} characters · {extractedText.split(/\s+/).filter(Boolean).length.toLocaleString()} words
+            </p>
           </div>
-          <Button className="w-full" onClick={upload} disabled={loading || !extractedText}>
-            {loading ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Ingesting...</> : <><Upload className="h-4 w-4 mr-1.5" /> Ingest to Knowledge Layer</>}
+
+          <Button className="w-full" onClick={upload} disabled={loading || extracting || !extractedText || !activeName}>
+            {loading ? (
+              <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Ingesting…</>
+            ) : extracting ? (
+              <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Extracting…</>
+            ) : (
+              <><Upload className="h-4 w-4 mr-1.5" /> Ingest into the knowledge layer</>
+            )}
           </Button>
+
           {status && (
-            <div className="p-2 rounded-md text-xs border bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
+            <div className={`p-2 rounded-md text-xs border ${
+              status.startsWith("✓")
+                ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900 text-green-700 dark:text-green-300"
+                : status.startsWith("Error")
+                ? "bg-red-50 dark:bg-red-950/20 border-red-200 dark:border-red-900 text-red-700 dark:text-red-300"
+                : "bg-blue-50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900"
+            }`}>
               {status}
+            </div>
+          )}
+
+          {ingested && (
+            <div className="flex flex-wrap gap-2">
+              {onNavigate && (
+                <Button size="sm" variant="outline" className="h-8" onClick={() => onNavigate("search")}>
+                  <Search className="h-3 w-3 mr-1" /> Test it in Search Tester
+                </Button>
+              )}
+              {onNavigate && (
+                <Button size="sm" variant="outline" className="h-8" onClick={() => onNavigate("vector")}>
+                  <Database className="h-3 w-3 mr-1" /> See storage status
+                </Button>
+              )}
             </div>
           )}
         </div>
@@ -701,7 +1408,9 @@ function KnowledgeUploadPanel() {
           </Button>
         </div>
         {docs.length === 0 ? (
-          <p className="text-xs text-muted-foreground text-center py-4">No documents ingested yet. Upload a PDF above.</p>
+          <p className="text-xs text-muted-foreground text-center py-4">
+            No documents ingested yet — upload a PDF or paste text above, or check the permanent mirror in Data Manager.
+          </p>
         ) : (
           <div className="space-y-1.5 max-h-64 overflow-y-auto dak-scroll">
             {docs.map((doc) => (
@@ -723,7 +1432,7 @@ function KnowledgeUploadPanel() {
                       className="h-6 w-6 p-0 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20"
                       onClick={() => deleteDoc(doc.id, doc.filename)}
                       disabled={loading}
-                      title="Remove from knowledge index"
+                      title="Remove from index, server disk and mirror"
                       aria-label={`Delete ${doc.filename}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -808,6 +1517,35 @@ function VectorDBPanel() {
           <div className="text-[9px] uppercase text-muted-foreground">Schema Version</div>
         </div>
       </div>
+      {/* health + permanent mirror */}
+      {stats.health && (
+        <div className="space-y-1.5 mb-3">
+          <SecurityRow
+            label={`Server disk — ${stats.health.writable ? "writable" : "read-only (serverless)"}`}
+            ok={!!stats.health.writable}
+            okText={`${((stats.health.diskBytes || 0) / 1024).toFixed(1)} KB used`}
+            badText="uploads go to the mirror only"
+          />
+          {stats.mirror && (
+            <SecurityRow
+              label="Permanent mirror (GitHub, private)"
+              ok={!!stats.mirror.available}
+              okText={stats.mirror.fileCount > 0 ? `${stats.mirror.fileCount} manual(s) kept forever` : "reachable — no manuals yet"}
+              badText="unreachable right now"
+            />
+          )}
+        </div>
+      )}
+      {stats.mirror && stats.mirror.files && stats.mirror.files.length > 0 && (
+        <div className="mb-3 p-2.5 rounded-lg border border-border bg-muted/20">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground mb-1.5">Mirrored manuals (survive redeploys)</p>
+          <div className="space-y-1 max-h-32 overflow-y-auto dak-scroll">
+            {stats.mirror.files.map((f: string) => (
+              <p key={f} className="text-[10px] font-mono text-muted-foreground truncate">{f}</p>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="space-y-1.5">
         {Object.entries(stats.categories).map(([cat, info]: any) => (
           <div key={cat} className="flex items-center justify-between p-2 rounded-md border border-border text-xs">
@@ -821,6 +1559,13 @@ function VectorDBPanel() {
           </div>
         ))}
       </div>
+      {(stats.totalDocuments || 0) === 0 && (stats.mirror?.fileCount || 0) === 0 && (
+        <div className="mt-3 p-3 rounded-lg border border-amber-200 bg-amber-50/60 dark:border-amber-900 dark:bg-amber-950/20 text-[10px] leading-[1.6] text-amber-800 dark:text-amber-300">
+          <strong>This is why storage is empty:</strong> nothing has been ingested yet. The layer fills the moment you add a
+          manual (Knowledge Upload → upload a PDF or paste text). DAK AI is not waiting for it — it already answers from the
+          built-in Exam Knowledge Bank.
+        </div>
+      )}
       <div className="text-[10px] text-muted-foreground mt-3">
         Last updated: {new Date(stats.lastUpdated).toLocaleString()}
       </div>
@@ -850,12 +1595,13 @@ function KnowledgeSearchPanel() {
         body: JSON.stringify({ query: query.trim(), maxResults }),
       });
       const data = await res.json();
-      const list: any[] = Array.isArray(data?.results) ? data.results : [];
+      // The route returns { data: [...] } (and count) — accept both shapes.
+      const list: any[] = Array.isArray(data?.data) ? data.data : Array.isArray(data?.results) ? data.results : [];
       setResults(list);
       setMeta(
         list.length > 0
-          ? `${list.length} result(s) · source: ${data.source || "knowledge layer"} · ${(data.tookMs ?? 0)}ms`
-          : data?.note || "No matches — the knowledge layer may be empty (upload docs in Knowledge Upload)."
+          ? `${list.length} result(s) · source: ${list[0]?.source === "mirror" ? "permanent mirror" : list[0]?.source === "builtin" ? "built-in knowledge bank" : "uploaded manuals"}`
+          : "No matches — try different words, or add the topic via Knowledge Upload."
       );
     } catch (err: unknown) {
       setMeta(`Error: ${err instanceof Error ? err.message : "search failed"}`);
@@ -1348,8 +2094,12 @@ function APIConfigPanel() {
     { method: "POST", path: "/api/advisory/recommend", desc: "Scheme recommendation AI explanation" },
     { method: "POST", path: "/api/knowledge/ingest", desc: "PDF ingestion + chunking + embeddings" },
     { method: "POST", path: "/api/knowledge/query", desc: "Knowledge layer semantic search" },
-    { method: "POST", path: "/api/admin/auth", desc: "Admin 2FA login (password + OTP)" },
+    { method: "POST", path: "/api/admin/auth", desc: "Admin 2FA login (password + OTP) — every step recorded to the login log" },
     { method: "GET", path: "/api/admin/verify", desc: "Admin token verification" },
+    { method: "GET", path: "/api/admin/authlog", desc: "Admin login activity log (capped, clearable)" },
+    { method: "POST", path: "/api/admin/authlog", desc: "{ action: 'clear' } — wipe the login log" },
+    { method: "GET", path: "/api/visit/admin", desc: "Door Book admin view — register + permanent counter" },
+    { method: "POST", path: "/api/visit/admin", desc: "{ action: 'clear-names' | 'wipe-all' } — delete register data, counts stay" },
     { method: "GET", path: "/api/official-orders", desc: "Live India Post Orders & Notices feed (30-min cache)" },
     { method: "GET", path: "/api/pincode", desc: "Post-office lookup by PIN or name (native, 24-h cache)" },
     { method: "GET", path: "/api/geocode", desc: "Place → coordinates for the post-office map (Nominatim)" },
