@@ -75,6 +75,76 @@ const STEP_TINTS = [
   { badge: "from-orange-400 to-rose-500", edge: "border-orange-300/70 dark:border-orange-700/50" },
 ] as const;
 
+/* ── Rule card palette — each key-rule card carries its own colour family,
+   rotating so long official rule lists read like a colourful rulebook.
+   Day and dark variants included. */
+const RULE_TINTS = [
+  {
+    card: "border-amber-200/80 dark:border-amber-900/50",
+    head: "from-amber-50 to-orange-50 dark:from-amber-950/30 dark:to-orange-950/20",
+    headText: "text-amber-800 dark:text-amber-200",
+    bar: "border-amber-400 dark:border-amber-700",
+    marker: "bg-amber-500",
+    plain: "text-amber-700 dark:text-amber-300",
+  },
+  {
+    card: "border-rose-200/80 dark:border-rose-900/50",
+    head: "from-rose-50 to-red-50 dark:from-rose-950/30 dark:to-red-950/20",
+    headText: "text-rose-800 dark:text-rose-200",
+    bar: "border-rose-400 dark:border-rose-700",
+    marker: "bg-rose-500",
+    plain: "text-rose-700 dark:text-rose-300",
+  },
+  {
+    card: "border-teal-200/80 dark:border-teal-900/50",
+    head: "from-teal-50 to-emerald-50 dark:from-teal-950/30 dark:to-emerald-950/20",
+    headText: "text-teal-800 dark:text-teal-200",
+    bar: "border-teal-400 dark:border-teal-700",
+    marker: "bg-teal-500",
+    plain: "text-teal-700 dark:text-teal-300",
+  },
+  {
+    card: "border-violet-200/80 dark:border-violet-900/50",
+    head: "from-violet-50 to-purple-50 dark:from-violet-950/30 dark:to-purple-950/20",
+    headText: "text-violet-800 dark:text-violet-200",
+    bar: "border-violet-400 dark:border-violet-700",
+    marker: "bg-violet-500",
+    plain: "text-violet-700 dark:text-violet-300",
+  },
+  {
+    card: "border-cyan-200/80 dark:border-cyan-900/50",
+    head: "from-cyan-50 to-sky-50 dark:from-cyan-950/30 dark:to-sky-950/20",
+    headText: "text-cyan-800 dark:text-cyan-200",
+    bar: "border-cyan-400 dark:border-cyan-700",
+    marker: "bg-cyan-500",
+    plain: "text-cyan-700 dark:text-cyan-300",
+  },
+  {
+    card: "border-lime-200/80 dark:border-lime-900/50",
+    head: "from-lime-50 to-green-50 dark:from-lime-950/30 dark:to-green-950/20",
+    headText: "text-lime-800 dark:text-lime-200",
+    bar: "border-lime-400 dark:border-lime-700",
+    marker: "bg-lime-500",
+    plain: "text-lime-700 dark:text-lime-300",
+  },
+  {
+    card: "border-orange-200/80 dark:border-orange-900/50",
+    head: "from-orange-50 to-amber-50 dark:from-orange-950/30 dark:to-amber-950/20",
+    headText: "text-orange-800 dark:text-orange-200",
+    bar: "border-orange-400 dark:border-orange-700",
+    marker: "bg-orange-500",
+    plain: "text-orange-700 dark:text-orange-300",
+  },
+  {
+    card: "border-fuchsia-200/80 dark:border-fuchsia-900/50",
+    head: "from-fuchsia-50 to-pink-50 dark:from-fuchsia-950/30 dark:to-pink-950/20",
+    headText: "text-fuchsia-800 dark:text-fuchsia-200",
+    bar: "border-fuchsia-400 dark:border-fuchsia-700",
+    marker: "bg-fuchsia-500",
+    plain: "text-fuchsia-700 dark:text-fuchsia-300",
+  },
+] as const;
+
 const TRICK_TINTS = [
   {
     note: "from-amber-100 via-yellow-50 to-orange-50 dark:from-amber-950/40 dark:via-yellow-950/20 dark:to-orange-950/10",
@@ -370,27 +440,39 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 06 — Rules: numbered color-coded medallions */}
+          {/* 06 — Rules: the official rulebook, one colour per card, points as a gapped list */}
           <section id="rules" className="scroll-mt-24 space-y-4">
             <SectionHeading index={6} label={`Rules that matter (${chapter.importantRules.length})`} icon={Scale} tint="bg-teal-500/15 text-teal-600 dark:text-teal-300" />
             <div className="space-y-3">
               {chapter.importantRules.map((rule, i) => {
-                const tint = STEP_TINTS[i % STEP_TINTS.length];
+                const tint = RULE_TINTS[i % RULE_TINTS.length];
+                const medallion = STEP_TINTS[i % STEP_TINTS.length];
+                const blocks = rule.ruleText.split(/\n{2,}/).filter(Boolean);
                 return (
-                  <div key={rule.ruleNumber} className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 bg-teal-50/70 px-4 py-2.5 dark:border-teal-900/50 dark:bg-teal-950/25">
-                      <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200">
-                        <span className={`grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br ${tint.badge} text-[10px] font-black text-white shadow-sm`} aria-hidden>
+                  <div key={rule.ruleNumber} className={`overflow-hidden rounded-2xl border bg-card shadow-sm ${tint.card}`}>
+                    <div className={`flex flex-wrap items-center justify-between gap-2 border-b bg-gradient-to-r px-4 py-2.5 ${tint.head} ${tint.headText}`}>
+                      <span className={`inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] ${tint.headText}`}>
+                        <span className={`grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br ${medallion.badge} text-[10px] font-black text-white shadow-sm`} aria-hidden>
                           {i + 1}
                         </span>
                         <Scale className="h-3.5 w-3.5" /> {rule.ruleNumber}
                       </span>
                       <span className="font-mono text-[10px] text-muted-foreground">{rule.source}</span>
                     </div>
-                    <div className="space-y-2.5 p-4 sm:p-5">
-                      <p className="border-l-2 border-teal-400 dark:border-teal-700 pl-3 text-sm font-semibold leading-7 italic">{rule.ruleText}</p>
+                    <div className="space-y-4 p-4 sm:p-5">
+                      <div className="space-y-4">
+                        {blocks.map((block, bi) => (
+                          <p
+                            key={bi}
+                            className={`flex gap-3 border-l-2 pl-3 text-[13px] font-medium leading-7 text-foreground/90 sm:text-sm ${tint.bar} ${bi > 0 ? "sm:pl-4" : ""}`}
+                          >
+                            <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${tint.marker}`} aria-hidden />
+                            <span className="whitespace-pre-line">{block}</span>
+                          </p>
+                        ))}
+                      </div>
                       <p className="text-sm leading-7 text-muted-foreground">
-                        <span className="font-black text-teal-700 dark:text-teal-300">In plain words — </span>
+                        <span className={`font-black ${tint.plain}`}>In plain words — </span>
                         {rule.plainExplanation}
                       </p>
                     </div>

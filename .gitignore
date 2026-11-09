@@ -1,2 +1,24 @@
-skills/
+# dependencies
 node_modules/
+
+# next.js build output
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# local runtime data
+db/
+dev.log
+
+# agent working area — never publish
+.scratch/
+tool-results/
+skills/
+
+# user-uploaded books and images — never publish
+upload/
+
+# OS
+.DS_Store
