@@ -1044,7 +1044,7 @@ function ExploreView({ products: all }: { products: Product[] }) {
       <div className="mb-1.5 flex items-center gap-1.5">
         <Sparkles className="h-4 w-4 text-primary" />
         <p className="text-xs font-bold">Try your amount across every scheme</p>
-        <Badge variant="outline" className="ml-auto h-4 px-1.5 py-0 text-[8px]">ALL 9 + AGE RULES</Badge>
+        <Badge variant="outline" className="ml-auto h-4 px-1.5 py-0 text-[8px]">ALL 10 + AGE RULES</Badge>
       </div>
       <p className="mb-2.5 text-[11px] leading-[1.65] text-foreground/80">
         Enter an amount and a date of birth once — every scheme answers: what the amount becomes,

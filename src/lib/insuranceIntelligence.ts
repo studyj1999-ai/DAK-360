@@ -406,11 +406,11 @@ export const POSTAL_POLICY_LIMITS: Record<string, PolicyLimits> = {
   "PLI-AEA":    { entryMin: 19, entryMax: 45, saMin: 20000, saMax: 5000000, terms: [15, 20] }, // official: 40 for the 20-yr term, 45 for the 15-yr term — the ladder's entryAge+term≤60 cap reproduces this
   "PLI-YS":     { entryMin: 21, entryMax: 45, saMin: 20000, saMax: 5000000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
   "PLI-CHILD":  { entryMin: 5, entryMax: 20, saMin: 20000, saMax: 300000, terms: [10, 15, 20], childAgeBased: true },
-  "RPLI-WLA":   { entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000, premiumCeasingAge: 60 },
-  "RPLI-EA":    { entryMin: 19, entryMax: 55, saMin: 10000, saMax: 1000000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
-  "RPLI-CWLA":  { entryMin: 19, entryMax: 50, saMin: 10000, saMax: 1000000, premiumCeasingAge: 60 },
-  "RPLI-AEA":   { entryMin: 19, entryMax: 45, saMin: 10000, saMax: 1000000, terms: [15, 20] },
-  "RPLI-PRIYA": { entryMin: 18, entryMax: 45, saMin: 10000, saMax: 1000000, terms: [10] },
+  "RPLI-WLA":   { entryMin: 19, entryMax: 55, saMin: 10000, saMax: 500000, premiumCeasingAge: 60 },
+  "RPLI-EA":    { entryMin: 19, entryMax: 55, saMin: 10000, saMax: 500000, maturityAges: [35, 40, 45, 50, 55, 58, 60] },
+  "RPLI-CWLA":  { entryMin: 19, entryMax: 50, saMin: 10000, saMax: 500000, premiumCeasingAge: 60 },
+  "RPLI-AEA":   { entryMin: 19, entryMax: 45, saMin: 10000, saMax: 500000, terms: [15, 20] },
+  "RPLI-PRIYA": { entryMin: 18, entryMax: 45, saMin: 10000, saMax: 500000, terms: [10] },
   "RPLI-CHILD": { entryMin: 5, entryMax: 20, saMin: 10000, saMax: 300000, terms: [10, 15, 20], childAgeBased: true },
 };
 

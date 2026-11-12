@@ -1,0 +1,22 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# DAK 360 — local / single-host production stack
+#   docker compose up --build
+# The app serves on http://localhost:3000 — identical build to the Render
+# deployment (same Dockerfile).
+# ═══════════════════════════════════════════════════════════════════════════
+services:
+  dak360:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dak360
+    container_name: dak360
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    restart: unless-stopped

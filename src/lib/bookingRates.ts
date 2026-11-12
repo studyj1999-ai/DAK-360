@@ -1,11 +1,15 @@
 /* ─────────────────────────────────────────────────────────────────────
  * bookingRates.ts — India Post domestic tariff engine (verified source)
  *
- * All rates come from the first-party pages harvested into the platform:
- *   · Domestic Tariff page (letters, cards, book post, Gyan Post)
+ * All rates come from the first-party pages harvested from the official
+ * website (indiapost.gov.in, pages last updated 30.10.2026, retrieved
+ * 12 November 2026):
+ *   · Domestic Tariff page (letters, cards, book post, periodicals,
+ *     newspapers, Gyan Post, supplementary fees)
  *   · India Post Parcel (Retail) — effective 01.08.2026 (S.O. 4241(E))
- *   · Speed Post Parcel (Retail) — effective 01.08.2026 (S.O. 4241(E))
- *   · Speed Post Document — current listed opening slab
+ *   · Speed Post Parcel (Retail & Contractual) — effective 01.08.2026
+ *   · Speed Post Document — full 3-slab × 6-band tariff structure
+ *   · Money Remittance Services — Domestic Money Order provisions
  * Every quote returns its own method note, source and effective date.
  * ───────────────────────────────────────────────────────────────────── */
 
@@ -35,9 +39,10 @@ export const DESTINATION_BANDS: Array<{
 export const GST_RATE = 0.18;
 export const SPEED_POD_FEE = 10;
 
-const DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff";
-const PARCEL_RETAIL_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/indiapostparcel";
-const SPEED_POST_URL = "https://www.indiapost.gov.in/mailproducts/premiumservices/speedpostparcel";
+const DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/domestictariff";
+const PARCEL_RETAIL_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel";
+const SPEED_POST_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpostparcel";
+const SPEED_DOC_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpost";
 
 /* ── Retail parcel tariff slabs — effective 01.08.2026 ──
  * columns: Local · Within State · Zone / Metro · Other States (₹) */
@@ -86,7 +91,70 @@ export const SPEED_PARCEL_SLABS: ParcelSlab[] = [
 
 export const PARCEL_MAX_GRAMS = 35000;        // 35 kg gross/volumetric cap
 export const SPEED_DOC_MAX_GRAMS = 500;       // documents up to 500 g
-export const GYAN_POST_MAX_GRAMS = 500;
+export const GYAN_POST_MAX_GRAMS = 5000;      // Gyan Post bookable up to 5 kg (min 300 g)
+export const GYAN_POST_MIN_GRAMS = 300;       // minimum booking weight
+export const SPEED_REGISTRATION_FEE = 5;      // Registration VAS per Speed Post item (Document/Parcel)
+export const SPEED_OTP_DELIVERY_FEE = 5;      // OTP-based delivery VAS per Speed Post item
+
+/* ── Gyan Post slabs — Domestic Tariff page (rates exclusive of taxes) ── */
+export const GYAN_POST_SLABS: Array<{ maxGrams: number; label: string; rate: number }> = [
+  { maxGrams: 300, label: "Up to 300 g", rate: 20 },
+  { maxGrams: 500, label: "301–500 g", rate: 25 },
+  { maxGrams: 1000, label: "501–1000 g", rate: 35 },
+  { maxGrams: 2000, label: "1001–2000 g", rate: 50 },
+  { maxGrams: 3000, label: "2001–3000 g", rate: 65 },
+  { maxGrams: 4000, label: "3001–4000 g", rate: 80 },
+  { maxGrams: 5000, label: "4001–5000 g", rate: 100 },
+];
+
+/* ── Speed Post Document tariff — official Tariff Structure table ──
+ * rows: weight bands · columns: Local, Up to 200 km, 201–500 km,
+ * 501–1000 km, 1001–2000 km, Above 2000 km (₹, GST extra) */
+export type SpeedDocBand = "local" | "upto-200km" | "201-500km" | "501-1000km" | "1001-2000km" | "above-2000km";
+
+export interface SpeedDocSlab {
+  maxGrams: number;
+  label: string;
+  rates: Record<SpeedDocBand, number>;
+}
+
+export const SPEED_DOC_SLABS: SpeedDocSlab[] = [
+  { maxGrams: 50, label: "Up to 50 g", rates: { local: 19, "upto-200km": 47, "201-500km": 47, "501-1000km": 47, "1001-2000km": 47, "above-2000km": 47 } },
+  { maxGrams: 250, label: "51–250 g", rates: { local: 24, "upto-200km": 59, "201-500km": 63, "501-1000km": 68, "1001-2000km": 72, "above-2000km": 77 } },
+  { maxGrams: 500, label: "251–500 g", rates: { local: 28, "upto-200km": 70, "201-500km": 75, "501-1000km": 82, "1001-2000km": 86, "above-2000km": 93 } },
+];
+
+export const SPEED_DOC_BANDS: Array<{ id: SpeedDocBand; label: string }> = [
+  { id: "local", label: "Local" },
+  { id: "upto-200km", label: "Up to 200 km" },
+  { id: "201-500km", label: "201–500 km" },
+  { id: "501-1000km", label: "501–1000 km" },
+  { id: "1001-2000km", label: "1001–2000 km" },
+  { id: "above-2000km", label: "Above 2000 km" },
+];
+
+/* ── Speed Post Parcel — Contractual tariff (effective 01.08.2026) ── */
+export const SPEED_PARCEL_CONTRACT_SLABS: ParcelSlab[] = [
+  { maxGrams: 500, label: "Up to 500 g", local: 28, withinState: 36, zoneMetro: 40, otherStates: 47 },
+  { maxGrams: 1000, label: "501–1000 g", local: 31, withinState: 49, zoneMetro: 65, otherStates: 71 },
+  { maxGrams: 1500, label: "1001–1500 g", local: 36, withinState: 64, zoneMetro: 110, otherStates: 150 },
+  { maxGrams: 2000, label: "1501–2000 g", local: 45, withinState: 89, zoneMetro: 140, otherStates: 190 },
+  { maxGrams: 3000, label: "2001–3000 g", local: 57, withinState: 111, zoneMetro: 190, otherStates: 250 },
+  { maxGrams: 4000, label: "3001–4000 g", local: 69, withinState: 133, zoneMetro: 235, otherStates: 305 },
+  { maxGrams: 5000, label: "4001–5000 g", local: 81, withinState: 156, zoneMetro: 275, otherStates: 350 },
+];
+export const SPEED_PARCEL_CONTRACT_ADDL_PER_KG: Record<DestinationBand, number> = {
+  local: 15,
+  "within-state": 25,
+  "zone-metro": 60,
+  "other-states": 65,
+};
+
+/* ── India Post Parcel Last Mile (effective 01.08.2026) ── */
+export const PARCEL_LAST_MILE_RATES = [
+  { label: "Up to 2000 g", deliveryOffice: 15, parcelHub: 20 },
+  { label: "2001–5000 g", deliveryOffice: 22, parcelHub: 35 },
+];
 
 /* ── Service standards for delivery (booking → delivery) — official
  * product pages, indiapost.gov.in (India Post Parcel / Speed Post Parcel) ── */
@@ -172,7 +240,8 @@ export interface BookingQuoteInput {
   service: BookingServiceId;
   weightGrams: number;
   band?: DestinationBand;         // required for parcel family
-  localDelivery?: boolean;        // speed-document: local vs across the country
+  localDelivery?: boolean;        // speed-document: local vs across the country (legacy)
+  speedDocBand?: SpeedDocBand;    // speed-document: distance band (overrides localDelivery)
   withPod?: boolean;              // speed-parcel only
 }
 
@@ -289,76 +358,80 @@ export function quoteBooking(input: BookingQuoteInput): BookingQuote | null {
     };
   }
 
-  /* Gyan Post — two slabs, exclusive of taxes */
+  /* Gyan Post — seven slabs to 5 kg, exclusive of taxes */
   if (service === "gyan-post") {
     if (weight > GYAN_POST_MAX_GRAMS) {
       return {
         service,
-        baseAmount: 25,
+        baseAmount: 0,
         podFee: null,
         gstRate: null,
         gstAmount: null,
         totalWithGst: null,
-        slabLabel: "301–500 g",
-        methodNote: "Gyan Post is only listed up to 500 g.",
+        slabLabel: "Over 5 kg",
+        methodNote: "Gyan Post can be booked only up to five kilograms.",
         referenceUrl: DOMESTIC_TARIFF_URL,
-        effectiveNote: "Domestic Tariff page, reviewed 12 August 2026.",
-        warnings: ["Gyan Post is listed only up to 500 g — choose Parcel for heavier printed matter."],
+        effectiveNote: "Domestic Tariff page, reviewed 12 November 2026.",
+        warnings: ["The maximum weight for which a packet under Gyan Post may be booked is 5 kg — heavier printed matter travels as India Post Parcel (Retail)."],
       };
     }
-    const amount = weight <= 300 ? 20 : 25;
+    const slab = GYAN_POST_SLABS.find((s) => weight <= s.maxGrams) ?? GYAN_POST_SLABS[GYAN_POST_SLABS.length - 1];
+    const belowMin = weight < GYAN_POST_MIN_GRAMS;
+    return {
+      service,
+      baseAmount: slab.rate,
+      podFee: null,
+      gstRate: null,
+      gstAmount: null,
+      totalWithGst: null,
+      slabLabel: slab.label,
+      methodNote: `Gyan Post ${slab.label} — ₹${slab.rate}, exclusive of applicable taxes.`,
+      referenceUrl: DOMESTIC_TARIFF_URL,
+      effectiveNote: "Domestic Tariff page, reviewed 12 November 2026.",
+      warnings: [
+        "Gyan Post rates are stated exclusive of applicable taxes.",
+        ...(belowMin ? ["The minimum weight for booking a packet under Gyan Post is 300 grams."] : []),
+        "Gyan Post items are trackable, address specific and travel by surface mode.",
+      ],
+    };
+  }
+
+  /* Speed Post Document — official tariff structure (3 slabs × 6 bands) */
+  if (service === "speed-document") {
+    if (weight > SPEED_DOC_MAX_GRAMS) {
+      return {
+        service,
+        baseAmount: 0,
+        podFee: null,
+        gstRate: null,
+        gstAmount: null,
+        totalWithGst: null,
+        slabLabel: "Over 500 g",
+        methodNote: "Speed Post document items are accepted up to 500 grams.",
+        referenceUrl: SPEED_DOC_URL,
+        effectiveNote: "Speed Post (Document) Tariff Structure, reviewed 12 November 2026.",
+        warnings: ["Maximum weight for a Speed Post document item is 500 g — heavier goods travel as Speed Post Parcel."],
+      };
+    }
+    const bandId = input.speedDocBand ?? (input.localDelivery === false ? "above-2000km" : "local");
+    const slab = SPEED_DOC_SLABS.find((s) => weight <= s.maxGrams) ?? SPEED_DOC_SLABS[SPEED_DOC_SLABS.length - 1];
+    const amount = slab.rates[bandId];
+    const gst = round2(amount * GST_RATE);
+    const bandLabel = SPEED_DOC_BANDS.find((b) => b.id === bandId)?.label ?? "Local";
     return {
       service,
       baseAmount: amount,
       podFee: null,
-      gstRate: null,
-      gstAmount: null,
-      totalWithGst: null,
-      slabLabel: weight <= 300 ? "Up to 300 g" : "301–500 g",
-      methodNote:
-        weight <= 300
-          ? "Gyan Post up to 300 g — ₹20, exclusive of applicable taxes."
-          : "Gyan Post between 301 and 500 g — ₹25, exclusive of applicable taxes.",
-      referenceUrl: DOMESTIC_TARIFF_URL,
-      effectiveNote: "Domestic Tariff page, reviewed 12 August 2026.",
-      warnings: ["Gyan Post rates are stated exclusive of applicable taxes."],
-    };
-  }
-
-  /* Speed Post Document — verified opening slab up to 50 g */
-  if (service === "speed-document") {
-    const local = input.localDelivery !== false;
-    if (weight <= 50) {
-      const amount = local ? 19 : 47;
-      const gst = round2(amount * GST_RATE);
-      return {
-        service,
-        baseAmount: amount,
-        podFee: null,
-        gstRate: GST_RATE,
-        gstAmount: gst,
-        totalWithGst: round2(amount + gst),
-        slabLabel: `Up to 50 g — ${local ? "Local" : "across the country"}`,
-        methodNote: `Speed Post document up to 50 g — ₹${amount} plus GST as applicable (${local ? "local" : "across the country"}).`,
-        referenceUrl: SPEED_POST_URL,
-        effectiveNote: "Speed Post document page, reviewed 12 August 2026.",
-        warnings: [],
-      };
-    }
-    return {
-      service,
-      baseAmount: 0,
-      podFee: null,
-      gstRate: null,
-      gstAmount: null,
-      totalWithGst: null,
-      slabLabel: "Above 50 g",
-      methodNote: "The reviewed source lists only the opening 50 g document slab (₹19 local / ₹47 across the country plus GST).",
-      referenceUrl: SPEED_POST_URL,
-      effectiveNote: "Speed Post document page, reviewed 12 August 2026.",
+      gstRate: GST_RATE,
+      gstAmount: gst,
+      totalWithGst: round2(amount + gst),
+      slabLabel: `${slab.label} — ${bandLabel}`,
+      methodNote: `Speed Post document ${slab.label}, ${bandLabel} — ₹${amount} plus GST as applicable.`,
+      referenceUrl: SPEED_DOC_URL,
+      effectiveNote: "Speed Post (Document) tariff structure, reviewed 12 November 2026.",
       warnings: [
-        "Documents above 50 g follow the full official document slab table, which this reviewed source does not carry.",
-        `Speed Post accepts documents up to ${SPEED_DOC_MAX_GRAMS / 1000} kg — a Speed Post Parcel booking is the verified express alternative for the same weight.`,
+        "Registration (₹5 per item) and OTP-based delivery (₹5 per item) are value-added services charged in addition, GST extra.",
+        "Proof of Delivery is ₹10 per article in addition to Speed Post Document charges.",
       ],
     };
   }
@@ -448,19 +521,20 @@ export function quoteBooking(input: BookingQuoteInput): BookingQuote | null {
 /* ─────────────────────────────────────────────────────────────────────
  * Money transfer & volumetric weight — counter-verified companions
  *
- * eMO: India Post Money Remittance pages — ₹1 per ₹20 or part thereof,
- * single eMO capped at ₹5,000. iMO: ₹1,000–₹50,000 at ₹100 / ₹110 flat.
+ * eMO: India Post Money Remittance Services page — ₹1 per ₹20 or part
+ * thereof, a single money order capped at ₹10,000 (no fraction of a
+ * rupee). iMO: ₹1,000–₹50,000 at ₹100 / ₹110 flat.
  * Volumetric weight: L × B × H (cm) ÷ 6000 for cuboids, and for
  * cylindrical rolls π × (diameter ÷ 2)² × height (cm) ÷ 6000 — the
  * higher of gross vs volumetric weight sets the billed weight.
  * ───────────────────────────────────────────────────────────────────── */
 
 export const EMO_PER_20_COMMISSION = 1;   // ₹ per ₹20 or part thereof
-export const EMO_MAX_AMOUNT = 5000;       // single eMO ceiling
+export const EMO_MAX_AMOUNT = 10000;      // single money order ceiling (₹10,000, no fraction of a rupee)
 export const IMO_MIN_AMOUNT = 1000;
 export const IMO_MAX_AMOUNT = 50000;
 
-const MONEY_REMITTANCE_URL = "https://www.indiapost.gov.in/money-remittance";
+const MONEY_REMITTANCE_URL = "https://www.indiapost.gov.in/banking-services/moneyremittance";
 
 export interface EMOQuote {
   valid: boolean;
@@ -649,15 +723,15 @@ export const BOOKING_SERVICES_META: BookingServiceMeta[] = [
     id: "gyan-post",
     title: "Gyan Post",
     shortTitle: "Gyan Post",
-    description: "Educational material up to 500 g",
+    description: "Educational books, 300 g – 5 kg",
     icon: "🎓",
     color: "from-teal-500 to-cyan-600",
     needsBand: false,
-    weightChips: [100, 200, 300, 400, 500],
+    weightChips: [300, 500, 1000, 2000, 3000, 5000],
     counterSteps: [
       "For educational and study material",
-      "Two slabs: up to 300 g and 301–500 g",
-      "Rates are exclusive of applicable taxes",
+      "Seven slabs from 300 g up to 5 kg (minimum 300 g)",
+      "Trackable, address specific, surface mode; rates exclusive of taxes",
     ],
   },
   {
@@ -686,8 +760,8 @@ export const BOOKING_SERVICES_META: BookingServiceMeta[] = [
     weightChips: [50, 100, 250, 500],
     counterSteps: [
       "Time-bound delivery with tracking number",
-      "Opening slab ₹19 local / ₹47 across India + GST",
-      "Keep the receipt for tracking",
+      "Three slabs: up to 50 g, 51–250 g, 251–500 g — by distance band",
+      "Registration ₹5 and OTP delivery ₹5 optional; POD ₹10; GST extra",
     ],
   },
   {

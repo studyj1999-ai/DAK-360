@@ -3,15 +3,16 @@
 /**
  * Academy Chapter Reader — the study experience.
  *
- * One chapter, arranged as a colorful infographic lesson page:
+ * One chapter, arranged as a clean professional lesson page:
  * a slim sticky reading bar, a gradient chapter hero with the
  * syllabus position strip, an animated "at a glance" stat row,
- * and ten clearly-labelled study sections in a centered reading
- * column (start here → why it exists → real example → color-coded
- * workflow → deep dive → numbered rules → exam focus → PYQs →
- * sticky-note memory tricks → one-minute revision), closing with
- * prev/next navigation. Every block carries its own color so the
- * page reads like a printed infographic poster.
+ * and nine clearly-labelled study sections in a centered reading
+ * column (start here → real example → workflow → deep dive →
+ * numbered rules → exam focus → PYQs → memory tricks →
+ * one-minute revision), closing with prev/next navigation.
+ * Content-first styling: official text, proper examples, quiet
+ * professional tints (owner instruction — keep it simple and
+ * professional, no rainbow palettes, no filler commentary).
  */
 
 import { useEffect, useState } from "react";
@@ -49,7 +50,6 @@ import { StatTile } from "@/components/dakos/infographics/InfographicKit";
 
 const SECTION_ANCHORS = [
   { id: "start", label: "Start here" },
-  { id: "why", label: "Why it exists" },
   { id: "example", label: "Real example" },
   { id: "workflow", label: "Workflow" },
   { id: "deep", label: "Deep dive" },
@@ -60,62 +60,30 @@ const SECTION_ANCHORS = [
   { id: "revision", label: "One-minute revision" },
 ] as const;
 
-/* ── Infographic color cycles ──────────────────────────────────────────
-   Each workflow step / rule medallion / sticky note picks its tint
-   from a repeating palette, so long lists never look monochrome. */
+/* ── Quiet professional color scheme ───────────────────────────────────
+   Owner instruction: "don't exaggerate colours — keep it simple
+   and professional." Workflow steps and rule medallions share a
+   slate/teal accent pair; memory notes a single soft amber. No
+   rainbow cycles. */
 
 const STEP_TINTS = [
-  { badge: "from-amber-400 to-orange-500", edge: "border-amber-300/70 dark:border-amber-700/50" },
-  { badge: "from-rose-400 to-red-500", edge: "border-rose-300/70 dark:border-rose-700/50" },
-  { badge: "from-teal-400 to-emerald-500", edge: "border-teal-300/70 dark:border-teal-700/50" },
-  { badge: "from-violet-400 to-purple-500", edge: "border-violet-300/70 dark:border-violet-700/50" },
-  { badge: "from-fuchsia-400 to-pink-500", edge: "border-fuchsia-300/70 dark:border-fuchsia-700/50" },
-  { badge: "from-lime-400 to-green-500", edge: "border-lime-300/70 dark:border-lime-700/50" },
-  { badge: "from-cyan-400 to-teal-500", edge: "border-cyan-300/70 dark:border-cyan-700/50" },
-  { badge: "from-orange-400 to-rose-500", edge: "border-orange-300/70 dark:border-orange-700/50" },
+  { badge: "from-slate-500 to-slate-700", edge: "border-slate-300/80 dark:border-slate-700/60" },
+  { badge: "from-teal-500 to-teal-700", edge: "border-teal-300/70 dark:border-teal-700/50" },
 ] as const;
 
 const TRICK_TINTS = [
   {
-    note: "from-amber-100 via-yellow-50 to-orange-50 dark:from-amber-950/40 dark:via-yellow-950/20 dark:to-orange-950/10",
-    edge: "border-amber-300/80 dark:border-amber-800/60",
+    note: "from-amber-50 via-yellow-50 to-amber-50/60 dark:from-amber-950/30 dark:via-amber-950/20 dark:to-amber-950/10",
+    edge: "border-amber-300/70 dark:border-amber-800/60",
     pin: "bg-amber-500",
     icon: "text-amber-600 dark:text-amber-300",
     rotate: "-rotate-1",
   },
   {
-    note: "from-lime-100 via-green-50 to-emerald-50 dark:from-lime-950/40 dark:via-green-950/20 dark:to-emerald-950/10",
-    edge: "border-lime-300/80 dark:border-lime-800/60",
-    pin: "bg-lime-500",
-    icon: "text-lime-600 dark:text-lime-300",
-    rotate: "rotate-1",
-  },
-  {
-    note: "from-pink-100 via-rose-50 to-red-50 dark:from-pink-950/40 dark:via-rose-950/20 dark:to-red-950/10",
-    edge: "border-pink-300/80 dark:border-pink-800/60",
-    pin: "bg-pink-500",
-    icon: "text-pink-600 dark:text-pink-300",
-    rotate: "-rotate-1",
-  },
-  {
-    note: "from-violet-100 via-purple-50 to-fuchsia-50 dark:from-violet-950/40 dark:via-purple-950/20 dark:to-fuchsia-950/10",
-    edge: "border-violet-300/80 dark:border-violet-800/60",
-    pin: "bg-violet-500",
-    icon: "text-violet-600 dark:text-violet-300",
-    rotate: "rotate-1",
-  },
-  {
-    note: "from-teal-100 via-cyan-50 to-emerald-50 dark:from-teal-950/40 dark:via-cyan-950/20 dark:to-emerald-950/10",
-    edge: "border-teal-300/80 dark:border-teal-800/60",
-    pin: "bg-teal-500",
-    icon: "text-teal-600 dark:text-teal-300",
-    rotate: "-rotate-1",
-  },
-  {
-    note: "from-orange-100 via-amber-50 to-yellow-50 dark:from-orange-950/40 dark:via-amber-950/20 dark:to-yellow-950/10",
-    edge: "border-orange-300/80 dark:border-orange-800/60",
-    pin: "bg-orange-500",
-    icon: "text-orange-600 dark:text-orange-300",
+    note: "from-amber-50 via-yellow-50 to-amber-50/60 dark:from-amber-950/30 dark:via-amber-950/20 dark:to-amber-950/10",
+    edge: "border-amber-300/70 dark:border-amber-800/60",
+    pin: "bg-amber-500",
+    icon: "text-amber-600 dark:text-amber-300",
     rotate: "rotate-1",
   },
 ] as const;
@@ -315,19 +283,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 02 — Why this topic exists */}
-          <section id="why" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={2} label="Why this topic exists" icon={Compass} tint="bg-violet-500/15 text-violet-600 dark:text-violet-300" />
-            <div className="relative overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50/60 p-5 shadow-sm dark:border-violet-900/60 dark:from-violet-950/30 dark:to-purple-950/20 sm:p-6">
-              <Compass className="absolute -right-4 -top-4 h-24 w-24 text-violet-500/10 dark:text-violet-300/10" aria-hidden />
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">The history behind the rule</p>
-              <p className="mt-2.5 text-[15px] leading-8 text-violet-950 dark:text-violet-50">{chapter.whyThisTopicExists}</p>
-            </div>
-          </section>
-
-          {/* 03 — Real postal example */}
+          {/* 02 — Real postal example */}
           <section id="example" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={3} label="A day at the post office" icon={MapPin} tint="bg-rose-500/15 text-rose-600 dark:text-rose-300" />
+            <SectionHeading index={2} label="A day at the post office" icon={MapPin} tint="bg-rose-500/15 text-rose-600 dark:text-rose-300" />
             <div className="relative overflow-hidden rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-red-50/60 p-5 shadow-sm dark:border-rose-900/60 dark:from-rose-950/30 dark:to-red-950/20 sm:p-6">
               <MapPin className="absolute -right-4 -top-4 h-24 w-24 text-rose-500/10 dark:text-rose-300/10" aria-hidden />
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">Real postal example</p>
@@ -335,9 +293,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 04 — Workflow: color-coded step flow */}
+          {/* 03 — Workflow: numbered step flow */}
           <section id="workflow" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={4} label="The workflow, step by step" icon={ListOrdered} tint={book.palette.badge} />
+            <SectionHeading index={3} label="The workflow, step by step" icon={ListOrdered} tint={book.palette.badge} />
             <ol className="relative space-y-3">
               <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
               {chapter.visualWorkflow.map((step, i) => {
@@ -356,9 +314,9 @@ export default function AcademyChapterReader({
             </ol>
           </section>
 
-          {/* 05 — Deep dive */}
+          {/* 04 — Deep dive */}
           <section id="deep" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={5} label="The complete chapter" icon={BookOpen} tint="bg-slate-500/15 text-slate-600 dark:text-slate-300" />
+            <SectionHeading index={4} label="The complete chapter" icon={BookOpen} tint="bg-slate-500/15 text-slate-600 dark:text-slate-300" />
             <div className={`rounded-2xl border bg-card p-5 shadow-sm sm:p-7 ${book.palette.edge} border-l-4`}>
               <div className="space-y-5">
                 {paragraphs.map((paragraph, i) => (
@@ -370,9 +328,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 06 — Rules: numbered color-coded medallions */}
+          {/* 05 — Rules: numbered official-text cards */}
           <section id="rules" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={6} label={`Rules that matter (${chapter.importantRules.length})`} icon={Scale} tint="bg-teal-500/15 text-teal-600 dark:text-teal-300" />
+            <SectionHeading index={5} label={`Rules that matter (${chapter.importantRules.length})`} icon={Scale} tint="bg-teal-500/15 text-teal-600 dark:text-teal-300" />
             <div className="space-y-3">
               {chapter.importantRules.map((rule, i) => {
                 const tint = STEP_TINTS[i % STEP_TINTS.length];
@@ -387,12 +345,8 @@ export default function AcademyChapterReader({
                       </span>
                       <span className="font-mono text-[10px] text-muted-foreground">{rule.source}</span>
                     </div>
-                    <div className="space-y-2.5 p-4 sm:p-5">
-                      <p className="border-l-2 border-teal-400 dark:border-teal-700 pl-3 text-sm font-semibold leading-7 italic">{rule.ruleText}</p>
-                      <p className="text-sm leading-7 text-muted-foreground">
-                        <span className="font-black text-teal-700 dark:text-teal-300">In plain words — </span>
-                        {rule.plainExplanation}
-                      </p>
+                    <div className="p-4 sm:p-5">
+                      <p className="border-l-2 border-teal-400 pl-3 text-sm font-semibold leading-7 dark:border-teal-700">{rule.ruleText}</p>
                     </div>
                   </div>
                 );
@@ -400,9 +354,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 07 — Exam focus: numbered target list */}
+          {/* 06 — Exam focus: numbered target list */}
           <section id="exam" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={7} label="Exam focus" icon={GraduationCap} tint="bg-red-500/15 text-red-600 dark:text-red-300" />
+            <SectionHeading index={6} label="Exam focus" icon={GraduationCap} tint="bg-red-500/15 text-red-600 dark:text-red-300" />
             <div className="rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-rose-50/60 p-5 shadow-sm dark:border-red-900/60 dark:from-red-950/30 dark:to-rose-950/20 sm:p-6">
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-700 dark:text-red-300">What the examiner checks</p>
               <ul className="mt-3 space-y-2.5">
@@ -418,9 +372,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 08 — PYQ practice: numbered question chips */}
+          {/* 07 — PYQ practice: numbered question chips */}
           <section id="pyq" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={8} label={`PYQ practice (${chapter.pyqs.length})`} icon={NotebookPen} tint="bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" />
+            <SectionHeading index={7} label={`PYQ practice (${chapter.pyqs.length})`} icon={NotebookPen} tint="bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" />
             <div className="space-y-3">
               {chapter.pyqs.map((pyq, i) => {
                 const open = !!revealed[String(i)];
@@ -469,9 +423,9 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 09 — Memory tricks: colorful sticky-note pinboard */}
+          {/* 08 — Memory tricks: sticky-note pinboard */}
           <section id="tricks" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={9} label="Memory tricks" icon={Lightbulb} tint="bg-orange-500/15 text-orange-600 dark:text-orange-300" />
+            <SectionHeading index={8} label="Memory tricks" icon={Lightbulb} tint="bg-orange-500/15 text-orange-600 dark:text-orange-300" />
             <ul className="grid gap-3.5 sm:grid-cols-2">
               {chapter.memoryTricks.map((trick, i) => {
                 const tint = TRICK_TINTS[i % TRICK_TINTS.length];
@@ -491,9 +445,9 @@ export default function AcademyChapterReader({
             </ul>
           </section>
 
-          {/* 10 — One-minute revision */}
+          {/* 09 — One-minute revision */}
           <section id="revision" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={10} label="One-minute revision" icon={Timer} tint={book.palette.badge} />
+            <SectionHeading index={9} label="One-minute revision" icon={Timer} tint={book.palette.badge} />
             <div className={`overflow-hidden rounded-2xl bg-gradient-to-br ${book.palette.gradient} p-5 text-white shadow-lg sm:p-6`}>
               <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-white/85">
                 <Timer className="h-3.5 w-3.5" /> 60-second recap

@@ -42,10 +42,12 @@ import {
   PARCEL_WALKIN_DISCOUNTS,
   PARCEL_CONTRACT_DISCOUNTS,
   VOLUMETRIC_DIVISOR,
+  SPEED_DOC_BANDS,
   type BookingServiceId,
   type DestinationBand,
   type ParcelShape,
   type ParcelSlab,
+  type SpeedDocBand,
 } from "@/lib/bookingRates";
 
 const DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff";
@@ -57,7 +59,7 @@ const INTERNATIONAL_SERVICES_URL = "https://www.indiapost.gov.in/mailproducts/in
 /* Money transfer sits beside the mail articles — same counter, different family. */
 type Selection = BookingServiceId | "emo";
 
-const EMO_AMOUNT_CHIPS = [100, 500, 1000, 2000, 5000];
+const EMO_AMOUNT_CHIPS = [100, 500, 1000, 2000, 5000, 10000];
 const EMO_COUNTER_STEPS = [
   "Fill the eMO form — payee name, full address and the amount",
   "Pay the amount plus commission at the counter",
@@ -118,7 +120,7 @@ const EMO_ROW: RowMeta = {
   id: "emo",
   title: "eMO Money Transfer",
   shortTitle: "eMO",
-  description: "Money to any address — up to ₹5,000 per order",
+  description: "Money to any address — up to ₹10,000 per money order",
   icon: "💸",
   color: "from-emerald-500 to-teal-600",
   needsBand: false,
@@ -130,7 +132,7 @@ const EMO_ROW: RowMeta = {
 
 const PRICE_HINTS: Partial<Record<BookingServiceId, string>> = {
   letter: "₹5 per 20 g",
-  "book-post": "₹4 per 50 g",
+  "book-post": "₹4 + ₹3/50 g",
   "gyan-post": "₹20 up to 300 g",
   parcel: "slabs × destination band",
   "speed-document": "₹19 local · ₹47 India",
@@ -212,7 +214,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
 
   const [weightInput, setWeightInput] = useState("");
   const [band, setBand] = useState<DestinationBand | null>(null);
-  const [localDelivery, setLocalDelivery] = useState(true);
+  const [speedDocBand, setSpeedDocBand] = useState<SpeedDocBand>("local");
   const [withPod, setWithPod] = useState(false);
   const [emoAmountInput, setEmoAmountInput] = useState("");
   const [showTable, setShowTable] = useState(false);
@@ -250,10 +252,10 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
       service: svc.id as BookingServiceId,
       weightGrams: effectiveGrams,
       band: band ?? undefined,
-      localDelivery,
+      speedDocBand,
       withPod,
     });
-  }, [isEmo, isFlat, svc.id, weight, band, localDelivery, withPod, volActive, billable]);
+  }, [isEmo, isFlat, svc.id, weight, band, speedDocBand, withPod, volActive, billable]);
 
   const emoQuote = useMemo(() => (isEmo ? quoteEMO(Number(emoAmountInput)) : null), [isEmo, emoAmountInput]);
 
@@ -425,23 +427,19 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
             ) : svc.id === "speed-document" ? (
               <div>
                 <Label className="text-[11px]"><MapPin className="mr-1 inline h-3 w-3" />Delivery distance</Label>
-                <div className="mt-1 grid grid-cols-2 gap-1.5">
-                  {[
-                    { id: true, label: "Local", hint: "Within the same city" },
-                    { id: false, label: "Across India", hint: "Any destination nationwide" },
-                  ].map((opt) => (
+                <div className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                  {SPEED_DOC_BANDS.map((b) => (
                     <button
-                      key={String(opt.id)}
+                      key={b.id}
                       type="button"
-                      onClick={() => setLocalDelivery(opt.id)}
+                      onClick={() => setSpeedDocBand(b.id)}
                       className={`rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
-                        localDelivery === opt.id
+                        speedDocBand === b.id
                           ? "border-primary bg-primary/10"
                           : "border-border bg-card hover:border-primary/40"
                       }`}
                     >
-                      <div className={`text-[11px] font-bold leading-tight ${localDelivery === opt.id ? "text-primary" : ""}`}>{opt.label}</div>
-                      <div className="text-[9px] leading-3 text-muted-foreground">{opt.hint}</div>
+                      <div className={`text-[11px] font-bold leading-tight ${speedDocBand === b.id ? "text-primary" : ""}`}>{b.label}</div>
                     </button>
                   ))}
                 </div>

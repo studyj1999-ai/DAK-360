@@ -48,7 +48,7 @@ const ITEMS: Sendable[] = [
     item: "Cash / currency notes", keywords: ["cash", "money", "currency", "rupee", "notes"],
     verdict: "prohibited",
     rule: "Posting money inside a letter or parcel is not allowed — the route for money is a Money Order, and the trail must be financial, not postal.",
-    route: "eMO (up to ₹5,000 per order), iMO (₹1,000–₹50,000 instant) or bank transfer.",
+    route: "eMO (up to ₹10,000 per money order), iMO (₹1,000–₹50,000 instant) or bank transfer.",
   },
   {
     item: "Gold & jewellery", keywords: ["gold", "jewellery", "jewelry", "silver", "ornament"],

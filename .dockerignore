@@ -1,0 +1,21 @@
+# ── never copy into the build context ──
+node_modules
+.next
+.git
+.scratch
+db
+upload
+tool-results
+agent-ctx
+mini-services
+.env
+.env*.local
+dev.log
+server.log
+*.md
+!README.md
+Dockerfile
+docker-compose.yml
+render.yaml
+vercel.json
+.dockerignore

@@ -421,7 +421,7 @@ function PLICalculator({ type, onNavigate }: { type: "PLI" | "RPLI"; onNavigate?
               className="mt-1"
             />
             <p className="text-[10px] text-muted-foreground mt-0.5">
-              {isRPLI ? "₹10,000 – ₹10,00,000" : "₹20,000 – ₹50,00,000"}
+              {isRPLI ? "₹10,000 – ₹5,00,000" : "₹20,000 – ₹50,00,000"}
             </p>
           </div>
 

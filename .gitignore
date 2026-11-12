@@ -1,2 +1,32 @@
-skills/
+# dependencies
 node_modules/
+
+# secrets — never commit (use .env.example as the template)
+.env
+.env*.local
+
+# build output
+.next/
+out/
+build/
+
+# local databases & uploads
+db/
+upload/
+
+# scratch & agent tooling
+.scratch/
+tool-results/
+agent-ctx/
+skills/
+
+# logs
+dev.log
+server.log
+*.log
+
+# misc
+.DS_Store
+*.pem
+next-env.d.ts
+tsconfig.tsbuildinfo

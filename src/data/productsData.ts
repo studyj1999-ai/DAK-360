@@ -26,7 +26,7 @@ export type ProductCategory =
   | "IPPB"
   | "Postal Services";
 
-export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics" | "Tax Benefit" | "Long Term" | "Women" | "Short Term" | "Benefit" | "Children";
+export type ProductTag = "Savings" | "Investment" | "Insurance" | "Banking" | "Mail" | "Parcel" | "Logistics" | "Tax Benefit" | "Long Term" | "Women" | "Short Term" | "Benefit" | "Children" | "Express";
 
 export interface ProductFAQ {
   q: string;
@@ -75,7 +75,7 @@ export interface Product {
 }
 
 // ============================================================================
-// PRODUCTS DATA (14 products)
+// PRODUCTS DATA (24 products)
 // ============================================================================
 
 export const products: Product[] = [
@@ -128,11 +128,11 @@ export const products: Product[] = [
       { q: "Can I get ATM card with POSB?", a: "Yes, CBS-enabled post offices issue RuPay ATM-cum-debit cards. Usable at all bank ATMs and for online transactions." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
       { title: "POSB Manual — Account Opening & Operations", source: "Department of Posts", date: "2024" },
       { title: "Government Savings Promotion Act, 1873", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-rd",
@@ -184,11 +184,11 @@ export const products: Product[] = [
       { q: "Can I extend my RD beyond 5 years?", a: "No, 5-year RD cannot be extended. Open a new RD on maturity for continued savings." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
       { title: "Government Savings Promotion Act, 1873 (RD Rules)", source: "Ministry of Finance" },
       { title: "POSB Manual — RD Operations", source: "Department of Posts", date: "2024" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-td",
@@ -218,7 +218,7 @@ export const products: Product[] = [
       { name: "Lump-sum deposit (cheque/cash/NEFT)", required: true },
     ],
     interestRate: "6.9%-7.5% p.a. (Q3 FY27, varies by tenure)",
-    interestRateValue: 7.4,
+    interestRateValue: 7.5,
     compounding: "Quarterly",
     minInvestment: "₹1,000 (multiples of ₹100)",
     maxInvestment: "No limit",
@@ -239,11 +239,11 @@ export const products: Product[] = [
       { q: "Is TD interest taxable?", a: "Yes, fully taxable. TDS of 10% is deducted if interest exceeds ₹40,000/year (₹50,000 for senior citizens). 80C deduction applies only to 5-year TD." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
       { title: "Government Savings Promotion Act, 1873 (TD Rules)", source: "Ministry of Finance" },
       { title: "Income Tax Section 80C — TD Deduction", source: "Income Tax Department" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-mis",
@@ -293,10 +293,10 @@ export const products: Product[] = [
       { q: "Is MIS interest taxable?", a: "Yes, fully taxable. No TDS deducted by post office. You must declare in ITR as 'Income from Other Sources'." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
       { title: "Government Savings Promotion Act, 1873 (MIS Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-scss",
@@ -348,11 +348,11 @@ export const products: Product[] = [
       { q: "What if I retire at 58 — am I eligible?", a: "Only if you're a retired civilian (55+) or defence personnel (50+), applying within 1 month of retirement. Otherwise, wait until you turn 60." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
       { title: "Budget 2023 — SCSS limit raised to ₹30 lakh", source: "Ministry of Finance", date: "2023-02-01" },
       { title: "Government Savings Promotion Act, 1873 (SCSS Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-nsc",
@@ -405,11 +405,11 @@ export const products: Product[] = [
       { q: "Is NSC interest taxable?", a: "Yes, but with the 80C reinvestment benefit (years 2-4), the effective tax is low. Year 5 interest is fully taxable." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
       { title: "Income Tax Section 80C — NSC Deduction", source: "Income Tax Department" },
       { title: "Government Savings Promotion Act, 1873 (NSC Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-kvp",
@@ -440,7 +440,7 @@ export const products: Product[] = [
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
     interestRate: "7.5% p.a. (Q3 FY27, doubles in 115 months)",
-    interestRateValue: 7.4,
+    interestRateValue: 7.5,
     compounding: "Yearly",
     minInvestment: "₹1,000 (multiples of ₹100)",
     maxInvestment: "No limit",
@@ -462,10 +462,10 @@ export const products: Product[] = [
       { q: "Can I transfer KVP to another person?", a: "Yes, KVP can be transferred from one person to another once, with proper endorsement at the post office." },
     ],
     references: [
-      { title: "SB Order 17/2025 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2025-06-30" },
+      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
       { title: "Government Savings Promotion Act, 1873 (KVP Rules)", source: "Ministry of Finance" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-ssa",
@@ -521,7 +521,7 @@ export const products: Product[] = [
       { title: "Sukanya Samriddhi Account Rules, 2016", source: "Ministry of Finance" },
       { title: "Beti Bachao Beti Padhao Campaign", source: "Ministry of Women and Child Development", date: "2015-01-22" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-ppf",
@@ -564,7 +564,7 @@ export const products: Product[] = [
     ],
     faqs: [
       {
-        q: "What is the PPF interest rate for 2025-26?",
+        q: "What is the PPF interest rate for 2026-27?",
         a: "7.1% per annum (compounded yearly), effective Q3 FY27. The rate is revised quarterly by the Ministry of Finance.",
       },
       {
@@ -585,7 +585,7 @@ export const products: Product[] = [
       { title: "PPF Act 1968", source: "Ministry of Finance" },
       { title: "Section 80C, Income Tax Act", source: "Income Tax Department" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-mssc",
@@ -722,7 +722,7 @@ export const products: Product[] = [
       { name: "Medical report (for high SA)", required: false, notes: "Above ₹25,000 SA" },
       { name: "Nomination form", required: true },
     ],
-    interestRate: "Bonus-based (2025-26: WLA ₹80, EA ₹75, AEA ₹70 per ₹1000 SA)",
+    interestRate: "Bonus-based (2024-25 declaration: WLA ₹80, EA ₹75, AEA ₹70 per ₹1000 SA)",
     interestRateValue: null,
     compounding: "Bonus-based (declared annually)",
     minInvestment: "Sum assured: ₹20,000 to ₹50,00,000",
@@ -749,7 +749,7 @@ export const products: Product[] = [
       { title: "PLI Bonus Declaration 2024-25", source: "Directorate of Posts", date: "2024-12-01" },
       { title: "Indian Postal Life Insurance Act, 1884", source: "Government of India" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-rpli",
@@ -780,7 +780,7 @@ export const products: Product[] = [
       { name: "RPLI Proposal Form", required: true },
       { name: "Medical report (for high SA)", required: false, notes: "Above ₹25,000 SA" },
     ],
-    interestRate: "Bonus-based (2025-26: WLA ₹75, EA ₹70, AEA ₹65 per ₹1000 SA)",
+    interestRate: "Bonus-based (2024-25 declaration: WLA ₹75, EA ₹70, AEA ₹65 per ₹1000 SA)",
     interestRateValue: null,
     compounding: "Bonus-based (declared annually)",
     minInvestment: "Sum assured: ₹10,000 to ₹5,00,000",
@@ -807,7 +807,7 @@ export const products: Product[] = [
       { title: "RPLI Bonus Declaration 2024-25", source: "Directorate of Posts", date: "2024-12-01" },
       { title: "Rural Postal Life Insurance Launch — 24 March 1995", source: "Department of Posts", date: "1995-03-24" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-ippb",
@@ -863,7 +863,7 @@ export const products: Product[] = [
       { title: "RBI Payments Bank Guidelines", source: "Reserve Bank of India" },
       { title: "IPPB Annual Report 2024-25", source: "India Post Payments Bank", date: "2025-06" },
     ],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   {
     id: "prod-postal",
@@ -877,7 +877,7 @@ export const products: Product[] = [
     color: "#ea580c",
     tagline: "Mail, parcels, and logistics for every Indian",
     overview:
-      "India Post offers a comprehensive range of postal services covering mail, parcels, logistics, and value-added services. Core services include: Speed Post (express mail, 24-72hr delivery — with the 24/48 Speed Post tiers guaranteeing D+1/D+2 delivery metro-to-metro since 17 March 2026), Registered Post (accountable mail with proof of delivery), Insured Postal Articles (insurance up to ₹100), Value Payable Post (VP — cash on delivery), Money Order (eMO up to ₹50,000), International Mail (UPU), Business Parcel (B2B), Logistics Post (3PL), and Dak Niryat Kendras (export facilitation). India Post also offers Philately services (stamp collection), Postal Life Insurance, and operates 1.55 lakh post offices (largest postal network in the world). Mail Network Optimization Project (MNOP) Phase 3 has reduced Speed Post delivery time to 24 hours on 15 new overnight corridors. Track & Trace is available via India Post website and mobile app.",
+      "India Post offers a comprehensive range of postal services covering mail, parcels, logistics, and value-added services. Core services include: Speed Post (express mail, 24-72hr delivery — with the 24/48 Speed Post tiers guaranteeing D+1/D+2 delivery metro-to-metro since 17 March 2026), Registered Post (accountable mail with proof of delivery), Insured Postal Articles (insurance fee ₹4 up to ₹200 insured value, ₹4 + 1.50% of the excess above ₹200 for Speed Post parcels), Value Payable Post (VP — cash on delivery), Money Order (eMO up to ₹10,000 per money order; iMO ₹1,000-₹50,000), International Mail (UPU), Business Parcel (B2B), Logistics Post (3PL), and Dak Niryat Kendras (export facilitation). India Post also offers Philately services (stamp collection), Postal Life Insurance, and operates 1.55 lakh post offices (largest postal network in the world). Mail Network Optimization Project (MNOP) Phase 3 has reduced Speed Post delivery time to 24 hours on 15 new overnight corridors. Track & Trace is available via India Post website and mobile app.",
     eligibility: [
       "Any individual, business, or organization",
       "International mail: restricted to UPU member countries",
@@ -911,7 +911,7 @@ export const products: Product[] = [
     ],
     faqs: [
       { q: "How do I track my Speed Post article?", a: "Visit indiapost.gov.in or India Post mobile app. Enter the 13-digit tracking number (e.g., EE123456789IN). Track & Trace updates every 4-6 hours." },
-      { q: "What is the maximum parcel weight?", a: "Inland parcel: 20 kg (35 kg with prior approval). International parcel: varies by destination country (typically 20-30 kg)." },
+      { q: "What is the maximum parcel weight?", a: "Inland India Post Parcel: 35 kg (gross or volumetric weight, whichever is more). International parcel: varies by destination country (typically 20-30 kg)." },
       { q: "How long does compensation claim take?", a: "Claims are processed within 6 months of submission. Complex cases (international, high-value) may take up to 1 year. Disbursement via cheque/NEFT." },
       { q: "Can I send valuables by registered post?", a: "Yes, but insure them. Registered post compensation for loss is only ₹100 (ordinary). Insured article compensation = insured value. Gold/diamond: use insured parcel only." },
     ],
@@ -1004,7 +1004,7 @@ export const products: Product[] = [
     icon: "\uD83D\uDCB8",
     color: "#0891b2",
     tagline: "Send money to any address in India — eMO, iMO, and International MO",
-    overview: "India Post Money Order service allows remittance of money to any address in India. Types: (1) Electronic Money Order (eMO) — electronic transmission, max Rs 5,000, commission Rs 1 per Rs 20 or part thereof. (2) Instant Money Order (iMO) — instant transfer, amount Rs 1,000-50,000, commission Rs 100 for Rs 1,000-10,000 and Rs 110 for Rs 10,001-50,000. (3) International Money Order (IMO) — via UPU IFS platform, receive up to Rs 50,000 cash, larger by cheque (max USD 2,500). Smart Money Order via mobile app also available.",
+    overview: "India Post Money Order service allows remittance of money to any address in India. Types: (1) Electronic Money Order (eMO) — electronic transmission, max Rs 10,000, commission Rs 1 per Rs 20 or part thereof. (2) Instant Money Order (iMO) — instant transfer, amount Rs 1,000-50,000, commission Rs 100 for Rs 1,000-10,000 and Rs 110 for Rs 10,001-50,000. (3) International Money Order (IMO) — via UPU IFS platform, receive up to Rs 50,000 cash, larger by cheque (max USD 2,500). Smart Money Order via mobile app also available.",
     interestRate: "N/A (remittance service)",
     interestRateValue: null,
     compounding: "N/A",
@@ -1013,16 +1013,16 @@ export const products: Product[] = [
     tenure: "Instant (iMO) to 1-2 days (eMO)",
     taxBenefit: false,
     riskLevel: "Government-backed remittance",
-    eligibility: ["Any individual with valid ID proof", "eMO: max Rs 5,000 per order", "iMO: Rs 1,000-50,000 per order", "IMO: for international remittance via UPU"],
+    eligibility: ["Any individual with valid ID proof", "eMO: max Rs 10,000 per order", "iMO: Rs 1,000-50,000 per order", "IMO: for international remittance via UPU"],
     documents: [{ name: "Sender & receiver ID proof", required: true }, { name: "Money order form (available at PO)", required: true }],
     claimProcess: ["If undelivered: sender can claim refund at origin PO within 1 year", "Bring MO receipt + ID proof", "Refund processed within 30 days"],
     faqs: [
-      { q: "What is the maximum amount I can send via Money Order?", a: "eMO: Rs 5,000 per order. iMO: Rs 50,000 per order. International MO: receive up to Rs 50,000 cash, larger by cheque (max USD 2,500)." },
+      { q: "What is the maximum amount I can send via Money Order?", a: "eMO: Rs 10,000 per order. iMO: Rs 50,000 per order. International MO: receive up to Rs 50,000 cash, larger by cheque (max USD 2,500)." },
       { q: "What are the charges for Money Order?", a: "eMO: Rs 1 per Rs 20 or part thereof. iMO: Rs 100 (Rs 1,000-10,000) or Rs 110 (Rs 10,001-50,000). IMO: varies by country." },
       { q: "How long does Money Order take?", a: "eMO: 1-2 working days. iMO: instant (within minutes). IMO: 3-7 days depending on destination country." },
     ],
     references: [{ title: "India Post Money Remittance", source: "indiapost.gov.in", url: "https://www.indiapost.gov.in/money-remittance" }],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   // ===== BUSINESS PARCEL =====
   {
@@ -1054,7 +1054,7 @@ export const products: Product[] = [
       { q: "Can I get pickup from my warehouse?", a: "Yes, free pickup is available for contractual customers with minimum 50 parcels per month." },
     ],
     references: [{ title: "India Post Business Parcel", source: "indiapost.gov.in" }],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   // ===== PHILATELY =====
   {
@@ -1086,7 +1086,7 @@ export const products: Product[] = [
       { q: "Are old stamps valuable?", a: "Yes, rare and commemorative stamps can appreciate significantly in value. Philatelic exhibitions and auctions are held regularly." },
     ],
     references: [{ title: "India Post Philately", source: "indiapost.gov.in", url: "https://www.indiapost.gov.in/philately" }],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   // ===== GANGAJAL =====
   {
@@ -1118,7 +1118,7 @@ export const products: Product[] = [
       { q: "How long does delivery take?", a: "3-7 working days via Speed Post, depending on destination." },
     ],
     references: [{ title: "India Post Gangajal Service", source: "indiapost.gov.in" }],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   // ===== DIRECT POST =====
   {
@@ -1150,7 +1150,7 @@ export const products: Product[] = [
       { q: "What type of items can be sent via Direct Post?", a: "Leaflets, brochures, pamphlets, samples, CDs, promotional material. Max weight 50g per article." },
     ],
     references: [{ title: "India Post Direct Post", source: "indiapost.gov.in" }],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   // ===== MEDIA POST =====
   {
@@ -1182,7 +1182,7 @@ export const products: Product[] = [
       { q: "How do I register for Media Post?", a: "Submit RNI registration certificate and publisher declaration at your nearest Head Post Office. Registration is free." },
     ],
     references: [{ title: "India Post Media Post", source: "indiapost.gov.in" }],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
   // ===== E-POST =====
   {
@@ -1214,7 +1214,7 @@ export const products: Product[] = [
       { q: "How long does e-Post delivery take?", a: "24-48 hours from sending to physical delivery at the destination post office." },
     ],
     references: [{ title: "India Post e-Post", source: "indiapost.gov.in" }],
-    lastUpdated: "2026-06-01",
+    lastUpdated: "2026-10-31",
   },
 ];
 
@@ -1239,7 +1239,7 @@ export interface HistoricalRate {
   SSA: number;
 }
 
-// Quarterly historical rates (FY16 Q1 — FY26 Q2). Approximate government-notified rates.
+// Quarterly historical rates (FY16 Q1 — FY27 Q3). Approximate government-notified rates.
 export const historicalRates: HistoricalRate[] = [
   { quarter: "Q1 FY16", date: "2015-04-01", SB: 4.0, RD: 8.4, TD1: 8.4, TD2: 8.3, TD3: 8.3, TD5: 8.5, MIS: 8.4, SCSS: 9.3, NSC: 8.5, KVP: 8.7, PPF: 8.7, SSA: 9.2 },
   { quarter: "Q2 FY16", date: "2015-07-01", SB: 4.0, RD: 8.4, TD1: 8.4, TD2: 8.3, TD3: 8.3, TD5: 8.5, MIS: 8.4, SCSS: 9.3, NSC: 8.5, KVP: 8.7, PPF: 8.7, SSA: 9.2 },
@@ -1421,7 +1421,7 @@ export function getComparisonTable(schemeCodes: SchemeCode[]): ComparisonRow[] {
   const selectedProducts = products.filter((p) => schemeCodes.includes(p.code as SchemeCode));
   const rows: ComparisonRow[] = [
     {
-      feature: "Interest Rate (Q1 FY27)",
+      feature: "Interest Rate (Q3 FY27)",
       values: Object.fromEntries(selectedProducts.map((p) => [p.code, p.interestRate])),
     },
     {
@@ -1712,7 +1712,7 @@ ${r.customerExplanation}`);
 4. Set up standing instruction for monthly deposits (RD/SSA)
 5. Download 'PostInfo' mobile app to track your investments
 
-*This recommendation is based on your inputs. For personalised advice, please consult our post office staff. Interest rates are as of Q1 FY27 and subject to quarterly revision by Government of India.*`);
+*This recommendation is based on your inputs. For personalised advice, please consult our post office staff. Interest rates are as of Q3 FY27 and subject to quarterly revision by Government of India.*`);
 
   return parts.join("\n\n");
 }

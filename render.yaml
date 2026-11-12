@@ -1,0 +1,44 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Render blueprint — DAK 360 web service (Next.js in Docker)
+#
+# Deploy: Render Dashboard → New → Blueprint → select this repository.
+# The Go backend (dak-os-backend) already runs as a separate Render service
+# and is reached through the /api/v1/* rewrite in next.config.ts.
+#
+# IMPORTANT: after the first deploy, set the secrets in the Render dashboard
+# (Environment → Add secret): DAKOS_ADMIN_PASSWORD, DAKOS_AUTH_SALT,
+# DAKOS_ADMIN_EMAIL, and the OTP gateway keys. Never commit real secrets.
+# ═══════════════════════════════════════════════════════════════════════════
+services:
+  - type: web
+    name: dak360
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:/tmp/custom.db
+      # Secrets — set real values in the Render dashboard (sync: false keeps
+      # them out of the repo):
+      - key: DAKOS_ADMIN_PASSWORD
+        sync: false
+      - key: DAKOS_AUTH_SALT
+        sync: false
+      - key: DAKOS_ADMIN_EMAIL
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_APP_PASSWORD
+        sync: false
+      - key: DAKOS_ADMIN_MOBILE
+        sync: false
+      - key: MSG91_AUTH_KEY
+        sync: false
+      - key: ZAI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
