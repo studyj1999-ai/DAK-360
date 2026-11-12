@@ -294,136 +294,118 @@ export const studyPacksRms: StudyPack[] = [
   },
 
   // ==========================================================================
-  // ch-24 — Mail Guard Responsibilities
+  // ch-24 — Postal Manual Vol VII (Paper II syllabus block)
+  // Pack carries ONLY genuine Vol VII extras, each attributed: the books and
+  // hand-bags rules that sit between the syllabus topics in Ch. II, the
+  // Record-Office attendance rule, the forms table, and book-based PYQs.
+  // The twelve syllabus topics themselves live verbatim in the chapter.
   // ==========================================================================
   {
     chapterId: "ch-24-mail-guard-responsibilities",
     deepDiveAddendum: [
       {
-        heading: "The mail guard's manifest — MS-1 on the move",
-        text: "Before the train moves, the paperwork must be complete. The dispatching officer makes over the night's bags to the Mail Guard against the Delivery List, Form MS-1, which enumerates every bag by number, label and destination. The Mail Guard counts the bags, examines each seal, and only then signs — his signature is the moment custody passes. The same list travels with him: at every wayside exchange he endorses it, and at the destination station the receiving officer signs it again. Between the two signatures, every bag in the van is legally his, and the MS-1 is the map of that responsibility.",
-      },
-      {
-        heading: "Custody during the run",
-        text: "Once the van door locks, the Mail Guard is a treasury on wheels. The van is locked with his personal lock and the key never leaves him; no unauthorised person may enter, and through bags — those addressed to offices beyond the route — stay untouched on the rack. He guards the mail against theft, tampering, rain and dust, stacks the bags so labels stay readable and damage stays away, and allows no flame in or near the van. If anything goes wrong — delay, cancellation, theft — his first duties are the same: protect the mail, inform the nearest station master, and report to the RMS office.",
-      },
-      {
-        heading: "Exchanges at wayside stations",
-        text: "A wayside exchange is a drill performed against the clock. The train halts for two to five minutes; the Mail Guard opens the van, receives the local agent's bags after counting them and examining their seals, hands over the bags addressed to that station against the agent's signature, enters every movement in his MG-1 journal, and re-locks the van before the train moves. Nothing may be left undone, because an unrecorded bag becomes an untraceable bag. In computerised divisions the same drill runs on the e-MGJ tablet: each bag's barcode is scanned at receipt and at handover, and the chain of custody writes itself.",
+        heading: "How Volume VII organises the twelve syllabus topics",
+        text: "The exam's Volume VII block is not one chapter of the manual but three: Chapter II, 'General Rules for Transit Sections and Mail Offices', supplies topics (a) to (i) as its Rules 20 to 46; Chapter IV, 'Transit Sections and Transit Mail Offices', supplies the Mail Guard's duties (Rule 105) and his final duties (Rule 115); and Chapter V, 'Record Offices', supplies the B Orders, T.B. Orders and the A orders of Rules 137 and 142. Read in that order, the twelve topics form one working day of a set — from the stamps and seals and the portfolio, through the exchange and disposal of mails, to the mail abstract, the daily report and the final duties before quitting the van or office.",
       },
     ],
     officialExtracts: [
       {
-        heading: "Receipts at every interchange",
-        text: "Receipts must be taken in hand-to-hand exchange at every interchange of mail. The receiving officer's signature on the Delivery List is the legal proof that custody of the bags has passed.",
-        source: "Postal Manual Vol VII, Rule 11",
+        heading: "Books supplied to each set (the rule between syllabus topics a and b)",
+        text: "The following books are supplied to each set: (a) Sorting list (to be supplied to Sorting Mail Offices); (b) Guidance book (not supplied to transit mail offices/sections); (c) Book of service message forms; (d) Order Book (see Note 2 to Rule 157, Postal Manual, Volumes V and VII); (e) A copy of the 'Telegraphic Message Code'; (f) Post Office Guide Volumes I and II (not supplied to Sections); (g) Post Office Guide Volume III (list of Post Offices); (h) Classified List of Post Offices and RMS offices and sections; (i) Due Mail List (contains the sorting list also); (j) PIN Code Directory (not supplied to Transit mail offices/sections); (k) MMS schedules/Air schedules (not to be supplied to transit sections). Each Order Book has 200, and each Guidance Book 100 serially numbered pages. The wilful removal of a page will be regarded as a serious offence and render the offender liable to dismissal.",
+        source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 21",
       },
       {
-        heading: "The Mail Guard's Journal",
-        text: "The Mail Guard's Journal (Form MG-1) is a permanent record. It shows, for every bag in custody, the bag number and label particulars, where it was received, where it was exchanged or delivered, and the signature of the receiving officer at each exchange; it is preserved for audit by the Divisional Office.",
-        source: "Postal Manual Vol VII, Rule 17",
+        heading: "Hand-bags (the rule after Stationery)",
+        text: "A hand bag is supplied to each Sorting Assistant, each Mail Guard and each Van Attendant of a section in which to keep his personal luggage. This hand bag and roll of bedding not exceeding 1 metre by 1.2 metre in girth are the only articles of personal property that may be taken into the mail van. Any Inspecting Officer has authority to require a Sorting Assistant, Mail Guard or Van Attendant to open his hand bag or bedding to see whether it contains any article which is not supposed to be with the official.",
+        source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 24",
       },
       {
-        heading: "Exchange at wayside stations",
-        text: "At each interchange station the Mail Guard opens the van, receives bags from the local post office agent after verifying their count and seals, hands over the bags addressed to that station against signature, records the exchange in his journal, and re-locks the van.",
-        source: "Postal Manual Vol VII — transit section working",
+        heading: "Attendance at the Record Office",
+        text: "All officials must, unless exempted from Record Office attendance, attend punctually at the record or sub-record office to which they are attached during attendance hours, and sign the attendance book. Any such official failing to attend will be treated as absent without leave, unless he produces a medical certificate or obtains leave due beforehand. Sorting Assistants/Mail Guards should bring with them their metal tokens and rough notebooks. The Mail Agent/Mail Guard of a set of a section should also see that the portfolio of the set has been brought to the Record Office.",
+        source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 26",
       },
     ],
     officialTables: [
       {
-        title: "The mail guard's records",
-        columns: ["Record", "What it captures", "When it is used"],
+        title: "The set's working forms — as named in Volume VII",
+        columns: ["Form", "What it is", "Where the book names it"],
         rows: [
           [
-            "Delivery List (MS-1)",
-            "Every bag made over — by number, label and destination",
-            "At receipt, at each exchange, at final handover",
+            "M.S.83",
+            "The daily report of the set, written from the rough notebooks and submitted through the Record Officer",
+            "Ch. II, Rule 28",
           ],
           [
-            "Mail Guard's Journal (MG-1)",
-            "Chronological record of all bags in custody",
-            "Throughout the trip; submitted for audit after",
+            "M-42",
+            "The mail abstract of a transit section — two parts, 'Mails' and 'Bags'",
+            "Ch. II, Rule 39",
           ],
           [
-            "e-MGJ",
-            "The same journal, electronic, with barcode scans",
-            "In computerised divisions",
+            "M-43",
+            "The mail abstract of a mail office",
+            "Ch. II, Rule 39",
+          ],
+          [
+            "MS-28",
+            "The Mail Peon's Book — receipt taken by the mail carrier where a mail list is used",
+            "Ch. II, Rule 40(4)",
+          ],
+          [
+            "Due Mail List",
+            "Shows the stations (section) or hours (mail office) of receipt and dispatch, and when mails travel in transit bags",
+            "Ch. II, Rules 21 and 40(1)",
+          ],
+          [
+            "Guidance book",
+            "100 serially numbered pages; the B Orders concerning a set are copied into it",
+            "Ch. II, Rule 21; Ch. V, Rule 137",
+          ],
+          [
+            "Order Book",
+            "200 serially numbered pages; issued under Note 2 to Rule 157, Postal Manual, Volumes V and VII",
+            "Ch. II, Rule 21",
           ],
         ],
-        source: "Postal Manual Vol VII — transit sections",
-      },
-      {
-        title: "Emergencies on the run",
-        columns: ["Situation", "The Mail Guard's duty"],
-        rows: [
-          [
-            "Train delayed",
-            "Intimate the destination office through the nearest station master",
-          ],
-          [
-            "Train cancelled",
-            "Arrange alternative transport for the mail and intimate all concerned offices",
-          ],
-          [
-            "Theft or tampering",
-            "Report immediately to the nearest station master and the RMS office, and lodge an FIR",
-          ],
-        ],
-        source: "Postal Manual Vol VII, Rule 7",
+        source: "Postal Manual Vol VII, Ch. II — Rules 21, 28, 39, 40",
       },
     ],
     extraRules: [
       {
-        ruleNumber: "Postal Manual Vol VII — custody of the postal van",
+        ruleNumber: "Rule 43 · Prompt entry of unusual mails in mail lists",
         ruleText:
-          "The postal van is locked with the Mail Guard's personal lock and the key remains with him; no unauthorised person may enter the van.",
+          "43. Prompt entry of unusual mails in mail lists — (1) As soon as the mails received have been disposed of, the forward unusual bags received should be at once entered in the mail lists with which they are to be dispatched. This duty must invariably be performed before the arrival of the train at the next station in the case of a section, and before the bags are placed in the mail box in the case of a mail office; if this is done, it will be impossible for unusual mails to be left behind.\n\n(2) If a special mail list is prescribed, one should be prepared.",
         plainExplanation:
-          "One lock, one key, one custodian — that is what makes responsibility for the mail traceable.",
-        source: "Postal Manual Vol VII — transit sections",
+          "Enter every unusual forward bag at once — before the next station or the mail box — and an unusual mail can never be left behind.",
+        source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 43",
       },
       {
-        ruleNumber: "Postal Manual Vol VII — running allowance",
+        ruleNumber: "Rule 33 · Attendance of set on Railway Platform",
         ruleText:
-          "Mail Guards receive a running allowance based on the distance travelled, in addition to basic pay.",
+          "33. Attendance of set on Railway Platform — At all changing stations, the relieving set should be present on the platform before the arrival of the train by which it has to proceed. At all other stations where trains are made up, the set about to proceed on a trip should be present at the hour fixed by the Superintendent which will be at least half an hour before the departure of the train. Approval of the Head of the Circle must be obtained if early attendance beyond half an hour is required, as a regular measure.",
         plainExplanation:
-          "The job is measured in kilometres and unusual hours; the allowance pays for both.",
-        source: "Postal Manual Vol VII — running allowance",
-      },
-      {
-        ruleNumber: "Postal Manual Vol VII — through bags",
-        ruleText:
-          "Bags addressed to offices beyond the route travel as through bags: they are not exchanged at intermediate stations and remain in the van.",
-        plainExplanation:
-          "Through bag = no wayside exchange; it rides sealed from origin to destination.",
-        source: "Postal Manual Vol VII — transit sections",
+          "Relieving set on the platform before the train arrives; elsewhere at least half an hour before departure — and anything earlier needs the Head of the Circle's approval.",
+        source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 33",
       },
     ],
     extraPyqs: [
       {
-        year: 2021,
+        year: 2020,
         examCode: "POSTMAN_MG",
-        question: "The postal van of a train carrying mail is locked:",
-        answer: "With the Mail Guard's personal lock, and the key stays with him",
+        question:
+          "The set about to proceed on a trip must be present at the station where trains are made up at least ______ before the departure of the train:",
+        answer: "Half an hour",
         explanation:
-          "One lock and one key make the Mail Guard the sole custodian of the van between exchanges.",
-      },
-      {
-        year: 2023,
-        examCode: "MTS",
-        question: "After each trip, the Mail Guard's Journal is:",
-        answer:
-          "Submitted to the dispatching office and audited monthly by the Divisional Office",
-        explanation:
-          "Vol VII Rule 17 — the journal is a permanent record and the primary evidence in any inquiry into loss of mail.",
+          "Rule 33 of Postal Manual Vol VII — the hour is fixed by the Superintendent but will be at least half an hour before departure; earlier attendance beyond half an hour as a regular measure needs the Head of the Circle's approval.",
       },
       {
         year: 2019,
         examCode: "POSTMAN_MG",
-        question: "A 'through bag' is one which:",
+        question:
+          "Wilful removal of a page from the Order Book or Guidance Book supplied to a set is regarded as:",
         answer:
-          "Travels from the originating RMS to the destination RMS without exchange at intermediate stations",
+          "A serious offence rendering the offender liable to dismissal",
         explanation:
-          "Through bags stay in the van at wayside stations; only bags addressed to those stations are exchanged.",
+          "Rule 21(2) of Postal Manual Vol VII — each Order Book has 200 and each Guidance Book 100 serially numbered pages, and wilful removal of a page is a serious offence punishable up to dismissal.",
       },
     ],
   },

@@ -620,202 +620,243 @@ const ch23: ChapterEnrichment = {
 };
 
 // ============================================================================
-// CHAPTER 24 — Mail Guard Responsibilities
+// CHAPTER 24 — Postal Manual Vol VII (Paper II syllabus block)
+// Every extract below is Vol VII's own text (condensed, faithful), cited by
+// chapter and rule. No invented forms or figures.
 // ============================================================================
 const ch24: ChapterEnrichment = {
   chapterId: "ch-24-mail-guard-responsibilities",
   manualVault: [
     {
-      label: "Vol VII Ch 2 — The travelling custodian",
+      label: "Rule 20 — The insurance seal never leaves the HSA",
       extract:
-        "The Mail Guard is responsible for the safe custody and proper exchange of mail bags during transit.",
+        "Each set of a Sorting Mail Office is further supplied with an insurance seal, enclosed in a box provided with a lock and key. The insurance seal must always remain in the possession of the Head Sorting Assistant who will be held responsible for its safe custody.",
       decode:
-        "One sentence defines the whole job: between the dispatching RMS office and the destination, every bag in the van belongs to the Mail Guard. He is the Post Office's legal representative on a vehicle the Department does not own — a train guard's van, a bus luggage hold, a steamer deck.",
-      source: "Postal Manual Vol VII, Chapter 2 (General Rules for Transit Sections)",
+        "Every set carries four stamps and seals — date stamp, name stamp, date-seal and the 'Detained Late Fee Not Paid' stamp — but only the insurance seal has a rule of custody written around it: locked box, always with the Head Sorting Assistant, personal responsibility. The examiner asks exactly that.",
+      source: "Postal Manual Vol VII, Ch. II, Rule 20(2)",
     },
     {
-      label: "Rule 11 — No signature, no transfer",
+      label: "Rule 22 — The portfolio is a personal trust",
       extract:
-        "Receipts must be taken in hand-to-hand exchange at every interchange of mail.",
+        "The portfolio will always remain in the personal custody of the Head Sorting Assistant/Mail Guard who will be responsible for its safety, and to enable him to do so, the means for locking up or securing the portfolio will be provided both at headquarters and outstation.",
       decode:
-        "Every bag that leaves the Mail Guard's hands must be paid for with a signature on the Delivery List — and every bag he receives must be paid for with his own. The signature is the legal boundary of responsibility: before it, the bag is yours; after it, it is mine.",
-      source: "Postal Manual Vol VII, Chapter I, Rule 11",
+        "The rule names the custodian twice over — Head Sorting Assistant OR Mail Guard (remember the chapter note: whoever commands the set) — and obliges the Department to give him somewhere to lock it, at both ends of the run. Custody travels with the person, not with the office.",
+      source: "Postal Manual Vol VII, Ch. II, Rule 22(3)",
     },
     {
-      label: "Rule 17 — The journal that outlives the journey",
+      label: "Rule 28 — The daily report is M.S.83",
       extract:
-        "The Mail Guard's Journal (Form MG-1) is a permanent record and shall be preserved for audit.",
+        "The Head Sorting Assistant is required to submit to the Superintendent (or the Superintendent (Sorting) as the case may be) through the Record Officer, a daily report in which the irregularities observed by him, or reported to him by the other Sorting Assistants of the set must be brought to notice. The daily report should be written by the Head Sorting Assistant from the rough notebooks of the set.",
       decode:
-        "The journal is a chronological biography of every bag: number and label details, where and when received, where and when exchanged or delivered, and the receiving officer's signature at each interchange. It is submitted to the dispatching office after each trip, audited monthly by the Divisional Office, and preserved as permanent record — because it is the primary evidence in any mail-loss inquiry.",
-      source: "Postal Manual Vol VII, Chapter I, Rule 17",
+        "Three facts carry the marks: the form (M.S.83), the route (through the Record Officer to the Superintendent), and the source (the rough notebooks of the set — the report is compiled, never composed from memory). Even the Speed Post Centre supervisor uses the same MS (83).",
+      source: "Postal Manual Vol VII, Ch. II, Rule 28",
     },
     {
-      label: "Rule 7 — Mail never waits for a cancelled train",
+      label: "Rule 39 — Two abstracts, two forms, two parts",
       extract:
-        "On interruption to mail movement, the Mail Guard must arrange alternative transport and intimate all concerned offices.",
+        "Mail abstract (M-42 for Transit Sections and M-43 for Mail Offices). The mail abstract is divided into two parts, viz., 'Mails' and 'Bags'.",
       decode:
-        "The Mail Guard cannot abandon the mail because the train did. Delay: inform the destination office through the nearest station master. Cancellation: find another train or a road van and inform the destination RMS, the originating RMS and the Divisional Office. Theft: report to the station master and the RMS office, and lodge an FIR.",
-      source: "Postal Manual Vol VII, Chapter I, Rule 7",
+        "The form number encodes the workplace: M-42 rides the trains with transit sections, M-43 sits in mail offices. And every abstract balances in two columns — Mails and Bags — with the totals of forward bags agreeing on both sides.",
+      source: "Postal Manual Vol VII, Ch. II, Rule 39",
     },
     {
-      label: "Rule 9-B — Where the Mail Guard doubles as chief",
+      label: "Rule 40 — Take first, give first; never let the carrier in",
       extract:
-        "A Transit Mail Office is in charge of a Mail Agent or Mail Guard.",
+        "The Mail Agent/Mail Guard of a section... should, on the arrival of the train at a station where mails are to be exchanged, take delivery of the mails for the set before giving out those for dispatch... The carrier... is not permitted to enter the van and whenever possible, the bags should be passed through the door/window of the van.",
       decode:
-        "At light transit points the roles blend: the same official who guards mail on wheels may also run the TMO that merely receives and forwards closed bags. Remember the pairing — TMOs are commanded by Mail Agents or Mail Guards, never by sorting supervisors.",
-      source: "Postal Manual Vol V, Chapter I, Rule 9-B",
+        "Two asymmetries worth marks: a section's Mail Guard RECEIVES first (his space is cramped, mail already in the van must be accounted for), while a mail office's Mail Agent GIVES first. And the carrier never steps inside the van — bags pass through the door or window, keeping custody clean.",
+      source: "Postal Manual Vol VII, Ch. II, Rule 40(2)-(3)",
     },
     {
-      label: "Rule 1 (note) — Why the Mail Guard no longer sorts",
+      label: "Rule 42 — The mail box and the key",
       extract:
-        "With the discontinuation of in-train sorting, most mail is now sorted at fixed Sorting Mail Offices, and the Mail Guard's role is purely custody and exchange.",
+        "The forward bags received by a sorting or transit mail office... will remain in the custody of the Head Sorting Assistant until it is time to dispatch them; and so long as the bags are not disposed of, they must be kept locked up in the mail box, the key of which must always be retained by the Head Sorting Assistant on his person.",
       decode:
-        "History compressed into a note: sorting sections once worked mail on moving trains; that work has moved ashore to SMOs. What remains on wheels is the older, tougher duty — keeping sealed bags safe and exchanging them against signatures.",
-      source: "Postal Manual Vol VII, Chapter I, Rule 1 (note)",
+        "Undisposed bags are not left on a rack — they go into the mail box, and the key lives on the HSA's person, not in a drawer. The rule makes delay safe: even bags waiting for the next dispatch stay under lock.",
+      source: "Postal Manual Vol VII, Ch. II, Rule 42(3)",
     },
     {
-      label: "Vol VII Ch 2 — Protecting the van",
+      label: "Rule 105 — When the Mail Guard's clock starts and stops",
       extract:
-        "During the journey the Mail Guard protects the mail from theft (van locked at all times), tampering (no unauthorised persons in the van), weather (bags covered if the van leaks), fire (no smoking or open flame) and mishandling (bags stacked carefully to prevent damage).",
+        "His responsibility begins when articles are cleared from letter-boxes or when closed mails are made over to him by a section, office or carrier, and continues until the bags are delivered or dispatched to destination.",
       decode:
-        "Five threats, five habits. The van is locked with the Mail Guard's PERSONAL lock and he keeps the key; the compartment marked 'POSTAL' is reserved for the Department; and discipline inside the van is his to enforce. Physical security is the quiet 90 percent of the job.",
-      source: "Postal Manual Vol VII, Chapter 2 (General Rules for Transit Sections)",
+        "One sentence the examiner loves: the Mail Guard answers for mail from the letter-box (or the first hand-over) to delivery or dispatch to destination. Note the twin limits — he never touches the CONTENTS of closed mails made over to him, but transit bags addressed to his own set are his to open and dispose of.",
+      source: "Postal Manual Vol VII, Ch. IV, Rule 105(1)",
+    },
+    {
+      label: "Rule 137 — B orders live in the guidance book",
+      extract:
+        "On receipt of a B order from the Superintendent, the Record Officer should have it neatly copied by one of the Sorting Assistants into the guidance book of each set concerned. The T.B. Orders or the Tour Orders received from the Superintendent should be filed separately in a guard file.",
+      decode:
+        "The order family has fixed addresses: B orders are COPIED into the guidance book of every set they concern (and only those), T.B./Tour orders are FILED in a guard file, and the staff initial each order as evidence of having understood it. A orders, by contrast, live inside the corrected copies of sorting lists — in red ink (Rule 142).",
+      source: "Postal Manual Vol VII, Ch. V, Rule 137(1)",
     },
   ],
   factTables: [
     {
-      title: "The Mail Guard's kit",
-      columns: ["Item", "Purpose"],
+      title: "The stamps and seals of a set",
+      columns: ["Item", "Who keeps it", "The rule"],
       rows: [
-        ["Personal lock and key", "The postal van is locked with his own lock; the key never leaves his person"],
-        ["Delivery List (Form MS-1)", "The manifest of bags received, exchanged and delivered — signed at every interchange"],
-        ["Mail Guard's Journal (Form MG-1)", "Chronological record of every bag: where received, where exchanged, with signatures"],
-        ["Tablet or scanner (e-MGJ)", "Electronic journal — each bag's barcode scanned at receipt and exchange, recording the chain of custody automatically"],
+        [
+          "Date stamp, name stamp, date-seal",
+          "The set; type not in use and name stamps in the Record Office",
+          "Rule 20(1), (3)",
+        ],
+        [
+          "'Detained Late Fee Not Paid' stamp",
+          "Every set; also offices/sections dealing with letter box clearance",
+          "Rule 20(1), Note",
+        ],
+        [
+          "Insurance seal",
+          "Always in the possession of the HSA, in a box with lock and key",
+          "Rule 20(2)",
+        ],
+        [
+          "Special date seals",
+          "Registration, parcel and mail departments, when separately staffed",
+          "Rule 20, Note",
+        ],
       ],
-      note: "The lock is physical custody; the two forms are legal custody. Modern divisions replace the paper journal with e-MGJ, never with nothing.",
-      source: "Postal Manual Vol VII, Chapter I, Rules 11 and 17; Postal Manual Vol VII, Chapter 2",
-      tone: "orange",
+      note: "Four stamps and seals for every set; the insurance seal is the only one with a personal-custody rule written around it.",
+      source: "Postal Manual Vol VII, Ch. II, Rule 20",
+      tone: "amber",
     },
     {
-      title: "Emergencies on the line",
-      columns: ["Situation", "First duty", "Then"],
+      title: "The portfolio and the sealed bag — the two kits of Rule 22",
+      columns: ["Carried in the portfolio", "Carried in the sealed bag"],
       rows: [
         [
-          "Train delayed",
-          "Intimate the destination office through the nearest station master",
-          "Record actual times of every interchange in the journal",
+          "Acme covers; bundles of work papers; stamps and seals",
+          "Sweeping brush; labels for bags",
         ],
         [
-          "Train cancelled mid-journey",
-          "Arrange alternative transport — another train or a road van",
-          "Intimate the destination RMS, the originating RMS and the Divisional Office",
+          "Writing materials; ink pad with tin case; rubber stamping pad",
+          "Late fee notice board; jute twine; ball twine",
         ],
         [
-          "Theft or tampering",
-          "Report to the nearest station master and the RMS office",
-          "Lodge an FIR immediately",
+          "Parrot-billed scissors; pen knife; poker; type tweezer; brass files",
+          "The seal holders and wooden blocks; sealing wax",
         ],
         [
-          "Damaged seal or torn bag at exchange",
-          "Note the discrepancy on the Delivery List before signing",
-          "Intimate the dispatching office immediately",
+          "First Aid Box; box of 'safety' matches; duster; carbolic soap",
+          "Stamp brush; covers, etc.",
+        ],
+        [
+          "Due Mail Lists; memo of distribution of work; error book",
+          "(The sealed bag travels with the set, outside the portfolio)",
+        ],
+        [
+          "Order Book; book of service message forms; Telegraph Message Code; wax heater",
+          "(Both move by the set with a remark on the mail list, outside the total)",
         ],
       ],
-      note: "In every emergency the pattern is identical: secure the mail, then inform. Doing one without the other is half an answer in the exam and half a procedure in real life.",
-      source: "Postal Manual Vol VII, Chapter I, Rules 7 and 11",
-      tone: "rose",
+      note: "Two lists, one rule: the portfolio is the locked working kit in the personal custody of the HSA/Mail Guard; the sealed bag carries the sweep-and-seal kit.",
+      source: "Postal Manual Vol VII, Ch. II, Rule 22(2), (4)",
+      tone: "teal",
     },
   ],
   caseStudies: [
     {
-      title: "The night the Patna mail arrived late — what the Mail Guard wrote",
+      title: "The bag with the defective seal — what the rough notebook earns",
       story:
-        "Dense fog holds the Patna-bound mail train for five hours at an intermediate junction. The Mail Guard walks to the station master's office and sends word ahead to the destination RMS that the mail will arrive late. Through the fog-bound night, every interchange in his journal is entered with the ACTUAL time of exchange, not the timetable time; at each halt the local agent signs against the bags handed over. When the train finally reaches Patna at 9 AM instead of 4:30, the receiving officer notes the late receipt on the Delivery List, both officers sign, and the Mail Guard submits his journal at his base office. At the monthly audit, the five-hour delay stands fully explained — by the intimation sent at the junction and the honest times in the journal.",
+        "At a wayside exchange a Mail Guard receives a bag whose fastening is defective and the seal shows signs of tampering. He does not refuse the mail — he receives it, notes the condition in his rough notebook then and there, and that evening the entry travels into the daily report (M.S.83) under the irregularities of Rule 29(f) — 'receipt of a bag in damaged condition, or insecurely fastened, or with the fastening or seal defective, or showing signs of tampering'. Because the case involves signs of damage, he is guided by the instructions of Chapter 3 on investigations in the Postal Manual, Volume V, and attaches the seal and twine to his daily report as prescribed. The dispatching office is answerable from the moment the defective seal is documented.",
       lesson:
-        "Rule 7 plus Rule 17 in one night: intimate through the station master, and let the journal record reality. A delay that is documented becomes history; a delay that is papered over becomes an inquiry.",
+        "Rule 29(f) plus Rule 29(2): a damaged or defective bag is not rejected — it is RECEIVED, NOTED and REPORTED, with the seal and twine attached where prescribed. The rough notebook entry is the birth certificate of the inquiry.",
     },
     {
-      title: "The torn bag at Katpadi junction",
+      title: "The Cage T.B. that arrived addressed to the terminal office",
       story:
-        "The train halts at Katpadi for three minutes. Among the bags the local agent offers, the Mail Guard spots one with a broken seal and torn canvas. He does not refuse the exchange — the mail must move — but he accepts the bag against a written note of the damaged seal on the Delivery List, gets the local agent's signature on that note, and records the condition in his journal. At the destination, the note travels with the bag to the receiving RMS officer, who intimates the dispatching office. The inquiry that follows traces the bag's last sealed handler in a single evening.",
+        "A mail van's Cage T.B. is closed at the originating station by its mail office and addressed to the mail office of the terminal station. On arrival, the Head Sorting Assistant enters the van and first examines the Cage T.B.'s seal and fastening to ascertain whether they have been tampered with. Only then does he open it — and inside, he examines the seals, cords, labels and condition of every bag and checks them against the mail list contained in it, before taking delivery of the bags. The key of the Cage T.B. never travelled in the cage: it was forwarded separately, in a sealed cover.",
       lesson:
-        "Never accept a defective bag silently. The note on the Delivery List fixes the exact point where the chain of custody shows damage — before the note, the tear is the dispatching office's question; without the note, it becomes the Mail Guard's problem.",
+        "Rule 41 in four beats — examine the outside (seal and fastening), open, check the inside against the mail list found within, take delivery. And the key rides apart, in a sealed cover: the lock and its key never travel together.",
     },
   ],
   examTraps: [
-    "Mail Guard vs Sorting Assistant vs Postman: the Mail Guard travels with the mail, the Sorting Assistant sorts at a fixed office, the postman delivers at the door. A question that has the Mail Guard 'sorting articles' has confused him with an SA.",
-    "The Mail Guard does not sort — with in-train sorting mostly discontinued (Vol VII Rule 1 note), his work is custody and exchange only.",
-    "Through bag vs transit bag: a through bag rides untouched from the originating RMS to the destination RMS; a transit bag is a closed bag containing other closed bags, addressed to a transit office where the inner bags are opened and sorted further.",
-    "An exchange is legally complete only when the receiving officer signs the Delivery List (Rule 11) — without the signature, the Mail Guard remains accountable for the bag.",
-    "MG-1 vs MS-1: the journal (MG-1) is the Mail Guard's own chronological record; the Delivery List (MS-1) is the manifest exchanged against. Swapping the two form numbers is a classic distractor.",
-    "The journal is submitted to the dispatching RMS office after each trip and audited monthly by the Divisional Office — it is a permanent record under Rule 17, not a trip notebook.",
+    "M.S.83 (daily report) vs M-42/M-43 (mail abstract) vs MS-28 (Mail Peon's Book) — three form numbers, three jobs; swapping them is the classic distractor.",
+    "M-42 belongs to transit sections, M-43 to mail offices — the examiner flips them.",
+    "Exchange order trap: the SECTION's Mail Guard takes delivery FIRST; the MAIL OFFICE gives out FIRST (Rule 40(2)).",
+    "The Mail Guard 'has nothing to do with the articles contained in the closed mails made over to him' (Rule 105) — yet the transit bags addressed to his own section or office ARE his to open (Rule 42(1)). Both halves of that sentence are asked.",
+    "The insurance seal belongs to the set of a Sorting Mail Office — always in the HSA's possession, in a box with a lock and key (Rule 20(2)).",
+    "B Orders are COPIED into the guidance book of each set concerned; T.B./Tour Orders are FILED in a guard file — never the other way round (Rule 137).",
+    "The Cage T.B. key never rides inside the cage — it is forwarded in a sealed cover (Rule 41).",
+    "The set's monthly stationery is drawn on the 1st of every month, kept in a spare bag closed and sealed with the DATE SEAL of the set (Rule 23(3)) — not the insurance seal, not the name stamp.",
   ],
   rapidFire: [
-    "Mail Guard = the Post Office's travelling custodian on train, bus or steamer.",
-    "He reports at the dispatching RMS office 30 to 60 minutes before departure.",
-    "He verifies bag count and examines seals BEFORE signing for receipt.",
-    "The postal van is locked with his personal lock; he keeps the key.",
-    "The compartment marked 'POSTAL' is reserved for the Department — no unauthorised person may enter.",
-    "Most stations give the Mail Guard only 2 to 5 minutes for an exchange.",
-    "Exchange steps: open van, receive (verify count and seals), hand over (take signature), record in journal, re-lock.",
-    "Through bags are not exchanged at intermediate stations.",
-    "On delay: inform the destination office through the nearest station master.",
-    "On cancellation: arrange another train or road van and intimate all concerned (Rule 7).",
-    "On theft or tampering: report to the station master and the RMS office, and lodge an FIR.",
-    "e-MGJ is the electronic journal — each bag's barcode scanned at receipt and at every exchange.",
+    "Four stamps and seals per set: date stamp, name stamp, date-seal, 'Detained Late Fee Not Paid' stamp (Rule 20).",
+    "Insurance seal: always in the HSA's possession, in a box with a lock and key.",
+    "Type not in use and name stamps: kept in the Record Office.",
+    "Portfolio: locked, painted with the designation of the section and the number of the set.",
+    "Portfolio custody: personal — Head Sorting Assistant/Mail Guard, at headquarters and outstation.",
+    "Sealed bag kit: sweeping brush, labels, late fee notice board, jute and ball twine, seal holders and wooden blocks, sealing wax, stamp brush.",
+    "Daily report: M.S.83, written from the rough notebooks, submitted through the Record Officer.",
+    "Mail abstract: M-42 for transit sections, M-43 for mail offices — parts 'Mails' and 'Bags'.",
+    "Mail abstract completed before the terminal station (section) or before closing work for the day (mail office).",
+    "Section takes delivery first; mail office dispatches first (Rule 40(2)).",
+    "The carrier never enters the van — bags pass through the door or window.",
+    "Where no mail list is used, the receipt is taken in the receipt book; otherwise in the Mail Peon's Book (MS-28).",
+    "Cage T.B.: examine seal and fastening, open, check seals, cords, labels and bag condition against the mail list inside — key in a sealed cover.",
+    "Forward bags for stations within the beat: transit bags or hooks in station order (Rule 42(2)).",
+    "Transit bags are closed and sealed only under the direct supervision of the official in charge (Rule 45(2)).",
+    "Mail Guard's responsibility: from the letter-box or first hand-over until delivery or dispatch to destination (Rule 105).",
+    "Final duties: fittings examined, stamps/seals/books back in the portfolio, empty bags bagged for return, mails over to the relieving set with the sectional mail list (Rule 115).",
+    "B Orders: guidance book of each set concerned. T.B./Tour Orders: guard file (Rule 137).",
+    "A orders: sorting-list changes carried into corrected copies in red ink, quoting number and date of the order (Rule 142).",
   ],
   extendedRules: [
     {
-      ruleNumber: "Postal Manual Vol VII, Rule 11",
+      ruleNumber: "Rule 34 · Change of sets at changing stations",
       ruleText:
-        "Receipts must be taken in hand-to-hand exchange at every interchange of mail; the receiving officer's signature on the Delivery List is the legal proof of custody transfer.",
+        "34. Change of sets at changing stations — (1) When the mails to be delivered at the changing station by the relieved set have been handed out, the Mail Agent/Mail Guard of the relieving set should enter the van and take over the mail bags to be transferred to his charge by the relieved set. After this is done, the officials of the relieved set have to quit the van and the other officials of the relieving set should enter.\n\n(2) When the bags received by a section are many, either at the originating station or any intermediate station, and when it is not found possible to physically examine each bag and point out the irregularity, in view of paucity of time, the Superintendent may with the prior approval of the Regional or Circle Office, authorize the Mail Agent of the section to take over bags in the available time, examine each bag while the train is in motion and report the irregularities by telegrams at the next station. However, keeping in view the number of bags, the Superintendent may so decide the station where the irregularities are to be telegraphed.",
       plainExplanation:
-        "Read the rule as a boundary marker: the signature is the moment responsibility changes hands. Without it the exchange is not legally complete — and the Mail Guard continues to answer for a bag that is physically gone but legally still his.",
-      source: "Postal Manual Vol VII, Chapter I, Rule 11",
+        "The relieved set hands out first, then quits; the relieving Mail Guard takes over the transfer bags before his colleagues enter. And when bags are too many to examine in the halt, they may be examined in motion — with irregularities telegraphed from the next station, with the Superintendent's prior approval.",
+      source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 34",
     },
     {
-      ruleNumber: "Postal Manual Vol VII, Rule 17",
+      ruleNumber: "Rule 36 · Windows of van to be closed when at platform",
       ruleText:
-        "The Mail Guard's Journal (Form MG-1), recording every bag received, exchanged and delivered with signatures at each interchange, is submitted to the dispatching RMS office after each trip and audited monthly by the Divisional Office; it is preserved as a permanent record.",
+        "36. Windows of van to be closed when at platform — When the train is drawn up at a Railway station platform, the windows of the van on the side of the platform should be closed after the mails have been exchanged, and kept closed till the train starts. Staff on duty are prohibited from talking to travelers or acquaintances at Railway stations.",
       plainExplanation:
-        "The audit asks three questions: is every bag from the dispatching office accounted for (delivered at an intermediate station or at the destination)? Is every exchange signed? Was every discrepancy noted and reported? A journal that answers all three is the Mail Guard's armour in any inquiry.",
-      source: "Postal Manual Vol VII, Chapter I, Rule 17",
+        "After the exchange, the platform-side windows shut until the train moves — and no chatting with travelers or acquaintances from the van.",
+      source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 36",
     },
     {
-      ruleNumber: "Postal Manual Vol VII, Rule 7",
+      ruleNumber: "Rule 37 · Prohibition against smoking, cooking and naked lights in mail vans",
       ruleText:
-        "On interruption to mail movement, the Mail Guard must arrange alternative transport (another train or a road van) and intimate the destination RMS, the originating RMS and the Divisional Office.",
+        "37. Prohibition against smoking, cooking and the use of naked lights or entry of unauthorized persons in mail vans — (1) Smoking, cooking and the use of naked lights or entry of unauthorized persons in mail vans is strictly prohibited and renders the offender liable to removal.\n\n(2) No stove or private lamp should be carried in a mail van except with the specific written authority of the Divisional Superintendent. In such case, the stove or the lamp must on no account contain any combustible substance or be unpacked. The Mail Agent/Mail Guard will be responsible that the order is strictly observed.\n\n(3) Supervising Officers, when on tour, should make a point of observing carefully whether smoking, cooking or the use of naked lights in mail vans is indulged in by any of the staff; and whether any cooking apparatus is being carried unpacked. They should, as far as possible, pay surprise visits to mail vans for the purpose. A note should be made in the diary in every case in which such a check is carried out. Prompt action must always be taken against any official who has been found to infringe any of the prohibitions in question and in these cases Mail Agent/Guard should be dealt with for allowing such irregularities to occur.",
       plainExplanation:
-        "The emergency chain in one line: cancel-alternative-intimate. Delayed trains are intimated through the nearest station master; cancelled trains demand real alternative transport; theft adds an FIR to the reporting chain. The mail is never left to wait for the next convenient day.",
-      source: "Postal Manual Vol VII, Chapter I, Rule 7",
+        "Fire and strangers are the two absolute bans of the mail van — punishable by removal; even an authorised stove must carry no combustible substance unpacked, and the Mail Agent/Mail Guard answers for observance.",
+      source: "Additional information — Postal Manual Vol VII, Ch. II, Rule 37",
     },
   ],
   extraPyqs: [
     {
+      year: 2020,
+      examCode: "POSTMAN_MG",
+      question:
+        "The insurance seal supplied to a set of a Sorting Mail Office must always remain in the possession of:",
+      answer: "The Head Sorting Assistant, who is responsible for its safe custody",
+      explanation:
+        "Rule 20(2) of Postal Manual Vol VII — the insurance seal comes enclosed in a box provided with a lock and key, and must always remain with the Head Sorting Assistant.",
+    },
+    {
+      year: 2019,
+      examCode: "POSTMAN_MG",
+      question:
+        "So long as forward bags received by a sorting or transit mail office are not disposed of, they must be kept locked up in:",
+      answer:
+        "The mail box, the key of which must always be retained by the Head Sorting Assistant on his person",
+      explanation:
+        "Rule 42(3) of Postal Manual Vol VII — the forward bags remain in the custody of the Head Sorting Assistant until it is time to dispatch them, locked in the mail box with the key on his person.",
+    },
+    {
       year: 2018,
       examCode: "POSTMAN_MG",
-      question: "The permanent record of bags maintained by a Mail Guard is:",
-      answer: "Mail Guard's Journal (Form MG-1)",
-      explanation:
-        "Per Vol VII Rule 17, the MG-1 journal chronologically records every bag received, exchanged and delivered, with signatures at each interchange. It is preserved as a permanent record and audited monthly by the Divisional Office.",
-    },
-    {
-      year: 2020,
-      examCode: "MTS",
       question:
-        "A bag exchange between a Mail Guard and a local post office agent is legally complete only when:",
-      answer: "The receiving officer signs the Delivery List for the bags received",
+        "On receipt of a B order from the Superintendent, the Record Officer should have it copied into:",
+      answer: "The guidance book of each set concerned",
       explanation:
-        "Per Vol VII Rule 11, hand-to-hand exchange requires the receiver's signature on the Delivery List. Without this signature the exchange is not legally complete and the Mail Guard remains accountable for the bag.",
-    },
-    {
-      year: 2017,
-      examCode: "POSTMAN_MG",
-      question:
-        "A closed bag containing other closed bags, addressed to a transit office where the inner bags will be opened and sorted further, is a:",
-      answer: "Transit bag",
-      explanation:
-        "A transit bag carries several sealed bags as one unit so that a single disposal replaces many; a through bag, by contrast, rides untouched from the originating RMS to the destination RMS without exchange at intermediate stations.",
+        "Rule 137(1) of Postal Manual Vol VII — B Orders are copied into the guidance book of each set concerned (and only those), while T.B. Orders or Tour Orders are filed separately in a guard file; the staff initial the order in evidence of having understood it.",
     },
   ],
 };
