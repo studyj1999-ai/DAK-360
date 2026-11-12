@@ -37,3 +37,12 @@ upload/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# sandbox/infra artifacts — local environment only, never publish
+Caddyfile
+/.zscripts/
+/tests/
+/tools/
+/docs-src/
+/download/
+/examples/
