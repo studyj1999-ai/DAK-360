@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
   "framework": "nextjs",
-  "buildCommand": "next build",
   "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "next build",
   "regions": ["bom1"],
   "headers": [
     {

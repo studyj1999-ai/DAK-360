@@ -1,28 +1,20 @@
 /**
  * DAK 360 — Knowledge Layer Search (shared library)
  * ------------------------------------------------------------------
- * Term-frequency cosine-similarity search over the uploaded-documents
- * store (knowledge/) with a built-in Exam Knowledge Bank fallback.
+ * The unified knowledge layer every AI feature queries:
+ *
+ *   1. Uploaded manuals (local knowledge/ store on disk)
+ *   2. GitHub mirror of uploaded manuals (when the local disk is empty —
+ *      e.g. a fresh serverless instance after a deploy)
+ *   3. Built-in Exam Knowledge Bank (verified PYQs + study notes) — the
+ *      permanent floor so results are never blank.
  *
  * Extracted from /api/knowledge/query so the DAK AI chat route can call
- * it IN-PROCESS. Calling our own website over HTTP for this (the old
- * `${origin}/api/knowledge/query` fetch) was slow and fragile on
- * serverless: it doubles the cold-start cost and breaks under host
- * rewrites, so every AI route now imports this module directly.
+ * it IN-PROCESS (no self-HTTP round trip).
  */
 
-import { readFile, readdir, stat } from "fs/promises";
-import { existsSync } from "fs";
-import path from "path";
+import { searchKnowledgeStore, storeHasContent, extractTerms, cosineSimilarity } from "@/server/knowledge/store";
 import { pyqBank, studyNotes } from "@/data/examKnowledgeBank";
-
-const KNOWLEDGE_DIR = path.join(process.cwd(), "knowledge");
-
-export interface ChunkEmbedding {
-  chunkId: number;
-  text: string;
-  terms: Record<string, number>;
-}
 
 export interface SearchResult {
   docId: string;
@@ -31,64 +23,22 @@ export interface SearchResult {
   chunkId: number;
   text: string;
   score: number;
+  source?: string;
 }
 
 export async function searchKnowledge(query: string, maxResults: number): Promise<SearchResult[]> {
-  const queryTerms = extractTerms(query);
-  const results: SearchResult[] = [];
-
-  if (!existsSync(KNOWLEDGE_DIR)) {
-    return searchBuiltinKnowledge(queryTerms, maxResults);
+  // 1 + 2: uploaded manuals (local disk, then the persistent mirror)
+  if (await storeHasContent()) {
+    const results = await searchKnowledgeStore(query, maxResults);
+    if (results.length > 0) return results;
+    // Store has content but nothing matched — the built-in bank may still
+    // answer (e.g. an exam question while only PO Guide is uploaded).
+    const builtin = searchBuiltinKnowledge(extractTerms(query), maxResults);
+    return builtin.length > 0 ? builtin : results.slice(0, maxResults);
   }
 
-  const allEntries = await readdir(KNOWLEDGE_DIR);
-  // Filter to only directories (skip README.md, index.json, etc.)
-  const categories: string[] = [];
-  for (const entry of allEntries) {
-    const entryPath = path.join(KNOWLEDGE_DIR, entry);
-    try {
-      const s = await stat(entryPath);
-      if (s.isDirectory()) categories.push(entry);
-    } catch {}
-  }
-
-  for (const category of categories) {
-    const categoryDir = path.join(KNOWLEDGE_DIR, category);
-    if (!existsSync(categoryDir)) continue;
-    const files = await readdir(categoryDir);
-    const embeddingFiles = files.filter((f) => f.endsWith(".embeddings.json"));
-
-    for (const embFile of embeddingFiles) {
-      const embPath = path.join(categoryDir, embFile);
-      try {
-        const raw = await readFile(embPath, "utf-8");
-        const embeddings: ChunkEmbedding[] = JSON.parse(raw);
-        const baseName = embFile.replace(/\.embeddings\.json$/, "");
-
-        for (const emb of embeddings) {
-          const score = cosineSimilarity(queryTerms, emb.terms);
-          if (score > 0.01) {
-            results.push({
-              docId: `${category}-${baseName}`,
-              category,
-              filename: baseName,
-              chunkId: emb.chunkId,
-              text: emb.text,
-              score,
-            });
-          }
-        }
-      } catch {}
-    }
-  }
-
-  // Sort by score descending, take top N
-  results.sort((a, b) => b.score - a.score);
-  if (results.length === 0) {
-    // Uploaded store exists but is empty — fall back to the built-in bank.
-    return searchBuiltinKnowledge(queryTerms, maxResults);
-  }
-  return results.slice(0, maxResults);
+  // 3: built-in knowledge bank
+  return searchBuiltinKnowledge(extractTerms(query), maxResults);
 }
 
 /* Built-in corpus: the same verified Exam Knowledge Bank that powers DAK AI's
@@ -104,7 +54,7 @@ function searchBuiltinKnowledge(queryTerms: Record<string, number>, maxResults: 
       `Explanation: ${pyq.explanation}\nSource: ${pyq.source}`;
     const score = cosineSimilarity(queryTerms, extractTerms(`${pyq.question} ${pyq.topic} ${pyq.subject} ${pyq.explanation}`));
     if (score > 0.01) {
-      results.push({ docId: `builtin-pyq-${pyq.id}`, category: "pyq", filename: pyq.id, chunkId: 0, text, score });
+      results.push({ docId: `builtin-pyq-${pyq.id}`, category: "pyq", filename: pyq.id, chunkId: 0, text, score, source: "builtin" });
     }
   }
 
@@ -117,38 +67,10 @@ function searchBuiltinKnowledge(queryTerms: Record<string, number>, maxResults: 
       `One-minute revision: ${note.oneMinuteRevision}`;
     const score = cosineSimilarity(queryTerms, extractTerms(`${note.topic} ${note.subject} ${note.summary} ${note.keyPoints.join(" ")} ${rulesText}`));
     if (score > 0.01) {
-      results.push({ docId: `builtin-note-${note.id}`, category: "study-note", filename: note.id, chunkId: 0, text, score });
+      results.push({ docId: `builtin-note-${note.id}`, category: "study-note", filename: note.id, chunkId: 0, text, score, source: "builtin" });
     }
   }
 
   results.sort((a, b) => b.score - a.score);
   return results.slice(0, maxResults);
-}
-
-function extractTerms(text: string): Record<string, number> {
-  const terms: Record<string, number> = {};
-  const words = text.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
-  for (const w of words) {
-    terms[w] = (terms[w] || 0) + 1;
-  }
-  return terms;
-}
-
-function cosineSimilarity(a: Record<string, number>, b: Record<string, number>): number {
-  let dotProduct = 0;
-  let normA = 0;
-  let normB = 0;
-
-  for (const term in a) {
-    normA += a[term] * a[term];
-    if (term in b) {
-      dotProduct += a[term] * b[term];
-    }
-  }
-  for (const term in b) {
-    normB += b[term] * b[term];
-  }
-
-  if (normA === 0 || normB === 0) return 0;
-  return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
 }

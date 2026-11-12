@@ -12,6 +12,7 @@ import { useMemo } from "react";
 import {
   ArrowLeft,
   BookOpen,
+  Calculator,
   CheckCircle2,
   ChevronRight,
   ClipboardList,
@@ -32,6 +33,7 @@ import {
   academyLibraryStats,
   alsoAskedIn,
   chapterReadingMinutes,
+  chapterRuleCount,
   paperStudyGroups,
   type AcademyBook,
   type ExamTrack,
@@ -47,6 +49,7 @@ export default function AcademyExamHome({
   onOpenSyllabus,
   onOpenPyqBank,
   onOpenVideoClasses,
+  onOpenGkMaths,
   onOpenChapter,
   onResetProgress,
 }: {
@@ -57,6 +60,7 @@ export default function AcademyExamHome({
   onOpenSyllabus: () => void;
   onOpenPyqBank: () => void;
   onOpenVideoClasses: () => void;
+  onOpenGkMaths: () => void;
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
   onResetProgress: () => void;
 }) {
@@ -101,7 +105,7 @@ export default function AcademyExamHome({
         className={`relative overflow-hidden rounded-[2rem] p-6 text-white shadow-xl sm:p-8 ${
           comingSoon
             ? "bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500"
-            : "bg-gradient-to-br from-slate-800 via-slate-700 to-slate-600"
+            : "bg-gradient-to-br from-red-800 via-rose-600 to-amber-500"
         }`}
       >
         <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
@@ -125,8 +129,9 @@ export default function AcademyExamHome({
                 : examTrack.description}
             </p>
           </div>
-          {/* The three doors: video classes, syllabus + PYQ — that is the whole exam home */}
-          <div className="grid grid-cols-3 gap-2 sm:w-80 lg:shrink-0">
+          {/* The doors: video classes, syllabus, PYQ bank — and for the
+              complete track, the simple GK & Maths notes of Paper I Part B */}
+          <div className={`grid gap-2 sm:w-80 lg:shrink-0 ${comingSoon ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4 lg:w-[21rem]"}`}>
             <button
               type="button"
               onClick={onOpenVideoClasses}
@@ -154,6 +159,17 @@ export default function AcademyExamHome({
               <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">PYQ practice</p>
               <p className="text-sm font-black">{comingSoon ? "Not added yet" : `${academyLibraryStats.pyqs} questions`}</p>
             </button>
+            {!comingSoon && (
+              <button
+                type="button"
+                onClick={onOpenGkMaths}
+                className="rounded-2xl border border-white/25 bg-white/15 p-3 text-left backdrop-blur-sm transition hover:bg-white/25"
+              >
+                <Calculator className="h-4 w-4" aria-hidden />
+                <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">GK &amp; Maths</p>
+                <p className="text-sm font-black">Simple notes</p>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -256,7 +272,7 @@ export default function AcademyExamHome({
               key={paper.code}
               paper={paper}
               track={examTrack}
-              accent={index % 2 === 0 ? "from-slate-700 to-slate-500" : "from-rose-500 to-orange-400"}
+              accent={index % 2 === 0 ? "from-violet-600 to-fuchsia-500" : "from-rose-500 to-orange-400"}
               readChapterIds={readChapterIds}
               onOpenChapter={onOpenChapter}
               onOpenSyllabus={onOpenSyllabus}
@@ -370,7 +386,7 @@ function PaperSection({
                               </span>
                               <span className="mt-0.5 flex items-center gap-2 text-[11px] text-muted-foreground">
                                 <Clock className="h-3 w-3" aria-hidden /> {chapterReadingMinutes(chapter)} min ·{" "}
-                                {chapter.importantRules.length} rules · {chapter.pyqs.length} PYQs
+                                {chapterRuleCount(chapter)} rules · {chapter.pyqs.length} PYQs
                               </span>
                             </span>
                             <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" aria-hidden />
