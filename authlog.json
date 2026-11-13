@@ -3,6 +3,11 @@
   "note": "DAK 360 admin auth log — capped record of admin login steps. Clearable by the admin from the Developer section at any time.",
   "events": [
     {
+      "t": 1794554122609,
+      "type": "otp_ok",
+      "detail": "OTP verified — admin session issued (1 hour)"
+    },
+    {
       "t": 1794554106950,
       "type": "password_ok",
       "detail": "Password accepted — OTP issued (server console (dev))"
