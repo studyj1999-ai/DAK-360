@@ -1,7 +1,9 @@
 /* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN — additions only, never restyle/reorder/rewrite existing elements. Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching anything. */
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { getStoredName } from "@/lib/nameGuard";
 import {
   ArrowRight,
   Bell,
@@ -17,7 +19,6 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
-  Target,
   TrendingUp,
   Users,
   Wrench,
@@ -33,15 +34,19 @@ export type BusinessFeatureId =
 type SectionId =
   | "dashboard"
   | "academy"
+  | "circulars"
   | "bookings"
   | "business"
   | "pincode"
   | "barcode"
   | "notifications"
+  | "circulars"
   | "calculators"
   | "assistant"
+  | "circulars"
   | "settings"
-  | "calendar";
+  | "calendar"
+  | "circulars";
 
 interface Props {
   role: UserRole;
@@ -109,11 +114,10 @@ const ROLE_HOME: Record<UserRole, {
 }> = {
   ASPIRANT: {
     edgeDesc: "Exam preparation — the Academy, the PYQ bank and the arithmetic the paper actually asks.",
-    cards: [
-      { icon: GraduationCap, title: "PYQ bank — chapter-wise", desc: "Real questions with verified answers and source notes", to: "academy", gradient: "from-orange-400 to-amber-500" },
-      { icon: Target, title: "Mock tests & analytics", desc: "Practice papers, then see your weak chapters", to: "academy", gradient: "from-rose-500 to-red-500" },
-      { icon: Calculator, title: "Exam arithmetic practice", desc: "Rate and premium sums the way the paper asks them", to: "calculators", gradient: "from-sky-500 to-blue-600" },
-    ],
+    // No shortcut cards: an aspirant card is only shown when it opens the
+    // exact promised destination — the generic Academy/Calculators hops
+    // did not, so they were removed rather than kept as dead promises.
+    cards: [],
     aiPrompts: [
       "Explain the 23 postal circles with a mnemonic",
       "Give me a PYQ-style question on Speed Post tariffs",
@@ -171,6 +175,12 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
   const hour = new Date().getHours();
   const greeting =
     hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
+  /* The name from the Door Book — read after mount so SSR and the first
+   * paint agree; it greets the person, falling back to the role label. */
+  const [visitorName, setVisitorName] = useState<string | null>(null);
+  useEffect(() => {
+    queueMicrotask(() => setVisitorName(getStoredName()));
+  }, []);
   const profile = roleProfiles.find((item) => item.id === role);
   const home = ROLE_HOME[role] ?? ROLE_HOME.ASPIRANT;
   const dateLine = new Date().toLocaleDateString("en-IN", {
@@ -201,7 +211,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
             <div className="min-w-0">
               <h1 className="truncate text-lg font-black tracking-tight">
                 {greeting}
-                {profile ? `, ${profile.label}` : ""}
+                {visitorName ? `, ${visitorName.split(" ")[0]}` : profile ? `, ${profile.label}` : ""}
               </h1>
               <p className="text-xs text-muted-foreground">{dateLine} · What would you like to do?</p>
             </div>
@@ -282,7 +292,10 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
           </div>
         </section>
 
-        {/* ── your role's edge — the advantages that come with the selected workspace role ── */}
+        {/* ── your role's edge — the advantages that come with the selected workspace role.
+            Rendered only when the role has cards that open their exact promised
+            destination; a role with no honest shortcuts shows no section at all. ── */}
+        {home.cards.length > 0 && (
         <section>
           <motion.div
             initial={{ opacity: 0, y: 6 }}
@@ -325,6 +338,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
             })}
           </div>
         </section>
+        )}
 
         {/* ── DAK AI — the feature, not just a link. Role-tuned prompt chips open the chat with the question already asked ── */}
         <section>

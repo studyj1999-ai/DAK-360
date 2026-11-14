@@ -77,7 +77,7 @@ export const videoUnits: VideoUnit[] = [
     id: "unit-intro",
     label: "Start here — know your exam",
     source: "Syllabus overview",
-    accent: "#64748b",
+    accent: "#7c3aed",
     syllabusTopics: [
       "The four-paper pattern",
       "How the free course is arranged",
@@ -321,7 +321,7 @@ export const videoClasses: VideoClass[] = [
   {
     videoId: "lkOjoobXcDE",
     classNumber: 13,
-    title: "clause no. 30-23 — method of address — certificate of posting",
+    title: "clause no. 30-33 — method of address — certificate of posting",
     duration: "21:28",
     topics: ["Clauses 30 to 31 — incomplete addresses", "Certificate of posting"],
     chapterIds: ["ch-29-methods-of-address-certificate-of-posting"],
@@ -681,7 +681,7 @@ export const videoClasses: VideoClass[] = [
   {
     videoId: "cEPVPcZdEVI",
     classNumber: 53,
-    title: "Mahilla samman certificate — PM Cares 2021 — Interest rates",
+    title: "Mahila Samman certificate — PM CARES 2021 — Interest rates",
     duration: "23:09",
     topics: ["Mahila Samman Savings Certificate", "PM Cares children's scheme", "Current interest rates"],
     chapterIds: ["ch-33-products-services-india-post"],
@@ -826,7 +826,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "dKgnT2EwNR8",
         classNumber: 105,
-        title: "Uttar Pradesh — — VIDEO 4 PART 1 — Utter pradesh circle 2023",
+        title: "Uttar Pradesh — — VIDEO 4 PART 1 — Uttar Pradesh circle 2023",
         duration: "15:07",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -835,7 +835,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "ULRcofmwawU",
         classNumber: 106,
-        title: "Uttar Pradesh — — VIDEO 4 PART 2 — Utter pradesh circle 2023",
+        title: "Uttar Pradesh — — VIDEO 4 PART 2 — Uttar Pradesh circle 2023",
         duration: "16:53",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1012,7 +1012,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "7lF2vjpaEaM",
         classNumber: 61,
-        title: "Rajasthan — VIDEO 2 — RAJSTHAN CIRCLE 2022",
+        title: "Rajasthan — VIDEO 2 — RAJASTHAN CIRCLE 2022",
         duration: "23:21",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1021,7 +1021,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "qvVxO9wTY_g",
         classNumber: 62,
-        title: "West Bengal — VIDEO 3 — WEST BANGAL CIRCLE 2022",
+        title: "West Bengal — VIDEO 3 — WEST BENGAL CIRCLE 2022",
         duration: "12:45",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1075,7 +1075,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "9_awrC93sGA",
         classNumber: 68,
-        title: "Gujarat — — VIDEO 9 — GUJRAT CIRCLE 2022",
+        title: "Gujarat — — VIDEO 9 — GUJARAT CIRCLE 2022",
         duration: "27:51",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1138,7 +1138,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "iZnYvnnZAKA",
         classNumber: 75,
-        title: "North East — — VIDEO 16 — NORTH EASR CIRCLE 2022",
+        title: "North East — — VIDEO 16 — NORTH EAST CIRCLE 2022",
         duration: "18:30",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1234,7 +1234,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "s9LEDFgx71c",
         classNumber: 85,
-        title: "Gujarat — — VIDEO 7 PART 1 — GUJRAT CIRCLE 2021",
+        title: "Gujarat — — VIDEO 7 PART 1 — GUJARAT CIRCLE 2021",
         duration: "24:12",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1243,7 +1243,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "gJTN9wnopTQ",
         classNumber: 86,
-        title: "Gujarat — — VIDEO 7 PART 2 — GUJRAT CIRCLE 2021",
+        title: "Gujarat — — VIDEO 7 PART 2 — GUJARAT CIRCLE 2021",
         duration: "25:59",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1306,7 +1306,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "C50lwWxLjsQ",
         classNumber: 93,
-        title: "Karnataka — — VIDEO 11 Part 1 — KARNATKA CIRCLE 2021",
+        title: "Karnataka — — VIDEO 11 Part 1 — KARNATAKA CIRCLE 2021",
         duration: "22:37",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1315,7 +1315,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "sVx2ZpMkNVE",
         classNumber: 94,
-        title: "Karnataka — — VIDEO 11 Part 2 — KARNATKA CIRCLE 2021",
+        title: "Karnataka — — VIDEO 11 Part 2 — KARNATAKA CIRCLE 2021",
         duration: "16:34",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1342,7 +1342,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "9407Tm-0Hw8",
         classNumber: 97,
-        title: "Tamil Nadu — — VIDEO 13 Part 1 — TAMILNADU CIRCLE 2021",
+        title: "Tamil Nadu — — VIDEO 13 Part 1 — TAMIL NADU CIRCLE 2021",
         duration: "20:09",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],
@@ -1351,7 +1351,7 @@ export const pyqVideoSets: PyqVideoSet[] = [
       {
         videoId: "tRauiH9YFjI",
         classNumber: 98,
-        title: "Tamil Nadu — — VIDEO 13 Part 2 — TAMILNADU CIRCLE 2021",
+        title: "Tamil Nadu — — VIDEO 13 Part 2 — TAMIL NADU CIRCLE 2021",
         duration: "25:56",
         topics: ["Previous year question paper discussion"],
         chapterIds: [],

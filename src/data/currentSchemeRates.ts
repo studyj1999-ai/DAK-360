@@ -31,16 +31,16 @@ const RATE_WINDOW = {
 } as const;
 
 export const CURRENT_SCHEME_RATES: Record<CurrentSchemeRate["code"], CurrentSchemeRate> = {
-  SB: { code: "SB", rate: 4.0, label: "4.0% p.a.", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  RD: { code: "RD", rate: 6.7, label: "6.7% p.a. · quarterly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  TD: { code: "TD", rate: 7.5, label: "6.9%–7.5% p.a. · varies by tenure", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  MIS: { code: "MIS", rate: 7.4, label: "7.4% p.a. · payable monthly", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  SCSS: { code: "SCSS", rate: 8.2, label: "8.2% p.a. · quarterly payout", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  NSC: { code: "NSC", rate: 7.7, label: "7.7% p.a. · payable at maturity", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  KVP: { code: "KVP", rate: 7.5, label: "7.5% p.a. · doubles in 115 months", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  PPF: { code: "PPF", rate: 7.1, label: "7.1% p.a. · yearly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  SSY: { code: "SSY", rate: 8.2, label: "8.2% p.a. · yearly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
-  MSSC: { code: "MSSC", rate: 7.5, label: "7.5% p.a. · quarterly compounded, 2-year certificate", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Saving Schemes", ...RATE_WINDOW },
+  SB: { code: "SB", rate: 4.0, label: "4.0% p.a.", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  RD: { code: "RD", rate: 6.7, label: "6.7% p.a. · quarterly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  TD: { code: "TD", rate: 7.5, label: "6.9%–7.5% p.a. · varies by tenure", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  MIS: { code: "MIS", rate: 7.4, label: "7.4% p.a. · payable monthly", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  SCSS: { code: "SCSS", rate: 8.2, label: "8.2% p.a. · quarterly payout", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  NSC: { code: "NSC", rate: 7.7, label: "7.7% p.a. · payable at maturity", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  KVP: { code: "KVP", rate: 7.5, label: "7.5% p.a. · doubles in 115 months", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  PPF: { code: "PPF", rate: 7.1, label: "7.1% p.a. · yearly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  SSY: { code: "SSY", rate: 8.2, label: "8.2% p.a. · yearly compounded", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
+  MSSC: { code: "MSSC", rate: 7.5, label: "7.5% p.a. · quarterly compounded, 2-year certificate", sourceUrl: INDIA_POST_SAVINGS_URL, sourceTitle: "India Post Savings Schemes", ...RATE_WINDOW },
 };
 
 export const CURRENT_TD_RATES: Record<number, number> = {

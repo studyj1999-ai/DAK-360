@@ -169,6 +169,35 @@ export const academyBooks: AcademyBook[] = [
       byId("ch-27-letterbox-beat-village-postman"),
     ],
   },
+  {
+    id: "book-official-website-products",
+    title: "India Post Website — Products & Services",
+    shortTitle: "Official Website",
+    tagline: "The syllabus's named reference — word for word",
+    description:
+      "The Products and Services portfolio exactly as the exam syllabus names it — 'Reference: India Post website'. Every product page transcribed word by word, line by line from indiapost.gov.in: the domestic mail family (Letter, Letter Card, Post Card, Book Post, Literature for the Blind, Periodical Post, Registered Newspaper, Gyan Post), India Post Parcel (Retail, Last Mile, Contractual), the Speed Post family with every tariff table, discount structure and transit norm, the guaranteed 24/48 Speed Post, the complete Domestic Tariff table with the Money Order provisions, and International Mail with Retail Post — all as published on the official website (pages last updated 30.10.2026).",
+    edition: "indiapost.gov.in · retrieved 12 Nov 2026",
+    icon: "postman",
+    palette: {
+      gradient: "from-cyan-600 via-sky-500 to-blue-400",
+      softBanner: "from-cyan-50 via-sky-50 to-blue-50 dark:from-cyan-950/40 dark:via-sky-950/30 dark:to-blue-950/20",
+      chip: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+      edge: "border-l-cyan-500",
+      badge: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-300",
+    },
+    examPapers: ["Paper I · Part A — Products & Services (India Post website reference)"],
+    chapters: [
+      byId("ch-35-letter-official-website"),
+      byId("ch-36-lettercard-postcard-bookpost-official"),
+      byId("ch-37-printed-matter-official-website"),
+      byId("ch-38-india-post-parcel-official"),
+      byId("ch-39-speed-post-official"),
+      byId("ch-40-contractual-logistics-official"),
+      byId("ch-41-speed-post-24-48-official"),
+      byId("ch-42-domestic-tariff-money-order-official"),
+      byId("ch-43-international-retail-post-official"),
+    ],
+  },
 ];
 
 // ============================================================================
@@ -183,12 +212,19 @@ export function chapterWordCount(chapter: AcademyChapter): number {
     chapter.detailedExplanation,
     chapter.oneMinuteRevision,
     ...chapter.visualWorkflow,
-    ...chapter.importantRules.flatMap((r) => [r.ruleText, r.plainExplanation]),
+    ...(chapter.vol5Definitions?.flatMap((d) => [d.term, d.text, ...(d.subs ?? []).flatMap((s) => [s.label ?? "", s.text])]) ?? []),
+    ...(chapter.importantRules?.flatMap((r) => [r.ruleText, r.plainExplanation]) ?? []),
     ...chapter.pyqs.flatMap((q) => [q.question, q.answer, q.explanation]),
     ...chapter.memoryTricks,
     ...chapter.examFocus,
   ].join(" ");
   return text.trim().split(/\s+/).length;
+}
+
+/** Total examinable rule cards for a chapter — classic rule cards plus
+ *  verbatim dictionary definitions for chapters built as a dictionary. */
+export function chapterRuleCount(chapter: AcademyChapter): number {
+  return (chapter.importantRules?.length ?? 0) + (chapter.vol5Definitions?.length ?? 0);
 }
 
 /** Reading minutes at a comfortable study pace (words per minute). */
@@ -205,7 +241,7 @@ export function bookStats(book: AcademyBook): {
 } {
   return {
     chapters: book.chapters.length,
-    rules: book.chapters.reduce((sum, c) => sum + c.importantRules.length, 0),
+    rules: book.chapters.reduce((sum, c) => sum + chapterRuleCount(c), 0),
     pyqs: book.chapters.reduce((sum, c) => sum + c.pyqs.length, 0),
     minutes: book.chapters.reduce((sum, c) => sum + chapterReadingMinutes(c), 0),
   };
@@ -219,7 +255,7 @@ export const academyLibraryStats = {
     return academyChapters.length;
   },
   get rules() {
-    return academyChapters.reduce((sum, c) => sum + c.importantRules.length, 0);
+    return academyChapters.reduce((sum, c) => sum + chapterRuleCount(c), 0);
   },
   get pyqs() {
     return academyChapters.reduce((sum, c) => sum + c.pyqs.length, 0);
@@ -273,7 +309,7 @@ export function searchChapters(query: string, limit = 12): ChapterSearchHit[] {
   const hits: ChapterSearchHit[] = [];
   for (const book of academyBooks) {
     for (const chapter of book.chapters) {
-      const haystack = `${chapter.syllabusTopic} ${chapter.beginnerExplanation} ${chapter.detailedExplanation}`.toLowerCase();
+      const haystack = `${chapter.syllabusTopic} ${chapter.beginnerExplanation} ${chapter.detailedExplanation} ${(chapter.vol5Definitions ?? []).map((d) => `${d.number} ${d.term} ${d.text}`).join(" ")}`.toLowerCase();
       const at = haystack.indexOf(q);
       if (at >= 0) {
         const start = Math.max(0, chapter.beginnerExplanation.toLowerCase().indexOf(q));
@@ -310,6 +346,9 @@ export interface SyllabusTopic {
   marks?: number;
   /** YouTube search query — opens a study class for this exact topic. */
   videoQuery?: string;
+  /** Official reference printed under the topic in the notification,
+   *  brackets excluded (e.g. "India Post website"). */
+  reference?: string;
 }
 
 export interface SyllabusGroup {
@@ -321,11 +360,16 @@ export interface SyllabusGroup {
   source?: string;
   /** Extra syllabus wording attached to the whole group (e.g. per-topic question spread). */
   note?: string;
+  /** The Part of Paper I this group belongs to, exactly as the notification
+   *  prints it ("A" for the postal half, "B" for awareness and arithmetic). */
+  partLabel?: "A" | "B";
   items: SyllabusTopic[];
 }
 
 export interface SyllabusPart {
   label: string;
+  /** The part letter as the notification prints it ("A" / "B"). */
+  code?: "A" | "B";
   headline: string;
   plain: string;
   marks: number;
@@ -345,6 +389,12 @@ export interface SyllabusPaper {
   groups: SyllabusGroup[];
   /** The data-entry skill-test band, when this paper is a typing test. */
   skillTest?: SyllabusSkillTest;
+  /** Exact heading line as printed in the official notification (word-for-word). */
+  noticeHeading?: string;
+  /** Exact duration line as printed, round brackets included. */
+  noticeDuration?: string;
+  /** Exact audience line as printed, round brackets included. */
+  noticeAudience?: string;
 }
 
 /** The key-depression pass zone of a data-entry skill test (DEST). */
@@ -367,9 +417,13 @@ export const examPapers: SyllabusPaper[] = [
     marksNumeric: 100,
     minutesNumeric: 60,
     questionsNumeric: 50,
+    noticeHeading: "PAPER-I: Basic Postal Knowledge and General Awareness",
+    noticeDuration: "(Duration: 60 Minutes)",
+    noticeAudience: "(For appointment to the posts of MTS / Postman / Mail Guard)",
     parts: [
       {
         label: "Part A — Basic Postal Knowledge",
+        code: "A",
         headline: "60 marks · 30 questions of 2 marks each",
         plain:
           "The postal world: 23 questions from the Post Office Guide Part I and 7 questions from the Postal Manual Volume V definitions.",
@@ -378,6 +432,7 @@ export const examPapers: SyllabusPaper[] = [
       },
       {
         label: "Part B — General Awareness & Basic Arithmetic",
+        code: "B",
         headline: "40 marks · 20 questions of 2 marks each",
         plain:
           "10 questions of general awareness and 10 questions of basic arithmetic — no postal manual teaches these, so they are practised separately.",
@@ -391,10 +446,11 @@ export const examPapers: SyllabusPaper[] = [
         count: "23 questions",
         questions: 23,
         source: "Post Office Guide Part I",
+        partLabel: "A",
         note: "The India Post website is the official reference for the Products and Services topic.",
         items: [
           {
-            label: "Organisation of the Department",
+            label: "Organization of the Department",
             note: "How India Post is run: the Directorate in New Delhi, the Circles, Regions and Divisions — and who commands each level.",
             chapterIds: ["ch-01-organization-types-of-offices"],
           },
@@ -414,7 +470,7 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-04-postage-payment-methods"],
           },
           {
-            label: "General rules as to packing, sealing and posting, including the manner of affixing postage stamps",
+            label: "General rules as to packing, sealing and posting, manner of affixing postage stamps",
             note: "How an article must be packed, sealed and posted, and how postage stamps must be affixed — the general rules of posting.",
             chapterIds: ["ch-05-conditions-for-transmission", "ch-06-posting-and-delivery"],
           },
@@ -429,7 +485,7 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-30-post-boxes-post-bags-window-delivery"],
           },
           {
-            label: "Duties of Letter Box Peon",
+            label: "Duties of Letter Box peon",
             note: "The official who clears letter boxes on a fixed schedule and brings the mail inside — his duties and timings.",
             chapterIds: ["ch-27-letterbox-beat-village-postman"],
           },
@@ -444,8 +500,9 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-32-prohibited-articles-complete-list"],
           },
           {
-            label: "Products and Services: Mails, Banking and Remittances, Insurance, Stamps and Business",
+            label: "Products and Services: Mails, Banking & Remittances, Insurance, Stamps and Business",
             note: "The full current India Post portfolio, exactly as published on the official India Post website.",
+            reference: "India Post website",
             chapterIds: ["ch-33-products-services-india-post"],
           },
         ],
@@ -455,6 +512,7 @@ export const examPapers: SyllabusPaper[] = [
         count: "7 questions",
         questions: 7,
         source: "Postal Manual Volume V, Chapter I",
+        partLabel: "A",
         items: [
           {
             label: "Definitions (Rules 1-57)",
@@ -468,7 +526,8 @@ export const examPapers: SyllabusPaper[] = [
         count: "10 questions",
         questions: 10,
         source: "Syllabus — general studies",
-        note: "The syllabus specifies one to three questions from each topic.",
+        partLabel: "B",
+        note: "Topics to be covered (1 to 3 questions from each topic):",
         items: [
           {
             label: "Indian Geography",
@@ -479,11 +538,11 @@ export const examPapers: SyllabusPaper[] = [
             note: "The Constitution, the government structure and citizenship.",
           },
           {
-            label: "General Knowledge",
+            label: "General knowledge",
             note: "Everyday national and international facts.",
           },
           {
-            label: "Indian culture and freedom struggle",
+            label: "Indian culture & freedom struggle",
             note: "Key movements, personalities and cultural milestones of the freedom struggle.",
           },
           {
@@ -497,10 +556,11 @@ export const examPapers: SyllabusPaper[] = [
         count: "10 questions",
         questions: 10,
         source: "Syllabus — mathematics",
-        note: "The syllabus specifies one to two questions from each topic.",
+        partLabel: "B",
+        note: "Topics to be covered (1 to 2 questions from each topic):",
         items: [
           {
-            label: "BODMAS: brackets, orders, division, multiplication, addition and subtraction",
+            label: "BODMAS (brackets, orders, division, multiplication, addition, subtraction)",
             note: "The exact order of solving any sum: Brackets first, Orders (powers) next, then Division, Multiplication, Addition and Subtraction.",
           },
           {
@@ -544,6 +604,9 @@ export const examPapers: SyllabusPaper[] = [
     marksNumeric: 50,
     minutesNumeric: 30,
     questionsNumeric: 25,
+    noticeHeading: "Paper-II: Knowledge of Postal Operations",
+    noticeDuration: "(Duration: 30 Minutes)",
+    noticeAudience: "(For appointment to the posts of Postman / Mail Guard only)",
     groups: [
       {
         label: "Post Office Guide Part I",
@@ -572,7 +635,7 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-07-redirection-and-return"],
           },
           {
-            label: "Instructions regarding address change",
+            label: "Instruction regarding address change",
             note: "What a customer must do when they change their address, and what the office then does.",
             chapterIds: ["ch-07-redirection-and-return", "ch-29-methods-of-address-certificate-of-posting"],
           },
@@ -582,19 +645,19 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-06-posting-and-delivery", "ch-07-redirection-and-return"],
           },
           {
-            label: "Liability to detention of certain mails",
+            label: "Liability to detention to certain mails",
             note: "Which mails may be legally detained — unpaid postage, prohibited and suspected articles.",
             chapterIds: ["ch-05-conditions-for-transmission", "ch-32-prohibited-articles-complete-list"],
           },
           {
-            label: "Facilities provided by Postman in rural areas",
+            label: "Facilities provided by Postmen in rural areas",
             note: "What the village postman carries to the doorstep: mail, stamps, forms, small savings and more.",
             chapterIds: ["ch-27-letterbox-beat-village-postman"],
           },
         ],
       },
       {
-        label: "Postal Manual Volume VI · Part III",
+        label: "Postal Manual Volume VI – Part III",
         count: "10 questions",
         questions: 10,
         source: "Postal Manual Volume VI, Part III — Postmen & Letter Box Attendants",
@@ -645,7 +708,7 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-26-head-postman-postman-book"],
           },
           {
-            label: "Instructions for delivery",
+            label: "Instruction for delivery",
             note: "The official delivery instructions — signatures, timing, route and proof of delivery.",
             chapterIds: ["ch-23-postman-duties-delivery"],
           },
@@ -655,12 +718,12 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-26-head-postman-postman-book"],
           },
           {
-            label: "Receipts of addresses for registered articles",
+            label: "Receipts of addresses for registered",
             note: "The addressee's signature that proves a registered article was delivered.",
             chapterIds: ["ch-26-head-postman-postman-book"],
           },
           {
-            label: "Delivery to illiterate addressees and Pardanashin women",
+            label: "Delivery to illiterate addressees, Pardanashin women",
             note: "Delivery through a witness who signs for an illiterate addressee, and the special care due to Pardanashin women.",
             chapterIds: ["ch-26-head-postman-postman-book"],
           },
@@ -692,7 +755,7 @@ export const examPapers: SyllabusPaper[] = [
         ],
       },
       {
-        label: "Postal Manual Volume VII",
+        label: "Postal Manual Vol. VII",
         count: "10 questions",
         questions: 10,
         source: "Postal Manual Volume VII — Railway Mail Service",
@@ -743,7 +806,7 @@ export const examPapers: SyllabusPaper[] = [
             chapterIds: ["ch-25-mail-bags-transit-network"],
           },
           {
-            label: "Duties and responsibilities of Mail Guard / Agent",
+            label: "Duties and responsibilities of Mail Guard/Agent",
             note: "The custodian of the mail in transit — his journal, his custody and his legal responsibility.",
             chapterIds: ["ch-24-mail-guard-responsibilities"],
           },

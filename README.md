@@ -16,9 +16,9 @@
 
 ## Overview
 
-**DAK 360** is a complete Postal Knowledge, Services & Learning built for India Post employees, aspirants, trainers, and administrators. It transforms scattered postal knowledge into searchable, explainable, intelligent digital infrastructure — with a production-deployed Go backend, PostgreSQL database, and Next.js frontend, all running for **$0/month**.
+**DAK 360** is a complete Postal Knowledge, Services & Learning platform built for India Post employees, aspirants, trainers, and administrators. It transforms scattered postal knowledge into searchable, explainable, intelligent digital infrastructure — with a production-deployed Go backend, PostgreSQL database, and Next.js frontend, all running for **$0/month**.
 
-This is **not** an exam website. This is **not** a PDF repository. This is a complete postal knowledge platform for postal knowledge.
+This is **not** just an exam website. This is **not** a PDF repository. This is one platform for the whole postal world — rules, products, claims, exams and daily operations.
 
 ### Developer
 
@@ -199,12 +199,12 @@ DAK 360/
 | Next.js Frontend Components | 35+ (dakos) + 38 (ui) |
 | Frontend Data Files | 11 (exams, products, claims, materials, rates) |
 | Knowledge Base Documents | 22 (manuals, guides, circulars, exams) |
-| Postal Products Covered | 12 |
+| Postal Products Covered | 24 |
 | Claim Procedures | 15 |
 | Exams Covered | 8 |
 | Knowledge Graph Nodes | 58 |
 | Knowledge Graph Edges | 55 |
-| Historical Interest Rate Quarters | 46 (2015-2026) |
+| Historical Interest Rate Quarters | 47 (FY16 Q1 — FY27 Q3) |
 | Docker Image Size | ~15MB (multi-stage alpine) |
 | Total Lines of Code | 26,000+ |
 
@@ -212,7 +212,7 @@ DAK 360/
 
 ## Docker's Role in DAK 360
 
-Docker is **actively used** in DAK 360 for the Go backend deployment on Render:
+Docker is **actively used** in DAK 360 for both deployments — the Go backend on Render and the Next.js app itself:
 
 - **Multi-stage Dockerfile**: Builds from `golang:1.22-alpine` (compile stage) to `alpine:3.20` (runtime), producing a ~15MB final image — no build tools, no source code, just the compiled binary and CA certificates.
 - **Render Deployment**: Render's free tier natively supports Docker. Every push to `main` triggers Render to build the Docker image and deploy it as a web service on port 10000.
@@ -220,13 +220,33 @@ Docker is **actively used** in DAK 360 for the Go backend deployment on Render:
 - **Portability**: The Docker image is fully portable — it can run on any Docker host, any cloud provider, or any orchestrator without code changes.
 
 ```dockerfile
-# Simplified Dockerfile structure
+# Simplified Dockerfile structure (Go backend)
 FROM golang:1.22-alpine AS builder    # Compile Go binary
 FROM alpine:3.20                      # Minimal runtime (~15MB)
 COPY --from=builder /app/server /server
 EXPOSE 10000
 CMD ["/server"]
 ```
+
+### The Next.js app ships its own Dockerfile too
+
+The repo root carries a production multi-stage Dockerfile for this Next.js 16 app
+(standalone output, bun install from `bun.lock`, Node 20 runtime, healthcheck on `/`):
+
+```bash
+# Build and run the whole app in Docker
+docker build -t dak360 .
+docker run -p 3000:3000 --env-file .env dak360
+
+# Or with docker compose (reads .env automatically)
+docker compose up --build
+```
+
+`render.yaml` in the repo root provisions this same Dockerfile as a Render web
+service, and `vercel.json` configures the Vercel deployment (framework:
+nextjs, `bun install --frozen-lockfile`, Mumbai region, PWA cache headers).
+All secrets (`DAKOS_ADMIN_PASSWORD`, `DAKOS_AUTH_SALT`, OTP gateway keys) are
+set from the dashboards — `.env` is git-ignored; `.env.example` is the template.
 
 ## Kubernetes: Future Consideration
 
@@ -360,7 +380,7 @@ npm run dev
 
 ---
 
-## Current Interest Rates (Q3 FY26)
+## Current Interest Rates (Q3 FY27 — Oct to Dec 2026)
 
 | Scheme | Rate | Compounding |
 |--------|------|-------------|
@@ -411,3 +431,16 @@ The verified rate book now carries the **01.08.2026 parcel tariff revision** end
 | **2 new PYQ-style drills** — Metro–Metro service standard · permitted live creatures (bees, leeches, silkworms) | Academy → PYQ bank |
 
 All parcel-family screens cite S.O. 4241(E), Gazette dated 31.07.2026. GST is stated as applicable over all parcel tariffs.
+
+### Pre-publish audit (12 November 2026)
+
+| Addition | Where it lives |
+|---|---|
+| **Products & Services — official website, word by word** — 9 new chapters (Letter · Letter Card/Post Card/Book Post · Literature for Blind/Periodical/Newspaper/Gyan Post · India Post Parcel Retail & Last Mile · Speed Post Document & Parcel · Contractual & Logistics Post · 24/48 Speed Post · Domestic Tariff & Money Order · International Mail & Retail Post) | Academy → Official Website book |
+| **Speed Post Document full tariff** — 3 slabs × 6 distance bands (₹19/₹47 up to 50 g; ₹24–₹77 for 51–250 g; ₹28–₹93 for 251–500 g) with a 6-band distance picker | Booking Rate Finder → Speed Post Document |
+| **Gyan Post extended to 5 kg** — seven slabs ₹20/₹25/₹35/₹50/₹65/₹80/₹100 (300 g minimum), replacing the old 500 g cap | Booking Rate Finder → Gyan Post |
+| **eMO ceiling corrected to ₹10,000** — per the official Money Remittance Services page (was ₹5,000) | Booking Rate Finder → eMO |
+| **Rate reconciliation** — KVP 7.5%, TD headline 7.5%, RD 6.7%, SSY 8.2%, PLI bonus 80/75/70 (RPLI 75/70/65), RPLI max SA ₹5 lakh, registration fee ₹5 (GST extra), parcel ceiling 35 kg, SB Order 09/2026 labels | Rates & products data layer |
+| **14 spelling fixes** — circle names in video classes (Gujarat, Rajasthan, West Bengal, Karnataka, Uttar Pradesh, North East, Tamil Nadu), Mahila Samman, PM CARES | Academy video classes |
+| **Academy reader decluttered** — "Why this topic exists" and "In plain words" fillers removed; simple professional tint scheme | Academy chapter reader |
+| **Developer Console credentials** — password + salt now flow from environment variables (.env locally, dashboards on Vercel/Render) | Settings → Developer |

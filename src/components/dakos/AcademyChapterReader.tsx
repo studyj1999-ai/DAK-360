@@ -3,21 +3,24 @@
 /**
  * Academy Chapter Reader — the study experience.
  *
- * One chapter, arranged as a colorful infographic lesson page:
+ * One chapter, arranged as a calm, professional lesson page:
  * a slim sticky reading bar, a gradient chapter hero with the
- * syllabus position strip, an animated "at a glance" stat row,
- * and ten clearly-labelled study sections in a centered reading
- * column (start here → why it exists → real example → color-coded
- * workflow → deep dive → numbered rules → exam focus → PYQs →
- * sticky-note memory tricks → one-minute revision), closing with
- * prev/next navigation. Every block carries its own color so the
- * page reads like a printed infographic poster.
+ * syllabus position strip, a brand-red "at a glance" stat row,
+ * and clearly-labelled study sections in a centered reading
+ * column (start here → real example → workflow → diagrams &
+ * official data → deep dive → official-volume extracts →
+ * numbered rules → exam focus → PYQs → memory tricks →
+ * one-minute revision), closing with prev/next navigation.
+ * Simple and professional: neutral cards, one brand accent,
+ * and a slow three-tone rotation on the rule cards.
  */
 
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  BarChart3,
+  BookMarked,
   BookOpen,
   Check,
   CheckCircle2,
@@ -31,12 +34,12 @@ import {
   ListOrdered,
   MapPin,
   NotebookPen,
-  Pin,
   Scale,
   Sparkles,
   Timer,
 } from "lucide-react";
 import type { AcademyChapter } from "@/data/academyChapters";
+import { VOL5_SOURCE, type Vol5Definition } from "@/data/academyVol5Definitions";
 import {
   alsoAskedIn,
   chapterReadingMinutes,
@@ -45,14 +48,21 @@ import {
   type AcademyBook,
   type ExamTrack,
 } from "@/data/academyLibrary";
+import { getChapterVisualPack } from "@/data/academyDiagrams";
+import { getStudyPack } from "@/data/academyStudyPacks";
+import {
+  ChapterDiagramBoard,
+  OfficialVolumesBlock,
+} from "@/components/dakos/infographics/ChapterDiagrams";
 import { StatTile } from "@/components/dakos/infographics/InfographicKit";
 
 const SECTION_ANCHORS = [
   { id: "start", label: "Start here" },
-  { id: "why", label: "Why it exists" },
   { id: "example", label: "Real example" },
   { id: "workflow", label: "Workflow" },
+  { id: "diagrams", label: "Diagrams & data" },
   { id: "deep", label: "Deep dive" },
+  { id: "volumes", label: "Official volumes" },
   { id: "rules", label: "Rules" },
   { id: "exam", label: "Exam focus" },
   { id: "pyq", label: "PYQ practice" },
@@ -60,64 +70,64 @@ const SECTION_ANCHORS = [
   { id: "revision", label: "One-minute revision" },
 ] as const;
 
-/* ── Infographic color cycles ──────────────────────────────────────────
-   Each workflow step / rule medallion / sticky note picks its tint
-   from a repeating palette, so long lists never look monochrome. */
-
-const STEP_TINTS = [
-  { badge: "from-amber-400 to-orange-500", edge: "border-amber-300/70 dark:border-amber-700/50" },
-  { badge: "from-rose-400 to-red-500", edge: "border-rose-300/70 dark:border-rose-700/50" },
-  { badge: "from-teal-400 to-emerald-500", edge: "border-teal-300/70 dark:border-teal-700/50" },
-  { badge: "from-violet-400 to-purple-500", edge: "border-violet-300/70 dark:border-violet-700/50" },
-  { badge: "from-fuchsia-400 to-pink-500", edge: "border-fuchsia-300/70 dark:border-fuchsia-700/50" },
-  { badge: "from-lime-400 to-green-500", edge: "border-lime-300/70 dark:border-lime-700/50" },
-  { badge: "from-cyan-400 to-teal-500", edge: "border-cyan-300/70 dark:border-cyan-700/50" },
-  { badge: "from-orange-400 to-rose-500", edge: "border-orange-300/70 dark:border-orange-700/50" },
+/* Chapters presented as a per-rule dictionary (ch-34, the 14-mark
+   definitions block) replace the deep-dive wall and the rules block with a
+   single card gallery — one rule per card, so nothing ever repeats. */
+const DICTIONARY_ANCHORS = [
+  { id: "start", label: "Start here" },
+  { id: "example", label: "Real example" },
+  { id: "workflow", label: "Family map" },
+  { id: "diagrams", label: "Diagrams & data" },
+  { id: "dictionary", label: "The dictionary" },
+  { id: "exam", label: "Exam focus" },
+  { id: "pyq", label: "PYQ practice" },
+  { id: "tricks", label: "Memory tricks" },
+  { id: "revision", label: "One-minute revision" },
 ] as const;
 
-const TRICK_TINTS = [
+/* ── Rule-card tone cycle — simple and professional ───────────────────
+   Three muted tones (warm amber / cool teal / soft rose) rotate slowly
+   through the rule list: enough colour to keep a long chapter scannable,
+   calm enough to read like a printed book. The verbatim book text
+   inside each card is split on blank lines — every sub-clause /
+   proviso / Note becomes its own indented block with clear spacing
+   between them. */
+
+const RULE_TINTS = [
   {
-    note: "from-amber-100 via-yellow-50 to-orange-50 dark:from-amber-950/40 dark:via-yellow-950/20 dark:to-orange-950/10",
-    edge: "border-amber-300/80 dark:border-amber-800/60",
-    pin: "bg-amber-500",
-    icon: "text-amber-600 dark:text-amber-300",
-    rotate: "-rotate-1",
+    edge: "border-amber-200/80 dark:border-amber-900/50",
+    head: "border-amber-100 bg-amber-50/60 dark:border-amber-900/40 dark:bg-amber-950/25",
+    label: "text-amber-800 dark:text-amber-200",
+    chip: "bg-amber-500 dark:bg-amber-600",
+    quote: "border-amber-300/90 dark:border-amber-800",
+    plain: "text-amber-700 dark:text-amber-300",
   },
   {
-    note: "from-lime-100 via-green-50 to-emerald-50 dark:from-lime-950/40 dark:via-green-950/20 dark:to-emerald-950/10",
-    edge: "border-lime-300/80 dark:border-lime-800/60",
-    pin: "bg-lime-500",
-    icon: "text-lime-600 dark:text-lime-300",
-    rotate: "rotate-1",
+    edge: "border-teal-200/80 dark:border-teal-900/50",
+    head: "border-teal-100 bg-teal-50/60 dark:border-teal-900/40 dark:bg-teal-950/25",
+    label: "text-teal-800 dark:text-teal-200",
+    chip: "bg-teal-600 dark:bg-teal-700",
+    quote: "border-teal-300/90 dark:border-teal-800",
+    plain: "text-teal-700 dark:text-teal-300",
   },
   {
-    note: "from-pink-100 via-rose-50 to-red-50 dark:from-pink-950/40 dark:via-rose-950/20 dark:to-red-950/10",
-    edge: "border-pink-300/80 dark:border-pink-800/60",
-    pin: "bg-pink-500",
-    icon: "text-pink-600 dark:text-pink-300",
-    rotate: "-rotate-1",
+    edge: "border-rose-200/80 dark:border-rose-900/50",
+    head: "border-rose-100 bg-rose-50/60 dark:border-rose-900/40 dark:bg-rose-950/25",
+    label: "text-rose-800 dark:text-rose-200",
+    chip: "bg-rose-500 dark:bg-rose-600",
+    quote: "border-rose-300/90 dark:border-rose-800",
+    plain: "text-rose-700 dark:text-rose-300",
   },
-  {
-    note: "from-violet-100 via-purple-50 to-fuchsia-50 dark:from-violet-950/40 dark:via-purple-950/20 dark:to-fuchsia-950/10",
-    edge: "border-violet-300/80 dark:border-violet-800/60",
-    pin: "bg-violet-500",
-    icon: "text-violet-600 dark:text-violet-300",
-    rotate: "rotate-1",
-  },
-  {
-    note: "from-teal-100 via-cyan-50 to-emerald-50 dark:from-teal-950/40 dark:via-cyan-950/20 dark:to-emerald-950/10",
-    edge: "border-teal-300/80 dark:border-teal-800/60",
-    pin: "bg-teal-500",
-    icon: "text-teal-600 dark:text-teal-300",
-    rotate: "-rotate-1",
-  },
-  {
-    note: "from-orange-100 via-amber-50 to-yellow-50 dark:from-orange-950/40 dark:via-amber-950/20 dark:to-yellow-950/10",
-    edge: "border-orange-300/80 dark:border-orange-800/60",
-    pin: "bg-orange-500",
-    icon: "text-orange-600 dark:text-orange-300",
-    rotate: "rotate-1",
-  },
+] as const;
+
+/* ── Dictionary card tones — matching the rule cycle ──────────────────
+   For the ch-34 card gallery: the same three muted tones as the rule
+   cards, on flat surfaces — calm in day mode, deep and quiet at night. */
+
+const DEF_TINTS = [
+  { chip: "bg-amber-500 dark:bg-amber-600", card: "bg-amber-50/60 dark:bg-amber-950/25", edge: "border-amber-200/90 dark:border-amber-900/50", term: "text-amber-900 dark:text-amber-100", label: "text-amber-700 dark:text-amber-300", line: "border-l-amber-400 dark:border-l-amber-700", sub: "bg-amber-100/50 dark:bg-amber-950/40" },
+  { chip: "bg-teal-600 dark:bg-teal-700", card: "bg-teal-50/60 dark:bg-teal-950/25", edge: "border-teal-200/90 dark:border-teal-900/50", term: "text-teal-900 dark:text-teal-100", label: "text-teal-700 dark:text-teal-300", line: "border-l-teal-400 dark:border-l-teal-700", sub: "bg-teal-100/50 dark:bg-teal-950/40" },
+  { chip: "bg-rose-500 dark:bg-rose-600", card: "bg-rose-50/60 dark:bg-rose-950/25", edge: "border-rose-200/90 dark:border-rose-900/50", term: "text-rose-900 dark:text-rose-100", label: "text-rose-700 dark:text-rose-300", line: "border-l-rose-400 dark:border-l-rose-700", sub: "bg-rose-100/50 dark:bg-rose-950/40" },
 ] as const;
 
 function SectionHeading({
@@ -164,6 +174,13 @@ export default function AcademyChapterReader({
 }) {
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
+  // Premium upgrade layers: the visual pack (infographic diagrams +
+  // official data) and the study pack (official-volume extracts, tables,
+  // extra rules and extra PYQs) enrich this chapter's lesson.
+  const visualPack = getChapterVisualPack(chapter.id);
+  const studyPack = getStudyPack(chapter.id);
+  const showDiagrams = !!visualPack;
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [chapter.id]);
@@ -180,6 +197,18 @@ export default function AcademyChapterReader({
   // multi-paper exams show the chapter's own paper tag.
   const paperTag = examTrack.papers.length === 1 ? "Part A" : chapter.paper;
   const paragraphs = chapter.detailedExplanation.split(/\n\n+/).filter(Boolean);
+
+  /* Dictionary chapters (ch-34): the verbatim rule cards ARE the chapter —
+     the deep dive, official-volume extracts and rules blocks would only
+     restate the cards, so they stay off and nothing repeats scrolling. */
+  const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
+  const hasDictionary = dictionary.length > 0;
+  const showVolumes = !hasDictionary && !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
+  const anchors = (hasDictionary ? DICTIONARY_ANCHORS : SECTION_ANCHORS).filter(
+    (anchor) =>
+      (anchor.id !== "diagrams" || showDiagrams) && (anchor.id !== "volumes" || showVolumes)
+  );
+  const sectionNo = (id: string) => anchors.findIndex((a) => a.id === id) + 1;
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -279,10 +308,10 @@ export default function AcademyChapterReader({
 
       {/* ── Chapter at a glance — animated infographic stat row ───────── */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Chapter at a glance">
-        <StatTile icon={<Clock3 className="h-5 w-5" />} value={minutes} suffix=" min" label="Reading time" from="#f59e0b" to="#f97316" />
-        <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.visualWorkflow.length} label="Workflow steps" from="#e11d48" to="#f43f5e" />
-        <StatTile icon={<Scale className="h-5 w-5" />} value={chapter.importantRules.length} label="Key rules" from="#0d9488" to="#10b981" />
-        <StatTile icon={<NotebookPen className="h-5 w-5" />} value={chapter.pyqs.length} label="PYQ practice" from="#7c3aed" to="#c026d3" />
+        <StatTile icon={<Clock3 className="h-5 w-5" />} value={minutes} suffix=" min" label="Reading time" />
+        <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.visualWorkflow.length} label="Workflow steps" />
+        <StatTile icon={<Scale className="h-5 w-5" />} value={hasDictionary ? dictionary.length : (chapter.importantRules?.length ?? 0) + (studyPack?.extraRules.length ?? 0)} label={hasDictionary ? "Definitions" : "Key rules"} />
+        <StatTile icon={<NotebookPen className="h-5 w-5" />} value={chapter.pyqs.length + (studyPack?.extraPyqs.length ?? 0)} label="PYQ practice" />
       </div>
 
       {/* ── Reading body: sidebar + centered column ────────────────────── */}
@@ -290,7 +319,7 @@ export default function AcademyChapterReader({
         <nav aria-label="On this page" className="sticky top-24 hidden w-44 shrink-0 xl:block">
           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">On this page</p>
           <ol className="mt-3 space-y-1.5">
-            {SECTION_ANCHORS.map((anchor, i) => (
+            {anchors.map((anchor, i) => (
               <li key={anchor.id}>
                 <a
                   href={`#${anchor.id}`}
@@ -305,60 +334,112 @@ export default function AcademyChapterReader({
         </nav>
 
         <article className="mx-auto w-full max-w-3xl space-y-10 sm:space-y-12">
-          {/* 01 — Start here */}
+          {/* Start here */}
           <section id="start" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={1} label="Start here" icon={Sparkles} tint="bg-amber-500/15 text-amber-600 dark:text-amber-300" />
-            <div className="relative overflow-hidden rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50/60 p-5 shadow-sm dark:border-amber-900/60 dark:from-amber-950/30 dark:to-orange-950/20 sm:p-6">
-              <Sparkles className="absolute -right-4 -top-4 h-24 w-24 text-amber-500/10 dark:text-amber-300/10" aria-hidden />
+            <SectionHeading index={sectionNo("start")} label="Start here" icon={Sparkles} tint="bg-primary/10 text-primary" />
+            <div className="rounded-2xl border border-border border-l-4 border-l-amber-400/90 bg-card p-5 shadow-sm dark:border-l-amber-600/80 sm:p-6">
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">The simple idea</p>
-              <p className="mt-2.5 text-base leading-8 text-amber-950 dark:text-amber-50 sm:text-lg sm:leading-9">{chapter.beginnerExplanation}</p>
+              <p className="mt-2.5 text-base leading-8 text-foreground/90 sm:text-lg sm:leading-9">{chapter.beginnerExplanation}</p>
             </div>
           </section>
 
-          {/* 02 — Why this topic exists */}
-          <section id="why" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={2} label="Why this topic exists" icon={Compass} tint="bg-violet-500/15 text-violet-600 dark:text-violet-300" />
-            <div className="relative overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-50 to-purple-50/60 p-5 shadow-sm dark:border-violet-900/60 dark:from-violet-950/30 dark:to-purple-950/20 sm:p-6">
-              <Compass className="absolute -right-4 -top-4 h-24 w-24 text-violet-500/10 dark:text-violet-300/10" aria-hidden />
-              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">The history behind the rule</p>
-              <p className="mt-2.5 text-[15px] leading-8 text-violet-950 dark:text-violet-50">{chapter.whyThisTopicExists}</p>
-            </div>
-          </section>
-
-          {/* 03 — Real postal example */}
+          {/* Real postal example */}
           <section id="example" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={3} label="A day at the post office" icon={MapPin} tint="bg-rose-500/15 text-rose-600 dark:text-rose-300" />
-            <div className="relative overflow-hidden rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-red-50/60 p-5 shadow-sm dark:border-rose-900/60 dark:from-rose-950/30 dark:to-red-950/20 sm:p-6">
-              <MapPin className="absolute -right-4 -top-4 h-24 w-24 text-rose-500/10 dark:text-rose-300/10" aria-hidden />
+            <SectionHeading index={sectionNo("example")} label="A day at the post office" icon={MapPin} tint="bg-primary/10 text-primary" />
+            <div className="rounded-2xl border border-border border-l-4 border-l-rose-400/90 bg-card p-5 shadow-sm dark:border-l-rose-600/80 sm:p-6">
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">Real postal example</p>
-              <p className="mt-2.5 text-[15px] leading-8 text-rose-950 dark:text-rose-50">{chapter.realPostalExample}</p>
+              <p className="mt-2.5 text-[15px] leading-8 text-foreground/90">{chapter.realPostalExample}</p>
             </div>
           </section>
 
-          {/* 04 — Workflow: color-coded step flow */}
+          {/* Workflow: numbered step flow */}
           <section id="workflow" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={4} label="The workflow, step by step" icon={ListOrdered} tint={book.palette.badge} />
+            <SectionHeading index={sectionNo("workflow")} label="The workflow, step by step" icon={ListOrdered} tint="bg-primary/10 text-primary" />
             <ol className="relative space-y-3">
               <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
-              {chapter.visualWorkflow.map((step, i) => {
-                const tint = STEP_TINTS[i % STEP_TINTS.length];
-                return (
-                  <li key={step} className="relative flex items-start gap-4">
-                    <span className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br ${tint.badge} text-[11px] font-black text-white shadow-md`}>
-                      {i + 1}
-                    </span>
-                    <div className={`min-w-0 flex-1 rounded-xl border bg-card p-3.5 shadow-sm ${tint.edge} border-l-4`}>
-                      <p className="text-sm font-semibold leading-6">{step}</p>
-                    </div>
-                  </li>
-                );
-              })}
+              {chapter.visualWorkflow.map((step, i) => (
+                <li key={step} className="relative flex items-start gap-4">
+                  <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-black text-background shadow-sm">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1 rounded-xl border border-border bg-card p-3.5 shadow-sm">
+                    <p className="text-sm font-semibold leading-6">{step}</p>
+                  </div>
+                </li>
+              ))}
             </ol>
           </section>
 
-          {/* 05 — Deep dive */}
+          {/* 05 — Digital diagrams & official data (premium pack) */}
+          {visualPack && (
+            <section id="diagrams" className="scroll-mt-24 space-y-4">
+              <SectionHeading
+                index={sectionNo("diagrams")}
+                label={`Diagrams & official data (${visualPack.diagrams.length})`}
+                icon={BarChart3}
+                tint="bg-primary/10 text-primary"
+              />
+              <ChapterDiagramBoard pack={visualPack} />
+            </section>
+          )}
+
+          {/* 06 — Deep dive (classic chapters) / The dictionary (ch-34) */}
+          {hasDictionary ? (
+            <section id="dictionary" aria-label="The definitions dictionary" className="scroll-mt-24 space-y-5">
+              <SectionHeading index={sectionNo("dictionary")} label={`The complete dictionary — word by word (${dictionary.length} definitions)`} icon={BookMarked} tint="bg-primary/10 text-primary" />
+              <p className="-mt-1 text-xs font-semibold leading-5 text-muted-foreground">
+                Extracted exactly as printed in {VOL5_SOURCE} — no paraphrasing, no additions. Every rule is its own card in the book&apos;s own order; the book&apos;s sub-clauses, NOTEs and examples appear as separate blocks inside each card, each with proper space. Nothing here is repeated anywhere else on this page.
+              </p>
+              <div className="space-y-5">
+                {dictionary.map((def, i) => {
+                  const t = DEF_TINTS[i % DEF_TINTS.length];
+                  if (def.deleted) {
+                    return (
+                      <div key={def.number} className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-muted-foreground/35 bg-muted/40 px-4 py-3 dark:bg-muted/20">
+                        <span className="grid h-8 min-w-8 shrink-0 place-items-center rounded-full bg-muted-foreground/15 px-2 text-[10px] font-black text-muted-foreground" aria-hidden>
+                          {def.number}
+                        </span>
+                        <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                          Rule {def.number} — Deleted.
+                        </span>
+                        <span className="ml-auto hidden font-mono text-[10px] text-muted-foreground/70 sm:block">as printed in the book</span>
+                      </div>
+                    );
+                  }
+                  return (
+                    <article key={def.number} className={`overflow-hidden rounded-2xl border shadow-sm ${t.edge} ${t.card}`}>
+                      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-black/5 bg-white/60 px-4 py-3 dark:border-white/10 dark:bg-black/25 sm:px-5">
+                        <span className={`grid h-9 min-w-9 shrink-0 place-items-center rounded-xl px-2 text-[10px] font-black text-white shadow-md ${t.chip}`} aria-hidden>
+                          {def.number}
+                        </span>
+                        <h3 className={`min-w-0 flex-1 text-base font-black leading-tight ${t.term}`}>
+                          {def.term}
+                          <span className={`ml-2 align-middle font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${t.label}`}>
+                            Rule {def.number}
+                          </span>
+                        </h3>
+                      </header>
+                      <div className="space-y-3.5 p-4 sm:p-5">
+                        <p className="text-[15px] font-medium leading-8 text-foreground/95">{def.text}</p>
+                        {def.subs?.map((s, j) => (
+                          <div key={j} className={`rounded-xl border-l-[3px] px-3.5 py-3 ${t.line} ${t.sub}`}>
+                            {s.label ? (
+                              <p className={`mb-1 font-mono text-[10px] font-black uppercase tracking-[0.14em] ${t.label}`}>{s.label}</p>
+                            ) : null}
+                            <p className="text-sm leading-7 text-foreground/90 [unicode-bidi:plaintext] whitespace-pre-line">{s.text}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ) : (
+            <>
+          {/* Deep dive */}
           <section id="deep" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={5} label="The complete chapter" icon={BookOpen} tint="bg-slate-500/15 text-slate-600 dark:text-slate-300" />
+            <SectionHeading index={sectionNo("deep")} label="The complete chapter" icon={BookOpen} tint="bg-primary/10 text-primary" />
             <div className={`rounded-2xl border bg-card p-5 shadow-sm sm:p-7 ${book.palette.edge} border-l-4`}>
               <div className="space-y-5">
                 {paragraphs.map((paragraph, i) => (
@@ -366,49 +447,76 @@ export default function AcademyChapterReader({
                     {paragraph}
                   </p>
                 ))}
+                {studyPack?.deepDiveAddendum.map((block) => (
+                  <div key={block.heading} className="rounded-xl border border-border/70 bg-muted/30 p-4 sm:p-5">
+                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">
+                      Study deeper — {block.heading}
+                    </p>
+                    <p className="mt-2 text-[15px] leading-8 text-foreground/90">{block.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
 
-          {/* 06 — Rules: numbered color-coded medallions */}
+          {/* 08 — From the official volumes (study pack) */}
+          {showVolumes && studyPack && (
+            <section id="volumes" className="scroll-mt-24 space-y-4">
+              <SectionHeading
+                index={sectionNo("volumes")}
+                label={`From the official volumes (${studyPack.officialExtracts.length + studyPack.officialTables.length})`}
+                icon={BookMarked}
+                tint="bg-primary/10 text-primary"
+              />
+              <OfficialVolumesBlock pack={studyPack} />
+            </section>
+          )}
+
+          {/* Rules: open premium cards, one per rule/clause. Each card
+              carries one of three muted tones; the rule text is split on
+              blank lines so every sub-clause, proviso and Note reads as
+              its own indented block with clear spacing. */}
           <section id="rules" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={6} label={`Rules that matter (${chapter.importantRules.length})`} icon={Scale} tint="bg-teal-500/15 text-teal-600 dark:text-teal-300" />
+            <SectionHeading index={sectionNo("rules")} label={`Rules that matter (${(chapter.importantRules?.length ?? 0) + (studyPack?.extraRules.length ?? 0)})`} icon={Scale} tint="bg-primary/10 text-primary" />
             <div className="space-y-3">
-              {chapter.importantRules.map((rule, i) => {
-                const tint = STEP_TINTS[i % STEP_TINTS.length];
+              {[...(chapter.importantRules ?? []), ...(studyPack?.extraRules ?? [])].map((rule, i) => {
+                const tint = RULE_TINTS[i % RULE_TINTS.length];
+                const blocks = rule.ruleText.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
                 return (
-                  <div key={rule.ruleNumber} className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 bg-teal-50/70 px-4 py-2.5 dark:border-teal-900/50 dark:bg-teal-950/25">
-                      <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200">
-                        <span className={`grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br ${tint.badge} text-[10px] font-black text-white shadow-sm`} aria-hidden>
+                  <div key={rule.ruleNumber} className={`overflow-hidden rounded-2xl border bg-card shadow-sm ${tint.edge}`}>
+                    <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${tint.head}`}>
+                      <span className={`inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] ${tint.label}`}>
+                        <span className={`grid h-6 w-6 place-items-center rounded-full ${tint.chip} text-[10px] font-black text-white shadow-sm`} aria-hidden>
                           {i + 1}
                         </span>
                         <Scale className="h-3.5 w-3.5" /> {rule.ruleNumber}
                       </span>
                       <span className="font-mono text-[10px] text-muted-foreground">{rule.source}</span>
                     </div>
-                    <div className="space-y-2.5 p-4 sm:p-5">
-                      <p className="border-l-2 border-teal-400 dark:border-teal-700 pl-3 text-sm font-semibold leading-7 italic">{rule.ruleText}</p>
-                      <p className="text-sm leading-7 text-muted-foreground">
-                        <span className="font-black text-teal-700 dark:text-teal-300">In plain words — </span>
-                        {rule.plainExplanation}
-                      </p>
+                    <div className="space-y-3.5 p-4 sm:p-5">
+                      {blocks.map((block, bi) => (
+                        <p key={bi} className={`border-l-2 ${tint.quote} pl-3 text-sm font-semibold leading-7 italic`}>
+                          {block}
+                        </p>
+                      ))}
                     </div>
                   </div>
                 );
               })}
             </div>
           </section>
+            </>
+          )}
 
-          {/* 07 — Exam focus: numbered target list */}
+          {/* 09 — Exam focus: numbered target list */}
           <section id="exam" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={7} label="Exam focus" icon={GraduationCap} tint="bg-red-500/15 text-red-600 dark:text-red-300" />
-            <div className="rounded-2xl border border-red-200 bg-gradient-to-br from-red-50 to-rose-50/60 p-5 shadow-sm dark:border-red-900/60 dark:from-red-950/30 dark:to-rose-950/20 sm:p-6">
+            <SectionHeading index={sectionNo("exam")} label="Exam focus" icon={GraduationCap} tint="bg-primary/10 text-primary" />
+            <div className="rounded-2xl border border-red-200/80 bg-red-50/50 p-5 shadow-sm dark:border-red-900/50 dark:bg-red-950/20 sm:p-6">
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-700 dark:text-red-300">What the examiner checks</p>
               <ul className="mt-3 space-y-2.5">
                 {chapter.examFocus.map((focus, i) => (
-                  <li key={focus} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-red-950 dark:text-red-50">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-red-500 to-rose-500 text-[10px] font-black text-white shadow-sm" aria-hidden>
+                  <li key={focus} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-500 text-[10px] font-black text-white shadow-sm" aria-hidden>
                       {i + 1}
                     </span>
                     {focus}
@@ -418,16 +526,16 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 08 — PYQ practice: numbered question chips */}
+          {/* 10 — PYQ practice: numbered question chips */}
           <section id="pyq" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={8} label={`PYQ practice (${chapter.pyqs.length})`} icon={NotebookPen} tint="bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" />
+            <SectionHeading index={sectionNo("pyq")} label={`PYQ practice (${chapter.pyqs.length + (studyPack?.extraPyqs.length ?? 0)})`} icon={NotebookPen} tint="bg-primary/10 text-primary" />
             <div className="space-y-3">
-              {chapter.pyqs.map((pyq, i) => {
+              {[...chapter.pyqs, ...(studyPack?.extraPyqs ?? [])].map((pyq, i) => {
                 const open = !!revealed[String(i)];
                 return (
-                  <div key={`${pyq.year}-${i}`} className="overflow-hidden rounded-2xl border border-emerald-200/80 bg-card shadow-sm dark:border-emerald-900/50">
-                    <div className="flex flex-wrap items-center gap-2 border-b border-emerald-100 bg-emerald-50/70 px-4 py-2.5 dark:border-emerald-900/50 dark:bg-emerald-950/25">
-                      <span className="grid h-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 px-2 text-[10px] font-black text-white shadow-sm" aria-label={`Question ${i + 1}`}>
+                  <div key={`${pyq.year}-${i}`} className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                    <div className="flex flex-wrap items-center gap-2 border-b border-border bg-muted/50 px-4 py-2.5 dark:bg-muted/30">
+                      <span className="grid h-6 shrink-0 place-items-center rounded-full bg-foreground px-2 text-[10px] font-black text-background shadow-sm" aria-label={`Question ${i + 1}`}>
                         Q{i + 1}
                       </span>
                       <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">PYQ {pyq.year}</span>
@@ -451,7 +559,7 @@ export default function AcademyChapterReader({
                         )}
                       </button>
                       {open && (
-                        <div className="mt-3 space-y-2 rounded-xl bg-emerald-50/70 p-3.5 dark:bg-emerald-950/25">
+                        <div className="mt-3 space-y-2 rounded-xl border border-border bg-muted/50 p-3.5 dark:bg-muted/30">
                           <div>
                             <p className="text-[9px] font-black uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">Answer</p>
                             <p className="mt-0.5 text-sm font-bold leading-6">{pyq.answer}</p>
@@ -469,31 +577,27 @@ export default function AcademyChapterReader({
             </div>
           </section>
 
-          {/* 09 — Memory tricks: colorful sticky-note pinboard */}
+          {/* Memory tricks: quiet amber note cards */}
           <section id="tricks" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={9} label="Memory tricks" icon={Lightbulb} tint="bg-orange-500/15 text-orange-600 dark:text-orange-300" />
-            <ul className="grid gap-3.5 sm:grid-cols-2">
-              {chapter.memoryTricks.map((trick, i) => {
-                const tint = TRICK_TINTS[i % TRICK_TINTS.length];
-                return (
-                  <li
-                    key={trick}
-                    className={`relative rounded-xl border ${tint.edge} ${tint.rotate} bg-gradient-to-br ${tint.note} p-4 pt-6 shadow-md shadow-black/5 transition-transform duration-200 hover:rotate-0 hover:shadow-lg`}
-                  >
-                    <Pin className={`absolute left-1/2 top-1.5 h-3.5 w-3.5 -translate-x-1/2 rotate-45 ${tint.icon} opacity-80`} aria-hidden />
-                    <p className="flex items-start gap-2 text-sm font-semibold leading-6 text-foreground/90">
-                      <Lightbulb className={`mt-0.5 h-4 w-4 shrink-0 ${tint.icon}`} aria-hidden />
-                      {trick}
-                    </p>
-                  </li>
-                );
-              })}
+            <SectionHeading index={sectionNo("tricks")} label="Memory tricks" icon={Lightbulb} tint="bg-primary/10 text-primary" />
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {chapter.memoryTricks.map((trick) => (
+                <li
+                  key={trick}
+                  className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-4 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/25"
+                >
+                  <p className="flex items-start gap-2 text-sm font-semibold leading-6 text-foreground/90">
+                    <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+                    {trick}
+                  </p>
+                </li>
+              ))}
             </ul>
           </section>
 
-          {/* 10 — One-minute revision */}
+          {/* 12 — One-minute revision */}
           <section id="revision" className="scroll-mt-24 space-y-4">
-            <SectionHeading index={10} label="One-minute revision" icon={Timer} tint={book.palette.badge} />
+            <SectionHeading index={sectionNo("revision")} label="One-minute revision" icon={Timer} tint="bg-primary/10 text-primary" />
             <div className={`overflow-hidden rounded-2xl bg-gradient-to-br ${book.palette.gradient} p-5 text-white shadow-lg sm:p-6`}>
               <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-white/85">
                 <Timer className="h-3.5 w-3.5" /> 60-second recap

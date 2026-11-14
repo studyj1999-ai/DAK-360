@@ -46,18 +46,20 @@ import {
   type DestinationBand,
   type ParcelShape,
   type ParcelSlab,
+  SPEED_DOC_BANDS,
+  type SpeedDocBand,
 } from "@/lib/bookingRates";
 
-const DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/domestictariff";
-const PARCEL_RETAIL_URL = "https://www.indiapost.gov.in/mailproducts/domesticservices/indiapostparcel";
-const SPEED_POST_URL = "https://www.indiapost.gov.in/mailproducts/premiumservices/speedpostparcel";
-const MONEY_REMITTANCE_URL = "https://www.indiapost.gov.in/money-remittance";
-const INTERNATIONAL_SERVICES_URL = "https://www.indiapost.gov.in/mailproducts/international-services";
+const DOMESTIC_TARIFF_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/domestictariff";
+const PARCEL_RETAIL_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/domesticservices/indiapostparcel";
+const SPEED_POST_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/premiumservices/speedpostparcel";
+const MONEY_REMITTANCE_URL = "https://www.indiapost.gov.in/banking-services/moneyremittance";
+const INTERNATIONAL_SERVICES_URL = "https://www.indiapost.gov.in/mail&Parcel/mailproducts/internationalservices";
 
 /* Money transfer sits beside the mail articles — same counter, different family. */
 type Selection = BookingServiceId | "emo";
 
-const EMO_AMOUNT_CHIPS = [100, 500, 1000, 2000, 5000];
+const EMO_AMOUNT_CHIPS = [100, 500, 1000, 2000, 5000, 10000];
 const EMO_COUNTER_STEPS = [
   "Fill the eMO form — payee name, full address and the amount",
   "Pay the amount plus commission at the counter",
@@ -76,6 +78,7 @@ interface RowMeta {
   weightChips: number[];
   counterSteps: string[];
   priceHint: string;
+  hintCaption?: string;
   isEmo?: boolean;
 }
 
@@ -94,7 +97,8 @@ const FLAT_ROWS: RowMeta[] = [
       "Write inside, fold and seal the flaps",
       "Drop it in the box — no envelope needed",
     ],
-    priceHint: "₹2.50 each",
+    priceHint: "₹2.50",
+    hintCaption: "each",
   },
   {
     id: "postcard",
@@ -110,7 +114,8 @@ const FLAT_ROWS: RowMeta[] = [
       "Write the message on the reverse",
       "Address side up — the stamp rides there",
     ],
-    priceHint: "50 paise each",
+    priceHint: "50 paise",
+    hintCaption: "each",
   },
 ];
 
@@ -118,28 +123,32 @@ const EMO_ROW: RowMeta = {
   id: "emo",
   title: "eMO Money Transfer",
   shortTitle: "eMO",
-  description: "Money to any address — up to ₹5,000 per order",
+  description: "Money to any address — up to ₹10,000 per money order",
   icon: "💸",
   color: "from-emerald-500 to-teal-600",
   needsBand: false,
   weightChips: [],
   counterSteps: EMO_COUNTER_STEPS,
-  priceHint: "₹1 per ₹20 sent",
+  priceHint: "₹1 / ₹20",
+  hintCaption: "commission",
   isEmo: true,
 };
 
-const PRICE_HINTS: Partial<Record<BookingServiceId, string>> = {
-  letter: "₹5 per 20 g",
-  "book-post": "₹4 per 50 g",
-  "gyan-post": "₹20 up to 300 g",
-  parcel: "slabs × destination band",
-  "speed-document": "₹19 local · ₹47 India",
-  "speed-parcel": "express · tracked · POD ₹10",
+const PRICE_HINTS: Partial<Record<BookingServiceId, { hint: string; caption: string }>> = {
+  letter: { hint: "₹5 / 20 g", caption: "starting at" },
+  "book-post": { hint: "₹4 + ₹3 / 50 g", caption: "first + each additional 50 g" },
+  "gyan-post": { hint: "₹20", caption: "up to 300 g" },
+  parcel: { hint: "from ₹28", caption: "slabs × band" },
+  "speed-document": { hint: "from ₹19", caption: "₹47 all-India" },
+  "speed-parcel": { hint: "from ₹28", caption: "tracked · POD ₹10" },
 };
 
 const DESK_ROWS: RowMeta[] = [
   ...FLAT_ROWS,
-  ...BOOKING_SERVICES_META.map((s) => ({ ...s, priceHint: PRICE_HINTS[s.id] ?? "" })),
+  ...BOOKING_SERVICES_META.map((s) => {
+    const p = PRICE_HINTS[s.id];
+    return { ...s, priceHint: p?.hint ?? "", hintCaption: p?.caption };
+  }),
   EMO_ROW,
 ];
 
@@ -212,7 +221,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
 
   const [weightInput, setWeightInput] = useState("");
   const [band, setBand] = useState<DestinationBand | null>(null);
-  const [localDelivery, setLocalDelivery] = useState(true);
+  const [speedDocBand, setSpeedDocBand] = useState<SpeedDocBand>("local");
   const [withPod, setWithPod] = useState(false);
   const [emoAmountInput, setEmoAmountInput] = useState("");
   const [showTable, setShowTable] = useState(false);
@@ -250,10 +259,10 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
       service: svc.id as BookingServiceId,
       weightGrams: effectiveGrams,
       band: band ?? undefined,
-      localDelivery,
+      speedDocBand,
       withPod,
     });
-  }, [isEmo, isFlat, svc.id, weight, band, localDelivery, withPod, volActive, billable]);
+  }, [isEmo, isFlat, svc.id, weight, band, speedDocBand, withPod, volActive, billable]);
 
   const emoQuote = useMemo(() => (isEmo ? quoteEMO(Number(emoAmountInput)) : null), [isEmo, emoAmountInput]);
 
@@ -425,23 +434,19 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
             ) : svc.id === "speed-document" ? (
               <div>
                 <Label className="text-[11px]"><MapPin className="mr-1 inline h-3 w-3" />Delivery distance</Label>
-                <div className="mt-1 grid grid-cols-2 gap-1.5">
-                  {[
-                    { id: true, label: "Local", hint: "Within the same city" },
-                    { id: false, label: "Across India", hint: "Any destination nationwide" },
-                  ].map((opt) => (
+                <div className="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                  {SPEED_DOC_BANDS.map((b) => (
                     <button
-                      key={String(opt.id)}
+                      key={b.id}
                       type="button"
-                      onClick={() => setLocalDelivery(opt.id)}
+                      onClick={() => setSpeedDocBand(b.id)}
                       className={`rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
-                        localDelivery === opt.id
+                        speedDocBand === b.id
                           ? "border-primary bg-primary/10"
                           : "border-border bg-card hover:border-primary/40"
                       }`}
                     >
-                      <div className={`text-[11px] font-bold leading-tight ${localDelivery === opt.id ? "text-primary" : ""}`}>{opt.label}</div>
-                      <div className="text-[9px] leading-3 text-muted-foreground">{opt.hint}</div>
+                      <div className={`text-[11px] font-bold leading-tight ${speedDocBand === b.id ? "text-primary" : ""}`}>{b.label}</div>
                     </button>
                   ))}
                 </div>
@@ -896,7 +901,13 @@ export default function BookingRateFinder() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold leading-tight">{svc.title}</div>
-                  <div className="mt-0.5 truncate text-[9px] leading-3 text-muted-foreground">{svc.priceHint} — {svc.description}</div>
+                  <div className="mt-0.5 truncate text-[9px] leading-3 text-muted-foreground">{svc.description}</div>
+                </div>
+                {/* the price on the spine — one glance, like the savings rows
+                    carry their rate on the right */}
+                <div className="max-w-[104px] shrink-0 text-right">
+                  <p className="truncate text-[10px] font-black leading-4 text-primary tabular-nums">{svc.priceHint}</p>
+                  <p className="truncate text-[8px] leading-3 text-muted-foreground">{svc.hintCaption ?? "starting at"}</p>
                 </div>
                 <ChevronDown className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
               </button>

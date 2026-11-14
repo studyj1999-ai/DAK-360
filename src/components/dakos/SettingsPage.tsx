@@ -16,10 +16,8 @@ import {
   Download,
   Eraser,
   ExternalLink,
-  Github,
   GraduationCap,
   Heart,
-  History,
   Home,
   LayoutDashboard,
   MapPin,
@@ -29,6 +27,7 @@ import {
   PackageCheck,
   Palette,
   PenTool,
+  Play,
   RotateCcw,
   Scale,
   Settings as SettingsIcon,
@@ -39,7 +38,6 @@ import {
   Upload,
   UserCog,
   WifiOff,
-  Wrench,
   Zap,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -90,6 +88,13 @@ const THEME_KEY = "dakos-theme";
 const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
+
+// ─── Google Play listing ──────────────────────────────────────────────────────
+// The day the store release goes live, paste the listing URL here and the
+// Google Play row in Settings → About flips from the Soon mark to a live link
+// on its own. Expected shape (package chosen when packaging the store build):
+// https://play.google.com/store/apps/details?id=com.dak360.app
+const PLAY_STORE_URL: string | null = null;
 
 // ─── theme helpers — one source of truth for the whole app ──────────────────
 
@@ -229,13 +234,18 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.4</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.12</Badge>
       </header>
 
-      {/* The front door — install + web app, before any tab (owner request
-          5 Nov: whoever opens Settings for any reason sees first that DAK 360
-          installs as a real app, and where the web app lives) */}
-      <GetAppCard installPrompt={installPrompt} installed={installed} onInstalled={() => { setInstalled(true); setInstallPrompt(null); }} />
+      {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
+          Settings for any reason sees first, before any tab, that DAK 360
+          installs as a real app — no store, no account — and where the web
+          app lives) */}
+      <GetAppCard
+        installPrompt={installPrompt}
+        installed={installed}
+        onInstalled={() => { setInstalled(true); setInstallPrompt(null); }}
+      />
 
       {/* Tab strip */}
       <div className="flex items-center gap-1.5 overflow-x-auto dak-scroll border-b border-border pb-2" role="tablist" aria-label="Settings sections">
@@ -426,14 +436,101 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.4", date: "5 Nov 2026", current: true,
-    title: "Install like a real app — the front door and the offline layer",
+    version: "v1.12", date: "6 Nov 2026", current: true,
+    title: "The postmaster's copy of the Door Book",
     changes: [
-      { kind: "new", text: "“Get DAK 360” — the install + web-app card is the first thing Settings shows, before any tab" },
-      { kind: "new", text: "The brand mark unified — the rotating date stamp, centre without a date, is now the DAK 360 logo" },
-      { kind: "fixed", text: "Honour ring tightened on the landing emblem and the new logo — smaller, closer to the red rim" },
-      { kind: "new", text: "PWA completed honestly — real PNG icons, a brand offline page, a store-grade manifest with screenshots" },
-      { kind: "new", text: "DAK AI offline fallback — the knowledge bank answers from the device when the network fails" },
+      { kind: "new", text: "The Developer Console opens on the Door Book — after admin login, the register itself: every name signed at the door, newest first, with first-seen times and the live count — the admin's eyes only" },
+      { kind: "new", text: "The names now travel to the postmaster's private register (a private ledger on the repository's doorbook branch) — the copy at the door says it honestly: kept privately, never shared, never sold" },
+      { kind: "fixed", text: "The Developer Console has one entrance — the sidebar's locked gate; its old doorway in Settings is gone, and the way back from the console reads Dashboard, matching the app's named-row pattern (owner request)" },
+    ],
+  },
+  {
+    version: "v1.11", date: "6 Nov 2026",
+    title: "The Door Book — every visitor signs at the door",
+    changes: [
+      { kind: "new", text: "A name register at the door of the app — Enter now opens the Door Book, a postal-heritage signing moment: your good name, validated gently (letters, 1–3 words; abuse and placeholders politely refused), remembered on your device" },
+      { kind: "new", text: "The dashboard greets you by name — Good morning, Padma — the personal touch over the old role label; every path into the app (Enter and the landing shortcuts) passes the register exactly once" },
+      { kind: "new", text: "One anonymous count per first signature — no names, no ids — so the door knows how many people walked in; you see your own visitor number the moment you sign" },
+    ],
+  },
+  {
+    version: "v1.10", date: "6 Nov 2026",
+    title: "The whole platform, told inside the app",
+    changes: [
+      { kind: "new", text: "Get DAK 360 front door — an Android APK row joins install and the web app: PWABuilder packages the live PWA into a real, signed APK, free and with no store account — a direct download for any Android phone" },
+      { kind: "content", text: "Built-with now names the whole platform — the Go 1.22 backend, Docker, Render, Vercel and GitHub join the list, the same deployment architecture the repository documents" },
+      { kind: "content", text: "The Engineering card says it in prose too — Next.js and TypeScript on Vercel, a Go backend in Docker on Render, the offline shell and the DAK AI pipeline, versioned on GitHub" },
+    ],
+  },
+  {
+    version: "v1.9", date: "6 Nov 2026",
+    title: "The way back, named and placed like every feature",
+    changes: [
+      { kind: "fixed", text: "The back button is gone from the main bar — the top strip carries only the section name, search and the bell; the way back is a named row in the page, the pattern every feature already used (owner request)" },
+      { kind: "fixed", text: "DAK AI — back moves out of the chat header into the standard “← Dashboard” row; the header keeps only New chat" },
+      { kind: "new", text: "Academy's exam shelf, Business, Bookings and Calculators each carry their own Dashboard back row at the top level — one named row at a time, the deeper levels keep their own (All exams, All tools, All booking tools, All calculators)" },
+    ],
+  },
+  {
+    version: "v1.8", date: "6 Nov 2026",
+    title: "Get DAK 360 — the front door of Settings",
+    changes: [
+      { kind: "new", text: "Settings now opens on Get DAK 360 — the brand mark, the install row and the web app, before any tab; whoever comes in for any reason sees first that DAK 360 installs as a real app" },
+      { kind: "new", text: "The install row carries its three honest states — the Install button when the browser offers it, the per-platform path when it hasn't (Chrome ⋮, Safari Share ↑, the desktop address-bar icon), and a quiet check once installed" },
+      { kind: "new", text: "The web app row — dak-360.vercel.app with one-tap copy and open, so the link travels by chat without a store in sight" },
+      { kind: "fixed", text: "The landing emblem's rotating gold ring tightened — Ø202 now hugs the stamp's Ø189 red rim with a ~3px air gap, smaller and closer, the way a real rim wears its reeding; the navy halo pulled inside the ring" },
+      { kind: "content", text: "About carries one job now — the Play roadmap and the official links; the install row and the web-app link moved to the front door, so nothing appears twice" },
+    ],
+  },
+  {
+    version: "v1.7", date: "5 Nov 2026",
+    title: "The PWA, finished properly",
+    changes: [
+      { kind: "new", text: "DAK AI answers offline — the knowledge bank the server searches now runs on your device, so questions still get real answers with no connection, badged “Offline knowledge mode”" },
+      { kind: "new", text: "A branded offline page replaces the browser error screen on a cold load with no cache — with one tap to retry once the network returns" },
+      { kind: "fixed", text: "iPhone installs get the real DAK 360 post mark on the home screen — apple-touch-icon and standalone iOS tags were missing" },
+      { kind: "fixed", text: "Manifest completed for installers and store tooling — app id, language, categories and real screenshots in the install sheet" },
+      { kind: "content", text: "Install and Play copy made exact: the app installs from the page with no store and no account, offline included; Play is on the roadmap, not “coming soon”" },
+    ],
+  },
+  {
+    version: "v1.6", date: "5 Nov 2026",
+    title: "Install without a store — Play-ready",
+    changes: [
+      { kind: "new", text: "Settings → About — a Google Play row joins the install card. It carries the store link the day the listing goes live; until then it honestly says Soon instead of opening a dead page" },
+      { kind: "new", text: "App icons rebuilt as real PNGs — 512, 192 and a maskable — alongside the SVG original, which is what the Play Store and every phone installer expect" },
+      { kind: "content", text: "The install card now says it in words: the full app installs straight from the page — no store, no account, no download wait" },
+    ],
+  },
+  {
+    version: "v1.5", date: "5 Nov 2026",
+    title: "The calculator you pick is the calculator you see",
+    changes: [
+      { kind: "new", text: "Calculators — once you pick a scheme the big grid collapses into a one-line chip rail pinned under the back bar, so the selector and the calculation share the first screen instead of hiding the results below the fold" },
+      { kind: "new", text: "Scheme cards everywhere in Calculators are small and tight — icon and code, one line — and the active calculator wears its own colour strip" },
+      { kind: "faster", text: "Every calculator now opens on a representative amount (₹5 lakh MIS, ₹1 lakh TD, ₹1.5 lakh PPF) instead of the bare minimum, so the first result is meaningful" },
+      { kind: "fixed", text: "Booking Rates rows carry their price on the right spine — ₹2.50, ₹5 / 20 g, from ₹28 — one glance, the same pattern the savings rows always had" },
+      { kind: "fixed", text: "Switching calculators from the chip rail keeps the panel in view — no more scrolling blind" },
+    ],
+  },
+  {
+    version: "v1.4.1", date: "5 Nov 2026",
+    title: "PLI policies read as calm as RPLI",
+    changes: [
+      { kind: "fixed", text: "PLI policy cards — scheme names, pitch lines, bonus figures and age labels now sit in the same deep postal-maroon tone RPLI always had, instead of shouting bright red" },
+      { kind: "fixed", text: "Dark mode — the same texts lift to a soft red that stays readable on the graphite canvas" },
+      { kind: "content", text: "RPLI untouched in light mode — its greens keep the exact shades you already know" },
+    ],
+  },
+  {
+    version: "v1.4", date: "5 Nov 2026",
+    title: "Every section finds its way back",
+    changes: [
+      { kind: "new", text: "Back button in the top bar of every section — Academy, Business, Bookings, Calculators and the rest all return to the dashboard in one tap" },
+      { kind: "fixed", text: "Dashboard shortcut cards that promised more than they opened — removed; a card is only shown when it opens its exact destination" },
+      { kind: "fixed", text: "Version history list removed from Settings — the Software update card keeps the current build and what's new, phone-style" },
+      { kind: "fixed", text: "GitHub links removed — the app stays self-contained; nothing points outside the app from About" },
+      { kind: "content", text: "Built-with now lists the full real stack, not just the foundations" },
     ],
   },
   {
@@ -828,7 +925,7 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
   );
 }
 
-// ─── About — the app, install, links, the developer ─────────────────────────
+// ─── About — the app, the store roadmap, official links, the developer ────────
 
 function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
   const activeTrack = { title: "MTS / Postman / Mail Guard" };
@@ -938,21 +1035,47 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
         </div>
         <div className="border-t border-border bg-muted/20 px-5 py-3">
           <p className="text-[10px] leading-4 text-muted-foreground">
-            Updates arrive silently — refresh or reopen the app and you are on the latest build. Every release is preserved on GitHub the moment it ships.
+            Updates arrive silently — refresh or reopen the app and you are on the latest build.
           </p>
         </div>
       </section>
 
-      {/* official links — install now lives on the front-door card above the
-          tabs (owner request 5 Nov: one clear entrance, no duplicate two
-          screens in) */}
+      {/* store & links — the Play roadmap and the official record; the
+          install row and the web app live at the front door now, so nothing
+          appears twice */}
       <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
         <div className="border-b border-border bg-muted/30 px-5 py-4">
           <h2 className="text-sm font-bold flex items-center gap-2">
-            <ExternalLink className="h-4 w-4 text-primary" /> Official links
+            <Play className="h-4 w-4 text-primary" /> Store &amp; links
           </h2>
         </div>
         <div className="space-y-2.5 p-5">
+          {/* Google Play — the store release. The row carries the listing link
+              the day it goes live (PLAY_STORE_URL up top); until then it says
+              Soon rather than promising a page it can't open. */}
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <Play className="h-4 w-4" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-bold">Google Play</p>
+              <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+                {PLAY_STORE_URL
+                  ? "The official Android release — installs and updates from the Play Store."
+                  : "On the roadmap — a Play Store release comes later. Until then the app installs directly from this page; the link lands here the day it goes live."}
+              </p>
+            </div>
+            {PLAY_STORE_URL ? (
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                <Button size="sm" variant="outline" className="h-8">Open</Button>
+              </a>
+            ) : (
+              <span className="shrink-0 rounded-full border border-amber-400/60 bg-amber-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                Soon
+              </span>
+            )}
+          </div>
+
           {/* official links */}
           <div className="grid gap-2 sm:grid-cols-2">
             {[
@@ -972,17 +1095,9 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
             ))}
           </div>
 
-          {onNavigate && (
-            <button
-              type="button"
-              onClick={() => onNavigate("developer")}
-              className="flex w-full items-center gap-2.5 rounded-xl border border-dashed p-3 text-left text-xs font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            >
-              <Wrench className="h-4 w-4 shrink-0 text-primary" />
-              <span className="flex-1">Developer tools — knowledge upload, diagnostics</span>
-              <span className="text-[10px] font-black uppercase tracking-wider text-primary">Open</span>
-            </button>
-          )}
+          {/* The Developer Console lives in the sidebar (admin login) —
+              its old doorway here was removed (owner request 6 Nov):
+              one entrance, the sidebar's locked gate. */}
         </div>
       </section>
 
@@ -1021,7 +1136,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
         <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
           {[
             { icon: Compass, title: "Architecture", body: "The exam-first structure — books mapped paper by paper to the official syllabus." },
-            { icon: Code2, title: "Engineering", body: "The whole app — Next.js, TypeScript, the offline shell, the DAK AI pipeline." },
+            { icon: Code2, title: "Engineering", body: "The whole app — Next.js and TypeScript on Vercel, a Go backend in Docker on Render, the offline shell and the DAK AI pipeline — versioned on GitHub." },
             { icon: PenTool, title: "Design", body: "Every screen and component — light and dark, from the landing page to the reader." },
             { icon: BookOpen, title: "Content", body: `Manuals turned into lessons — ${academyLibraryStats.chapters} chapters, ${academyLibraryStats.rules} key rules, ${academyLibraryStats.pyqs} PYQs.` },
           ].map((d) => {
@@ -1058,81 +1173,17 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <span className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Built with</span>
-            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma"].map((t) => (
+            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline", "Go 1.22 backend", "Docker", "Render", "Vercel", "GitHub"].map((t) => (
               <span key={t} className="rounded-full border border-border bg-muted/30 px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                 {t}
               </span>
             ))}
           </div>
 
-          <a
-            href="https://github.com/studyj1999-ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-dashed p-3 transition hover:border-primary/40"
-          >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl dak-gradient text-white">
-              <Github className="h-4 w-4" aria-hidden />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-bold">github.com/studyj1999-ai</span>
-              <span className="block text-[10px] text-muted-foreground">Where DAK 360 is built and published</span>
-            </span>
-            <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
-          </a>
-        </div>
-      </section>
-
-      {/* version history — what shipped, when; preserved on GitHub as releases */}
-      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
-        <div className="border-b border-border bg-muted/30 px-5 py-4">
-          <h2 className="text-sm font-bold flex items-center gap-2">
-            <History className="h-4 w-4 text-primary" /> Version history
-          </h2>
-          <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
-            Every DAK 360 release, newest first — the same record is preserved on GitHub as tagged releases.
-          </p>
-        </div>
-        <ol className="divide-y divide-border">
-          {RELEASES.map((v) => (
-            <li key={v.version} className={`px-5 py-4 ${v.current ? "bg-primary/[0.04]" : ""}`}>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className={`rounded-full border px-2 py-0.5 text-[10px] font-black tabular-nums ${v.current ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-muted/30 text-muted-foreground"}`}>
-                  {v.version}
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{v.date}</span>
-                {v.current && (
-                  <span className="ml-auto rounded-full border border-primary/60 bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-primary">
-                    This build
-                  </span>
-                )}
-              </div>
-              <p className="mt-2 text-xs font-bold">{v.title}</p>
-              <ul className="mt-2 space-y-2">
-                {v.changes.map((c) => {
-                  const meta = CHANGE_KIND_META[c.kind];
-                  return (
-                    <li key={c.text} className="flex items-start gap-2.5">
-                      <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}>
-                        {meta.label}
-                      </span>
-                      <span className="min-w-0 flex-1 text-[11px] leading-[1.65] text-muted-foreground">{c.text}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <div className="border-t border-border bg-muted/20 px-5 py-3">
-          <a
-            href="https://github.com/studyj1999-ai/DAK-360/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[10px] font-bold text-muted-foreground transition hover:text-primary"
-          >
-            <Github className="h-3 w-3" aria-hidden /> Every version preserved on GitHub — releases
-          </a>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">DAK 360</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">Postal knowledge, services &amp; learning — in one app, free, no ads.</p>
+          </div>
         </div>
       </section>
 

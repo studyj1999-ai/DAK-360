@@ -32,7 +32,7 @@ const SCHEME_NAMES: Record<AdvisorComparisonCode, string> = {
   NSC: "National Savings Certificate",
   KVP: "Kisan Vikas Patra",
   PPF: "Public Provident Fund",
-  SSY: "Sukanya Samriddhi Account",
+  SSY: "Sukanya Samriddhi Yojana",
   MSSC: "Mahila Samman Savings Certificate",
 };
 

@@ -1,2 +1,52 @@
-skills/
+# dependencies
 node_modules/
+
+# next.js build output
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# local runtime data
+db/
+dev.log
+*.log
+
+# agent working area — never publish
+agent-ctx/
+tool-results/
+.scratch/
+skills/
+
+# user-uploaded books and images — never publish
+upload/
+
+# env variants — never commit secrets
+.env
+.env.*
+!.env.example
+
+# knowledge store — local runtime layer; persistence goes through the
+# private GitHub mirror branch (see src/server/knowledge/store.ts).
+# Root-anchored so it ignores <root>/knowledge/ (runtime data) but never
+# src/server/knowledge/ (source code).
+/knowledge/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# sandbox/infra artifacts — local environment only, never publish
+Caddyfile
+/.zscripts/
+/tests/
+/tools/
+/docs-src/
+/download/
+/examples/
+
+# secrets
+*.pem
+server.log
