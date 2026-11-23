@@ -80,7 +80,8 @@ export async function POST(req: NextRequest) {
 
     // 'struck' (entry anonymised) or 'missing' (raced — already struck)
     return NextResponse.json({ status: 'success', forgotten: true, no: found.no })
-  } catch {
+  } catch (err) {
+    console.error('[forget] unexpected failure:', err)
     return NextResponse.json(
       { status: 'error', error: 'The register could not be reached. Nothing was deleted.' },
       { status: 502 },

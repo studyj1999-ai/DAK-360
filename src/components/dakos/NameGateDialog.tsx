@@ -22,6 +22,26 @@ import { Button } from "@/components/ui/button";
 import DateStampLogo from "./DateStampLogo";
 import { checkName, nameHash, storeSignedName, type NameCheck } from "@/lib/nameGuard";
 
+/** The device's signing token — generated once, kept in localStorage.
+ *  It rides with every first signature so the visitor can later strike
+ *  their own entry (POST /api/visit/forget) from this device; a name
+ *  signed here cannot be struck from another device. */
+function deviceToken(): string {
+  try {
+    const KEY = "dak360.door.sig";
+    let tok = localStorage.getItem(KEY);
+    if (!tok) {
+      tok = (crypto.randomUUID?.() ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`)
+        .replace(/-/g, "")
+        .slice(0, 32);
+      localStorage.setItem(KEY, tok);
+    }
+    return tok;
+  } catch {
+    return ""; // no storage — the entry is struck by hash alone, rate-limited
+  }
+}
+
 const NAVY_900 = "#0A1F44";
 const NAVY_700 = "#10295C";
 const POST_RED = "#C8102E";
@@ -88,7 +108,7 @@ export default function NameGateDialog({ onDone }: { onDone: () => void }) {
       fetch("/api/visit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ h: nameHash(res.name), n: res.name }),
+        body: JSON.stringify({ h: nameHash(res.name), n: res.name, sig: deviceToken() }),
       })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d && typeof d.count === "number" && d.count > 0) setVisitorNo(d.count); })

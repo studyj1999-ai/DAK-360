@@ -39,6 +39,36 @@ export interface Signature {
   h: string // non-reversible name hash (dedupe key)
   n: string // the name, normalized
   t: number // first-seen, epoch ms
+  /** Device token that signed the entry — the strike credential for
+   *  POST /api/visit/forget ("delete my identity"). Older entries that
+   *  pre-date device tokens carry no sig. */
+  sig?: string
+  /** True once the visitor asked to be forgotten: the slot and the
+   *  first-seen date stay (the visit count never shrinks), the name
+   *  reads "user", and the hash/token are struck — so the same name
+   *  signing again counts as a brand-new visitor. */
+  anon?: boolean
+}
+
+/* ── The in-process first line of dedupe ─────────────────────────────
+ * Shared by the visit and forget routes (both import this module, so
+ * both see the same set). The forget route strikes marks from here so
+ * a visitor it has just anonymised can sign afresh without a restart. */
+const seen = new Set<string>()
+
+/** Mark a hash as signed in this process. */
+export function markSeen(h: string): void {
+  seen.add(h)
+}
+
+/** Has this hash already signed in this process? */
+export function isSeen(h: string): boolean {
+  return seen.has(h)
+}
+
+/** Strike the in-process mark — the next sign of this name is new. */
+export function unmarkSeen(h: string): void {
+  seen.delete(h)
 }
 
 interface LedgerFile {
@@ -137,6 +167,74 @@ export async function appendSignature(sig: Signature): Promise<boolean> {
     }
   }
   return false
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * "Delete my identity" — POST /api/visit/forget.
+ *
+ * A visitor may strike their own entry. The slot and the first-seen
+ * date stay (the visit count on the counter is NEVER touched — it only
+ * ever goes up), but the name reads "user" and the dedupe hash +
+ * device token are struck, so the same name signing again counts as a
+ * brand-new visitor.
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/** Find a live (non-anonymised) entry by hash. Returns the entry —
+ *  with its device token when it has one, the caller checks the
+ *  credential — and its 1-based register number. Null when the hash
+ *  never signed, was already struck, or the register is unreachable. */
+export async function findSignature(
+  h: string,
+): Promise<{ entry: Signature; no: number } | null> {
+  const reg = await readRegister()
+  if (!reg) return null
+  const idx = reg.signatures.findIndex((s) => s.h === h && !s.anon)
+  if (idx === -1) return null
+  return { entry: reg.signatures[idx], no: idx + 1 }
+}
+
+/** Strike an entry at its owner's request: n → "user", h and sig struck,
+ *  anon: true, t kept (the count never shrinks). Returns 'struck' when
+ *  the entry was rewritten, 'missing' when no live entry holds the
+ *  hash (or a race struck it first — the visitor's view: done), and
+ *  'error' when the register could not be updated. */
+export async function anonymizeSignature(
+  h: string,
+): Promise<'struck' | 'missing' | 'error'> {
+  try {
+    const get = await fetch(`${gh('contents')}/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
+      headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(9000),
+    })
+    if (!get.ok) return 'error'
+    const meta = (await get.json()) as { sha: string; content?: string; encoding?: string }
+    const text = meta.content
+      ? (meta.encoding === 'base64' ? Buffer.from(meta.content, 'base64').toString('utf8') : meta.content)
+      : '{}'
+    const ledger = parseLedger(text) ?? { signatures: [] }
+    const idx = ledger.signatures.findIndex((s) => s.h === h && !s.anon)
+    if (idx === -1) return 'missing'
+
+    const original = ledger.signatures[idx]
+    ledger.signatures[idx] = { h: '', n: 'user', t: original.t, anon: true }
+
+    const updated: LedgerFile = { v: 1, note: NOTE, signatures: ledger.signatures }
+    const put = await fetch(`${gh('contents')}/${FILE}`, {
+      method: 'PUT',
+      headers: headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        message: 'door book: one name struck at its owner\'s request',
+        branch: BRANCH,
+        sha: meta.sha,
+        content: Buffer.from(JSON.stringify(updated, null, 2)).toString('base64'),
+      }),
+      signal: AbortSignal.timeout(12000),
+    })
+    if (put.ok) return 'struck'
+    if (put.status === 409 || put.status === 422) return 'missing' // raced — already struck
+    return 'error'
+  } catch {
+    return 'error'
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════════
