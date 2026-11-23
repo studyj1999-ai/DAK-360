@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { checkName } from '@/lib/nameGuard'
-import { appendSignature, hasSigned } from '@/server/doorbook/ledger'
+import { appendSignature, hasSigned, isSeen, markSeen } from '@/server/doorbook/ledger'
 
 /* ═══════════════════════════════════════════════════════════════════
  * DAK 360 — the Door Book
@@ -22,9 +22,6 @@ export const runtime = 'nodejs'
 const ABACUS = 'https://abacus.jasoncameron.dev'
 const NS = 'dak360_door'
 const KEY = 'signatures-launch'
-
-/** Hashes seen recently in this process — first line of dedupe. */
-const seen = new Set<string>()
 
 async function readCount(): Promise<number> {
   const res = await fetch(`${ABACUS}/get/${NS}/${KEY}`, {
@@ -62,6 +59,9 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}))
     const h = typeof body?.h === 'string' ? body.h.slice(0, 32) : ''
     const n = typeof body?.n === 'string' ? body.n : ''
+    // The device token rides along so its entry can later be struck by
+    // POST /api/visit/forget with the same token as the credential.
+    const sig = typeof body?.sig === 'string' ? body.sig.slice(0, 64) : ''
 
     if (!/^[a-z0-9]{4,32}$/.test(h)) {
       return NextResponse.json({ error: 'bad hash' }, { status: 400 })
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Dedupe: this process, then the register itself (survives restarts)
-    if (seen.has(h)) {
+    if (isSeen(h)) {
       try {
         return NextResponse.json({ count: await readCount(), deduped: true })
       } catch {
@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
     }
     const inRegister = await hasSigned(h)
     if (inRegister === true) {
-      seen.add(h)
+      markSeen(h)
       try {
         return NextResponse.json({ count: await readCount(), deduped: true })
       } catch {
@@ -100,8 +100,8 @@ export async function POST(req: NextRequest) {
       count = await increment()
     } catch { /* counter unreachable — continue to the ledger */ }
 
-    seen.add(h)
-    await appendSignature({ h, n: checked.name, t: Date.now() }).catch(() => false)
+    markSeen(h)
+    await appendSignature({ h, n: checked.name, t: Date.now(), ...(sig ? { sig } : {}) }).catch(() => false)
 
     return NextResponse.json({ count })
   } catch {
