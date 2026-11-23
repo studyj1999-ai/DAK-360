@@ -28,7 +28,7 @@ const ch28: ChapterVisualPack = {
       id: "ch28-counter-hours",
       title: "The counter clock",
       caption:
-        "How long each counter stays open on weekdays and Saturdays under clause 5 of the Guide.",
+        "How long each counter stays open on weekdays and Saturdays under the Guide's business-hours rule.",
       tone: "teal",
       columns: ["Counter or facility", "Weekdays", "Saturdays"],
       rows: [
@@ -178,7 +178,7 @@ const ch29: ChapterVisualPack = {
       id: "ch29-address-anatomy",
       title: "Anatomy of a deliverable address",
       caption:
-        "The six habits of clause 26 that carry a letter straight through sorting.",
+        "The six addressing habits that carry a letter straight through sorting.",
       tone: "emerald",
       steps: [
         {
@@ -217,7 +217,7 @@ const ch29: ChapterVisualPack = {
       columns: [
         {
           label: "Certificate of Posting",
-          sub: "Clauses 32-33, for unregistered articles",
+          sub: "For unregistered articles",
           rows: [
             "Maximum 3 articles per certificate",
             "Written in ink with exact copies of the addresses",
@@ -244,7 +244,7 @@ const ch29: ChapterVisualPack = {
       id: "ch29-recall-procedure",
       title: "Recalling a posted article",
       caption:
-        "The clause-34 path by which a sender withdraws a letter before delivery.",
+        "The recall path by which a sender withdraws a letter before delivery.",
       tone: "orange",
       steps: [
         {
@@ -312,13 +312,13 @@ const ch30: ChapterVisualPack = {
       id: "ch30-delivery-arrangements",
       title: "Box, bag or window",
       caption:
-        "The three arrangements of clauses 55 to 57 side by side — what each delivers, on what terms.",
+        "The three arrangements side by side — what each delivers, on what terms.",
       tone: "lime",
       columns: ["Arrangement", "What is delivered", "Charge and supply", "Key condition"],
       rows: [
         {
           label: "Post Box",
-          sub: "Clause 55, a numbered locker in the office",
+          sub: "A numbered locker in the office",
           cells: [
             "Fully prepaid unregistered letter mail bearing the box number",
             "Rent in advance; deposit at the first rental",
@@ -327,7 +327,7 @@ const ch30: ChapterVisualPack = {
         },
         {
           label: "Post Bag",
-          sub: "Clause 56, the renter's own bag",
+          sub: "The renter's own bag",
           cells: [
             "The locked bag handed over the counter on the delivery ticket",
             "Bag, lock and duplicate key supplied by the renter",
@@ -336,7 +336,7 @@ const ch30: ChapterVisualPack = {
         },
         {
           label: "Window Delivery",
-          sub: "Clause 57, the free arrangement",
+          sub: "The free arrangement",
           cells: [
             "All articles kept at the window till called for",
             "Free of any charge",
@@ -350,7 +350,7 @@ const ch30: ChapterVisualPack = {
       id: "ch30-box-lifecycle",
       title: "Life of a post box tenancy",
       caption:
-        "From application to surrender — the numeric anchors of clause 55 in order.",
+        "From application to surrender — the numeric anchors of the post-box rules in order.",
       tone: "teal",
       steps: [
         {
@@ -427,7 +427,7 @@ const ch31: ChapterVisualPack = {
       id: "ch31-official-article-journey",
       title: "Journey of an official postal article",
       caption:
-        "The validity trio of clause 198 that activates service stamps on a Government cover.",
+        "The validity trio that activates service stamps on a Government cover.",
       tone: "violet",
       steps: [
         {
@@ -467,7 +467,7 @@ const ch31: ChapterVisualPack = {
       rows: [
         {
           label: "Parcel",
-          sub: "Clause 205(4)",
+          sub: "The service-stamp rules",
           cells: [
             "Charged as a 10-kg parcel plus registration",
             "Rs 16",
@@ -476,12 +476,12 @@ const ch31: ChapterVisualPack = {
         },
         {
           label: "Air parcel",
-          sub: "Clause 205(4)",
+          sub: "The service-stamp rules",
           cells: ["Air parcel rates plus registration", "Rs 6", "Sent by air"],
         },
         {
           label: "Letter mail",
-          sub: "Clause 205(4)",
+          sub: "The service-stamp rules",
           cells: ["Letter postage", "None — registration fee only", "Ordinary letter-mail channel"],
         },
       ],
@@ -491,11 +491,11 @@ const ch31: ChapterVisualPack = {
       id: "ch31-service-stamp-users",
       title: "Who may use service stamps",
       caption:
-        "Clause 200 and its notified register — plus the exclusions of clause 201.",
+        "The service-stamp register and its exclusions.",
       tone: "fuchsia",
       root: {
         label: "Service stamp users",
-        sub: "Clauses 200-201 of the Guide",
+        sub: "The Guide's service-stamp rules",
       },
       branches: [
         {
@@ -524,7 +524,7 @@ const ch31: ChapterVisualPack = {
         },
         {
           label: "Never",
-          sub: "Clause 201",
+          sub: "The exclusions rule",
           children: [{ label: "Local fund officers and local authority work" }],
         },
       ],
@@ -568,7 +568,7 @@ const ch32: ChapterVisualPack = {
     {
       kind: "hierarchy",
       id: "ch32-prohibition-tree",
-      title: "The prohibition tree of clause 209",
+      title: "The prohibition tree",
       caption:
         "The ten general prohibitions grouped into four branches, as fixed by Section IV of the Guide.",
       tone: "rose",
@@ -615,14 +615,14 @@ const ch32: ChapterVisualPack = {
       id: "ch32-caught-article-treatment",
       title: "What happens to a caught article",
       caption:
-        "The graded treatment of clauses 211 and 212 — detention, return, the Doubtful mark, or the customs bar.",
+        "The graded treatment of injurious articles — detention, return, the Doubtful mark, or the customs bar.",
       tone: "amber",
       columns: ["Situation", "Treatment", "Authority or mark"],
       rows: [
         {
           label: "Injurious contents suspected",
           sub: "Likely to injure mails or staff",
-          cells: ["Article detained at once", "Head of the Circle (Clause 211)"],
+          cells: ["Article detained at once", "Head of the Circle"],
         },
         {
           label: "Pins caught at the office of posting",
@@ -635,7 +635,7 @@ const ch32: ChapterVisualPack = {
         {
           label: "Contraband confirmed",
           sub: "Found to contain prohibited goods",
-          cells: ["Returned to the sender", "Clause 212"],
+          cells: ["Returned to the sender", "The treatment rules"],
         },
         {
           label: "Contraband suspected",
@@ -653,12 +653,12 @@ const ch32: ChapterVisualPack = {
       id: "ch32-general-vs-local",
       title: "General versus local prohibitions",
       caption:
-        "Clause 209 bans by nature everywhere; clause 210 bans the same article by geography.",
+        "One rule bans by nature everywhere; the other bans the same article by geography.",
       tone: "teal",
       columns: [
         {
           label: "General prohibitions",
-          sub: "Clause 209 — everywhere in India",
+          sub: "Banned everywhere in India",
           rows: [
             "Ten fixed heads",
             "Obscene prints, explosives, unprotected sharps",
@@ -668,7 +668,7 @@ const ch32: ChapterVisualPack = {
         },
         {
           label: "Local prohibitions",
-          sub: "Clause 210 — by origin and destination",
+          sub: "Banned by origin and destination",
           rows: [
             "Narcotic drugs between places in India",
             "Bird skins to or from Port Blair and Nancowry",
@@ -702,7 +702,7 @@ const ch32: ChapterVisualPack = {
       label: "General prohibition heads",
       value: "10",
       numeric: 10,
-      sub: "The clause 209 list of the Guide",
+      sub: "The Guide's prohibited list",
       source: "PO Guide Part I, Section IV, Clause 209",
     },
   ],

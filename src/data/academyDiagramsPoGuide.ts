@@ -652,7 +652,12 @@ const ch05: ChapterVisualPack = {
         {
           label: "Parcel",
           sub: "Goods and merchandise",
-          cells: ["Up to 35 kg", "Wood, hardboard or canvas, strapped"],
+          cells: ["Up to 35 kg", "Wood, hardboard or canvas, strapped; no side over 1 m, length + girth not over 1.5 m"],
+        },
+        {
+          label: "Blind literature",
+          sub: "Free transmission",
+          cells: ["7 kg", "Sent free of postage"],
         },
         {
           label: "Postcard",
@@ -808,18 +813,18 @@ const ch07: ChapterVisualPack = {
     {
       kind: "flow",
       id: "ch07-detention-ladder",
-      title: "The undeliverable ladder (Clause 74)",
+      title: "The undeliverable ladder",
       caption:
         "The book's own rules for undeliverable articles — how long each kind waits, and where it goes next.",
       tone: "teal",
       steps: [
-        { label: "Illegible or wrapper lost", sub: "At once to the RLO — unless fully prepaid with the sender outside (74(a))" },
-        { label: "Addressee not known or left", sub: "Seven days in deposit after all enquiries fail (74(b))" },
-        { label: "Sender named on the outside", sub: "Returned direct to the sender after seven days (74(b))" },
-        { label: "Sender not named", sub: "Forwarded to the Returned Letter Office (74(b))" },
-        { label: "Refused, gone from India, or deceased", sub: "At once to the RLO — not detained (74(e))" },
-        { label: "Telegrams in transmission by post", sub: "Kept three days, then back to the posting telegraph office (74(c))" },
-        { label: "Newspaper packets", sub: "Returned direct to the sender after 7 days (74(d))" },
+        { label: "Illegible or wrapper lost", sub: "At once to the RLO — unless fully prepaid with the sender outside" },
+        { label: "Addressee not known or left", sub: "Seven days in deposit after all enquiries fail" },
+        { label: "Sender named on the outside", sub: "Returned direct to the sender after seven days" },
+        { label: "Sender not named", sub: "Forwarded to the Returned Letter Office" },
+        { label: "Refused, gone from India, or deceased", sub: "At once to the RLO — not detained" },
+        { label: "Telegrams in transmission by post", sub: "Kept three days, then back to the posting telegraph office" },
+        { label: "Newspaper packets", sub: "Returned direct to the sender after 7 days" },
       ],
     },
     {
@@ -827,27 +832,27 @@ const ch07: ChapterVisualPack = {
       id: "ch07-redirection-return",
       title: "Redirection vs return (as the book prints them)",
       caption:
-        "Clauses 67-73 forward; clauses 74-76 send back. Every figure below is the book's own.",
+        "The forwarding rules send mail onward; the return rules send it back. Every figure below is the book's own.",
       tone: "amber",
       columns: [
         {
-          label: "Redirection (67-73)",
+          label: "Redirection",
           sub: "Forward, free while elsewhere",
           rows: [
-            "Free to another post office when the addressee is elsewhere (67)",
-            "Never after tender; never in transit — only at the addressed office (67(2), 68)",
-            "Parcels: half the prepaid rate each redirection, on written instruction (71)",
-            "Instructions at BOTH offices, valid three months, renewable (72-73)",
+            "Free to another post office when the addressee is elsewhere",
+            "Never after tender; never in transit — only at the addressed office",
+            "Parcels: half the prepaid rate each redirection, on written instruction",
+            "Instructions at BOTH offices, valid three months, renewable",
           ],
         },
         {
-          label: "Return (74-76)",
+          label: "Return",
           sub: "Back to the sender",
           rows: [
-            "Seven days' deposit for unknown addressees (74(b))",
-            "Sender-named articles return direct; the rest to the RLO (74(b))",
-            "The RLO opens sender-less covers to find the sender (75)",
-            "The sender pays every sum due on returned articles (76)",
+            "Seven days' deposit for unknown addressees",
+            "Sender-named articles return direct; the rest to the RLO",
+            "The RLO opens sender-less covers to find the sender",
+            "The sender pays every sum due on returned articles",
           ],
         },
       ],
@@ -855,15 +860,15 @@ const ch07: ChapterVisualPack = {
     {
       kind: "timeline",
       id: "ch07-instruction-clock",
-      title: "Life of a redirection instruction (Clause 73)",
+      title: "Life of a redirection instruction",
       caption:
         "From the day the instructions are lodged at both offices to the day they lapse.",
       tone: "fuchsia",
       events: [
-        { when: "Day 1", label: "Instructions lodged", sub: "At both offices — leaving and going (72)" },
-        { when: "Weeks 1-12", label: "Mail follows", sub: "Articles redirected free; parcels pay half the prepaid rate (67, 71)" },
-        { when: "Month 3", label: "Lapse", sub: "Not attended to beyond three months unless renewed (73)" },
-        { when: "After lapse", label: "Undeliverable again", sub: "Seven days' deposit, then the RLO route (74(b))" },
+        { when: "Day 1", label: "Instructions lodged", sub: "At both offices — leaving and going" },
+        { when: "Weeks 1-12", label: "Mail follows", sub: "Articles redirected free; parcels pay half the prepaid rate" },
+        { when: "Month 3", label: "Lapse", sub: "Not attended to beyond three months unless renewed" },
+        { when: "After lapse", label: "Undeliverable again", sub: "Seven days' deposit, then the RLO route" },
       ],
     },
   ],

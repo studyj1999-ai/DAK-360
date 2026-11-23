@@ -227,6 +227,15 @@ export function chapterRuleCount(chapter: AcademyChapter): number {
   return (chapter.importantRules?.length ?? 0) + (chapter.vol5Definitions?.length ?? 0);
 }
 
+/** Study cards of a structured (sections) chapter — the sub-heading cards
+ *  the reader shows in place of a rules page. */
+export function chapterStudyCardCount(chapter: AcademyChapter): number {
+  return (chapter.sections ?? []).reduce(
+    (n, s) => n + s.blocks.filter((b) => b.kind === "card").length,
+    0
+  );
+}
+
 /** Reading minutes at a comfortable study pace (words per minute). */
 export function chapterReadingMinutes(chapter: AcademyChapter): number {
   const minutes = Math.round(chapterWordCount(chapter) / 180);

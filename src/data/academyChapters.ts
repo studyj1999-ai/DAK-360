@@ -54,6 +54,44 @@ export interface PreviousYearQuestion {
   explanation: string;
 }
 
+/** One block of a structured chapter section. The kinds map 1:1 to the
+ *  reader's block renderers: prose paragraphs, sub-heading cards,
+ *  tables, lists, inline diagrams (by id, from the chapter's visual
+ *  pack) and the official-data strip. */
+export type ChapterSectionBlock =
+  | { kind: "para"; text: string }
+  | { kind: "card"; title: string; text: string; source?: string }
+  | {
+      kind: "list";
+      title?: string;
+      items: string[];
+      /** Render as a numbered timeline instead of bullets. */
+      ordered?: boolean;
+    }
+  | {
+      kind: "table";
+      title: string;
+      columns: string[];
+      rows: string[][];
+      source?: string;
+      note?: string;
+    }
+  /** A diagram from the chapter's visual pack, placed exactly here. */
+  | { kind: "diagram"; diagramId: string }
+  /** The visual pack's official-data strip (verified figures). */
+  | { kind: "stats" };
+
+/** A structured section of a chapter. `heading` MUST come from the
+ *  syllabus topic list, the referred guide/manual's own section title,
+ *  or the official website's page title — never invented. */
+export interface ChapterSection {
+  heading: string;
+  /** Provenance shown beside the heading (e.g. "Syllabus topic · PO
+ *  Guide Part I, Section I"). */
+  source?: string;
+  blocks: ChapterSectionBlock[];
+}
+
 export interface AcademyChapter {
   id: string;
   examCode: ExamCode;
@@ -67,6 +105,12 @@ export interface AcademyChapter {
   realPostalExample: string;
   visualWorkflow: string[];
   detailedExplanation: string;
+
+  /** Structured, syllabus-ordered sections. When present, the reader
+   *  renders THIS as the chapter body (the legacy prose fields stay in
+   *  the data as the AI study assistant's source text and are never
+   *  shown in the reader, so no content repeats on screen). */
+  sections?: ChapterSection[];
 
   /** Editorially summarised rules. Omitted when the chapter carries a verbatim
    *  book extract instead (see `vol5Definitions`). */
@@ -105,18 +149,191 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Organization of the Department & Types of Post Offices",
     chapterNumber: 1,
     beginnerExplanation:
-      "Two clauses open the whole PO Guide. Clause 1 answers 'who runs the show': the Postal Department works under the administrative control of the Director General of Posts, New Delhi — the DG is also Chairman of the Postal Board and Secretary of the Department of Posts — and for administration the country is divided into Postal Circles, each under a postmaster general, with Postal Divisions below them and the Army Postal Services headed by its own Director. Clause 2 answers 'what kinds of offices exist': every post office belongs to one of three classes — Head Post Offices, Sub-Post Offices (including E.D. Sub-Offices) and E.D. Branch Post Offices. Exams take both clauses straight from the book: the sixteen-circle table of 1985 and the three classes are asked as printed.",
+      "The Post Office Guide opens with the two facts everything else in the book assumes: who runs the Department, and what kinds of offices serve the public. This chapter takes them in the syllabus's own order — first the command chain, from the Directorate in New Delhi through the Circles, Regions and Divisions down to the office that faces you; then the three classes of post offices, Head, Sub and Branch, and what each may transact. Both topics are asked straight from the book, so learn the chain top-down and the classes side by side.",
     whyThisTopicExists:
-      "The Post Office Guide opens with these two clauses because everything else in the book assumes them: an officer cannot fix responsibility, route a bag or answer a complaint without knowing which Circle a town falls in, and no rule about hours, business or accounts can be applied until the office's class is known. The 1985 Guide recorded the country as sixteen Circles — the table below is that snapshot, exactly as printed, and it is still exam material because the syllabus draws its questions from this book.",
+      "The Post Office Guide opens with this chapter because everything else in the book assumes it: an officer cannot fix responsibility, route a bag or answer a complaint without knowing which Circle a town falls in, and no rule about hours, business or accounts can be applied until the office's class is known. The 1985 Guide recorded the country as sixteen Circles — that snapshot is printed later in this chapter exactly as the book carries it, and it is still exam material because the syllabus draws its questions from this book; today's official chart from the India Post website is carried beside it, clearly marked.",
     realPostalExample:
-      "A customer in Trivandrum in 1985 wants to escalate a lost registered letter. The clerk first reads the office's class from the list in Part III of the Guide — the Trivandrum office is a Head Post Office, so its restrictions, if any, are printed there. For the complaint itself, the customer is told the address of the local Senior Superintendent or Superintendent of Post Offices can be ascertained from the Post Office or RMS Office itself — the exact sentence clause 1(ii) prescribes. If the article was addressed to a soldier, the counter hands it under the rule the book prints in its Notes: value-payable articles and money orders are not booked to the address of Army Post Offices.",
+      "A customer in Trivandrum in 1985 wants to escalate a lost registered letter. The clerk first reads the office's class from the list in Part III of the Guide — the Trivandrum office is a Head Post Office, so its restrictions, if any, are printed there. For the complaint itself, the customer is told the address of the local Senior Superintendent or Superintendent of Post Offices can be ascertained from the Post Office or RMS Office itself — exactly as the book prescribes. If the article was addressed to a soldier, the counter follows the book's printed Note: value-payable articles and money orders are not booked to the address of Army Post Offices.",
     visualWorkflow: [
       "Director General of Posts, New Delhi — administrative control of the Postal Department; also Chairman of the Postal Board and Secretary of the Deptt. of Posts (Clause 1)",
       "The country divided into Postal Circles, each under a postmaster general (Clause 1 — the 1985 Guide prints sixteen)",
       "In each Circle, Postal Divisions under Senior Superintendents or Superintendents of Post Offices (Clause 1(ii))",
       "R.M.S. Offices and Sections similarly controlled by Senior Superintendents or Superintendents RMS (Clause 1(ii))",
-      "Army Postal Services headed by the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11 (Clause 1 Note)",
-      "Post Offices divided into three classes: Head Post Offices; Sub-Post Offices including E.D. Sub-Offices; E.D. Branch Post Offices (Clause 2)",
+      "Army Postal Services headed by the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11",
+      "Post Offices divided into three classes: Head Post Offices; Sub-Post Offices including E.D. Sub-Offices; E.D. Branch Post Offices",
+    ],
+    sections: [
+      {
+        heading: "Organization of the Department",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Everything in the postal machine hangs from one chain of command. At the top sits the Directorate in New Delhi; below it the country is carved into Circles, the Circles into Regions, the Regions into Divisions, and the Divisions command every office that faces the public. This section walks that chain from the top down — the same order the Guide itself uses.",
+          },
+          {
+            kind: "card",
+            title: "The Directorate — who heads the Department",
+            text: "The Postal Department works under the administrative control of the Director General of Posts, New Delhi. The DG wears three hats at once: administrative head of the Department, Chairman of the Postal Board and Secretary of the Department of Posts.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "The Postal Services Board",
+            text: "The apex management body of the Department, as the India Post website prints it today: the Board comprises the Chairman and seven Members, who hold the portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure and Service Quality & Marketing. The Additional Secretary and Financial Advisor to the Department is a permanent invitee to the Board, and a senior staff officer of the Directorate serves as its Secretary. Deputy Directors General, Directors and Assistant Directors General provide the functional support at the Headquarters.",
+            source: "India Post website — Our Organisation",
+          },
+          {
+            kind: "table",
+            title: "Ministry & administration — the latest chart",
+            columns: ["Office", "Officer"],
+            rows: [
+              ["Hon'ble Union Minister of Communications", "Shri Jyotiraditya M Scindia"],
+              ["Hon'ble Minister of State for Communications", "Dr. Chandra Sekhar Pemmasani"],
+              ["Secretary (Posts) & Chairperson, Postal Services Board", "Shri Subrat Das"],
+              ["Director General Postal Services", "Ms. Manisha Sinha"],
+              ["Member (Operations)", "Shri Harpreet Singh"],
+              ["Member (HRD)", "Col S F H Rizvi"],
+              ["Member (Personnel)", "Shri K. Prakash"],
+              ["Member (CS)", "Ms. Smriti Sharan"],
+              ["Member (Estates)", "Ms. Pratibha Nath"],
+              ["Member (Philately, Media & Communication)", "Ms. Mariamma Thomas"],
+              ["Member (Financial Services)", "Dr. Alok Pande"],
+              ["JS&FA, Postal Directorate", "Shri Shreeshail Malge"],
+              ["Secretary (PSB)", "Shri Supriyo Ghosh"],
+            ],
+            source: "India Post website — as on 08.10.2026",
+            note: "The syllabus names the India Post website as the reference for the current structure. Names change with appointments; the exam asks the offices and their holders as published there.",
+          },
+          {
+            kind: "card",
+            title: "Postal Circles — how the country is divided",
+            text: "For purposes of administration the entire country is divided into Postal Circles, each under a postmaster general — that is the Guide's rule. Today the website prints the number as twenty-three Circles, each co-terminus with a State and each headed by a Chief Postmaster General. Each Circle is further divided into Regions comprising field units called Divisions (Postal and RMS), and each Region is headed by a Postmaster General.",
+            source: "PO Guide Part I, Section I + India Post website",
+          },
+          {
+            kind: "list",
+            title: "The Circle exceptions to remember",
+            items: [
+              "Gujarat Circle — also administers Daman & Diu and Dadra & Nagar Haveli",
+              "Kerala Circle — includes Lakshadweep",
+              "Maharashtra Circle — has Goa within its jurisdiction",
+              "North East Circle — comprises six North Eastern States: Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland and Tripura",
+              "Punjab Circle — includes the Union Territory of Chandigarh",
+              "Tamil Nadu Circle — also administers the Union Territory of Pondicherry",
+              "West Bengal Circle — also administers Sikkim and the Andaman & Nicobar Islands",
+            ],
+          },
+          { kind: "diagram", diagramId: "ch01-command-tree" },
+          {
+            kind: "card",
+            title: "Divisions — Postal and RMS",
+            text: "In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices, who directly control the working of all the Post Offices under their jurisdiction. The R.M.S. (Railway Mail Service) Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS in each Circle. The address of the local Senior Superintendent or Superintendent of Post Offices or RMS can be ascertained from the Post Office or R.M.S. Office itself.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "The Army Postal Service and the Base Circle",
+            text: "The Head of the Army Postal Services is the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11 — the book's own printed Note. The website adds the present shape: besides the twenty-three Circles there is the Base Circle, which caters to the postal communication needs of the Armed Forces. It is headed by an Additional Director General, Army Postal Service, in the rank of a Major General; its officer cadre comes on deputation from civil posts, and seventy-five percent of its other ranks are drawn from the Department of Posts.",
+            source: "PO Guide Part I, Section I + India Post website",
+          },
+          {
+            kind: "card",
+            title: "Support units of a Circle",
+            text: "A Circle runs on three back-office units plus its training network. Circle Stamp Depots hold the stock of postage stamps and postal stationery and issue them to the Circle's offices. Postal Stores Depots stock the less glamorous necessities — forms, registers, mail bags, seals and locks, and the equipment an office needs to open its counters. The Mail Motor Service runs the Department's own fleet of mail vehicles, the road link between offices and stations in the bigger cities. Training runs on two tracks: the Rafi Ahmed Kidwai National Postal Academy at Ghaziabad, the apex academy for officer training, and the Postal Training Centres that coach in-service staff in postal and savings bank work.",
+            source: "India Post website + Postal Manual Vol V",
+          },
+          {
+            kind: "card",
+            title: "Specialised mail units beyond the three classes",
+            text: "The mail network includes units that are none of the three classes of post office: Transit Mail Offices (TMOs), which receive closed bags and forward them without sorting; Sorting Offices; Returned Letter Offices (RLOs) for undeliverable articles; Automatic Mail Processing Centres (AMPCs), where machines read addresses at high speed; Computerised Registration Sorting Centres (CRCs); and Nodal Delivery Sorting Offices for last-mile city delivery. Learn the abbreviations as one cluster — TMO, RLO, AMPC, CRC, Nodal.",
+            source: "PO Guide Part I + Postal Manual Vol V",
+          },
+          {
+            kind: "table",
+            title: "The sixteen Postal Circles — as printed in the Guide (corrected up to 1 July 1985)",
+            columns: ["Circle", "Jurisdiction", "Headquarters"],
+            rows: [
+              ["Andhra Pradesh", "Andhra Pradesh and Yanam", "Hyderabad-500001"],
+              ["North Eastern", "Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram", "Shillong-793001"],
+              ["Bihar", "Bihar State", "Patna-800001"],
+              ["Delhi", "Delhi U.T.", "New Delhi-110001"],
+              ["Gujarat", "Gujarat State, Daman & Diu", "Ahmedabad-380020"],
+              ["J&K", "Jammu & Kashmir State", "Srinagar-190001"],
+              ["Kerala", "Kerala State and Laccadive Islands", "Trivandrum-695001"],
+              ["Madhya Pradesh", "Madhya Pradesh State", "Bhopal-460012"],
+              ["Maharashtra", "Maharashtra State & Goa Union Territory", "Bombay-400001"],
+              ["Karnataka", "Karnataka State", "Bangalore-560001"],
+              ["Orissa", "Orissa State", "Bhubaneshwar-751001"],
+              ["North Western", "Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory", "Ambala Cantt-133001"],
+              ["Rajasthan", "Rajasthan State", "Jaipur-302007"],
+              ["Tamil Nadu", "Tamil Nadu State and Pondicherry U.T. (except Yanam)", "Madras-600002"],
+              ["Uttar Pradesh", "Uttar Pradesh State", "Lucknow-226001"],
+              ["West Bengal", "West Bengal, Andaman and Nicobar Islands and Sikkim", "Calcutta-700001"],
+            ],
+            source: "PO Guide Part I, Section I — the book's own table",
+            note: "The examiner's three traps: Yanam sits with Andhra Pradesh while the rest of Pondicherry sits with Tamil Nadu; the North Eastern Circle alone covers six jurisdictions; and the Army Postal Services stand outside every Circle, under their own Director.",
+          },
+        ],
+      },
+      {
+        heading: "Types of Post Offices",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "The Guide divides every post office in India into three classes — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices. The class decides how much business the office may transact, who keeps its accounts and who heads it. Learn the three side by side.",
+          },
+          { kind: "diagram", diagramId: "ch01-three-office-types" },
+          {
+            kind: "card",
+            title: "Head Post Offices",
+            text: "The Head Offices in the more important cities are in the charge of gazetted officers, and such offices are referred to as First Class Head Offices; the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices. Volume V adds a special case: the General Post Office (GPO) is a first-class Head Office situated at the headquarters of the Head of a Circle, placed in charge of a Chief Postmaster — every GPO is a Head Office, but not every Head Office is a GPO.",
+            source: "PO Guide Part I, Section I + Postal Manual Vol V, Rule 6",
+          },
+          {
+            kind: "card",
+            title: "Sub-Post Offices (including E.D. Sub-Offices)",
+            text: "An E.D. (Extra Departmental) Sub-Office is counted inside this class — the book's own wording. One special case from Volume V: a Sub-Office situated in the same town as its Head Office is called a Town Sub-Office; the account relationship is unchanged, it still consolidates into its Head Office.",
+            source: "PO Guide Part I, Section I + Postal Manual Vol V",
+          },
+          {
+            kind: "card",
+            title: "E.D. Branch Post Offices",
+            text: "A Branch Office is the only office whose accounts office can be either a Head Office or a Sub-Office — a repeated exam point. It is the village-level touch point of the network, and its work covers the main items of postal business, though in a restricted manner.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "What each class may transact",
+            text: "The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of work — delivery and dispatch of mails, booking of registered articles and parcels, accepting savings bank deposits and effecting savings bank withdrawals, and the issue and payment of money orders — though in a restricted manner. So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed are printed in the list of Post Offices published as Part III of the Guide.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "How the accounts flow up the chain",
+            text: "Every Sub-Office closes its accounts by a fixed hour and dispatches a closed account bag to its Head Office; every Branch Office similarly accounts to its accounts office. The Head Office consolidates the accounts of its own and all subordinate offices and forwards them to the Divisional Office. Cash and stamp accounts flow up this chain every single working day — nothing is carried forward unexplained, which is why fraud is caught fast.",
+            source: "Postal Manual Vol V, Chapter I",
+          },
+          {
+            kind: "card",
+            title: "A printed Note the exam asks — Army addresses",
+            text: "Value-payable articles and money orders will not be booked to the address of Army Post Offices. A letter to a soldier is addressed by number, rank, name and unit, c/o 56 APO or 99 APO — never with a post town, so the unit's location stays secret.",
+            source: "PO Guide Part I, Section I — printed Note",
+          },
+        ],
+      },
+      {
+        heading: "The network in figures",
+        source: "India Post website — official figures",
+        blocks: [
+          {
+            kind: "para",
+            text: "The syllabus names the India Post website as the reference for the current picture, and the website's own numbers describe the machine this chapter has mapped — the largest postal network in the world, with roughly nine of every ten offices in a village.",
+          },
+          { kind: "stats" },
+        ],
+      },
     ],
     detailedExplanation:
       "This chapter is the book's front door, and it is best studied as two locked boxes: box one, the command chain and the Circle map of clause 1; box two, the three classes of offices of clause 2.\n\nThe command chain (Clause 1). One sentence carries the whole chain of command: the Postal Department is under the administrative control of the Director General of Posts, New Delhi, and the DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. Below the DG, the clause divides the entire country into Postal Circles 'for purposes of administration' — and it fixes, in a printed table, which state or territory each Circle covers and where each Circle is headquartered. From the book (PO Guide Part I, corrected up to 1 July 1985) — the sixteen Postal Circles as printed in Clause 1:\n\n1. Andhra Pradesh — Andhra Pradesh and Yanam — Hyderabad-500001\n\n2. North Eastern — Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram. — Shillong-793001\n\n3. Bihar — Bihar State — Patna-800001\n\n4. Delhi — Delhi U.T. — New Delhi-110001\n\n5. Gujarat — Gujarat State, Daman & Diu — Ahmedabad-380020\n\n6. J&K — Jammu & Kashmir State — Srinagar-190001\n\n7. Kerala — Kerala State and Laccadive Islands. — Trivandrum-695001\n\n8. Madhya Pradesh — Madhya Pradesh State — Bhopal-460012\n\n9. Maharashtra — Maharashtra State & Goa Union Territory — Bombay-400001\n\n10. Karnataka — Karnataka State — Bangalore-560001\n\n11. Orissa — Orissa State — Bhubaneshwar-751001\n\n12. North Western — Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory. — Ambala Cantt-133001\n\n13. Rajasthan — Rajasthan State — Jaipur-302007\n\n14. Tamil Nadu — Tamil Nadu State and Pondicherry U.T. (except Yanam) — Madras-600002\n\n15. Uttar Pradesh — Uttar Pradesh State — Lucknow-226001\n\n16. West Bengal — West Bengal, Andaman and Nicobar Islands and Sikkim — Calcutta-700001\n\nStudy that table as three columns — Circle, Jurisdiction, Head Quarters — and notice the three traps the exam sets with it: Yanam sits with Andhra Pradesh while the rest of Pondicherry sits with Tamil Nadu; the North Eastern Circle is the only one covering six jurisdictions; and the Army Postal Services are outside every Circle, under their own Director at Army Headquarters. Then close the clause with its two operational sentences — every Postal Division works under a Senior Superintendent or Superintendent of Post Offices who directly controls all the Post Offices in the jurisdiction, the R.M.S. Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS, and the address of the local Superintendent is ascertained from the Post Office or R.M.S. Office itself.\n\nThe three classes (Clause 2). The clause names them exactly — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices — and the rest of the clause explains the depth of business each class may do: the first two classes normally transact all types of postal business; Branch Post Offices carry the main items in a restricted manner; so far as the public is concerned there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions; and the restrictions imposed on certain offices are found in the list of Post Offices published as Part III of the Guide. Two printed Notes complete the clause and are asked as questions: the first-class Head Offices in the more important cities are in the charge of gazetted officers — the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices; and value-payable articles and money orders will not be booked to the address of Army Post Offices.\n\nA modern note, clearly marked as such: today, per the official India Post website, there are 23 postal circles plus the Base Circle for the Armed Forces — the 1985 Guide printed sixteen.",
@@ -139,13 +356,16 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 1: the DG's three roles — administrative control, Chairman of the Postal Board, Secretary of the Deptt. of Posts",
-      "Clause 1: the sixteen Postal Circles of 1985 — Circle, Jurisdiction and Head Quarters exactly as printed (Yanam with Andhra Pradesh; Pondicherry except Yanam with Tamil Nadu; North Eastern covering six jurisdictions; J&K; North Western at Ambala Cantt)",
-      "Clause 1(ii): Postal Divisions under Senior Superintendents or Superintendents of Post Offices; R.M.S. under Senior Superintendents or Superintendents RMS; address ascertained from the Post Office or R.M.S. Office",
-      "Clause 1 Note: the Head of the Army Postal Services — Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11",
-      "Clause 2: the three classes — Head Post Offices; Sub-Post Offices including E.D. Sub-Offices; E.D. Branch Post Offices",
-      "Clause 2 Notes: first-class Head Offices in the more important cities are in charge of gazetted officers; value-payable articles and money orders not booked to Army Post Offices",
-      "Clause 2: restrictions on certain offices are found in the list of Post Offices published as Part III of the Guide",
+      "Organization: the DG's three roles — administrative control, Chairman of the Postal Board, Secretary of the Deptt. of Posts",
+      "Organization: the Postal Services Board — Chairman plus seven Members and their seven portfolios; the Additional Secretary and Financial Advisor as permanent invitee",
+      "Organization: today's chart — 23 Circles each under a Chief Postmaster General, 54 Regions under Postmasters General, Divisions under SSPOs/SPI (Postal) and SSRM/SRM (RMS)",
+      "Organization: the Circle exceptions — Gujarat, Kerala, Maharashtra, North East, Punjab, Tamil Nadu, West Bengal",
+      "Organization: the sixteen Circles of the 1985 Guide — Circle, Jurisdiction and Headquarters exactly as printed (Yanam with Andhra Pradesh; Pondicherry except Yanam with Tamil Nadu; North Eastern covering six jurisdictions; North Western at Ambala Cantt)",
+      "Organization: the Army Postal Service — Director, APS, Army Headquarters, Q.M.G.'s Branch, New Delhi-11; today's Base Circle under an Additional DG, APS (Major General)",
+      "Types: the three classes — Head Post Offices; Sub-Post Offices including E.D. Sub-Offices; E.D. Branch Post Offices",
+      "Types: First Class Head Offices in the more important cities are in charge of gazetted officers; the First Class Head Postmaster exercises a Superintendent's powers over the own office",
+      "Types: what each class may transact; no public difference between SO and HO except a few P.O. Savings Bank transactions; restrictions printed in the Part III list",
+      "Types: value-payable articles and money orders are not booked to the address of Army Post Offices",
     ],
     pyqs: [
       {
@@ -155,7 +375,7 @@ export const academyChapters: AcademyChapter[] = [
           "Per the PO Guide Part I, the Postal Department is under the administrative control of:",
         answer: "The Director General of Posts, New Delhi",
         explanation:
-          "Clause 1 opens with exactly this: the DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts.",
+          "The book's opening rule states exactly this: the DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts.",
       },
       {
         year: 2022,
@@ -164,7 +384,7 @@ export const academyChapters: AcademyChapter[] = [
           "In the PO Guide Part I (corrected up to 1 July 1985), the North Eastern Circle is headquartered at:",
         answer: "Shillong-793001",
         explanation:
-          "The clause 1 table prints the North Eastern Circle covering Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram, headquartered at Shillong-793001.",
+          "The Guide's own table prints the North Eastern Circle covering Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram, headquartered at Shillong-793001.",
       },
       {
         year: 2024,
@@ -173,14 +393,15 @@ export const academyChapters: AcademyChapter[] = [
           "Per the PO Guide Part I, the Head Offices in the more important cities are in the charge of:",
         answer: "Gazetted officers — referred to as First class Head Offices",
         explanation:
-          "The clause 2 Note states the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices.",
+          "The printed Note states the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices.",
       },
     ],
     memoryTricks: [
       "The DG wears three hats — 'Control, Chair, Secretary': administrative control, Chairman of the Postal Board, Secretary of the Deptt. of Posts.",
       "Circle table traps: 'Yanam goes with Andhra, rest of Pondicherry with Tamil Nadu; the North East is one Circle of six; the North Western sits at Ambala Cantt.'",
       "Three classes in book order — 'H, S(ED), B(ED)': Head; Sub including E.D.; E.D. Branch.",
-      "Both clause 2 Notes end in 's': gazetted officerS in the more important citieS; no VP or money orderS to Army Post OfficeS.",
+      "Both printed Notes of the types rule end in 's': gazetted officerS in the more important citieS; no VP or money orderS to Army Post OfficeS.",
+      "Numbers ladder for today's chart: 1 Department, 23 Circles + the Base Circle, 54 Regions, then the Divisions.",
     ],
     oneMinuteRevision:
       "Clause 1: Postal Department under administrative control of DG Posts, New Delhi — also Chairman of the Postal Board and Secretary of the Deptt. of Posts; sixteen Postal Circles of 1985 under postmasters general (table: Circle, Jurisdiction, Head Quarters); Postal Divisions under Senior Supdts./Supdts. of Post Offices; R.M.S. similarly under Senior Supdts./Supdts. RMS; Army Postal Services under the Director, A.P.S., Army HQ, Q.M.G.'s Branch, New Delhi-11. Clause 2: three classes — Head Post Offices; Sub-Post Offices including E.D. Sub-Offices; E.D. Branch Post Offices; first two transact all types normally, Branch in a restricted manner; public sees no difference between SO and HO except a few P.O. Savings Bank transactions; restrictions in Part III list; Notes — first-class HOs in charge of gazetted officers, and no VP articles or money orders to Army Post Offices.",
@@ -212,7 +433,7 @@ export const academyChapters: AcademyChapter[] = [
       "Article dispatched in appropriate bag with corresponding label",
     ],
     detailedExplanation:
-      "The PO Guide Part I classifies inland postal articles into the following broad categories, each with its own rules on postage, packing, and transmission.\n\nLetters. A letter is any communication in writing (or any other form of expression that can be read by the human eye) sent in a closed cover. Letters carry the highest postage among unregistered printed matter because they get priority handling. Weight limit per letter is generally 2 kg. Letters can be registered (for an extra fee) and insured (for value).\n\nLetter Cards. A letter card is a sheet of thick paper folded once, with the address on the outside and the message inside, sealed by gummed flaps. It is pre-paid — the price includes the postage. Letter cards cannot contain enclosures.\n\nPostcards. A postcard is a single card with a maximum size and a fixed pre-paid postage. The address goes on one half and the message on the other. Picture postcards (with a picture on one side) and reply postcards (a pair attached by a perforated strip, the second to be torn off and returned) are also permitted.\n\nAerogrammes. (Historical for inland, mostly used in foreign post.) A single sheet folded into an envelope, with pre-paid postage printed on it, sent by air.\n\nPackets. The category 'packet' covers small items like samples of merchandise, books, periodicals in small quantities, and packets of goods within prescribed weight limits. Book packets (containing printed books, journals, periodicals) attract a concessional rate. Pattern and sample packets contain trade samples. Packets have lower postage than letters because they are lower-priority mail.\n\nBlind Literature. Books, papers, and periodicals embossed for the blind are transmitted free of postage (or at concessional rates) — a long-standing international convention.\n\nParcels. Parcels are packages of merchandise or goods that are too large or too heavy for the packet category. The inland parcel weight limit is 5 kg for book packets, 35 kg for ordinary parcels (subject to parcel class — see Chapter 9). Parcels require stronger packing, are weighed to fix postage, and travel in a separate parcel mail stream.\n\nRegistered Newspapers. Newspapers and periodicals registered with the Department under clause 141 of the PO Guide get a concessional rate when posted by the publisher in bulk. Registration requires the publisher to file a declaration and submit two copies of each issue.\n\nInsured Articles. Letters, packets, and parcels can be insured for a declared value (see Chapter 8). Insured articles travel in separate insured bags and are entered in separate registers.\n\nValue-Payable Articles. Articles sent on VPP (value-payable post) are parcels or packets where the post office collects the price of goods from the addressee and remits it to the sender via money order (see Chapter 4).\n\nEvery article must satisfy three conditions before it is accepted: (i) it must be within the prescribed weight and size limits; (ii) it must not contain prohibited articles (coins, jewellery, explosives, etc.); and (iii) it must be properly packed and sealed where required. The counter PA verifies these before affixing the postage.",
+      "The PO Guide Part I classifies inland postal articles into the following broad categories, each with its own rules on postage, packing, and transmission.\n\nLetters. A letter is any communication in writing (or any other form of expression that can be read by the human eye) sent in a closed cover. Letters carry the highest postage among unregistered printed matter because they get priority handling. Weight limit per letter is generally 2 kg. Letters can be registered (for an extra fee) and insured (for value).\n\nLetter Cards. A letter card is a sheet of thick paper folded once, with the address on the outside and the message inside, sealed by gummed flaps. It is pre-paid — the price includes the postage. Letter cards cannot contain enclosures.\n\nPostcards. A postcard is a single card with a maximum size and a fixed pre-paid postage. The address goes on one half and the message on the other. Picture postcards (with a picture on one side) and reply postcards (a pair attached by a perforated strip, the second to be torn off and returned) are also permitted.\n\nAerogrammes. (Historical for inland, mostly used in foreign post.) A single sheet folded into an envelope, with pre-paid postage printed on it, sent by air.\n\nPackets. The category 'packet' covers small items like samples of merchandise, books, periodicals in small quantities, and packets of goods within prescribed weight limits. Book packets (containing printed books, journals, periodicals) attract a concessional rate. Pattern and sample packets contain trade samples. Packets have lower postage than letters because they are lower-priority mail.\n\nBlind Literature. Books, papers, and periodicals embossed for the blind are transmitted free of postage (or at concessional rates) — a long-standing international convention.\n\nParcels. Parcels are packages of merchandise or goods that are too large or too heavy for the packet category. The inland parcel weight limit is 5 kg for book packets, 35 kg for ordinary parcels (subject to parcel class — see Chapter 9). Parcels require stronger packing, are weighed to fix postage, and travel in a separate parcel mail stream.\n\nRegistered Newspapers. Newspapers and periodicals registered with the Department under the Guide's periodical-registration rules get a concessional rate when posted by the publisher in bulk. Registration requires the publisher to file a declaration and submit two copies of each issue.\n\nInsured Articles. Letters, packets, and parcels can be insured for a declared value (see Chapter 8). Insured articles travel in separate insured bags and are entered in separate registers.\n\nValue-Payable Articles. Articles sent on VPP (value-payable post) are parcels or packets where the post office collects the price of goods from the addressee and remits it to the sender via money order (see Chapter 4).\n\nEvery article must satisfy three conditions before it is accepted: (i) it must be within the prescribed weight and size limits; (ii) it must not contain prohibited articles (coins, jewellery, explosives, etc.); and (iii) it must be properly packed and sealed where required. The counter PA verifies these before affixing the postage.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I, Section II",
@@ -303,7 +524,7 @@ export const academyChapters: AcademyChapter[] = [
       "If undeliverable, article returned to sender with reason noted (RLO)",
     ],
     detailedExplanation:
-      "Registration is the process by which a postal article is recorded in the Department's books, given a unique identification number, and tracked through every handover until delivery. It is governed by clauses 162-171 of the PO Guide Part I and the corresponding rules in the Postal Manual Volume VI.\n\nWho can register? Any person can present an article for registration at any post office that does registration business. The article must be packed in a strong envelope or cover, sealed (with wax, tape, or seal) at the time of booking, and addressed properly. The sender must write his own name and address on the back or on the flap.\n\nProcedure at booking. The counter PA weighs the article, calculates the postage plus the registration fee (currently ₹5 for the registration of a Speed Post Document or Speed Post Parcel item, in addition to postage — GST extra, per the current Domestic Tariff table — plus late fee if booked after cut-off time). The PA affixes postage stamps and a printed 'R' label carrying the unique registration number, enters the article in the Registration Register (Form M-2 or electronic equivalent in CBS-enabled offices), and issues Form FR-1 (the receipt) to the sender bearing the same registration number. The sender should preserve this receipt — it is the only proof of posting and is required for any enquiry or compensation claim.\n\nAcknowledgement (A/D). For an additional fee (Rs 3, currently Rs 5 with GST), the sender can opt for 'acknowledgement due'. A green A/D card is attached to the article. On delivery, the addressee signs and dates this card, which is then posted back to the sender — giving the sender written confirmation of delivery with the addressee's own signature.\n\nBulk booking. Corporate customers, government departments, and bulk mailers can register articles in bulk under the 'bulk registration' system. A single list (Form AR-1) is prepared with all the registration numbers, and a lump-sum receipt is issued. This saves time at the counter.\n\nCompulsory registration. Under clause 171, certain articles MUST be registered — they cannot be sent unregistered. Examples: any article containing cash, gold, jewellery, or precious stones; any packet of insured articles; any parcel exceeding the unregistered weight limit; and any article the Department notifies as compulsory-registration. Posting these unregistered is an offence.\n\nTransmission and custody. Registered articles travel in sealed 'registered bundles' inside the mail bag, accompanied by a registered list (Form AR-1 or electronic list). At every exchange point — between BO and SO, SO and HO, HO and RMS, RMS and delivering office — the receiving officer counts the articles against the list and signs. This signature is the legal proof of custody transfer. If a count mismatch is found, it is investigated immediately.\n\nDelivery. Registered articles are not dropped in a letterbox — they are delivered to the addressee in person. The postman obtains the addressee's signature (or thumb impression for illiterate addressees, attested by a witness) in the delivery book. If the addressee is not available, an intimation slip is dropped; the article is kept at the office for 7 days for collection. If still undelivered, it is returned to the sender through the Returned Letter Office.\n\nCompensation. If a registered article is lost, the sender can claim compensation. For ordinary registered articles, the compensation limit is Rs 1,000 (or the actual value, whichever is less). For insured articles, the compensation is up to the insured value. The claim must be filed within 6 months of booking, with the original receipt.\n\nCompensation is NOT payable if: (a) the article was lost due to force majeure (flood, fire, riot); (b) the article contained prohibited contents; (c) the loss was due to the sender's own fault in packing; or (d) the claim is filed after the time limit.",
+      "Registration is the process by which a postal article is recorded in the Department's books, given a unique identification number, and tracked through every handover until delivery. It is governed by the registration rules of the PO Guide Part I and the corresponding rules in the Postal Manual Volume VI.\n\nWho can register? Any person can present an article for registration at any post office that does registration business. The article must be packed in a strong envelope or cover, sealed (with wax, tape, or seal) at the time of booking, and addressed properly. The sender must write his own name and address on the back or on the flap.\n\nProcedure at booking. The counter PA weighs the article, calculates the postage plus the registration fee (currently ₹5 for the registration of a Speed Post Document or Speed Post Parcel item, in addition to postage — GST extra, per the current Domestic Tariff table — plus late fee if booked after cut-off time). The PA affixes postage stamps and a printed 'R' label carrying the unique registration number, enters the article in the Registration Register (Form M-2 or electronic equivalent in CBS-enabled offices), and issues Form FR-1 (the receipt) to the sender bearing the same registration number. The sender should preserve this receipt — it is the only proof of posting and is required for any enquiry or compensation claim.\n\nAcknowledgement (A/D). For an additional fee (Rs 3, currently Rs 5 with GST), the sender can opt for 'acknowledgement due'. A green A/D card is attached to the article. On delivery, the addressee signs and dates this card, which is then posted back to the sender — giving the sender written confirmation of delivery with the addressee's own signature.\n\nBulk booking. Corporate customers, government departments, and bulk mailers can register articles in bulk under the 'bulk registration' system. A single list (Form AR-1) is prepared with all the registration numbers, and a lump-sum receipt is issued. This saves time at the counter.\n\nCompulsory registration. Under the compulsory-registration rule, certain articles MUST be registered — they cannot be sent unregistered. Examples: any article containing cash, gold, jewellery, or precious stones; any packet of insured articles; any parcel exceeding the unregistered weight limit; and any article the Department notifies as compulsory-registration. Posting these unregistered is an offence.\n\nTransmission and custody. Registered articles travel in sealed 'registered bundles' inside the mail bag, accompanied by a registered list (Form AR-1 or electronic list). At every exchange point — between BO and SO, SO and HO, HO and RMS, RMS and delivering office — the receiving officer counts the articles against the list and signs. This signature is the legal proof of custody transfer. If a count mismatch is found, it is investigated immediately.\n\nDelivery. Registered articles are not dropped in a letterbox — they are delivered to the addressee in person. The postman obtains the addressee's signature (or thumb impression for illiterate addressees, attested by a witness) in the delivery book. If the addressee is not available, an intimation slip is dropped; the article is kept at the office for 7 days for collection. If still undelivered, it is returned to the sender through the Returned Letter Office.\n\nCompensation. If a registered article is lost, the sender can claim compensation. For ordinary registered articles, the compensation limit is Rs 1,000 (or the actual value, whichever is less). For insured articles, the compensation is up to the insured value. The claim must be filed within 6 months of booking, with the original receipt.\n\nCompensation is NOT payable if: (a) the article was lost due to force majeure (flood, fire, riot); (b) the article contained prohibited contents; (c) the loss was due to the sender's own fault in packing; or (d) the claim is filed after the time limit.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I, Clause 163",
@@ -361,7 +582,7 @@ export const academyChapters: AcademyChapter[] = [
           "What is the time limit within which a claim for compensation for loss of a registered article must be filed?",
         answer: "Within 6 months from the date of booking",
         explanation:
-          "Per clause 170 of PO Guide Part I, applications for compensation must be made within 6 months. Beyond this, the claim is time-barred.",
+          "Per the Guide's compensation rule, applications for compensation must be made within 6 months. Beyond this, the claim is time-barred.",
       },
       {
         year: 2022,
@@ -370,7 +591,7 @@ export const academyChapters: AcademyChapter[] = [
           "Which of the following articles MUST be registered when sent by post?",
         answer: "An article containing gold ornaments",
         explanation:
-          "Under clause 171, articles containing cash, gold, jewellery, or precious stones must be sent by registered (and usually insured) post only. Posting them unregistered is illegal.",
+          "Under the compulsory-registration rule, articles containing cash, gold, jewellery, or precious stones must be sent by registered (and usually insured) post only. Posting them unregistered is illegal.",
       },
       {
         year: 2023,
@@ -404,11 +625,11 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Postage & Payment Methods",
     chapterNumber: 4,
     beginnerExplanation:
-      "'Postage' is the fee the Post Office charges to carry an article from the office of posting to the office of delivery, and PO Guide Part I gives the rules a chapter of their own in Section I (clauses 9 to 14). For an ordinary sender the answer is simple: buy postage stamps, or buy postal stationery — envelopes, inland letter cards, postcards — that already carry the stamp value embossed on them. Heavy users get two special routes: a licensed franking machine that stamps the paid impression directly on each article, and prepayment of the whole postage in cash at an authorized office when posting mail in very large numbers. The chapter also warns which stamps will NOT be honoured: spoilt or defaced stamps, stamps already used, and fictitious (fake) stamps.",
+      "'Postage' is the fee the Post Office charges to carry an article from the office of posting to the office of delivery, and the PO Guide gives these rules a place of their own in its opening Section. For an ordinary sender the answer is simple: buy postage stamps, or buy postal stationery — envelopes, inland letter cards, postcards — that already carry the stamp value embossed on them. Heavy users get two special routes: a licensed franking machine that stamps the paid impression directly on each article, and prepayment of the whole postage in cash at an authorized office when posting mail in very large numbers. The chapter also warns which stamps will NOT be honoured: spoilt or defaced stamps, stamps already used, and fictitious (fake) stamps.",
     whyThisTopicExists:
-      "The Post Office serves two extremes at the same counter: a villager posting one letter and a firm posting hundreds of packets in a single lot. Sticking individual stamps suits the first; it is impossible for the second, and counting cash article-by-article would choke the window. So the Guide builds a small ladder of payment methods: stamps and embossed stationery for everyone (Clause 10), a licensed franking machine for regular business volume (Clause 11), and bulk cash prepayment at authorized offices for the biggest postings (Clause 12). Clause 9 explains the Department's standing preference for fully prepaid mail, and Clauses 13 and 14 guard the revenue by striking out spoilt, reused and fake stamps. Examiners test this ladder — which method applies, under which clause, and which stamps are valid.",
+      "The Post Office serves two extremes at the same counter: a villager posting one letter and a firm posting hundreds of packets in a single lot. Sticking individual stamps suits the first; it is impossible for the second, and counting cash article-by-article would choke the window. So the Guide builds a small ladder of payment methods: stamps and embossed stationery for everyone, a licensed franking machine for regular business volume, and bulk cash prepayment at authorized offices for the biggest postings. One rule explains why prepayment matters at all — fully prepaid articles ride the earliest mail — and the stamp-validity rules guard the revenue by striking out spoilt, reused and fake stamps. Examiners test this ladder: which method applies, at what volume, and which stamps are valid.",
     realPostalExample:
-      "Three senders at one post office: (a) Ravi affixes a postage stamp on his letter — payment by stamp under Clause 10. (b) A bank branch runs its day's batch of notices through its licensed franking machine and hands the bundles in at the counter of an office named in its licence, together with its Daily Docket — prepayment by frank under Clause 11. (c) A mail-order firm in a big city delivers hundreds of unregistered packets in one lot to an authorized office and pays the entire postage in cash — prepayment in cash under Clause 12. One mail stream, three payment routes, one common thread: the article must leave the sender fully prepaid.",
+      "Three senders at one post office: (a) Ravi affixes a postage stamp on his letter — payment by stamp. (b) A bank branch runs its day's batch of notices through its licensed franking machine and hands the bundles in at the counter of an office named in its licence, together with its Daily Docket — prepayment by frank. (c) A mail-order firm in a big city delivers hundreds of unregistered packets in one lot to an authorized office and pays the entire postage in cash — prepayment in cash. One mail stream, three payment routes, one common thread: the article must leave the sender fully prepaid.",
     visualWorkflow: [
       "Sender picks the mode: postage stamps / embossed postal stationery / franking machine / bulk cash",
       "Stamps or stationery: correct value affixed; any shortfall on embossed articles made up with more stamps",
@@ -417,6 +638,63 @@ export const academyChapters: AcademyChapter[] = [
       "Counter verifies valid proof of prepayment on every article",
       "Fully prepaid articles pass into the earliest mail; unpaid or shortpaid articles risk detention and slower delivery",
       "Franking licensee closes the day by tendering the Daily Docket at the office of posting",
+    ],
+    sections: [
+      {
+        heading: "Payment of postage, stamps and stationery",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Every article must leave the sender fully prepaid — that is the thread running through the whole topic. The Guide builds a small ladder of payment methods, one rung for every size of sender: stamps and embossed stationery for everyone, a licensed franking machine for regular business volume, and bulk cash prepayment at authorized offices for the biggest postings. This section walks the ladder bottom-up, then closes with the rules that guard the revenue — what happens to unpaid mail, and which stamps will never be honoured.",
+          },
+          {
+            kind: "card",
+            title: "Why full prepayment matters",
+            text: "It is the endeavour of the Post Office to forward by the earliest possible mail and effect delivery as expeditiously as possible of all fully prepaid postal articles. Unpaid or shortpaid articles get the opposite of premium treatment: they are afforded no greater security in transmission than other unregistered mail, they are liable to detention while the postage due is taxed on them, and they are left out of the special deliveries intended for unregistered mails — held over for the general deliveries.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "Stamps and embossed stationery — the normal modes",
+            text: "Payment of postage is normally effected by means of postage stamps issued by the Indian Post Office under the authority of the Government of India. The Post Office also issues stationery — envelopes, inland letter cards, postcards — with the requisite stamp value embossed on them; when an embossed article needs more postage than is printed on it, the difference is made good with additional stamps. The denominations of stamps and the varieties of stationery are listed in the Appendix to this Part of the Guide. Two signposts complete the rule: Post Offices also sell Revenue stamps issued by the Central Government, and these cannot be used for payment of postage; and for philatelists and stamp collectors the Department maintains Philatelic Bureaux at the principal Post Offices, with the details in Section VII of the Guide.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "The franking machine — the business mode",
+            text: "A postal franking machine is a stamping machine intended to stamp impressions of dies of approved design on private and official postal articles in payment of postage and postal fees; a commission of 1-1/2 per cent is permitted on the value of franks used. For an impression to be valid it must carry both the Value die and the Licence die. The machine may be used only under a valid licence issued by the Head of the Postal Division in which it is located — applied for through the authorized dealer, one licence per machine. Franked articles can be posted at not more than two offices specified in the licence, handed in at the counter in separate bundles according to the value of the franks, each consignment accompanied by a Window Delivery Ticket identifying the licensee's representative; with the last despatch of the day the licensee tenders a signed and dated Daily Docket. The impressions must be bright red, clear, distinct and non-overlapping, placed as far as possible at the right top corner of the address side; franking is allowed up to any amount, with more than one value-die impression but only one licence-die impression on each article. Two traps close the rule: machine-franked articles posted in letter boxes are treated as unpaid articles, and unregistered articles bearing impressions of a previous date are not accepted.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "Cash prepayment — the bulk mode",
+            text: "Cash prepayment is a restricted concession, not a counter convenience. Certain important post offices are authorized by the Head of the Circle to realize postage charges in cash from firms or persons posting a very large number of unregistered packets — subject to a minimum of 500 packets at a time in big cities and 250 in small towns. Certain post offices in Bombay, Calcutta, Madras, Nagpur and Delhi are similarly authorized to realize the postage and registration fee in cash on ordinary registered articles of letter mail, provided the sender uses special registered journals and books at least 50 articles of the same type and weight at one time. Selected Gazetted and HSG Post Offices extend the facility to firms or business establishments posting not less than 500 articles at a time — letters, inland letter cards, postcards and unregistered parcels. Registered newspapers follow their own procedure, and the facility of prepayment in cash is not available for any other classes of postal articles.",
+            source: "PO Guide Part I, Section I",
+          },
+          { kind: "diagram", diagramId: "ch04-pay-toolbox" },
+          {
+            kind: "card",
+            title: "Postage due — when mail slips through unpaid",
+            text: "Prepayment is desirable in every case and compulsory for registered, insured and value-payable articles, which are refused at the counter without it. When an unregistered article slips through unpaid or short-paid, the post does not reject it — it collects on delivery: the addressee is charged double the deficient postage, the classic penalty that compensates the handling of an unplanned collection. An article bearing non-postal stamps — court-fee, revenue or foreign — is treated exactly the same, since such stamps carry no postal value in India. The due amount is marked on the article, and the postman may not deliver it without collecting the money in full.",
+            source: "PO Guide Part I, Section I — postage due",
+          },
+          {
+            kind: "card",
+            title: "Spoilt, reused and fictitious stamps — guarding the revenue",
+            text: "Postage stamps — adhesive, embossed or impressed — which have been obliterated, defaced, torn, cut or otherwise rendered imperfect, which carry any word, letter, figure or design not authorised by the Central Government, or which have been cut or separated from embossed envelopes, postcards or wrappers, cannot be recognised in payment of postage; and the special registration envelopes provided by the Post Office cannot be used for unregistered articles. The printed Note is a favourite true/false trap: perforation of stamps with initials or other identifying marks traced in minute holes is NOT prohibited, provided the indications of country of origin and value remain legible. Deliberate reuse of a stamp with intent to cause loss to the Central Government is an offence under the Indian Penal Code, and the manufacture or use of fictitious postage stamps for any purpose whatsoever is prohibited under Section 263-A IPC — the single narrow exception being reproductions illustrating philatelic publications, and those only in black.",
+            source: "PO Guide Part I, Section I",
+          },
+          {
+            kind: "card",
+            title: "Franking today — a clearly marked modern note",
+            text: "The Guide's franking rules describe the 1985 licensing system with its authorized dealers. In current practice, retail payment still runs on stamps and postal stationery; India Post has progressively withdrawn the franking-machine licensing the Guide describes, and bulk mailers now route volume through Business Post and authorised-franker arrangements, with Postage Deposit Accounts (minimum Rs 5,000, debited daily) serving banks, LIC and government departments. The examiner's questions are drawn from the Guide's text — answer from the book, and treat today's practice as the live picture carried beside it.",
+            source: "India Post website — current practice, beside the Guide",
+          },
+          { kind: "diagram", diagramId: "ch04-franking-licence" },
+          { kind: "diagram", diagramId: "ch04-pay-instruments" },
+        ],
+      },
     ],
     detailedExplanation:
       "This chapter maps the 'Payment of Postage' run of PO Guide Part I, Section I — clauses 9 to 14 — the block from which most questions on postage payment are drawn.\n\nWhy prepay at all (Clause 9). The chapter opens with the Department's standing endeavour towards fully prepaid articles — quickest mail, quickest delivery — and then lists the price of default: unpaid or part-paid articles travel with no extra protection, can be held back while the shortfall is worked out and recovered, and are left out of the special deliveries that prepaid unregistered mail enjoys. Read Clause 9 as the 'why' behind everything that follows.\n\nThe normal modes (Clause 10). Postage is normally paid with Indian Post Office stamps, or with postal stationery carrying the stamp value embossed on it. Clause 10 then answers the natural follow-ups: what to do when an embossed article needs more postage than is printed on it, where the list of denominations and stationery varieties lives (the Appendix to this Part of the Guide), and what the counter sells that looks like postage but is not — Revenue stamps, good for Government business, useless for postage. Sub-clause (iii) is the signpost to the two special modes, franking and cash, dealt with in Clauses 11 and 12; sub-clause (iv) adds the collectors' service, the Philatelic Bureaux, with details parked in Section VII of the Guide.\n\nThe business mode (Clause 11). For volume mail the Guide offers the franking machine — a licensed stamping machine that applies approved die impressions to private and official articles in settlement of postage and postal fees. Study the card in three bundles: what makes an impression valid (the dies), what the licensee must do (take out the licence through the authorized dealer, post only via the offices named in the licence, render the Daily Docket), and what the impressions must look like. Two classic traps close the card: franked mail that goes into a letter box, and unregistered mail bearing impressions of an earlier date — both fail. Note that the card carries only the opening portion of Clause 11; in the Guide the clause runs on into detailed licence administration — servicing arrangements at dealers' centres, meter-setting payments and rebate, registers, and the cut-out label rules — which lies outside this chapter's transcription.\n\nThe bulk mode (Clause 12). Cash prepayment is a restricted concession, not a counter convenience: it exists only at offices authorized by the Head of the Circle, and only for bulk postings — unregistered packets in very large lots, batch-booked ordinary registered letter mail, and firm mail at selected Gazetted and HSG offices — each with its own minimum-quantity threshold, which the card spells out and question-setters quote. Sub-clause (3) shuts every other door, and registered newspapers follow their own procedure under clause 143.\n\nProtecting the revenue (Clauses 13 and 14). The Guide then shows how postage may not be paid. Clause 13 disqualifies imperfect stamps — sub-clause (1) of the card lists the disqualifying conditions, worth learning as a list — and carries two favourite true/false traps: the NOTE on perforation of stamps with initials, and sub-clause (2), which makes deliberate reuse of a stamp to cause loss to the Central Government a penal offence. Clause 14 deals in fakes: fictitious postage stamps are banned for every purpose, with Section 263-A of the Indian Penal Code behind the ban, and a single narrow exception — reproductions illustrating philatelic publications, only in black.\n\nModern note (not examinable from the Guide): in current practice, retail payment still runs on stamps and postal stationery; India Post has progressively withdrawn the franking-machine licensing described in Clause 11, and bulk mailers now route volume through Business Post and authorized-franker arrangements. The dealer names and machinery details in the card are 1985 history — answer from the Guide text, not from today's practice.",
@@ -471,14 +749,14 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 9: the Department's endeavour for fully prepaid articles and the three disabilities of unpaid or shortpaid mail",
-      "Clause 10: normal payment by postage stamps and embossed postal stationery; topping up short embossed values; denominations and varieties in the Appendix",
-      "Clause 10 NOTE: Revenue stamps are sold at Post Offices but cannot be used for payment of postage",
-      "Clause 10(iii)-(iv): the cross-reference to franking (Clause 11) and cash (Clause 12); Philatelic Bureaux and Section VII",
-      "Clause 11: definition of the postal franking machine; the value die and licence die; the authorized dealers; licence from the Head of the Postal Division; posting restrictions and the Daily Docket; impression standards; the letter-box and previous-date traps",
-      "Clause 12: cash prepayment as a restricted facility — authorized offices, bulk quantities, the registered-mail parallel, selected Gazetted and HSG offices, and the finality of sub-clause (3)",
-      "Clause 13: the disqualifying conditions for stamps; the perforation NOTE; reuse of a stamp with intent to cause loss as an IPC offence",
-      "Clause 14: prohibition of fictitious stamps — Section 263-A IPC; black-only reproductions in philatelic publications",
+      "Prepayment: the Department's endeavour for fully prepaid articles and the three disabilities of unpaid or shortpaid mail",
+      "Stamps and stationery: normal payment by postage stamps and embossed postal stationery; topping up short embossed values; denominations and varieties in the Appendix",
+      "Stamps and stationery: Revenue stamps are sold at Post Offices but cannot be used for payment of postage",
+      "Stamps and stationery: the Philatelic Bureaux for collectors, with the details in Section VII of the Guide",
+      "Franking: the machine's definition; the value die and the licence die; the licence from the Head of the Postal Division; posting at the offices named in the licence; the Daily Docket; impression standards; the letter-box and previous-date traps",
+      "Cash: prepayment as a restricted facility — authorized offices, the bulk quantities (500 big cities / 250 small towns; 50 registered; 500 at selected Gazetted and HSG offices), and that it is available for no other classes",
+      "Postage due: unpaid or shortpaid unregistered articles charged double the deficient postage on delivery; non-postal stamps carry no postal value",
+      "Stamp validity: the disqualifying conditions; the perforation Note; deliberate reuse of a stamp as an IPC offence; fictitious stamps banned under Section 263-A IPC, with black-only philatelic reproductions",
     ],
     pyqs: [
       {
@@ -488,7 +766,7 @@ export const academyChapters: AcademyChapter[] = [
           "Under PO Guide Part I, machine franked articles posted in letter boxes are:",
         answer: "Treated as unpaid articles",
         explanation:
-          "Clause 11 requires franked mail to be presented over the counter at an office of posting named in the licence; dropping it in a letter box costs it the benefit of prepayment.",
+          "Franked mail must be presented over the counter at an office of posting named in the licence; dropping it in a letter box costs it the benefit of prepayment.",
       },
       {
         year: 2024,
@@ -497,7 +775,7 @@ export const academyChapters: AcademyChapter[] = [
           "Cash prepayment of postage on unregistered packets is allowed at authorized post offices subject to a minimum of:",
         answer: "500 packets at a time in big cities and 250 in small towns",
         explanation:
-          "Clause 12 prescribes separate minimum quantities for each cash-prepayment channel — big-city and small-town packets, batch-booked registered articles, and firm mail at selected Gazetted and HSG offices; learn all of them.",
+          "The cash-prepayment rule prescribes separate minimum quantities for each channel — big-city and small-town packets, batch-booked registered articles, and firm mail at selected Gazetted and HSG offices; learn all of them.",
       },
       {
         year: 2022,
@@ -506,11 +784,11 @@ export const academyChapters: AcademyChapter[] = [
           "An envelope bears a court-fee stamp instead of a postage stamp. The article is:",
         answer: "Treated as unpaid and charged double the deficient postage on delivery",
         explanation:
-          "Clause 10 permits payment only by postage stamps, embossed stationery, franking or authorized cash; non-postal stamps such as revenue and court-fee stamps have no postal value (see the Clause 10 NOTE on Revenue stamps).",
+          "The Guide permits payment only by postage stamps, embossed stationery, franking or authorized cash; non-postal stamps such as revenue and court-fee stamps have no postal value.",
       },
     ],
     memoryTricks: [
-      "Method map: 'Stamps & Stationery (10) → Frank (11) → Cash (12)' — S-S-F-C, the Guide's payment ladder.",
+      "Method map: 'Stamps & Stationery → Frank → Cash' — S-S-F-C, the Guide's payment ladder from one letter to a thousand.",
       "Valid frank = V + L: the Value die and the Licence die must both appear.",
       "Franking traps: letter box = unpaid; previous date = refused; licence comes from the Head of the Postal Division, not the postmaster.",
       "Spoilt stamp = spoilt postage: torn, cut, marked or separated stamps pay nothing.",
@@ -545,6 +823,58 @@ export const academyChapters: AcademyChapter[] = [
       "PA checks size/weight limits for the category",
       "If condition violated: refuse booking, explain rule, suggest alternative",
       "If compliant: book under correct category (ordinary/registered/insured)",
+    ],
+    sections: [
+      {
+        heading: "Conditions for transmission by post",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Before an article is posted anywhere, three preparation rules apply — pack it strong, seal it safe, insure it if valuable — and two lists stand guard at the counter: what can never be posted, and what can be posted only under stated conditions. This section takes them in the Guide's own order.",
+          },
+          {
+            kind: "card",
+            title: "Packing — built for the mail bag",
+            text: "Every letter, packet or parcel is stamped with the date stamps of at least two post offices and is liable to a great deal of pressure and friction in the mail bags during transit. All articles likely to suffer from stamping or pressure must therefore be packed in strong covers — the Post Office cannot take any special precautions to secure the safety of fragile articles, which should bear the inscription 'FRAGILE' on all sides. Parcels are packed in wood, hardboard, cardboard or stout canvas and bound with rope or steel strap to bear stacking. Liquids and substances which easily liquefy must be sent in double containers with absorbent material between the two walls, so a leak is contained before it touches a neighbour's mail; perishable articles travel in ventilated covers. When wax-cloth is used for protection it should be an inside cover, or strong paper should be securely fastened outside it so the date-stamps and postage stamps have a surface to bite on. The special packing rules for particular classes of articles are absolute rules, each with a prescribed penalty; and every article must be closed so that it does not give rise to sharp edges which may injure officials, damage correspondence or hinder postal operations. The Department may refuse an article not packed consistently with its safe transmission.",
+            source: "PO Guide Part I, Section I — packing",
+          },
+          {
+            kind: "card",
+            title: "Sealing — wax and tissue paper",
+            text: "The public are advised not to use sealing wax for seals outside unregistered letters and packets, except where the seal is genuinely necessary to protect the article. When wax is used, a piece of tissue or other thin paper should be laid on the wax before the seal is applied — otherwise the wax may adhere to neighbouring articles in transit and injure both. The precaution is specially necessary for articles for foreign countries, which pass for several days through very hot climates. The discipline is stricter for the accountable services: a registered cover is sealed at booking, and an insured cover is sealed with the Department's seal at the counter in the sender's presence — a sender who seals an insured cover beforehand has booked nothing.",
+            source: "PO Guide Part I, Section I — sealing",
+          },
+          {
+            kind: "card",
+            title: "Valuables travel only when insured",
+            text: "Coin, bullion, precious stones, jewellery, articles of gold or silver, and currency or bank notes can be sent by the inland post only when insured. A sender who entrusts valuables to unregistered mail not only risks his own property but exposes to temptation every person through whose hands the article passes. The appended Explanation is a favourite with examiners: articles of gold or silver include things made wholly or partly of those metals, but not coins and not electro or other plated goods; coin does not include cut counterfeit coins remitted on behalf of the Currency Departments and Mints; currency notes do not include defaced notes (signature cut off after cancellation) remitted for the Currency Department; and jewellery includes watches whose cases are entirely or mainly composed of gold, silver or platinum.",
+            source: "PO Guide Part I, Section I — posting of coins etc.",
+          },
+          {
+            kind: "card",
+            title: "Letters first",
+            text: "Where the transmission or delivery of letters would be delayed by the dispatch or delivery at the same time of books, pattern or sample packets (other than registered newspapers) or parcels, such articles may be held back in the office of posting for a period not exceeding one day; these articles, excepting parcels, may also be held over till the next delivery in the office of delivery. Letters ride first — everything else can wait a day.",
+            source: "PO Guide Part I, Section I — priority of letters",
+          },
+          {
+            kind: "card",
+            title: "The weight and size ladder",
+            text: "The limits are worth learning as a ladder, rung by rung: a letter climbs to 2 kilograms; a pattern or sample packet to the same 2 kilograms; a book packet to 5 kilograms; blind literature to 7 kilograms — and blind literature travels free of postage; and an inland parcel to 35 kilograms. Parcels carry a size limit as well: no single dimension beyond 1 metre, and the length plus girth together not beyond 1.5 metres. The postcard is fixed by size rather than weight — its prescribed size is 14 by 9 centimetres. These ceilings protect the bag and the sorter: what exceeds its class must be split, or re-booked in the class built for its weight.",
+            source: "PO Guide Part I — weight and size limits by class",
+          },
+          { kind: "diagram", diagramId: "ch05-prohibited-restricted" },
+          { kind: "diagram", diagramId: "ch05-counter-gates" },
+          {
+            kind: "card",
+            title: "The address is a condition too",
+            text: "Transmission conditions do not stop at contents and packing — the address is policed as strictly. It must be written legibly, in ink, with the PIN code, leaving a clear margin of at least 3 centimetres at the top of the cover for stamps and postmarks, and the sender's name and address goes on the article so undelivered mail can come home. More than legibility, the law demands a definite address: an article addressed merely to a post office, to 'Poste Restante', or to a class of persons is indefinite and will not be delivered — and nothing tendered for registration, insurance, value-payable post or money orders is accepted without a definite address to a particular person or firm.",
+            source: "PO Guide Part I — methods of address",
+          },
+          { kind: "diagram", diagramId: "ch05-weight-packing" },
+          { kind: "stats" },
+        ],
+      },
     ],
     detailedExplanation:
       "The PO Guide Part I groups clauses 15 to 25 as the general rules on posting, and this chapter takes the first three — the preparation rules that apply before an article is posted anywhere. Clause 15 (Packing) rests on a plain fact of postal life: once accepted, an article collects date stamps from two post offices at the very least and is then squeezed and rubbed inside mail bags, so it must be packed to survive that treatment, and the Department accepts no special responsibility for fragile articles. Wax-cloth protection belongs inside the cover, or must have strong paper fastened securely over it outside, because date-stamp impressions and postage stamps need a surface that will take them. The second sub-clause points to the special packing rules set out against each class of article — absolute rules, each carrying a prescribed penalty — and adds a safety condition of general application: no article may be closed so as to leave sharp edges capable of injuring a handler, damaging other mail or holding up postal work. Clause 16 (Sealing) is advice to the public rather than a prohibition: sealing wax on the outside of unregistered letters and packets is discouraged except where the seal is genuinely needed to protect the article, and where wax is used, a slip of tissue or similar thin paper should cover the wax before the seal goes on, so that the wax cannot stick to neighbouring articles in transit; the Guide specially stresses this for articles going abroad which spend several days passing through very hot climates. Clause 17 (Posting of coins etc.) is the valuables rule of the inland post: every class of article it names can travel only when insured, and a sender who entrusts valuables to unregistered mail gambles with his own property and lays temptation in the path of every person who handles the article. The Explanation appended to clause 17 is a favourite with examiners: the expression on gold or silver articles covers things made all or in part of those metals but shuts out coins and goods that are merely plated, electro or otherwise; counterfeit coin, cut and on its way back to the Currency Departments and Mints, is outside the meaning of coin; notes that stand cancelled and stripped of the signature, going back for the Currency Department, are not currency notes; and a watch is jewellery when its case is all or mostly gold, silver or platinum. Together the three clauses form a pre-posting checklist — pack it strong, seal it safe, insure it if valuable — that runs before the posting rules of the next chapter (clauses 18 to 25).",
@@ -583,12 +913,14 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Packing for transit: strong covers, no special precautions for fragile articles, wax-cloth as an inside cover (clause 15)",
-      "Special packing rules for particular classes of articles are absolute, penalty-backed rules; no sharp edges (clause 15)",
-      "Sealing wax on unregistered articles: when seals are justified and the tissue-paper precaution, especially for hot climates (clause 16)",
-      "Which classes of valuables travel by the inland post only when insured, and what the appended Explanation includes or excludes (clause 17)",
-      "The Explanation's definitions — articles of gold or silver, coin, currency notes, jewellery including watch cases (clause 17)",
-      "Clause 90: letters first — book-pattern, sample packets and parcels may be held back up to one day at the office of posting",
+      "Packing for transit: strong covers, no special precautions for fragile articles, wax-cloth as an inside cover",
+      "Special packing rules for particular classes of articles are absolute, penalty-backed rules; no sharp edges",
+      "Sealing wax on unregistered articles: when seals are justified and the tissue-paper precaution, especially for hot climates",
+      "Which classes of valuables travel by the inland post only when insured, and what the appended Explanation includes or excludes",
+      "The Explanation's definitions — articles of gold or silver, coin, currency notes, jewellery including watch cases",
+      "Letters first — book-pattern, sample packets and parcels may be held back up to one day at the office of posting",
+      "Prohibited versus restricted: the two lists, the permitted live creatures, and what happens to a detected prohibited article",
+      "The address is a condition: legibility, PIN, the top margin, and the definite-address rule for registered, insured, value-payable and money order business",
     ],
     pyqs: [
       {
@@ -607,16 +939,16 @@ export const academyChapters: AcademyChapter[] = [
           "A person wishes to send gold jewellery by post. The correct procedure is:",
         answer: "Send only by insured post, with declared value, properly sealed",
         explanation:
-          "Under clause 17, jewellery must be sent only by insured post. Plain or registered (uninsured) post is not permitted for valuables.",
+          "Under the valuables rule, jewellery must be sent only by insured post. Plain or registered (uninsured) post is not permitted for valuables.",
       },
     ],
     memoryTricks: [
       "Prohibited = 'ED-OB-LI-AN': Explosives, Obscene, Lottery, Illegal (counterfeit), Animals (live).",
       "Restricted = 'Gold-Drugs-Meds-Perishables-Bees' (Gold needs insurance, Drugs need permit, Meds need prescription).",
-      "Clauses 15-16-17 in one breath: PACK it strong, SEAL it soft, INSURE it if valuable.",
+      "The preparation rules in one breath: PACK it strong, SEAL it soft, INSURE it if valuable.",
       "Wax-cloth is an inside player — strong paper goes outside so stamps and date-stamps have paper to bite on.",
       "Sealing wax melts friendships in hot climates — the tissue-over-wax tip matters most on foreign-bound mail.",
-      "Clause 17's Explanation: a watch case of gold, silver or platinum is jewellery; plated goods are never gold or silver articles.",
+      "The valuables Explanation: a watch case of gold, silver or platinum is jewellery; plated goods are never gold or silver articles.",
     ],
     oneMinuteRevision:
       "Not everything can go in the post: prohibited articles are refused outright and restricted articles travel only under conditions. Clause 15: pack for the mail-bag ordeal — strong covers, wax-cloth inside or under strong outer paper, no special care for fragile articles, no sharp edges; class-specific packing rules are absolute and penalty-backed. Clause 16: avoid sealing wax outside unregistered articles; if used, lay tissue or thin paper over the wax — vital for foreign-bound mail crossing hot climates. Clause 17: valuables of every kind go by inland post only when insured; the Explanation sorts what counts as gold or silver articles, coin, currency notes and jewellery (watch cases in, plated goods out). Violations invite detention, return or prosecution.",
@@ -647,6 +979,75 @@ export const academyChapters: AcademyChapter[] = [
       "Bag dispatched to destination office via mail van / train / air",
       "At destination, bag opened, articles sorted to delivery beats",
       "Postman delivers to addressee, obtains signature for registered articles",
+    ],
+    sections: [
+      {
+        heading: "Posting & delivery",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Posting puts an article into the system; delivery takes it out. The Guide's general rules answer four questions in order — where mail can be handed over, when it should be posted, how the postage must be shown — and the opening delivery rules then define what the law counts as delivery and how registered articles change hands.",
+          },
+          {
+            kind: "card",
+            title: "Where mail can be handed over",
+            text: "Letters, postcards, inland letter cards and packets may be posted in the letter boxes at post offices and mail offices, in the boxes installed in public places, in mobile post offices and aboard steamers — provided the postage due and any prescribed late fee are fully prepaid; machine-franked articles must not be posted in these boxes. The special boxes are exclusive: those marked 'For letters only' take nothing but letters and postcards, and the special city boxes for Air Mail and Quick Mail Service (QMS) articles must not be used for other classes — wrong postings are liable to detention, and QMS articles must bear the full PIN below the name of the town of destination. Large official or other letters that cannot fit a letter box, and bulk postings of letters or packets, may be handed in at the window of the van or the post office, so long as the postage and any late fee are fully prepaid.",
+            source: "PO Guide Part I, Section I — letter boxes and window presentation",
+          },
+          {
+            kind: "card",
+            title: "When to post — the half-hour rule",
+            text: "Articles intended to be registered or insured, articles to be sent value-payable, and articles for which certificates of posting are required must be presented at the post office at least half an hour before the time fixed for the closing of the mail they are meant for — clearly marked 'Registered', 'Insured for Rs ___', 'Value-payable for Rs ___' and so on at the top of the address side. Air mail articles bearing high-value adhesive stamps may be brought to the counter to have the stamps defaced in the presenter's presence before onward transmission. And the standing advice: post mail the moment it is ready and as early in the day as possible — last-minute posting piles congestion onto Post Offices and R.M.S. offices and easily ends in detention or delay. One practice point completes the rule: an article dropped into a letter box after the day's last clearance is date-stamped with the date of the following clearance and dispatched with the next day's mail — the date stamp, not the moment of dropping, fixes the official date of posting.",
+            source: "PO Guide Part I, Section I — special treatment and early posting",
+          },
+          { kind: "diagram", diagramId: "ch06-letter-day" },
+          { kind: "diagram", diagramId: "ch06-day-clock" },
+          {
+            kind: "card",
+            title: "How postage must be shown",
+            text: "Stamps affixed to a letter or packet must be completely adherent to the article itself — never to any part of its contents, nor to any separate label or device tied or attached to it — and should occupy the right-hand top corner of the address side. Nothing that could pass for a postage stamp or a franking impression — charity labels, seals and similar markings — may go on the address side, nor may any marking that obscures the address or hampers the staff. And posters should manage with the fewest stamps by choosing the higher denominations: a rash of low-value stamps crowds the address and adds to the staff's work and the waste of stamp paper.",
+            source: "PO Guide Part I, Section I — manner of affixing stamps",
+          },
+          {
+            kind: "card",
+            title: "What delivery means",
+            text: "For the purposes of the Post Office Act, delivery takes place when the article reaches the addressee's house or office — or the addressee himself, or a servant, agent or other person who in the usual course of business or household is treated as authorized to receive it on his behalf.",
+            source: "PO Guide Part I — definition of delivery",
+          },
+          {
+            kind: "card",
+            title: "Registered delivery — the signed receipt",
+            text: "No registered article of any kind is delivered until a receipt in the prescribed form has been signed. The postman brings the form and collects the signature of the addressee, or of an agent authorized in writing — the signature is the legal proof that the article reached the right hands.",
+            source: "PO Guide Part I — registered articles",
+          },
+          {
+            kind: "card",
+            title: "The free delivery area — and delivery at the window",
+            text: "Every delivery post office draws up the limits within which its postmen carry mail to the door — the free delivery area. Within these limits all articles, parcels included, are delivered free of charge, ordinarily once a day, and bigger offices may be sanctioned a second round. Beyond the limits there is no free delivery: the article is kept at the post office, an intimation is sent to the addressee, and he collects it at the window — the Guide's window delivery. A customer who expects frequent mail beyond the limits may instead rent a private post box at the office, so his articles wait safely for him.",
+            source: "PO Guide Part I, Section I — free delivery and window delivery",
+          },
+          {
+            kind: "card",
+            title: "Afternoon and special delivery",
+            text: "Where an office maintains more than one delivery, registered articles that fail in the morning round are presented again with the afternoon delivery instead of lying at the office — unless the addressee has arranged to take delivery at the post office itself against the intimation slip and his signature; the seven-day retention period still applies before return. And when an article must reach an address outside the free delivery limits, or at an hour outside the ordinary rounds, delivery may be arranged by special messenger: the postmaster sanctions the deputation, and the prescribed special delivery fee is payable for each article so delivered, in addition to all postage already paid — a facility reserved for genuinely urgent articles such as legal notices, medical samples and emergency communications. It must not be confused with the additional fee charged for doorstep delivery of parcels by the parcel postman: that is a delivery charge on a parcel, not a messenger fee for urgency.",
+            source: "PO Guide Part I, Section I — afternoon and special delivery",
+          },
+          { kind: "diagram", diagramId: "ch06-registered-vs-unregistered" },
+          {
+            kind: "card",
+            title: "Refusal and absence — the seven-day rule",
+            text: "An addressee who refuses an article may apply in writing for its detention; an addressee who cannot be found at the given address triggers detention too — up to seven days, counted from the day the article was presented to him or from the last delivery round. After that the article goes back to the office of posting to reach the sender; where detention was asked for and never used, the 'Refused' endorsement goes on the article. The Note worth memorising: the office of posting is not the booking counter — it is the delivery post office which serves the sender's address.",
+            source: "PO Guide Part I — refusal and detention",
+          },
+          {
+            kind: "card",
+            title: "When the addressee will not pay — or has died",
+            text: "The addressee of an article on which an amount is due is not bound to pay it if he does not want to take delivery of it — in that case the postman writes the word 'Refused' across the cover and the article returns. Articles addressed to persons who have died are ordinarily dealt with in the same manner as unclaimed articles; the postmaster may, however, exercise his discretion and deliver such an article to a near relative who has applied for it or wishes to receive it, provided the article is uninsured, does not appear to contain any valuable property, and there is no doubt as to the applicant's title and no counter-claimant or likelihood of dispute. In all other cases the application goes to the Head of the Circle concerned.",
+            source: "PO Guide Part I, Section I — refusal to pay and deceased addressees",
+          },
+        ],
+      },
     ],
     detailedExplanation:
       "This chapter carries the remainder of the Guide's general rules on posting (clauses 18 to 25) together with the opening clauses of the delivery chapter (clauses 35 to 37). The posting clauses answer four practical questions. Where can mail be handed over? Clause 18 lets the public drop the fully prepaid ordinary classes into letter boxes of every kind — office boxes at post offices and mail offices, boxes installed in the open at public places, and boxes travelling with mobile post offices or aboard steamers — with the prescribed late fee also paid; machine-franked articles are excluded from these boxes. Clause 19 makes the special boxes exclusive: those marked for letters only must receive nothing but letters and postcards, and the special boxes kept in the cities for air mail and Quick Mail Service (QMS) articles must not be used for other classes; wrong postings are liable to detention, and QMS articles must show the full PIN under the destination town's name. Clause 20 deals with what will not fit: official and other letters too big for a letter box may be handed in at the van window or the office window, and bulk postings of letters or packets are equally acceptable there so long as postage and any late fee are fully prepaid. When should mail be posted? Clause 21 fixes the special-treatment rule: articles for registration, insurance, value-payable service, or needing certificates of posting must reach the counter no later than half an hour before the closing time of the mail they are meant for, with the required superscription put up top on the address side; air mail articles carrying high-value adhesives may be brought to the counter to have the stamps defaced in the presenter's presence before onward transmission. Clause 22 is the general advice: post mail the moment it is ready rather than saving everything for the last clearance, and aim for the earliest hour of the day, because last-minute posting piles congestion onto both the post office and the R.M.S. side and easily ends in detention or delay. How should postage be shown? Clause 23 requires every stamp to stick fast to the article itself — never to the contents, nor to any label or device tied on — and to occupy the address side's top right corner. Clause 24 keeps the address side clean: nothing that could pass for a postage stamp or a franking impression — charity labels, seals and similar markings — may go there, nor may any marking that obscures the address or hampers the staff. Clause 25 asks posters to manage with the fewest stamps by choosing the higher denominations, since a rash of low-value stamps crowds the address and adds to the staff's work and the waste of stamp paper. On the delivery side, clause 35 defines delivery for the purposes of the Post Office Act: the article must reach the addressee's house or office, or the addressee, or a servant, agent or other person who in the usual course is treated as authorized to receive it. Clause 36 allows no registered article of any kind to be handed over until a receipt in the prescribed form has been signed — the postman brings the form and collects the signature of the addressee or of an agent authorized in writing. Clause 37 governs refusal and absence: a refusing addressee may apply in writing for detention, and an addressee who cannot be found at the given address triggers detention too — up to seven days, counted from the day the article was presented to him or from the last delivery round — after which the article goes back to the office of posting to reach the sender. Where detention was asked for and never used, the 'Refused' endorsement goes on the article. The Note to the clause is worth memorising: the office of posting is not the booking counter but the delivery office that serves the sender's address.",
@@ -757,16 +1158,15 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Letter-box posting: permitted classes, prepayment of postage and late fee, the machine-franking bar (clause 18)",
-      "Special letter boxes — 'For letters only', Air Mail and QMS boxes; detention of wrong postings; full PIN on QMS articles (clause 19)",
-      "Bulk and oversize postings handed in at the van or office window (clause 20)",
-      "Special-treatment articles: the half-an-hour presentation rule and the superscription placed up top on the address side (clause 21)",
-      "Early posting to avoid congestion, detention and delay (clause 22)",
-      "Stamps: adherence to the article and top-right position (clause 23); no stamp-lookalikes on the address side (clause 24); minimum number of stamps (clause 25)",
-      "Definition of delivery under the Post Office Act (clause 35)",
-      "Registered delivery against signed receipt; refusal or addressee not found — 7-day detention, return to the office of posting, 'Refused' remark (clauses 36-37)",
-      "Clause 50: refusal — the postman writes 'Refused' across the cover; no delivery, no payment",
-      "Clause 89: deceased addressees — unclaimed treatment, near-relative discretion for uninsured articles, else the Head of the Circle",
+      "Letter-box posting: the permitted classes, prepayment of postage and late fee, and the bar on machine-franked articles",
+      "Special letter boxes — 'For letters only', Air Mail and QMS; detention of wrong postings; full PIN on QMS articles",
+      "Bulk and oversize postings handed in at the van or office window",
+      "Special-treatment articles: the half-an-hour presentation rule and the superscription placed up top on the address side",
+      "Early posting to avoid congestion, detention and delay",
+      "Stamps: adherence to the article and the top-right position; no stamp-lookalikes on the address side; the fewest stamps possible",
+      "Definition of delivery under the Post Office Act — the addressee's house or office, or a servant, agent or authorized receiver",
+      "Registered delivery against a signed receipt; refusal or addressee not found — 7-day detention, return to the office of posting, the 'Refused' endorsement",
+      "Deceased addressees — unclaimed treatment, near-relative discretion for uninsured articles, else the Head of the Circle",
     ],
     pyqs: [
       {
@@ -777,7 +1177,7 @@ export const academyChapters: AcademyChapter[] = [
         answer:
           "It is detained at the post office for up to 7 days; if still not collected, the word 'Refused' goes on it and it is sent back to the office of posting, which delivers it to the sender",
         explanation:
-          "Clause 37 allows detention on the addressee's written application after refusal (or where he cannot be found at the given address). The 7 days run from the day of presentation or from the last delivery attempt; the office of posting is the delivery office serving the sender's address.",
+          "The refusal-and-absence rule allows detention on the addressee's written application after refusal (or where he cannot be found at the given address). The 7 days run from the day of presentation or from the last delivery attempt; the office of posting is the delivery office serving the sender's address.",
       },
       {
         year: 2024,
@@ -786,7 +1186,7 @@ export const academyChapters: AcademyChapter[] = [
           "How long is a registered article retained at the delivery office if the addressee is not available?",
         answer: "Not more than 7 days, counted from the day of presentation or from the last delivery attempt",
         explanation:
-          "Clause 37 provides detention for a maximum of 7 days where the addressee cannot be found or has asked for detention; after that it travels back to the office of posting, which delivers it to the sender.",
+          "The rule provides detention for a maximum of 7 days where the addressee cannot be found or has asked for detention; after that it travels back to the office of posting, which delivers it to the sender.",
       },
       {
         year: 2022,
@@ -799,13 +1199,13 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     memoryTricks: [
-      "Drop or Counter: prepaid ordinary classes go into letter boxes; registered, insured, value-payable and certificate-of-posting articles go to the counter (clauses 18, 21).",
-      "Special boxes are jealous: 'For letters only' means letters and postcards only; Air Mail and QMS boxes likewise — wrong postings get detained (clause 19).",
-      "Half an hour early is the clause 21 ticket for anything needing special treatment.",
-      "Stamps: stick to the article, top right of the address side — and as few of them as possible (clauses 23, 25).",
-      "Nothing that mimics a stamp or a franking impression belongs on the address side (clause 24).",
-      "Delivery methods: 'Drop or Personal' — drop for ordinary, personal with signature for registered and insured (clauses 35, 36).",
-      "Refusal maths: one written application buys up to 7 days in detention, then back to the office of posting; unused detention earns the 'Refused' remark (clause 37).",
+      "Drop or Counter: prepaid ordinary classes go into letter boxes; registered, insured, value-payable and certificate-of-posting articles go to the counter.",
+      "Special boxes are jealous: 'For letters only' means letters and postcards only; Air Mail and QMS boxes likewise — wrong postings get detained.",
+      "Half an hour early is the ticket for anything needing special treatment.",
+      "Stamps: stick to the article, top right of the address side — and as few of them as possible.",
+      "Nothing that mimics a stamp or a franking impression belongs on the address side.",
+      "Delivery methods: 'Drop or Personal' — drop for ordinary, personal with signature for registered and insured.",
+      "Refusal maths: one written application buys up to 7 days in detention, then back to the office of posting; unused detention earns the 'Refused' remark.",
     ],
     oneMinuteRevision:
       "Posting (clauses 18-25): fully prepaid ordinary articles may go into letter boxes of every kind — office, public-place, mobile and steamer boxes — but never machine-franked articles; special boxes are exclusive (letters only; air mail; QMS with full PIN); oversize official letters and prepaid bulk postings are taken at the van or office window; special-treatment articles must reach the counter half an hour before the mail closes, marked up top on the address side; post early; stamps stick to the article at the top right of the address side; no stamp-lookalikes on the address side; use the fewest stamps. Delivery (clauses 35-37): delivery means the addressee's house or office — or the addressee, a servant, agent or other authorized receiver; registered articles only against a signed receipt in the prescribed form; refusal or addressee-not-found means detention up to 7 days, then return to the office of posting, 'Refused' recorded where detention was requested and not used.",
@@ -822,11 +1222,11 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Redirection & Return",
     chapterNumber: 7,
     beginnerExplanation:
-      "Sometimes mail is correctly addressed but the addressee has moved. Rather than return the article to the sender, the post office can forward it to the new address — this is called 'redirection'. Conversely, when mail is undeliverable (wrong address, addressee not found, refused, or insufficient postage), it must be sent back to the sender — this is 'return'. Both processes are part of the daily routine at every post office, and they have specific fees, time limits, and endorsement rules. A customer who moves leaves written instructions at both offices (the one he leaves and the one he goes to), and his mail is redirected to the new address — the instruction holds for three months, renewable, exactly as the book's clause 73 prints it.",
+      "Sometimes mail is correctly addressed but the addressee has moved. Rather than return the article to the sender, the post office can forward it to the new address — this is called 'redirection'. Conversely, when mail is undeliverable (wrong address, addressee not found, refused, or insufficient postage), it must be sent back to the sender — this is 'return'. Both processes are part of the daily routine at every post office, and they have specific fees, time limits, and endorsement rules. A customer who moves leaves written instructions at both offices (the one he leaves and the one he goes to), and his mail is redirected to the new address — the instruction holds for three months, renewable, exactly as the book prints it.",
     whyThisTopicExists:
       "India is a country where people move often — for jobs, marriage, education. Without a redirection facility, every move would mean lost mail. The Department therefore allows an addressee to file a change-of-address with his old post office; for a small fee (per quarter or year), all his mail is forwarded to the new address. The return facility exists for the opposite case: when mail cannot be delivered at all (wrong PIN, addressee not known, refused, or postage insufficient), the article must come back to the sender — otherwise the Department is stuck with crores of undeliverable articles piling up. Both processes keep the network clean and ensure that mail either reaches or comes back, but is never silently lost.",
     realPostalExample:
-      "Mr. Sharma lived in Pune for thirty years and then moved to Bangalore to live with his son. Under clause 72 he furnishes written instructions at BOTH offices — the Pune office he is leaving and the Bangalore office he is going to — simple and direct, stating whether they apply to all postal articles and to whom (clause 72(1)); anything in the nature of a tour programme would not be attended to. Thereafter every letter addressed to his Pune address is redirected free of charge to Bangalore (clause 67); his parcels pay further postage of half the prepaid rate for each redirection, on his written instruction (clause 71); and his instruction holds for three months, renewed within that time, or it lapses (clause 73). A parcel that reaches Pune after the instruction has lapsed is kept in deposit seven days while enquiries are made; failing the addressee, it goes to the Returned Letter Office (clause 74(b)) — which opens the cover if the sender is not outside, and returns it to him (clause 75), the sender paying any sum due on it (clause 76).",
+      "Mr. Sharma lived in Pune for thirty years and then moved to Bangalore to live with his son. He furnishes written instructions at BOTH offices — the Pune office he is leaving and the Bangalore office he is going to — simple and direct, stating whether they apply to all postal articles and to whom; anything in the nature of a tour programme would not be attended to. Thereafter every letter addressed to his Pune address is redirected free of charge to Bangalore; his parcels pay further postage of half the prepaid rate for each redirection, on his written instruction; and his instruction holds for three months, renewed within that time, or it lapses. A parcel that reaches Pune after the instruction has lapsed is kept in deposit seven days while enquiries are made; failing the addressee, it goes to the Returned Letter Office — which opens the cover if the sender is not outside, and returns it to him, the sender paying any sum due on it.",
     visualWorkflow: [
       "Addressee furnishes written instructions at BOTH offices — the one he leaves and the one he goes to (Clause 72(1))",
       "Instruction must be simple and direct — complicated, conditional or tour-programme instructions are not attended to (Clause 72(1))",
@@ -834,7 +1234,81 @@ export const academyChapters: AcademyChapter[] = [
       "Unopened articles re-posted or returned to the postman travel free; opened ones are charged as fresh postings (Clauses 69-70)",
       "Parcels pay further postage of half the prepaid rate each redirection, on written instruction (Clause 71)",
       "The instruction lives three months, renewable within that time (Clause 73)",
-      "Undeliverable at the new place: seven days in deposit, then sender-named articles return direct and the rest go to the RLO (Clause 74)",
+      "Undeliverable at the new place: seven days in deposit, then sender-named articles return direct and the rest go to the RLO",
+    ],
+    sections: [
+      {
+        heading: "Redirection",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Redirection is the book's safety valve for mail that cannot be delivered because the addressee is elsewhere: the article is forwarded to another post office instead of coming back. Study it as one generous base rule with two hard bars, a fee exception for parcels, and the instruction that switches it on.",
+          },
+          {
+            kind: "card",
+            title: "Free forwarding — and its two bars",
+            text: "A postal article which cannot be delivered by the post office to which it is addressed, owing to the addressee being elsewhere, may be redirected free of charge to another post office for delivery to him. Two bars guard the generosity: once the article or a notice of its arrival has been tendered to the addressee, it will never be redirected; and an article cannot be intercepted and re-directed while in transit — the only place redirection happens is the post office to which it is addressed.",
+            source: "PO Guide Part I, Section I — redirection",
+          },
+          {
+            kind: "card",
+            title: "Re-posting after delivery — unopened travels free",
+            text: "An article redirected after delivery by an officer of the Post Office is always transmitted free. By an agent of the addressee it travels free only if unopened and either returned to the postman or re-posted at the place of delivery — for a registered article, returned to the postman with the receipt unsigned. A postmaster so authorized by the Head of the Circle may require a receipt at the time of delivery. The penalty arm: an article re-posted after having been opened, or re-posted anywhere other than the place of delivery, is treated as posted for the first time and charged with postage accordingly.",
+            source: "PO Guide Part I, Section I — re-transmission",
+          },
+          {
+            kind: "card",
+            title: "Parcels pay half the prepaid rate",
+            text: "A parcel redirected to any place served by the inland post is chargeable, in respect of each redirection, with further postage amounting to half the prepaid rate — except where the original and substituted addresses are within the delivery area of the same post office or the same post town. Parcel redirection is not undertaken unless the addressee or his agent gives written instruction. Two printed Notes complete the rule: no redirection fee is recovered from the sender where an unclaimed or refused parcel is returned to him within the delivery area of the issuing office or the same post town; and no redirection fee is charged on inland parcels addressed to troops, which travel free when redirected within India.",
+            source: "PO Guide Part I, Section I — redirection of parcels",
+          },
+          {
+            kind: "card",
+            title: "Instructions at both offices",
+            text: "Persons changing their address should furnish the post office both at the place they are leaving and at the place they are going to with written instructions regarding the disposal of postal articles (including money orders) received to their address. The instruction must be simple and direct, and must state whether it applies to all postal articles and whether to the person giving it only or also to members of his family or household — complicated or conditional instructions, or anything in the nature of a tour programme, will not be attended to. And inland letter mail will not be redirected to places not served by the inland post without express written instructions and fulfilment of the foreign-post conditions.",
+            source: "PO Guide Part I, Section I — change of address",
+          },
+          {
+            kind: "card",
+            title: "Three months is the life of an instruction",
+            text: "Separate written instructions are required for every change of address, and instructions will not ordinarily be attended to for a longer period than three months unless renewed within that time — the number the examiner repeats. The single exception: persons leaving India, who may specify a longer period if desired.",
+            source: "PO Guide Part I, Section I — duration of instructions",
+          },
+          { kind: "diagram", diagramId: "ch07-instruction-clock" },
+        ],
+      },
+      {
+        heading: "Return to sender",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Return is the opposite safety valve: what cannot be delivered anywhere must come back to the sender — through a detention ladder with fixed waiting periods, the Returned Letter Office, and the sender's own obligation to pay what is due.",
+          },
+          {
+            kind: "card",
+            title: "The detention ladder",
+            text: "Articles whose addresses are illegible or whose wrappers are lost go at once to the Returned Letter Office — unless fully prepaid with the sender's name and address outside, when they return to the sender. Articles whose addressees are not known, have left without intimation, or are not found at the given address are kept in deposit for seven days after all enquiries fail; then sender-named articles with nothing due return direct, and the rest go to the RLO. A redirected article found undeliverable is not kept in deposit at all. Undelivered telegrams in course of transmission by post wait three days, then return to the posting telegraph office; newspaper packets return to the sender after seven days. Refused articles, addressees gone from India without instructions, and deceased addressees with no proper recipient go at once to the RLO — with the printed exceptions: refused unregistered articles bearing the sender's name and address return direct to the office of posting, and unclaimed or refused insured articles and refused uninsured registered (including V.P.) articles return at once to the offices of posting. The Note defines 'office of posting' as the delivery post office serving the sender's address.",
+            source: "PO Guide Part I, Section I — undeliverable articles",
+          },
+          { kind: "diagram", diagramId: "ch07-detention-ladder" },
+          {
+            kind: "card",
+            title: "What happens at the Returned Letter Office",
+            text: "In the RLO, further endeavours are made to find the addressees of articles other than refused articles or articles addressed to deceased persons. If the addressees cannot be found, articles bearing the sender's name on the cover are returned to the office of posting for delivery to the sender; those without it are opened to ascertain the sender's name and address — if found, returned; if not, detained for a certain fixed period and disposed of. Refused articles and articles addressed to deceased persons are treated the same way as articles whose addresses cannot be found.",
+            source: "PO Guide Part I, Section I — the RLO",
+          },
+          {
+            kind: "card",
+            title: "The sender pays",
+            text: "The sender is bound to pay any postage or other sum due on the undelivered or refused articles returned to him — and where he refuses, the Post Office has its prescribed remedy to recover the amount.",
+            source: "PO Guide Part I, Section I — dues on returned articles",
+          },
+          { kind: "diagram", diagramId: "ch07-redirection-return" },
+          { kind: "stats" },
+        ],
+      },
     ],
     detailedExplanation:
       "This chapter is the book's safety-valve pair — clauses 67 to 73 forward what cannot be delivered at the addressed office, and clauses 74 to 76 bring back what cannot be delivered anywhere. Study it as two locks, each with its own key numbers.\n\nThe redirection lock (Clauses 67-73). The base rule is generous: an article that cannot be delivered because the addressee is elsewhere is redirected free to another post office for delivery to him — with two hard bars. First, once the article or a notice of its arrival has been tendered to the addressee, it will never be redirected (clause 67(2)); second, it cannot be intercepted and re-directed while in transit — the only place redirection happens is the post office to which it is addressed (clause 68). Free re-transmission after delivery is conditional: by an officer of the Post Office it is always free; by an agent of the addressee it is free only if the article is unopened and either returned to the postman or re-posted at the place of delivery — an unregistered article may be re-posted, a registered article must come back to the postman with the receipt unsigned (clause 69); and a postmaster so authorized by the Head of the Circle may require a receipt at the time of delivery (clause 69(2)). The penalty arm follows: an article re-posted after opening, or re-posted anywhere other than the place of delivery, is treated as posted for the first time and charged accordingly (clause 70). Parcels are the exception to the free rule — each redirection of a parcel charges further postage of half the prepaid rate, except where the original and substituted addresses are within the same office's delivery area or the same post town, and only on the addressee's or his agent's written instruction; no fee is recovered from the sender when an unclaimed or refused parcel returns within the same area, troop parcels are free, and the clause carries its two Notes (clause 71). The household side of redirection is clause 72: instructions at both offices, simple and direct, stating whether they apply to all articles and to whom; and inland letter-mail will not be redirected to places not served by the inland post without express written instructions and fulfilment of the foreign-post conditions (clause 72(2)). The whole instruction lives three months unless renewed — the number the examiner repeats — with a longer period allowed only for persons leaving India (clause 73).\n\nThe return lock (Clauses 74-76). The book's detention ladder: illegible articles and lost wrappers go at once to the Returned Letter Office unless fully prepaid with the sender outside, when they return to the sender; unknown or departed addressees mean seven days in deposit, then sender-named articles return direct and the rest go to the RLO; redirected-and-undeliverable articles are not kept in deposit at all; telegrams wait three days; newspaper packets go back after seven; and refused articles, persons gone from India, and deceased addressees with no one to deliver to go at once to the RLO — with the printed exceptions for refused unregistered articles and refused insured/registered articles returning direct to the office of posting, and the Note defining 'office of posting' (clause 74). At the RLO, further endeavours are made to find addressees; sender-named covers go back; unnamed covers are opened to find the sender; the untraceable are detained the certain fixed period and disposed of (clause 75). And the sender pays: any postage or other sum due on the undelivered or refused article is owed by the sender, with clause 52's remedy behind it (clause 76).\n\nA modern note, clearly marked as such: today the Department also runs redirection against current fee schedules notified from time to time — but every question in this syllabus is answered from the clauses above, exactly as the 1985 Guide prints them.",    importantRules: [
@@ -920,14 +1394,14 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 67: free redirection when the addressee is elsewhere — but never after the article has once been tendered (67(2))",
-      "Clause 68: no interception in transit; redirection only at the post office to which it is addressed",
-      "Clause 69: free re-transmission only if unopened — returned to the postman, or re-posted unopened at the place of delivery",
-      "Clause 70: opened or re-posted elsewhere = a fresh posting, charged with postage accordingly",
-      "Clause 71: parcel redirection fee = half the prepaid rate, each redirection — excepted: same office or post town, troop parcels, unclaimed/refused returns to sender",
-      "Clause 73: three months' validity, renewable — the number the examiner loves",
-      "Clause 74's detention ladder: seven days unknown addressee, three days telegrams, seven days newspaper packets; refusals, gone-from-India and deceased go at once to the RLO",
-      "Clauses 75-76: the RLO opens sender-less covers to find the sender; the sender pays all dues on returned articles",
+      "Free redirection when the addressee is elsewhere — but never after the article has once been tendered",
+      "No interception in transit; redirection only at the post office to which it is addressed",
+      "Free re-transmission only if unopened — returned to the postman, or re-posted unopened at the place of delivery",
+      "Opened or re-posted elsewhere = a fresh posting, charged with postage accordingly",
+      "Parcel redirection fee = half the prepaid rate, each redirection — excepted: same office or post town, troop parcels, unclaimed/refused returns to sender",
+      "Three months' validity of a redirection instruction, renewable — the number the examiner loves",
+      "The detention ladder: seven days for an unknown addressee, three days for telegrams, seven days for newspaper packets; refusals, gone-from-India and the deceased go at once to the RLO",
+      "The RLO opens sender-less covers to find the sender; the sender pays all dues on returned articles",
     ],
     pyqs: [
       {
@@ -937,7 +1411,7 @@ export const academyChapters: AcademyChapter[] = [
           "Per the PO Guide Part I, a redirection instruction is ordinarily attended to for not longer than:",
         answer: "Three months, unless renewed within that time",
         explanation:
-          "Clause 73: separate written instructions for every change of address; only persons leaving India may specify a longer period.",
+          "The duration rule: separate written instructions for every change of address; only persons leaving India may specify a longer period.",
       },
       {
         year: 2022,
@@ -946,7 +1420,7 @@ export const academyChapters: AcademyChapter[] = [
           "A postal article can be intercepted and re-directed while in transit. True or false?",
         answer: "False — it can only be re-directed at the post office to which it is addressed",
         explanation:
-          "Clause 68 fixes the place of redirection: the addressed office, never mid-journey.",
+          "The transit rule fixes the place of redirection: the addressed office, never mid-journey.",
       },
       {
         year: 2023,
@@ -955,15 +1429,15 @@ export const academyChapters: AcademyChapter[] = [
           "In the Returned Letter Office, an article whose cover bears no sender name is:",
         answer: "Opened to ascertain the name and address of the sender",
         explanation:
-          "Clause 75(1): if the information is found, it is returned to the sender; if not, it is detained for the certain fixed period and disposed of in the RLO.",
+          "In the RLO, if the sender information is found on opening, the article is returned to the sender; if not, it is detained for the certain fixed period and disposed of.",
       },
     ],
     memoryTricks: [
       "Redirection = Forward. Return = Backward. Always.",
-      "Clause 67(2)'s bar: 'tendered once — never redirected'.",
-      "Fee memory: parcels pay HALF the prepaid rate per redirection; letters ride free (clause 71 vs 67).",
-      "Detention ladder 7-3-7: seven days addressee, three days telegram, seven days newspapers (clause 74).",
-      "The RLO opens what the cover hides — no sender outside, open inside (clause 75).",
+      "The tendered bar: 'tendered once — never redirected'.",
+      "Fee memory: parcels pay HALF the prepaid rate per redirection; letters ride free.",
+      "Detention ladder 7-3-7: seven days addressee, three days telegram, seven days newspapers.",
+      "The RLO opens what the cover hides — no sender outside, open inside.",
     ],
     oneMinuteRevision:
       "Redirection (clauses 67-73): free to another post office when the addressee is elsewhere — never after tender, never in transit (only at the addressed office, clause 68); free re-transmission only unopened (69); opened or re-posted elsewhere = fresh postage (70); parcels pay half the prepaid rate per redirection except same office/town and troop parcels (71); instructions at BOTH offices, simple and direct (72); valid three months, renewable (73). Return (clauses 74-76): illegible articles at once to the RLO unless fully prepaid with sender outside; unknown addressees kept seven days, then sender-named go direct and the rest to the RLO; telegrams three days; newspaper packets seven days; refused, gone-from-India, deceased — at once to the RLO (74). The RLO opens sender-less covers; untraceable ones are detained the fixed period and disposed of (75). The sender pays all dues on returned articles (76)."
@@ -996,7 +1470,7 @@ export const academyChapters: AcademyChapter[] = [
       "At delivery, addressee signs Insurance Delivery Book in presence of witness",
     ],
     detailedExplanation:
-      "Insurance of postal articles is governed by clauses 172-185 of the PO Guide Part I. It is the highest level of accountability the Department offers for inland mail: registration gives you tracking, insurance gives you full value cover.\n\nWhat can be insured. Any letter, packet, or parcel (but not postcards or letter cards) can be insured, subject to the contents being insurable. Gold, silver, jewellery, precious stones, currency notes, and high-value goods MUST be sent only by insured post. Documents like share certificates, property papers, and court decrees are commonly insured.\n\nProcedure. The sender presents the article at the counter, declares its value in writing on Form F-1 (Insurance Declaration), and pays postage + registration fee + insurance fee. The insurance fee is currently 1% of the declared value (subject to a minimum, e.g., Rs 25). The PA enters the article in the Insurance Register, fixes an 'INSURED' label bearing a unique insurance number (printed in red), and seals the cover with the Department's insurance seal at the counter in the sender's presence. A Form V-1 receipt is issued.\n\nPacking and sealing. Insured articles must be packed in strong covers or boxes. The flaps must be sealed with the Department's insurance seal (a wax or paper seal) at the time of booking — the sender must NOT seal it beforehand. This is to ensure the Department can verify the contents if needed.\n\nTransmission. Insured articles travel in a separate 'insured bundle' inside the mail bag. The bundle is accompanied by an Insurance List (Form AR-3) showing every insured article by number. At every interchange, the receiving officer counts the insured articles against the list and signs. Any discrepancy triggers an immediate inquiry — there is no 'will check tomorrow' for insured mail.\n\nDelivery. Insured articles are delivered personally to the addressee against signature in the Insurance Delivery Book (Form MS-7). A witness must also sign. The article is opened at the delivering office only if the addressee requests it (to verify contents) — otherwise it is handed over sealed.\n\nCompensation. If an insured article is lost or damaged in transit, the sender can claim the full declared value. The claim must be filed within 6 months, with the original Form V-1 receipt. The Department may conduct an inquiry; once the loss is confirmed, the amount is paid to the sender (or to the addressee if the loss is detected at the delivering office).\n\nExceptions. Compensation is NOT payable if: (a) the article was lost due to force majeure (flood, fire, riot); (b) the declaration of value was fraudulent (under-declared to save fee, but actual loss exceeds declared value); (c) the article contained prohibited contents; (d) the loss was due to the sender's own fault in packing.\n\nInsurance of VPP articles. Value-payable parcels are automatically insured up to the value-payable amount, without separate insurance fee. This protects the sender against the addressee refusing to pay.\n\nMaximum value. There is no statutory maximum for inland insurance, but very high-value articles (e.g., Rs 5 lakh+) are subject to additional scrutiny and may require special permission from the Head of the Circle. For foreign insured post, the UPU (Universal Postal Union) caps apply.",
+      "Insurance of postal articles is governed by the insurance rules of the PO Guide Part I. It is the highest level of accountability the Department offers for inland mail: registration gives you tracking, insurance gives you full value cover.\n\nWhat can be insured. Any letter, packet, or parcel (but not postcards or letter cards) can be insured, subject to the contents being insurable. Gold, silver, jewellery, precious stones, currency notes, and high-value goods MUST be sent only by insured post. Documents like share certificates, property papers, and court decrees are commonly insured.\n\nProcedure. The sender presents the article at the counter, declares its value in writing on Form F-1 (Insurance Declaration), and pays postage + registration fee + insurance fee. The insurance fee is currently 1% of the declared value (subject to a minimum, e.g., Rs 25). The PA enters the article in the Insurance Register, fixes an 'INSURED' label bearing a unique insurance number (printed in red), and seals the cover with the Department's insurance seal at the counter in the sender's presence. A Form V-1 receipt is issued.\n\nPacking and sealing. Insured articles must be packed in strong covers or boxes. The flaps must be sealed with the Department's insurance seal (a wax or paper seal) at the time of booking — the sender must NOT seal it beforehand. This is to ensure the Department can verify the contents if needed.\n\nTransmission. Insured articles travel in a separate 'insured bundle' inside the mail bag. The bundle is accompanied by an Insurance List (Form AR-3) showing every insured article by number. At every interchange, the receiving officer counts the insured articles against the list and signs. Any discrepancy triggers an immediate inquiry — there is no 'will check tomorrow' for insured mail.\n\nDelivery. Insured articles are delivered personally to the addressee against signature in the Insurance Delivery Book (Form MS-7). A witness must also sign. The article is opened at the delivering office only if the addressee requests it (to verify contents) — otherwise it is handed over sealed.\n\nCompensation. If an insured article is lost or damaged in transit, the sender can claim the full declared value. The claim must be filed within 6 months, with the original Form V-1 receipt. The Department may conduct an inquiry; once the loss is confirmed, the amount is paid to the sender (or to the addressee if the loss is detected at the delivering office).\n\nExceptions. Compensation is NOT payable if: (a) the article was lost due to force majeure (flood, fire, riot); (b) the declaration of value was fraudulent (under-declared to save fee, but actual loss exceeds declared value); (c) the article contained prohibited contents; (d) the loss was due to the sender's own fault in packing.\n\nInsurance of VPP articles. Value-payable parcels are automatically insured up to the value-payable amount, without separate insurance fee. This protects the sender against the addressee refusing to pay.\n\nMaximum value. There is no statutory maximum for inland insurance, but very high-value articles (e.g., Rs 5 lakh+) are subject to additional scrutiny and may require special permission from the Head of the Circle. For foreign insured post, the UPU (Universal Postal Union) caps apply.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I, Clause 173",
@@ -1060,7 +1534,7 @@ export const academyChapters: AcademyChapter[] = [
           "A customer brings a sealed envelope containing gold jewellery to the counter. The PA should:",
         answer: "Refuse to accept the sealed cover; ask the sender to bring it open so it can be sealed with the Department's insurance seal at the counter",
         explanation:
-          "Per clause 176, insured articles must be sealed at the counter in the sender's presence. A pre-sealed cover is liable to be refused.",
+          "Per the insurance rules, insured articles must be sealed at the counter in the sender's presence. A pre-sealed cover is liable to be refused.",
       },
       {
         year: 2022,
@@ -1110,7 +1584,7 @@ export const academyChapters: AcademyChapter[] = [
       "At destination, parcel delivered at parcel counter or by parcel postman",
     ],
     detailedExplanation:
-      "Inland parcel post is governed by clauses 142-160 of the PO Guide Part I. It is the merchandise-carrying service of the Department of Posts, used for goods from a few hundred grams to 35 kg.\n\nClasses of parcels. Parcels are divided into two classes for the purpose of transmission: (a) First Class Parcels — ordinary parcels containing goods, travelling by passenger train guard or mail van; and (b) Second Class Parcels — book packets and printed papers above packet weight, travelling by goods train or surface mail at a lower rate. First class gets priority, second class is cheaper.\n\nWeight limits. The maximum weight of an inland parcel is 35 kg (subject to local parcel class rules and train capacity). For book packets and printed papers sent as parcels, the limit is 5 kg. Some special services like Express Parcel Post have their own limits.\n\nSize limits. The maximum size is 1 m for any one dimension and 1.5 m for the sum of length + girth. Oversized parcels are refused or sent by special arrangement.\n\nPacking. Parcels must be packed in wood, hardboard, strong corrugated cardboard, or stout canvas — strong enough to withstand handling and stacking. Liquids must be in double containers with absorbent material. Fragile articles must be marked 'FRAGILE' on all sides. Perishables must be in ventilated packing. The Department reserves the right to refuse inadequately packed parcels.\n\nAddressing. The address must be legible and complete with PIN code. The sender's name and address must be on the back or on a separate slip inside.\n\nPostage. Parcel postage is calculated on the basis of (i) the weight slab (in 500 g slabs for first class, 1 kg slabs for second class) and (ii) the distance slab (local, intra-circle, inter-circle, etc.). The Directorate publishes a parcel rate table in the rate pamphlet appended to the PO Guide.\n\nBooking. Parcels are booked at the parcel counter during business hours. The PA weighs the parcel on the parcel scale, notes the weight, calculates the postage, accepts payment, and issues a parcel receipt (Form CP-3) bearing a unique parcel number. Each parcel is entered in the Parcel Register.\n\nTransmission. Parcels travel in separate 'parcel bags' (not with letter mail). The parcel bag is stouter, made of canvas with steel-strapped edges. Each parcel bag carries a label showing the destination parcel office. At transit offices, parcels are sorted by destination and re-bagged. Parcels generally travel by passenger train (in the guard's van) or by road (mail van).\n\nDelivery. Parcels are delivered in two ways: (a) at the parcel counter of the destination office — the addressee (or his agent) presents the parcel receipt and collects the parcel; or (b) by parcel postman at the addressee's address — for which an additional delivery fee is charged.\n\nRetention. If not collected within 7 days, a second intimation is sent. After 15 days, the parcel is returned to the sender as 'Unclaimed'.\n\nCompensation. Ordinary parcels are not insured; compensation for loss is limited (currently up to Rs 1,000 on production of receipt). Insured parcels get full declared value. Value-payable parcels are automatically insured up to the VPP amount.\n\nSpecial services. (i) Express Parcel Post — time-bound delivery (1-2 days within metros) at a higher rate. (ii) Logistics Post — bulk parcels (above 35 kg per piece, or bulk quantities) under contract. (iii) Cash-on-Delivery (COD) — the postman collects the price of goods before handing over the parcel.\n\nProhibited in parcels. The same prohibited articles list applies (explosives, acids, narcotics, live animals). Additionally, perishables like meat and fish are restricted to short-distance parcel post only.",
+      "Inland parcel post is governed by the parcel-post rules of the PO Guide Part I. It is the merchandise-carrying service of the Department of Posts, used for goods from a few hundred grams to 35 kg.\n\nClasses of parcels. Parcels are divided into two classes for the purpose of transmission: (a) First Class Parcels — ordinary parcels containing goods, travelling by passenger train guard or mail van; and (b) Second Class Parcels — book packets and printed papers above packet weight, travelling by goods train or surface mail at a lower rate. First class gets priority, second class is cheaper.\n\nWeight limits. The maximum weight of an inland parcel is 35 kg (subject to local parcel class rules and train capacity). For book packets and printed papers sent as parcels, the limit is 5 kg. Some special services like Express Parcel Post have their own limits.\n\nSize limits. The maximum size is 1 m for any one dimension and 1.5 m for the sum of length + girth. Oversized parcels are refused or sent by special arrangement.\n\nPacking. Parcels must be packed in wood, hardboard, strong corrugated cardboard, or stout canvas — strong enough to withstand handling and stacking. Liquids must be in double containers with absorbent material. Fragile articles must be marked 'FRAGILE' on all sides. Perishables must be in ventilated packing. The Department reserves the right to refuse inadequately packed parcels.\n\nAddressing. The address must be legible and complete with PIN code. The sender's name and address must be on the back or on a separate slip inside.\n\nPostage. Parcel postage is calculated on the basis of (i) the weight slab (in 500 g slabs for first class, 1 kg slabs for second class) and (ii) the distance slab (local, intra-circle, inter-circle, etc.). The Directorate publishes a parcel rate table in the rate pamphlet appended to the PO Guide.\n\nBooking. Parcels are booked at the parcel counter during business hours. The PA weighs the parcel on the parcel scale, notes the weight, calculates the postage, accepts payment, and issues a parcel receipt (Form CP-3) bearing a unique parcel number. Each parcel is entered in the Parcel Register.\n\nTransmission. Parcels travel in separate 'parcel bags' (not with letter mail). The parcel bag is stouter, made of canvas with steel-strapped edges. Each parcel bag carries a label showing the destination parcel office. At transit offices, parcels are sorted by destination and re-bagged. Parcels generally travel by passenger train (in the guard's van) or by road (mail van).\n\nDelivery. Parcels are delivered in two ways: (a) at the parcel counter of the destination office — the addressee (or his agent) presents the parcel receipt and collects the parcel; or (b) by parcel postman at the addressee's address — for which an additional delivery fee is charged.\n\nRetention. If not collected within 7 days, a second intimation is sent. After 15 days, the parcel is returned to the sender as 'Unclaimed'.\n\nCompensation. Ordinary parcels are not insured; compensation for loss is limited (currently up to Rs 1,000 on production of receipt). Insured parcels get full declared value. Value-payable parcels are automatically insured up to the VPP amount.\n\nSpecial services. (i) Express Parcel Post — time-bound delivery (1-2 days within metros) at a higher rate. (ii) Logistics Post — bulk parcels (above 35 kg per piece, or bulk quantities) under contract. (iii) Cash-on-Delivery (COD) — the postman collects the price of goods before handing over the parcel.\n\nProhibited in parcels. The same prohibited articles list applies (explosives, acids, narcotics, live animals). Additionally, perishables like meat and fish are restricted to short-distance parcel post only.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I, Clause 142-146",
@@ -1165,7 +1639,7 @@ export const academyChapters: AcademyChapter[] = [
         question: "What is the maximum weight of an inland ordinary parcel?",
         answer: "35 kg",
         explanation:
-          "Per clause 142, the maximum weight is 35 kg, subject to train capacity and parcel class. Book packets as parcels are limited to 5 kg.",
+          "Per the parcel-post rules, the maximum weight is 35 kg, subject to train capacity and parcel class. Book packets as parcels are limited to 5 kg.",
       },
       {
         year: 2024,
@@ -1174,7 +1648,7 @@ export const academyChapters: AcademyChapter[] = [
           "A parcel arrives at the destination office on 1st June. The addressee does not collect it. On which date is it returned to the sender as 'Unclaimed'?",
         answer: "After 15 days, i.e., around 16th June",
         explanation:
-          "Per clause 160, after 7 days a second intimation is sent. If still unclaimed after 15 days from arrival, the parcel is returned to sender.",
+          "Per the intimation rules, after 7 days a second intimation is sent. If still unclaimed after 15 days from arrival, the parcel is returned to sender.",
       },
       {
         year: 2022,
@@ -1224,7 +1698,7 @@ export const academyChapters: AcademyChapter[] = [
       "Acknowledgement routed back to sender via his office as proof of payment",
     ],
     detailedExplanation:
-      "Money Order service is governed by clauses 216-242 of the PO Guide Part I and the POSB Manual. It is the cash-remittance arm of India Post, designed for person-to-person money transfer with doorstep delivery.\n\nTypes of Money Orders.\n(i) Ordinary Money Order — paid through the postal system; the MO coupon travels by mail to the destination office.\n(ii) Electronic Money Order (eMO) — transmitted electronically via CBS; faster, typically delivered in 1-2 days.\n(iii) Telegraphic Money Order (TMO) — historically transmitted by telegraph for same-day payment; discontinued after the closure of the telegraph service in 2013. Now replaced by eMO.\n(iv) Indian Postal Order (IPO) — a pre-printed order of fixed denominations (Rs 1, 2, 5, 10, 20, 50, 100), used mainly for paying government fees, application fees, and small remittances. Sold at all post offices; encashed at any post office.\n(v) MO via IPPB — India Post Payments Bank allows customers to send money from a savings account to a doorstep-payee via the postman's biometric device.\n\nProcedure for booking. The sender fills Form MO-1 with: amount (in words and figures), payee's name and address, sender's name and address, and a free message of up to 20 words. The PA verifies the form, calculates the commission (currently 5% of the amount, subject to minimum and maximum), accepts the cash, and issues Form MO-2 receipt bearing a unique MO number. The MO is then transmitted electronically (eMO) to the destination division.\n\nAt the destination. The destination office receives the eMO, prints the MO coupon (which carries the payee's name, amount, and message), and routes it to the delivery postman. The postman delivers the amount in cash at the payee's door.\n\nPayment. The payee must be properly identified — by signature, by an ID proof, or by a witness if the payee is illiterate (thumb impression). The payee signs the acknowledgement on the back of the MO coupon. If the payee is not available, the postman leaves an intimation; the amount is held at the office for 7 days. If still unclaimed, the MO is returned as 'Unpaid'.\n\nStoppage of payment. The sender can stop payment of an MO by written request to the booking office, provided the amount has not yet been paid. A small fee is charged.\n\nVoid money orders. If a MO is not paid within 6 months of booking (e.g., payee not found), it becomes 'void'. The amount is refunded to the sender on application, after deducting the commission.\n\nRedirection. An unpaid MO can be redirected to a new address on written request by the payee, on payment of a small fee.\n\nIndian Postal Order (IPO). IPOs are sold in fixed denominations. The purchaser fills the payee name on the IPO and signs the counterfoil. The payee encashes the IPO at any post office by signing on the back. IPOs are valid for 6 months from the last day of the month of issue. They are mainly used for paying government application fees (UPSC, SSC, passport) and small remittances.\n\nRecords and audit. Every MO is recorded in the Money Order Register at the booking office and at the paying office. The acknowledgement (the payee's signed portion) travels back to the booking office and is preserved as proof of payment. Daily and monthly abstracts are submitted to the Head Office for audit.\n\nIPPB Money Order. India Post Payments Bank (IPPB), launched in 2018, leverages the postman network for doorstep banking. A customer can walk into an IPPB counter (or use the IPPB mobile app) and request a doorstep cash delivery to a beneficiary. The postman carries a biometric device; the beneficiary authenticates with Aadhaar or fingerprint and receives cash. This is the modern evolution of the Money Order — same delivery model, electronic backend.",
+      "Money Order service is governed by the money-order rules of the PO Guide Part I and the POSB Manual. It is the cash-remittance arm of India Post, designed for person-to-person money transfer with doorstep delivery.\n\nTypes of Money Orders.\n(i) Ordinary Money Order — paid through the postal system; the MO coupon travels by mail to the destination office.\n(ii) Electronic Money Order (eMO) — transmitted electronically via CBS; faster, typically delivered in 1-2 days.\n(iii) Telegraphic Money Order (TMO) — historically transmitted by telegraph for same-day payment; discontinued after the closure of the telegraph service in 2013. Now replaced by eMO.\n(iv) Indian Postal Order (IPO) — a pre-printed order of fixed denominations (Rs 1, 2, 5, 10, 20, 50, 100), used mainly for paying government fees, application fees, and small remittances. Sold at all post offices; encashed at any post office.\n(v) MO via IPPB — India Post Payments Bank allows customers to send money from a savings account to a doorstep-payee via the postman's biometric device.\n\nProcedure for booking. The sender fills Form MO-1 with: amount (in words and figures), payee's name and address, sender's name and address, and a free message of up to 20 words. The PA verifies the form, calculates the commission (currently 5% of the amount, subject to minimum and maximum), accepts the cash, and issues Form MO-2 receipt bearing a unique MO number. The MO is then transmitted electronically (eMO) to the destination division.\n\nAt the destination. The destination office receives the eMO, prints the MO coupon (which carries the payee's name, amount, and message), and routes it to the delivery postman. The postman delivers the amount in cash at the payee's door.\n\nPayment. The payee must be properly identified — by signature, by an ID proof, or by a witness if the payee is illiterate (thumb impression). The payee signs the acknowledgement on the back of the MO coupon. If the payee is not available, the postman leaves an intimation; the amount is held at the office for 7 days. If still unclaimed, the MO is returned as 'Unpaid'.\n\nStoppage of payment. The sender can stop payment of an MO by written request to the booking office, provided the amount has not yet been paid. A small fee is charged.\n\nVoid money orders. If a MO is not paid within 6 months of booking (e.g., payee not found), it becomes 'void'. The amount is refunded to the sender on application, after deducting the commission.\n\nRedirection. An unpaid MO can be redirected to a new address on written request by the payee, on payment of a small fee.\n\nIndian Postal Order (IPO). IPOs are sold in fixed denominations. The purchaser fills the payee name on the IPO and signs the counterfoil. The payee encashes the IPO at any post office by signing on the back. IPOs are valid for 6 months from the last day of the month of issue. They are mainly used for paying government application fees (UPSC, SSC, passport) and small remittances.\n\nRecords and audit. Every MO is recorded in the Money Order Register at the booking office and at the paying office. The acknowledgement (the payee's signed portion) travels back to the booking office and is preserved as proof of payment. Daily and monthly abstracts are submitted to the Head Office for audit.\n\nIPPB Money Order. India Post Payments Bank (IPPB), launched in 2018, leverages the postman network for doorstep banking. A customer can walk into an IPPB counter (or use the IPPB mobile app) and request a doorstep cash delivery to a beneficiary. The postman carries a biometric device; the beneficiary authenticates with Aadhaar or fingerprint and receives cash. This is the modern evolution of the Money Order — same delivery model, electronic backend.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I, Clause 216",
@@ -1279,7 +1753,7 @@ export const academyChapters: AcademyChapter[] = [
       "Retention: 7 days at destination, then 'Unpaid'; 6 months then 'Void'",
       "Stop-payment: only before delivery, on written request, with fee",
       "IPO: fixed denominations, valid 6 months, used for govt fees",
-      "Clause 47: money order payment — payee signs and returns the money order and acknowledgement; identity proof for unknown payees; over Rs. 500 the village postman does not pay",
+      "Money order payment — payee signs and returns the money order and acknowledgement; identity proof for unknown payees; over Rs. 500 the village postman does not pay",
     ],
     pyqs: [
       {
@@ -1289,7 +1763,7 @@ export const academyChapters: AcademyChapter[] = [
           "A money order remains unpaid at the destination. After how long does it become 'void'?",
         answer: "After 6 months from the date of booking",
         explanation:
-          "Per clause 230, an unpaid MO becomes void after 6 months. The sender must apply for refund; commission is not refundable.",
+          "Per the money-order rules, an unpaid MO becomes void after 6 months. The sender must apply for refund; commission is not refundable.",
       },
       {
         year: 2023,
@@ -1297,7 +1771,7 @@ export const academyChapters: AcademyChapter[] = [
         question: "An illiterate payee receives a money order. How does the postman obtain the receipt?",
         answer: "Thumb impression with a witness's signature",
         explanation:
-          "Per clause 222, illiterate payees give a thumb impression. A witness (often a neighbour) must also sign. This protects against fraudulent claims.",
+          "Per the payment rules, illiterate payees give a thumb impression. A witness (often a neighbour) must also sign. This protects against fraudulent claims.",
       },
       {
         year: 2022,
@@ -2732,7 +3206,7 @@ export const academyChapters: AcademyChapter[] = [
       "Delivery particulars updated in the Postman Mobile App; returns submitted to Delivery PA (Rule 111)",
     ],
     detailedExplanation:
-      "The beat and its discipline. Rule 94 fixes the framework of every delivery round: the beat is fixed by the postmaster, the postman must on no account deviate from it, and he must try to deliver everything before returning to the office. The NOTE under the rule prohibits postmen, while on duty, from distributing advertisements, handbills, trade circulars or notices of any description on behalf of members of the public — the postman's bag is not an advertising channel.\n\nFinding addressees. If the addressee cannot be found at the given address, Rule 94(2) directs the postman to make enquiry from the neighbours. If trustworthy information is obtained, he delivers at the new address (if it is in his beat) or notes the new address on the article so it can be made over to another postman at the next delivery, or redirected to another post-town. If no sufficient information is available, the article goes back to the postmaster as unclaimed.\n\nValue-payable procedure. Rules 94(3) and 94(4) give the V.P. article its own choreography. Addressee at home but not taking delivery at once — he signs the receipt attached to the intimation; the intimation is detached and delivered, and the receipt is pasted into the postman's book of receipts against the article's number. Addressee known to reside there but not at home — a remark is written on the article; at the second attempt the intimation is delivered to an adult member of the household (or an authorised person) under receipt, and if that person is illiterate, the intimation is delivered in the presence of a witness who signs in the book.\n\nResponsibility and identity. Rule 105 places responsibility for correct delivery and correct payment squarely on the postman. In every case of doubt he must satisfy himself about the addressee's or payee's identity by proper enquiry. Uninsured registered articles for addressees not personally known are delivered before a respectable witness of the locality whose name is noted on the receipt; for insured articles the witness must also be able to identify the addressee. For e-Money Orders in favour of persons not permanently resident within the jurisdiction or not personally known, payment is made only on satisfactory proof, and the identifier must note the payee's permanent address under the 'Identifier's Certificate' printed on the e-MO form — and explain how he became acquainted with the claimant and how long he has known him. If still not satisfied, the safer plan is to take the article or e-MO back to the post office and have the claimant call there (Rule 105(4)). Every such delivery before a witness is reported immediately to the Assistant concerned and the postmaster (Rule 105(5)).\n\nLosses and returns. Rule 106: a postman who loses an e-MO, insured article, registered letter-mail article or parcel-mail article must return immediately and report the loss to the postmaster; any other lost article is reported on his return. Rule 107: undelivered articles go back to the Assistant concerned at the hour fixed by the postmaster — a postman may in no circumstances keep an article in his possession more than twenty-four hours. A paid unregistered article, registered article or e-MO entered in the postman's book (Ms. 27) that is brought back undelivered or unpaid carries a brief, legible remark on the address side stating why, with the postman's dated initials and Beat No., copied into his book or the delivery slip.\n\nCash discipline. Rule 108 closes the money loop: the postage due on letter-mail articles returned by each postman is entered in the postage account, the delivery Assistant deducts it and strikes a balance, and the postman must pay the balance at once in cash to the treasurer. Postmen are prohibited on pain of removal from paying any postage, postal fee or customs duty to the delivery or parcel Assistant — and sums realised on V.P. articles go only to the Assistant who made them over, with his receipt taken in the postman's book.\n\nPenalties. Rule 109: a postman who wilfully detains or delays any postal article, or returns an article falsely representing it as undeliverable, is liable to severe penalties under the Post Office Act. Rule 110: habitual loitering on the beat, employing unauthorised persons to deliver, or other neglect of duty is liable to removal or prosecution in a Court of Law.\n\nThe digital postman. Rule 111 records the Postman Mobile Application: the postman gets the data of his beat articles in the app for Electronic Money Order, Speed Post, Registered Post, Parcel Post, Parcel COD and Bulk Delivery; updates delivery particulars in the app in addition to the delivery slip; and submits his returns to the Delivery PA with undelivered articles tallied with proper remarks. For EMOs invoiced through PMA, supervisor approval and the EMO/cash payment process must be completed before data transfer from SAP to mobile. Rule 112 lists the additional duties — data entry in the 80-minute window (60 minutes before delivery hours and 20 minutes after return), beat sorting, Direct Post pamphlets, surplus-cash collection from sub offices, table sorting and segregation of missent and misdirected articles, sorting of accountable articles and e-Money orders beat-wise, PLI/RPLI and Business Development promotion, treasurer escort, revenue-stamp drawal, IPPB and doorstep banking, and any other duty assigned by the Department.",
+      "This chapter is Postal Manual Volume VI Part III (2021) turned into one connected system of responsibility. Read it as an arc, not as a list of separate rules: Rule 94 frames the WHERE — the beat is fixed by the postmaster and never left; Rule 105 frames the TO WHOM — identity is verified whenever doubt exists; Rules 106 and 107 frame the FAILURE CASES — a lost article means an immediate return and a report, an undelivered article must come back the same day; Rule 108 frames the MONEY — every rupee collected on the beat is accounted against the postage account; and Rules 109 and 110 close the loop with penalties. Rules 111 and 112 then carry the same accountability onto the Postman Mobile Application and the doorstep duties — the proof moves from paper to screen, but the structure of responsibility is unchanged.\n\nWhy each duty exists is the fastest way to remember it. The fixed beat makes responsibility unambiguous — if every postman wandered, no loss could ever be pinned to anyone. The identity enquiries exist because the postman is the last check against misdelivery of money. The twenty-four-hour limit on retained articles exists so nothing lingers in personal custody. The account rule makes every collection traceable to a book entry. When you can say WHY a rule exists, its wording is half-learned already.\n\nThe examiner works this chapter three ways: which rule number carries which duty; the exact prohibitions — the NOTE on advertising matter under Rule 94 and the penalty boundaries of Rules 109 and 110; and the correct sequence after a loss. All the book's exact sentences are on the rule cards below — learn them verbatim from the cards, and use this page only to see how they lock together.",
     importantRules: [
       {
         ruleNumber: "PM Vol VI Part III (2021), Rule 94",
@@ -2901,7 +3375,7 @@ export const academyChapters: AcademyChapter[] = [
       "Final duties before quitting van or office — fittings examined, stamps/seals/books replaced in the portfolio, empty bags bagged for return to the Record Office, mails made over to the relieving set with the sectional mail list (Rule 115)",
     ],
     detailedExplanation:
-      "The syllabus sets this block entirely inside one book: Postal Manual Volume VII (Railway Mail Service), Ninth Edition. Its twelve topics live in three chapters of the manual — Chapter II, 'General Rules for Transit Sections and Mail Offices' (Rules 20-46), carries topics (a) to (i); Chapter IV, 'Transit Sections and Transit Mail Offices' (Rules 105-115), carries the Mail Guard's duties and his final duties; Chapter V, 'Record Offices' (Rules 137-142), carries the A and B orders. Read them in that order and the chapter reads as one working day of a set.\n\nHow to read the rules. Chapter II opens with the note that governs every rule in it: the rules apply alike to transit sections and mail offices (sorting and transit), and wherever the Head Sorting Assistant is mentioned, the official in charge of a set is meant — whether a Head Sorting Assistant, Mail Agent or Mail Guard. So a Mail Guard reads Rules 22, 42 or 45 as addressed to himself. And in sets in charge of a selection grade Head Sorting Assistant, the duties connected with the receipt and dispatch of mails and the closing of transit bags pass to the Mail Sorting Assistant.\n\nTopic (a) — Stamps and seals (Rule 20). Every set is supplied with four: a date stamp, a name stamp, a date-seal and the 'Detained Late Fee Not Paid' stamp. Each set of a Sorting Mail Office further holds an insurance seal, enclosed in a box provided with a lock and key, which must always remain in the possession of the Head Sorting Assistant, answerable for its safe custody. With each date-stamp and seal comes a type-box, painted with the designation of the section or office and the number of the set; type-boxes containing the type not in use and the name stamps are kept in the Record Office (except for offices and sections exempt from Record Office attendance). The Note adds the special date seals for the registration, parcel and mail departments, and the 'Detained Late Fee Not Paid' stamp for offices and sections which deal with letter box clearance.\n\nTopic (b) — Portfolio and its contents (Rule 22). Each set of a section is supplied with a portfolio, provided with a lock and key, bearing the designation of the section and the number of the set painted on it. The rule prints two lists — what travels in the portfolio (from Acme covers, bundles of work papers, stamps and seals, writing materials and the First Aid Box down to the parrot-billed scissors, pen knife, poker and rubber stamping pad) and what travels in a sealed bag (the sweeping brush, labels for bags, the late fee notice board, jute and ball twine, the seal holders and wooden blocks, sealing wax and the stamp brush). The portfolio always remains in the personal custody of the Head Sorting Assistant/Mail Guard, who is responsible for its safety; means for locking it up are provided both at headquarters and outstation. Both at headquarters and outstations, the portfolio, the sack bag containing empty bags and the sealed bag move to and from the mail, record or Post Offices by the set with a remark on the mail list — but never inside the total struck at the foot of the mail list.\n\nTopic (c) — Stationery (Rule 23). The stationery rate list issued by the Superintendent fixes what each set receives. The Head Sorting Assistant of a mail office gives out, at the commencement of each day's work, a stock sufficient only for the day's requirements, the remainder kept under lock and key. A set attached to a Record Office draws its month's supply from the Record Officer on the 1st of every month against a receipt in the stationery register, keeps it in a spare bag closed and sealed with the date seal of the set, and deposits it with the Record Officer; at the end of the month the unconsumed articles are detailed and deposited.\n\nTopic (d) — Preparation of the daily report (Rules 28-29). The daily report is M.S.83. The Head Sorting Assistant submits it to the Superintendent (or the Superintendent (Sorting)) through the Record Officer, written from the rough notebooks of the set, bringing to notice the irregularities observed by him or reported to him by the other Sorting Assistants. Each entry opens with the name of the office/section of the official at fault, followed by a brief statement of the occurrence with all necessary particulars; telegrams and faxes dispatched are copied in (time, class and station of dispatch taken from the book of service messages), those received are attached in original; entries are numbered in one consecutive series and each copied into a form of extract report bearing the same number. Rule 29 prints the list of the more important irregularities that must be mentioned — from all irregularities reported by telegraph/fax and the absence of a carrier, through non-receipt of a due mail bag, opening of a bag not intended for the section, receipt of a bag damaged or with a defective seal, loss, over-carriage, mis-sending or mis-delivery, mis-connection of trains or mail buses or air services, down to insufficient light in the van, non-supply of a mail van and accidents to the train.\n\nTopic (e) — Mail abstract (Rules 39, 46). The mail abstract is M-42 for transit sections and M-43 for mail offices, and is divided into two parts: 'Mails' and 'Bags'. The 'Mails' part shows, under Receipts, the due mails due to be received and actually received and the unusual mails received — bags opened by the section or office and forward bags shown separately — and, under Dispatches, the corresponding dispatch figures; the totals of forward bags on both sides should agree. The 'Bags' part shows the empty bags of each description due from the UBO/DBO and the bags due and actually dispatched, including those returned to the record or sub-record office; these totals should also agree. Rule 46 fixes the completion: for a section, before arriving at the terminal station; for a mail office, before closing work for the day — figures due reproduced in the 'Actually received' and 'Actually dispatched' columns with the necessary additions and deductions explained, unusual mails and bags entered, both parts totaled and balanced, and the mail lists stitched together in the order in which they were received or dispatched and attached to the abstract.\n\nTopics (f), (g), (h), (i) — the working rules of the trip. Exchange of mails (Rule 40): the Due Mail List of a section shows the stations, that of a mail office the hours, at which mails are received and dispatched, and in what cases they will be enclosed in transit bags; the Mail Agent/Mail Guard of a section takes delivery of the mails for the set before giving out those for dispatch, while the Mail Agent/Mail Guard of a mail office first makes over the bags for dispatch; the carrier who exchanges mails with a section is not permitted to enter the van, bags being passed through the door or window; where no mail list is used, the receipt is taken in the receipt book, otherwise in the Mail Peon's Book (Form MS-28). Cage T.B. (Rule 41): when the Cage T.B. of a mail van is addressed to the mail office of a terminal station, the Head Sorting Assistant enters the van, examines the seal and fastening for tampering, opens the Cage T.B., examines the seals, cords, labels and condition of the bags, checks them with the mail list contained in it, takes delivery — and the key of the Cage T.B. is forwarded in a sealed cover. Disposal of mails addressed to a section or mail office (Rule 42): the transit bags addressed to the section or office are opened by the Mail Guard or Mail Agent himself, the bags — especially the account bags and branch office bags — compared with the entries in the mail lists found inside; forward bags for stations within the beat go at once into the transit bags in which they are to be forwarded, or hang on separate hooks in the order of the stations; bags for the terminal station hang together at one end of the van; sacks for the Record Office go into the bag provided for the purpose; and in a sorting or transit mail office the forward bags remain locked in the mail box until dispatch, the key always on the Head Sorting Assistant's person. Closing of transit bags (Rule 45): the bags, due and unusual, to be dispatched are checked with the entries in the mail list; the condition of each bag, the cord, the label and the seal are carefully examined; and the transit bag is then labeled, closed and sealed in the manner prescribed — always in the presence, and under the direct supervision, of the Head Sorting Assistant/Head Mail Guard/Mail Agent.\n\nTopics (j) and (k) — the Mail Guard himself (Rules 105, 115). Rule 105 defines the job in two paragraphs: the duties comprise the work connected with the receipt, custody, sorting and dispatch of articles posted in the van or office and of closed mails; his responsibility begins when articles are cleared from letter-boxes or when closed mails are made over to him by a section, office or carrier, and continues until the bags are delivered or dispatched to destination; he has nothing to do with the articles contained in the closed mails made over to him for disposal, but transit bags addressed to the section or office are opened and the bags contained in them disposed of by him. He is responsible that articles and bags are carefully examined, properly treated and correctly disposed of; that bags and bundles are securely fastened, properly labelled and sealed; that torn or unserviceable bags are not used; that irregularities are promptly detected and brought to notice; and that his work-papers are completed and correctly prepared. Rule 115 closes the day: examine the fittings and lamps of the van; replace the stamps, seals and books in the portfolio; put the empty bags for return to the Record Office in the bag provided; label and seal the letter bag; give out the mails to be delivered; and at a changing station make over the mails for the relieving set to the official in charge together with the sectional mail list. In a mail office, the Mail Agent also checks the List of Articles, secures the mail box, sweeps and tidies the office room, locks it and keeps the key in his personal custody — or hands over charge to his reliever with the deposit mails entered in the mail list.\n\nTopic (l) — 'A' order and 'B' order (Rules 137, 142). The B orders and T.B. Orders of Chapter V work as a pair of ledgers of instructions. On receipt of a B order from the Superintendent, the Record Officer has it neatly copied by one of the Sorting Assistants into the guidance book of each set concerned; the T.B. Orders or Tour Orders are filed separately in a guard file; the Record Officer explains the meaning of the order to all Sorting Assistants including the Head Sorting Assistants, or to the Mail Guard, who initials the order in evidence of having understood it. Only the B. Orders that concern a set — and only these — are copied into its guidance book, and the Record Officer answers for any omission or error. Cancelled or amended orders are remarked across the copies ('Cancelled (or amended) by B. Order or T.B. Order No. ... See Page ...') under the Record Officer's signature, and each year's orders are filed in a guard book in the consecutive order of their numbers. The A orders appear in Rule 142: the corrected copies of sorting lists that the Record Officer submits on the day of revision of train timings must contain all the changes intimated in monthly sorting orders, Sorting Memos and A orders up to date, made legibly and neatly in red ink, quoting the number and date of the order.\n\nAdditional information — where the A order is defined. The Order Book carried in the portfolio is issued under Note 2 to Rule 157 of the Postal Manual, Volumes V and VII (Rule 21 of Volume VII lists the Order Book among the books supplied to each set, with that cross-reference). The full working of the order family across the two volumes belongs to Volume V, which is studied separately in the definitions chapter — this chapter keeps strictly to what Volume VII itself prints about the A and B orders.",
+      "The syllabus sets this block entirely inside one book: Postal Manual Volume VII (Railway Mail Service), Ninth Edition. Its twelve topics live in three chapters of the manual — Chapter II, 'General Rules for Transit Sections and Mail Offices' (Rules 20-46), carries topics (a) to (i); Chapter IV, 'Transit Sections and Transit Mail Offices' (Rules 105-115), carries the Mail Guard's duties and his final duties; Chapter V, 'Record Offices' (Rules 137-142), carries the A and B orders. Read them in that order and the chapter reads as one working day of a set.\n\nOne note governs every rule you will meet: Chapter II applies alike to transit sections and mail offices, and wherever the Head Sorting Assistant is mentioned, the official in charge of the set is meant — Head Sorting Assistant, Mail Agent or Mail Guard alike. That is why a Mail Guard is examined on rules that seem, on their face, to address someone else.\n\nThe working day, in one breath: attendance at the Record Office with the metal token and the rough notebook; receipt of the trip's work-papers from the Record Officer; the portfolio — locked, painted with the set's designation — never leaving personal custody; stamps and seals issued against the type-box; stationery drawn only for the day's needs; the trip itself with its exchanges of mails, the entries on the mail abstract, and the closing and checking of bags; and, back on record, the orders — B orders copied and explained, the guidance book receiving only what concerns the set. Every syllabus topic is one station of that day. The cards below carry each rule word for word — this page is the timetable, the cards are the rulebook.\n\nWhere the exam sets its traps: M-42 against M-43 (transit section against mail office); what travels in the portfolio against what travels in the sealed bag; the selection-grade exception under which the Mail Sorting Assistant takes over receipt, dispatch and closing; and the custody chain of the insurance seal. Mark those four and the topic list stops being twelve items and becomes one story.",
     importantRules: [
       {
         ruleNumber: "Vol VII Ch. II — Note below the chapter heading",
@@ -3124,7 +3598,7 @@ export const academyChapters: AcademyChapter[] = [
     ],
 
     detailedExplanation:
-      "The unit of movement in the RMS is not the letter — it is the closed bag. Postal Manual Volume V Rule 26 defines a mail bag as a bag containing unregistered and registered articles of the letter mail (letters, postcards, book and pattern packets) and unregistered parcels, with the registered articles protected inside a separate registered bag. Around this core the Manual builds a family of containers, each with its own name: speed post bags, insured bundles and insured bags, parcel bags, registered packet bags, transit bags (a closed bag containing other closed bags), account bags that carry office accounts and cash, and airmail bags marked for air conveyance.\n\nInside every bag, articles travel as labelled bundles (Rule 24). A labelled bundle is a set of articles for one destination, tied together with a check-slip on top (Rule 25). The check-slip is a small label printed on coloured paper, and the colour is a working signal, not decoration: pink for ordinary paid and unpaid bundles, white for ordinary sorting bundles, and blue with the words 'Air Mail' for foreign air mail bundles. A Sorting Assistant who sees blue knows instantly that the bundle must not be delayed, because an aircraft is waiting.\n\nThe offices of the network divide the labour. A transit office (Rule 9-A) is any post office situated on a line of through mail communication which receives bags for offices in advance and forwards them unopened — such bags are called forward bags. Mail Offices (Rule 15) are the stationary offices of the Railway Mail Service, of two kinds: Sorting Mail Offices, which open and deal with the contents of bags addressed to them, and transit Mail Offices, which only receive and forward closed bags. Transit sections (Rule 14) are the travelling equivalents — sets of Sorting Assistants and Mail Guards who work mail on trains between fixed stations.\n\nEvery set and every section is anchored to a Record Office (Rule 16): the stationary RMS office where the work-papers of the attached sections are prepared, checked and placed on record, and which supplies all forms, bags and stationery those sections need. After each trip the empty bags remaining from previous trips are returned to the UBO/DBO (unserviceable/durable bag officers) through the Record Office, so the Department's stock of bags keeps circulating instead of piling up at the far end of a line.\n\nThe vocabulary closes with the people and shifts. A set of a section (Rule 21-A) is the staff detail working a trip; a trip (Rule 22) is one journey of that set; a station (Rule 23) is a place where sorting of articles is done. When the Manual speaks of beats, note the difference: for an RMS section, the beat is the portion of a railway or steamer line over which the section works (Rule 55), whereas for a postman it is the area within which he must perform delivery. Same word, two worlds — a favourite exam distinction.",
+      "In the Railway Mail Service the unit of movement is not the letter — it is the closed bag. The logic of the whole network follows from that choice: a bag is sealed once, at the office that made it, and every office downstream trusts the seal instead of re-examining the contents; exchanges at stations take seconds; and accountability attaches to one seal per destination, not to thousands of articles. Rule 26 defines the mail bag itself, and around it the Manual builds the container family — speed post bags, insured bundles and bags, parcel bags, registered packet bags, transit bags, account bags, airmail bags. The cards below carry each definition verbatim; what to hold onto here is that every container exists because a class of mail needed its own protection or its own accounting.\n\nInside every bag, articles travel as labelled bundles — a set of articles for one destination, tied together, with the check-slip on top as its face. The check-slip's colours are a working signal for the sorting assistant — signage, not decoration; the exact colour code sits on the Rule 25 card. The office network divides the labour the way a railway does: stationary nodes (mail offices that open and work bags; record offices that anchor every set's paperwork and stores) and travelling units (transit sections working the trains between fixed stations), with the transit office as the pure forwarding point that never opens a through bag.\n\nTwo circulations keep the system honest: mail circulates forward in closed bags, and empties circulate back — after each trip the unused bags return through the Record Office to the bag officers, so stock keeps moving instead of piling up at the far end of a line. The exam's favourite ground here is vocabulary: due and unusual mail, forward bags, sets, trips and stations. Learn those definitions word-perfect from the cards — this page only shows you why the words matter.",
 
     importantRules: [
       {
@@ -3260,7 +3734,7 @@ export const academyChapters: AcademyChapter[] = [
     ],
 
     detailedExplanation:
-      "The walk out of the office. Rule 86 defines the Head Postmen of larger offices: they convey money to and from the treasury, sub-treasury, Bank or town S.Os; take out articles returned by other postmen as unclaimed or refused; stand in for absent postmen; accompany, for greater security, any postman carrying several insured articles or e-Money Orders of considerable aggregate value; enquire into minor complaints, verify payment of e-Money Orders and test the work of postmen and letter-box attendants; and serve in Nodal Delivery Centres where NDCs work in HO. Rule 87 sets the knowledge standard: rates of inland postage, e-M.O. commission, insurance charges, registration fee; competence to fill up the forms the public ordinarily deals with, especially e-M.O. and V.P. forms; the ability to describe the principal features and advantages of the S.B. post office certificate, e-M.O. registration and other postal systems. Every postman is supplied, for personal use, a copy of the P.O. Pocket Guide and a copy of the chapter printed in the regional language — which must be made over to the relieving official when giving over charge. His services can be used in the field for Mobile Banking, and PMA is used after its integration with CSI. Rule 88 sends him out with a small stock of V.P. forms in the postman bag.\n\nThe Postman's Book. Rule 89 is the accountability core. In Form Ms. 27, before proceeding on his beat, the postman enters: (a) a description of each e-M.O. — name of payee, amount, office and date of issue — and of each registered (including insured and V.P.) article of the letter and parcel mails — name of addressee, its number, and the letter 'A' below its number if an acknowledgment is due; (b) advices of payment for delivery to remitters of foreign money orders, written across the form. If any article appears damaged, a remark goes in the book. On return, he obtains the initials of the Assistants or treasurer against everything made over. A head postman also enters his drawings from and payments into the treasury, signs the treasurer's cash book (Form A.C.G. 2), and when cash is entrusted for purchasing stamps gives a receipt in the treasurer's cash book and takes a receipt in his own book for the stamps. A cash remittance is entered with the office's name and the amount (or the weight of the cash bag if enclosed), and acknowledged by the treasurer or sub/branch postmaster. If the beat extends beyond a single town or village, the postman must also keep a village postman's visit book (Form Ms. 86) and perform all the duties of a village postman. Used-up books are kept on record in the delivery department; articles sent out under the 'Delivery slip' system are not entered in the book — the slip serves the purpose and is filed at the close of the day.\n\nDiscipline at issue. Rule 90: the postman notes the addressee's name on articles whose language he cannot himself read; he does not receive articles addressed to another postman's beat (except an article from deposit for enquiry, separately noted); and transfer of articles between postmen without the delivery Assistant's permission — especially articles brought back undelivered — is strictly prohibited. Rule 91: examine every article, and bring at once to the postmaster's notice any article open, damaged, or bearing the appearance of tampering — with special care for insured articles.\n\nThe money limits. Rule 92(3) caps the risk: no postman may receive for delivery an insured article of value greater than Rs. 500; the aggregate value of insured/VP/COD/Banking/MO/IPPB made over at one time to a single postman should not ordinarily exceed Rs. 40,000, which the Divisional Head may raise to Rs. 80,000 in prior consultation with police. Through a single ABPM/Dak Sevak the aggregate should not exceed Rs. 15,000, raisable to Rs. 25,000 on the same conditions. Rule 92(1) makes the postman sign the registered and parcel abstracts (Forms R.P. 33 and R.P. 8) writing in words the number of articles, the total parcel postage/customs duty collectable and the total to be recovered on V.P. articles; Rule 92(2) adds the postage account signature for unpaid letter-mail articles, in words and figures.\n\nThe book of receipts. Rule 93 prescribes Form R.P. 53 for intimations and notices delivered: intimations for insured articles; V.P. articles exceeding Rs. 500 in value; notices for e-M.Os payable to planters; notices for articles damaged or appearing contraband; intimations for registered articles and e-M.Os for residents at hotels, clubs, etc.; and intimations for parcels weighing above 10 kgs. The postman writes the name and address himself, delivers the intimations with receipts/acknowledgments, and takes the addressee's signature in the book. For insured articles above Rs. 500 delivered at the window, the addressee signs the receipt (Form R.P. 31 or R.P. 1) in the postman's presence, who endorses on the back that the signature was made in his presence.\n\nRealisation before delivery. Rule 95: a postman is forbidden to deliver any article on which postage or customs duty is due, or any sum to be recovered (as in a V.P. article), until the full amount has been paid; he is not obliged to give change; and if payment is delayed, he is authorised to take the article back to the post office.\n\nReceipts of addressees. Rule 96 makes the postman responsible that receipts and acknowledgments for registered and insured articles are in every case signed by the addressee or someone authorised on his behalf — the article is not left until the signed receipt has been returned. No receipts are taken from addressees of unregistered parcels. 'Care of' articles are delivered to the addressee himself whenever possible. A 'Mobilisation' or 'Reservist' cover receipt is attested by the village headman, village accountant, school-master or any respectable witness. If the addressee signs the receipt but refuses the acknowledgment, the article is delivered with the refusal noted on the acknowledgment. Insured-article receipts must be signed in ink or ball pen. Under the list procedure (Form R.P. 57) a single receipt on the upper copy serves for all articles, the lower copy going with the articles after recovering the amounts due. On return, all receipts go to the responsible Assistant — money realised first to the treasurer, who acknowledges the amounts in the postmen's books.\n\nSpecial addressees. Rule 97 (registered article to an illiterate addressee): his seal or other mark on the receipt and acknowledgment, attested by the postman. Rule 98 (insured article to an illiterate addressee): thumb-impression, seal or other mark obtained on the receipt and acknowledgment in the presence of a resident witness who attests it with his signature. Rule 99: an insured article addressed to a minor is always delivered to him in the presence of the person in whose care he is living, after that person has attested the minor's signature or thumb-impression. Rules 100-104 govern e-Money Orders: payment procedure with the escort official for high-value rounds; the payee's signature in ink ('A, son of Z' when the father's name is given; 'for' the payee when an authorised person receives payment); every e-M.O. and undisbursed money returned to the e-M.O. Assistant and treasurer before the office closes; the left-thumb-impression procedure for illiterate payees (grease removed, thumb wiped dry, lightly rolled left to right on the special ink-pad, one experimental impression on waste paper advised) — for amounts under five rupees in a village with no literate man, an illiterate witness's thumb-impression with his name written by the postman; for five rupees or more, the headman's left thumb-impression; a blind payee follows the illiterate procedure; outside post-towns the headman, village accountant or other respectable resident attests every payment; a departmental pensioner's pension e-M.O. carries the postman's dated certificate that the pensioner is alive on the date of payment, attested by two respectable persons in January, April, July and October; and a postman who asks for or receives a commission or present on paying a money order is liable to removal. Rule 101: payment by pay order — the payee signs the acknowledgments and a receipt for the pay order and list (Form M.O. 20(a)), striking out e-M.Os not intended for him and returning the pay order and list. Rule 102: minors — payment to the parent or guardian when living with one; to the person in whose care the minor is, against an agreement of indemnity (stamp duty as per the latest Stamp Duty Act, a single agreement serving more than one e-M.O.); and to the minor himself when old enough to understand the transaction. Rule 103: persons without hands or fingers — payment to the head of the asylum for a leprosy patient who has lost his fingers; to the responsible person with whom such a person resides, before an independent responsible witness. Rule 104: lunatics — the four classes, only class (i) (court-appointed managers) receiving articles or payment; classes (ii) and (iii) returned to sender or remitter under proper advice; class (iv) returned whenever the officer suspects the addressee cannot appreciate the consequences of his acts.",
+      "This chapter is the accountability core of the delivery establishment, and the postman's book — Form Ms. 27, Rule 89 — is its spine. The discipline is simple and absolute: what leaves the office is written in the book before the beat begins, and what comes back is initialled on return. Every other rule in the chapter hangs off that spine in one of three layers.\n\nThe first layer is duties. The Head Postman of a larger office carries more than a round — treasury conveyance, taking over returned articles, standing in for absent postmen, escorting colleagues carrying high-value loads, and testing the work of others (Rule 86). The knowledge standard of Rule 87 defines what a postman must be able to explain at the counter — the card lists that standard in full. The second layer is receipts — Rules 94 to 99 form one pattern: whenever identity or literacy is in doubt, the delivery is witnessed, attested or marked, whether for an illiterate addressee's thumb-impression, a minor's insured article or a reservist's cover. The third layer is risk — Rule 92 caps the value a postman may carry at once, per article and in aggregate, sets lower limits through a single Dak Sevak, and allows the Divisional Head to raise them only in consultation with the police. Understand the caps as risk management and the numbers stop being trivia.\n\nThe traps are all exceptions: articles out on the delivery-slip system never enter the book at all; the village visit book appears only when a beat crosses beyond a single town or village; and unregistered parcels take no receipts from addressees. The book's own sentences are all on the cards below — read this page for the shape of the system, then learn the wording from the cards.",
 
     importantRules: [
       {
@@ -3469,7 +3943,7 @@ export const academyChapters: AcademyChapter[] = [
       "Rule 95 = 'No pay, no parcel — and no change either.'",
       "Rule 100 notes: 'Under 5 — any witness; 5 and above — the headman.'",
       "Pension months 'J-A-J-O' need two respectable persons on the alive-certificate.",
-      "Clause 48 = 'Pay, Sign, Stay': pay before delivery, sign before registered delivery, stay on your beat.",
+      "Rule 48 = 'Pay, Sign, Stay': pay before delivery, sign before registered delivery, stay on your beat.",
     ],
 
     oneMinuteRevision:
@@ -3679,9 +4153,9 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Business Hours · Night & Mobile Post Offices",
     chapterNumber: 28,
     beginnerExplanation:
-      "Every post office does not stay open all day for every kind of work. Clause 5 builds a graded timetable for the counters of principal offices, with shorter Saturday hours for the heavier counters and a five-hour ceiling for offices run by extra-departmental agents. On top of the timetable sit two special facilities. A 'Night Post Office' (clause 3) is an ordinary office whose hours the Director-General has stretched up to 8:30 PM, Sundays included. A 'Mobile Post Office' (clause 4) is a van that tours a city on a fixed schedule so that people can post late. Clause 7 switches nearly everything off on Sundays and P.O. holidays, and clause 8 lists the eleven fixed Post Office holidays plus five circle-wise days. Exams love the numbers: 8:30 PM, 7 PM, 6 PM, the single Sunday shift of 10:00 to 17:00, and the five-hour E.D. maximum.",
+      "Every post office does not stay open all day for every kind of work. The Guide builds a graded timetable for the counters of principal offices, with shorter Saturday hours for the heavier counters and a five-hour ceiling for offices run by extra-departmental agents. On top of the timetable sit two special facilities. A 'Night Post Office' is an ordinary office whose hours the Director-General has stretched up to 8:30 PM, Sundays included. A 'Mobile Post Office' is a van that tours a city on a fixed schedule so that people can post late. One rule switches nearly everything off on Sundays and P.O. holidays, and another lists the eleven fixed Post Office holidays plus five circle-wise days. Exams love the numbers: 8:30 PM, 7 PM, 6 PM, the single Sunday shift of 10:00 to 17:00, and the five-hour E.D. maximum.",
     whyThisTopicExists:
-      "Post offices serve two different publics with two different clocks. Office-goers can only reach the counter after 6 PM; businesses need to drop bulk mail late at night to catch overnight trains. But keeping every office open late would waste staff and invite robbery risk in empty streets. So the Department created a graded system: normal offices keep fixed business hours; a selected few become Night Post Offices with DG-approved extended hours; and cities with heavy late demand get Mobile Post Offices that roam a published route. The timetable also exists because the counter must close before the mail leaves: the last clearance, the dispatch of bags and the arrival of mails all dictate when counters shut. This is why clause 5 makes business hours follow public convenience locally and the mail timings of each town.",
+      "Post offices serve two different publics with two different clocks. Office-goers can only reach the counter after 6 PM; businesses need to drop bulk mail late at night to catch overnight trains. But keeping every office open late would waste staff and invite robbery risk in empty streets. So the Department created a graded system: normal offices keep fixed business hours; a selected few become Night Post Offices with DG-approved extended hours; and cities with heavy late demand get Mobile Post Offices that roam a published route. The timetable also exists because the counter must close before the mail leaves: the last clearance, the dispatch of bags and the arrival of mails all dictate when counters shut. This is why the business-hours rule makes hours follow public convenience locally and the mail timings of each town.",
     realPostalExample:
       "A Bangalore software engineer finishes work at 7 PM and remembers his mother's birthday is tomorrow. A normal SO shut its registered counter at 3 PM on Saturday. But the city's Night Post Office is still open: he books a registered letter at 8:10 PM, and it catches the overnight mail. In Madras, a small trader misses his office's last clearance, so he runs to the Mobile Post Office van parked near the market on its evening round, buys stamps, gets a certificate of posting, and hands over his registered letter. Meanwhile in a village, the E.D. Branch Office opened at 8 AM and closed by 1 PM after five hours, the maximum allowed for extra-departmental agents.",
     visualWorkflow: [
@@ -3691,7 +4165,52 @@ export const academyChapters: AcademyChapter[] = [
       "MO / IPO / Savings Bank counter: about 5 hours weekdays, 3 hours on Saturdays stopping at 1 PM",
       "E.D. offices: open a maximum of 5 hours only",
       "After hours: late-fee posting at important offices, or Night Post Office up to 8:30 PM (Clause 3), or Mobile Post Office van (Clause 4)",
-      "Sundays and P.O. holidays: no counter business except Night Post Offices (one shift, 10:00 to 17:00); R.M.S. late-fee facilities and free registered-newspaper acceptance continue (Clause 7)",
+      "Sundays and P.O. holidays: no counter business except Night Post Offices (one shift, 10:00 to 17:00); R.M.S. late-fee facilities and free registered-newspaper acceptance continue",
+    ],
+    sections: [
+      {
+        heading: "Business hours, night and mobile post offices",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "The counter day is a graded timetable, not one flat window: the hours follow local convenience and the arrival and departure of the mails, heavier counters keep shorter hours than the stamp counter, and two special facilities — the Night Post Office and the Mobile Post Office — catch the late public. This section takes the timetable first, then the two special facilities, then the Sunday and holiday rules.",
+          },
+          {
+            kind: "card",
+            title: "The counter timetable",
+            text: "At every Post Office and RMS Office the hours of business with the public and the times of mail delivery and dispatch are conspicuously notified, and all counter work stops precisely at the latest hour fixed. The enquiry and stamp counters stay open the full working day. The counter for registered, insured, value-payable and TMO business keeps about 6 to 7 hours on weekdays and about 5 hours on Saturdays, stopping at 3 PM. The money order, IPO and Savings Bank counter keeps about 5 hours on weekdays and about 3 hours on Saturdays, stopping at 1 PM. And an office run by an extra-departmental agent opens for a maximum of five hours only. Beyond normal hours, important offices allow late posting and late registration on payment of a late fee.",
+            source: "PO Guide Part I, Section I — business hours",
+          },
+          { kind: "diagram", diagramId: "ch28-counter-hours" },
+          {
+            kind: "card",
+            title: "Night Post Offices — the 8:30 PM extension",
+            text: "The working hours of post offices are generally fixed by the Head of the Circle, but the Director-General may extend the working hours of any post office up to 8:30 PM and keep it open on Sundays as well — such offices are termed 'night post offices' and transact the transactions authorized by the Director-General. During the extended hours they generally book registered articles including V.P. articles, issue T.M.O.s, and sell I.P.O.s and postage stamps — with two inner cut-offs: Savings Bank deposits and cash-certificate sales run on weekdays only and stop at 7.00 p.m., while T.M.O. payments stop at 6 p.m. On Sundays, National Holidays and other P.O. holidays the night office works one shift only, 10:00 to 17.00 hours, with delivery, money-order payment and Savings Bank and certificate work all suspended. Night Post Offices are indicated in the list of Post Offices in Part III of the Guide.",
+            source: "PO Guide Part I, Section I — night post offices",
+          },
+          {
+            kind: "card",
+            title: "Mobile Post Offices — the van that tours the city",
+            text: "Mobile Post Offices are functioning at Bombay, Calcutta, Delhi, Madras, Ahmedabad, Nagpur, Hyderabad, Bangalore, Kanpur, Poona, Jaipur and Bhilai Industrial Township — twelve cities in all. The vans provide the facility of late posting in different areas of the cities at different timings according to a fixed schedule, and they remain closed on Sundays and P.O. holidays. The mobile menu is deliberately light: stamps and stationery, certificates of posting, surface and air registered letter mail, air parcels and unregistered letter mail for dispatch — insured and value-payable articles are expressly barred, and only the Madras and Nagpur vans were permitted to book money orders.",
+            source: "PO Guide Part I, Section I — mobile post offices",
+          },
+          { kind: "diagram", diagramId: "ch28-night-office-evening" },
+          { kind: "diagram", diagramId: "ch28-three-late-channels" },
+          {
+            kind: "card",
+            title: "Sundays and P.O. holidays",
+            text: "Except the Night Post Offices, all post offices and Mobile Post Offices are generally closed on Sundays and P.O. holidays, with no business transacted with the public — and no clearance of street letter boxes and no delivery of mails on such days. The exceptions keep the post alive: letters posted with the prescribed late fee during specific hours in the letter boxes of certain R.M.S. offices, selected post offices and mail vans (never machine-franked articles); registered newspapers posted within the prescribed hours accepted free of late fee through Night Post Offices, Press Sorting Offices and R.M.S. offices; limited R.M.S. counter work against the usual late fee; and stationery items on sale at the telegraph branches of combined post and telegraph offices while those branches are open.",
+            source: "PO Guide Part I, Section I — Sundays and holidays",
+          },
+          {
+            kind: "card",
+            title: "The eleven Post Office holidays — plus five circle days",
+            text: "The fixed Post Office holidays are: Republic Day (26 January), Independence Day (15 August), Mahatma Gandhi's Birthday (2 October), Idul-Zuha (Bakr-Id), Muharram, Idul-Fitr, Good Friday (the Friday before Easter Sunday), Christmas Day (25 December), Budha Purnima, Guru Nanak Birthday and Mahavir Jayanti — eleven in all. In addition, the post offices in each Circle observe up to five holidays as notified by the Circle concerned, so the full holiday calendar varies circle-wise. Anchor the three dated national holidays first; questions on the rest usually turn on which festivals appear in the list and on the number of circle-wise days.",
+            source: "PO Guide Part I, Section I — holidays",
+          },
+        ],
+      },
     ],
     detailedExplanation:
       "This chapter is a timetable with three special regimes layered on top of it, and it pays to study it in that order.\n\nThe base timetable (Clause 5). Every Post Office and RMS Office must publicly notify when it transacts business with the public and when mails are delivered and dispatched, and counter work stops exactly at the latest fixed hour. Clause 5 then grades the counters of principal offices into three bands: the enquiries-and-stamps counter serves the whole working day; the registration counter — which also takes parcels, value-payable articles and telegraphic money orders — keeps the longest special hours, trimmed on Saturdays to about five hours with a 3 p.m. stop; and the money-order, postal-order, Savings Bank, certificate and telephone-bill counter keeps about five hours, trimmed on Saturdays to about three with a 1 p.m. stop. The clause's Note links window delivery of the registered, insured and V.P. classes, and money-order payment, to the booking hours fixed for them. Two further limits complete the picture: an office in charge of an extra-departmental agent can never be open more than five hours, and most stationary R.M.S. offices do a notified slice of counter work — registered letter mail, R.D. articles, stamps and stationery. Beyond normal hours, important offices allow late posting and late registration on payment of a late fee, the rates for which sit in the Guide's Appendix to this Part.\n\nNight Post Offices (Clause 3). Treat these as a time-extension sanctioned from the very top: the Head of the Circle fixes ordinary hours, but only the Director-General can stretch an office to 8:30 P.M. and keep it working on Sundays. The extended evening offers a lean menu — registered and V.P. booking, telegraphic money-order issue, I.P.O. and stamp sales — with two inner cut-offs: Savings Bank deposits and cash-certificate sales run on week days only and stop at 7.00 p.m., while telegraphic money-order payments stop at 6 p.m. On Sundays, National Holidays and other P.O. holidays the night office shrinks to a single shift, 10:00 to 17.00 hours, inside which delivery, money-order payment and Savings Bank and certificate work all stand suspended. The list of night offices is printed in Part III of the Guide.\n\nMobile Post Offices (Clause 4). A 1985-era city facility: vans serving twelve named cities on published schedules, so that different areas of a city get a late-posting facility at different timings. Their menu is deliberately light — stamps and stationery, certificates of posting, surface and air registered letter mail and air parcels, with insured and V.P. business barred — and they also accept unregistered letter mail for dispatch. They observe no working on Sundays and Postal Holidays, and only the Madras and Nagpur vans were permitted to book money orders.\n\nSundays and P.O. holidays (Clause 7). The default is shutdown: apart from the Night Post Offices there is no public business, no street-box clearance and no delivery. The exceptions run largely through the late-fee channel — letters posted with the prescribed late fee in the boxes of R.M.S. offices, selected offices and mail vans, though never machine-franked articles; registered newspapers (and packets of them) going free of late fee through Night Post Offices, Press Sorting Offices and R.M.S. offices; R.M.S. counters doing a limited range — stamps, certificates of posting, registered booking — against the usual late fee in notified hours; and stationery items on sale at the telegraph branches of combined post and telegraph offices while those branches are open.\n\nPost Office holidays (Clause 8). Eleven fixed holidays — three national dates and eight religious observances, transcribed in full in the card below — plus five more days chosen circle by circle. Anchor the three dated holidays first; questions on the rest usually turn on which festivals appear in the list and on the number of circle-wise days.",
@@ -3738,13 +4257,13 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 3: who may stretch hours to 8:30 P.M. with Sunday opening (the Director-General) and the inner cut-offs — Savings Bank and cash certificates 7.00 p.m. week days, T.M.O. payment 6 p.m.",
-      "Clause 3(iii): the Sunday/holiday shift of a night post office — one shift, 10:00 to 17.00 hours, with delivery, money-order payment and Savings Bank/certificate work suspended",
-      "Clause 5: the three counter bands — enquiries and stamps the full day, registration about 6-7 hours (Saturdays about 5, stopping 3 p.m.), money orders/Savings Bank about 5 hours (Saturdays about 3, stopping 1 p.m.)",
-      "Clause 5(ii): the five-hour maximum opening for E.D.-run offices",
-      "Clause 4: the twelve Mobile Post Office cities and the mobile menu — registered letter mail and air parcels but never insured or V.P.; only the Madras and Nagpur vans booked money orders",
-      "Clause 7: Sunday and holiday business — late-fee postings at R.M.S./selected office and mail-van boxes (never machine-franked articles), registered newspapers free of late fee, stamps at telegraph branches of combined offices",
-      "Clause 8: the eleven fixed Post Office holidays and the five additional circle-varying days",
+      "Night post offices: who may stretch hours to 8:30 P.M. with Sunday opening (the Director-General) and the inner cut-offs — Savings Bank and cash certificates 7.00 p.m. weekdays, T.M.O. payment 6 p.m.",
+      "The Sunday/holiday shift of a night post office — one shift, 10:00 to 17.00 hours, with delivery, money-order payment and Savings Bank/certificate work suspended",
+      "The three counter bands — enquiries and stamps the full day, registration about 6-7 hours (Saturdays about 5, stopping 3 p.m.), money orders/Savings Bank about 5 hours (Saturdays about 3, stopping 1 p.m.)",
+      "The five-hour maximum opening for E.D.-run offices",
+      "The twelve Mobile Post Office cities and the mobile menu — registered letter mail and air parcels but never insured or V.P.; only the Madras and Nagpur vans booked money orders",
+      "Sunday and holiday business — late-fee postings at R.M.S./selected office and mail-van boxes (never machine-franked articles), registered newspapers free of late fee, stamps at telegraph branches of combined offices",
+      "The eleven fixed Post Office holidays and the five additional circle-varying days",
     ],
     pyqs: [
       {
@@ -3754,7 +4273,7 @@ export const academyChapters: AcademyChapter[] = [
           "A night post office, on Sundays and Post Office holidays, works in how many shifts and during which hours?",
         answer: "One shift, from 10:00 to 17:00 hours",
         explanation:
-          "Clause 3(iii) of PO Guide Part I: on Sundays and holidays night post offices work a single 10 a.m. to 5 p.m. shift, with delivery, money-order payment and Savings Bank/certificate business all switched off for the day.",
+          "The night-post-office rule: on Sundays and holidays night post offices work a single 10 a.m. to 5 p.m. shift, with delivery, money-order payment and Savings Bank/certificate business all switched off for the day.",
       },
       {
         year: 2022,
@@ -3763,7 +4282,7 @@ export const academyChapters: AcademyChapter[] = [
           "The working hours of a post office may be extended up to 8:30 P.M. under whose authority?",
         answer: "The Director-General of Posts",
         explanation:
-          "Clause 3: ordinary hours fall to the Head of the Circle to fix (clause 5), but the extension up to 8:30 PM that creates a 'night post office' is sanctioned only by the Director-General.",
+          "Ordinary hours fall to the Head of the Circle to fix, but the extension up to 8:30 PM that creates a 'night post office' is sanctioned only by the Director-General.",
       },
       {
         year: 2024,
@@ -3772,7 +4291,7 @@ export const academyChapters: AcademyChapter[] = [
           "Which of the following is NOT transacted at a Mobile Post Office?",
         answer: "Booking of insured and value-payable articles",
         explanation:
-          "Clause 4 keeps the mobile menu light — stamps and stationery, certificates of posting, surface and air registered letter mail and air parcels — insured and V.P. articles are expressly barred.",
+          "The mobile-menu rule keeps the van light — stamps and stationery, certificates of posting, surface and air registered letter mail and air parcels — insured and V.P. articles are expressly barred.",
       },
     ],
     memoryTricks: [
@@ -3798,11 +4317,11 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Methods of Address · Certificate of Posting · Recall",
     chapterNumber: 29,
     beginnerExplanation:
-      "Every postal article lives or dies by its address, and this chapter is the Post Office's complete rulebook for that front face. Clauses 26 to 31 form the 'Method of Address' group: where the address goes on the cover, what particulars it must contain for town and village deliveries, the special formats for Defence Services mail, why vaguely addressed articles are refused delivery, and why the sender's own address matters. Clauses 32 and 33 cover the Certificate of Posting — a small stamped document that proves unregistered articles were genuinely handed over, with strict conditions attached. Clause 34 closes the chapter with the recall procedure: how a sender can try to withdraw or re-address an article while it is still travelling, and which authorities can permit it.",
+      "Every postal article lives or dies by its address, and this chapter is the Post Office's complete rulebook for that front face. The 'Method of Address' rules cover where the address goes on the cover, what particulars it must contain for town and village deliveries, the special formats for Defence Services mail, why vaguely addressed articles are refused delivery, and why the sender's own address matters. The Certificate of Posting rules add a small stamped document that proves unregistered articles were genuinely handed over, with strict conditions attached. The recall procedure closes the chapter: how a sender can try to withdraw or re-address an article while it is still travelling, and which authorities can permit it.",
     whyThisTopicExists:
       "Delivery failure has one dominant cause: the address. A letter with a vague or half-written address cannot be delivered, cannot be returned (if the sender's address is also missing), and ends up destroyed at the Returned Letter Office. The Department therefore standardised the geometry and content of addresses so that a sorter in another state, who has never heard of your village, can still route the letter using the PIN code and the underlined post town. The Certificate of Posting exists for a different social problem: in the era of servants and messengers, a master handing over fifty letters needed proof they reached the box, not the servant's pocket. The recall rules exist because a letter posted in error (a cheque without signature, a wrong enclosure) should be recoverable before it harms anyone — but only under strict authority, since the Post Office cannot let senders interfere with mail in transit at will.",
     realPostalExample:
-      "A Calcutta firm in 1985 hands an office boy three unregistered letters for the box. The counter clerk accepts them under the certificate procedure of clause 33 and returns a stamped, dated certificate; the manager knows from clause 32 that this paper proves the handing-over and nothing else. One letter is for a son serving in the Army, so it carries the service particulars of clause 27 and no town; another is for a relative in a village, laid out line by line as clause 26's rural column prescribes. The third is addressed carelessly — a title, no house, no PIN — and clause 29 sends it towards the Returned Letter Office, where the missing sender's corner of clause 30 would doom it. Next morning the manager discovers a wrong enclosure and turns to clause 34's eight sub-clauses to attempt a recall.",
+      "A Calcutta firm in 1985 hands an office boy three unregistered letters for the box. The counter clerk accepts them under the certificate procedure and returns a stamped, dated certificate; the manager knows this paper proves the handing-over and nothing else. One letter is for a son serving in the Army, so it carries the service particulars and no town; another is for a relative in a village, laid out line by line as the rural column prescribes. The third is addressed carelessly — a title, no house, no PIN — and the indefinite-address rule sends it towards the Returned Letter Office, where the missing sender's corner would doom it. Next morning the manager discovers a wrong enclosure and turns to the recall procedure to attempt a withdrawal.",
     visualWorkflow: [
       "Plan the address on the cover following clause 26 — position, town and PIN treatment, and the correct particulars order for urban or rural delivery",
       "Special destination? Switch to the service formats of clause 27 (Army/Air Force) or clause 28 (Navy ships)",
@@ -3811,6 +4330,117 @@ export const academyChapters: AcademyChapter[] = [
       "For proof of posting of unregistered articles, follow the certificate procedure of clauses 32-33 — conditions, officer's duties and the Notes' exclusions",
       "Article posted in error? Move fast under clause 34 — apply to the right authority with reasons and fee before delivery",
       "Once delivered, confiscated or seized, recall is impossible (clause 34's three bars)",
+    ],
+    sections: [
+      {
+        heading: "Methods of address",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "The prompt delivery of a postal article is greatly facilitated if it is addressed in the correct manner — delay and mistakes in delivery most often result from an incorrect or incomplete address. This section walks the address rules in the Guide's own order: the particulars for town and village deliveries, the special formats for the Defence Services, the definite-address bar, and the sender's own corner.",
+          },
+          {
+            kind: "card",
+            title: "Where the address goes and what it carries",
+            text: "The address should be written parallel to the length of the cover, in the lower half and towards the right-hand side of the front, leaving a clear margin of at least 3 centimetres at the top for the postage stamps, labels, postmarks and other indications. The post town should be noted in block letters, according to the approved spelling in the List of Post Offices printed as Part III of the Guide, and underlined — with the PIN Code written below it. For delivery in a town or city the particulars run in order: the addressee's name, the house number and street, and the town with the correct PIN code; for delivery in a village the order adds the father's or husband's name, the village, the post office of delivery, the taluka or tahsil and the district. A camp address should carry the name of the camp, the channel of despatch and the PIN. The address may be written in any language, but the town name and PIN should be readable by the sorting staff — and articles for foreign countries must be addressed in Roman letters and Arabic figures.",
+            source: "PO Guide Part I, Section I — particulars of address",
+          },
+          {
+            kind: "table",
+            title: "The order of particulars — as the book prints them",
+            columns: ["Urban delivery — seven lines", "Rural delivery — eight lines"],
+            rows: [
+              ["Name of addressee", "Name of addressee"],
+              ["Profession, if any", "Father's or husband's name"],
+              ["Number and/or name of the house, and name of the street or road", "Profession, if any"],
+              ["Name of the locality or Mohalla", "Number of house, if any, with the name of the street, if any"],
+              ["Post Box No., if any", "Name of the village and Thana, Firka, Hobli, etc."],
+              ["Name of the Post Town and PIN Code", "Name of the Post Office of delivery and the PIN Code"],
+              ["Name of the District and State", "Name of the Taluk or Tahsil — not necessary if the correct PIN is written"],
+              ["—", "Name of the District and State — not necessary if the correct PIN is written"],
+            ],
+            source: "PO Guide Part I, Section I — the printed two-column list",
+            note: "Rural beats urban by one line, and the last two rural lines fall away when the correct PIN is written — the pair of columns examiners lift their questions from.",
+          },
+          {
+            kind: "table",
+            title: "The four model addresses printed with the rule",
+            columns: ["Addressee", "The address as printed"],
+            rows: [
+              ["ABC, Engineer (the urban model)", "Mandir Marg, Gole Market, New Delhi-110001"],
+              ["Lakshmi, wife of Chikka Ramudu Dhobi (the rural model)", "Bukkapatnam Village, BUKKAPATNAM-515144, Pennukonda Taluq, Anantpur District"],
+              ["Govindaswamy, son of Kumaraswamy, Head Gangman", "Quarter No. T/23, Kurumalai R.S., S.R., Idaiseval P.O., Nallatinaputhur-627716 (Tirunelveli District), Tamil Nadu"],
+              ["Private Secretary to the Prime Minister of India (the camp model)", "Prime Minister's Camp"],
+            ],
+            source: "PO Guide Part I, Section I — the model addresses",
+            note: "The camp model belongs to the high dignitaries allowed delivery wherever they are on tour — the President, the Prime Minister, Ministers and the officers listed in the Guide's camp-delivery clause.",
+          },
+          { kind: "diagram", diagramId: "ch29-address-anatomy" },
+          {
+            kind: "card",
+            title: "The details that save an address",
+            text: "Four lettered points of the master rule carry fine print the exam returns to. The district: where more than one post town bears the same name and no PIN is noted, the District must appear — and if the District's name is the same as the town's, the State goes in instead; route indications like 'via' must never be given. The class indication: articles entitled to concessional or free postage — 'Book-Post', 'Blind Literature' — must carry the class clearly at the top of the address side, and bulky letter packets that might be mistaken for other classes must be marked 'Letter'. The sender's corner: the sender's name and address, preferably at the bottom lower left with a 'From' indication so it is never mistaken for the addressee's particulars. And the camp privilege: mail for the listed high officers is addressed only to their camp, never to a post town.",
+            source: "PO Guide Part I, Section I — the lettered points of the master rule",
+          },
+          {
+            kind: "card",
+            title: "Service mail — Army, Air Force and Navy",
+            text: "Mails for Defence Services personnel serving in the Army and Air Force, delivered through Army Post Offices, should always carry the addressee's number, rank, name and unit, followed by the APO address (such as c/o 56 APO or 99 APO) — and never a post town, so the unit's location stays secret. Mail for Navy personnel on board I.N.S. ships is addressed c/o the Fleet Mail Office, Bombay, with the number, rank and other particulars of the addressee and the name of the ship indicated.",
+            source: "PO Guide Part I, Section I — Defence Services mail",
+          },
+          {
+            kind: "card",
+            title: "Definite versus indefinite addresses",
+            text: "No article will be delivered by the Post Office unless it bears a definite address. Articles addressed in a general way — to a class of persons instead of a particular person or firm — and articles addressed to initials or figures, to clearly fictitious persons or places, or to a Christian name without a surname, are treated as indefinitely addressed, unless they are to the care of some definite person or firm, or the address specifies a definite place of delivery — a particular house, a particular post box, a particular number in a street. Articles so addressed will not be delivered if they are addressed merely to a post office, to 'Poste Restante', or to the care of a postmaster. The rule bites harder for the accountable services: nothing tendered for registration, insurance, value-payable post or money orders is accepted without a definite address to a particular person or firm — though an article addressed to a person or firm care of a post box is accepted if the addressee is the renter in whose name the box stands registered, and it returns to the sender if the box has lapsed.",
+            source: "PO Guide Part I, Section I — indefinite addresses",
+          },
+          {
+            kind: "table",
+            title: "The book's own examples — definite and indefinite",
+            columns: ["Definite — therefore deliverable", "Indefinite — therefore undeliverable"],
+            rows: [
+              ["The Chief Secretary to the Govt. of H.P., Ellerslie, Simla", "Chief Secretary, Shimla"],
+              ["The Occupant, No. 10 Park Street, Calcutta-700016", "The non-commissioned Officer, Meerut"],
+              ["The President of the Officers' Mess, Mathura — definite, as there is only one Officers' Mess at Mathura", "The President of the Officers' Mess, Delhi — indefinite, as Delhi has several Officers' Messes"],
+              ["E-97, Pioneer Press, Lucknow", "The Station Master, Lalpur, C.R. — indefinite here because the post office of destination is not given"],
+              ["Invester, No. 2 Victoria Gardens, Bombay-400027", "—"],
+            ],
+            source: "PO Guide Part I, Section I — the printed example columns",
+            note: "Learn the pairs side by side: the same description ('Chief Secretary', 'President of the Officers' Mess') sits on both sides of the line — the place detail is what decides.",
+          },
+          {
+            kind: "card",
+            title: "The sender's corner — and the State for correspondents abroad",
+            text: "Every article should bear, on the bottom lower left-hand corner, the name and address of the sender including the PIN — so that the Post Office can return it unopened and without delay in case of non-delivery. This is specially desirable for registered articles, letters and parcels alike, and for unregistered parcels; every year a large number of undelivered articles is destroyed at the Returned Letter Offices because they carry no clue to the sender, outside or in. Photographs sent by packet post should always carry the sender's name and address on the back of the photograph itself. And when furnishing an address to correspondents abroad, the public are advised to mention the name of the State in India in which they reside.",
+            source: "PO Guide Part I, Section I — sender's address",
+          },
+        ],
+      },
+      {
+        heading: "Certificate of posting and recall of articles",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Two smaller procedures complete the chapter: the Certificate of Posting, which proves that unregistered articles were genuinely handed over, and the recall procedure, by which a sender may try to withdraw or re-address an article while it is still travelling.",
+          },
+          {
+            kind: "card",
+            title: "The Certificate of Posting — what it proves and what it does not",
+            text: "The object in granting certificates of posting is to afford the public an assurance that letters and other articles entrusted to servants or messengers for posting have actually been posted — but the certificate does not certify that the articles were fully prepaid, does not guarantee dispatch the same day unless handed in well before the last despatch, and does not register the articles: they are treated exactly as if posted in a letter box. In the event of loss, damage or delay the certificate confers no claim to compensation and no proof of the contents. Obtaining one is a five-check procedure: the certificate must be written in ink and presented to an officer on duty during the fixed hours together with the articles; it must contain an exact copy of the addresses on the articles, with a postage stamp (or a licensed franking machine impression) affixed in payment of the prescribed fee; and the actual number of articles must be written in words at the foot — no more than three articles to a certificate, each certificate presented with its own articles. The officer, after satisfying himself, obliterates the stamp, impresses the date stamp against each entry, indicates the time and date of posting and returns the certificate; no form containing over-writing, alteration or correction in the total number is accepted. The printed Notes add that a certificate may be obtained on plain paper — and that certificates are not granted for letters posted in train or steamer letter boxes, nor for redirected articles.",
+            source: "PO Guide Part I, Section I — certificates of posting",
+          },
+          { kind: "diagram", diagramId: "ch29-cop-vs-registration" },
+          {
+            kind: "card",
+            title: "Recalling or re-addressing a posted article",
+            text: "The sender of a postal article posted in India may have it withdrawn from the post, or have its address altered, so long as the article has not been delivered to the addressee, has not been confiscated or destroyed by the competent authorities, and has not been seized under the law of the country of destination — the three bars. The order can come only from the Central Government, the Director-General or the Postmaster-General, or an authority authorised by the Central Government — the first-class Postmaster if the article was posted at his office, or the Superintendent of Post Offices of the area. The application is made by the sender or a person authorised by him in writing, directly or through any post office, accompanied by a statement of reasons (which may be sealed) and the prescribed fee in postage stamps — never refunded; where several identical articles were posted at the same time, office and sender to the same addressee, they count as a single article for the fee. For an insured or registered article a copy of the original receipt must accompany the application. Foreign-addressed articles are recalled only if the destination is among the countries notified by the Director-General in the Guide. Communications may be sent by air mail or telegraph at the sender's cost; an article withdrawn is returned by air only when the sender undertakes the air surcharge, while an article redirected by air has the surcharge collected from the addressee. The Central Government incurs no liability for misdelivery contrary to the application — and the one shortcut that needs no authority at all: a simple correction of the address, not involving the addressee's name or status, may be requested direct from the office of destination.",
+            source: "PO Guide Part I, Section I — recall and alteration",
+          },
+          { kind: "diagram", diagramId: "ch29-recall-procedure" },
+        ],
+      },
     ],
     detailedExplanation:
       "THE STRUCTURE. The Guide prints this material in three groups: Method of Address (clauses 26-31), Certificate of Posting (clauses 32-33), and Redelivery to the sender or alteration or correction of address of postal articles in the course of transmission by post (clause 34). Learn the group titles — questions are often framed around them.\n\nCLAUSE 26 — THE MASTER CLAUSE. It has two sub-clauses: (1) with lettered points (a) to (h), and (2) with four printed model addresses. Work through the letters in order: (a) position of the address on the cover; (b) the post town and PIN; (c) the order of particulars, set out in two columns — seven lines for urban addresses, eight for rural, with the last two rural lines unnecessary when the PIN is correct; (d) the district rule and the ban on route indications; (e) foreign-going articles; (f) the sender's corner; (g) class indications for concessional, free and bulky articles; (h) camp delivery for the high dignitaries listed in clause 206. When revising, reproduce the two columns of (c) and the four addresses of (2) from the card — examiners lift their questions straight from them.\n\nCLAUSES 27 AND 28 — SERVICE MAIL. Two short clauses, each prescribing a format: clause 27 for Army and Air Force personnel served through Army Post Offices, clause 28 for Navy personnel on board INS ships. Note the contrast — clause 27 bars any post town, while clause 28 routes everything through one Bombay office and requires the ship's name. Mixing the two formats is a classic examiner's trap.\n\nCLAUSE 29 — DEFINITE VERSUS INDEFINITE. Sub-clause (1) states the principle and the exceptions that save an otherwise shaky address; sub-clause (2) prints the examples in two facing columns — five definite, four indefinite — with parenthetical explanations for the Mess examples and the Station Master example; sub-clause (3) applies the rule strictly to registered, insured, value-payable and money-order business, adds a special provision for post-box addressees, and ends with a return-to-sender consequence. Practise classifying fresh addresses against the card's columns.\n\nCLAUSES 30 AND 31 — THE SENDER'S CORNER. Clause 30 requires the sender's name and address on every article, explains the cost of omission, and adds a special suggestion for photographs sent by packet post. Clause 31 is a single advisory sentence about naming the State for correspondents abroad — the easiest mark in the paper.\n\nCLAUSES 32 AND 33 — CERTIFICATE OF POSTING. Clause 32 states the object and, more importantly for the exam, everything the certificate does not do. Clause 33 states the manner of obtaining: three conditions (a) to (c) in sub-clause (1), the officer's duties in sub-clause (2), and two Notes — one permitting plain paper, one shutting out postings from trains and steamers and redirected articles.\n\nCLAUSE 34 — RECALL OR ALTERATION. Eight sub-clauses: (1) the three situations that end the right; (2) the authorities who alone may order recall; (3) the application and its two provisos, on foreign destinations and on the sealed statement of reasons; (4) the fee, the single-article treatment of multiple identical postings, and the no-refund rule; (5) the receipt copy for insured or registered articles; (6) air mail and telegraph transmission at the sender's cost, with the air-surcharge rules on return and redirection; (7) the Central Government's immunity for misdelivery; (8) the simple-correction shortcut direct to the office of destination. Notice that (8) is the only step a sender can take without invoking the authority machinery of (2).",
@@ -3889,12 +4519,12 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 26: the eight lettered points, the urban and rural orders of particulars, and the four model addresses",
-      "Clauses 27-28: service mail formats — Army/Air Force (APO) versus Navy (fleet mail office), and the post-town rule",
-      "Clause 29: definite versus indefinite addresses — the example columns, and the stricter rule for registered, insured, value-payable and money-order articles",
-      "Clauses 30-31: sender's address on every article; State name for correspondents abroad",
-      "Clauses 32-33: object and limits of the Certificate of Posting; the three conditions, the officer's duties and the two Notes",
-      "Clause 34: recall and alteration — the three bars, the authorities, the application and provisos, the fee, the receipt copy, air-mail charges and the simple-correction route",
+      "The address rules: the eight lettered points, the urban and rural orders of particulars, and the four model addresses",
+      "Service mail formats — Army/Air Force (APO) versus Navy (fleet mail office), and the post-town rule",
+      "Definite versus indefinite addresses — the example columns, and the stricter rule for registered, insured, value-payable and money-order articles",
+      "Sender's address on every article; State name for correspondents abroad",
+      "The Certificate of Posting: object and limits; the three conditions, the officer's duties and the two Notes",
+      "Recall and alteration — the three bars, the authorities, the application and provisos, the fee, the receipt copy, air-mail charges and the simple-correction route",
     ],
     pyqs: [
       {
@@ -3904,7 +4534,7 @@ export const academyChapters: AcademyChapter[] = [
           "The address on a postal article should leave a clear margin of at least how much at the top for postage stamps and postmarks?",
         answer: "3 centimetres",
         explanation:
-          "Clause 26(a) requires this clearance so that stamps, labels and postmark impressions never clash with the address.",
+          "The address rules require this clearance so that stamps, labels and postmark impressions never clash with the address.",
       },
       {
         year: 2022,
@@ -3913,7 +4543,7 @@ export const academyChapters: AcademyChapter[] = [
           "How many articles at the most can be entered in a single certificate of posting?",
         answer: "Three",
         explanation:
-          "Clause 33(c) sets this ceiling and also fixes how the count is shown; each certificate accompanies the very articles entered in it.",
+          "The certificate rules set this ceiling and also fix how the count is shown; each certificate accompanies the very articles entered in it.",
       },
       {
         year: 2024,
@@ -3922,16 +4552,16 @@ export const academyChapters: AcademyChapter[] = [
           "Mail for Army personnel delivered through Army Post Offices should be addressed to:",
         answer: "56 A.P.O. or 99 A.P.O., with the four prescribed particulars and no post town",
         explanation:
-          "Clause 27 gives the Army and Air Force format; Navy personnel on board ships are addressed differently, under clause 28.",
+          "The service-mail rules give the Army and Air Force format; Navy personnel on board ships are addressed differently, through the Fleet Mail Office.",
       },
     ],
     memoryTricks: [
-      "Clause 26 runs (a) to (h) — chant: position, town and PIN, particulars, district, foreign, sender, class, camp.",
+      "The address rules run (a) to (h) — chant: position, town and PIN, particulars, district, foreign, sender, class, camp.",
       "Rural beats urban by one line (eight against seven), and the last two rural lines vanish when the PIN is right.",
       "Service mail: the soldier's letter answers to an A.P.O. and never carries a town; the sailor's letter answers to the fleet office and must name the ship.",
-      "Clause 29 memory hook: 'person or place, or no delivery' — everything else counts as indefinite.",
+      "Indefinite-address memory hook: 'person or place, or no delivery' — everything else counts as indefinite.",
       "Certificate of Posting in five words: ink, copy, stamp, words, three — plus the Notes' train, steamer and redirection bar.",
-      "Clause 34: recall dies on delivery, confiscation or seizure; authority orders and written reasons always; the fee never comes back.",
+      "Recall dies on delivery, confiscation or seizure; authority orders and written reasons always; the fee never comes back.",
     ],
     oneMinuteRevision:
       "Three groups, nine clauses. Address method (26-31): clause 26's eight points and four model addresses; service formats (27-28); the definite-address rule with its example columns (29); sender's address and the State-name advice (30-31). Certificate of Posting (32-33): proves posting only — conditions, officer's duties, two Notes, three-article ceiling. Recall (34): eight sub-clauses — three bars, named authorities, application with provisos, fee never refunded, receipt copy for insured or registered, air-mail and telegraph charges, no misdelivery liability, and the simple-correction shortcut to the office of destination.",
@@ -3951,7 +4581,7 @@ export const academyChapters: AcademyChapter[] = [
     beginnerExplanation:
       "Renting a 'post box' means a customer pays the post office to keep a numbered pigeon-hole locker for him, so his mail waits inside the office and he collects it himself whenever he likes — no postman, no waiting at home. Only fully prepaid unregistered letter-mail addressed with the box number is dropped into it; registered, insured and value-payable articles and money orders are still delivered by the postman. A 'post bag' is the deluxe cousin: the renter supplies a bag with a lock and duplicate key, and the office hands the filled locked bag over the counter against a delivery ticket — he can even use the same bag to post his outgoing unregistered mail. 'Window delivery' is the free arrangement where any resident within the postman's beat asks in writing that his articles be kept at the window till he calls.",
     whyThisTopicExists:
-      "Businesses receive fifty letters a day; a home delivery twice a day is useless to them and floods the postman's beat. Firms also send bulk mail out daily. The post box solves both directions at once — mail accumulates securely in the office, and (for bag renters) outgoing mail returns by the same channel. The elaborate conditions in clause 55 exist because a box is a standing risk: mail could be delivered to persons who are not the renter, or a box could be abandoned, misused or its key lost. Hence the application certified by two respectable gentlemen, the non-transferable delivery ticket, the deposit forfeited if the lock and key are not surrendered within 15 days, and the registered notice if the box is not cleared for a week. Every condition in the clause is a small fraud-prevention device.",
+      "Businesses receive fifty letters a day; a home delivery twice a day is useless to them and floods the postman's beat. Firms also send bulk mail out daily. The post box solves both directions at once — mail accumulates securely in the office, and (for bag renters) outgoing mail returns by the same channel. The elaborate conditions exist because a box is a standing risk: mail could be delivered to persons who are not the renter, or a box could be abandoned, misused or its key lost. Hence the application certified by two respectable gentlemen, the non-transferable delivery ticket, the deposit forfeited if the lock and key are not surrendered within 15 days, and the registered notice if the box is not cleared for a week. Every condition is a small fraud-prevention device.",
     realPostalExample:
       "A Chartered Accountant firm in Lucknow rents Post Box No. 147 at the Head Post Office. Each morning the sorting assistant drops all fully prepaid unregistered letters bearing 'Post Box No. 147, Lucknow GPO' into the box. A registered summons from the Tribunal never enters the box — the postman carries it to the firm's office and takes a signature. When the firm's volume grows beyond the box, it rents an additional box with the same number (condition 18) so everything fits inside. One monsoon the clerk loses the key: the firm immediately informs the Postmaster and credits the cost of both lock and key — had they stayed silent, the deposit would have been forfeited and the allotment cancelled. The firm also rents a post bag: every evening it hands back yesterday's bag stuffed with fully prepaid unregistered replies for dispatch, saving a trip to the counter for each letter.",
     visualWorkflow: [
@@ -3964,7 +4594,7 @@ export const academyChapters: AcademyChapter[] = [
       "End of tenancy: lock and key surrendered within 15 days, else deposit forfeited; refund of admissible deposit portion",
     ],
     detailedExplanation:
-      "Clause 55 (Post Boxes) is a single chapeau sentence followed by eighteen numbered conditions, and it studies best in five groups. Scope and eligibility: condition (1) settles what may enter a box, the narrow 'care of' exceptions, the separate-fee facility for allied concerns in (1)(b), and the postman route for registered, insured, V.P. articles and money orders in (1)(c); conditions (2) and (3) cover the written application, its certification by two respectable gentlemen unconnected with the applicant, and the Department's reserved right to withdraw a box without notice. Tenancy discipline: condition (4) fixes a seven-day limit for reporting an address change, and condition (5) denies any claim to a favourite number, row or position. Money matters: conditions (6) to (9) govern advance rent, the deposit and its key-and-lock mechanics, late renewal on sufficient cause, and rental periods that run from the first of the month. Working the box: conditions (10) to (16) run from the delivery ticket through addressing discipline, intimation slips for oversized articles, counter delivery when the key is lost, and the escalation when a box is not cleared for a week. Winding up: conditions (17) and (18) provide for surrender of the lock and key with the admissible refund, and an additional box bearing the same number for heavy receivers. The figures examiners love from this clause are 7 days, 15 days, half an hour and one week.\n\nClause 56 (Post Bags) extends the system to every delivery office on the strength of the renter's own bag, lock and duplicate key: the whole post-box code applies with only two modifications — the locked bag is handed over the counter on the delivery ticket during window hours, and the bag may carry the renter's outgoing prepaid unregistered mail unless it is rented in combination with a post box bearing the same number.\n\nClause 57 (Window Delivery) is the short, free counterpart available only where the post box system is not in force: one written application from a resident within the postmen's ordinary beat keeps his articles in the office for delivery loose at the window during business hours instead of through the postman.",
+      "The post-box rules form a single chapeau sentence followed by eighteen numbered conditions, and it studies best in five groups. Scope and eligibility: condition (1) settles what may enter a box, the narrow 'care of' exceptions, the separate-fee facility for allied concerns in (1)(b), and the postman route for registered, insured, V.P. articles and money orders in (1)(c); conditions (2) and (3) cover the written application, its certification by two respectable gentlemen unconnected with the applicant, and the Department's reserved right to withdraw a box without notice. Tenancy discipline: condition (4) fixes a seven-day limit for reporting an address change, and condition (5) denies any claim to a favourite number, row or position. Money matters: conditions (6) to (9) govern advance rent, the deposit and its key-and-lock mechanics, late renewal on sufficient cause, and rental periods that run from the first of the month. Working the box: conditions (10) to (16) run from the delivery ticket through addressing discipline, intimation slips for oversized articles, counter delivery when the key is lost, and the escalation when a box is not cleared for a week. Winding up: conditions (17) and (18) provide for surrender of the lock and key with the admissible refund, and an additional box bearing the same number for heavy receivers. The figures examiners love here are 7 days, 15 days, half an hour and one week.\n\nThe post-bag rules extend the system to every delivery office on the strength of the renter's own bag, lock and duplicate key: the whole post-box code applies with only two modifications — the locked bag is handed over the counter on the delivery ticket during window hours, and the bag may carry the renter's outgoing prepaid unregistered mail unless it is rented in combination with a post box bearing the same number.\n\nWindow delivery is the short, free counterpart available only where the post box system is not in force: one written application from a resident within the postmen's ordinary beat keeps his articles in the office for delivery loose at the window during business hours instead of through the postman.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I — Clause 55",
@@ -3992,12 +4622,12 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 55(1): exactly which articles are delivered through a post box and which still go by postman, the four 'care of' exceptions and the allied-concern facility",
-      "Clause 55(2)-(5): the application and its certification by two respectable gentlemen, withdrawal of a box without notice, the seven-day address-change rule and the no-choice rule on box numbers",
-      "Clause 55(6)-(9): rent in advance, the deposit and its non-adjustability, key and lock loss with cost-crediting, the 15-day surrender and late-renewal window, and rental periods from the first of the month",
-      "Clause 55(10)-(18): the delivery ticket, the half-hour clearance bar before deliveries, addressing with the box number and PIN, intimation slips for oversized articles, the uncleared-box escalation, surrender refund and the additional same-numbered box",
-      "Clause 56: who supplies the bag, lock and duplicate key, where the bag system is available, and the two respects in which bags differ from boxes",
-      "Clause 57: free window delivery on written application — residence within the postmen's beat, loose delivery at the window, and the bar where the post box system is in force",
+      "Post boxes: exactly which articles are delivered through a post box and which still go by postman, the four 'care of' exceptions and the allied-concern facility",
+      "Post boxes: the application and its certification by two respectable gentlemen, withdrawal of a box without notice, the seven-day address-change rule and the no-choice rule on box numbers",
+      "Post boxes: rent in advance, the deposit and its non-adjustability, key and lock loss with cost-crediting, the 15-day surrender and late-renewal window, and rental periods from the first of the month",
+      "Post boxes: the delivery ticket, the half-hour clearance bar before deliveries, addressing with the box number and PIN, intimation slips for oversized articles, the uncleared-box escalation, surrender refund and the additional same-numbered box",
+      "Post bags: who supplies the bag, lock and duplicate key, where the bag system is available, and the two respects in which bags differ from boxes",
+      "Window delivery: free on written application — residence within the postmen's beat, loose delivery at the window, and the bar where the post box system is in force",
     ],
     pyqs: [
       {
@@ -4007,7 +4637,7 @@ export const academyChapters: AcademyChapter[] = [
           "Which of the following articles addressed to a post box renter is delivered through the postman, NOT through the box?",
         answer: "A registered article",
         explanation:
-          "Clause 55(1)(c) keeps accountable mail — registered, insured and V.P. articles and money orders — with the postman even for box renters; the box itself receives only prepaid unregistered letter mail addressed with the box number.",
+          "The post-box rules keep accountable mail — registered, insured and V.P. articles and money orders — with the postman even for box renters; the box itself receives only prepaid unregistered letter mail addressed with the box number.",
       },
       {
         year: 2022,
@@ -4016,16 +4646,16 @@ export const academyChapters: AcademyChapter[] = [
           "The renter of a post box must inform the Postmaster of a change of business address within:",
         answer: "Seven days",
         explanation:
-          "Clause 55(4) makes seven days the outer limit for reporting a change of business address; failure or wrong information exposes the renter to withdrawal of the box without notice.",
+          "The post-box rules make seven days the outer limit for reporting a change of business address; failure or wrong information exposes the renter to withdrawal of the box without notice.",
       },
       {
         year: 2024,
         examCode: "POSTMAN_MG",
         question:
-          "A post bag rented under clause 56 may be used by the renter for dispatching to the post office:",
+          "A post bag rented under the post-bag rules may be used by the renter for dispatching to the post office:",
         answer: "Fully prepaid unregistered letters, postcards, inland letter cards, newspapers and packets",
         explanation:
-          "Clause 56(2)(b) lets every post bag double as an outbound channel except one rented in combination with a post box bearing the same number — and even then only fully prepaid unregistered articles qualify.",
+          "The post-bag rules let every post bag double as an outbound channel except one rented in combination with a post box bearing the same number — and even then only fully prepaid unregistered articles qualify.",
       },
     ],
     memoryTricks: [
@@ -4055,7 +4685,7 @@ export const academyChapters: AcademyChapter[] = [
     whyThisTopicExists:
       "Government runs on paper: returns, files, orders, ballots and judicial records move by post in enormous volume. If every office had to queue for stamps with cash, the machinery would stall, so the Department issues service stamps (prepaid by departments) and permits 'Service Unpaid' superscriptions (postage recovered from the receiving office) for defined cases. But free-flowing official mail invites abuse — officials sending private letters at public cost — hence the mandatory superscription, the full signature and designation, and the rule that a service stamp without the superscription is not recognised. The camp system exists because the President or a Governor cannot have a post town while touring; the Post Office therefore promises delivery 'wherever he may happen to be', on the strength of a tour programme supplied in advance to the postal authority.",
     realPostalExample:
-      "The District Collector of Guntur must send the annual labour report to the Labour Ministry. His office clerk affixes service stamps, writes 'On India Government Service' at the top, and the Deputy Collector signs with his designation in the lower left corner — the article is now an official postal article and passes free of ordinary postage. In the same bag, a clerk erroneously affixes ordinary stamps instead of service stamps on another cover: the Post Office still recognises it as official (clause 202) but reports the irregularity to the officer concerned, and to the Head of the Circle if it recurs. Meanwhile a letter addressed to 'The Governor's Camp, Maharashtra' — no post town — is dropped into the special mail bag held for the Governor on tour, and a registered list inside the bag tallies its registered contents before the bag is delivered at the halt, on a Sunday if need be.",
+      "The District Collector of Guntur must send the annual labour report to the Labour Ministry. His office clerk affixes service stamps, writes 'On India Government Service' at the top, and the Deputy Collector signs with his designation in the lower left corner — the article is now an official postal article and passes free of ordinary postage. In the same bag, a clerk erroneously affixes ordinary stamps instead of service stamps on another cover: the Post Office still recognises it as official under the ordinary-stamp rule but reports the irregularity to the officer concerned, and to the Head of the Circle if it recurs. Meanwhile a letter addressed to 'The Governor's Camp, Maharashtra' — no post town — is dropped into the special mail bag held for the Governor on tour, and a registered list inside the bag tallies its registered contents before the bag is delivered at the halt, on a Sunday if need be.",
     visualWorkflow: [
       "Officer decides the article is on official duty/business of the Government body",
       "Superscription written: 'On India Government Service' (Government officials using service stamps) or 'On Service' (other authorised users)",
@@ -4066,7 +4696,7 @@ export const academyChapters: AcademyChapter[] = [
       "High officers on tour: mail addressed 'Camp' flows into the officer's special bag and is delivered all days including Sundays and holidays",
     ],
     detailedExplanation:
-      "Section III of the Guide (clauses 198 to 207) governs mail that belongs to the State rather than to the public. Study it as four blocks: the conditions that define an official postal article and how it is charged (198-199), who may frank it with service stamps (200-202), the two-way 'Service Unpaid' traffic and its postage-due bookkeeping (203-204), and the camp post for high officers on tour (205-207).\n\nClause 198 sets the framework in four conditions. Condition (a) declares rate parity — official mail pays the same postage and follows the same registration, insurance and value-payable rules as public mail — with a carve-out releasing parcels of office files from the one-written-communication bar of clause 145, and a Note letting files travel as letters, packets or parcels at the sender's choice. Condition (b) imposes the certification ritual: the superscription, plus the signature and designation of a responsible officer in the lower left-hand corner, softened by three Explanations for embossed service postcards, generally-known abbreviated designations and carefully-custodied facsimile stamps (printed names being good only for bulk-posted gazettes). Condition (c) supplies the teeth: service stamps or stamping-machine impressions on an uncertified article count for nothing. Condition (d) makes the official designation of the addressee, not his name, the key to delivery and redirection.\n\nClause 199 handles the money: an unpaid official article is charged the prepaid rate on delivery, a short-paid one only the deficiency, and a superior may authorise a subordinate to post without prepayment (parcels excepted) so that the receiving office bears the charge — parcel postage being invariably prepaid.\n\nClause 200 is the entitlement register: item (a) opens it to all serving Government officials (leave or retirement disqualifies), and items (b) to (ddd) add a notified alphabet of universities, boards, committees, corporations and councils, with item (ee) extending the facility to postal-ballot voters under the Representation of the People Act, 1951 — every such ballot itself counting as official mail. Clause 201 shuts out the local-fund world: a Local Fund Committee's President or Secretary cannot use the Government superscription, though a Government officer acting in his own capacity may, even on local-fund business (the Divisional Commissioner illustration). Clause 202 forgives the classic error — an article franked with ordinary stamps still ranks as official, but the posting office reports the officer, and repetition reaches the Head of the Circle.\n\nClause 203 governs mixed Government-private correspondence in both directions. Outward, official letters to citizens are ordinary official articles even when they serve the citizen's private interest, except judicial certified copies and purchased Government publications, which may travel 'Service Unpaid' and are charged the prepaid rate on delivery. Inward, a citizen's statutorily required communication to an officer may likewise travel 'Service Unpaid', charged at prepaid (never double) rates if addressed to the officer's full designation and signed in full by the sender — each direction illustrated by a margin specimen. Clause 204 polices the dues such articles generate: the Postmaster initials the amount, alterations are written in words under his full signature, addressee officers must pay up, and service stamps are never accepted for such dues.\n\nClauses 205 to 207 form the camp system. Clause 205(1)-(3) promises the touring President, Vice-President, Central Ministers and notified high officers delivery of prepaid, uninsured letter-mail addressed simply 'Camp' — bagged specially while they are away from headquarters, tallied against a registered list, and delivered every day of the year; the Post Office will not sort official from private or named from designation-addressed mail, town-addressed mail stays with the town, nothing redirects in transit, and parcels, money orders, insured, value-payable and charge-due articles are outside the bag. Clause 205(4) adds the 'camp bag' of office files — sender-provided, bookable as parcel (surface, 10-kg rate plus registration plus Rs 16 incidental), air parcel (air rate plus registration plus Rs 6 incidental) or letter mail (registration only), all prepaid in service stamps, carrying an address label plus the striking-off tag label, and moving on all days. Clause 206 obliges each entitled officer to lodge an exact tour programme — dates, times, route, halts, mode of travel, plus the special services wanted — with the correct authority (DG P&T for the President and Vice-President, the circle PMG for each Governor, all Heads of Circle for the DG Posts), with a specimen address for correspondents and alterations reported to the original authority and the listed RMS junction stations. Clause 207 denies the privilege to the tour party itself: its members get no special arrangements, 'care of' mail is handled as the officer's own, and the party list serves only as a redirection instruction at headquarters.",
+      "Section III of the Guide governs mail that belongs to the State rather than to the public. Study it as four blocks: the conditions that define an official postal article and how it is charged (198-199), who may frank it with service stamps (200-202), the two-way 'Service Unpaid' traffic and its postage-due bookkeeping (203-204), and the camp post for high officers on tour (205-207).\n\nThe opening rule sets the framework in four conditions. Condition (a) declares rate parity — official mail pays the same postage and follows the same registration, insurance and value-payable rules as public mail — with a carve-out releasing parcels of office files from the one-written-communication bar, and a Note letting files travel as letters, packets or parcels at the sender's choice. Condition (b) imposes the certification ritual: the superscription, plus the signature and designation of a responsible officer in the lower left-hand corner, softened by three Explanations for embossed service postcards, generally-known abbreviated designations and carefully-custodied facsimile stamps (printed names being good only for bulk-posted gazettes). Condition (c) supplies the teeth: service stamps or stamping-machine impressions on an uncertified article count for nothing. Condition (d) makes the official designation of the addressee, not his name, the key to delivery and redirection.\n\nThe charging rule handles the money: an unpaid official article is charged the prepaid rate on delivery, a short-paid one only the deficiency, and a superior may authorise a subordinate to post without prepayment (parcels excepted) so that the receiving office bears the charge — parcel postage being invariably prepaid.\n\nThe entitlement register opens the service-stamp world: item (a) opens it to all serving Government officials (leave or retirement disqualifies), and items (b) to (ddd) add a notified alphabet of universities, boards, committees, corporations and councils, with item (ee) extending the facility to postal-ballot voters under the Representation of the People Act, 1951 — every such ballot itself counting as official mail. The local-fund exclusion shuts out that world: a Local Fund Committee's President or Secretary cannot use the Government superscription, though a Government officer acting in his own capacity may, even on local-fund business (the Divisional Commissioner illustration). The ordinary-stamp rule forgives the classic error — an article franked with ordinary stamps still ranks as official, but the posting office reports the officer, and repetition reaches the Head of the Circle.\n\nThe Service Unpaid rules govern mixed Government-private correspondence in both directions. Outward, official letters to citizens are ordinary official articles even when they serve the citizen's private interest, except judicial certified copies and purchased Government publications, which may travel 'Service Unpaid' and are charged the prepaid rate on delivery. Inward, a citizen's statutorily required communication to an officer may likewise travel 'Service Unpaid', charged at prepaid (never double) rates if addressed to the officer's full designation and signed in full by the sender — each direction illustrated by a margin specimen. The dues rules police the sums such articles generate: the Postmaster initials the amount, alterations are written in words under his full signature, addressee officers must pay up, and service stamps are never accepted for such dues.\n\nThe camp rules form the camp system. They promise the touring President, Vice-President, Central Ministers and notified high officers delivery of prepaid, uninsured letter-mail addressed simply 'Camp' — bagged specially while they are away from headquarters, tallied against a registered list, and delivered every day of the year; the Post Office will not sort official from private or named from designation-addressed mail, town-addressed mail stays with the town, nothing redirects in transit, and parcels, money orders, insured, value-payable and charge-due articles are outside the bag. The camp rules add the 'camp bag' of office files — sender-provided, bookable as parcel (surface, 10-kg rate plus registration plus Rs 16 incidental), air parcel (air rate plus registration plus Rs 6 incidental) or letter mail (registration only), all prepaid in service stamps, carrying an address label plus the striking-off tag label, and moving on all days. The tour-programme rule obliges each entitled officer to lodge an exact tour programme — dates, times, route, halts, mode of travel, plus the special services wanted — with the correct authority (DG P&T for the President and Vice-President, the circle PMG for each Governor, all Heads of Circle for the DG Posts), with a specimen address for correspondents and alterations reported to the original authority and the listed RMS junction stations. The tour-party rule denies the privilege to the tour party itself: its members get no special arrangements, 'care of' mail is handled as the officer's own, and the party list serves only as a redirection instruction at headquarters.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I — Clause 198",
@@ -4150,12 +4780,12 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause set 198-207 (Section III): conditions of official postal articles, service-stamp entitlement, 'Service Unpaid' flows and the camp post",
-      "Clause 198 (a)-(d): rate parity with public mail, the files-in-parcel exception, the superscription-signature-designation certification, delivery by official designation",
-      "Clause 199: prepaid rate for unpaid official articles, deficiency for short-paid, compulsory prepayment for parcels",
-      "Clauses 200-201: who may use service stamps (serving officials, notified bodies, postal-ballot voters) and the local-fund exclusion",
-      "Clauses 202-204: ordinary-stamp irregularity and its reporting, two-way 'Service Unpaid' charging at single rates, postage-due initialling and the bar on service stamps for dues",
-      "Clauses 205-207: camp eligibility and exclusions, camp-bag bookings and charges (Rs 16 surface / Rs 6 air / registration only), tour-programme contents and authorities, tour-party treatment",
+      "Section III: conditions of official postal articles, service-stamp entitlement, 'Service Unpaid' flows and the camp post",
+      "Official articles: rate parity with public mail, the files-in-parcel exception, the superscription-signature-designation certification, delivery by official designation",
+      "Charges: prepaid rate for unpaid official articles, deficiency for short-paid, compulsory prepayment for parcels",
+      "Service stamps: who may use them (serving officials, notified bodies, postal-ballot voters) and the local-fund exclusion",
+      "'Service Unpaid': ordinary-stamp irregularity and its reporting, two-way charging at single rates, postage-due initialling and the bar on service stamps for dues",
+      "The camp post: eligibility and exclusions, camp-bag bookings and charges (Rs 16 surface / Rs 6 air / registration only), tour-programme contents and authorities, tour-party treatment",
     ],
     pyqs: [
       {
@@ -4165,7 +4795,7 @@ export const academyChapters: AcademyChapter[] = [
           "Service stamps affixed to a postal article which does not bear the prescribed superscription, signature and official designation of the sender are:",
         answer: "Not recognised in payment of postage — the article is treated as unpaid",
         explanation:
-          "Clause 198(c): the superscription 'On India Government Service'/'On Service' supported by signature and designation is what activates service stamps; without them the stamps have no postal value on that article.",
+          "The service-stamp rule: the superscription 'On India Government Service'/'On Service' supported by signature and designation is what activates service stamps; without them the stamps have no postal value on that article.",
       },
       {
         year: 2022,
@@ -4175,7 +4805,7 @@ export const academyChapters: AcademyChapter[] = [
         answer:
           "High officers entitled to special bags — the President, Vice-President, Central Ministers and certain notified officers (including Governors and the DG Posts), when on tour",
         explanation:
-          "Clause 205(1): prepaid uninsured letter mail addressed 'Camp' is bagged for the touring officer and delivered every day of the year; the registered list is tallied, signed and returned with the empty bag.",
+          "The camp-post rule: prepaid uninsured letter mail addressed 'Camp' is bagged for the touring officer and delivered every day of the year; the registered list is tallied, signed and returned with the empty bag.",
       },
       {
         year: 2024,
@@ -4185,7 +4815,7 @@ export const academyChapters: AcademyChapter[] = [
         answer:
           "10 kg — plus registration fee and an incidental charge of Rs 16, irrespective of the bag's weight (maximum 10 kg)",
         explanation:
-          "Clause 205(4): a parcel-booked camp bag moves by surface, loose with the other mail bags, at the 10-kg parcel rate plus registration plus the Rs 16 incidental; the air-parcel booking carries a Rs 6 incidental instead.",
+          "The camp-bag rule: a parcel-booked camp bag moves by surface, loose with the other mail bags, at the 10-kg parcel rate plus registration plus the Rs 16 incidental; the air-parcel booking carries a Rs 6 incidental instead.",
       },
     ],
     memoryTricks: [
@@ -4211,22 +4841,22 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Prohibited Articles · Injurious & Dutiable Treatment",
     chapterNumber: 32,
     beginnerExplanation:
-      "Section IV of the Guide is the Post Office's 'no' list, built in three tiers. Clause 209 bans ten categories of article everywhere in the inland post; clause 210 bans certain articles only on certain routes, with channels licensed for Government and for chemists; and clauses 211 to 214 prescribe what happens when a prohibited article is caught — detention and upward reference, return or onward opening before the addressee, disposal through the RLO, or a bounce-back to the sender.",
+      "Section IV of the Guide is the Post Office's 'no' list, built in three tiers. One rule bans ten categories of article everywhere in the inland post; another bans certain articles only on certain routes, with channels licensed for Government and for chemists; and the treatment rules prescribe what happens when a prohibited article is caught — detention and upward reference, return or onward opening before the addressee, disposal through the RLO, or a bounce-back to the sender.",
     whyThisTopicExists:
       "A postal bag is a sealed, shared, moving container: one leaking acid bottle can destroy a thousand letters; one explosive can kill a train-load of people; one packet of seeds carrying a pest can damage a state's agriculture. Prohibitions also enforce the law of the land where enforcement agencies cannot inspect every article — the Post Office becomes the first checkpoint. The graded treatment matters equally: outright prohibition for what is always dangerous; conditional prohibition for what is dangerous only in the wrong hands or wrong place; and a special procedure for suspected articles. This protects both the mail and the citizen from arbitrary opening.",
     realPostalExample:
-      "At a Mumbai sorting office the examiner feels a suspicious grinding in a parcel from a watch-parts dealer: loose razor blades wrapped in newspaper — a clause 209(5) catch, so the postmaster invokes clause 211 with detention and an immediate reference upward. In the same mail a letter fastened with a pin is caught at posting itself; under the pin rule of clause 211 it goes straight back to the sender, whereas had it surfaced later it would travel back through the RLO instead. A third article, suspected of undeclared dutiable electronics, moves on under clause 212 to the delivery office for opening before the addressee, the duty being assessed before delivery is completed.",
+      "At a Mumbai sorting office the examiner feels a suspicious grinding in a parcel from a watch-parts dealer: loose razor blades wrapped in newspaper — a catch under the general prohibited list, so the postmaster applies the injurious-articles rule with detention and an immediate reference upward. In the same mail a letter fastened with a pin is caught at posting itself; under the pin rule it goes straight back to the sender, whereas had it surfaced later it would travel back through the RLO instead. A third article, suspected of undeclared dutiable electronics, moves on under the enactment rule to the delivery office for opening before the addressee, the duty being assessed before delivery is completed.",
     visualWorkflow: [
-      "Article presented or intercepted; contents checked against the ten general heads of clause 209",
-      "Local prohibitions of clause 210 applied next, by route and by origin/destination locality",
-      "Suspected injurious contents: detention plus immediate reference upward (clause 211)",
-      "Pin-fastened article: caught at posting, straight back; caught later, back via the RLO (clause 211)",
-      "Enactment contravention: confirmed goes back to the sender; suspect travels on for opening before the addressee (clause 212)",
-      "Dutiable import: held until the customs duty is paid (clause 212(2))",
-      "Prejudicial cover: disposal through the RLO (clause 213); address-side stamp mimicry: bounce-back (clause 214)",
+      "Article presented or intercepted; contents checked against the ten general heads of the prohibited list",
+      "Local prohibitions applied next, by route and by origin/destination locality",
+      "Suspected injurious contents: detention plus immediate reference upward",
+      "Pin-fastened article: caught at posting, straight back; caught later, back via the RLO",
+      "Enactment contravention: confirmed goes back to the sender; suspect travels on for opening before the addressee",
+      "Dutiable import: held until the customs duty is paid",
+      "Prejudicial cover: disposal through the RLO; address-side stamp mimicry: bounce-back",
     ],
     detailedExplanation:
-      "This section works as three stacked filters. Clause 209 is the universal filter: ten numbered heads that apply to every inland article everywhere, supported by two technical Notes (what counts as inflammable, what counts as an explosive) and an Explanation about pins; the lottery head alone has an escape route, for Government lotteries, through a prescribed outside declaration. Clause 210 is the territorial filter: the same article can be lawful on one route and prohibited on another, so study it locality by locality — the all-India drug head with its two licensed channels, the two Andaman heads, the Punjab-and-Delhi head, the Kutch permit system with its notified drug schedule, and three plant-pest quarantines each backed by a quoted Government notification.\n\nClauses 211 and 212 form the treatment tier. Clause 211 governs articles dangerous to the mail or to postal staff: detention and immediate reference upward, with a two-stage return rule for pin-fastened articles. Clause 212 governs articles unlawful under some enactment: confirmed contravention sends the article back, mere suspicion lets it travel on for opening before the addressee, and unpaid customs duty blocks transmission of dutiable imports.\n\nClauses 213 and 214 police the outside of the article: clause 213 bans covers carrying prejudicial, party-political or offender-linked matter and routes contraventions to the RLO, while clause 214 reserves the address side for the address and the postage, so stamp look-alikes, dead stamps and their reproductions all send the article back. For the exam, always pair the ban with its consequence: what is banned (209, 210), where it is banned (210's localities), and what happens when it is caught (211, 212, 213(3), 214(3)).",
+      "This section works as three stacked filters. The general list is the universal filter: ten numbered heads that apply to every inland article everywhere, supported by two technical Notes (what counts as inflammable, what counts as an explosive) and an Explanation about pins; the lottery head alone has an escape route, for Government lotteries, through a prescribed outside declaration. The local list is the territorial filter: the same article can be lawful on one route and prohibited on another, so study it locality by locality — the all-India drug head with its two licensed channels, the two Andaman heads, the Punjab-and-Delhi head, the Kutch permit system with its notified drug schedule, and three plant-pest quarantines each backed by a quoted Government notification.\n\nThe injurious and enactment rules form the treatment tier. The injurious rule governs articles dangerous to the mail or to postal staff: detention and immediate reference upward, with a two-stage return rule for pin-fastened articles. The enactment rule governs articles unlawful under some enactment: confirmed contravention sends the article back, mere suspicion lets it travel on for opening before the addressee, and unpaid customs duty blocks transmission of dutiable imports.\n\nThe cover rules police the outside of the article: one bans covers carrying prejudicial, party-political or offender-linked matter and routes contraventions to the RLO, while the other reserves the address side for the address and the postage, so stamp look-alikes, dead stamps and their reproductions all send the article back. For the exam, always pair the ban with its consequence: what is banned, where it is banned, and what happens when it is caught.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I — Clause 209",
@@ -4278,12 +4908,12 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Recite the ten heads of clause 209 in printed order, with both Notes, the pins Explanation and the Government-lottery escape",
-      "Fix the value rule of clause 209(9) and how that value is determined",
-      "Apply the clause 209(7) Note: the two items the outside of a Government-lottery article must carry",
-      "Separate the two licensed drug channels of clause 210(a): Government consignments versus licensed chemists, condition by condition",
-      "Learn clause 210 locality by locality: the two Port Blair heads, Punjab and Delhi, the Kutch permit heads with the drug schedule, and the three quarantine heads",
-      "Distinguish the treatment clauses: 211 (injurious), 212 (enactment contravention and customs duty), 213 (prejudicial covers), 214 (address side)",
+      "Recite the ten heads of the prohibited list in printed order, with both Notes, the pins Explanation and the Government-lottery escape",
+      "Fix the value rule for gold and bullion and how that value is determined",
+      "Apply the lottery Note: the two items the outside of a Government-lottery article must carry",
+      "Separate the two licensed drug channels: Government consignments versus licensed chemists, condition by condition",
+      "Learn the local prohibitions locality by locality: the two Port Blair heads, Punjab and Delhi, the Kutch permit heads with the drug schedule, and the three quarantine heads",
+      "Distinguish the treatment rules: injurious articles, enactment contravention and customs duty, prejudicial covers, and the address side",
     ],
     pyqs: [
       {
@@ -4293,7 +4923,7 @@ export const academyChapters: AcademyChapter[] = [
           "Transmission of gold coin or bullion by inland post is prohibited when its value exceeds:",
         answer: "Rs 10,000",
         explanation:
-          "Clause 209(9) fixes the ceiling, and the valuation is locked to the moment and town of posting; above the limit only the insured route under clause 172 remains, never ordinary letter post.",
+          "The prohibited-articles value rule fixes the ceiling, and the valuation is locked to the moment and town of posting; above the limit only the insured route remains, never ordinary letter post.",
       },
       {
         year: 2022,
@@ -4302,22 +4932,22 @@ export const academyChapters: AcademyChapter[] = [
           "A postal article suspected to contain goods transmitted in contravention of an enactment is forwarded to the office of destination marked:",
         answer: "Doubtful",
         explanation:
-          "Clause 212(1): the mark lets a suspect travel onward for opening before the addressee — enforcement gains while the addressee's interest is protected.",
+          "The enactment rule: the mark lets a suspect travel onward for opening before the addressee — enforcement gains while the addressee's interest is protected.",
       },
       {
         year: 2024,
         examCode: "POSTMAN_MG",
         question:
-          "A postmaster suspects that the contents of an article are likely to injure the mails or harm postal staff. Under clause 211 he must:",
+          "A postmaster suspects that the contents of an article are likely to injure the mails or harm postal staff. On suspecting an injurious article he must:",
         answer: "Detain the article and send the case up at once for orders",
         explanation:
-          "Clause 211: the postmaster neither opens nor destroys on his own authority; pin-fastened articles follow the separate return rule of the same clause.",
+          "The injurious-articles rule: the postmaster neither opens nor destroys on his own authority; pin-fastened articles follow the separate return rule.",
       },
     ],
     memoryTricks: [
       "Big ten as 'A-O-D-S-A-L-N-G-R-C': Against-law, Obscene print, Dangerous substance, Sharp, Alive, Lottery, Newspaper, Gold, Rotating address, Obscene cover.",
-      "Technical anchors of clause 209: '200 flash, 90 spirits, 60 proof, 10-thousand gold'.",
-      "Drug geography: 'Chemists insure, Governments declare' — the two licensed channels of clause 210(a).",
+      "Technical anchors of the prohibited list: '200 flash, 90 spirits, 60 proof, 10-thousand gold'.",
+      "Drug geography: 'Chemists insure, Governments declare' — the two licensed channels of the local prohibitions.",
       "Kutch key: 'nine drugs, one permit' — the J&K prohibitions all hang on the Conservator's signature.",
       "Pins: 'caught at posting — straight back; caught later — RLO minus the pins'.",
       "Suspect flow: 'Sure — sender; Shady — onward for opening before the addressee'.",
@@ -4354,7 +4984,7 @@ export const academyChapters: AcademyChapter[] = [
       "Citizen services: Aadhaar enrolment and updation, PRS railway tickets, POPSK passport services, DakSewa app, helpline 18002666868 (8 AM - 8 PM, IVRS 24x7)",
     ],
     detailedExplanation:
-      "The organisation behind the products. The Department of Posts, trading as India Post, works under the Ministry of Communications and has been 'the backbone of the country's communication' for more than 150 years. Its apex management body is the Postal Services Board — the Chairman and seven Members holding the portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure, and Service Quality and Marketing; the Additional Secretary and Financial Advisor is a permanent invitee, and a senior Directorate officer serves as Secretary to the Board. The country is divided into 23 postal circles (each co-terminus with a State, with well-known mergers such as Gujarat with Daman and Diu and Dadra and Nagar Haveli, Kerala with Lakshadweep, Maharashtra with Goa, the North East Circle of six states, Punjab with Chandigarh, Tamil Nadu with Puducherry, and West Bengal with Sikkim and the Andaman and Nicobar Islands), each under a Chief Postmaster General; circles split into regions under Postmasters General and then into Postal and RMS Divisions. Besides these 23, the Base Circle caters to the Armed Forces through the Army Postal Service, headed by an Additional Director General in the rank of Major General — its officer cadre comes on deputation from civil posts, and 75 per cent of its other ranks are drawn from the Department of Posts. The network: 1,64,999 post offices — 1,49,385 rural and 15,614 urban — the largest in the world, supported by over 4,17,000 employees and Gramin Dak Sevaks, with 2,265 offices on Core Banking Solutions and 13,352 Aadhaar enrolment and updation centres.\n\nMail products. The domestic family on the website lists Letter, Letter Card, Post Card, Book Post, Literature for Blind, Periodical Post, Registered Newspaper, Gyan Post (concessional book transmission for students and learners), India Post Parcel (Retail) — the old Registered Parcel service reintroduced under this name, every parcel an accountable item, anything over 500 grams or 140 x 90 mm (or roll form 100 mm, length plus twice diameter 170 mm, with 2 mm tolerance) treated as a parcel, maximum 1.5 m length, 3 m length-plus-girth, 35 kg gross weight, postage fully prepaid — and India Post Parcel Last Mile. The premium family is led by Speed Post, introduced on 1 August 1986 for time-bound, secure delivery: a document item may weigh up to 500 grams with dimensions not exceeding 420 mm x 297 mm x 24 mm, and tariffs start at INR 47.00 (GST extra) for anywhere in the country and INR 19.00 (GST extra) local, for consignments up to 50 grams. Its current features include OTP-based secure delivery, online payment, SMS-based delivery notifications, convenient online booking, real-time delivery updates and user registration, with pick-up, Proof of Delivery, insurance and registration as value-added services. Speed Post Parcel, Logistics Post and contractual parcel products complete the premium tier. On 17 March 2026 the Department put a clock on Speed Post — the first time-definite guarantee in its history: 24 Speed Post promises next-day (D+1) delivery of documents and 24 Speed Post Parcel the same D+1 for goods, while 48 Speed Post promises delivery within 2 days (D+2), metro-to-metro across every pin code of New Delhi, Mumbai, Bengaluru, Chennai, Kolkata and Hyderabad. Book before the 4 PM cut-off at identified Post Offices; the premium tiers count calendar days, so Sundays are delivering days; and a missed D+1/D+2 date earns the sender the full postage back, claimed online within 7 days quoting the article number. The guaranteed tiers carry their own retail anchors (w.e.f. 1 August 2026 vide S.O. 4241(E), GST extra): 24 Speed Post opens at INR 38 local and INR 94 inter-metro up to 50 grams, 48 Speed Post at a flat INR 61 for any distance up to 50 grams, and July 2026 brought the first-ever postal definition of a document — paper-like, 500 grams or less, within 420 x 297 x 24 mm. The international tier offers EMS (the fastest documented service worldwide), the basic letter-post family (letters, postcards, aerogramme, printed papers including books and registered newspapers, literature for the blind, and the M Bag of bulk printed matter for one addressee), International Tracked Packet Service, and parcel post in three speeds — air parcel, surface airlifted (SAL) and surface parcel. Letter-post services reach 219 destinations; registration costs Rs 150 per article (Rs 750 per M Bag) above postage. Export of commercial items through the postal channel is supported by the DakGhar Niryat Kendra portals.\n\nBanking and remittances. The Post Office Savings Bank today carries the full small-savings portfolio with the website's current rates: Savings Account 4% per annum; National Savings Recurring Deposit 6.7% (quarterly compounded); Time Deposit 6.9% to 7.5% by period; Monthly Income Scheme 7.4% payable monthly; Senior Citizens Savings Scheme 8.2%; Public Provident Fund 7.1% (compounded yearly); Sukanya Samriddhi Account 8.2% (yearly compounded); Kisan Vikas Patra 7.5% with the amount doubling in 115 months (9 years and 7 months); Mahila Samman Savings Certificate 2023 at 7.5% compounded quarterly; and National Savings Certificate (VIII Issue) 7.7% compounded yearly, payable at maturity; the PM CARES for Children Scheme is administered without a declared rate of interest. Accounts open with the account-opening and KYC forms, PAN and Aadhaar (or listed substitutes — passport, driving licence, voter ID, MNREGA job card, NPR letter; date-of-birth proof is mandatory for Sukanya). Nomination is compulsory at opening and covers up to four individuals; change of nomination costs Rs 50 plus GST. Accounts transfer between CBS offices (and PPF/SSA/SCSS even between bank and post office) for Rs 100 plus GST. Maturity values below Rs 20,000 are paid in cash; Rs 20,000 and above only by account-payee cheque or transfer to a PO Savings Account. ePassbook offers balance enquiry and mini statements online; ebanking and mobile banking allow RD/TD opening, deposits, loans and statements. The money order today is the electronic eMO: a single money order may be issued for a maximum of ten thousand rupees without fractions of a rupee; payment is ordinarily made at the payee's address to the payee or an authorised person; a certificate of payment is issued on request within three months of booking; redirection is free on the payee's request with identity proof; the remitter may stop payment until the delivery office issues the order to the postman, refund then excluding commission; refusal sends the amount back, again excluding commission. India Post Payments Bank (IPPB), net banking, mutual fund products and ECS complete the banking shelf.\n\nInsurance. Postal Life Insurance, introduced on 1 February 1884 as a welfare scheme for postal employees, extended to the Telegraph Department in 1888, and in 1894 to female employees of the P&T Department when no other insurer covered female lives, is the oldest life insurer in the country, holding more than 50 lakh policies as on 31 March 2021. Eligibility has widened to employees of Central and State Governments, Defence and Para-Military services, PSUs, banks, educational institutions, local bodies, professionals (doctors, engineers, chartered accountants, MBAs, lawyers) and employees of companies listed on the NSE and BSE. Rural Postal Life Insurance, introduced on 24 March 1995 after the Malhotra Committee found in 1993 that only 22 per cent of the insurable population was insured and life insurance funds were just 10 per cent of gross household savings, exists to cover the rural public — especially weaker sections and women workers — exploiting the vast rural post-office network at low cost. The Department also distributes the Government's social security schemes PMSBY, PMJJBY and APY.\n\nStamps, philately and retail. Philately is the Department's cultural product — stamps as 'ambassadors of a nation's heritage' — served by the Philately website, philatelic bureaux, the 'Buy Stamps' portal and the SPARSH school programme; distinctive retail offerings include Gangajal (Ganga water delivered) and Holy Blessings. Citizen services bring the Government to the counter: Aadhaar enrolment and updation (13,352 centres), Passenger Reservation System railway tickets, Post Office Passport Seva Kendras with the Ministry of External Affairs, bill collection and sale of forms. The DakSewa app and the customer portal put tracking (Consignment, Money Order, Complaint IDs), postage calculation and e-receipts on the phone; the helpline 18002666868 works 8 AM to 8 PM with IVRS round the clock, 365 days (IPPB queries: 155299). The DIGIPIN initiative gives every address a standard national digital address code.\n\nBusiness services. The Book Now Pay Later (BNPL) scheme extends credit to bulk customers — a bulk customer being anyone giving Rs 10,000 worth of Speed Post business in a calendar month at a Speed Post booking office. The customer applies in the prescribed form, signs an agreement with the designated authority and furnishes a bank guarantee; the contract runs one year, renewable annually. Bills are prepared monthly and raised by the 7th day of the following month, payable in full by the last day of that month; default attracts penalty at 12 per cent per annum from the bill date. A bulk customer who declines credit and pays at booking gets a discount when the month's Speed Post business reaches Rs 50,000 or more. The rest of the business shelf: Direct Post (unaddressed mail), Media Post (advertising on postcards, letters and even mail vans), e-Post (email-to-post hybrid), e-Payment (collect-any-bill platform), franking solutions for machine-made impressions, and Direct Marketing services.\n\nThe legal backdrop. The Post Office Act, 2023 replaced the Indian Post Office Act, 1898, and the Post Office Regulations, 2024 — frequently cited on the current website for parcel and payment rules — now frame the operational detail. Examinees should present guide clauses as the classic rules and website products as the current practice; questions increasingly test the current names and numbers.",
+      "The organisation behind the products. The Department of Posts, trading as India Post, works under the Ministry of Communications and has been 'the backbone of the country's communication' for more than 150 years. Its apex management body is the Postal Services Board — the Chairman and seven Members holding the portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure, and Service Quality and Marketing; the Additional Secretary and Financial Advisor is a permanent invitee, and a senior Directorate officer serves as Secretary to the Board. The country is divided into 23 postal circles (each co-terminus with a State, with well-known mergers such as Gujarat with Daman and Diu and Dadra and Nagar Haveli, Kerala with Lakshadweep, Maharashtra with Goa, the North East Circle of six states, Punjab with Chandigarh, Tamil Nadu with Puducherry, and West Bengal with Sikkim and the Andaman and Nicobar Islands), each under a Chief Postmaster General; circles split into regions under Postmasters General and then into Postal and RMS Divisions. Besides these 23, the Base Circle caters to the Armed Forces through the Army Postal Service, headed by an Additional Director General in the rank of Major General — its officer cadre comes on deputation from civil posts, and 75 per cent of its other ranks are drawn from the Department of Posts. The network: 1,64,999 post offices — 1,49,385 rural and 15,614 urban — the largest in the world, supported by over 4,17,000 employees and Gramin Dak Sevaks, with 2,265 offices on Core Banking Solutions and 13,352 Aadhaar enrolment and updation centres.\n\nMail products. The domestic family on the website lists Letter, Letter Card, Post Card, Book Post, Literature for Blind, Periodical Post, Registered Newspaper, Gyan Post (concessional book transmission for students and learners), India Post Parcel (Retail) — the old Registered Parcel service reintroduced under this name, every parcel an accountable item, anything over 500 grams or 140 x 90 mm (or roll form 100 mm, length plus twice diameter 170 mm, with 2 mm tolerance) treated as a parcel, maximum 1.5 m length, 3 m length-plus-girth, 35 kg gross weight, postage fully prepaid — and India Post Parcel Last Mile. The premium family is led by Speed Post, introduced on 1 August 1986 for time-bound, secure delivery: a document item may weigh up to 500 grams with dimensions not exceeding 420 mm x 297 mm x 24 mm, and tariffs start at INR 47.00 (GST extra) for anywhere in the country and INR 19.00 (GST extra) local, for consignments up to 50 grams. Its current features include OTP-based secure delivery, online payment, SMS-based delivery notifications, convenient online booking, real-time delivery updates and user registration, with pick-up, Proof of Delivery, insurance and registration as value-added services. Speed Post Parcel, Logistics Post and contractual parcel products complete the premium tier. On 17 March 2026 the Department put a clock on Speed Post — the first time-definite guarantee in its history: 24 Speed Post promises next-day (D+1) delivery of documents and 24 Speed Post Parcel the same D+1 for goods, while 48 Speed Post promises delivery within 2 days (D+2), metro-to-metro across every pin code of New Delhi, Mumbai, Bengaluru, Chennai, Kolkata and Hyderabad. Book before the 4 PM cut-off at identified Post Offices; the premium tiers count calendar days, so Sundays are delivering days; and a missed D+1/D+2 date earns the sender the full postage back, claimed online within 7 days quoting the article number. The guaranteed tiers carry their own retail anchors (w.e.f. 1 August 2026 vide S.O. 4241(E), GST extra): 24 Speed Post opens at INR 38 local and INR 94 inter-metro up to 50 grams, 48 Speed Post at a flat INR 61 for any distance up to 50 grams, and July 2026 brought the first-ever postal definition of a document — paper-like, 500 grams or less, within 420 x 297 x 24 mm. The international tier offers EMS (the fastest documented service worldwide), the basic letter-post family (letters, postcards, aerogramme, printed papers including books and registered newspapers, literature for the blind, and the M Bag of bulk printed matter for one addressee), International Tracked Packet Service, and parcel post in three speeds — air parcel, surface airlifted (SAL) and surface parcel. Letter-post services reach 219 destinations; registration costs Rs 150 per article (Rs 750 per M Bag) above postage. Export of commercial items through the postal channel is supported by the DakGhar Niryat Kendra portals.\n\nBanking and remittances. The Post Office Savings Bank today carries the full small-savings portfolio with the website's current rates: Savings Account 4% per annum; National Savings Recurring Deposit 6.7% (quarterly compounded); Time Deposit 6.9% to 7.5% by period; Monthly Income Scheme 7.4% payable monthly; Senior Citizens Savings Scheme 8.2%; Public Provident Fund 7.1% (compounded yearly); Sukanya Samriddhi Account 8.2% (yearly compounded); Kisan Vikas Patra 7.5% with the amount doubling in 115 months (9 years and 7 months); Mahila Samman Savings Certificate 2023 at 7.5% compounded quarterly; and National Savings Certificate (VIII Issue) 7.7% compounded yearly, payable at maturity; the PM CARES for Children Scheme is administered without a declared rate of interest. Accounts open with the account-opening and KYC forms, PAN and Aadhaar (or listed substitutes — passport, driving licence, voter ID, MNREGA job card, NPR letter; date-of-birth proof is mandatory for Sukanya). Nomination is compulsory at opening and covers up to four individuals; change of nomination costs Rs 50 plus GST. Accounts transfer between CBS offices (and PPF/SSA/SCSS even between bank and post office) for Rs 100 plus GST. Maturity values below Rs 20,000 are paid in cash; Rs 20,000 and above only by account-payee cheque or transfer to a PO Savings Account. ePassbook offers balance enquiry and mini statements online; ebanking and mobile banking allow RD/TD opening, deposits, loans and statements. The money order today is the electronic eMO: a single money order may be issued for a maximum of ten thousand rupees without fractions of a rupee; payment is ordinarily made at the payee's address to the payee or an authorised person; a certificate of payment is issued on request within three months of booking; redirection is free on the payee's request with identity proof; the remitter may stop payment until the delivery office issues the order to the postman, refund then excluding commission; refusal sends the amount back, again excluding commission. India Post Payments Bank (IPPB), net banking, mutual fund products and ECS complete the banking shelf.\n\nInsurance. Postal Life Insurance, introduced on 1 February 1884 as a welfare scheme for postal employees, extended to the Telegraph Department in 1888, and in 1894 to female employees of the P&T Department when no other insurer covered female lives, is the oldest life insurer in the country, holding more than 50 lakh policies as on 31 March 2021. Eligibility has widened to employees of Central and State Governments, Defence and Para-Military services, PSUs, banks, educational institutions, local bodies, professionals (doctors, engineers, chartered accountants, MBAs, lawyers) and employees of companies listed on the NSE and BSE. Rural Postal Life Insurance, introduced on 24 March 1995 after the Malhotra Committee found in 1993 that only 22 per cent of the insurable population was insured and life insurance funds were just 10 per cent of gross household savings, exists to cover the rural public — especially weaker sections and women workers — exploiting the vast rural post-office network at low cost. The Department also distributes the Government's social security schemes PMSBY, PMJJBY and APY.\n\nStamps, philately and retail. Philately is the Department's cultural product — stamps as 'ambassadors of a nation's heritage' — served by the Philately website, philatelic bureaux, the 'Buy Stamps' portal and the SPARSH school programme; distinctive retail offerings include Gangajal (Ganga water delivered) and Holy Blessings. Citizen services bring the Government to the counter: Aadhaar enrolment and updation (13,352 centres), Passenger Reservation System railway tickets, Post Office Passport Seva Kendras with the Ministry of External Affairs, bill collection and sale of forms. The DakSewa app and the customer portal put tracking (Consignment, Money Order, Complaint IDs), postage calculation and e-receipts on the phone; the helpline 18002666868 works 8 AM to 8 PM with IVRS round the clock, 365 days (IPPB queries: 155299). The DIGIPIN initiative gives every address a standard national digital address code.\n\nBusiness services. The Book Now Pay Later (BNPL) scheme extends credit to bulk customers — a bulk customer being anyone giving Rs 10,000 worth of Speed Post business in a calendar month at a Speed Post booking office. The customer applies in the prescribed form, signs an agreement with the designated authority and furnishes a bank guarantee; the contract runs one year, renewable annually. Bills are prepared monthly and raised by the 7th day of the following month, payable in full by the last day of that month; default attracts penalty at 12 per cent per annum from the bill date. A bulk customer who declines credit and pays at booking gets a discount when the month's Speed Post business reaches Rs 50,000 or more. The rest of the business shelf: Direct Post (unaddressed mail), Media Post (advertising on postcards, letters and even mail vans), e-Post (email-to-post hybrid), e-Payment (collect-any-bill platform), franking solutions for machine-made impressions, and Direct Marketing services.\n\nThe legal backdrop. The Post Office Act, 2023 replaced the Indian Post Office Act, 1898, and the Post Office Regulations, 2024 — frequently cited on the current website for parcel and payment rules — now frame the operational detail. Examinees should present the Guide's rules as the classic rules and website products as the current practice; questions increasingly test the current names and numbers.",
     importantRules: [
       {
         ruleNumber: "India Post website — Speed Post",
@@ -4502,7 +5132,7 @@ export const academyChapters: AcademyChapter[] = [
     // sub-clauses appear as separate blocks inside each card.
     vol5Definitions,
     examFocus: [
-      "Define Postmaster-General (all four ranks plus the includes clause) and Superintendent (with the first-class-Postmaster inclusion)",
+      "Define Postmaster-General (all four ranks plus the inclusion wording) and Superintendent (with the first-class-Postmaster inclusion)",
       "Sort the bag family into due bags versus non-due/unusual mails with the exceptions (registered bag always made; parcel bag never due)",
       "Quote the bundle thresholds (station above 14, territorial 25 and above) and the check-slip colour code with its markings",
       "Distinguish set of a section from set of a Mail Office (same hours both directions versus numbered from zero hours; Batch A/B alternate nights)",
@@ -4767,7 +5397,7 @@ export const academyChapters: AcademyChapter[] = [
       "The printed-matter family from the official website, word for word: Literature for the Blind (postage-free), Periodical Post under the Press and Registration of Periodicals Act, 2023, the Registered Newspaper, and Gyan Post — the concessional trackable product for educational books with its own weight band and infringement rule.",
     whyThisTopicExists: "",
     realPostalExample:
-      "A university presses 40 copies of its course books for correspondence students and books them as Gyan Post. Each packet carries the inscription \"Gyan Post\", weighs between the 300-gram minimum and the 5-kg ceiling, holds no regular publication and no price list, and travels by surface as a trackable item. One packet is later found to contain a monthly magazine — not eligible — so it is treated as India Post Parcel (Retail) and charged on delivery with double the deficiency, exactly as the website's infringement clause provides.",
+      "A university presses 40 copies of its course books for correspondence students and books them as Gyan Post. Each packet carries the inscription \"Gyan Post\", weighs between the 300-gram minimum and the 5-kg ceiling, holds no regular publication and no price list, and travels by surface as a trackable item. One packet is later found to contain a monthly magazine — not eligible — so it is treated as India Post Parcel (Retail) and charged on delivery with double the deficiency, exactly as the website's infringement rule provides.",
     visualWorkflow: [
       "Literature for the Blind — no postage chargeable; air mail fee chargeable for transmission by air",
       "Literature for the Blind — plates, discs, films, tapes and wires for the blind, to or from an officially recognised institution",
@@ -5413,7 +6043,7 @@ export const academyChapters: AcademyChapter[] = [
       "Retail Post — more than 150,000 Post Offices; collection of electricity bills, taxes, other bills and fees for the Government",
     ],
     detailedExplanation:
-      "India Post has been connecting people, businesses and communities across the globe through its international mail services for decades. Today, customers can avail themselves of a range of international mail products, including International Letter Post items, Air Parcel, Express Mail Service (EMS) and International Tracked Packet Service, enabling individuals and businesses to stay connected with customers, families and partners worldwide.\n\nYour Gateway to Global Markets — India Post also provides a convenient and accessible channel for commercial exports, supporting MSMEs, artisans, farmers, handicraft producers, entrepreneurs and exporters in taking their products to international markets. Customers can book export consignments conveniently through the Self-Service Portal, Dak Ghar Niryat Kendra (DNK) Portal or at Post Office counters. Exporters can also avail themselves of applicable export benefits, while digital payment facilities make postage payment simple and convenient. A range of value-added services, including Registration, Insurance, Proof of Delivery (POD) and Delivery Duty Paid (DDP) etc., further enhances the convenience of the customers. With its extensive postal network, digital platforms and customer-centric export solutions, India Post is helping reach Indian products to global customers and bringing the world closer to India.\n\nIndia Post can help your business grow through Retail Post. Through 'Retail Post' Department offers convenience to the general public by making third party products and services available in their vicinity through select Post Offices. Retail Post leverages the vast network of more than 150,000 Post Offices across the country.\n\nUnder Retail Post, a range of services are offered including the collection of electricity bills, collection of taxes, collection of other bills and fee for the Government etc. Further, under Retail Post, the Post Office sells application forms. The payment to the customer will be done through e-Payment according to the biller id.\n\nThe Post Office network is used to sell third party products and services like sale of application forms of various educational institutions and recruiting agencies, sale of Railway Reservation Tickets, sale of Rakhi envelopes, address verification service etc.\n\nPost Offices are being transformed into a one stop shop to provide a range of utility services to the customers in association with third partner.",
+      "This chapter is the official website's own presentation of the international shelf and the retail counter — the rule cards below quote the website word for word, so this page stays deliberately short: it gives you the shape of the material and leaves the exact wording to the cards.\n\nThe international shelf has four product families to keep apart: the letter-post family (letters, postcards, printed papers, literature for the blind), the parcel family organised by speed of conveyance, EMS as the fastest documented service, and the International Tracked Packet Service sitting between letter post and parcel for lightweight goods. Alongside them runs the export channel — commercial exporters and small producers book through the Dak Ghar Niryat Kendra portals or the self-service portal, with registration, insurance, proof of delivery and delivery-duty-paid available as add-ons.\n\nRetail Post is the counter turned shopfront: third-party products and services — utility bill and tax collection, sale of application forms, railway reservation tickets — carried to the customer's vicinity through the countrywide network, with e-Payment settling each collection to the biller. The exam's habit on this chapter is matching: product to promise, channel to customer, service to fee. Learn the pairings from the cards, where the website's phrasing is preserved exactly.",
     importantRules: [
       {
         ruleNumber: "International Letter Post — booking and network",

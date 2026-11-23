@@ -34,6 +34,7 @@ import {
   alsoAskedIn,
   chapterReadingMinutes,
   chapterRuleCount,
+  chapterStudyCardCount,
   paperStudyGroups,
   type AcademyBook,
   type ExamTrack,
@@ -386,7 +387,10 @@ function PaperSection({
                               </span>
                               <span className="mt-0.5 flex items-center gap-2 text-[11px] text-muted-foreground">
                                 <Clock className="h-3 w-3" aria-hidden /> {chapterReadingMinutes(chapter)} min ·{" "}
-                                {chapterRuleCount(chapter)} rules · {chapter.pyqs.length} PYQs
+                                {chapter.sections?.length
+                                  ? `${chapterStudyCardCount(chapter)} study cards`
+                                  : `${chapterRuleCount(chapter)} rules`}{" "}
+                                · {chapter.pyqs.length} PYQs
                               </span>
                             </span>
                             <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" aria-hidden />

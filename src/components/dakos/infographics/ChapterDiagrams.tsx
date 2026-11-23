@@ -34,6 +34,16 @@ import type {
 } from "@/data/academyDiagrams";
 import type { StudyPack } from "@/data/academyStudyPacks";
 
+/** Citations shown to the reader speak in manual names and sections,
+ *  not clause numbers — "Clause N" wording is stripped from display. */
+function declause(citation: string): string {
+  return citation
+    .replace(/\s*[—–-]\s*Clauses?\s+\d+[A-Za-z]*(?:\s*(?:[-–]|to)\s*\d+[A-Za-z]*)?/gi, "")
+    .replace(/,\s*Clauses?\s+\d+[A-Za-z]*(?:\s*(?:[-–]|to)\s*\d+[A-Za-z]*)?/gi, "")
+    .replace(/\s*\(\s*Clauses?\s+[^)]*\)/gi, "")
+    .trim();
+}
+
 /* ── Tone palette — every tone gets a full outfit ─────────────────────── */
 
 interface ToneOutfit {
@@ -450,7 +460,7 @@ function OfficialDataStrip({
               <p className="text-[10px] leading-4 text-white/70">{stat.sub}</p>
             )}
             <p className="mt-1 text-[9px] font-semibold uppercase tracking-wider text-emerald-100/80">
-              {stat.source}
+              {declause(stat.source)}
             </p>
           </div>
         ))}
@@ -487,6 +497,35 @@ export function ChapterDiagramBoard({ pack }: { pack: ChapterVisualPack }) {
   );
 }
 
+/* ── Single diagram — for structured chapter sections that place each
+ *    visual exactly where it belongs in the chapter's own order ──────── */
+
+export function SingleChapterDiagram({ diagram }: { diagram: ChapterDiagram }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.35 }}
+    >
+      <DiagramShell diagram={diagram}>
+        {diagram.kind === "hierarchy" && <HierarchyView diagram={diagram} />}
+        {diagram.kind === "flow" && <FlowView diagram={diagram} />}
+        {diagram.kind === "compare" && <CompareView diagram={diagram} />}
+        {diagram.kind === "timeline" && <TimelineView diagram={diagram} />}
+        {diagram.kind === "matrix" && <MatrixView diagram={diagram} />}
+        {diagram.kind === "statgrid" && <StatGridView diagram={diagram} />}
+      </DiagramShell>
+    </motion.div>
+  );
+}
+
+/* ── The official-data strip, on its own — for section blocks ────────── */
+
+export function ChapterOfficialDataStrip({ stats }: { stats: ChapterVisualPack["officialData"] }) {
+  return <OfficialDataStrip stats={stats} />;
+}
+
 /* ── Official volumes block — extracts + tables from the study pack ───── */
 
 export function OfficialVolumesBlock({ pack }: { pack: StudyPack }) {
@@ -504,14 +543,14 @@ export function OfficialVolumesBlock({ pack }: { pack: StudyPack }) {
                 aria-hidden
               />
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
-                From the official volume
+                {extract.origin ?? "From the official volume"}
               </p>
               <p className="mt-2 text-sm font-black leading-5">{extract.heading}</p>
               <p className="mt-2 border-l-2 border-violet-400 pl-3 text-sm leading-7 text-foreground/90 dark:border-violet-700">
                 {extract.text}
               </p>
               <footer className="mt-2.5 font-mono text-[10px] text-muted-foreground">
-                {extract.source}
+                {declause(extract.source)}
               </footer>
             </blockquote>
           ))}

@@ -130,15 +130,15 @@ export const studyPacksPosb: StudyPack[] = [
     deepDiveAddendum: [
       {
         heading: "Silent vs dormant: two different sleeps",
-        text: "Silent and dormant are two different conditions, and mixing them up costs marks. Silent is a low-balance state: the balance stays below Rs 500 between the 10th and the last day of a month, but the account remains fully operational. Dormant is an inactivity state: no customer-induced transaction for three full financial years, and the account is frozen until reactivation. Reactivation needs fresh KYC, a reactivation application and a deposit of at least Rs 500. System entries such as interest credit do not count; only customer-induced transactions reset the clock.",
+        text: "Silent and dormant are two different conditions, and mixing them up costs marks — the lesson above defines both. What completes the picture is the reactivation file: fresh KYC, a reactivation application and a deposit of at least Rs 500. System entries such as interest credit do not count; only customer-induced transactions reset the clock.",
       },
       {
         heading: "Death claims: with nomination and without",
-        text: "With a registered nomination, the claimant files Form B with the death certificate and KYC, and the office pays the balance to the nominee by share within thirty days. Without nomination, legal heirs normally need a succession certificate, but for balances up to Rs 5 lakh they may claim through an indemnity bond with surety. In a joint either-or-survivor account the survivor continues on production of the death certificate; a jointly operated account stays frozen until the heirs are settled. The passbook and claim form complete the file.",
+        text: "When there is no registered nomination, legal heirs normally need a succession certificate, but for balances up to Rs 5 lakh they may claim through an indemnity bond with surety. In a joint either-or-survivor account the survivor continues on production of the death certificate; a jointly operated account stays frozen until the heirs are settled. The passbook and claim form complete the file.",
       },
       {
         heading: "Passbook discipline",
-        text: "The passbook is the primary record of the account. It must be presented at the counter for deposits and withdrawals, and it can be updated at any CBS post office, not just the home office. It shows the account number, the holder's photo, every transaction with running balance, and the yearly interest credit. If lost, the customer reports to the home office, pays Rs 50, and a duplicate is issued with the full history reprinted. On closure the passbook is retained by the office and the account is closed in CBS.",
+        text: "It must be presented at the counter for deposits and withdrawals, and it can be updated at any CBS post office, not just the home office. It shows the account number, the holder's photo, every transaction with running balance, and the yearly interest credit.",
       },
       {
         heading: "Conversion at majority and standing instructions",
@@ -147,19 +147,9 @@ export const studyPacksPosb: StudyPack[] = [
     ],
     officialExtracts: [
       {
-        heading: "Withdrawals and cash limits",
-        text: "Withdrawals are made by withdrawal slip or cheque against the available balance. Cash payment at the counter is made up to Rs 20,000; larger payments are made by cheque or NEFT. Cash deposits above Rs 50,000 in a day require PAN.",
-        source: "POSB scheme rules (SB operation rules)",
-      },
-      {
         heading: "Dormancy and reactivation",
         text: "An account in which no customer-induced transaction has taken place for three financial years becomes dormant and shall not be operated until it is reactivated. Reactivation requires fresh KYC, a reactivation application and a deposit of not less than Rs 500.",
         source: "POSB scheme rules (SB operation rules)",
-      },
-      {
-        heading: "Payment to the nominee",
-        text: "On the death of the depositor, the nominee shall be paid the balance on submission of the claim in Form B with the death certificate. Payment is made within thirty days of the claim.",
-        source: "POSB scheme rules (SB closure rules)",
       },
     ],
     officialTables: [
@@ -342,11 +332,11 @@ export const studyPacksPosb: StudyPack[] = [
     deepDiveAddendum: [
       {
         heading: "Only the 5-year TD saves tax",
-        text: "Section 80C deduction up to Rs 1.5 lakh applies only to the 5-year TD principal, in the year of deposit. The 1, 2 and 3-year TDs give no 80C at all. Interest on every TD is taxable, and TDS applies at 10% when interest exceeds Rs 40,000 a year, or Rs 50,000 for senior citizens. Depositors below the taxable limit can stop TDS by filing Form 15G, and senior citizens file Form 15H. Taxpayers wanting deduction plus liquidity should ladder tenures and reserve the 80C claim for the 5-year block.",
+        text: "The 1, 2 and 3-year TDs give no 80C at all — the deduction window opens only for the 5-year TD, as the lesson notes. Interest on every TD is taxable, and TDS applies at 10% when interest exceeds Rs 40,000 a year, or Rs 50,000 for senior citizens. Depositors below the taxable limit can stop TDS by filing Form 15G, and senior citizens file Form 15H. Taxpayers wanting deduction plus liquidity should ladder tenures and reserve the 80C claim for the 5-year block.",
       },
       {
         heading: "Two payout options, chosen once",
-        text: "At opening the depositor picks either annual payout, where interest is credited yearly to the linked SB account, or compounded payout, where interest is reinvested and paid with the principal on maturity. The choice cannot be changed mid-tenure. Quarterly compounding lifts the effective yield above the headline rate: 7.0% compounded quarterly yields about 7.19% a year, and a Rs 1,00,000 one-year TD at 7.0% returns Rs 1,07,186. If the depositor does nothing at maturity, the amount moves to SB and thereafter earns only 4%.",
+        text: "At opening the depositor picks either annual payout, where interest is credited yearly to the linked SB account, or compounded payout, where interest is reinvested and paid with the principal on maturity. The choice cannot be changed mid-tenure. Quarterly compounding lifts the effective yield above the headline rate: 7.0% compounded quarterly yields about 7.19% a year, and a Rs 1,00,000 one-year TD at 7.0% returns Rs 1,07,186.",
       },
       {
         heading: "Breaking a TD: the 6-month rule",
@@ -362,11 +352,6 @@ export const studyPacksPosb: StudyPack[] = [
       {
         heading: "Interest",
         text: "Interest accrues at the notified rate and is compounded quarterly. It may be paid annually to the linked savings account or reinvested and paid on maturity, as chosen at the time of opening.",
-        source: "TD Rules 2019",
-      },
-      {
-        heading: "Premature closure",
-        text: "Premature closure is permitted after six months from the date of deposit; interest is paid at the rate applicable to the savings account for the entire period of deposit.",
         source: "TD Rules 2019",
       },
     ],
@@ -543,22 +528,17 @@ export const studyPacksPosb: StudyPack[] = [
       },
       {
         heading: "Joint SCSS with spouse",
-        text: "SCSS may be held jointly with the spouse. The first holder must be the eligible senior; the spouse's age does not matter. For the Rs 30 lakh ceiling and for tax, the entire deposit is deemed to belong to the first holder. A senior may also spread multiple accounts across offices, but the combined holding must stay within Rs 30 lakh. On death, the account closes and the nominee or legal heirs are paid the principal plus accrued interest at the contracted rate, with no penalty on closure due to death.",
+        text: "SCSS may be held jointly with the spouse — eligibility and the Rs 30 lakh ceiling both attach to the first holder alone, as the lesson notes. A senior may also spread multiple accounts across offices, but the combined holding must stay within Rs 30 lakh. On death, the account closes and the nominee or legal heirs are paid the principal plus accrued interest at the contracted rate, with no penalty on closure due to death.",
       },
       {
         heading: "Quarterly payout and the extension block",
-        text: "Interest is credited on 1st April, July, October and January to the linked SB account. On Rs 30 lakh at 8.2%, that is Rs 61,500 a quarter, Rs 2,46,000 a year. At maturity the depositor may extend once by three years by applying within one year of maturity; during the extension the rate then prevailing applies, still paid quarterly. The alternative is closing and opening a fresh account, which locks the new rate for five years but must respect the same Rs 30 lakh combined cap.",
+        text: "On Rs 30 lakh at 8.2%, the quarterly credit works out to Rs 61,500 — Rs 2,46,000 a year — landing on the linked SB account each 1st of April, July, October and January. At maturity the depositor may extend once by three years by applying within one year of maturity; during the extension the rate then prevailing applies, still paid quarterly. The alternative is closing and opening a fresh account, which locks the new rate for five years but must respect the same Rs 30 lakh combined cap.",
       },
     ],
     officialExtracts: [
       {
         heading: "Eligibility",
         text: "An account may be opened by a citizen who has attained the age of sixty years. A person aged 55 to 60 who has retired on superannuation or under VRS may open an account within one month of retirement; retired defence personnel aged 50 to 60 enjoy the same window. Non-resident Indians and HUF are not eligible.",
-        source: "SCSS 2019 rules",
-      },
-      {
-        heading: "Deposit and interest",
-        text: "The account may be opened with a minimum of Rs 1,000 and a maximum of Rs 30 lakh. Interest at the notified rate is payable quarterly and is credited to the linked savings account on the first day of April, July, October and January.",
         source: "SCSS 2019 rules",
       },
       {

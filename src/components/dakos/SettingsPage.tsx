@@ -234,7 +234,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.12</Badge>
+        <Badge variant="outline" className="text-[10px] py-0">v1.13</Badge>
       </header>
 
       {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
@@ -436,7 +436,17 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.12", date: "6 Nov 2026", current: true,
+    version: "v1.13", date: "23 Nov 2026", current: true,
+    title: "The Academy reads like the book — syllabus order, nothing repeated",
+    changes: [
+      { kind: "content", text: "Chapters re-authored as syllabus-ordered sections — every heading now comes from the syllabus topic, the guide or manual's own printed title, or the official website's page title; invented headings and every visible “Clause” label are gone" },
+      { kind: "content", text: "India Post website material woven in beside the book's text — today's organisation chart (the ministry and the Postal Services Board as on 08.10.2026), the 23-Circle governance text and the official network figures — while the 1985 Guide's sixteen-circle table stays as exam canon" },
+      { kind: "content", text: "Nothing dropped, nothing repeated: every rule, extract, table and diagram now sits inside its own section — the address chapter regains its printed two-column order, the four model addresses and the definite/indefinite examples; the delivery chapter gains the free delivery area, window, afternoon and special delivery" },
+      { kind: "fixed", text: "Rule cards on the remaining chapters carry the manual's own printed headings (Sealing, Letter Boxes, Postman's book…) instead of a generic label; the chapter list counts study cards honestly for re-authored chapters" },
+    ],
+  },
+  {
+    version: "v1.12", date: "6 Nov 2026",
     title: "The postmaster's copy of the Door Book",
     changes: [
       { kind: "new", text: "The Developer Console opens on the Door Book — after admin login, the register itself: every name signed at the door, newest first, with first-seen times and the live count — the admin's eyes only" },

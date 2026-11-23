@@ -302,12 +302,7 @@ export const studyPacksRms: StudyPack[] = [
   // ==========================================================================
   {
     chapterId: "ch-24-mail-guard-responsibilities",
-    deepDiveAddendum: [
-      {
-        heading: "How Volume VII organises the twelve syllabus topics",
-        text: "The exam's Volume VII block is not one chapter of the manual but three: Chapter II, 'General Rules for Transit Sections and Mail Offices', supplies topics (a) to (i) as its Rules 20 to 46; Chapter IV, 'Transit Sections and Transit Mail Offices', supplies the Mail Guard's duties (Rule 105) and his final duties (Rule 115); and Chapter V, 'Record Offices', supplies the B Orders, T.B. Orders and the A orders of Rules 137 and 142. Read in that order, the twelve topics form one working day of a set — from the stamps and seals and the portfolio, through the exchange and disposal of mails, to the mail abstract, the daily report and the final duties before quitting the van or office.",
-      },
-    ],
+    deepDiveAddendum: [],
     officialExtracts: [
       {
         heading: "Books supplied to each set (the rule between syllabus topics a and b)",
