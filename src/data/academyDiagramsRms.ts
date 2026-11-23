@@ -906,7 +906,7 @@ export const visualPacksRms: ChapterVisualPack[] = [
               },
               {
                 label: "Money first, article next",
-                sub: "PO Guide Clause 48 — no delivery without payment",
+                sub: "The payment rule — no delivery without payment",
               },
               {
                 label: "Witness for the illiterate",

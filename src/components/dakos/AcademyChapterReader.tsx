@@ -3,22 +3,27 @@
 /**
  * Academy Chapter Reader — the continuous-scroll study experience.
  *
- * One chapter, read like an open PDF: every section flows down a
- * single continuous column — Start here → A day at the post office →
- * The chain, step by step → Diagrams & official data → The complete
- * chapter → the official extracts → the book's rules → Exam focus →
- * PYQ practice → Memory tricks & finish. Each section appears exactly
- * ONCE and carries material found nowhere else in the flow: no
- * recaps of earlier prose, no repeated explanations, no split lists
- * — all rules, all PYQs and the whole dictionary each live on their
- * own single page.
+ * One chapter, read like an open book: the content flows down a single
+ * continuous column and the page number follows the scroll. Chapters
+ * authored with `sections` (the structured model) render in the
+ * syllabus's own order — each section's heading comes verbatim from the
+ * syllabus topic list, the referred guide/manual's own section title or
+ * the official website's page title, never invented. Inside a section,
+ * sub-headings become cards, tables and diagrams placed exactly where
+ * they belong, and material from the India Post website is woven in
+ * beside the book's text instead of living on a separate page.
  *
- * The page number follows the scroll: a scroll-spy keeps the fixed
- * bottom bar's counter ("Page N of M") pinned to the section in
- * view, and its Previous / Next buttons (plus the ← / → keys) glide
- * to the neighbouring sections — the last page's Next becomes the
- * Next chapter button. The left rail (xl screens) lists the pages
- * and highlights the one in view.
+ * Chapters still on the legacy prose fields get the same discipline with
+ * standard textbook headings: Introduction, the complete lesson, the
+ * official extracts, the important rules, Points to remember, Previous
+ * year questions and Memory aids — every list on its own single page,
+ * nothing repeated.
+ *
+ * The fixed bottom bar carries the Previous / Next buttons (plus the
+ * ← / → keys); its counter ("Page N of M") is pinned to the section in
+ * view by a scroll-spy, and the last page's Next becomes the Next
+ * chapter button. The left rail (xl screens) lists the pages and
+ * highlights the one in view.
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -38,13 +43,16 @@ import {
   Lightbulb,
   ListChecks,
   ListOrdered,
-  MapPin,
   NotebookPen,
   Scale,
   Sparkles,
   Timer,
 } from "lucide-react";
-import type { AcademyChapter } from "@/data/academyChapters";
+import type {
+  AcademyChapter,
+  ChapterSectionBlock,
+  ChapterSection,
+} from "@/data/academyChapters";
 import { VOL5_SOURCE, type Vol5Definition } from "@/data/academyVol5Definitions";
 import {
   alsoAskedIn,
@@ -54,21 +62,20 @@ import {
   type AcademyBook,
   type ExamTrack,
 } from "@/data/academyLibrary";
-import { getChapterVisualPack } from "@/data/academyDiagrams";
+import { getChapterVisualPack, type ChapterVisualPack } from "@/data/academyDiagrams";
 import { getStudyPack } from "@/data/academyStudyPacks";
 import {
   ChapterDiagramBoard,
+  ChapterOfficialDataStrip,
   OfficialVolumesBlock,
+  SingleChapterDiagram,
 } from "@/components/dakos/infographics/ChapterDiagrams";
 import { StatTile } from "@/components/dakos/infographics/InfographicKit";
 
-/* ── Rule-card tone cycle — simple and professional ───────────────────
+/* ── Card tone cycle — simple and professional ─────────────────────────
    Three muted tones (warm amber / cool teal / soft rose) rotate slowly
-   through the rule list: enough colour to keep a long chapter scannable,
-   calm enough to read like a printed book. The verbatim book text
-   inside each card is split on blank lines — every sub-clause /
-   proviso / Note becomes its own indented block with clear spacing
-   between them. */
+   through the sub-heading cards and rule list: enough colour to keep a
+   long chapter scannable, calm enough to read like a printed book. */
 
 const RULE_TINTS = [
   {
@@ -94,7 +101,7 @@ const RULE_TINTS = [
   },
 ] as const;
 
-/* ── Dictionary card tones — matching the rule cycle ────────────────── */
+/* ── Dictionary card tones — matching the card cycle ─────────────────── */
 
 const DEF_TINTS = [
   { chip: "bg-amber-500 dark:bg-amber-600", card: "bg-amber-50/60 dark:bg-amber-950/25", edge: "border-amber-200/90 dark:border-amber-900/50", term: "text-amber-900 dark:text-amber-100", label: "text-amber-700 dark:text-amber-300", line: "border-l-amber-400 dark:border-l-amber-700", sub: "bg-amber-100/50 dark:bg-amber-950/40" },
@@ -104,26 +111,29 @@ const DEF_TINTS = [
 
 /* ── The page model ────────────────────────────────────────────────────
    The chapter is laid out as an ordered list of sections. Long lists
-   are never split: the rules, the PYQs and the dictionary each occupy
-   exactly one page, so no heading ever repeats itself down the flow. */
+   are never split: the rules, the questions and the dictionary each
+   occupy exactly one page, so no heading ever repeats itself down the
+   flow. */
 
 type PageKind =
-  | "start"
-  | "example"
-  | "workflow"
+  | "opening"
+  | "section"
+  | "bookmap"
+  | "lesson"
   | "diagrams"
-  | "deep"
   | "volumes"
   | "rules"
   | "dictionary"
-  | "exam"
+  | "pointers"
   | "pyq"
-  | "final";
+  | "memory";
 
 interface ReaderPage {
   kind: PageKind;
   /** Short label shown in the rail and the bottom bar. */
   label: string;
+  /** For "section" pages: the section data itself. */
+  section?: ChapterSection;
 }
 
 /** The vertical line (px from the viewport top) a section must cross
@@ -138,14 +148,31 @@ function scrollRoot(): HTMLElement {
   return (document.querySelector("main") as HTMLElement | null) ?? document.documentElement;
 }
 
+/** The exams and the syllabus speak in topics and manual section names,
+ *  not in clause numbers — so the reader shows rule citations the same
+ *  way: the manual's name and its own printed section title, with
+ *  "Clause N" wording stripped. ("Rule N" stays where the manual itself
+ *  uses rule numbers, as Volume V's syllabus-listed dictionary does.) */
+function displayRuleNumber(ruleNumber: string): string {
+  return ruleNumber
+    .replace(/\s*[—–-]\s*Clauses?\s+\d+[A-Za-z]*(?:\s*(?:[-–]|to)\s*\d+[A-Za-z]*)?/gi, "")
+    .replace(/,\s*Clauses?\s+\d+[A-Za-z]*(?:\s*(?:[-–]|to)\s*\d+[A-Za-z]*)?/gi, "")
+    .replace(/^Clauses?\s+\d+[A-Za-z]*(?:\s*(?:[-–]|to)\s*\d+[A-Za-z]*)?\s*[—–-]\s*/i, "")
+    .trim();
+}
+
 function SectionHeading({
   index,
   label,
   icon: Icon,
+  tag,
 }: {
   index: number;
   label: string;
   icon: typeof Timer;
+  /** Provenance of the heading — "Syllabus topic · PO Guide Part I" and
+   *  the like — shown small beside the rule line. */
+  tag?: string;
 }) {
   return (
     <div className="flex items-center gap-3">
@@ -153,10 +180,142 @@ function SectionHeading({
         {String(index).padStart(2, "0")}
       </span>
       <h2 className="text-xs font-black uppercase tracking-[0.16em] sm:text-sm">{label}</h2>
-      <span className="h-px flex-1 bg-border" aria-hidden />
+      {tag && (
+        <span className="hidden min-w-0 truncate text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground/70 md:inline">
+          {tag}
+        </span>
+      )}
+      <span className="h-px min-w-4 flex-1 bg-border" aria-hidden />
       <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
     </div>
   );
+}
+
+/* ── Section blocks — the structured chapter's building stones ───────── */
+
+function SectionBlockView({
+  block,
+  toneIndex,
+  pack,
+}: {
+  block: ChapterSectionBlock;
+  toneIndex: number;
+  pack: ChapterVisualPack | null;
+}) {
+  if (block.kind === "para") {
+    return <p className="text-[15px] leading-8 text-foreground/90">{block.text}</p>;
+  }
+
+  if (block.kind === "card") {
+    const tint = RULE_TINTS[toneIndex % RULE_TINTS.length];
+    return (
+      <article className={`overflow-hidden rounded-2xl border bg-card shadow-sm ${tint.edge} border-l-4`}>
+        <div className={`border-b px-4 py-2.5 sm:px-5 ${tint.head}`}>
+          <p className={`text-[12px] font-black uppercase tracking-[0.1em] ${tint.label}`}>{block.title}</p>
+        </div>
+        <div className="p-4 sm:p-5">
+          <p className="text-[15px] leading-8 text-foreground/90">{block.text}</p>
+          {block.source && (
+            <p className="mt-3 font-mono text-[10px] text-muted-foreground">{block.source}</p>
+          )}
+        </div>
+      </article>
+    );
+  }
+
+  if (block.kind === "list") {
+    if (block.ordered) {
+      return (
+        <div>
+          {block.title && (
+            <p className="mb-2.5 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{block.title}</p>
+          )}
+          <ol className="relative space-y-3">
+            <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
+            {block.items.map((item, si) => (
+              <li key={si} className="relative flex items-start gap-4">
+                <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-black text-background shadow-sm">
+                  {si + 1}
+                </span>
+                <div className="min-w-0 flex-1 rounded-xl border border-border bg-card p-3.5 shadow-sm">
+                  <p className="text-sm font-semibold leading-6">{item}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+    }
+    return (
+      <div className="rounded-2xl border border-border bg-muted/30 p-4 sm:p-5">
+        {block.title && (
+          <p className="mb-2.5 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{block.title}</p>
+        )}
+        <ul className="space-y-2">
+          {block.items.map((item, si) => (
+            <li key={si} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" aria-hidden />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (block.kind === "table") {
+    return (
+      <div className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
+        <div className="border-b border-teal-100 bg-teal-50/70 px-4 py-2.5 dark:border-teal-900/50 dark:bg-teal-950/25">
+          <p className="text-xs font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200">{block.title}</p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border bg-muted/40">
+                {block.columns.map((col) => (
+                  <th key={col} className="whitespace-nowrap px-4 py-2.5 text-left text-[11px] font-black uppercase tracking-wider text-muted-foreground">
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, ri) => (
+                <tr key={ri} className="border-b border-border/60 last:border-0">
+                  {row.map((cell, ci) => (
+                    <td key={ci} className={`px-4 py-2.5 align-top leading-6 ${ci === 0 ? "font-bold" : "text-foreground/85"}`}>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {block.note && (
+          <div className="border-t border-border bg-muted/30 px-4 py-2.5">
+            <p className="text-xs leading-5 text-muted-foreground">{block.note}</p>
+          </div>
+        )}
+        {block.source && (
+          <div className="border-t border-border px-4 py-2">
+            <p className="font-mono text-[10px] text-muted-foreground">{block.source}</p>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (block.kind === "diagram") {
+    const diagram = pack?.diagrams.find((d) => d.id === block.diagramId);
+    if (!diagram) return null;
+    return <SingleChapterDiagram diagram={diagram} />;
+  }
+
+  // block.kind === "stats"
+  if (!pack || pack.officialData.length === 0) return null;
+  return <ChapterOfficialDataStrip stats={pack.officialData} />;
 }
 
 export default function AcademyChapterReader({
@@ -182,16 +341,22 @@ export default function AcademyChapterReader({
   const [page, setPage] = useState(0);
   const sectionRefs = useRef<Array<HTMLElement | null>>([]);
 
-  // Premium upgrade layers: the visual pack (infographic diagrams +
-  // official data) and the study pack (official-volume extracts, tables,
-  // extra rules and extra PYQs) enrich this chapter's lesson.
+  // Upgrade layers: the visual pack (infographic diagrams + official
+  // data) and the study pack (official-volume extracts, tables, extra
+  // rules and extra questions) enrich this chapter's lesson.
   const visualPack = getChapterVisualPack(chapter.id);
   const studyPack = getStudyPack(chapter.id);
+
+  // Structured chapters render their own syllabus-ordered sections; the
+  // legacy prose fields stay in the data as the AI assistant's source.
+  const sections = chapter.sections ?? [];
+  const sectionsMode = sections.length > 0;
 
   // Dictionary chapters (ch-34): the verbatim rule cards ARE the chapter.
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
-  const showVolumes = !hasDictionary && !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
+  const showVolumes =
+    !sectionsMode && !hasDictionary && !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
 
   const rules = useMemo(
     () => [...(chapter.importantRules ?? []), ...(studyPack?.extraRules ?? [])],
@@ -201,32 +366,34 @@ export default function AcademyChapterReader({
     () => [...chapter.pyqs, ...(studyPack?.extraPyqs ?? [])],
     [chapter, studyPack]
   );
+  const studyCards = useMemo(
+    () => sections.reduce((n, s) => n + s.blocks.filter((b) => b.kind === "card").length, 0),
+    [sections]
+  );
 
   /* ── Build the page list — one section per kind, nothing split ──── */
   const pages = useMemo<ReaderPage[]>(() => {
-    const list: ReaderPage[] = [
-      { kind: "start", label: "Start here" },
-      { kind: "example", label: "A day at the post office" },
-    ];
-    // The family map stays for dictionary chapters (it maps the BOOK's
-    // structure — unique material). Generic chapters drop the step list:
-    // it restated facts the lesson and the rule cards already carry.
-    if (hasDictionary) list.push({ kind: "workflow", label: "The family map" });
-    if (visualPack) list.push({ kind: "diagrams", label: "Diagrams & official data" });
-    if (hasDictionary) {
-      list.push({ kind: "dictionary", label: "The dictionary" });
+    const list: ReaderPage[] = [{ kind: "opening", label: "Introduction" }];
+    if (sectionsMode) {
+      sections.forEach((section) => list.push({ kind: "section", label: section.heading, section }));
     } else {
-      list.push({ kind: "deep", label: "The complete chapter" });
+      if (hasDictionary) list.push({ kind: "bookmap", label: "How the book is organised" });
+      if (!hasDictionary) list.push({ kind: "lesson", label: "The complete lesson" });
+      if (visualPack) list.push({ kind: "diagrams", label: "Diagrams and official data" });
       if (showVolumes && studyPack) {
         list.push({ kind: "volumes", label: studyPack.sectionLabel ?? "From the official volumes" });
       }
-      if (rules.length > 0) list.push({ kind: "rules", label: "The book's rules" });
+      if (hasDictionary) {
+        list.push({ kind: "dictionary", label: `The dictionary (${dictionary.length})` });
+      } else if (rules.length > 0) {
+        list.push({ kind: "rules", label: `Important rules (${rules.length})` });
+      }
     }
-    list.push({ kind: "exam", label: "Exam focus" });
-    if (pyqs.length > 0) list.push({ kind: "pyq", label: "PYQ practice" });
-    list.push({ kind: "final", label: "Memory tricks & finish" });
+    list.push({ kind: "pointers", label: "Points to remember" });
+    if (pyqs.length > 0) list.push({ kind: "pyq", label: `Previous year questions (${pyqs.length})` });
+    list.push({ kind: "memory", label: "Memory aids" });
     return list;
-  }, [dictionary.length, hasDictionary, pyqs.length, rules.length, showVolumes, studyPack, visualPack]);
+  }, [dictionary.length, hasDictionary, pyqs.length, rules.length, sections, sectionsMode, showVolumes, studyPack, visualPack]);
 
   const totalPages = pages.length;
   const currentPage = Math.min(page, totalPages - 1);
@@ -404,7 +571,7 @@ export default function AcademyChapterReader({
             )}
           </div>
           <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-4xl">{chapter.syllabusTopic}</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">{chapter.subject} · one continuous read — scroll page by page, exactly as the syllabus and the referred book present it.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">{chapter.subject} · one continuous read, presented in the syllabus&apos;s own order.</p>
           <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em]">
             <span className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">
               <GraduationCap className="h-3 w-3" /> {examTrack.shortLabel}
@@ -424,7 +591,11 @@ export default function AcademyChapterReader({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Chapter at a glance">
         <StatTile icon={<Clock3 className="h-5 w-5" />} value={minutes} suffix=" min" label="Reading time" />
         <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.examFocus.length} label="Exam pointers" />
-        <StatTile icon={<Scale className="h-5 w-5" />} value={hasDictionary ? dictionary.length : rules.length} label={hasDictionary ? "Definitions" : "Key rules"} />
+        <StatTile
+          icon={<Scale className="h-5 w-5" />}
+          value={hasDictionary ? dictionary.length : sectionsMode ? studyCards : rules.length}
+          label={hasDictionary ? "Definitions" : sectionsMode ? "Study cards" : "Key rules"}
+        />
         <StatTile icon={<NotebookPen className="h-5 w-5" />} value={pyqs.length} label="PYQ practice" />
       </div>
 
@@ -458,7 +629,7 @@ export default function AcademyChapterReader({
           </ol>
         </nav>
 
-        {/* The continuous chapter — every section in one flow, the page
+        {/* The continuous chapter — every page in one flow, the page
             number following the scroll. */}
         <article className="mx-auto w-full max-w-3xl space-y-14 sm:space-y-16" aria-label={`Chapter content — ${totalPages} pages`}>
           {pages.map((p, i) => (
@@ -469,32 +640,45 @@ export default function AcademyChapterReader({
               aria-label={`${p.label} — page ${i + 1} of ${totalPages}`}
               className="scroll-mt-24 space-y-4"
             >
-              {/* ── PAGE: Start here ─────────────────────────────────── */}
-              {p.kind === "start" && (
+              {/* ── PAGE: Introduction ─────────────────────────────────── */}
+              {p.kind === "opening" && (
                 <>
-                  <SectionHeading index={i + 1} label="Start here" icon={Sparkles} />
-                  <div className="rounded-2xl border border-border border-l-4 border-l-amber-400/90 bg-card p-5 shadow-sm dark:border-l-amber-600/80 sm:p-6">
-                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">The simple idea</p>
-                    <p className="mt-2.5 text-base leading-8 text-foreground/90 sm:text-lg sm:leading-9">{chapter.beginnerExplanation}</p>
+                  <SectionHeading index={i + 1} label="Introduction" icon={Sparkles} tag={chapter.subject} />
+                  <div className="rounded-2xl border border-border border-l-4 border-l-amber-400/90 bg-card p-5 shadow-sm dark:border-l-amber-600/80 sm:p-7">
+                    <p className="text-base leading-8 text-foreground/90 sm:text-lg sm:leading-9">{chapter.beginnerExplanation}</p>
+                    <div className="mt-4 border-t border-border/70 pt-4">
+                      <p className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">Why this topic exists</p>
+                      <p className="text-[15px] leading-8 text-foreground/85">{chapter.whyThisTopicExists}</p>
+                    </div>
                   </div>
-                </>
-              )}
-
-              {/* ── PAGE: Real postal example ─────────────────────────── */}
-              {p.kind === "example" && (
-                <>
-                  <SectionHeading index={i + 1} label="A day at the post office" icon={MapPin} />
                   <div className="rounded-2xl border border-border border-l-4 border-l-rose-400/90 bg-card p-5 shadow-sm dark:border-l-rose-600/80 sm:p-6">
-                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">Real postal example</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">A real postal example</p>
                     <p className="mt-2.5 text-[15px] leading-8 text-foreground/90">{chapter.realPostalExample}</p>
                   </div>
                 </>
               )}
 
-              {/* ── PAGE: The chain, step by step ─────────────────────── */}
-              {p.kind === "workflow" && (
+              {/* ── PAGE: A structured section (syllabus-ordered) ───────── */}
+              {p.kind === "section" && p.section && (
                 <>
-                  <SectionHeading index={i + 1} label={hasDictionary ? "The family map" : "The chain, step by step"} icon={ListOrdered} />
+                  <SectionHeading index={i + 1} label={p.section.heading} icon={BookMarked} tag={p.section.source} />
+                  <div className="space-y-4 sm:space-y-5">
+                    {p.section.blocks.map((block, bi) => (
+                      <SectionBlockView
+                        key={bi}
+                        block={block}
+                        toneIndex={bi}
+                        pack={visualPack}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {/* ── PAGE: How the book is organised (dictionary chapters) ── */}
+              {p.kind === "bookmap" && (
+                <>
+                  <SectionHeading index={i + 1} label="How the book is organised" icon={ListOrdered} tag={chapter.subject} />
                   <ol className="relative space-y-3">
                     <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
                     {chapter.visualWorkflow.map((step, si) => (
@@ -511,18 +695,25 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: Diagrams & official data ────────────────────── */}
-              {p.kind === "diagrams" && visualPack && (
+              {/* ── PAGE: The complete lesson (legacy chapters) ─────────── */}
+              {p.kind === "lesson" && (
                 <>
-                  <SectionHeading index={i + 1} label={`Diagrams & official data (${visualPack.diagrams.length})`} icon={BarChart3} />
-                  <ChapterDiagramBoard pack={visualPack} />
-                </>
-              )}
-
-              {/* ── PAGE: The complete chapter ────────────────────────── */}
-              {p.kind === "deep" && (
-                <>
-                  <SectionHeading index={i + 1} label="The complete chapter" icon={BookOpen} />
+                  <SectionHeading index={i + 1} label="The complete lesson" icon={BookOpen} tag={chapter.subject} />
+                  {chapter.visualWorkflow.length > 0 && (
+                    <ol className="relative space-y-3">
+                      <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
+                      {chapter.visualWorkflow.map((step, si) => (
+                        <li key={step} className="relative flex items-start gap-4">
+                          <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-black text-background shadow-sm">
+                            {si + 1}
+                          </span>
+                          <div className="min-w-0 flex-1 rounded-xl border border-border bg-card p-3.5 shadow-sm">
+                            <p className="text-sm font-semibold leading-6">{step}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                   <div className={`rounded-2xl border bg-card p-5 shadow-sm sm:p-7 ${book.palette.edge} border-l-4`}>
                     <div className="space-y-5">
                       {paragraphs.map((paragraph, pi) => (
@@ -543,7 +734,15 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: Official extracts / official website ────────── */}
+              {/* ── PAGE: Diagrams and official data (legacy chapters) ──── */}
+              {p.kind === "diagrams" && visualPack && (
+                <>
+                  <SectionHeading index={i + 1} label={`Diagrams and official data (${visualPack.diagrams.length})`} icon={BarChart3} />
+                  <ChapterDiagramBoard pack={visualPack} />
+                </>
+              )}
+
+              {/* ── PAGE: Official extracts / official website (legacy) ─── */}
               {p.kind === "volumes" && showVolumes && studyPack && (
                 <>
                   <SectionHeading index={i + 1} label={studyPack.sectionLabel ?? "From the official volumes"} icon={BookMarked} />
@@ -551,10 +750,10 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: The book's rules — all on one page ──────────── */}
+              {/* ── PAGE: Important rules — all on one page (legacy) ────── */}
               {p.kind === "rules" && (
                 <>
-                  <SectionHeading index={i + 1} label={`The book's rules (${rules.length})`} icon={Scale} />
+                  <SectionHeading index={i + 1} label={`Important rules (${rules.length})`} icon={Scale} tag={chapter.subject} />
                   <div className="space-y-3">
                     {rules.map((rule, gi) => {
                       const tint = RULE_TINTS[gi % RULE_TINTS.length];
@@ -566,9 +765,9 @@ export default function AcademyChapterReader({
                               <span className={`grid h-6 w-6 place-items-center rounded-full ${tint.chip} text-[10px] font-black text-white shadow-sm`} aria-hidden>
                                 {gi + 1}
                               </span>
-                              <Scale className="h-3.5 w-3.5" /> {rule.ruleNumber}
+                              <Scale className="h-3.5 w-3.5" /> {displayRuleNumber(rule.ruleNumber)}
                             </span>
-                            <span className="font-mono text-[10px] text-muted-foreground">{rule.source}</span>
+                            <span className="font-mono text-[10px] text-muted-foreground">{displayRuleNumber(rule.source)}</span>
                           </div>
                           <div className="space-y-3.5 p-4 sm:p-5">
                             {blocks.map((block, bi) => (
@@ -576,6 +775,10 @@ export default function AcademyChapterReader({
                                 {block}
                               </p>
                             ))}
+                            <p className="pl-3 text-[13px] leading-6 text-muted-foreground">
+                              <span className="font-black uppercase tracking-[0.12em] text-[10px]">In plain words — </span>
+                              {rule.plainExplanation}
+                            </p>
                           </div>
                         </div>
                       );
@@ -584,10 +787,10 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: The dictionary — the whole book, one page ───── */}
+              {/* ── PAGE: The dictionary — the whole book, one page ─────── */}
               {p.kind === "dictionary" && (
                 <>
-                  <SectionHeading index={i + 1} label={`The dictionary (${dictionary.length})`} icon={BookMarked} />
+                  <SectionHeading index={i + 1} label={`The dictionary (${dictionary.length})`} icon={BookMarked} tag={VOL5_SOURCE} />
                   <p className="-mt-1 text-xs font-semibold leading-5 text-muted-foreground">
                     Extracted exactly as printed in {VOL5_SOURCE} — no paraphrasing, no additions. Every rule is its own card in the book&apos;s own order; the book&apos;s sub-clauses, NOTEs and examples appear as separate blocks inside each card, each with proper space. Nothing here is repeated anywhere else.
                   </p>
@@ -638,10 +841,10 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: Exam focus ──────────────────────────────────── */}
-              {p.kind === "exam" && (
+              {/* ── PAGE: Points to remember ────────────────────────────── */}
+              {p.kind === "pointers" && (
                 <>
-                  <SectionHeading index={i + 1} label="Exam focus" icon={GraduationCap} />
+                  <SectionHeading index={i + 1} label="Points to remember" icon={GraduationCap} />
                   <div className="rounded-2xl border border-red-200/80 bg-red-50/50 p-5 shadow-sm dark:border-red-900/50 dark:bg-red-950/20 sm:p-6">
                     <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-700 dark:text-red-300">What the examiner checks</p>
                     <ul className="mt-3 space-y-2.5">
@@ -658,10 +861,10 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: PYQ practice — every question on one page ───── */}
+              {/* ── PAGE: Previous year questions — every question on one page */}
               {p.kind === "pyq" && (
                 <>
-                  <SectionHeading index={i + 1} label={`PYQ practice (${pyqs.length})`} icon={NotebookPen} />
+                  <SectionHeading index={i + 1} label={`Previous year questions (${pyqs.length})`} icon={NotebookPen} />
                   <div className="space-y-3">
                     {pyqs.map((pyq, gi) => {
                       const open = !!revealed[String(gi)];
@@ -711,10 +914,10 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: Memory tricks & finish ──────────────────────── */}
-              {p.kind === "final" && (
+              {/* ── PAGE: Memory aids ───────────────────────────────────── */}
+              {p.kind === "memory" && (
                 <>
-                  <SectionHeading index={i + 1} label="Memory tricks & finish" icon={Timer} />
+                  <SectionHeading index={i + 1} label="Memory aids" icon={Lightbulb} />
                   <ul className="grid gap-3 sm:grid-cols-2">
                     {chapter.memoryTricks.map((trick) => (
                       <li
