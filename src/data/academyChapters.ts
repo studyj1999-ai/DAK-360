@@ -4129,9 +4129,9 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Business Hours · Night & Mobile Post Offices",
     chapterNumber: 28,
     beginnerExplanation:
-      "Every post office does not stay open all day for every kind of work. Clause 5 builds a graded timetable for the counters of principal offices, with shorter Saturday hours for the heavier counters and a five-hour ceiling for offices run by extra-departmental agents. On top of the timetable sit two special facilities. A 'Night Post Office' (clause 3) is an ordinary office whose hours the Director-General has stretched up to 8:30 PM, Sundays included. A 'Mobile Post Office' (clause 4) is a van that tours a city on a fixed schedule so that people can post late. Clause 7 switches nearly everything off on Sundays and P.O. holidays, and clause 8 lists the eleven fixed Post Office holidays plus five circle-wise days. Exams love the numbers: 8:30 PM, 7 PM, 6 PM, the single Sunday shift of 10:00 to 17:00, and the five-hour E.D. maximum.",
+      "Every post office does not stay open all day for every kind of work. The Guide builds a graded timetable for the counters of principal offices, with shorter Saturday hours for the heavier counters and a five-hour ceiling for offices run by extra-departmental agents. On top of the timetable sit two special facilities. A 'Night Post Office' is an ordinary office whose hours the Director-General has stretched up to 8:30 PM, Sundays included. A 'Mobile Post Office' is a van that tours a city on a fixed schedule so that people can post late. One rule switches nearly everything off on Sundays and P.O. holidays, and another lists the eleven fixed Post Office holidays plus five circle-wise days. Exams love the numbers: 8:30 PM, 7 PM, 6 PM, the single Sunday shift of 10:00 to 17:00, and the five-hour E.D. maximum.",
     whyThisTopicExists:
-      "Post offices serve two different publics with two different clocks. Office-goers can only reach the counter after 6 PM; businesses need to drop bulk mail late at night to catch overnight trains. But keeping every office open late would waste staff and invite robbery risk in empty streets. So the Department created a graded system: normal offices keep fixed business hours; a selected few become Night Post Offices with DG-approved extended hours; and cities with heavy late demand get Mobile Post Offices that roam a published route. The timetable also exists because the counter must close before the mail leaves: the last clearance, the dispatch of bags and the arrival of mails all dictate when counters shut. This is why clause 5 makes business hours follow public convenience locally and the mail timings of each town.",
+      "Post offices serve two different publics with two different clocks. Office-goers can only reach the counter after 6 PM; businesses need to drop bulk mail late at night to catch overnight trains. But keeping every office open late would waste staff and invite robbery risk in empty streets. So the Department created a graded system: normal offices keep fixed business hours; a selected few become Night Post Offices with DG-approved extended hours; and cities with heavy late demand get Mobile Post Offices that roam a published route. The timetable also exists because the counter must close before the mail leaves: the last clearance, the dispatch of bags and the arrival of mails all dictate when counters shut. This is why the business-hours rule makes hours follow public convenience locally and the mail timings of each town.",
     realPostalExample:
       "A Bangalore software engineer finishes work at 7 PM and remembers his mother's birthday is tomorrow. A normal SO shut its registered counter at 3 PM on Saturday. But the city's Night Post Office is still open: he books a registered letter at 8:10 PM, and it catches the overnight mail. In Madras, a small trader misses his office's last clearance, so he runs to the Mobile Post Office van parked near the market on its evening round, buys stamps, gets a certificate of posting, and hands over his registered letter. Meanwhile in a village, the E.D. Branch Office opened at 8 AM and closed by 1 PM after five hours, the maximum allowed for extra-departmental agents.",
     visualWorkflow: [
@@ -4141,7 +4141,52 @@ export const academyChapters: AcademyChapter[] = [
       "MO / IPO / Savings Bank counter: about 5 hours weekdays, 3 hours on Saturdays stopping at 1 PM",
       "E.D. offices: open a maximum of 5 hours only",
       "After hours: late-fee posting at important offices, or Night Post Office up to 8:30 PM (Clause 3), or Mobile Post Office van (Clause 4)",
-      "Sundays and P.O. holidays: no counter business except Night Post Offices (one shift, 10:00 to 17:00); R.M.S. late-fee facilities and free registered-newspaper acceptance continue (Clause 7)",
+      "Sundays and P.O. holidays: no counter business except Night Post Offices (one shift, 10:00 to 17:00); R.M.S. late-fee facilities and free registered-newspaper acceptance continue",
+    ],
+    sections: [
+      {
+        heading: "Business hours, night and mobile post offices",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "The counter day is a graded timetable, not one flat window: the hours follow local convenience and the arrival and departure of the mails, heavier counters keep shorter hours than the stamp counter, and two special facilities — the Night Post Office and the Mobile Post Office — catch the late public. This section takes the timetable first, then the two special facilities, then the Sunday and holiday rules.",
+          },
+          {
+            kind: "card",
+            title: "The counter timetable",
+            text: "At every Post Office and RMS Office the hours of business with the public and the times of mail delivery and dispatch are conspicuously notified, and all counter work stops precisely at the latest hour fixed. The enquiry and stamp counters stay open the full working day. The counter for registered, insured, value-payable and TMO business keeps about 6 to 7 hours on weekdays and about 5 hours on Saturdays, stopping at 3 PM. The money order, IPO and Savings Bank counter keeps about 5 hours on weekdays and about 3 hours on Saturdays, stopping at 1 PM. And an office run by an extra-departmental agent opens for a maximum of five hours only. Beyond normal hours, important offices allow late posting and late registration on payment of a late fee.",
+            source: "PO Guide Part I, Section I — business hours",
+          },
+          { kind: "diagram", diagramId: "ch28-counter-hours" },
+          {
+            kind: "card",
+            title: "Night Post Offices — the 8:30 PM extension",
+            text: "The working hours of post offices are generally fixed by the Head of the Circle, but the Director-General may extend the working hours of any post office up to 8:30 PM and keep it open on Sundays as well — such offices are termed 'night post offices' and transact the transactions authorized by the Director-General. During the extended hours they generally book registered articles including V.P. articles, issue T.M.O.s, and sell I.P.O.s and postage stamps — with two inner cut-offs: Savings Bank deposits and cash-certificate sales run on weekdays only and stop at 7.00 p.m., while T.M.O. payments stop at 6 p.m. On Sundays, National Holidays and other P.O. holidays the night office works one shift only, 10:00 to 17.00 hours, with delivery, money-order payment and Savings Bank and certificate work all suspended. Night Post Offices are indicated in the list of Post Offices in Part III of the Guide.",
+            source: "PO Guide Part I, Section I — night post offices",
+          },
+          {
+            kind: "card",
+            title: "Mobile Post Offices — the van that tours the city",
+            text: "Mobile Post Offices are functioning at Bombay, Calcutta, Delhi, Madras, Ahmedabad, Nagpur, Hyderabad, Bangalore, Kanpur, Poona, Jaipur and Bhilai Industrial Township — twelve cities in all. The vans provide the facility of late posting in different areas of the cities at different timings according to a fixed schedule, and they remain closed on Sundays and P.O. holidays. The mobile menu is deliberately light: stamps and stationery, certificates of posting, surface and air registered letter mail, air parcels and unregistered letter mail for dispatch — insured and value-payable articles are expressly barred, and only the Madras and Nagpur vans were permitted to book money orders.",
+            source: "PO Guide Part I, Section I — mobile post offices",
+          },
+          { kind: "diagram", diagramId: "ch28-night-office-evening" },
+          { kind: "diagram", diagramId: "ch28-three-late-channels" },
+          {
+            kind: "card",
+            title: "Sundays and P.O. holidays",
+            text: "Except the Night Post Offices, all post offices and Mobile Post Offices are generally closed on Sundays and P.O. holidays, with no business transacted with the public — and no clearance of street letter boxes and no delivery of mails on such days. The exceptions keep the post alive: letters posted with the prescribed late fee during specific hours in the letter boxes of certain R.M.S. offices, selected post offices and mail vans (never machine-franked articles); registered newspapers posted within the prescribed hours accepted free of late fee through Night Post Offices, Press Sorting Offices and R.M.S. offices; limited R.M.S. counter work against the usual late fee; and stationery items on sale at the telegraph branches of combined post and telegraph offices while those branches are open.",
+            source: "PO Guide Part I, Section I — Sundays and holidays",
+          },
+          {
+            kind: "card",
+            title: "The eleven Post Office holidays — plus five circle days",
+            text: "The fixed Post Office holidays are: Republic Day (26 January), Independence Day (15 August), Mahatma Gandhi's Birthday (2 October), Idul-Zuha (Bakr-Id), Muharram, Idul-Fitr, Good Friday (the Friday before Easter Sunday), Christmas Day (25 December), Budha Purnima, Guru Nanak Birthday and Mahavir Jayanti — eleven in all. In addition, the post offices in each Circle observe up to five holidays as notified by the Circle concerned, so the full holiday calendar varies circle-wise. Anchor the three dated national holidays first; questions on the rest usually turn on which festivals appear in the list and on the number of circle-wise days.",
+            source: "PO Guide Part I, Section I — holidays",
+          },
+        ],
+      },
     ],
     detailedExplanation:
       "This chapter is a timetable with three special regimes layered on top of it, and it pays to study it in that order.\n\nThe base timetable (Clause 5). Every Post Office and RMS Office must publicly notify when it transacts business with the public and when mails are delivered and dispatched, and counter work stops exactly at the latest fixed hour. Clause 5 then grades the counters of principal offices into three bands: the enquiries-and-stamps counter serves the whole working day; the registration counter — which also takes parcels, value-payable articles and telegraphic money orders — keeps the longest special hours, trimmed on Saturdays to about five hours with a 3 p.m. stop; and the money-order, postal-order, Savings Bank, certificate and telephone-bill counter keeps about five hours, trimmed on Saturdays to about three with a 1 p.m. stop. The clause's Note links window delivery of the registered, insured and V.P. classes, and money-order payment, to the booking hours fixed for them. Two further limits complete the picture: an office in charge of an extra-departmental agent can never be open more than five hours, and most stationary R.M.S. offices do a notified slice of counter work — registered letter mail, R.D. articles, stamps and stationery. Beyond normal hours, important offices allow late posting and late registration on payment of a late fee, the rates for which sit in the Guide's Appendix to this Part.\n\nNight Post Offices (Clause 3). Treat these as a time-extension sanctioned from the very top: the Head of the Circle fixes ordinary hours, but only the Director-General can stretch an office to 8:30 P.M. and keep it working on Sundays. The extended evening offers a lean menu — registered and V.P. booking, telegraphic money-order issue, I.P.O. and stamp sales — with two inner cut-offs: Savings Bank deposits and cash-certificate sales run on week days only and stop at 7.00 p.m., while telegraphic money-order payments stop at 6 p.m. On Sundays, National Holidays and other P.O. holidays the night office shrinks to a single shift, 10:00 to 17.00 hours, inside which delivery, money-order payment and Savings Bank and certificate work all stand suspended. The list of night offices is printed in Part III of the Guide.\n\nMobile Post Offices (Clause 4). A 1985-era city facility: vans serving twelve named cities on published schedules, so that different areas of a city get a late-posting facility at different timings. Their menu is deliberately light — stamps and stationery, certificates of posting, surface and air registered letter mail and air parcels, with insured and V.P. business barred — and they also accept unregistered letter mail for dispatch. They observe no working on Sundays and Postal Holidays, and only the Madras and Nagpur vans were permitted to book money orders.\n\nSundays and P.O. holidays (Clause 7). The default is shutdown: apart from the Night Post Offices there is no public business, no street-box clearance and no delivery. The exceptions run largely through the late-fee channel — letters posted with the prescribed late fee in the boxes of R.M.S. offices, selected offices and mail vans, though never machine-franked articles; registered newspapers (and packets of them) going free of late fee through Night Post Offices, Press Sorting Offices and R.M.S. offices; R.M.S. counters doing a limited range — stamps, certificates of posting, registered booking — against the usual late fee in notified hours; and stationery items on sale at the telegraph branches of combined post and telegraph offices while those branches are open.\n\nPost Office holidays (Clause 8). Eleven fixed holidays — three national dates and eight religious observances, transcribed in full in the card below — plus five more days chosen circle by circle. Anchor the three dated holidays first; questions on the rest usually turn on which festivals appear in the list and on the number of circle-wise days.",
@@ -4188,13 +4233,13 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 3: who may stretch hours to 8:30 P.M. with Sunday opening (the Director-General) and the inner cut-offs — Savings Bank and cash certificates 7.00 p.m. week days, T.M.O. payment 6 p.m.",
-      "Clause 3(iii): the Sunday/holiday shift of a night post office — one shift, 10:00 to 17.00 hours, with delivery, money-order payment and Savings Bank/certificate work suspended",
-      "Clause 5: the three counter bands — enquiries and stamps the full day, registration about 6-7 hours (Saturdays about 5, stopping 3 p.m.), money orders/Savings Bank about 5 hours (Saturdays about 3, stopping 1 p.m.)",
-      "Clause 5(ii): the five-hour maximum opening for E.D.-run offices",
-      "Clause 4: the twelve Mobile Post Office cities and the mobile menu — registered letter mail and air parcels but never insured or V.P.; only the Madras and Nagpur vans booked money orders",
-      "Clause 7: Sunday and holiday business — late-fee postings at R.M.S./selected office and mail-van boxes (never machine-franked articles), registered newspapers free of late fee, stamps at telegraph branches of combined offices",
-      "Clause 8: the eleven fixed Post Office holidays and the five additional circle-varying days",
+      "Night post offices: who may stretch hours to 8:30 P.M. with Sunday opening (the Director-General) and the inner cut-offs — Savings Bank and cash certificates 7.00 p.m. weekdays, T.M.O. payment 6 p.m.",
+      "The Sunday/holiday shift of a night post office — one shift, 10:00 to 17.00 hours, with delivery, money-order payment and Savings Bank/certificate work suspended",
+      "The three counter bands — enquiries and stamps the full day, registration about 6-7 hours (Saturdays about 5, stopping 3 p.m.), money orders/Savings Bank about 5 hours (Saturdays about 3, stopping 1 p.m.)",
+      "The five-hour maximum opening for E.D.-run offices",
+      "The twelve Mobile Post Office cities and the mobile menu — registered letter mail and air parcels but never insured or V.P.; only the Madras and Nagpur vans booked money orders",
+      "Sunday and holiday business — late-fee postings at R.M.S./selected office and mail-van boxes (never machine-franked articles), registered newspapers free of late fee, stamps at telegraph branches of combined offices",
+      "The eleven fixed Post Office holidays and the five additional circle-varying days",
     ],
     pyqs: [
       {
@@ -4204,7 +4249,7 @@ export const academyChapters: AcademyChapter[] = [
           "A night post office, on Sundays and Post Office holidays, works in how many shifts and during which hours?",
         answer: "One shift, from 10:00 to 17:00 hours",
         explanation:
-          "Clause 3(iii) of PO Guide Part I: on Sundays and holidays night post offices work a single 10 a.m. to 5 p.m. shift, with delivery, money-order payment and Savings Bank/certificate business all switched off for the day.",
+          "The night-post-office rule: on Sundays and holidays night post offices work a single 10 a.m. to 5 p.m. shift, with delivery, money-order payment and Savings Bank/certificate business all switched off for the day.",
       },
       {
         year: 2022,
@@ -4213,7 +4258,7 @@ export const academyChapters: AcademyChapter[] = [
           "The working hours of a post office may be extended up to 8:30 P.M. under whose authority?",
         answer: "The Director-General of Posts",
         explanation:
-          "Clause 3: ordinary hours fall to the Head of the Circle to fix (clause 5), but the extension up to 8:30 PM that creates a 'night post office' is sanctioned only by the Director-General.",
+          "Ordinary hours fall to the Head of the Circle to fix, but the extension up to 8:30 PM that creates a 'night post office' is sanctioned only by the Director-General.",
       },
       {
         year: 2024,
@@ -4222,7 +4267,7 @@ export const academyChapters: AcademyChapter[] = [
           "Which of the following is NOT transacted at a Mobile Post Office?",
         answer: "Booking of insured and value-payable articles",
         explanation:
-          "Clause 4 keeps the mobile menu light — stamps and stationery, certificates of posting, surface and air registered letter mail and air parcels — insured and V.P. articles are expressly barred.",
+          "The mobile-menu rule keeps the van light — stamps and stationery, certificates of posting, surface and air registered letter mail and air parcels — insured and V.P. articles are expressly barred.",
       },
     ],
     memoryTricks: [
