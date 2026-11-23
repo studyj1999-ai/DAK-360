@@ -207,8 +207,11 @@ export default function AcademyChapterReader({
     const list: ReaderPage[] = [
       { kind: "start", label: "Start here" },
       { kind: "example", label: "A day at the post office" },
-      { kind: "workflow", label: hasDictionary ? "The family map" : "The chain, step by step" },
     ];
+    // The family map stays for dictionary chapters (it maps the BOOK's
+    // structure — unique material). Generic chapters drop the step list:
+    // it restated facts the lesson and the rule cards already carry.
+    if (hasDictionary) list.push({ kind: "workflow", label: "The family map" });
     if (visualPack) list.push({ kind: "diagrams", label: "Diagrams & official data" });
     if (hasDictionary) {
       list.push({ kind: "dictionary", label: "The dictionary" });
@@ -420,7 +423,7 @@ export default function AcademyChapterReader({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Chapter at a glance">
         <StatTile icon={<Clock3 className="h-5 w-5" />} value={minutes} suffix=" min" label="Reading time" />
-        <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.visualWorkflow.length} label="Workflow steps" />
+        <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.examFocus.length} label="Exam pointers" />
         <StatTile icon={<Scale className="h-5 w-5" />} value={hasDictionary ? dictionary.length : rules.length} label={hasDictionary ? "Definitions" : "Key rules"} />
         <StatTile icon={<NotebookPen className="h-5 w-5" />} value={pyqs.length} label="PYQ practice" />
       </div>

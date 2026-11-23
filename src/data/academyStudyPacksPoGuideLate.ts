@@ -231,24 +231,7 @@ const sp32: StudyPack = {
 
 const sp33: StudyPack = {
   chapterId: "ch-33-products-services-india-post",
-  deepDiveAddendum: [
-    {
-      heading: "The five families exactly as the website presents them",
-      text: "The website groups the portfolio into five shelves. Mail: Letter, Letter Card, Post Card, Book Post, Literature for the Blind, Periodical Post, Registered Newspaper, Gyan Post, India Post Parcel, plus the premium tier (Speed Post, Logistics Post) with international EMS and letter post reaching 219 destinations. Banking and Remittances: the nine small-savings schemes from the 4 per cent Savings Account to the 8.2 per cent SCSS and Sukanya, the eMO, and India Post Payments Bank. Insurance: Postal Life Insurance from 1884, Rural Postal Life Insurance from 1995, and the social security schemes PMSBY, PMJJBY and APY. Philately: the Buy Stamps portal and SPARSH. Business: BNPL credit, Direct Post, Media Post, e-Post, e-Payment and franking solutions.",
-    },
-    {
-      heading: "Speed Post: standard tariffs and the guaranteed clock",
-      text: "Speed Post was introduced on 1 August 1986. A document item may weigh up to 500 grams within 420 x 297 x 24 mm, and tariffs start at Rs 47 countrywide and Rs 19 local per 50 grams, GST extra. Since 17 March 2026 the service carries a time-definite guarantee: 24 Speed Post promises next-day (D+1) delivery of documents and 24 Speed Post Parcel the same D+1 for goods, while 48 Speed Post promises delivery within two days, metro-to-metro, for articles booked before the 4 PM cut-off. The guaranteed tiers count calendar days, so Sundays are delivering days, and a missed date earns the sender the full postage back, claimed online within seven days.",
-    },
-    {
-      heading: "Banking and remittances at current rates",
-      text: "The website's rate table runs: Savings Account 4 per cent; Recurring Deposit 6.7 per cent; Time Deposit 6.9 to 7.5 per cent; Monthly Income Scheme 7.4 per cent payable monthly; Senior Citizens Savings Scheme 8.2 per cent; Public Provident Fund 7.1 per cent; Sukanya Samriddhi 8.2 per cent; Kisan Vikas Patra 7.5 per cent, doubling in 115 months; Mahila Samman Savings Certificate 7.5 per cent quarterly compounded; National Savings Certificate VIII Issue 7.7 per cent. The eMO is capped at Rs 10,000. Nomination covers up to four individuals; transfers between CBS offices cost Rs 100 plus GST; maturity below Rs 20,000 is paid in cash; Rs 20,000 and above only by cheque or credit to a savings account.",
-    },
-    {
-      heading: "Insurance and business services",
-      text: "Postal Life Insurance began on 1 February 1884 as a welfare scheme for postal employees, reached the Telegraph Department in 1888 and covered female employees in 1894; it is the country's oldest life insurer with more than 50 lakh policies. Rural Postal Life Insurance followed on 24 March 1995 after the Malhotra Committee found only 22 per cent of the insurable population insured. It also distributes PMSBY, PMJJBY and APY. On the business shelf, BNPL extends credit to bulk customers (anyone giving Rs 10,000 of Speed Post business in a calendar month), billed by the 7th of the following month at 12 per cent per annum on default; cash customers earn a discount once the month's business reaches Rs 50,000.",
-    },
-  ],
+  deepDiveAddendum: [],
   officialExtracts: [
     {
       heading: "Speed Post",
