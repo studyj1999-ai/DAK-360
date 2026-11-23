@@ -256,10 +256,8 @@ export default function AcademyChapterReader({
     if (!isFirstPage) setPage(currentPage - 1);
   };
 
-  // New chapter → always open on page 1.
-  useEffect(() => {
-    setPage(0);
-  }, [chapter.id]);
+  // Note: the parent mounts this reader with key={chapter.id}, so a new
+  // chapter remounts the component and page state starts at 0 naturally.
 
   // Page turn → back to the top of the reading column.
   useEffect(() => {
@@ -386,7 +384,10 @@ export default function AcademyChapterReader({
 
       {/* ── Reading body: page sidebar + the current page ──────────────── */}
       <div className="mx-auto flex max-w-5xl items-start gap-8">
-        <nav aria-label="Pages" className="sticky top-24 hidden w-48 shrink-0 xl:block">
+        <nav
+          aria-label="Pages"
+          className="sticky top-24 hidden w-48 shrink-0 overflow-y-auto pb-2 pr-1 max-h-[calc(100vh-10.5rem)] xl:block [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
+        >
           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">Pages</p>
           <ol className="mt-3 space-y-1">
             {pages.map((p, i) => (
