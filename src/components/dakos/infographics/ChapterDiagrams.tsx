@@ -504,7 +504,7 @@ export function OfficialVolumesBlock({ pack }: { pack: StudyPack }) {
                 aria-hidden
               />
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
-                From the official volume
+                {extract.origin ?? "From the official volume"}
               </p>
               <p className="mt-2 text-sm font-black leading-5">{extract.heading}</p>
               <p className="mt-2 border-l-2 border-violet-400 pl-3 text-sm leading-7 text-foreground/90 dark:border-violet-700">

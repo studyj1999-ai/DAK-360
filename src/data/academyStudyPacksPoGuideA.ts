@@ -28,15 +28,8 @@ export const studyPacksPoGuideA: StudyPack[] = [
   // ==========================================================================
   {
     chapterId: "ch-01-organization-types-of-offices",
+    sectionLabel: "Today's official chart — India Post website",
     deepDiveAddendum: [
-      {
-        heading: "The Postal Services Board: seven portfolios around one chair",
-        text: "The Postal Services Board is the apex management body of the Department of Posts, with the Director General of Posts as its ex-officio Chairman and seven Members. Each Member runs one wing of the Directorate: Personnel takes establishment, recruitment and cadre matters; Operations takes mail, delivery and the RMS; Technology takes computerisation; Financial Services takes the banking and insurance business; HRD takes training; Infrastructure takes buildings and mail logistics; and Service Quality & Marketing takes service standards and business development. The Additional Secretary and Financial Advisor attends as a permanent invitee, and a senior Directorate officer serves as Secretary to the Board. Rates, new services and major policy move through this Board before they reach the circles.",
-      },
-      {
-        heading: "The Base Circle and the Army Postal Service",
-        text: "Besides the twenty-three circles, the Department runs one more circle without a territory — the Base Circle. It serves the Armed Forces through the Army Postal Service. Its head, the Additional Director General, Army Postal Service, holds the rank of a Major General; the officer cadre comes on deputation from civil posts, and 75 per cent of the other ranks are drawn from the Department of Posts. Its field units are the Field Post Offices that move with formations. Their addresses hide the location: number, rank, name and unit, sent to 56 APO or 99 APO with no post town. Naval mail rides c/o the Fleet Mail Office, Bombay, in the same spirit of secrecy.",
-      },
       {
         heading: "Back offices of a circle: depots, motors and training",
         text: "A circle runs on three back-office units plus its training network. Circle Stamp Depots hold the stock of postage stamps and postal stationery and issue them to the post offices of the circle. Postal Stores Depots stock the less glamorous necessities — forms, registers, mail bags, seals and locks, and the equipment an office needs to open its counters. The Mail Motor Service runs the Department's own fleet of mail vehicles, the road link between offices and stations in the bigger cities. Training runs on two tracks: the Rafi Ahmed Kidwai National Postal Academy at Ghaziabad, the apex academy for officer training, and the Postal Training Centres that coach in-service staff in postal and savings bank work.",
@@ -44,50 +37,53 @@ export const studyPacksPoGuideA: StudyPack[] = [
     ],
     officialExtracts: [
       {
-        heading: "The Postal Services Board",
-        text: "The Postal Services Board is the apex management body of the Department. It is presided over by the Director General of Posts as ex-officio Chairman and comprises seven Members holding the portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure, and Service Quality & Marketing. The Additional Secretary and Financial Advisor is a permanent invitee to the Board, and a senior officer of the Directorate serves as its Secretary.",
-        source: "India Post website — Postal Services Board",
+        heading: "Organization overview (as printed today)",
+        text: "The Department of Posts comes under the Ministry of Communications. The Postal Service Board, the apex management body of the Department, comprises the Chairman and seven Members. The seven members of the Board hold portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure and Service Quality & Marketing respectively. The Additional Secretary and Financial Advisor to the Department is a permanent invitee to the Board. The Board is assisted by a senior staff officer of the Directorate as Secretary to the Board. Deputy Directors General, Directors and Assistant Directors General provide the necessary functional support for the Board at the Headquarters.",
+        source: "India Post website — Our Organisation (Organization Overview)",
+        origin: "From the India Post website",
       },
       {
-        heading: "The Base Circle",
-        text: "Besides the 23 circles, there is one more circle — the Base Circle — which caters to the postal communication needs of the Armed Forces through the Army Postal Service. It is headed by an Additional Director General, Army Postal Service, in the rank of a Major General. Its officer cadre comes on deputation from civil posts, and 75 per cent of its other ranks are drawn from the Department of Posts.",
-        source: "India Post website — Postal Circles",
+        heading: "Governance system — the 23 Circles (as printed today)",
+        text: "For providing postal services, the whole country has been divided into 23 postal circles. Each Circle is co-terminus with a State except for Gujarat Circle (which also administers the Union Territories of Daman & Diu and Dadra & Nagar Haveli), Kerala Circle (which includes the Union Territory of Lakshadweep), Maharashtra Circle (which has within its jurisdiction the State of Goa), North East Circle (which comprises six North Eastern States — Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland & Tripura), Punjab Circle (which has within its administrative jurisdiction the Union Territory of Chandigarh), Tamil Nadu Circle (which also administers the Union Territory of Pondicherry) and West Bengal Circle (which also administers the state of Sikkim and the Union Territory of Andaman and Nicobar Islands). Each of these Circles is headed by a Chief Postmaster General. Each Circle is further divided into Regions comprising field units, called Divisions (Postal / RMS Divisions). Each Region is headed by a Postmaster General. In the Circles and Regions there are other functional units like Circle Stamp Depots, Postal Stores Depots and Mail Motor Service etc.",
+        source: "India Post website — Our Organisation (Governance System)",
+        origin: "From the India Post website",
+      },
+      {
+        heading: "The Base Circle — Armed Forces (as printed today)",
+        text: "Besides these 23 Circles, there is another Circle, called Base Circle, to cater to the postal communication needs of the Armed Forces. The Base Circle is headed by an Additional Director General, Army Postal Service in the rank of a Major General. The officer cadre of the Army Postal Service comprises officers on deputation from the Civil Posts. Seventy five percent of the other ranks of the Army Postal Service are also drawn from the Department of Posts and the remaining personnel are recruited by the Army.",
+        source: "India Post website — Our Organisation (Governance System)",
+        origin: "From the India Post website",
+      },
+      {
+        heading: "The ministry and the Board's leadership",
+        text: "The Ministry of Communications is headed by the Hon'ble Union Minister of Communications, Shri Jyotiraditya Madhavrao Scindia, with Dr. Chandra Sekhar Pemmasani as the Hon'ble Minister of State for Communications. The Department's apex body, the Postal Services Board, is led today by Shri Subrat Das, Secretary (Posts) & Chairperson, Postal Services Board, with Ms. Manisha Sinha as Director General Postal Services. The complete membership as published by the Department is tabulated beside this extract.",
+        source: "India Post website — Our Organisation / Our Team (Organizational structure as on 08.10.2026)",
+        origin: "From the India Post website",
       },
     ],
     officialTables: [
       {
-        title: "The Postal Services Board at a glance",
-        columns: ["Portfolio", "What the wing looks after"],
+        title: "Ministry & administration — the latest chart (as on 08.10.2026)",
+        columns: ["Office", "Officer"],
         rows: [
-          ["Personnel", "Establishment, recruitment and cadre matters of the Department"],
-          ["Operations", "Mail operations, delivery network and the RMS"],
-          ["Technology", "Computerisation and IT projects of the Department"],
-          ["Financial Services", "Banking and insurance services of the Department"],
-          ["HRD", "Training policy and the training institutions"],
-          ["Infrastructure", "Post office buildings and mail logistics"],
-          ["Service Quality & Marketing", "Service standards, business development and customer care"],
+          ["Hon'ble Union Minister of Communications", "Shri Jyotiraditya M Scindia"],
+          ["Hon'ble Minister of State for Communications", "Dr. Chandra Sekhar Pemmasani"],
+          ["Secretary (Posts) & Chairperson, Postal Services Board", "Shri Subrat Das"],
+          ["Director General Postal Services", "Ms. Manisha Sinha"],
+          ["Member (Operations)", "Shri Harpreet Singh"],
+          ["Member (HRD)", "Col S F H Rizvi"],
+          ["Member (Personnel)", "Shri K. Prakash"],
+          ["Member (CS)", "Ms. Smriti Sharan"],
+          ["Member (Estates)", "Ms. Pratibha Nath"],
+          ["Member (Philately, Media & Communication)", "Ms. Mariamma Thomas"],
+          ["Member (Financial Services)", "Dr. Alok Pande"],
+          ["JS&FA, Postal Directorate", "Shri Shreeshail Malge"],
+          ["Secretary (PSB)", "Shri Supriyo Ghosh"],
         ],
-        source: "India Post website — Postal Services Board",
+        source: "India Post website — Our Organisation, Postal Services Board list (as on 08.10.2026)",
       },
     ],
-    extraRules: [
-      {
-        ruleNumber: "Postal Services Board — composition",
-        ruleText:
-          "The Postal Services Board is chaired by the Director General of Posts and has seven Members holding the portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure, and Service Quality & Marketing; the Additional Secretary and Financial Advisor is a permanent invitee.",
-        plainExplanation:
-          "One Chairman, seven Members, seven portfolios. Learn the count and the chairing authority first — both are asked.",
-        source: "India Post website — Postal Services Board",
-      } as ImportantRule,
-      {
-        ruleNumber: "Base Circle — Army Postal Service",
-        ruleText:
-          "The Base Circle caters to the postal needs of the Armed Forces through the Army Postal Service and is headed by an Additional Director General (APS) in the rank of a Major General; 75 per cent of its other ranks come from the Department of Posts.",
-        plainExplanation:
-          "23 state circles plus the Base Circle for the forces — and its head wears a Major General's rank.",
-        source: "India Post website — Postal Circles",
-      } as ImportantRule,
-    ],
+    extraRules: [],
     extraPyqs: [
       {
         year: 2021,

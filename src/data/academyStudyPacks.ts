@@ -27,6 +27,9 @@ export interface OfficialExtract {
   text: string;
   /** Manual + clause / page citation. */
   source: string;
+  /** Optional kicker label overriding "From the official volume" — e.g.
+   *  "From the India Post website" for current-structure extracts. */
+  origin?: string;
 }
 
 /** A compact reference table from the official volumes. */
@@ -39,6 +42,9 @@ export interface OfficialTable {
 
 export interface StudyPack {
   chapterId: string;
+  /** Optional label overriding the reader's "From the official volumes"
+   *  page title — e.g. "Today's official chart — India Post website". */
+  sectionLabel?: string;
   /** Additional deep-dive paragraphs, appended to the chapter's
    *  detailed explanation inside the same lesson card. */
   deepDiveAddendum: {
