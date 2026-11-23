@@ -4293,11 +4293,11 @@ export const academyChapters: AcademyChapter[] = [
     syllabusTopic: "Methods of Address · Certificate of Posting · Recall",
     chapterNumber: 29,
     beginnerExplanation:
-      "Every postal article lives or dies by its address, and this chapter is the Post Office's complete rulebook for that front face. Clauses 26 to 31 form the 'Method of Address' group: where the address goes on the cover, what particulars it must contain for town and village deliveries, the special formats for Defence Services mail, why vaguely addressed articles are refused delivery, and why the sender's own address matters. Clauses 32 and 33 cover the Certificate of Posting — a small stamped document that proves unregistered articles were genuinely handed over, with strict conditions attached. Clause 34 closes the chapter with the recall procedure: how a sender can try to withdraw or re-address an article while it is still travelling, and which authorities can permit it.",
+      "Every postal article lives or dies by its address, and this chapter is the Post Office's complete rulebook for that front face. The 'Method of Address' rules cover where the address goes on the cover, what particulars it must contain for town and village deliveries, the special formats for Defence Services mail, why vaguely addressed articles are refused delivery, and why the sender's own address matters. The Certificate of Posting rules add a small stamped document that proves unregistered articles were genuinely handed over, with strict conditions attached. The recall procedure closes the chapter: how a sender can try to withdraw or re-address an article while it is still travelling, and which authorities can permit it.",
     whyThisTopicExists:
       "Delivery failure has one dominant cause: the address. A letter with a vague or half-written address cannot be delivered, cannot be returned (if the sender's address is also missing), and ends up destroyed at the Returned Letter Office. The Department therefore standardised the geometry and content of addresses so that a sorter in another state, who has never heard of your village, can still route the letter using the PIN code and the underlined post town. The Certificate of Posting exists for a different social problem: in the era of servants and messengers, a master handing over fifty letters needed proof they reached the box, not the servant's pocket. The recall rules exist because a letter posted in error (a cheque without signature, a wrong enclosure) should be recoverable before it harms anyone — but only under strict authority, since the Post Office cannot let senders interfere with mail in transit at will.",
     realPostalExample:
-      "A Calcutta firm in 1985 hands an office boy three unregistered letters for the box. The counter clerk accepts them under the certificate procedure of clause 33 and returns a stamped, dated certificate; the manager knows from clause 32 that this paper proves the handing-over and nothing else. One letter is for a son serving in the Army, so it carries the service particulars of clause 27 and no town; another is for a relative in a village, laid out line by line as clause 26's rural column prescribes. The third is addressed carelessly — a title, no house, no PIN — and clause 29 sends it towards the Returned Letter Office, where the missing sender's corner of clause 30 would doom it. Next morning the manager discovers a wrong enclosure and turns to clause 34's eight sub-clauses to attempt a recall.",
+      "A Calcutta firm in 1985 hands an office boy three unregistered letters for the box. The counter clerk accepts them under the certificate procedure and returns a stamped, dated certificate; the manager knows this paper proves the handing-over and nothing else. One letter is for a son serving in the Army, so it carries the service particulars and no town; another is for a relative in a village, laid out line by line as the rural column prescribes. The third is addressed carelessly — a title, no house, no PIN — and the indefinite-address rule sends it towards the Returned Letter Office, where the missing sender's corner would doom it. Next morning the manager discovers a wrong enclosure and turns to the recall procedure to attempt a withdrawal.",
     visualWorkflow: [
       "Plan the address on the cover following clause 26 — position, town and PIN treatment, and the correct particulars order for urban or rural delivery",
       "Special destination? Switch to the service formats of clause 27 (Army/Air Force) or clause 28 (Navy ships)",
@@ -4306,6 +4306,67 @@ export const academyChapters: AcademyChapter[] = [
       "For proof of posting of unregistered articles, follow the certificate procedure of clauses 32-33 — conditions, officer's duties and the Notes' exclusions",
       "Article posted in error? Move fast under clause 34 — apply to the right authority with reasons and fee before delivery",
       "Once delivered, confiscated or seized, recall is impossible (clause 34's three bars)",
+    ],
+    sections: [
+      {
+        heading: "Methods of address",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "The prompt delivery of a postal article is greatly facilitated if it is addressed in the correct manner — delay and mistakes in delivery most often result from an incorrect or incomplete address. This section walks the address rules in the Guide's own order: the particulars for town and village deliveries, the special formats for the Defence Services, the definite-address bar, and the sender's own corner.",
+          },
+          {
+            kind: "card",
+            title: "Where the address goes and what it carries",
+            text: "The address should be written on the right-hand side of the cover, leaving a clear space of at least 3 centimetres at the top for postage stamps and postmarks. For delivery in a town or city the particulars run in order: the addressee's name, the house number and street, and the town with the correct PIN code. For delivery in a village the order adds the village, post office, taluka or tahsil and district — and the last lines fall away when the PIN makes them redundant. A camp address should carry the name of the camp, the channel of despatch and the PIN. The address may be written in any language, but the PIN and the town name should be in English or Hindi so the sorting staff can read them.",
+            source: "PO Guide Part I, Section I — particulars of address",
+          },
+          { kind: "diagram", diagramId: "ch29-address-anatomy" },
+          {
+            kind: "card",
+            title: "Service mail — Army, Air Force and Navy",
+            text: "Mails for Defence Services personnel serving in the Army and Air Force, delivered through Army Post Offices, should always carry the addressee's number, rank, name and unit, followed by the APO address (such as c/o 56 APO or 99 APO) — and never a post town, so the unit's location stays secret. Mail for Navy personnel on board I.N.S. ships is addressed c/o the Fleet Mail Office, Bombay, with the number, rank and other particulars of the addressee and the name of the ship indicated.",
+            source: "PO Guide Part I, Section I — Defence Services mail",
+          },
+          {
+            kind: "card",
+            title: "Definite versus indefinite addresses",
+            text: "No article will be delivered by the Post Office unless it bears a definite address. Articles addressed in a general way — to a class of persons instead of a particular person or firm — and articles addressed to initials or figures or to clearly fictitious persons or places are treated as indefinitely addressed. The rule bites harder for the accountable services: nothing tendered for registration, insurance, value-payable post or money orders is accepted without a definite address to a particular person or firm.",
+            source: "PO Guide Part I, Section I — indefinite addresses",
+          },
+          {
+            kind: "card",
+            title: "The sender's corner — and the State for correspondents abroad",
+            text: "Every article should bear, on the bottom lower left-hand corner, the name and address of the sender including the PIN — so that the Post Office can return it unopened and without delay in case of non-delivery. This is specially desirable for registered articles. And when furnishing an address to correspondents abroad, the public are advised to mention the name of the State in India in which they reside.",
+            source: "PO Guide Part I, Section I — sender's address",
+          },
+        ],
+      },
+      {
+        heading: "Certificate of posting and recall of articles",
+        source: "Syllabus topic · PO Guide Part I, Section I",
+        blocks: [
+          {
+            kind: "para",
+            text: "Two smaller procedures complete the chapter: the Certificate of Posting, which proves that unregistered articles were genuinely handed over, and the recall procedure, by which a sender may try to withdraw or re-address an article while it is still travelling.",
+          },
+          {
+            kind: "card",
+            title: "The Certificate of Posting — what it proves and what it does not",
+            text: "The object in granting certificates of posting is to afford the public an assurance that letters and other articles entrusted to servants or messengers for posting have actually been posted — but the certificate does not mean that the articles have been received at the office of destination, and it confers no right to compensation. A certificate may be obtained for any postal article for which a receipt is not given by the Post Office, subject to strict conditions: the certificate must be written in ink and presented to an officer on duty together with the articles, the fee must be paid, and the prescribed limits on the number of articles per certificate apply. The officer compares the articles with the entries, stamps and dates the certificate and returns it to the presenter. The printed Notes exclude articles in course of return by post or steamer, and bar redirection of certified articles.",
+            source: "PO Guide Part I, Section I — certificates of posting",
+          },
+          { kind: "diagram", diagramId: "ch29-cop-vs-registration" },
+          {
+            kind: "card",
+            title: "Recalling or re-addressing a posted article",
+            text: "The sender of a postal article posted in India may have it withdrawn from the post, or have its address altered, so long as the article has not been delivered to the addressee, has not been confiscated or destroyed by the competent authorities, and has not been seized under legal process — the three bars. The application is made with written reasons to the office of posting, the Head of the Circle or the Postmaster General, as the case requires, accompanied by the prescribed fee and a copy of the posting receipt; air-mail articles carry their charges on re-forwarding. Simple corrections of obvious addressing mistakes can be made through the office of posting without the full procedure.",
+            source: "PO Guide Part I, Section I — recall and alteration",
+          },
+          { kind: "diagram", diagramId: "ch29-recall-procedure" },
+        ],
+      },
     ],
     detailedExplanation:
       "THE STRUCTURE. The Guide prints this material in three groups: Method of Address (clauses 26-31), Certificate of Posting (clauses 32-33), and Redelivery to the sender or alteration or correction of address of postal articles in the course of transmission by post (clause 34). Learn the group titles — questions are often framed around them.\n\nCLAUSE 26 — THE MASTER CLAUSE. It has two sub-clauses: (1) with lettered points (a) to (h), and (2) with four printed model addresses. Work through the letters in order: (a) position of the address on the cover; (b) the post town and PIN; (c) the order of particulars, set out in two columns — seven lines for urban addresses, eight for rural, with the last two rural lines unnecessary when the PIN is correct; (d) the district rule and the ban on route indications; (e) foreign-going articles; (f) the sender's corner; (g) class indications for concessional, free and bulky articles; (h) camp delivery for the high dignitaries listed in clause 206. When revising, reproduce the two columns of (c) and the four addresses of (2) from the card — examiners lift their questions straight from them.\n\nCLAUSES 27 AND 28 — SERVICE MAIL. Two short clauses, each prescribing a format: clause 27 for Army and Air Force personnel served through Army Post Offices, clause 28 for Navy personnel on board INS ships. Note the contrast — clause 27 bars any post town, while clause 28 routes everything through one Bombay office and requires the ship's name. Mixing the two formats is a classic examiner's trap.\n\nCLAUSE 29 — DEFINITE VERSUS INDEFINITE. Sub-clause (1) states the principle and the exceptions that save an otherwise shaky address; sub-clause (2) prints the examples in two facing columns — five definite, four indefinite — with parenthetical explanations for the Mess examples and the Station Master example; sub-clause (3) applies the rule strictly to registered, insured, value-payable and money-order business, adds a special provision for post-box addressees, and ends with a return-to-sender consequence. Practise classifying fresh addresses against the card's columns.\n\nCLAUSES 30 AND 31 — THE SENDER'S CORNER. Clause 30 requires the sender's name and address on every article, explains the cost of omission, and adds a special suggestion for photographs sent by packet post. Clause 31 is a single advisory sentence about naming the State for correspondents abroad — the easiest mark in the paper.\n\nCLAUSES 32 AND 33 — CERTIFICATE OF POSTING. Clause 32 states the object and, more importantly for the exam, everything the certificate does not do. Clause 33 states the manner of obtaining: three conditions (a) to (c) in sub-clause (1), the officer's duties in sub-clause (2), and two Notes — one permitting plain paper, one shutting out postings from trains and steamers and redirected articles.\n\nCLAUSE 34 — RECALL OR ALTERATION. Eight sub-clauses: (1) the three situations that end the right; (2) the authorities who alone may order recall; (3) the application and its two provisos, on foreign destinations and on the sealed statement of reasons; (4) the fee, the single-article treatment of multiple identical postings, and the no-refund rule; (5) the receipt copy for insured or registered articles; (6) air mail and telegraph transmission at the sender's cost, with the air-surcharge rules on return and redirection; (7) the Central Government's immunity for misdelivery; (8) the simple-correction shortcut direct to the office of destination. Notice that (8) is the only step a sender can take without invoking the authority machinery of (2).",
@@ -4384,12 +4445,12 @@ export const academyChapters: AcademyChapter[] = [
       },
     ],
     examFocus: [
-      "Clause 26: the eight lettered points, the urban and rural orders of particulars, and the four model addresses",
-      "Clauses 27-28: service mail formats — Army/Air Force (APO) versus Navy (fleet mail office), and the post-town rule",
-      "Clause 29: definite versus indefinite addresses — the example columns, and the stricter rule for registered, insured, value-payable and money-order articles",
-      "Clauses 30-31: sender's address on every article; State name for correspondents abroad",
-      "Clauses 32-33: object and limits of the Certificate of Posting; the three conditions, the officer's duties and the two Notes",
-      "Clause 34: recall and alteration — the three bars, the authorities, the application and provisos, the fee, the receipt copy, air-mail charges and the simple-correction route",
+      "The address rules: the eight lettered points, the urban and rural orders of particulars, and the four model addresses",
+      "Service mail formats — Army/Air Force (APO) versus Navy (fleet mail office), and the post-town rule",
+      "Definite versus indefinite addresses — the example columns, and the stricter rule for registered, insured, value-payable and money-order articles",
+      "Sender's address on every article; State name for correspondents abroad",
+      "The Certificate of Posting: object and limits; the three conditions, the officer's duties and the two Notes",
+      "Recall and alteration — the three bars, the authorities, the application and provisos, the fee, the receipt copy, air-mail charges and the simple-correction route",
     ],
     pyqs: [
       {
@@ -4399,7 +4460,7 @@ export const academyChapters: AcademyChapter[] = [
           "The address on a postal article should leave a clear margin of at least how much at the top for postage stamps and postmarks?",
         answer: "3 centimetres",
         explanation:
-          "Clause 26(a) requires this clearance so that stamps, labels and postmark impressions never clash with the address.",
+          "The address rules require this clearance so that stamps, labels and postmark impressions never clash with the address.",
       },
       {
         year: 2022,
@@ -4408,7 +4469,7 @@ export const academyChapters: AcademyChapter[] = [
           "How many articles at the most can be entered in a single certificate of posting?",
         answer: "Three",
         explanation:
-          "Clause 33(c) sets this ceiling and also fixes how the count is shown; each certificate accompanies the very articles entered in it.",
+          "The certificate rules set this ceiling and also fix how the count is shown; each certificate accompanies the very articles entered in it.",
       },
       {
         year: 2024,
@@ -4417,16 +4478,16 @@ export const academyChapters: AcademyChapter[] = [
           "Mail for Army personnel delivered through Army Post Offices should be addressed to:",
         answer: "56 A.P.O. or 99 A.P.O., with the four prescribed particulars and no post town",
         explanation:
-          "Clause 27 gives the Army and Air Force format; Navy personnel on board ships are addressed differently, under clause 28.",
+          "The service-mail rules give the Army and Air Force format; Navy personnel on board ships are addressed differently, through the Fleet Mail Office.",
       },
     ],
     memoryTricks: [
-      "Clause 26 runs (a) to (h) — chant: position, town and PIN, particulars, district, foreign, sender, class, camp.",
+      "The address rules run (a) to (h) — chant: position, town and PIN, particulars, district, foreign, sender, class, camp.",
       "Rural beats urban by one line (eight against seven), and the last two rural lines vanish when the PIN is right.",
       "Service mail: the soldier's letter answers to an A.P.O. and never carries a town; the sailor's letter answers to the fleet office and must name the ship.",
-      "Clause 29 memory hook: 'person or place, or no delivery' — everything else counts as indefinite.",
+      "Indefinite-address memory hook: 'person or place, or no delivery' — everything else counts as indefinite.",
       "Certificate of Posting in five words: ink, copy, stamp, words, three — plus the Notes' train, steamer and redirection bar.",
-      "Clause 34: recall dies on delivery, confiscation or seizure; authority orders and written reasons always; the fee never comes back.",
+      "Recall dies on delivery, confiscation or seizure; authority orders and written reasons always; the fee never comes back.",
     ],
     oneMinuteRevision:
       "Three groups, nine clauses. Address method (26-31): clause 26's eight points and four model addresses; service formats (27-28); the definite-address rule with its example columns (29); sender's address and the State-name advice (30-31). Certificate of Posting (32-33): proves posting only — conditions, officer's duties, two Notes, three-article ceiling. Recall (34): eight sub-clauses — three bars, named authorities, application with provisos, fee never refunded, receipt copy for insured or registered, air-mail and telegraph charges, no misdelivery liability, and the simple-correction shortcut to the office of destination.",
