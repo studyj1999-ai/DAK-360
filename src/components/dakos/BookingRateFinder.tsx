@@ -143,14 +143,33 @@ const PRICE_HINTS: Partial<Record<BookingServiceId, { hint: string; caption: str
   "speed-parcel": { hint: "from ₹28", caption: "tracked · POD ₹10" },
 };
 
-const DESK_ROWS: RowMeta[] = [
-  ...FLAT_ROWS,
-  ...BOOKING_SERVICES_META.map((s) => {
+const SERVICE_META_MAP = new Map(
+  BOOKING_SERVICES_META.map((s) => {
     const p = PRICE_HINTS[s.id];
-    return { ...s, priceHint: p?.hint ?? "", hintCaption: p?.caption };
-  }),
+    return [s.id, { ...s, priceHint: p?.hint ?? "", hintCaption: p?.caption }];
+  })
+);
+const FLAT_MAP = new Map(FLAT_ROWS.map((s) => [s.id, s]));
+
+// Logically ordered by postal product family
+const DESK_ROWS: RowMeta[] = [
+  // 1. Letters & Document Mail
+  SERVICE_META_MAP.get("letter")!,
+  FLAT_MAP.get("letter-card")!,
+  FLAT_MAP.get("postcard")!,
+  SERVICE_META_MAP.get("book-post")!,
+  SERVICE_META_MAP.get("gyan-post")!,
+
+  // 2. Speed Post Express Priority
+  SERVICE_META_MAP.get("speed-document")!,
+  SERVICE_META_MAP.get("speed-parcel")!,
+
+  // 3. Regular Parcels
+  SERVICE_META_MAP.get("parcel")!,
+
+  // 4. Financial Services
   EMO_ROW,
-];
+].filter(Boolean);
 
 const rupees = (n: number) =>
   `₹${n.toLocaleString("en-IN", { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
@@ -220,7 +239,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
   const isParcelFamily = svc.id === "parcel" || svc.id === "speed-parcel";
 
   const [weightInput, setWeightInput] = useState("");
-  const [band, setBand] = useState<DestinationBand | null>(null);
+  const [band, setBand] = useState<DestinationBand>("local");
   const [speedDocBand, setSpeedDocBand] = useState<SpeedDocBand>("local");
   const [withPod, setWithPod] = useState(false);
   const [emoAmountInput, setEmoAmountInput] = useState("");
@@ -857,9 +876,27 @@ function DeskSectionLabel({ icon: Icon, title, note }: { icon: typeof Send; titl
 
 export default function BookingRateFinder() {
   const [openType, setOpenType] = useState<Selection | null>(null);
+  const [categoryFilter, setCategoryFilter] = useState<"all" | "letter" | "speed" | "parcel" | "finance">("all");
 
   const toggleType = (id: Selection) =>
     setOpenType((cur) => (cur === id ? null : id));
+
+  const filteredRows = useMemo(() => {
+    if (categoryFilter === "all") return DESK_ROWS;
+    if (categoryFilter === "letter") {
+      return DESK_ROWS.filter((r) => ["letter", "letter-card", "postcard", "book-post", "gyan-post"].includes(r.id));
+    }
+    if (categoryFilter === "speed") {
+      return DESK_ROWS.filter((r) => ["speed-document", "speed-parcel"].includes(r.id));
+    }
+    if (categoryFilter === "parcel") {
+      return DESK_ROWS.filter((r) => r.id === "parcel");
+    }
+    if (categoryFilter === "finance") {
+      return DESK_ROWS.filter((r) => r.id === "emo");
+    }
+    return DESK_ROWS;
+  }, [categoryFilter]);
 
   return (
     <div className="min-w-0 max-w-full space-y-3 overflow-x-hidden">
@@ -884,9 +921,71 @@ export default function BookingRateFinder() {
       </header>
 
       {/* ── booking types — each unfolds into its own calculator ── */}
-      <DeskSectionLabel icon={Package} title="Booking types" note="tap a type — its rate finder is inside" />
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <DeskSectionLabel icon={Package} title="Booking categories" note="tap any service to calculate rate" />
+          <div className="flex flex-wrap items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setCategoryFilter("all")}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                categoryFilter === "all"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "border border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              All ({DESK_ROWS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter("letter")}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                categoryFilter === "letter"
+                  ? "bg-sky-600 text-white shadow-sm"
+                  : "border border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              ✉️ Letters &amp; Cards
+            </button>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter("speed")}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                categoryFilter === "speed"
+                  ? "bg-amber-600 text-white shadow-sm"
+                  : "border border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              ⚡ Speed Post
+            </button>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter("parcel")}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                categoryFilter === "parcel"
+                  ? "bg-violet-600 text-white shadow-sm"
+                  : "border border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              📦 Parcel
+            </button>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter("finance")}
+              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                categoryFilter === "finance"
+                  ? "bg-emerald-600 text-white shadow-sm"
+                  : "border border-border bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              💸 eMO Transfer
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div className="space-y-1.5">
-        {DESK_ROWS.map((svc) => {
+        {filteredRows.map((svc) => {
           const isOpen = openType === svc.id;
           return (
             <div key={svc.id} className={`overflow-hidden rounded-xl border transition-colors ${isOpen ? "border-primary/40 bg-primary/[0.03]" : "border-border bg-card"}`}>

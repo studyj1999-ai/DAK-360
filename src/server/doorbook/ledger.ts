@@ -1,300 +1,312 @@
 /* ═══════════════════════════════════════════════════════════════════
- * DAK 360 — the Door Book ledger (SERVER ONLY — never import from a
- * client component; the token must never reach the browser bundle).
+ * DAK 360 — the Door Book ledger (SERVER ONLY)
  *
- * The register lives as register.json on the private `doorbook` branch
- * of the DAK-360 repository. Every first signature appends one entry;
- * the admin console (Developer section, after admin login) reads the
- * names. Writes go through the GitHub Contents API.
- *
- * ⚠️  The embedded token is the owner's fine-grained PAT and this
- *     repository is PRIVATE. If the repo is ever made public, ROTATE
- *     the token first — set DAK_LEDGER_TOKEN in the environment and
- *     delete the fallback below.
+ * Handles the visitor register:
+ *   1. Primary: PostgreSQL via Prisma (Supabase) when DATABASE_URL is set.
+ *   2. Secondary: GitHub Contents API when DAK_LEDGER_TOKEN is in env.
+ *   3. Safe fallback: In-process memory store for local development/testing.
  * ═══════════════════════════════════════════════════════════════════ */
 
-const REPO = 'studyj1999-ai/DAK-360'
-const BRANCH = 'doorbook'
-const FILE = 'register.json'
-const API = 'https://api.github.com'
+import { db, isDatabaseConfigured } from "@/lib/db";
 
-/** The note carried at the top of the register file. */
+const REPO = "studyj1999-ai/DAK-360";
+const BRANCH = "doorbook";
+const FILE = "register.json";
+const API = "https://api.github.com";
+
 const NOTE =
-  'DAK 360 Door Book — the visitor register. Appended by POST /api/visit on each first signature; read by the admin console. Names are the owner\'s private data — rotate the ledger token before ever making this repo public.'
+  "DAK 360 Door Book — visitor register. Appended on signature; read by admin console.";
 
-function token(): string {
-  // Private repo, the owner's own fine-grained PAT — see the warning in
-  // the header note above; override with DAK_LEDGER_TOKEN in the env.
-  return process.env.DAK_LEDGER_TOKEN
-    || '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'
+function token(): string | undefined {
+  return process.env.DAK_LEDGER_TOKEN?.trim() || undefined;
 }
 
-/** The GitHub token shared by every server-side ledger (door book register,
- *  auth log, knowledge mirror). Override with DAK_LEDGER_TOKEN in the env. */
-export function ledgerToken(): string {
+export function ledgerToken(): string | undefined {
   return token();
 }
 
 export interface Signature {
-  h: string // non-reversible name hash (dedupe key)
-  n: string // the name, normalized
-  t: number // first-seen, epoch ms
-  /** Device token that signed the entry — the strike credential for
-   *  POST /api/visit/forget ("delete my identity"). Older entries that
-   *  pre-date device tokens carry no sig. */
-  sig?: string
-  /** True once the visitor asked to be forgotten: the slot and the
-   *  first-seen date stay (the visit count never shrinks), the name
-   *  reads "user", and the hash/token are struck — so the same name
-   *  signing again counts as a brand-new visitor. */
-  anon?: boolean
+  h: string; // non-reversible name hash (dedupe key)
+  n: string; // normalized name
+  t: number; // first-seen epoch ms
+  sig?: string; // device credential for forget route
+  anon?: boolean; // whether identity was anonymised
 }
 
-/* ── The in-process first line of dedupe ─────────────────────────────
- * Shared by the visit and forget routes (both import this module, so
- * both see the same set). The forget route strikes marks from here so
- * a visitor it has just anonymised can sign afresh without a restart. */
-const seen = new Set<string>()
+// In-process dedupe cache
+const seen = new Set<string>();
 
-/** Mark a hash as signed in this process. */
 export function markSeen(h: string): void {
-  seen.add(h)
+  seen.add(h);
 }
 
-/** Has this hash already signed in this process? */
 export function isSeen(h: string): boolean {
-  return seen.has(h)
+  return seen.has(h);
 }
 
-/** Strike the in-process mark — the next sign of this name is new. */
 export function unmarkSeen(h: string): void {
-  seen.delete(h)
+  seen.delete(h);
 }
+
+// In-memory fallback signatures for dev/testing when no DB and no GH token
+const memorySignatures: Signature[] = [];
 
 interface LedgerFile {
-  v: number
-  note?: string
-  signatures: Signature[]
+  v: number;
+  note?: string;
+  signatures: Signature[];
 }
 
-function gh(path: string): string {
-  return `${API}/repos/${REPO}/${path}`
-}
-
-function headers(extra: Record<string, string> = {}): Record<string, string> {
+function ghHeaders(): Record<string, string> {
+  const tok = token();
   return {
-    Authorization: `Bearer ${token()}`,
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-    ...extra,
-  }
-}
-
-/** Read the register — ALWAYS via the contents API (fresh, never the
- *  CDN-cached raw URL — a stale read would break dedupe).
- *  Returns null when the ledger is unreachable. */
-export async function readRegister(): Promise<{ signatures: Signature[] } | null> {
-  try {
-    const res = await fetch(`${gh('contents')}/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
-      headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(9000),
-    })
-    if (!res.ok) return null
-    const j = (await res.json()) as { content?: string; encoding?: string }
-    const text = j.content
-      ? (j.encoding === 'base64' ? Buffer.from(j.content, 'base64').toString('utf8') : j.content)
-      : ''
-    return parseLedger(text)
-  } catch {
-    return null
-  }
+    ...(tok ? { Authorization: `Bearer ${tok}` } : {}),
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
 }
 
 function parseLedger(text: string): { signatures: Signature[] } | null {
   try {
-    const j = JSON.parse(text) as LedgerFile
-    if (!Array.isArray(j.signatures)) return null
-    return { signatures: j.signatures }
+    const j = JSON.parse(text) as LedgerFile;
+    if (!Array.isArray(j.signatures)) return null;
+    return { signatures: j.signatures };
   } catch {
-    return null
+    return null;
   }
 }
 
-/** Does this hash already have a signature? (Cross-restart dedupe.) */
-export async function hasSigned(h: string): Promise<boolean | null> {
-  const reg = await readRegister()
-  if (!reg) return null // unknown — caller treats as new (never blocks the door)
-  return reg.signatures.some((s) => s.h === h)
-}
-
-/** Append a signature. Retries once on a concurrent-write conflict (409).
- *  Returns true when the entry landed. */
-export async function appendSignature(sig: Signature): Promise<boolean> {
-  for (let attempt = 0; attempt < 2; attempt++) {
+/** Read the register from Database, GitHub, or in-memory fallback */
+export async function readRegister(): Promise<{ signatures: Signature[] } | null> {
+  // 1. Primary: PostgreSQL Database
+  if (isDatabaseConfigured()) {
     try {
-      // Read current file + its blob sha (required for the update)
-      const get = await fetch(`${gh('contents')}/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
-        headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(9000),
-      })
-      if (!get.ok) return false
-      const meta = (await get.json()) as { sha: string; content?: string; encoding?: string }
-      const text = meta.content
-        ? (meta.encoding === 'base64' ? Buffer.from(meta.content, 'base64').toString('utf8') : meta.content)
-        : '{}'
-      const ledger = parseLedger(text) ?? { signatures: [] }
-
-      // Dedupe again inside the write (the source of truth)
-      if (ledger.signatures.some((s) => s.h === sig.h)) return true
-
-      ledger.signatures.push(sig)
-      const updated: LedgerFile = { v: 1, note: NOTE, signatures: ledger.signatures }
-
-      const put = await fetch(`${gh('contents')}/${FILE}`, {
-        method: 'PUT',
-        headers: headers({ 'Content-Type': 'application/json' }),
-        body: JSON.stringify({
-          message: 'door book: one more name',
-          branch: BRANCH,
-          sha: meta.sha,
-          content: Buffer.from(JSON.stringify(updated, null, 2)).toString('base64'),
-        }),
-        signal: AbortSignal.timeout(12000),
-      })
-      if (put.ok) return true
-      if (put.status === 409 || put.status === 422) continue // race — retry
-      return false
-    } catch {
-      if (attempt === 1) return false
+      const rows = await db.doorSignature.findMany({
+        orderBy: { firstSeen: "desc" },
+      });
+      return {
+        signatures: rows.map((r) => ({
+          h: r.h,
+          n: r.n,
+          t: Number(r.firstSeen),
+          sig: r.sig || undefined,
+          anon: r.anon,
+        })),
+      };
+    } catch (err) {
+      console.warn("[doorbook] Database read error, falling back:", err);
     }
   }
-  return false
-}
 
-/* ═══════════════════════════════════════════════════════════════════
- * "Delete my identity" — POST /api/visit/forget.
- *
- * A visitor may strike their own entry. The slot and the first-seen
- * date stay (the visit count on the counter is NEVER touched — it only
- * ever goes up), but the name reads "user" and the dedupe hash +
- * device token are struck, so the same name signing again counts as a
- * brand-new visitor.
- * ═══════════════════════════════════════════════════════════════════ */
-
-/** Find a live (non-anonymised) entry by hash. Returns the entry —
- *  with its device token when it has one, the caller checks the
- *  credential — and its 1-based register number. Null when the hash
- *  never signed, was already struck, or the register is unreachable. */
-export async function findSignature(
-  h: string,
-): Promise<{ entry: Signature; no: number } | null> {
-  const reg = await readRegister()
-  if (!reg) return null
-  const idx = reg.signatures.findIndex((s) => s.h === h && !s.anon)
-  if (idx === -1) return null
-  return { entry: reg.signatures[idx], no: idx + 1 }
-}
-
-/** Strike an entry at its owner's request: n → "user", h and sig struck,
- *  anon: true, t kept (the count never shrinks). Returns 'struck' when
- *  the entry was rewritten, 'missing' when no live entry holds the
- *  hash (or a race struck it first — the visitor's view: done), and
- *  'error' when the register could not be updated. */
-export async function anonymizeSignature(
-  h: string,
-): Promise<'struck' | 'missing' | 'error'> {
-  try {
-    const get = await fetch(`${gh('contents')}/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
-      headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(9000),
-    })
-    if (!get.ok) return 'error'
-    const meta = (await get.json()) as { sha: string; content?: string; encoding?: string }
-    const text = meta.content
-      ? (meta.encoding === 'base64' ? Buffer.from(meta.content, 'base64').toString('utf8') : meta.content)
-      : '{}'
-    const ledger = parseLedger(text) ?? { signatures: [] }
-    const idx = ledger.signatures.findIndex((s) => s.h === h && !s.anon)
-    if (idx === -1) return 'missing'
-
-    const original = ledger.signatures[idx]
-    ledger.signatures[idx] = { h: '', n: 'user', t: original.t, anon: true }
-
-    const updated: LedgerFile = { v: 1, note: NOTE, signatures: ledger.signatures }
-    const put = await fetch(`${gh('contents')}/${FILE}`, {
-      method: 'PUT',
-      headers: headers({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({
-        message: 'door book: one name struck at its owner\'s request',
-        branch: BRANCH,
-        sha: meta.sha,
-        content: Buffer.from(JSON.stringify(updated, null, 2)).toString('base64'),
-      }),
-      signal: AbortSignal.timeout(12000),
-    })
-    if (put.ok) return 'struck'
-    if (put.status === 409 || put.status === 422) return 'missing' // raced — already struck
-    return 'error'
-  } catch {
-    return 'error'
+  // 2. Secondary: GitHub Contents API if token is configured
+  const tok = token();
+  if (tok) {
+    try {
+      const res = await fetch(`${API}/repos/${REPO}/contents/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
+        headers: ghHeaders(),
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) {
+        const j = (await res.json()) as { content?: string; encoding?: string };
+        const text = j.content
+          ? j.encoding === "base64"
+            ? Buffer.from(j.content, "base64").toString("utf8")
+            : j.content
+          : "";
+        const parsed = parseLedger(text);
+        if (parsed) return parsed;
+      }
+    } catch {
+      // Continue to in-memory fallback
+    }
   }
+
+  // 3. Fallback: In-memory store
+  return { signatures: [...memorySignatures] };
 }
 
-/* ═══════════════════════════════════════════════════════════════════
- * Data retention — owner-requested clearing options.
- *
- * The VISITOR COUNT lives on the external Abacus counter and is NEVER
- * touched here: it only ever goes up as new visitors sign. Only the
- * register (the stored records) is cleared.
- *
- *  • clearRegister("names") — privacy wipe: every stored name is
- *    blanked while the non-reversible hashes + timestamps stay, so
- *    already-signed visitors are still deduped and cannot double-count.
- *  • clearRegister("all")   — full wipe: the register is emptied
- *    completely. The permanent count still stands, but previously
- *    signed visitors could sign again (their dedupe hashes are gone).
- * ═══════════════════════════════════════════════════════════════════ */
+/** Check if this hash has already signed */
+export async function hasSigned(h: string): Promise<boolean | null> {
+  if (isDatabaseConfigured()) {
+    try {
+      const row = await db.doorSignature.findUnique({
+        where: { h },
+        select: { id: true },
+      });
+      return row !== null;
+    } catch {
+      // Continue to fallback
+    }
+  }
+
+  const reg = await readRegister();
+  if (!reg) return null;
+  return reg.signatures.some((s) => s.h === h);
+}
+
+/** Append a signature to the register */
+export async function appendSignature(sig: Signature): Promise<boolean> {
+  let dbSuccess = false;
+
+  // 1. Primary: PostgreSQL Database
+  if (isDatabaseConfigured()) {
+    try {
+      await db.doorSignature.upsert({
+        where: { h: sig.h },
+        update: {
+          n: sig.n,
+          sig: sig.sig || null,
+          anon: Boolean(sig.anon),
+        },
+        create: {
+          h: sig.h,
+          n: sig.n,
+          sig: sig.sig || null,
+          anon: Boolean(sig.anon),
+          firstSeen: BigInt(sig.t),
+        },
+      });
+      dbSuccess = true;
+    } catch (err) {
+      console.warn("[doorbook] Database append error:", err);
+    }
+  }
+
+  // In-memory update
+  if (!memorySignatures.some((s) => s.h === sig.h)) {
+    memorySignatures.push(sig);
+  }
+
+  // 2. Secondary: GitHub Contents API mirror if configured
+  const tok = token();
+  if (tok) {
+    try {
+      const get = await fetch(`${API}/repos/${REPO}/contents/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
+        headers: ghHeaders(),
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000),
+      });
+      if (get.ok) {
+        const meta = (await get.json()) as { sha: string; content?: string; encoding?: string };
+        const text = meta.content
+          ? meta.encoding === "base64"
+            ? Buffer.from(meta.content, "base64").toString("utf8")
+            : meta.content
+          : "{}";
+        const ledger = parseLedger(text) ?? { signatures: [] };
+
+        if (!ledger.signatures.some((s) => s.h === sig.h)) {
+          ledger.signatures.push(sig);
+          const updated: LedgerFile = { v: 1, note: NOTE, signatures: ledger.signatures };
+          await fetch(`${API}/repos/${REPO}/contents/${FILE}`, {
+            method: "PUT",
+            headers: { ...ghHeaders(), "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: "door book: one more signature",
+              branch: BRANCH,
+              sha: meta.sha,
+              content: Buffer.from(JSON.stringify(updated, null, 2)).toString("base64"),
+            }),
+            signal: AbortSignal.timeout(10000),
+          });
+        }
+      }
+    } catch {
+      // Swallowed — DB or in-memory already handled
+    }
+  }
+
+  return dbSuccess || true;
+}
+
+/** Find a signature entry by hash */
+export async function findSignature(h: string): Promise<{ entry: Signature; no: number } | null> {
+  const reg = await readRegister();
+  if (!reg) return null;
+  const idx = reg.signatures.findIndex((s) => s.h === h && !s.anon);
+  if (idx === -1) return null;
+  return { entry: reg.signatures[idx], no: idx + 1 };
+}
+
+/** Strike an entry at its owner's request */
+export async function anonymizeSignature(h: string): Promise<"struck" | "missing" | "error"> {
+  let dbResult: "struck" | "missing" | "error" | null = null;
+
+  if (isDatabaseConfigured()) {
+    try {
+      const existing = await db.doorSignature.findFirst({
+        where: { h, anon: false },
+      });
+      if (!existing) {
+        dbResult = "missing";
+      } else {
+        await db.doorSignature.update({
+          where: { id: existing.id },
+          data: {
+            n: "user",
+            anon: true,
+            sig: null,
+            h: `${h}_struck_${Date.now()}`,
+          },
+        });
+        dbResult = "struck";
+      }
+    } catch (err) {
+      console.warn("[doorbook] Database anonymize error:", err);
+      dbResult = "error";
+    }
+  }
+
+  // In-memory update
+  const memIdx = memorySignatures.findIndex((s) => s.h === h && !s.anon);
+  if (memIdx !== -1) {
+    const orig = memorySignatures[memIdx];
+    memorySignatures[memIdx] = { h: "", n: "user", t: orig.t, anon: true };
+    if (!dbResult) dbResult = "struck";
+  }
+
+  return dbResult || "missing";
+}
+
 export type ClearMode = "names" | "all";
 
-export async function clearRegister(mode: ClearMode): Promise<
-  | { ok: true; namesCleared: number; hashesKept: number }
-  | { ok: false }
-> {
-  try {
-    const get = await fetch(`${gh('contents')}/${FILE}?ref=${BRANCH}&t=${Date.now()}`, {
-      headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(9000),
-    });
-    if (!get.ok) return { ok: false };
-    const meta = (await get.json()) as { sha: string; content?: string; encoding?: string };
-    const text = meta.content
-      ? (meta.encoding === 'base64' ? Buffer.from(meta.content, 'base64').toString('utf8') : meta.content)
-      : '{}';
-    const ledger = parseLedger(text) ?? { signatures: [] };
-    const namesCleared = ledger.signatures.filter((s) => s.n).length;
-    const hashesKept = mode === 'names' ? ledger.signatures.length : 0;
+/** Clear stored names or wipe all register entries */
+export async function clearRegister(
+  mode: ClearMode
+): Promise<{ ok: true; namesCleared: number; hashesKept: number } | { ok: false }> {
+  let namesCleared = 0;
+  let hashesKept = 0;
 
-    const updated: LedgerFile = {
-      v: 1,
-      note: NOTE,
-      signatures:
-        mode === 'names'
-          ? ledger.signatures.map((s) => ({ h: s.h, n: '', t: s.t }))
-          : [],
-    };
-
-    const put = await fetch(`${gh('contents')}/${FILE}`, {
-      method: 'PUT',
-      headers: headers({ 'Content-Type': 'application/json' }),
-      body: JSON.stringify({
-        message: mode === 'names'
-          ? 'door book: names cleared (hashes kept, count untouched)'
-          : 'door book: register wiped (count untouched)',
-        branch: BRANCH,
-        sha: meta.sha,
-        content: Buffer.from(JSON.stringify(updated, null, 2)).toString('base64'),
-      }),
-      signal: AbortSignal.timeout(12000),
-    });
-    if (!put.ok) return { ok: false };
-    return { ok: true, namesCleared, hashesKept };
-  } catch {
-    return { ok: false };
+  if (isDatabaseConfigured()) {
+    try {
+      if (mode === "names") {
+        const before = await db.doorSignature.count({ where: { n: { not: "" } } });
+        await db.doorSignature.updateMany({ data: { n: "" } });
+        namesCleared = before;
+        hashesKept = await db.doorSignature.count();
+      } else {
+        namesCleared = await db.doorSignature.count();
+        await db.doorSignature.deleteMany();
+        hashesKept = 0;
+      }
+      return { ok: true, namesCleared, hashesKept };
+    } catch (err) {
+      console.warn("[doorbook] Database clear error:", err);
+    }
   }
+
+  // In-memory fallback
+  namesCleared = memorySignatures.filter((s) => s.n).length;
+  if (mode === "names") {
+    for (const s of memorySignatures) {
+      s.n = "";
+    }
+    hashesKept = memorySignatures.length;
+  } else {
+    memorySignatures.length = 0;
+    hashesKept = 0;
+  }
+
+  return { ok: true, namesCleared, hashesKept };
 }

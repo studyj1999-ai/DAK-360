@@ -17,7 +17,6 @@ import {
   ChevronRight,
   ClipboardList,
   Clock,
-  FileText,
   Footprints,
   HardHat,
   ListVideo,
@@ -102,76 +101,41 @@ export default function AcademyExamHome({
         </span>
       </div>
 
-      <div
-        className={`relative overflow-hidden rounded-[2rem] p-6 text-white shadow-xl sm:p-8 ${
-          comingSoon
-            ? "bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500"
-            : "bg-gradient-to-br from-red-800 via-rose-600 to-amber-500"
-        }`}
-      >
-        <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
-        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
-              {comingSoon ? (
-                <>
-                  <HardHat className="h-3.5 w-3.5" /> Coming soon
-                </>
-              ) : (
-                <>
-                  <CheckCircle2 className="h-3.5 w-3.5" /> Complete study track
-                </>
-              )}
-            </div>
-            <h1 className="mt-3.5 text-3xl font-black tracking-tight sm:text-4xl">{examTrack.title}</h1>
-            <p className="mt-3 text-sm leading-6 text-white/85">
-              {comingSoon
-                ? "The official exam pattern and the DEST pass-zone are ready in the Syllabus door — every postal topic with a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually. Until then, study the complete MTS · Postman · Mail Guard track beside this one; nothing is borrowed between tracks."
-                : examTrack.description}
-            </p>
-          </div>
-          {/* The doors: video classes, syllabus, PYQ bank — and for the
-              complete track, the simple GK & Maths notes of Paper I Part B */}
-          <div className={`grid gap-2 sm:w-80 lg:shrink-0 ${comingSoon ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4 lg:w-[21rem]"}`}>
-            <button
-              type="button"
-              onClick={onOpenVideoClasses}
-              className="rounded-2xl border border-white/25 bg-white/15 p-3 text-left backdrop-blur-sm transition hover:bg-white/25"
-            >
-              <ListVideo className="h-4 w-4" aria-hidden />
-              <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">Video classes</p>
-              <p className="text-sm font-black">Watch + notes</p>
-            </button>
-            <button
-              type="button"
-              onClick={onOpenSyllabus}
-              className="rounded-2xl border border-white/25 bg-white/15 p-3 text-left backdrop-blur-sm transition hover:bg-white/25"
-            >
-              <ClipboardList className="h-4 w-4" aria-hidden />
-              <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">Syllabus</p>
-              <p className="text-sm font-black">{examTrack.papers.length === 1 ? "1 paper" : `${examTrack.papers.length} papers`}</p>
-            </button>
-            <button
-              type="button"
-              onClick={onOpenPyqBank}
-              className="rounded-2xl border border-white/25 bg-white/15 p-3 text-left backdrop-blur-sm transition hover:bg-white/25"
-            >
-              <NotebookPen className="h-4 w-4" aria-hidden />
-              <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">PYQ practice</p>
-              <p className="text-sm font-black">{comingSoon ? "Not added yet" : `${academyLibraryStats.pyqs} questions`}</p>
-            </button>
-            {!comingSoon && (
+      {/* Compact exam header: title plus the four doors in one row, so the
+          chapter list (the study material) starts on the first screen. */}
+      <div className="rounded-2xl border bg-card p-3 shadow-2xs sm:p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${
+              comingSoon ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+            }`}
+          >
+            {comingSoon ? <HardHat className="h-2.5 w-2.5" /> : <CheckCircle2 className="h-2.5 w-2.5" />}
+            {comingSoon ? "Coming soon" : "Study track"}
+          </span>
+          <h1 className="min-w-0 break-words text-base font-black leading-snug tracking-tight sm:text-lg [overflow-wrap:anywhere]">
+            {examTrack.title}
+          </h1>
+        </div>
+        <div className={`mt-2.5 grid gap-1.5 ${comingSoon ? "grid-cols-3" : "grid-cols-4"}`}>
+          {[
+            { label: "Videos", icon: ListVideo, onClick: onOpenVideoClasses, show: true },
+            { label: "Syllabus", icon: ClipboardList, onClick: onOpenSyllabus, show: true },
+            { label: "PYQs", icon: NotebookPen, onClick: onOpenPyqBank, show: true },
+            { label: "GK & Maths", icon: Calculator, onClick: onOpenGkMaths, show: !comingSoon },
+          ]
+            .filter((door) => door.show)
+            .map(({ label, icon: Icon, onClick }) => (
               <button
+                key={label}
                 type="button"
-                onClick={onOpenGkMaths}
-                className="rounded-2xl border border-white/25 bg-white/15 p-3 text-left backdrop-blur-sm transition hover:bg-white/25"
+                onClick={onClick}
+                className="flex flex-col items-center gap-1 rounded-xl border bg-muted/40 px-1 py-2 text-center transition hover:border-primary/40 hover:bg-muted"
               >
-                <Calculator className="h-4 w-4" aria-hidden />
-                <p className="mt-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">GK &amp; Maths</p>
-                <p className="text-sm font-black">Simple notes</p>
+                <Icon className="h-4 w-4 text-primary" aria-hidden />
+                <span className="text-[10px] font-bold leading-tight">{label}</span>
               </button>
-            )}
-          </div>
+            ))}
         </div>
       </div>
 
@@ -187,10 +151,10 @@ export default function AcademyExamHome({
             >
               <PlayCircle className="h-6 w-6" />
             </button>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">Continue reading</p>
-              <h2 className="mt-0.5 truncate text-base font-black">{lastChapter.syllabusTopic}</h2>
-              <p className="mt-0.5 text-xs font-semibold text-muted-foreground">
+              <h2 className="mt-0.5 break-words text-base font-black leading-snug [overflow-wrap:anywhere]">{lastChapter.syllabusTopic}</h2>
+              <p className="mt-0.5 break-words text-xs font-semibold text-muted-foreground [overflow-wrap:anywhere]">
                 {lastBook.shortTitle} · {lastChapter.paper} · Chapter {lastBook.chapters.findIndex((c) => c.id === lastChapter.id) + 1}
               </p>
             </div>
@@ -373,7 +337,7 @@ function PaperSection({
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="flex flex-wrap items-center gap-2">
-                                <span className="truncate text-sm font-bold">{chapter.syllabusTopic}</span>
+                                <span className="break-words text-sm font-bold leading-snug [overflow-wrap:anywhere]">{chapter.syllabusTopic}</span>
                                 {!singlePaperTrack && (
                                   <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">
                                     {chapter.paper}

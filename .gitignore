@@ -50,3 +50,6 @@ Caddyfile
 # secrets
 *.pem
 server.log
+
+# copied from pdfjs-dist at build
+/public/pdf.worker.min.mjs

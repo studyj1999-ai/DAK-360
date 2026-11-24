@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { CalendarDays, Keyboard, RotateCcw } from "lucide-react";
 
 /**
@@ -76,6 +76,18 @@ export default function DobInput({
   const [mode, setMode] = useState<"type" | "calendar">("type");
   const [text, setText] = useState("");
   const [error, setError] = useState(false);
+
+  useEffect(() => {
+    if (iso) {
+      const formatted = isoToDobText(iso);
+      if (formatted !== text) {
+        setText(formatted);
+        setError(false);
+      }
+    } else if (!iso && text.length === 10) {
+      setText("");
+    }
+  }, [iso]);
 
   /** Typed entry — auto-formats 15071999 into 15-07-1999 and auto-chooses the date. */
   const onType = (raw: string) => {

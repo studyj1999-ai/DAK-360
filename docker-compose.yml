@@ -1,22 +1,58 @@
 # ═══════════════════════════════════════════════════════════════════════════
-# DAK 360 — local / single-host production stack
+# DAK 360 — Production / Dev Multi-Container Stack with PostgreSQL
 #   docker compose up --build
-# The app serves on http://localhost:3000 — identical build to the Render
-# deployment (same Dockerfile).
+# - Frontend: Next.js DakOS on http://localhost:3000
+# - Backend: Python FastAPI services on http://localhost:8000
+# - Database: PostgreSQL 16 on port 5432
 # ═══════════════════════════════════════════════════════════════════════════
 services:
   dak360:
     build:
       context: .
       dockerfile: Dockerfile
-    image: dak360
+    image: dak360-frontend
     container_name: dak360
     ports:
       - "3000:3000"
-    env_file:
-      - .env
     environment:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - PYTHON_BACKEND_URL=http://backend:8000
+      - DATABASE_URL=postgresql://dak360:dak360password@postgres:5432/dak360
+    depends_on:
+      - backend
+      - postgres
     restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: dak360-python-backend
+    container_name: dak360-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - HOSTNAME=0.0.0.0
+      - DATABASE_URL=postgresql://dak360:dak360password@postgres:5432/dak360
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: dak360-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=dak360
+      - POSTGRES_PASSWORD=dak360password
+      - POSTGRES_DB=dak360
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:

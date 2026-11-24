@@ -19,20 +19,25 @@
  * year questions and Memory aids — every list on its own single page,
  * nothing repeated.
  *
- * The fixed bottom bar carries the Previous / Next buttons (plus the
- * ← / → keys); its counter ("Page N of M") is pinned to the section in
- * view by a scroll-spy, and the last page's Next becomes the Next
- * chapter button. The left rail (xl screens) lists the pages and
- * highlights the one in view.
+ * The reading HUD is Kindle-style: the top bar and the floating page
+ * pill fade away while the reader reads (any scroll of their own) and
+ * return on a tap on the reading area, auto-hiding again after 3.5
+ * seconds of stillness. The pill carries the Previous / Next buttons
+ * (plus the ← / → keys); its counter ("Page N of M") is pinned to the
+ * section in view by a scroll-spy, and the last page's Next becomes
+ * the Next chapter button. The left rail (xl screens) lists the pages
+ * and highlights the one in view.
  */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BarChart3,
   BookMarked,
   BookOpen,
+  Building2,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -40,18 +45,30 @@ import {
   Clock3,
   Compass,
   GraduationCap,
+  Globe,
+  Landmark,
   Lightbulb,
   ListChecks,
   ListOrdered,
+  Mail,
+  MapPin,
+  Network,
   NotebookPen,
+  Package,
+  Quote as QuoteIcon,
   Scale,
+  ShieldCheck,
   Sparkles,
+  Target,
   Timer,
+  Users,
+  Zap,
 } from "lucide-react";
 import type {
   AcademyChapter,
   ChapterSectionBlock,
   ChapterSection,
+  ConceptOrigin,
   ImportantRule,
 } from "@/data/academyChapters";
 import { VOL5_SOURCE, type Vol5Definition } from "@/data/academyVol5Definitions";
@@ -109,6 +126,31 @@ const DEF_TINTS = [
   { chip: "bg-teal-600 dark:bg-teal-700", card: "bg-teal-50/60 dark:bg-teal-950/25", edge: "border-teal-200/90 dark:border-teal-900/50", term: "text-teal-900 dark:text-teal-100", label: "text-teal-700 dark:text-teal-300", line: "border-l-teal-400 dark:border-l-teal-700", sub: "bg-teal-100/50 dark:bg-teal-950/40" },
   { chip: "bg-rose-500 dark:bg-rose-600", card: "bg-rose-50/60 dark:bg-rose-950/25", edge: "border-rose-200/90 dark:border-rose-900/50", term: "text-rose-900 dark:text-rose-100", label: "text-rose-700 dark:text-rose-300", line: "border-l-rose-400 dark:border-l-rose-700", sub: "bg-rose-100/50 dark:bg-rose-950/40" },
 ] as const;
+
+/* ── v2 premium blocks — concept card tones, icons and origin chips ────
+   Concept cards rotate through six muted tones and eight semantic icons;
+   the origin chip tells the reader where each card's knowledge comes
+   from — the book, the official website, an official volume, current
+   data, or the examiner's lens. */
+
+const CONCEPT_TONES = [
+  { bar: "bg-rose-500/85", iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
+  { bar: "bg-amber-500/85", iconBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  { bar: "bg-emerald-500/85", iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  { bar: "bg-violet-500/85", iconBg: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
+  { bar: "bg-teal-500/85", iconBg: "bg-teal-500/10 text-teal-600 dark:text-teal-400" },
+  { bar: "bg-orange-500/85", iconBg: "bg-orange-500/10 text-orange-600 dark:text-orange-400" },
+] as const;
+
+const CONCEPT_ICONS = [Landmark, Network, Users, Building2, MapPin, Package, Clock3, ShieldCheck] as const;
+
+const ORIGIN_CHIPS: Record<ConceptOrigin, { label: string; className: string }> = {
+  book: { label: "The book", className: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300" },
+  website: { label: "Official website", className: "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300" },
+  manual: { label: "Official volume", className: "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300" },
+  current: { label: "Current data", className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" },
+  exam: { label: "Exam lens", className: "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300" },
+};
 
 /* ── The page model ────────────────────────────────────────────────────
    The chapter is laid out as an ordered list of sections. Long lists
@@ -202,17 +244,17 @@ function SectionHeading({
   tag?: string;
 }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-[11px] font-black text-primary">
         {String(index).padStart(2, "0")}
       </span>
-      <h2 className="text-xs font-black uppercase tracking-[0.16em] sm:text-sm">{label}</h2>
+      <h2 className="min-w-0 flex-1 break-words text-xs font-black uppercase tracking-[0.12em] sm:text-sm [overflow-wrap:anywhere]">{label}</h2>
       {tag && (
-        <span className="hidden min-w-0 truncate text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground/70 md:inline">
+        <span className="hidden min-w-0 max-w-[220px] break-words text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground/70 lg:inline [overflow-wrap:anywhere]">
           {tag}
         </span>
       )}
-      <span className="h-px min-w-4 flex-1 bg-border" aria-hidden />
+      <span className="hidden h-px min-w-3 flex-1 bg-border sm:block" aria-hidden />
       <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
     </div>
   );
@@ -230,7 +272,7 @@ function SectionBlockView({
   pack: ChapterVisualPack | null;
 }) {
   if (block.kind === "para") {
-    return <p className="text-[15px] leading-8 text-foreground/90">{block.text}</p>;
+    return <p className="text-sm sm:text-[15px] leading-relaxed text-foreground/90">{block.text}</p>;
   }
 
   if (block.kind === "card") {
@@ -238,10 +280,10 @@ function SectionBlockView({
     return (
       <article className={`overflow-hidden rounded-2xl border bg-card shadow-sm ${tint.edge} border-l-4`}>
         <div className={`border-b px-4 py-2.5 sm:px-5 ${tint.head}`}>
-          <p className={`text-[12px] font-black uppercase tracking-[0.1em] ${tint.label}`}>{block.title}</p>
+          <p className={`break-words text-[12px] font-black uppercase tracking-[0.1em] ${tint.label}`}>{block.title}</p>
         </div>
-        <div className="p-4 sm:p-5">
-          <p className="text-[15px] leading-8 text-foreground/90">{block.text}</p>
+        <div className="min-w-0 p-4 sm:p-5">
+          <p className="break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">{block.text}</p>
           {block.source && (
             <p className="mt-3 font-mono text-[10px] text-muted-foreground">{block.source}</p>
           )}
@@ -264,7 +306,7 @@ function SectionBlockView({
                 <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-black text-background shadow-sm">
                   {si + 1}
                 </span>
-                <div className="min-w-0 flex-1 rounded-xl border border-border bg-card p-3.5 shadow-sm">
+                <div className="min-w-0 flex-1 break-words rounded-xl border border-border bg-card p-3.5 shadow-sm [overflow-wrap:anywhere]">
                   <p className="text-sm font-semibold leading-6">{item}</p>
                 </div>
               </li>
@@ -280,7 +322,7 @@ function SectionBlockView({
         )}
         <ul className="space-y-2">
           {block.items.map((item, si) => (
-            <li key={si} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
+            <li key={si} className="flex min-w-0 break-words items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90 [overflow-wrap:anywhere]">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" aria-hidden />
               {item}
             </li>
@@ -292,16 +334,45 @@ function SectionBlockView({
 
   if (block.kind === "table") {
     return (
-      <div className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
+      <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
         <div className="border-b border-teal-100 bg-teal-50/70 px-4 py-2.5 dark:border-teal-900/50 dark:bg-teal-950/25">
-          <p className="text-xs font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200">{block.title}</p>
+          <p className="break-words text-xs font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200 [overflow-wrap:anywhere]">{block.title}</p>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+
+        {/* Phone layout: each row becomes a readable definition card. This
+            avoids forcing a multi-column table wider than the reading pane. */}
+        <div className="grid gap-2.5 p-3 sm:hidden">
+          {block.rows.map((row, ri) => (
+            <article key={ri} className="min-w-0 rounded-xl border border-border/80 bg-background p-3">
+              <h3 className="break-words text-sm font-black leading-6 text-foreground [overflow-wrap:anywhere]">
+                {row[0] ?? `Item ${ri + 1}`}
+              </h3>
+              {block.columns.length > 1 && (
+                <dl className="mt-2.5 space-y-2.5">
+                  {block.columns.slice(1).map((column, ci) => {
+                    const value = row[ci + 1];
+                    if (value == null || value === "") return null;
+                    return (
+                      <div key={`${column}-${ci}`} className="min-w-0 border-t border-border/70 pt-2 first:border-0 first:pt-0">
+                        <dt className="text-[9px] font-black uppercase tracking-[0.12em] text-muted-foreground">{column}</dt>
+                        <dd className="mt-0.5 break-words text-xs leading-5 text-foreground/85 [overflow-wrap:anywhere]">{value}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              )}
+            </article>
+          ))}
+        </div>
+
+        {/* Larger screens retain the comparison table; horizontal scrolling is
+            constrained to this frame if a very wide matrix needs it. */}
+        <div className="hidden max-w-full overflow-x-auto overscroll-x-contain sm:block">
+          <table className="w-full min-w-[38rem] table-fixed text-sm">
             <thead>
               <tr className="border-b border-border bg-muted/40">
                 {block.columns.map((col) => (
-                  <th key={col} className="whitespace-nowrap px-4 py-2.5 text-left text-[11px] font-black uppercase tracking-wider text-muted-foreground">
+                  <th key={col} className="break-words px-4 py-2.5 text-left text-[10px] font-black uppercase tracking-wider text-muted-foreground [overflow-wrap:anywhere]">
                     {col}
                   </th>
                 ))}
@@ -311,7 +382,7 @@ function SectionBlockView({
               {block.rows.map((row, ri) => (
                 <tr key={ri} className="border-b border-border/60 last:border-0">
                   {row.map((cell, ci) => (
-                    <td key={ci} className={`px-4 py-2.5 align-top leading-6 ${ci === 0 ? "font-bold" : "text-foreground/85"}`}>
+                    <td key={ci} className={`break-words px-4 py-2.5 align-top leading-6 [overflow-wrap:anywhere] ${ci === 0 ? "font-bold" : "text-foreground/85"}`}>
                       {cell}
                     </td>
                   ))}
@@ -320,17 +391,33 @@ function SectionBlockView({
             </tbody>
           </table>
         </div>
+
         {block.note && (
           <div className="border-t border-border bg-muted/30 px-4 py-2.5">
-            <p className="text-xs leading-5 text-muted-foreground">{block.note}</p>
+            <p className="break-words text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{block.note}</p>
           </div>
         )}
         {block.source && (
-          <div className="border-t border-border px-4 py-2">
-            <p className="font-mono text-[10px] text-muted-foreground">{block.source}</p>
+          <div className="min-w-0 border-t border-border px-4 py-2">
+            <p className="break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>
           </div>
         )}
       </div>
+    );
+  }
+
+  if (block.kind === "figure") {
+    return (
+      <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xs">
+        {/* eslint-disable-next-line @next/next/no-img-element -- local static study photo */}
+        <img src={block.src} alt={block.alt} loading="lazy" decoding="async" className="block h-auto max-h-[22rem] w-full bg-muted object-contain" />
+        <figcaption className="space-y-0.5 border-t border-border px-3 py-2">
+          <p className="break-words text-[13px] font-semibold leading-snug text-foreground [overflow-wrap:anywhere]">{block.caption}</p>
+          <a href={block.creditUrl} target="_blank" rel="noopener noreferrer" className="block break-words text-[10px] text-muted-foreground underline-offset-2 hover:underline [overflow-wrap:anywhere]">
+            {block.credit}
+          </a>
+        </figcaption>
+      </figure>
     );
   }
 
@@ -340,9 +427,246 @@ function SectionBlockView({
     return <SingleChapterDiagram diagram={diagram} />;
   }
 
-  // block.kind === "stats"
-  if (!pack || pack.officialData.length === 0) return null;
-  return <ChapterOfficialDataStrip stats={pack.officialData} />;
+  if (block.kind === "stats") {
+    if (!pack || pack.officialData.length === 0) return null;
+    return <ChapterOfficialDataStrip stats={pack.officialData} />;
+  }
+
+  /* ── v2 premium blocks ─────────────────────────────────────────── */
+
+  if (block.kind === "concept") {
+    const tone = CONCEPT_TONES[toneIndex % CONCEPT_TONES.length];
+    const Icon = CONCEPT_ICONS[toneIndex % CONCEPT_ICONS.length];
+    const chip = block.origin ? ORIGIN_CHIPS[block.origin] : null;
+    return (
+      <article className="group min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-md">
+        <span className={`block h-1 w-full ${tone.bar}`} aria-hidden />
+        <div className="p-4 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tone.iconBg}`}>
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="break-words text-[15px] font-black leading-snug tracking-tight sm:text-base [overflow-wrap:anywhere]">{block.title}</h3>
+                {block.lead && (
+                  <p className="mt-0.5 break-words text-[13px] font-semibold leading-5 text-muted-foreground [overflow-wrap:anywhere]">{block.lead}</p>
+                )}
+              </div>
+            </div>
+            {chip && (
+              <span
+                className={`hidden shrink-0 rounded-full border px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.12em] sm:inline-block ${chip.className}`}
+              >
+                {chip.label}
+              </span>
+            )}
+          </div>
+          <div className="mt-4 space-y-3.5 border-t border-border/60 pt-4">
+            {block.body.map((para, pi) => (
+              <p key={pi} className="break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">
+                {para}
+              </p>
+            ))}
+            {block.points && block.points.length > 0 && (
+              <ul className="space-y-2 rounded-xl bg-muted/40 p-3 sm:p-4">
+                {block.points.map((point, pt) => (
+                  <li key={pt} className="flex min-w-0 break-words items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90 [overflow-wrap:anywhere]">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" aria-hidden />
+                    <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {block.source && <p className="mt-3.5 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
+        </div>
+      </article>
+    );
+  }
+
+  if (block.kind === "steps") {
+    return (
+      <div className="min-w-0">
+        {block.title && (
+          <p className="mb-2.5 break-words text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground [overflow-wrap:anywhere]">{block.title}</p>
+        )}
+        <ol className="relative space-y-3">
+          <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
+          {block.items.map((step, si) => (
+            <li key={si} className="relative flex min-w-0 items-start gap-3 sm:gap-4">
+              <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-black text-background shadow-sm">
+                {si + 1}
+              </span>
+              <div className="min-w-0 flex-1 break-words rounded-xl border border-border bg-card p-3.5 shadow-sm [overflow-wrap:anywhere]">
+                <p className="break-words text-sm font-black leading-6 [overflow-wrap:anywhere]">{step.title}</p>
+                <p className="mt-1 break-words text-sm leading-6 text-foreground/80 [overflow-wrap:anywhere]">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {block.source && <p className="mt-2 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
+      </div>
+    );
+  }
+
+  if (block.kind === "definition") {
+    return (
+      <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-sm sm:flex-row sm:items-start sm:gap-5">
+        <span className="min-w-0 shrink-0 self-start break-words rounded-lg bg-foreground px-3 py-1.5 text-center text-[11px] font-black uppercase tracking-[0.1em] text-background [overflow-wrap:anywhere] sm:min-w-[28%]">
+          {block.term}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">{block.text}</p>
+          {block.source && <p className="mt-2.5 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
+        </div>
+      </div>
+    );
+  }
+
+  if (block.kind === "compare") {
+    return (
+      <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="flex items-center gap-3 border-b border-border bg-muted/40 px-4 py-3 sm:px-5">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
+            <Scale className="h-4 w-4" aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <p className="break-words text-[13px] font-black uppercase tracking-[0.08em]">{block.title}</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">The book vs today — replaced, not repeated</p>
+          </div>
+        </div>
+        <div className="grid divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="min-w-0 bg-amber-50/50 p-4 dark:bg-amber-950/15 sm:p-5">
+            <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">
+              <BookOpen className="h-3.5 w-3.5" aria-hidden /> The book — the exam&apos;s source
+            </p>
+            <p className="mt-2 break-words text-sm leading-7 text-foreground/90 [overflow-wrap:anywhere]">{block.book}</p>
+          </div>
+          <div className="min-w-0 bg-teal-50/50 p-4 dark:bg-teal-950/15 sm:p-5">
+            <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">
+              <Globe className="h-3.5 w-3.5" aria-hidden /> Today — official position
+            </p>
+            <p className="mt-2 break-words text-sm leading-7 text-foreground/90 [overflow-wrap:anywhere]">{block.today}</p>
+          </div>
+        </div>
+        {block.examAnswer && (
+          <div className="border-t border-border bg-rose-50/60 px-4 py-3 dark:bg-rose-950/20 sm:px-5">
+            <p className="break-words text-[13px] font-semibold leading-6 text-foreground/90 [overflow-wrap:anywhere]">
+              <span className="mr-1.5 rounded-md bg-rose-500 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] text-white">
+                Write in the exam
+              </span>
+              {block.examAnswer}
+            </p>
+          </div>
+        )}
+        {block.source && <p className="border-t border-border/60 px-4 py-2 font-mono text-[10px] text-muted-foreground sm:px-5">{block.source}</p>}
+      </article>
+    );
+  }
+
+  if (block.kind === "callout") {
+    const CALLOUT_TONES = {
+      exam: {
+        icon: Target,
+        wrap: "border-rose-200/80 bg-rose-50/60 dark:border-rose-900/50 dark:bg-rose-950/25",
+        label: "text-rose-700 dark:text-rose-300",
+        chip: "bg-rose-500",
+        name: "Exam lens",
+      },
+      caution: {
+        icon: AlertTriangle,
+        wrap: "border-amber-200/80 bg-amber-50/60 dark:border-amber-900/50 dark:bg-amber-950/25",
+        label: "text-amber-700 dark:text-amber-300",
+        chip: "bg-amber-500",
+        name: "Handle with care",
+      },
+      insight: {
+        icon: Zap,
+        wrap: "border-violet-200/80 bg-violet-50/60 dark:border-violet-900/50 dark:bg-violet-950/25",
+        label: "text-violet-700 dark:text-violet-300",
+        chip: "bg-violet-500",
+        name: "Insight",
+      },
+    } as const;
+    const tone = CALLOUT_TONES[block.tone];
+    const Icon = tone.icon;
+    return (
+      <aside className={`min-w-0 rounded-2xl border p-4 sm:p-5 shadow-sm ${tone.wrap}`}>
+        <p className="flex items-center gap-2">
+          <span className={`grid h-6 w-6 place-items-center rounded-full ${tone.chip} text-white shadow-sm`}>
+            <Icon className="h-3.5 w-3.5" aria-hidden />
+          </span>
+          <span className={`break-words text-[10px] font-black uppercase tracking-[0.16em] [overflow-wrap:anywhere] ${tone.label}`}>{tone.name}</span>
+        </p>
+        <p className="mt-2.5 break-words text-[15px] font-black leading-6 [overflow-wrap:anywhere]">{block.title}</p>
+        <p className="mt-1.5 break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere] whitespace-pre-line">{block.text}</p>
+      </aside>
+    );
+  }
+
+  if (block.kind === "factgrid") {
+    return (
+      <div>
+        {block.title && (
+          <p className="mb-2.5 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{block.title}</p>
+        )}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {block.facts.map((fact, fi) => (
+            <div key={fi} className="rounded-xl border border-border bg-card p-4 text-center shadow-sm">
+              <p className="text-lg font-black leading-tight sm:text-xl">{fact.value}</p>
+              <p className="mt-1 text-[10px] font-black uppercase tracking-[0.12em] text-muted-foreground">{fact.label}</p>
+            </div>
+          ))}
+        </div>
+        {block.source && <p className="mt-2 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+      </div>
+    );
+  }
+
+  if (block.kind === "qa") {
+    return (
+      <figure className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/40 px-4 py-3 sm:px-5">
+          <p className="flex min-w-0 items-start gap-2.5">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-foreground text-[10px] font-black text-background">
+              Q
+            </span>
+            <span className="min-w-0 flex-1 break-words text-[15px] font-black leading-7 text-foreground/95 [overflow-wrap:anywhere]">{block.question}</span>
+          </p>
+        </div>
+        <div className="bg-emerald-50/50 px-4 py-4 dark:bg-emerald-950/15 sm:px-5">
+          <p className="flex min-w-0 items-start gap-2.5">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-[10px] font-black text-white">
+              A
+            </span>
+            <span className="min-w-0 flex-1 break-words text-sm leading-7 text-foreground/90 [overflow-wrap:anywhere]">{block.answer}</span>
+          </p>
+          {block.source && (
+            <p className="mt-2.5 break-words pl-8 font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>
+          )}
+        </div>
+      </figure>
+    );
+  }
+
+  // block.kind === "quote"
+  return (
+    <figure className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <QuoteIcon className="absolute -right-2 -top-2 h-20 w-20 text-muted-foreground/5" aria-hidden />
+      <div className="relative p-4 sm:p-6">
+        <figcaption className="break-words font-mono text-[10px] font-black uppercase tracking-[0.14em] text-primary [overflow-wrap:anywhere]">{block.label}</figcaption>
+        <blockquote className="mt-3 break-words border-l-[3px] border-primary/50 pl-4 text-[15px] font-medium italic leading-8 text-foreground/95 [overflow-wrap:anywhere]">
+          {block.text}
+        </blockquote>
+        <div className="mt-4 rounded-xl bg-muted/45 p-3.5 sm:p-4">
+          <p className="break-words text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground [overflow-wrap:anywhere]">In plain words</p>
+          <p className="mt-1 break-words text-sm leading-7 text-foreground/90 [overflow-wrap:anywhere]">{block.decode}</p>
+        </div>
+        {block.source && <p className="mt-3 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
+      </div>
+    </figure>
+  );
 }
 
 export default function AcademyChapterReader({
@@ -368,6 +692,46 @@ export default function AcademyChapterReader({
   const [page, setPage] = useState(0);
   const sectionRefs = useRef<Array<HTMLElement | null>>([]);
 
+  /* ── Auto-hiding Kindle-style HUD ────────────────────────────────
+     The top bar and the floating page pill fade out while the reader
+     reads (any scroll of their own) and come back on a tap on the
+     reading area, then auto-hide again after 3.5 seconds of stillness.
+     Programmatic glides (the pill's own Next / Previous, and the
+     fresh-chapter scroll reset) hold the HUD visible until they
+     settle. */
+  const [showControls, setShowControls] = useState(true);
+  const controlsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const glideHold = useRef(false);
+  const glideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearControlsTimer = useCallback(() => {
+    if (controlsTimer.current) {
+      clearTimeout(controlsTimer.current);
+      controlsTimer.current = null;
+    }
+  }, []);
+
+  const hideControls = useCallback(() => {
+    clearControlsTimer();
+    setShowControls(false);
+  }, [clearControlsTimer]);
+
+  const revealControls = useCallback(() => {
+    setShowControls(true);
+    clearControlsTimer();
+    controlsTimer.current = setTimeout(() => setShowControls(false), 3500);
+  }, [clearControlsTimer]);
+
+  // The HUD greets the reader (it starts visible), then fades on its
+  // own — only the auto-hide timer needs arming here.
+  useEffect(() => {
+    controlsTimer.current = setTimeout(() => setShowControls(false), 3500);
+    return () => {
+      if (controlsTimer.current) clearTimeout(controlsTimer.current);
+      if (glideTimer.current) clearTimeout(glideTimer.current);
+    };
+  }, []);
+
   // Upgrade layers: the visual pack (infographic diagrams + official
   // data) and the study pack (official-volume extracts, tables, extra
   // rules and extra questions) enrich this chapter's lesson.
@@ -383,7 +747,10 @@ export default function AcademyChapterReader({
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
   const showVolumes =
-    !sectionsMode && !hasDictionary && !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
+    !!studyPack &&
+    (studyPack.officialExtracts.length > 0 ||
+      studyPack.officialTables.length > 0 ||
+      studyPack.deepDiveAddendum.length > 0);
 
   const rules = useMemo(
     () => [...(chapter.importantRules ?? []), ...(studyPack?.extraRules ?? [])],
@@ -394,7 +761,15 @@ export default function AcademyChapterReader({
     [chapter, studyPack]
   );
   const studyCards = useMemo(
-    () => sections.reduce((n, s) => n + s.blocks.filter((b) => b.kind === "card").length, 0),
+    () =>
+      sections.reduce(
+        (n, s) =>
+          n +
+          s.blocks.filter((b) =>
+            ["card", "concept", "quote", "definition", "compare", "steps"].includes(b.kind)
+          ).length,
+        0
+      ),
     [sections]
   );
 
@@ -402,7 +777,24 @@ export default function AcademyChapterReader({
   const pages = useMemo<ReaderPage[]>(() => {
     const list: ReaderPage[] = [{ kind: "opening", label: "Introduction" }];
     if (sectionsMode) {
+      // Dictionary chapters (ch-34): the definitions come first — straight
+      // after the short introduction — and the exam sections follow them.
+      if (hasDictionary) {
+        list.push({ kind: "dictionary", label: `Definitions (${dictionary.length})` });
+      }
       sections.forEach((section) => list.push({ kind: "section", label: section.heading, section }));
+      // The classic study pages follow the sections: the woven sections
+      // lead with the story, then the chapter's own diagram board,
+      // official-volume extracts and rule cards close it out. A structured
+      // rewrite adds its sections to the chapter — it never replaces the
+      // study pages the chapter already carried.
+      if (visualPack) list.push({ kind: "diagrams", label: "Diagrams and official data" });
+      if (showVolumes && studyPack) {
+        list.push({ kind: "volumes", label: studyPack.sectionLabel ?? "From the official volumes" });
+      }
+      if (!hasDictionary && rules.length > 0) {
+        list.push({ kind: "rules", label: `Important rules (${rules.length})` });
+      }
     } else {
       if (hasDictionary) list.push({ kind: "bookmap", label: "How the book is organised" });
       if (!hasDictionary)
@@ -417,6 +809,11 @@ export default function AcademyChapterReader({
         list.push({ kind: "rules", label: `Important rules (${rules.length})` });
       }
     }
+    // Points to remember, PYQ practice and Memory aids close every
+    // chapter — structured chapters exactly like the legacy ones. The
+    // section practice sets carry their own solved MCQs; this page carries
+    // the chapter's year-tagged PYQ bank after them, so nothing that
+    // existed before a rewrite is lost.
     list.push({ kind: "pointers", label: "Points to remember" });
     if (pyqs.length > 0) list.push({ kind: "pyq", label: `Previous year questions (${pyqs.length})` });
     list.push({ kind: "memory", label: "Memory aids" });
@@ -434,8 +831,6 @@ export default function AcademyChapterReader({
   const minutes = chapterReadingMinutes(chapter);
   const next = nextChapterInTrack(examTrack, chapter.id);
   const previous = previousChapterInTrack(examTrack, chapter.id);
-  const crossBookNext = next && next.book.id !== book.id;
-  const crossBookPrev = previous && previous.book.id !== book.id;
   const alsoIn = examTrack.papers.length > 1 ? alsoAskedIn(chapter.id) : null;
   const paperTag = examTrack.papers.length === 1 ? "Part A" : chapter.paper;
   const paragraphs = chapter.detailedExplanation.split(/\n\n+/).filter(Boolean);
@@ -448,9 +843,17 @@ export default function AcademyChapterReader({
     setPage(idx);
     const el = sectionRefs.current[idx];
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Hold the HUD through the glide so its own scroll cannot fade it
+    // out; release once the glide has had time to settle.
+    glideHold.current = true;
+    if (glideTimer.current) clearTimeout(glideTimer.current);
+    glideTimer.current = setTimeout(() => {
+      glideHold.current = false;
+    }, 800);
   };
 
   const goNext = () => {
+    revealControls();
     if (!isLastPage) scrollToPage(currentPage + 1);
     else if (next) {
       if (!read) onToggleRead();
@@ -458,6 +861,7 @@ export default function AcademyChapterReader({
     }
   };
   const goPrev = () => {
+    revealControls();
     if (!isFirstPage) scrollToPage(currentPage - 1);
   };
 
@@ -467,9 +871,16 @@ export default function AcademyChapterReader({
     navRef.current = { goNext, goPrev };
   });
 
-  // A fresh chapter always opens at the top of the flow.
+  // A fresh chapter always opens at the top of the flow. The reset is
+  // held as a glide so its own scroll event cannot instantly fade the
+  // freshly-revealed HUD.
   useEffect(() => {
+    glideHold.current = true;
     scrollRoot().scrollTop = 0;
+    const release = setTimeout(() => {
+      glideHold.current = false;
+    }, 120);
+    return () => clearTimeout(release);
   }, []);
 
   /* ── Scroll-spy: the page number follows the scroll ─────────────── */
@@ -492,6 +903,9 @@ export default function AcademyChapterReader({
       setPage((prev) => (prev === current ? prev : current));
     };
     const onScroll = () => {
+      // The reader is reading under their own steam — fade the HUD.
+      // (Programmatic glides from the pill itself hold it visible.)
+      if (!glideHold.current) hideControls();
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(measure);
     };
@@ -503,7 +917,7 @@ export default function AcademyChapterReader({
       root.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [totalPages]);
+  }, [totalPages, hideControls]);
 
   // Keyboard: ← / → turn pages (ignored while typing).
   useEffect(() => {
@@ -526,10 +940,84 @@ export default function AcademyChapterReader({
     sectionRefs.current[i] = el;
   };
 
+  /* ── End-of-chapter completion & navigation — rendered once, as the
+      chapter's closing element in every mode (structured chapters end
+      here too; their PYQs and memory hooks live inside the sections
+      themselves). */
+  const chapterEndBar = (
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Left: Back to materials + Mark as completed status toggle */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={onBackToMaterials}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-3.5 py-2 text-xs font-bold text-foreground transition hover:bg-muted"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>All {paperTag} chapters</span>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleRead}
+          className={`inline-flex items-center gap-2 self-start rounded-xl border px-3.5 py-2 text-xs font-bold transition sm:self-auto ${
+            read
+              ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+              : "border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
+          }`}
+        >
+          <CheckCircle2 className={`h-4 w-4 ${read ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`} />
+          <span>{read ? "Chapter completed" : "Mark as completed"}</span>
+        </button>
+        </div>
+
+        {/* Right: Chapter navigation */}
+        <div className="flex items-center gap-2 self-end sm:self-auto">
+          {previous && (
+            <button
+              type="button"
+              onClick={() => onOpenChapter(previous.book, previous.chapter)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-xs font-bold text-foreground transition hover:bg-muted"
+              title={previous.chapter.syllabusTopic}
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Prev Chapter</span>
+              <span className="sm:hidden">Prev</span>
+            </button>
+          )}
+          {next ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (!read) onToggleRead();
+                onOpenChapter(next.book, next.chapter);
+              }}
+              className={`inline-flex items-center gap-2 rounded-xl bg-gradient-to-br ${book.palette.gradient} px-4 py-2 text-xs font-black text-white shadow-sm transition hover:opacity-90`}
+            >
+              <span>
+                Next: Ch {next.book.chapters.findIndex((c) => c.id === next.chapter.id) + 1}
+              </span>
+              <span className="hidden max-w-[180px] truncate md:inline opacity-90">
+                · {next.chapter.syllabusTopic}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <span className="inline-flex items-center rounded-xl border border-dashed px-3 py-2 text-xs font-bold text-muted-foreground">
+              Course completed
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="space-y-6 pb-8 sm:space-y-8">
-      {/* ── Sticky reading bar ─────────────────────────────────────────── */}
-      <div className="sticky z-30 -top-4 -mx-1 border-b border-border bg-background lg:-top-6">
+    <div className="w-full min-w-0 max-w-full space-y-6 overflow-x-clip pb-8 sm:space-y-8">
+      {/* ── Sticky reading bar — permanently anchored so back navigation is always 1 tap away ── */}
+      <div
+        className="sticky z-30 -top-4 -mx-1 border-b border-border bg-background/95 backdrop-blur-md px-1 py-1.5 shadow-2xs lg:-top-6"
+      >
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-1 py-2.5 sm:gap-3">
           <button
             type="button"
@@ -579,56 +1067,95 @@ export default function AcademyChapterReader({
         </div>
       </div>
 
+      {/* ── Direct Chapter Navigation Bar ── */}
+      <div className="flex items-center justify-between gap-2 px-1">
+        <button
+          type="button"
+          onClick={onBackToMaterials}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition hover:border-primary/50 hover:bg-muted shadow-2xs"
+          aria-label={`Back to ${paperTag} materials`}
+        >
+          <ArrowLeft className="h-4 w-4 text-primary" />
+          <span>Back to {paperTag} materials</span>
+        </button>
+        <span className="text-xs font-bold text-muted-foreground">
+          Chapter {indexInBook + 1} of {totalInBook}
+        </span>
+      </div>
+
       {/* ── Chapter hero + glance stats (the flow's opening) ───────────── */}
-      <header className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${book.palette.gradient} p-6 text-white shadow-xl sm:p-9`}>
-        <div className="absolute -right-8 -top-10 select-none text-[11rem] font-black leading-none text-white/15 sm:text-[15rem]" aria-hidden>
+      <header className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${book.palette.gradient} p-5 text-white shadow-lg sm:p-7`}>
+        <div className="absolute -right-8 -top-10 select-none text-[8rem] font-black leading-none text-white/10 sm:text-[12rem]" aria-hidden>
           {indexInBook + 1}
         </div>
         <div className="relative max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
-              <BookOpen className="h-3.5 w-3.5" /> {book.shortTitle} · Chapter {indexInBook + 1}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+              <BookOpen className="h-3 w-3" /> {book.shortTitle} · Ch {indexInBook + 1}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
-              <GraduationCap className="h-3.5 w-3.5" /> {paperTag} · {examTrack.shortLabel}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+              <GraduationCap className="h-3 w-3" /> {paperTag}
             </span>
             {alsoIn && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-50 backdrop-blur-sm">
-                <Compass className="h-3.5 w-3.5" /> Also asked in {alsoIn}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-100 backdrop-blur-sm">
+                <Compass className="h-3 w-3" /> Also in {alsoIn}
               </span>
             )}
           </div>
-          <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-4xl">{chapter.syllabusTopic}</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">{chapter.subject} · one continuous read, presented in the syllabus&apos;s own order.</p>
-          <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em]">
-            <span className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">
-              <GraduationCap className="h-3 w-3" /> {examTrack.shortLabel}
-            </span>
-            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
-            <span className="inline-flex items-center rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">{paperTag}</span>
-            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
-            <span className="inline-flex items-center rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">{book.shortTitle}</span>
-            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
-            <span className="inline-flex items-center gap-1 rounded-lg border border-white/40 bg-white/25 px-2 py-1 text-white backdrop-blur-sm">
-              <ListChecks className="h-3 w-3" /> Syllabus topic
-            </span>
-          </div>
+          <h1 className="mt-2.5 break-words text-xl font-black leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-2xl md:text-3xl">{chapter.syllabusTopic}</h1>
+          <p className="mt-1.5 max-w-2xl text-xs sm:text-sm leading-relaxed text-white/90">{chapter.subject} · syllabus-aligned continuous study.</p>
         </div>
       </header>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Chapter at a glance">
-        <StatTile icon={<Clock3 className="h-5 w-5" />} value={minutes} suffix=" min" label="Reading time" />
-        <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.examFocus.length} label="Exam pointers" />
-        <StatTile
-          icon={<Scale className="h-5 w-5" />}
-          value={hasDictionary ? dictionary.length : sectionsMode ? studyCards : rules.length}
-          label={hasDictionary ? "Definitions" : sectionsMode ? "Study cards" : "Key rules"}
-        />
-        <StatTile icon={<NotebookPen className="h-5 w-5" />} value={pyqs.length} label="PYQ practice" />
+      {/* ── Streamlined, compact glance stats bar ── */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Chapter at a glance">
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <Clock3 className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{minutes} min</p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">Reading time</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <ListOrdered className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{chapter.examFocus.length}</p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">Exam pointers</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400">
+            <Scale className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">
+              {hasDictionary ? dictionary.length : sectionsMode ? studyCards + rules.length : rules.length}
+            </p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
+              {hasDictionary ? "Definitions" : sectionsMode ? "Cards & rules" : "Key rules"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <NotebookPen className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{pyqs.length}</p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">PYQ practice</p>
+          </div>
+        </div>
       </div>
 
       {/* ── Reading body: page rail + the continuous flow ──────────────── */}
-      <div className="mx-auto flex max-w-5xl items-start gap-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-5xl items-start gap-8">
         <nav
           aria-label="Pages"
           className="sticky top-24 hidden w-48 shrink-0 overflow-y-auto pb-2 pr-1 max-h-[calc(100vh-10.5rem)] xl:block [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
@@ -659,29 +1186,73 @@ export default function AcademyChapterReader({
 
         {/* The continuous chapter — every page in one flow, the page
             number following the scroll. */}
-        <article className="mx-auto w-full max-w-3xl space-y-14 sm:space-y-16" aria-label={`Chapter content — ${totalPages} pages`}>
+        <article
+          className="mx-auto w-full min-w-0 max-w-3xl space-y-8 sm:space-y-10"
+          aria-label={`Chapter content — ${totalPages} pages`}
+          onClick={(event) => {
+            // Kindle-style: a tap on the reading area toggles the HUD;
+            // taps on interactive elements keep their own behaviour.
+            const target = event.target as HTMLElement;
+            if (target.closest("button, a, input, textarea, select, [contenteditable='true']")) return;
+            if (showControls) hideControls();
+            else revealControls();
+          }}
+        >
           {pages.map((p, i) => (
             <section
               key={`${p.kind}-${i}`}
               ref={setSectionRef(i)}
               id={`reader-page-${i + 1}`}
               aria-label={`${p.label} — page ${i + 1} of ${totalPages}`}
-              className="scroll-mt-24 space-y-4"
+              className="min-w-0 max-w-full scroll-mt-24 space-y-4"
             >
-              {/* ── PAGE: Introduction ─────────────────────────────────── */}
+              {/* ── PAGE: Introduction — the chapter brief ─────────────── */}
               {p.kind === "opening" && (
                 <>
                   <SectionHeading index={i + 1} label="Introduction" icon={Sparkles} tag={chapter.subject} />
+                  {/* The lead — what this chapter is, with a drop cap */}
                   <div className="rounded-2xl border border-border border-l-4 border-l-amber-400/90 bg-card p-5 shadow-sm dark:border-l-amber-600/80 sm:p-7">
-                    <p className="text-base leading-8 text-foreground/90 sm:text-lg sm:leading-9">{chapter.beginnerExplanation}</p>
-                    <div className="mt-4 border-t border-border/70 pt-4">
-                      <p className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">Why this topic exists</p>
-                      <p className="text-[15px] leading-8 text-foreground/85">{chapter.whyThisTopicExists}</p>
-                    </div>
+                    <p className="text-sm sm:text-base leading-relaxed text-foreground/90 first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground sm:text-base sm:leading-relaxed">
+                      {chapter.brief?.lead ?? chapter.beginnerExplanation}
+                    </p>
                   </div>
-                  <div className="rounded-2xl border border-border border-l-4 border-l-rose-400/90 bg-card p-5 shadow-sm dark:border-l-rose-600/80 sm:p-6">
-                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">A real postal example</p>
-                    <p className="mt-2.5 text-[15px] leading-8 text-foreground/90">{chapter.realPostalExample}</p>
+                  {/* The path — this chapter's own sections, in order */}
+                  {sectionsMode && sections.length > 0 && (
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+                      <p className="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">The path through this chapter</p>
+                      <ol className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        {sections.map((s, si) => (
+                          <li key={si} className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-3.5 py-2.5">
+                            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-foreground text-[11px] font-black text-background">
+                              {String(si + 1).padStart(2, "0")}
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p className="break-words text-sm font-bold leading-snug text-foreground [overflow-wrap:anywhere]">{s.heading}</p>
+                              {s.source && <p className="mt-1 break-words text-[11px] font-medium leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{s.source}</p>}
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                  {/* Why it is examined + the counter scene — one woven pair */}
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="rounded-2xl border border-border border-l-4 border-l-emerald-400/90 bg-card p-5 shadow-sm dark:border-l-emerald-600/80">
+                      <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
+                        <Compass className="h-3.5 w-3.5" aria-hidden /> Why this topic is examined
+                      </p>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/85">
+                        {chapter.brief?.why ?? chapter.whyThisTopicExists}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-border border-l-4 border-l-rose-400/90 bg-card p-5 shadow-sm dark:border-l-rose-600/80">
+                      <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">
+                        <Mail className="h-3.5 w-3.5" aria-hidden /> Seen at the counter
+                      </p>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/85">
+                        {chapter.brief?.example ?? chapter.realPostalExample}
+                      </p>
+                    </div>
                   </div>
                 </>
               )}
@@ -746,7 +1317,7 @@ export default function AcademyChapterReader({
                   <div className={`rounded-2xl border bg-card p-5 shadow-sm sm:p-7 ${book.palette.edge} border-l-4`}>
                     <div className="space-y-5">
                       {paragraphs.map((paragraph, pi) => (
-                        <p key={pi} className={`text-[15px] leading-8 text-foreground/90 ${pi === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground" : ""}`}>
+                        <p key={pi} className={`text-sm sm:text-[15px] leading-relaxed text-foreground/90 ${pi === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground" : ""}`}>
                           {paragraph}
                         </p>
                       ))}
@@ -755,7 +1326,7 @@ export default function AcademyChapterReader({
                           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">
                             Study deeper — {block.heading}
                           </p>
-                          <p className="mt-2 text-[15px] leading-8 text-foreground/90">{block.text}</p>
+                          <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-foreground/90">{block.text}</p>
                         </div>
                       ))}
                     </div>
@@ -771,11 +1342,23 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: Official extracts / official website (legacy) ─── */}
+              {/* ── PAGE: Official extracts / official website ─────────── */}
               {p.kind === "volumes" && showVolumes && studyPack && (
                 <>
                   <SectionHeading index={i + 1} label={studyPack.sectionLabel ?? "From the official volumes"} icon={BookMarked} />
                   <OfficialVolumesBlock pack={studyPack} />
+                  {studyPack.deepDiveAddendum.length > 0 && (
+                    <div className="mt-4 space-y-3">
+                      {studyPack.deepDiveAddendum.map((block) => (
+                        <div key={block.heading} className="rounded-xl border border-border/70 bg-muted/30 p-4 sm:p-5">
+                          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">
+                            Study deeper — {block.heading}
+                          </p>
+                          <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-foreground/90">{block.text}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </>
               )}
 
@@ -794,7 +1377,7 @@ export default function AcademyChapterReader({
                               <span className={`grid h-6 w-6 place-items-center rounded-full ${tint.chip} text-[10px] font-black text-white shadow-sm`} aria-hidden>
                                 {gi + 1}
                               </span>
-                              <Scale className="h-3.5 w-3.5" /> {ruleCardTitle(rule)}
+                              <Scale className="h-3.5 w-3.5 shrink-0" /> <span className="break-words [overflow-wrap:anywhere]">{ruleCardTitle(rule)}</span>
                             </span>
                             <span className="font-mono text-[10px] text-muted-foreground">{displayRuleNumber(rule.source)}</span>
                           </div>
@@ -819,11 +1402,11 @@ export default function AcademyChapterReader({
               {/* ── PAGE: The dictionary — the whole book, one page ─────── */}
               {p.kind === "dictionary" && (
                 <>
-                  <SectionHeading index={i + 1} label={`The dictionary (${dictionary.length})`} icon={BookMarked} tag={VOL5_SOURCE} />
+                  <SectionHeading index={i + 1} label={`Definitions (${dictionary.length})`} icon={BookMarked} tag={VOL5_SOURCE} />
                   <p className="-mt-1 text-xs font-semibold leading-5 text-muted-foreground">
-                    Extracted exactly as printed in {VOL5_SOURCE} — no paraphrasing, no additions. Every rule is its own card in the book&apos;s own order; the book&apos;s sub-clauses, NOTEs and examples appear as separate blocks inside each card, each with proper space. Nothing here is repeated anywhere else.
+                    Word for word from {VOL5_SOURCE}, in the book&apos;s order.
                   </p>
-                  <div className="space-y-5">
+                  <div className="space-y-4">
                     {dictionary.map((def, di) => {
                       const t = DEF_TINTS[di % DEF_TINTS.length];
                       if (def.deleted) {
@@ -852,8 +1435,8 @@ export default function AcademyChapterReader({
                               </span>
                             </h3>
                           </header>
-                          <div className="space-y-3.5 p-4 sm:p-5">
-                            <p className="text-[15px] font-medium leading-8 text-foreground/95">{def.text}</p>
+                          <div className="space-y-3 p-4 sm:p-5">
+                            <p className="text-[15px] font-medium leading-7 text-foreground/95">{def.text}</p>
                             {def.subs?.map((s, sj) => (
                               <div key={sj} className={`rounded-xl border-l-[3px] px-3.5 py-3 ${t.line} ${t.sub}`}>
                                 {s.label ? (
@@ -878,11 +1461,11 @@ export default function AcademyChapterReader({
                     <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-700 dark:text-red-300">What the examiner checks</p>
                     <ul className="mt-3 space-y-2.5">
                       {chapter.examFocus.map((focus, fi) => (
-                        <li key={focus} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
+                        <li key={focus} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
                           <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-500 text-[10px] font-black text-white shadow-sm" aria-hidden>
                             {fi + 1}
                           </span>
-                          {focus}
+                          <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{focus}</span>
                         </li>
                       ))}
                     </ul>
@@ -907,7 +1490,7 @@ export default function AcademyChapterReader({
                             <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">{pyq.examCode.replace("_", " ")}</span>
                           </div>
                           <div className="p-4 sm:p-5">
-                            <p className="text-sm font-bold leading-7">{pyq.question}</p>
+                            <p className="break-words text-sm font-bold leading-7 [overflow-wrap:anywhere]">{pyq.question}</p>
                             <button
                               type="button"
                               onClick={() => setRevealed((state) => ({ ...state, [String(gi)]: !state[String(gi)] }))}
@@ -953,123 +1536,66 @@ export default function AcademyChapterReader({
                         key={trick}
                         className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-4 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/25"
                       >
-                        <p className="flex items-start gap-2 text-sm font-semibold leading-6 text-foreground/90">
+                        <p className="flex min-w-0 items-start gap-2 text-sm font-semibold leading-6 text-foreground/90">
                           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
-                          {trick}
+                          <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{trick}</span>
                         </p>
                       </li>
                     ))}
                   </ul>
-
-                  {/* The finish line — no recap prose, just the close. */}
-                  <div className={`overflow-hidden rounded-2xl bg-gradient-to-br ${book.palette.gradient} p-5 text-white shadow-lg sm:p-6`}>
-                    <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-white/85">
-                      <Timer className="h-3.5 w-3.5" /> Finish line
-                    </p>
-                    <h3 className="mt-2 text-xl font-black leading-snug">Chapter {indexInBook + 1} complete.</h3>
-                    <p className="mt-1.5 max-w-xl text-sm leading-6 text-white/85">
-                      {read
-                        ? "Marked as read — your progress is saved. Keep the streak going."
-                        : "Mark it read to save your progress, then keep the streak going."}
-                    </p>
-                    {next && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (!read) onToggleRead();
-                          onOpenChapter(next.book, next.chapter);
-                        }}
-                        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-black text-gray-900 shadow-md transition hover:opacity-90"
-                      >
-                        {read ? "Continue" : "Mark read & continue"} · Ch {next.book.chapters.findIndex((c) => c.id === next.chapter.id) + 1}
-                        <ArrowRight className="h-4 w-4" />
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Chapter navigation */}
-                  <nav aria-label="Chapter navigation" className="grid gap-3 sm:grid-cols-2">
-                    {previous ? (
-                      <button
-                        type="button"
-                        onClick={() => onOpenChapter(previous.book, previous.chapter)}
-                        className="group flex items-center gap-3 rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                      >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground transition group-hover:bg-foreground group-hover:text-background">
-                          <ChevronLeft className="h-4.5 w-4.5" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
-                            {crossBookPrev ? `Previous book · ${previous.book.shortTitle}` : "Previous chapter"}
-                          </span>
-                          <span className="mt-0.5 block truncate text-sm font-bold">{previous.chapter.syllabusTopic}</span>
-                        </span>
-                      </button>
-                    ) : (
-                      <span className="hidden sm:block" aria-hidden />
-                    )}
-                    {next ? (
-                      <button
-                        type="button"
-                        onClick={() => onOpenChapter(next.book, next.chapter)}
-                        className="group flex items-center justify-end gap-3 rounded-2xl border bg-card p-4 text-right shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                      >
-                        <span className="min-w-0">
-                          <span className="block text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
-                            {crossBookNext ? `Next book · ${next.book.shortTitle}` : "Next chapter"}
-                          </span>
-                          <span className="mt-0.5 block truncate text-sm font-bold">{next.chapter.syllabusTopic}</span>
-                        </span>
-                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${book.palette.gradient} text-white shadow-md`}>
-                          <ChevronRight className="h-4.5 w-4.5" />
-                        </span>
-                      </button>
-                    ) : (
-                      <div className="flex items-center justify-end rounded-2xl border border-dashed bg-muted/40 p-4 text-right">
-                        <span className="text-xs font-bold text-muted-foreground">You reached the end of this exam&apos;s study materials.</span>
-                      </div>
-                    )}
-                  </nav>
                 </>
               )}
             </section>
           ))}
+
+          {/* The chapter's closing element in every mode. */}
+          {chapterEndBar}
         </article>
       </div>
 
-      {/* ── Fixed bottom pagination bar ──────────────────────────────────
-          Always visible at the foot of the viewport: Previous / page
-          counter (follows the scroll) / Next — the last page's Next
-          becomes the Next chapter button. Respects the mobile safe area. */}
+      {/* ── Floating page pill (auto-hiding Kindle-style HUD) ────────────
+          Fades away while reading; a tap on the reading area brings it
+          back. Prev / counter (follows the scroll) / Next — the last
+          page's Next becomes the Next chapter button. The strip itself
+          never blocks the content beneath it; only the pill is
+          clickable. Respects the mobile safe area. */}
       <nav
         aria-label="Page navigation"
-        className="sticky bottom-0 z-40 -mx-1 border-t border-border bg-background/95 shadow-[0_-4px_16px_-8px_rgba(0,0,0,0.15)] backdrop-blur supports-[backdrop-filter]:bg-background/85"
+        className={`pointer-events-none sticky bottom-0 z-40 flex justify-center px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] transition-all duration-300 ${
+          showControls ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+        }`}
       >
-        <div className="mx-auto flex max-w-5xl items-center gap-2 px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:gap-3 sm:px-4">
+        <div
+          className={`flex max-w-full items-center gap-1 rounded-full border border-border bg-background/95 py-1.5 pl-1.5 pr-2 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] backdrop-blur supports-[backdrop-filter]:bg-background/85 ${
+            showControls ? "pointer-events-auto" : "pointer-events-none"
+          }`}
+        >
           <button
             type="button"
             onClick={goPrev}
             disabled={isFirstPage}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black transition sm:px-4 ${
+            aria-label="Previous page"
+            title="Previous page"
+            className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition ${
               isFirstPage
-                ? "cursor-not-allowed border-border/60 text-muted-foreground/40"
-                : "border-border bg-card text-foreground hover:bg-muted"
+                ? "cursor-not-allowed text-muted-foreground/40"
+                : "text-foreground hover:bg-muted"
             }`}
           >
             <ChevronLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Previous</span>
           </button>
 
-          <div className="min-w-0 flex-1 text-center">
-            <p className="truncate text-[11px] font-black uppercase tracking-[0.12em] text-muted-foreground">
+          <div className="min-w-0 flex-1 px-1 text-center">
+            <p className="truncate text-[10px] font-black uppercase tracking-[0.08em] sm:text-[11px] sm:tracking-[0.1em] text-muted-foreground">
               Page {currentPage + 1} <span className="text-muted-foreground/50">of {totalPages}</span>
+              <span className="mx-1.5 text-muted-foreground/40">·</span>
+              <span className="text-foreground/80">{activePage.label}</span>
             </p>
-            <p className="truncate text-[10px] font-semibold text-muted-foreground/70">{activePage.label}</p>
-            <div className="mx-auto mt-1.5 flex max-w-md items-center gap-0.5" aria-hidden>
+            <div className="mx-auto mt-1 flex max-w-[240px] items-center gap-0.5" aria-hidden>
               {pages.map((p, i) => (
                 <span
                   key={`${p.kind}-${i}`}
-                  className={`h-1 flex-1 rounded-full transition-all ${
+                  className={`h-0.5 flex-1 rounded-full transition-all ${
                     i === currentPage ? "bg-foreground" : i < currentPage ? "bg-foreground/40" : "bg-border"
                   }`}
                 />
@@ -1082,14 +1608,15 @@ export default function AcademyChapterReader({
               <button
                 type="button"
                 onClick={goNext}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-br px-3 py-2 text-xs font-black text-white shadow-md transition hover:opacity-90 sm:px-4 ${book.palette.gradient}`}
+                title={`Next chapter — ${next.chapter.syllabusTopic}`}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-br px-3.5 py-2 text-[11px] font-black text-white shadow-md transition hover:opacity-90 ${book.palette.gradient}`}
               >
                 <span className="hidden sm:inline">Next chapter</span>
-                <span className="sm:hidden">Next ch.</span>
-                <ArrowRight className="h-4 w-4" />
+                <span className="sm:hidden">Next</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             ) : (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-dashed px-3 py-2 text-xs font-black text-muted-foreground sm:px-4">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-dashed px-3.5 py-2 text-[11px] font-black text-muted-foreground">
                 The end
               </span>
             )
@@ -1097,9 +1624,10 @@ export default function AcademyChapterReader({
             <button
               type="button"
               onClick={goNext}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-foreground px-3 py-2 text-xs font-black text-background shadow-md transition hover:opacity-90 sm:px-4"
+              aria-label="Next page"
+              title="Next page"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-foreground text-background shadow-md transition hover:opacity-90"
             >
-              <span className="hidden sm:inline">Next</span>
               <ChevronRight className="h-4 w-4" />
             </button>
           )}

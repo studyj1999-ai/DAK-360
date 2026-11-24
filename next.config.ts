@@ -7,13 +7,17 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   allowedDevOrigins: ["*.space-z.ai"],
-  // Proxy /api/v1/* requests to Render Go backend
-  // Vercel handles the proxying at the edge — no CORS issues
   async rewrites() {
+    const pythonBackendUrl = process.env.PYTHON_BACKEND_URL;
+    if (!pythonBackendUrl) return [];
     return [
       {
         source: "/api/v1/:path*",
-        destination: "https://dak-os-backend.onrender.com/api/v1/:path*",
+        destination: `${pythonBackendUrl}/api/v1/:path*`,
+      },
+      {
+        source: "/backend-health",
+        destination: `${pythonBackendUrl}/health`,
       },
     ];
   },

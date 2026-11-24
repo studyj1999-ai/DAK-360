@@ -87,7 +87,14 @@ export default function AcademyWorkspace({
   const deepBook = initialChapterId ? findBookOfChapter(initialChapterId) : null;
   const deepChapter = deepBook?.chapters.find((candidate) => candidate.id === initialChapterId) ?? null;
   const [view, setView] = useState<View>(initialView ?? (deepChapter ? "chapter" : "exams"));
+  const [viewHistory, setViewHistory] = useState<View[]>([]);
   const [chapter, setChapter] = useState<AcademyChapter | null>(deepChapter);
+
+  function pushView(nextView: View) {
+    setViewHistory((prev) => [...prev, view]);
+    setView(nextView);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0 });
+  }
   const [examTrackId, setExamTrackId] = useState<ExamTrackId>(() => {
     const loaded = loadExamTrackId();
     // A deep-linked chapter belongs to the track whose shelf carries its
@@ -116,14 +123,11 @@ export default function AcademyWorkspace({
   function selectExam(id: ExamTrackId) {
     setExamTrackId(id);
     saveExamTrackId(id);
-    setView("exam");
+    pushView("exam");
     setChapter(null);
-    window.scrollTo({ top: 0 });
   }
 
   function openChapter(book: AcademyBook, nextChapter: AcademyChapter) {
-    // Chapters open under the track that owns their book — the PA/SA track
-    // carries no materials, so nothing ever renders as its study page.
     if (!getExamTrack(examTrackId).bookIds.includes(book.id)) {
       const owner = owningTrackOf(book.id);
       if (owner) {
@@ -132,7 +136,7 @@ export default function AcademyWorkspace({
       }
     }
     setChapter(nextChapter);
-    setView("chapter");
+    pushView("chapter");
     setLastOpened(book.id, nextChapter.id);
   }
 
@@ -144,13 +148,31 @@ export default function AcademyWorkspace({
   }
 
   const back = () => {
-    if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses" || view === "gkmaths") setView("exam");
-    else if (view === "exam") setView("exams");
-    window.scrollTo({ top: 0 });
+    if (viewHistory.length > 0) {
+      const prev = viewHistory[viewHistory.length - 1];
+      setViewHistory((h) => h.slice(0, -1));
+      setView(prev);
+    } else {
+      if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses" || view === "gkmaths") {
+        setView("exam");
+      } else if (view === "exam") {
+        setView("exams");
+      } else if (onBack) {
+        onBack();
+      }
+    }
+    if (typeof window !== "undefined") window.scrollTo({ top: 0 });
   };
 
+  const prevView = viewHistory.length > 0 ? viewHistory[viewHistory.length - 1] : null;
   const backLabel =
-    view === "chapter" ? (chapter ? `${examTrack.shortLabel} materials` : "Exam") : view === "exam" ? "All exams" : "Exam home";
+    prevView === "exams"
+      ? "All exams"
+      : view === "chapter"
+      ? (chapter ? `${examTrack.shortLabel} materials` : "Exam")
+      : view === "exam"
+      ? "All exams"
+      : "Exam home";
 
   return (
     <div className="min-w-0 max-w-full">
@@ -173,6 +195,11 @@ export default function AcademyWorkspace({
           selectedTrackId={examTrackId}
           lastStudiedTrackId={examTrackId}
           onSelectExam={selectExam}
+          onOpenSyllabus={(id) => {
+            setExamTrackId(id);
+            saveExamTrackId(id);
+            pushView("syllabus");
+          }}
         />
       )}
 
@@ -185,10 +212,10 @@ export default function AcademyWorkspace({
             setView("exams");
             window.scrollTo({ top: 0 });
           }}
-          onOpenSyllabus={() => setView("syllabus")}
-          onOpenPyqBank={() => setView("pyqbank")}
-          onOpenVideoClasses={() => setView("videoclasses")}
-          onOpenGkMaths={() => setView("gkmaths")}
+          onOpenSyllabus={() => pushView("syllabus")}
+          onOpenPyqBank={() => pushView("pyqbank")}
+          onOpenVideoClasses={() => pushView("videoclasses")}
+          onOpenGkMaths={() => pushView("gkmaths")}
           onOpenChapter={openChapter}
           onResetProgress={resetProgress}
         />

@@ -1,15 +1,9 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -29,4 +23,114 @@ model Post {
   authorId  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model DoorSignature {
+  id        String   @id @default(cuid())
+  h         String   @unique
+  n         String
+  sig       String?
+  anon      Boolean  @default(false)
+  firstSeen BigInt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([h])
+  @@index([createdAt])
+}
+
+model AdminAuthEvent {
+  id        String   @id @default(cuid())
+  type      String
+  detail    String
+  timestamp BigInt
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model AppCounter {
+  key       String   @id
+  value     BigInt   @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model SavedQuote {
+  id          String   @id @default(cuid())
+  calcType    String
+  title       String
+  summary     String
+  inputData   String   // JSON stringified input parameters
+  outputData  String   // JSON stringified calculation results
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([calcType])
+  @@index([createdAt])
+}
+
+model UserBookmark {
+  id          String   @id @default(cuid())
+  itemType    String   // 'circular' | 'academy' | 'scheme' | 'pincode'
+  itemId      String
+  title       String
+  metadata    String?  // JSON stringified extra details
+  createdAt   DateTime @default(now())
+
+  @@unique([itemType, itemId])
+  @@index([itemType])
+  @@index([createdAt])
+}
+
+// ── Postal Knowledge Base (DAK AI retrieval) ───────────────────────
+// Created by prisma/sql/002_knowledge_base.sql (generated tsvector and
+// pgvector columns are declared Unsupported so Prisma never rewrites them).
+
+model KnowledgeSource {
+  id            String           @id
+  slug          String
+  title         String
+  category      String
+  sourceType    String           @map("source_type")
+  corpus        String           @default("operations")
+  url           String?
+  authority     String?
+  issuedOn      DateTime?        @map("issued_on") @db.Date
+  effectiveFrom DateTime?        @map("effective_from") @db.Date
+  retrievedAt   DateTime         @default(now()) @map("retrieved_at") @db.Timestamptz(6)
+  status        String           @default("current")
+  version       Int              @default(1)
+  contentHash   String           @map("content_hash")
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  chunks        KnowledgeChunk[]
+
+  @@unique([slug, version])
+  @@index([slug, status])
+  @@index([category])
+  @@map("knowledge_sources")
+}
+
+model KnowledgeChunk {
+  id        String                       @id
+  sourceId  String                       @map("source_id")
+  ordinal   Int
+  heading   String?
+  content   String
+  tsv       Unsupported("tsvector")?
+  embedding Unsupported("vector(768)")?
+  source    KnowledgeSource              @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([sourceId])
+  @@map("knowledge_chunks")
+}
+
+model KnowledgeRefreshRun {
+  id         String    @id
+  trigger    String
+  startedAt  DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  finishedAt DateTime? @map("finished_at") @db.Timestamptz(6)
+  ok         Boolean?
+  summary    Json?
+
+  @@map("knowledge_refresh_runs")
 }

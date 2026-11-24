@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
   Bot,
+  ArrowLeft,
   Search,
   GraduationCap,
   Users,
@@ -389,13 +390,29 @@ export default function Home() {
             <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
-            {/* Back to dashboard lives in each feature's own named back
-                row below this bar (owner request 6 Nov) — the main bar shows
-                only the section title, search and the bell. Every section
-                carries its BackBar: Settings, Find Post Office, Barcode,
-                Notifications, Calendar, Circulars, DAK AI, Developer and the
-                home levels of Academy, Business, Bookings, Calculators. */}
-            <span className="text-sm font-bold tracking-tight text-white">{currentTitle}</span>
+            {activeSection === "dashboard" ? (
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xs">
+                  <Mail className="h-4 w-4" />
+                </div>
+                <div className="flex items-center text-sm font-black tracking-tight">
+                  <span className="text-white">DAK</span>
+                  <span className="ml-1 text-amber-400">360</span>
+                </div>
+              </div>
+            ) : activeSection === "assistant" ? (
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xs">
+                  <Bot className="h-4 w-4" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs font-black tracking-tight text-white leading-tight">DAK AI</span>
+                  <span className="text-[10px] text-slate-300 leading-tight">Your Postal Assistant</span>
+                </div>
+              </div>
+            ) : (
+              <span className="text-sm font-bold tracking-tight text-white">{currentTitle}</span>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -405,7 +422,7 @@ export default function Home() {
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 text-xs text-slate-300 hover:bg-white/10 hover:text-white"
+              className="h-8 text-xs text-slate-300 hover:bg-white/10 hover:text-white hidden md:inline-flex"
               onClick={() => setSearchOpen(true)}
               title="Search everything — chapters, PYQs, products, FAQs (Ctrl+K)"
               aria-label="Search everything (Ctrl+K)"
@@ -433,6 +450,19 @@ export default function Home() {
                 )}
               </Button>
             </div>
+            {/* Close chat (X symbol) for DAK AI assistant */}
+            {activeSection === "assistant" && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white ml-0.5"
+                onClick={() => navigateTo("dashboard")}
+                title="Close chat"
+                aria-label="Close chat"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            )}
           </div>
         </header>
 

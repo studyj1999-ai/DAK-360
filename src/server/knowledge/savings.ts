@@ -102,7 +102,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     features: [
       'Interest credited to the TD account itself by default; can be auto-swept to SB',
       'Auto-renewal at maturity into a fresh TD at the rate applicable on renewal date',
-      'Premature closure: 2-year TD after 6 months; 3/5-year TD after 6 months — 1-year rate or the invested tenure’s rate, whichever is lower, minus a 1% penal reduction',
+      'Premature closure (SB Order 22/2023): nothing before 6 months; 1/2/3-year TD closed between 6 and 12 months earns the POSA rate for completed months; 2/3-year TD after 1 year earns 2% less than the 1-year/2-year TD rate for completed years (part-year at POSA rate); 5-year TD cannot be closed before 4 years, and after 4 years earns the POSA rate',
     ],
     rules: [
       'From 1 April 2025 fresh deposits into 2- and 3-year TDs by cheque credit only (DoP instruction)',
@@ -151,7 +151,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     features: [
       'Certificate is transferable person-to-person and from person to bank/president of India',
       'Encashable at any post office (not necessarily the issue office) after the minimum lock-in',
-      'Premature closure: after 2 years 6 months for full value; earlier only in death/court cases',
+      'Premature closure (KVP Scheme 2019, Para 6): allowed on death of a holder, forfeiture by a Gazetted-officer pledgee, or court order — principal plus POSA simple interest for complete months; if closed after 2 years 6 months, the amount follows the official Para 6(3) table',
       'Loans can be raised against KVP from banks',
     ],
     rules: [
@@ -200,7 +200,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     tax: 'Investment qualifies for §80C. Interest taxable as per slab; TDS deducted if total interest in a year exceeds the threshold',
     features: [
       'Only individuals — no joint with a minor, no HUF/trust',
-      'Premature closure: within 1 year — full interest recovered; after 1 year — 1.25% of deposit deducted',
+      'Premature closure (SCSS Para 6): any time — before 1 year no interest (interest paid is recovered); 1 to 2 years 1.5% of deposit deducted; after 2 years 1% deducted; within 1 year of an extension 1% deducted',
       'On extension, one withdrawal of the balance is allowed after one year of the extended period',
       'Spouse can open a separate account; the combined cap applies',
     ],
@@ -276,7 +276,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     features: [
       'Announced in Union Budget 2023-24; accounts could be opened from 1 April 2023 to 31 March 2025 under the Mahila Samman Savings Certificate Scheme, 2023 (GSP Act 1873)',
       'Partial withdrawal up to 40% of the balance allowed once, after 1 year from opening',
-      'Premature closure after 6 months allowed with interest at the SB rate; full interest preserved in compassionate cases (death, life-threatening disease, medical treatment)',
+      'Premature closure: on death of the holder, or life-threatening disease / death of the guardian, interest at the scheme rate; for any other reason after 6 months, interest 2% below the scheme rate',
       'Existing certificates continue to maturity — the last maturities fall due by 31 March 2027',
     ],
     rules: [
@@ -296,7 +296,7 @@ export const POSB_COMMON_RULES = [
   'Single accounts: one per adult; joint accounts: up to 3 adults, one per combination; minors 10+ may open and operate accounts themselves.',
   'Nomination is available under Section 57 of the GSP Act 1873 — register it at opening (or later); it can be changed any time during the account’s currency.',
   'An account not operated in 3 complete financial years becomes silent; revive it with a fresh KYC and one transaction.',
-  'Deceased claims: with a valid nomination, the nominee is paid on simple ID proof; without nomination, claims up to ₹5 lakh can be settled without a succession certificate (indemnity bond and affidavit route); above that, legal evidence is required.',
+  'Deceased claims (GSPR Rule 15 as amended by SB Order 16/2023): with a nomination, nominees claim on Form 11 with proof of death and their ID; without nomination, up to ₹5 lakh is paid on Form 11 with death certificate, original passbook, Form 13 affidavit, Form 14 disclaimer, Form 15 indemnity and heir ID; above ₹5 lakh needs probate, letters of administration, a court succession certificate or a legal-heir certificate from a revenue authority not below Tahsildar; if a dispute is raised, only a court succession certificate. Norm (SB Order 01/2023): 1 working day with nomination, 7 working days otherwise.',
   'Accounts are transferable between any two post offices in India on request; cheque facility requires a ₹1,000 minimum balance (SB).',
   'Interest is taxable as per slab unless the scheme is exempt (PPF/SSA interest); the Department does not deduct TDS on most POSB interest — TDS rules apply to SCSS above the threshold.',
   'Deposits above ₹10 lakh in a financial year require quoting of PAN; cash transactions above ₹50,000 in a single day require PAN.',

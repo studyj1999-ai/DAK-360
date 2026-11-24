@@ -16,6 +16,9 @@ import {
   mirrorList,
 } from "@/server/knowledge/store";
 import { existsSync } from "fs";
+import { db, isDatabaseConfigured } from "@/lib/db";
+import { backfillEmbeddings, ingestDoc } from "@/server/rag/ingest";
+import type { Corpus, KnowledgeCategory as RagCategory, KnowledgeSection } from "@/server/rag/types";
 import path from "path";
 
 export const runtime = "nodejs";
@@ -41,6 +44,135 @@ export const maxDuration = 120;
  *                     mirror file count) + why-empty explainer hints
  *   ?action=list    → the document list
  */
+
+/* ─── PostgreSQL path: uploads go into the same knowledge base DAK AI
+ * searches (/api/study-assistant), so an uploaded manual is answerable
+ * immediately. The disk/GitHub store below is only a fallback for a
+ * deployment without DATABASE_URL. ───────────────────────────────── */
+const RAG_CATEGORY: Record<string, [RagCategory, Corpus]> = {
+  "postal-guides": ["rules", "operations"],
+  manuals: ["operations", "operations"],
+  circulars: ["circulars", "operations"],
+  rules: ["rules", "operations"],
+  examinations: ["academy", "academy"],
+  operations: ["operations", "operations"],
+  business: ["mail-products", "operations"],
+  "citizen-services": ["operations", "operations"],
+  analytics: ["operations", "operations"],
+  "knowledge-graph": ["operations", "operations"],
+};
+const UPLOAD_PREFIX = "upload:";
+
+/** Split console text on its "=== PAGE n ===" markers so every passage
+ *  DAK AI cites carries its page number. */
+function toSections(content: string): KnowledgeSection[] {
+  const parts = content.split(/^=== PAGE (\d+) ===$/m);
+  if (parts.length < 3) return [{ text: content }];
+  const out: KnowledgeSection[] = [];
+  if (parts[0].trim()) out.push({ text: parts[0].trim() });
+  for (let i = 1; i < parts.length; i += 2) {
+    const text = (parts[i + 1] ?? "").trim();
+    if (text.length >= 10) out.push({ heading: `Page ${parts[i]}`, text });
+  }
+  return out;
+}
+
+async function listUploaded() {
+  const rows = await db.knowledgeSource.findMany({
+    where: { sourceType: "uploaded", status: "current" },
+    orderBy: { retrievedAt: "desc" },
+    select: { id: true, slug: true, title: true, authority: true, retrievedAt: true, _count: { select: { chunks: true } } },
+  });
+  const sizes = rows.length
+    ? await db.$queryRawUnsafe<{ source_id: string; n: bigint }[]>(
+        `SELECT source_id, sum(length(content))::bigint AS n FROM knowledge_chunks WHERE source_id = ANY($1::text[]) GROUP BY source_id`,
+        rows.map((r) => r.id),
+      )
+    : [];
+  const size = new Map(sizes.map((r) => [r.source_id, Number(r.n)]));
+  return rows.map((r) => ({
+    id: r.id,
+    filename: r.title,
+    category: r.slug.slice(UPLOAD_PREFIX.length).split("/")[0],
+    uploadedAt: r.retrievedAt.toISOString(),
+    chunkCount: r._count.chunks,
+    size: size.get(r.id) ?? 0,
+    extracted: true,
+    source: r.authority ?? "Uploaded via Developer Console",
+  }));
+}
+
+async function handleDb(action: string, body: Record<string, unknown>): Promise<NextResponse | null> {
+  if (action === "upload") {
+    const category = String(body.category ?? "");
+    const filename = String(body.filename ?? "").trim();
+    const content = String(body.content ?? "");
+    if (!RAG_CATEGORY[category] || !filename || content.trim().length < 60) {
+      return NextResponse.json({ status: "error", error: "Choose a category, name the document and provide at least a paragraph of text." }, { status: 400 });
+    }
+    const title = filename.replace(/\.(txt|md|pdf)$/i, "").slice(0, 160);
+    const slug = `${UPLOAD_PREFIX}${category}/${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+    const [ragCategory, corpus] = RAG_CATEGORY[category];
+    const outcome = await ingestDoc(
+      { slug, title, category: ragCategory, corpus, sourceType: "uploaded", authority: String(body.source ?? "Uploaded via Developer Console"), sections: toSections(content) },
+      { embed: false },
+    );
+    if (outcome === "failed") {
+      return NextResponse.json({ status: "error", error: "No readable text found to store." }, { status: 400 });
+    }
+    const embedded = await backfillEmbeddings(400).catch(() => 0);
+    const doc = await db.knowledgeSource.findFirst({ where: { slug, status: "current" }, select: { id: true, _count: { select: { chunks: true } } } });
+    const chunkCount = doc?._count.chunks ?? 0;
+    const verb = outcome === "unchanged" ? "Already stored (same text)" : outcome === "updated" ? "Updated" : "Stored";
+    return NextResponse.json({
+      status: "success",
+      data: {
+        docId: doc?.id, filename: title, category, chunkCount, size: content.length, mirrored: false, localWrite: false,
+        message: `${verb}: ${title} — ${chunkCount} passages in the DAK AI knowledge base` + (embedded ? ` · ${embedded} meaning-search vectors added` : ""),
+      },
+    });
+  }
+  if (action === "delete") {
+    const docId = String(body.docId ?? "");
+    const src = await db.knowledgeSource.findFirst({ where: { id: docId, sourceType: "uploaded" }, select: { slug: true } });
+    if (!src) return NextResponse.json({ status: "error", error: "Document not found" }, { status: 404 });
+    const { count } = await db.knowledgeSource.deleteMany({ where: { slug: src.slug } }); // all versions; chunks cascade
+    return NextResponse.json({ status: "success", data: { deleted: docId, message: `Removed from the DAK AI knowledge base (${count} version(s)).` } });
+  }
+  if (action === "clear-all") {
+    const { count } = await db.knowledgeSource.deleteMany({ where: { sourceType: "uploaded" } });
+    return NextResponse.json({ status: "success", data: { removed: count, message: `Removed ${count} uploaded document version(s). Official pages, rate book and Academy notes are untouched.` } });
+  }
+  if (action === "reindex") {
+    const filled = await backfillEmbeddings(400).catch(() => 0);
+    const [docs, chunks] = await Promise.all([
+      db.knowledgeSource.count({ where: { status: "current" } }),
+      db.knowledgeChunk.count({ where: { source: { status: "current" } } }),
+    ]);
+    return NextResponse.json({ status: "success", data: { totalDocuments: docs, totalChunks: chunks, message: `Index checked — ${docs} current sources, ${chunks} passages, ${filled} new meaning-search vectors.` } });
+  }
+  if (action === "list") return NextResponse.json({ status: "success", data: await listUploaded() });
+  if (action === "status") {
+    const docs = await listUploaded();
+    const [sources, chunks] = await Promise.all([
+      db.knowledgeSource.count({ where: { status: "current" } }),
+      db.knowledgeChunk.count({ where: { source: { status: "current" } } }),
+    ]);
+    return NextResponse.json({
+      status: "success",
+      data: {
+        version: 2, lastUpdated: docs[0]?.uploadedAt ?? null,
+        totalDocuments: docs.length, totalChunks: docs.reduce((n, d) => n + d.chunkCount, 0),
+        categories: CATEGORIES,
+        health: { writable: true, diskBytes: 0, diskPath: "PostgreSQL · knowledge_sources", dirExists: true, diskDocs: docs.length },
+        mirror: { available: false, fileCount: 0, files: [], branch: "not used — PostgreSQL is the store" },
+        knowledgeBase: { currentSources: sources, passages: chunks },
+      },
+    });
+  }
+  return null;
+}
+
 async function isAdminRequest(req: NextRequest): Promise<boolean> {
   const header = req.headers.get("authorization");
   if (!header?.startsWith("Bearer ")) return false;
@@ -48,12 +180,16 @@ async function isAdminRequest(req: NextRequest): Promise<boolean> {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ status: "error", error: "Unauthorized" }, { status: 401 });
   }
   try {
     const body = await req.json();
     const { action } = body;
+    if (isDatabaseConfigured()) {
+      const res = await handleDb(String(action), body);
+      if (res) return res;
+    }
 
     /* ─── UPLOAD ─────────────────────────────────────────────────── */
     if (action === "upload") {
@@ -216,13 +352,17 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ status: "error", error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(req.url);
   const action = searchParams.get("action") || "status";
 
   try {
+    if (isDatabaseConfigured()) {
+      const res = await handleDb(action, {});
+      if (res) return res;
+    }
     const index = await loadIndex();
 
     if (action === "status") {

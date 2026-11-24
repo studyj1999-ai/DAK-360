@@ -25,11 +25,46 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://dak-360.vercel.app"),
   title: "DAK 360 — Postal Knowledge, Services & Learning",
   manifest: "/manifest.json",
   icons: {
-    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/dak360-icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/dak360-icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://dak-360.vercel.app",
+    siteName: "DAK 360",
+    title: "DAK 360 — Postal Knowledge, Services & Learning",
+    description:
+      "Unified India Post Knowledge Platform — Official Postal Academy, Counter Tariffs, POSB Schemes, PLI/RPLI Calculators, and Directorate Circulars.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "DAK 360 — India Post Knowledge Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DAK 360 — Postal Knowledge, Services & Learning",
+    description:
+      "Unified India Post Knowledge Platform — Official Postal Academy, Counter Tariffs, POSB Schemes, and Circular Intelligence.",
+    images: ["/og-image.png"],
   },
   appleWebApp: {
     capable: true,

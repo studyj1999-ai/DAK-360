@@ -25,6 +25,8 @@
  */
 
 import { vol5Definitions, type Vol5Definition } from "./academyVol5Definitions";
+// v2 premium chapters — the rewritten sections + briefs, attached below.
+import { attachAcademySections } from "./academySections";
 
 // ============================================================================
 // TYPES
@@ -54,10 +56,20 @@ export interface PreviousYearQuestion {
   explanation: string;
 }
 
+/** Provenance chip on a concept card — where the knowledge comes from.
+ *  Drives the corner chip + icon the reader prints on the card. */
+export type ConceptOrigin =
+  | "book" /** the referred guide/manual, as printed */
+  | "website" /** the official India Post website, today */
+  | "manual" /** an official volume quoted clause-by-clause */
+  | "current" /** current official data (rates, network figures) */
+  | "exam"; /** examiner's lens — how the topic is actually asked */
+
 /** One block of a structured chapter section. The kinds map 1:1 to the
  *  reader's block renderers: prose paragraphs, sub-heading cards,
  *  tables, lists, inline diagrams (by id, from the chapter's visual
- *  pack) and the official-data strip. */
+ *  pack) and the official-data strip — plus the v2 premium blocks
+ *  (concept, steps, definition, compare, callout, factgrid, quote). */
 export type ChapterSectionBlock =
   | { kind: "para"; text: string }
   | { kind: "card"; title: string; text: string; source?: string }
@@ -79,7 +91,97 @@ export type ChapterSectionBlock =
   /** A diagram from the chapter's visual pack, placed exactly here. */
   | { kind: "diagram"; diagramId: string }
   /** The visual pack's official-data strip (verified figures). */
-  | { kind: "stats" };
+  | { kind: "stats" }
+  /* ── v2 premium blocks ─────────────────────────────────────────── */
+  /** A proper sub-heading card: numbered, iconed, with its own explained
+   *  body — the primary building stone of a premium chapter. */
+  | {
+      kind: "concept";
+      title: string;
+      /** One-line subtitle under the title. */
+      lead?: string;
+      /** Body paragraphs, rendered in order. */
+      body: string[];
+      /** Compact key points inside the card. */
+      points?: string[];
+      source?: string;
+      origin?: ConceptOrigin;
+    }
+  /** A process the candidate must know in sequence. */
+  | {
+      kind: "steps";
+      title?: string;
+      /** Each step: a bold lead phrase plus its explanation. */
+      items: { title: string; text: string }[];
+      source?: string;
+    }
+  /** A term and its meaning, dictionary style. */
+  | {
+      kind: "definition";
+      term: string;
+      text: string;
+      source?: string;
+    }
+  /** The book's position vs today's official position — the honest way
+   *  to replace outdated textbook content without hiding the exam's
+   *  answer. */
+  | {
+      kind: "compare";
+      title: string;
+      /** The book's / old official position — often still the exam answer. */
+      book: string;
+      /** Today's official position, from the website or current data. */
+      today: string;
+      /** Which one to write in the exam, when it matters. */
+      examAnswer?: string;
+      source?: string;
+    }
+  /** An examiner's note — a trap, a caution or an insight, inline. */
+  | {
+      kind: "callout";
+      tone: "exam" | "caution" | "insight";
+      title: string;
+      text: string;
+    }
+  /** A strip of quick-reference figures. */
+  | {
+      kind: "factgrid";
+      title?: string;
+      facts: { label: string; value: string }[];
+      source?: string;
+    }
+  /** An official extract quoted faithfully and decoded in plain English —
+   *  woven into the exact place it belongs. */
+  | {
+      kind: "quote";
+      /** Short label, e.g. "Clause 66 — Registration fee". */
+      label: string;
+      /** The extract, faithful to the manual. */
+      text: string;
+      /** Plain-English decode for a zero-knowledge candidate. */
+      decode: string;
+      source: string;
+    }
+  /** A solved exam question with its model answer — a self-contained
+   *  Q&A card for the exam-readiness sections. */
+  | {
+      kind: "qa";
+      question: string;
+      answer: string;
+      source?: string;
+    }
+  /** A real photograph or official stamp image, stored under
+   *  /public/academy/images, with its licence credit (Wikimedia Commons
+   *  CC BY-SA / GODL-India or other openly licensed sources only). */
+  | {
+      kind: "figure";
+      src: string;
+      alt: string;
+      caption: string;
+      credit: string;
+      /** Licence page or file page the credit links to. */
+      creditUrl: string;
+    };
 
 /** A structured section of a chapter. `heading` MUST come from the
  *  syllabus topic list, the referred guide/manual's own section title,
@@ -90,6 +192,18 @@ export interface ChapterSection {
  *  Guide Part I, Section I"). */
   source?: string;
   blocks: ChapterSectionBlock[];
+}
+
+/** The chapter brief — the tight, woven opening of a premium chapter.
+ *  Replaces the three legacy prose walls with one cohesive story. */
+export interface ChapterBrief {
+  /** The lead paragraph — what this chapter is, in two or three
+   *  sentences, in the syllabus's own terms. */
+  lead: string;
+  /** Why the syllabus carries this topic — one or two sentences. */
+  why: string;
+  /** A concrete at-the-counter scene that anchors the topic. */
+  example: string;
 }
 
 export interface AcademyChapter {
@@ -111,6 +225,10 @@ export interface AcademyChapter {
    *  the data as the AI study assistant's source text and are never
    *  shown in the reader, so no content repeats on screen). */
   sections?: ChapterSection[];
+
+  /** The tight, woven chapter brief shown on the reader's opening page.
+   *  When present it replaces the three legacy prose fields there. */
+  brief?: ChapterBrief;
 
   /** Editorially summarised rules. Omitted when the chapter carries a verbatim
    *  book extract instead (see `vol5Definitions`). */
@@ -161,179 +279,6 @@ export const academyChapters: AcademyChapter[] = [
       "R.M.S. Offices and Sections similarly controlled by Senior Superintendents or Superintendents RMS (Clause 1(ii))",
       "Army Postal Services headed by the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11",
       "Post Offices divided into three classes: Head Post Offices; Sub-Post Offices including E.D. Sub-Offices; E.D. Branch Post Offices",
-    ],
-    sections: [
-      {
-        heading: "Organization of the Department",
-        source: "Syllabus topic · PO Guide Part I, Section I",
-        blocks: [
-          {
-            kind: "para",
-            text: "Everything in the postal machine hangs from one chain of command. At the top sits the Directorate in New Delhi; below it the country is carved into Circles, the Circles into Regions, the Regions into Divisions, and the Divisions command every office that faces the public. This section walks that chain from the top down — the same order the Guide itself uses.",
-          },
-          {
-            kind: "card",
-            title: "The Directorate — who heads the Department",
-            text: "The Postal Department works under the administrative control of the Director General of Posts, New Delhi. The DG wears three hats at once: administrative head of the Department, Chairman of the Postal Board and Secretary of the Department of Posts.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "The Postal Services Board",
-            text: "The apex management body of the Department, as the India Post website prints it today: the Board comprises the Chairman and seven Members, who hold the portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure and Service Quality & Marketing. The Additional Secretary and Financial Advisor to the Department is a permanent invitee to the Board, and a senior staff officer of the Directorate serves as its Secretary. Deputy Directors General, Directors and Assistant Directors General provide the functional support at the Headquarters.",
-            source: "India Post website — Our Organisation",
-          },
-          {
-            kind: "table",
-            title: "Ministry & administration — the latest chart",
-            columns: ["Office", "Officer"],
-            rows: [
-              ["Hon'ble Union Minister of Communications", "Shri Jyotiraditya M Scindia"],
-              ["Hon'ble Minister of State for Communications", "Dr. Chandra Sekhar Pemmasani"],
-              ["Secretary (Posts) & Chairperson, Postal Services Board", "Shri Subrat Das"],
-              ["Director General Postal Services", "Ms. Manisha Sinha"],
-              ["Member (Operations)", "Shri Harpreet Singh"],
-              ["Member (HRD)", "Col S F H Rizvi"],
-              ["Member (Personnel)", "Shri K. Prakash"],
-              ["Member (CS)", "Ms. Smriti Sharan"],
-              ["Member (Estates)", "Ms. Pratibha Nath"],
-              ["Member (Philately, Media & Communication)", "Ms. Mariamma Thomas"],
-              ["Member (Financial Services)", "Dr. Alok Pande"],
-              ["JS&FA, Postal Directorate", "Shri Shreeshail Malge"],
-              ["Secretary (PSB)", "Shri Supriyo Ghosh"],
-            ],
-            source: "India Post website — as on 08.10.2026",
-            note: "The syllabus names the India Post website as the reference for the current structure. Names change with appointments; the exam asks the offices and their holders as published there.",
-          },
-          {
-            kind: "card",
-            title: "Postal Circles — how the country is divided",
-            text: "For purposes of administration the entire country is divided into Postal Circles, each under a postmaster general — that is the Guide's rule. Today the website prints the number as twenty-three Circles, each co-terminus with a State and each headed by a Chief Postmaster General. Each Circle is further divided into Regions comprising field units called Divisions (Postal and RMS), and each Region is headed by a Postmaster General.",
-            source: "PO Guide Part I, Section I + India Post website",
-          },
-          {
-            kind: "list",
-            title: "The Circle exceptions to remember",
-            items: [
-              "Gujarat Circle — also administers Daman & Diu and Dadra & Nagar Haveli",
-              "Kerala Circle — includes Lakshadweep",
-              "Maharashtra Circle — has Goa within its jurisdiction",
-              "North East Circle — comprises six North Eastern States: Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland and Tripura",
-              "Punjab Circle — includes the Union Territory of Chandigarh",
-              "Tamil Nadu Circle — also administers the Union Territory of Pondicherry",
-              "West Bengal Circle — also administers Sikkim and the Andaman & Nicobar Islands",
-            ],
-          },
-          { kind: "diagram", diagramId: "ch01-command-tree" },
-          {
-            kind: "card",
-            title: "Divisions — Postal and RMS",
-            text: "In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices, who directly control the working of all the Post Offices under their jurisdiction. The R.M.S. (Railway Mail Service) Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS in each Circle. The address of the local Senior Superintendent or Superintendent of Post Offices or RMS can be ascertained from the Post Office or R.M.S. Office itself.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "The Army Postal Service and the Base Circle",
-            text: "The Head of the Army Postal Services is the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11 — the book's own printed Note. The website adds the present shape: besides the twenty-three Circles there is the Base Circle, which caters to the postal communication needs of the Armed Forces. It is headed by an Additional Director General, Army Postal Service, in the rank of a Major General; its officer cadre comes on deputation from civil posts, and seventy-five percent of its other ranks are drawn from the Department of Posts.",
-            source: "PO Guide Part I, Section I + India Post website",
-          },
-          {
-            kind: "card",
-            title: "Support units of a Circle",
-            text: "A Circle runs on three back-office units plus its training network. Circle Stamp Depots hold the stock of postage stamps and postal stationery and issue them to the Circle's offices. Postal Stores Depots stock the less glamorous necessities — forms, registers, mail bags, seals and locks, and the equipment an office needs to open its counters. The Mail Motor Service runs the Department's own fleet of mail vehicles, the road link between offices and stations in the bigger cities. Training runs on two tracks: the Rafi Ahmed Kidwai National Postal Academy at Ghaziabad, the apex academy for officer training, and the Postal Training Centres that coach in-service staff in postal and savings bank work.",
-            source: "India Post website + Postal Manual Vol V",
-          },
-          {
-            kind: "card",
-            title: "Specialised mail units beyond the three classes",
-            text: "The mail network includes units that are none of the three classes of post office: Transit Mail Offices (TMOs), which receive closed bags and forward them without sorting; Sorting Offices; Returned Letter Offices (RLOs) for undeliverable articles; Automatic Mail Processing Centres (AMPCs), where machines read addresses at high speed; Computerised Registration Sorting Centres (CRCs); and Nodal Delivery Sorting Offices for last-mile city delivery. Learn the abbreviations as one cluster — TMO, RLO, AMPC, CRC, Nodal.",
-            source: "PO Guide Part I + Postal Manual Vol V",
-          },
-          {
-            kind: "table",
-            title: "The sixteen Postal Circles — as printed in the Guide (corrected up to 1 July 1985)",
-            columns: ["Circle", "Jurisdiction", "Headquarters"],
-            rows: [
-              ["Andhra Pradesh", "Andhra Pradesh and Yanam", "Hyderabad-500001"],
-              ["North Eastern", "Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram", "Shillong-793001"],
-              ["Bihar", "Bihar State", "Patna-800001"],
-              ["Delhi", "Delhi U.T.", "New Delhi-110001"],
-              ["Gujarat", "Gujarat State, Daman & Diu", "Ahmedabad-380020"],
-              ["J&K", "Jammu & Kashmir State", "Srinagar-190001"],
-              ["Kerala", "Kerala State and Laccadive Islands", "Trivandrum-695001"],
-              ["Madhya Pradesh", "Madhya Pradesh State", "Bhopal-460012"],
-              ["Maharashtra", "Maharashtra State & Goa Union Territory", "Bombay-400001"],
-              ["Karnataka", "Karnataka State", "Bangalore-560001"],
-              ["Orissa", "Orissa State", "Bhubaneshwar-751001"],
-              ["North Western", "Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory", "Ambala Cantt-133001"],
-              ["Rajasthan", "Rajasthan State", "Jaipur-302007"],
-              ["Tamil Nadu", "Tamil Nadu State and Pondicherry U.T. (except Yanam)", "Madras-600002"],
-              ["Uttar Pradesh", "Uttar Pradesh State", "Lucknow-226001"],
-              ["West Bengal", "West Bengal, Andaman and Nicobar Islands and Sikkim", "Calcutta-700001"],
-            ],
-            source: "PO Guide Part I, Section I — the book's own table",
-            note: "The examiner's three traps: Yanam sits with Andhra Pradesh while the rest of Pondicherry sits with Tamil Nadu; the North Eastern Circle alone covers six jurisdictions; and the Army Postal Services stand outside every Circle, under their own Director.",
-          },
-        ],
-      },
-      {
-        heading: "Types of Post Offices",
-        source: "Syllabus topic · PO Guide Part I, Section I",
-        blocks: [
-          {
-            kind: "para",
-            text: "The Guide divides every post office in India into three classes — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices. The class decides how much business the office may transact, who keeps its accounts and who heads it. Learn the three side by side.",
-          },
-          { kind: "diagram", diagramId: "ch01-three-office-types" },
-          {
-            kind: "card",
-            title: "Head Post Offices",
-            text: "The Head Offices in the more important cities are in the charge of gazetted officers, and such offices are referred to as First Class Head Offices; the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices. Volume V adds a special case: the General Post Office (GPO) is a first-class Head Office situated at the headquarters of the Head of a Circle, placed in charge of a Chief Postmaster — every GPO is a Head Office, but not every Head Office is a GPO.",
-            source: "PO Guide Part I, Section I + Postal Manual Vol V, Rule 6",
-          },
-          {
-            kind: "card",
-            title: "Sub-Post Offices (including E.D. Sub-Offices)",
-            text: "An E.D. (Extra Departmental) Sub-Office is counted inside this class — the book's own wording. One special case from Volume V: a Sub-Office situated in the same town as its Head Office is called a Town Sub-Office; the account relationship is unchanged, it still consolidates into its Head Office.",
-            source: "PO Guide Part I, Section I + Postal Manual Vol V",
-          },
-          {
-            kind: "card",
-            title: "E.D. Branch Post Offices",
-            text: "A Branch Office is the only office whose accounts office can be either a Head Office or a Sub-Office — a repeated exam point. It is the village-level touch point of the network, and its work covers the main items of postal business, though in a restricted manner.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "What each class may transact",
-            text: "The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of work — delivery and dispatch of mails, booking of registered articles and parcels, accepting savings bank deposits and effecting savings bank withdrawals, and the issue and payment of money orders — though in a restricted manner. So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed are printed in the list of Post Offices published as Part III of the Guide.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "How the accounts flow up the chain",
-            text: "Every Sub-Office closes its accounts by a fixed hour and dispatches a closed account bag to its Head Office; every Branch Office similarly accounts to its accounts office. The Head Office consolidates the accounts of its own and all subordinate offices and forwards them to the Divisional Office. Cash and stamp accounts flow up this chain every single working day — nothing is carried forward unexplained, which is why fraud is caught fast.",
-            source: "Postal Manual Vol V, Chapter I",
-          },
-          {
-            kind: "card",
-            title: "A printed Note the exam asks — Army addresses",
-            text: "Value-payable articles and money orders will not be booked to the address of Army Post Offices. A letter to a soldier is addressed by number, rank, name and unit, c/o 56 APO or 99 APO — never with a post town, so the unit's location stays secret.",
-            source: "PO Guide Part I, Section I — printed Note",
-          },
-        ],
-      },
-      {
-        heading: "The network in figures",
-        source: "India Post website — official figures",
-        blocks: [
-          {
-            kind: "para",
-            text: "The syllabus names the India Post website as the reference for the current picture, and the website's own numbers describe the machine this chapter has mapped — the largest postal network in the world, with roughly nine of every ten offices in a village.",
-          },
-          { kind: "stats" },
-        ],
-      },
     ],
     detailedExplanation:
       "This chapter is the book's front door, and it is best studied as two locked boxes: box one, the command chain and the Circle map of clause 1; box two, the three classes of offices of clause 2.\n\nThe command chain (Clause 1). One sentence carries the whole chain of command: the Postal Department is under the administrative control of the Director General of Posts, New Delhi, and the DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. Below the DG, the clause divides the entire country into Postal Circles 'for purposes of administration' — and it fixes, in a printed table, which state or territory each Circle covers and where each Circle is headquartered. From the book (PO Guide Part I, corrected up to 1 July 1985) — the sixteen Postal Circles as printed in Clause 1:\n\n1. Andhra Pradesh — Andhra Pradesh and Yanam — Hyderabad-500001\n\n2. North Eastern — Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram. — Shillong-793001\n\n3. Bihar — Bihar State — Patna-800001\n\n4. Delhi — Delhi U.T. — New Delhi-110001\n\n5. Gujarat — Gujarat State, Daman & Diu — Ahmedabad-380020\n\n6. J&K — Jammu & Kashmir State — Srinagar-190001\n\n7. Kerala — Kerala State and Laccadive Islands. — Trivandrum-695001\n\n8. Madhya Pradesh — Madhya Pradesh State — Bhopal-460012\n\n9. Maharashtra — Maharashtra State & Goa Union Territory — Bombay-400001\n\n10. Karnataka — Karnataka State — Bangalore-560001\n\n11. Orissa — Orissa State — Bhubaneshwar-751001\n\n12. North Western — Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory. — Ambala Cantt-133001\n\n13. Rajasthan — Rajasthan State — Jaipur-302007\n\n14. Tamil Nadu — Tamil Nadu State and Pondicherry U.T. (except Yanam) — Madras-600002\n\n15. Uttar Pradesh — Uttar Pradesh State — Lucknow-226001\n\n16. West Bengal — West Bengal, Andaman and Nicobar Islands and Sikkim — Calcutta-700001\n\nStudy that table as three columns — Circle, Jurisdiction, Head Quarters — and notice the three traps the exam sets with it: Yanam sits with Andhra Pradesh while the rest of Pondicherry sits with Tamil Nadu; the North Eastern Circle is the only one covering six jurisdictions; and the Army Postal Services are outside every Circle, under their own Director at Army Headquarters. Then close the clause with its two operational sentences — every Postal Division works under a Senior Superintendent or Superintendent of Post Offices who directly controls all the Post Offices in the jurisdiction, the R.M.S. Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS, and the address of the local Superintendent is ascertained from the Post Office or R.M.S. Office itself.\n\nThe three classes (Clause 2). The clause names them exactly — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices — and the rest of the clause explains the depth of business each class may do: the first two classes normally transact all types of postal business; Branch Post Offices carry the main items in a restricted manner; so far as the public is concerned there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions; and the restrictions imposed on certain offices are found in the list of Post Offices published as Part III of the Guide. Two printed Notes complete the clause and are asked as questions: the first-class Head Offices in the more important cities are in the charge of gazetted officers — the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices; and value-payable articles and money orders will not be booked to the address of Army Post Offices.\n\nA modern note, clearly marked as such: today, per the official India Post website, there are 23 postal circles plus the Base Circle for the Armed Forces — the 1985 Guide printed sixteen.",
@@ -512,19 +457,19 @@ export const academyChapters: AcademyChapter[] = [
     whyThisTopicExists:
       "Registration exists for one reason: accountability. The postal network handles crores of articles every day, and a tiny percentage will be lost, damaged, or mis-delivered despite all care. Without registration, the Department cannot be held responsible because there is no proof that the article was ever posted. With registration, every handover is recorded: the sender has a receipt, the receiving office has a daily list, the delivering office has a delivery book signed by the addressee, and the article is traceable. This transforms an unaccountable drop-box service into an accountable, contract-bound service. That is why the law makes registration compulsory for valuables.",
     realPostalExample:
-      "Ramesh in Pune wants to send his original SSC marksheet to a recruiter in Mumbai. If he drops it in a letterbox, it might never arrive and he will have no proof of posting. So he goes to the counter, hands the envelope to the PA, says 'register this', and pays Rs 24 (Rs 5 registration fee + Rs 19 postage for 50 g). The PA enters the article in the Registration Register, gives Ramesh a receipt with a unique 13-digit number (e.g., RPUN43210012IN). At the delivering office in Mumbai, the postman obtains the addressee's signature on the delivery book before handing over the article. If the article never arrives, Ramesh can file an enquiry with the receipt number and claim up to Rs 1,000 in compensation (or more for insured articles).",
+      "Ramesh in Pune wants to send his original SSC marksheet to a recruiter in Mumbai. If he drops it in a letterbox, it might never arrive and he will have no proof of posting. So he goes to the counter, hands the envelope to the PA, says 'register this', and pays Rs 38 (Rs 19 registration fee + Rs 19 postage for 50 g). The PA enters the article in the Registration Register, gives Ramesh a receipt with a unique 13-digit number (e.g., RPUN43210012IN). At the delivering office in Mumbai, the postman obtains the addressee's signature on the delivery book before handing over the article. If the article never arrives, Ramesh can file an enquiry with the receipt number and claim up to Rs 100 in compensation (or more for insured articles).",
     visualWorkflow: [
       "Sender brings sealed article to the counter with the address clearly written",
       "PA weighs the article and calculates postage + registration fee",
       "PA affixes postage stamps and 'R' label with a unique registration number",
-      "PA enters the article in the Registration Register and issues Form FR-1 receipt to sender",
+      "PA enters the article in the Registration Register and issues Form RP-51 receipt to sender",
       "Article sealed and put into the registered bundle/bag with a registered list (Form AR-1)",
       "At every exchange, the receiving officer signs the list — full chain of custody",
       "At delivery office, postman obtains addressee's signature on delivery book before handing over",
       "If undeliverable, article returned to sender with reason noted (RLO)",
     ],
     detailedExplanation:
-      "Registration is the process by which a postal article is recorded in the Department's books, given a unique identification number, and tracked through every handover until delivery. It is governed by the registration rules of the PO Guide Part I and the corresponding rules in the Postal Manual Volume VI.\n\nWho can register? Any person can present an article for registration at any post office that does registration business. The article must be packed in a strong envelope or cover, sealed (with wax, tape, or seal) at the time of booking, and addressed properly. The sender must write his own name and address on the back or on the flap.\n\nProcedure at booking. The counter PA weighs the article, calculates the postage plus the registration fee (currently ₹5 for the registration of a Speed Post Document or Speed Post Parcel item, in addition to postage — GST extra, per the current Domestic Tariff table — plus late fee if booked after cut-off time). The PA affixes postage stamps and a printed 'R' label carrying the unique registration number, enters the article in the Registration Register (Form M-2 or electronic equivalent in CBS-enabled offices), and issues Form FR-1 (the receipt) to the sender bearing the same registration number. The sender should preserve this receipt — it is the only proof of posting and is required for any enquiry or compensation claim.\n\nAcknowledgement (A/D). For an additional fee (Rs 3, currently Rs 5 with GST), the sender can opt for 'acknowledgement due'. A green A/D card is attached to the article. On delivery, the addressee signs and dates this card, which is then posted back to the sender — giving the sender written confirmation of delivery with the addressee's own signature.\n\nBulk booking. Corporate customers, government departments, and bulk mailers can register articles in bulk under the 'bulk registration' system. A single list (Form AR-1) is prepared with all the registration numbers, and a lump-sum receipt is issued. This saves time at the counter.\n\nCompulsory registration. Under the compulsory-registration rule, certain articles MUST be registered — they cannot be sent unregistered. Examples: any article containing cash, gold, jewellery, or precious stones; any packet of insured articles; any parcel exceeding the unregistered weight limit; and any article the Department notifies as compulsory-registration. Posting these unregistered is an offence.\n\nTransmission and custody. Registered articles travel in sealed 'registered bundles' inside the mail bag, accompanied by a registered list (Form AR-1 or electronic list). At every exchange point — between BO and SO, SO and HO, HO and RMS, RMS and delivering office — the receiving officer counts the articles against the list and signs. This signature is the legal proof of custody transfer. If a count mismatch is found, it is investigated immediately.\n\nDelivery. Registered articles are not dropped in a letterbox — they are delivered to the addressee in person. The postman obtains the addressee's signature (or thumb impression for illiterate addressees, attested by a witness) in the delivery book. If the addressee is not available, an intimation slip is dropped; the article is kept at the office for 7 days for collection. If still undelivered, it is returned to the sender through the Returned Letter Office.\n\nCompensation. If a registered article is lost, the sender can claim compensation. For ordinary registered articles, the compensation limit is Rs 1,000 (or the actual value, whichever is less). For insured articles, the compensation is up to the insured value. The claim must be filed within 6 months of booking, with the original receipt.\n\nCompensation is NOT payable if: (a) the article was lost due to force majeure (flood, fire, riot); (b) the article contained prohibited contents; (c) the loss was due to the sender's own fault in packing; or (d) the claim is filed after the time limit.",
+      "Registration is the process by which a postal article is recorded in the Department's books, given a unique identification number, and tracked through every handover until delivery. It is governed by the registration rules of the PO Guide Part I and the corresponding rules in the Postal Manual Volume VI.\n\nWho can register? Any person can present an article for registration at any post office that does registration business. The article must be packed in a strong envelope or cover, sealed (with wax, tape, or seal) at the time of booking, and addressed properly. The sender must write his own name and address on the back or on the flap.\n\nProcedure at booking. The counter PA weighs the article, calculates the postage plus the registration fee (a flat Rs 19 per article, in addition to postage — plus late fee if booked after cut-off time). The PA affixes postage stamps and a printed 'R' label carrying the unique registration number, enters the article in the Registration Register (Form M-2 or electronic equivalent in CBS-enabled offices), and issues Form RP-51 (the receipt) to the sender bearing the same registration number. The sender should preserve this receipt — it is the only proof of posting and is required for any enquiry or compensation claim.\n\nAcknowledgement (A/D). For an additional fee (Rs 3, currently Rs 5 with GST), the sender can opt for 'acknowledgement due'. A green A/D card is attached to the article. On delivery, the addressee signs and dates this card, which is then posted back to the sender — giving the sender written confirmation of delivery with the addressee's own signature.\n\nBulk booking. Corporate customers, government departments, and bulk mailers can register articles in bulk under the 'bulk registration' system. A single list (Form AR-1) is prepared with all the registration numbers, and a lump-sum receipt is issued. This saves time at the counter.\n\nCompulsory registration. Under the compulsory-registration rule, certain articles MUST be registered — they cannot be sent unregistered. Examples: any article containing cash, gold, jewellery, or precious stones; any packet of insured articles; any parcel exceeding the unregistered weight limit; and any article the Department notifies as compulsory-registration. Posting these unregistered is an offence.\n\nTransmission and custody. Registered articles travel in sealed 'registered bundles' inside the mail bag, accompanied by a registered list (Form AR-1 or electronic list). At every exchange point — between BO and SO, SO and HO, HO and RMS, RMS and delivering office — the receiving officer counts the articles against the list and signs. This signature is the legal proof of custody transfer. If a count mismatch is found, it is investigated immediately.\n\nDelivery. Registered articles are not dropped in a letterbox — they are delivered to the addressee in person. The postman obtains the addressee's signature (or thumb impression for illiterate addressees, attested by a witness) in the delivery book. If the addressee is not available, an intimation slip is dropped; the article is kept at the office for 7 days for collection. If still undelivered, it is returned to the sender through the Returned Letter Office.\n\nCompensation. If a registered article is lost, the sender can claim compensation. For ordinary registered articles, the compensation limit is Rs 100 (or the actual value, whichever is less), granted by the Head of the Circle as an act of grace. For insured articles, the compensation is up to the insured value. The claim must be filed within 3 months of the date of posting, with the original receipt.\n\nCompensation is NOT payable if: (a) the article was lost due to force majeure (flood, fire, riot); (b) the article contained prohibited contents; (c) the loss was due to the sender's own fault in packing; or (d) the claim is filed after the time limit.",
     importantRules: [
       {
         ruleNumber: "PO Guide Part I, Clause 163",
@@ -560,19 +505,19 @@ export const academyChapters: AcademyChapter[] = [
       {
         ruleNumber: "PO Guide Part I, Clause 170",
         ruleText:
-          "Compensation for loss of a registered article is payable up to the prescribed limit, on application within six months.",
+          "Compensation for loss of a registered article is payable up to Rs 100 (or the actual value, whichever is less), on application within 3 months of the date of posting.",
         plainExplanation:
-          "Rs 1,000 is the standard compensation for an ordinary registered article. Claim must be filed within 6 months with the original receipt.",
+          "Rs 100 is the maximum compensation for an ordinary registered article, granted by the Head of the Circle as an act of grace. The claim must be filed within 3 months of posting with the original receipt.",
         source: "PO Guide Part I, Section II, Clause 170",
       },
     ],
     examFocus: [
       "Differentiate ordinary post vs registered post (proof of posting, tracking, compensation)",
-      "Know the registration fee (currently ₹5, GST extra; A/D fee Rs 5; late fee extra)",
+      "Know the registration fee (flat ₹19 in addition to postage; A/D fee Rs 5; late fee extra)",
       "List the articles for which registration is COMPULSORY (cash, gold, insured articles)",
       "Describe the chain-of-custody: receipt > register > registered list > signed delivery book",
-      "Identify the compensation limit (Rs 1,000 ordinary; insured value for insured articles)",
-      "Time limits: file compensation claim within 6 months; delivery office keeps article for 7 days",
+      "Identify the compensation limit (Rs 100 ordinary, granted by the Head of the Circle as an act of grace; insured value for insured articles)",
+      "Time limits: file compensation claim within 3 months of posting; delivery office keeps article for 7 days",
     ],
     pyqs: [
       {
@@ -580,9 +525,9 @@ export const academyChapters: AcademyChapter[] = [
         examCode: "PA",
         question:
           "What is the time limit within which a claim for compensation for loss of a registered article must be filed?",
-        answer: "Within 6 months from the date of booking",
+        answer: "Within 3 months from the date of posting",
         explanation:
-          "Per the Guide's compensation rule, applications for compensation must be made within 6 months. Beyond this, the claim is time-barred.",
+          "Per Clause 170 of PO Guide Part I, an application for compensation must be made within 3 months from the date of posting. Beyond this, the claim is time-barred.",
       },
       {
         year: 2022,
@@ -605,13 +550,13 @@ export const academyChapters: AcademyChapter[] = [
     ],
     memoryTricks: [
       "Register = 'Receipt + Number + Signature'. If any one is missing, it is not registered.",
-      "Compensation: '6 months / Rs 1,000 / Original receipt' — the three C's of claim.",
+      "Compensation: '3 months / Rs 100 / Original receipt' — the three C's of claim.",
       "Compulsory registration: 'Cash-Gold-Jewels-Insured' (C-G-J-I). Anything in this list MUST be registered.",
       "A/D card: 'Green means Go-back' — the green card goes back to sender with addressee's signature.",
       "Never in a letterbox: registered articles always go over the counter.",
     ],
     oneMinuteRevision:
-      "Registration converts an ordinary posting into a tracked, accountable service. Procedure: present at counter, pay postage + ₹5 reg fee + Rs 5 A/D (optional), get receipt with 13-digit number, article entered in register, travels in sealed bundle with registered list, delivered against addressee's signature. Compulsory for cash, gold, jewellery, insured articles. Compensation up to Rs 1,000 for ordinary; claim within 6 months with original receipt. Undelivered articles kept 7 days then returned to sender.",
+      "Registration converts an ordinary posting into a tracked, accountable service. Procedure: present at counter, pay postage + ₹19 reg fee + Rs 5 A/D (optional), get receipt with 13-digit number, article entered in register, travels in sealed bundle with registered list, delivered against addressee's signature. Compulsory for cash, gold, jewellery, insured articles. Compensation up to Rs 100 for ordinary; claim within 3 months of posting with original receipt. Undelivered articles kept 7 days then returned to sender.",
   },
 
   // ==========================================================================
@@ -759,24 +704,6 @@ export const academyChapters: AcademyChapter[] = [
       "Stamp validity: the disqualifying conditions; the perforation Note; deliberate reuse of a stamp as an IPC offence; fictitious stamps banned under Section 263-A IPC, with black-only philatelic reproductions",
     ],
     pyqs: [
-      {
-        year: 2023,
-        examCode: "PA",
-        question:
-          "Under PO Guide Part I, machine franked articles posted in letter boxes are:",
-        answer: "Treated as unpaid articles",
-        explanation:
-          "Franked mail must be presented over the counter at an office of posting named in the licence; dropping it in a letter box costs it the benefit of prepayment.",
-      },
-      {
-        year: 2024,
-        examCode: "SA",
-        question:
-          "Cash prepayment of postage on unregistered packets is allowed at authorized post offices subject to a minimum of:",
-        answer: "500 packets at a time in big cities and 250 in small towns",
-        explanation:
-          "The cash-prepayment rule prescribes separate minimum quantities for each channel — big-city and small-town packets, batch-booked registered articles, and firm mail at selected Gazetted and HSG offices; learn all of them.",
-      },
       {
         year: 2022,
         examCode: "MTS",
@@ -1170,16 +1097,6 @@ export const academyChapters: AcademyChapter[] = [
     ],
     pyqs: [
       {
-        year: 2023,
-        examCode: "PA",
-        question:
-          "An addressee refuses to accept a registered article and applies in writing for its detention. How is the article dealt with?",
-        answer:
-          "It is detained at the post office for up to 7 days; if still not collected, the word 'Refused' goes on it and it is sent back to the office of posting, which delivers it to the sender",
-        explanation:
-          "The refusal-and-absence rule allows detention on the addressee's written application after refusal (or where he cannot be found at the given address). The 7 days run from the day of presentation or from the last delivery attempt; the office of posting is the delivery office serving the sender's address.",
-      },
-      {
         year: 2024,
         examCode: "MTS",
         question:
@@ -1405,24 +1322,6 @@ export const academyChapters: AcademyChapter[] = [
     ],
     pyqs: [
       {
-        year: 2024,
-        examCode: "PA",
-        question:
-          "Per the PO Guide Part I, a redirection instruction is ordinarily attended to for not longer than:",
-        answer: "Three months, unless renewed within that time",
-        explanation:
-          "The duration rule: separate written instructions for every change of address; only persons leaving India may specify a longer period.",
-      },
-      {
-        year: 2022,
-        examCode: "MTS",
-        question:
-          "A postal article can be intercepted and re-directed while in transit. True or false?",
-        answer: "False — it can only be re-directed at the post office to which it is addressed",
-        explanation:
-          "The transit rule fixes the place of redirection: the addressed office, never mid-journey.",
-      },
-      {
         year: 2023,
         examCode: "POSTMAN_MG",
         question:
@@ -1633,14 +1532,6 @@ export const academyChapters: AcademyChapter[] = [
       "Special services: Express Parcel Post, Logistics Post, COD",
     ],
     pyqs: [
-      {
-        year: 2023,
-        examCode: "PA",
-        question: "What is the maximum weight of an inland ordinary parcel?",
-        answer: "35 kg",
-        explanation:
-          "Per the parcel-post rules, the maximum weight is 35 kg, subject to train capacity and parcel class. Book packets as parcels are limited to 5 kg.",
-      },
       {
         year: 2024,
         examCode: "MTS",
@@ -6124,3 +6015,6 @@ export const academyChapters: AcademyChapter[] = [
   },
 
 ];
+
+// ── v2 premium chapters: attach the rewritten sections + briefs ──────────
+attachAcademySections(academyChapters);

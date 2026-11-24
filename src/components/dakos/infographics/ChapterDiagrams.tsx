@@ -190,11 +190,11 @@ function DiagramShell({
           >
             <Icon className="h-4 w-4" />
           </span>
-          <span className="min-w-0">
-            <span className={`block text-sm font-black leading-5 ${tone.text}`}>
+          <span className="min-w-0 flex-1">
+            <span className={`block break-words text-sm font-black leading-5 [overflow-wrap:anywhere] ${tone.text}`}>
               {diagram.title}
             </span>
-            <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">
+            <span className="mt-0.5 block break-words text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">
               {diagram.caption}
             </span>
           </span>
@@ -213,7 +213,7 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
     <div className="space-y-4">
       <div className="flex justify-center">
         <span
-          className={`inline-flex max-w-full flex-col items-center rounded-2xl bg-gradient-to-br ${tone.grad} px-5 py-2.5 text-center text-white shadow-lg`}
+          className={`inline-flex max-w-full min-w-0 flex-col items-center rounded-2xl bg-gradient-to-br ${tone.grad} px-5 py-2.5 text-center text-white shadow-lg break-words [overflow-wrap:anywhere]`}
         >
           <span className="text-sm font-black leading-5">{diagram.root.label}</span>
           {diagram.root.sub && (
@@ -230,7 +230,7 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
         {diagram.branches.map((branch) => (
           <div
             key={branch.label}
-            className={`rounded-xl border ${tone.edge} ${tone.soft} p-3.5`}
+            className={`min-w-0 break-words rounded-xl border ${tone.edge} ${tone.soft} p-3.5 [overflow-wrap:anywhere]`}
           >
             <p className="text-[13px] font-black leading-5">{branch.label}</p>
             {branch.sub && (
@@ -242,7 +242,7 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
               {branch.children.map((child) => (
                 <li
                   key={child.label}
-                  className={`rounded-lg border-l-[3px] ${tone.bar} bg-card px-2.5 py-1.5`}
+                  className={`min-w-0 break-words rounded-lg border-l-[3px] ${tone.bar} bg-card px-2.5 py-1.5 [overflow-wrap:anywhere]`}
                 >
                   <p className="text-xs font-bold leading-4">{child.label}</p>
                   {child.sub && (
@@ -303,24 +303,24 @@ function CompareView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "co
           className={`overflow-hidden rounded-xl border ${tone.edge} bg-card`}
         >
           <div className={`border-b ${tone.edge} ${tone.soft} px-3.5 py-2.5`}>
-            <p className="flex items-center gap-2 text-xs font-black uppercase tracking-wide">
+            <p className="flex min-w-0 items-center gap-2 text-xs font-black uppercase tracking-wide">
               <span
                 className={`grid h-5 w-5 shrink-0 place-items-center rounded-md bg-gradient-to-br ${tone.grad} text-[10px] font-black text-white`}
                 aria-hidden
               >
                 {i + 1}
               </span>
-              {column.label}
+              <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{column.label}</span>
             </p>
             {column.sub && (
-              <p className="mt-1 text-[11px] leading-4 text-muted-foreground">{column.sub}</p>
+              <p className="mt-1 break-words text-[11px] leading-4 text-muted-foreground [overflow-wrap:anywhere]">{column.sub}</p>
             )}
           </div>
           <ul className="space-y-2 p-3.5">
             {column.rows.map((row) => (
-              <li key={row} className="flex items-start gap-2 text-xs font-semibold leading-5">
+              <li key={row} className="flex min-w-0 items-start gap-2 text-xs font-semibold leading-5">
                 <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${tone.bar}`} aria-hidden />
-                {row}
+                <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{row}</span>
               </li>
             ))}
           </ul>
@@ -347,10 +347,10 @@ function TimelineView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "t
           >
             {event.when}
           </span>
-          <div className={`min-w-0 flex-1 rounded-xl border ${tone.edge} ${tone.soft} p-3`}>
-            <p className="text-sm font-bold leading-5">{event.label}</p>
+          <div className={`min-w-0 flex-1 break-words rounded-xl border ${tone.edge} ${tone.soft} p-3 [overflow-wrap:anywhere]`}>
+            <p className="break-words text-sm font-bold leading-5 [overflow-wrap:anywhere]">{event.label}</p>
             {event.sub && (
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">{event.sub}</p>
+              <p className="mt-1 break-words text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{event.sub}</p>
             )}
           </div>
         </li>
@@ -424,12 +424,12 @@ function StatGridView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "s
       {diagram.stats.map((stat) => (
         <div
           key={stat.label}
-          className={`rounded-xl border ${tone.edge} ${tone.soft} p-3.5 text-center`}
+          className={`min-w-0 break-words rounded-xl border ${tone.edge} ${tone.soft} p-3 sm:p-3.5 text-center [overflow-wrap:anywhere]`}
         >
-          <p className={`text-lg font-black leading-6 sm:text-xl ${tone.text}`}>{stat.value}</p>
-          <p className="mt-1 text-xs font-bold leading-4">{stat.label}</p>
+          <p className={`break-words text-lg font-black leading-6 sm:text-xl [overflow-wrap:anywhere] ${tone.text}`}>{stat.value}</p>
+          <p className="mt-1 break-words text-xs font-bold leading-4 [overflow-wrap:anywhere]">{stat.label}</p>
           {stat.sub && (
-            <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{stat.sub}</p>
+            <p className="mt-1 break-words text-[10px] leading-4 text-muted-foreground [overflow-wrap:anywhere]">{stat.sub}</p>
           )}
         </div>
       ))}
@@ -545,11 +545,11 @@ export function OfficialVolumesBlock({ pack }: { pack: StudyPack }) {
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">
                 {extract.origin ?? "From the official volume"}
               </p>
-              <p className="mt-2 text-sm font-black leading-5">{extract.heading}</p>
-              <p className="mt-2 border-l-2 border-violet-400 pl-3 text-sm leading-7 text-foreground/90 dark:border-violet-700">
+              <p className="mt-2 break-words text-sm font-black leading-5 [overflow-wrap:anywhere]">{extract.heading}</p>
+              <p className="mt-2 break-words border-l-2 border-violet-400 pl-3 text-sm leading-7 text-foreground/90 dark:border-violet-700 [overflow-wrap:anywhere]">
                 {extract.text}
               </p>
-              <footer className="mt-2.5 font-mono text-[10px] text-muted-foreground">
+              <footer className="mt-2.5 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">
                 {declause(extract.source)}
               </footer>
             </blockquote>
@@ -562,7 +562,7 @@ export function OfficialVolumesBlock({ pack }: { pack: StudyPack }) {
           className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50"
         >
           <div className="border-b border-teal-100 bg-teal-50/70 px-4 py-2.5 dark:border-teal-900/50 dark:bg-teal-950/25">
-            <p className="text-xs font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200">
+            <p className="break-words text-xs font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200 [overflow-wrap:anywhere]">
               {table.title}
             </p>
           </div>

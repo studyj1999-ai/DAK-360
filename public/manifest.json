@@ -1,41 +1,38 @@
 {
   "id": "/",
-  "name": "DAK 360 — Postal Knowledge, Services & Learning",
+  "name": "DAK 360 \u2014 Postal Knowledge, Services & Learning",
   "short_name": "DAK 360",
-  "description": "Postal Knowledge, Services & Learning — exam prep, knowledge engine, circulars, and PLI/RPLI tools in one app.",
+  "description": "DAK 360 Knowledge Platform \u2014 Official Postal Academy, Counter Tariffs, POSB Schemes, PLI/RPLI Calculators, and Directorate Circulars.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0a0612",
-  "theme_color": "#dc2626",
+  "background_color": "#0A1F44",
+  "theme_color": "#0A1F44",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/icons/dak360-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/dak360-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-maskable-512.png",
+      "src": "/icons/dak360-icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "/icons/india-post-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "screenshots": [
@@ -44,14 +41,14 @@
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "The dashboard — every postal tool one tap away"
+      "label": "The dashboard \u2014 every postal tool one tap away"
     },
     {
       "src": "/screenshots/academy-narrow.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "The Academy — the official syllabus, exam by exam"
+      "label": "The Academy \u2014 the official syllabus, exam by exam"
     }
   ]
 }

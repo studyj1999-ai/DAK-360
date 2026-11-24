@@ -217,7 +217,7 @@ export default function IppbGuide() {
           { icon: Landmark, big: "1 Sep 2018", small: "launched — 100% Govt of India" },
           { icon: HandCoins, big: "10 crore+", small: "customers (2025), 70% rural" },
           { icon: Wallet, big: "₹2 lakh", small: "max balance — RBI payments-bank cap" },
-          { icon: Home, big: "₹5-25", small: "doorstep banking fee per transaction" },
+          { icon: Home, big: "₹20 + GST", small: "doorstep visit charge (₹23.60 total)" },
         ].map((s, i) => (
           <Card key={i} className="p-2.5 text-center">
             <s.icon className="mx-auto h-4 w-4 text-primary" />
@@ -312,12 +312,32 @@ export default function IppbGuide() {
               backbone of rural cash access: any bank's customer can withdraw through the postman's device.
             </p>
           </TopicRow>
-          <TopicRow icon={Home} title="Doorstep banking" badge="₹5-25/visit">
-            <p className="text-[10px] leading-4">
-              The GDS arrives with a smartphone + biometric device; the customer authenticates with a
-              fingerprint or iris; deposit, withdrawal, money transfer or bill payment completes at the
-              door. The modern evolution of the Money Order — same delivery model, electronic backend.
-            </p>
+          <TopicRow icon={Home} title="Doorstep banking (DSB) &amp; Aadhaar Services" badge="₹20 + GST">
+            <div className="space-y-1.5 text-[10px] leading-4">
+              <p>
+                <strong>How to book:</strong> Via IPPB Mobile App, calling <strong>155299</strong>, or informing your local Gramin Dak Sevak (GDS) / Postman. Delivery window: within 48 hours.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-1 pt-1 border-t border-border/40">
+                <div className="rounded bg-muted/40 p-1.5">
+                  <div className="font-bold text-foreground">💳 Financial Services at Door:</div>
+                  <ul className="list-disc list-inside text-muted-foreground mt-0.5 space-y-0.5">
+                    <li>Cash withdrawal &amp; deposit (up to ₹10,000/txn)</li>
+                    <li>AePS Aadhaar ATM (any bank account)</li>
+                    <li>Domestic money transfer (DMT, IMPS)</li>
+                    <li>Utility bill payments &amp; FASTag recharge</li>
+                  </ul>
+                </div>
+                <div className="rounded bg-muted/40 p-1.5">
+                  <div className="font-bold text-foreground">📑 Non-Financial &amp; Aadhaar:</div>
+                  <ul className="list-disc list-inside text-muted-foreground mt-0.5 space-y-0.5">
+                    <li>Digital Life Certificate (DLC / Jeevan Pramaan) for pensioners</li>
+                    <li>Aadhaar Mobile Number linkage &amp; update</li>
+                    <li>Child Enrolment Lite Client (CELC) below 5 yrs (Free)</li>
+                    <li>Nomination &amp; statement generation</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </TopicRow>
           <TopicRow icon={Send} title="Money transfer — DMT, IMPS, NEFT, UPI, e₹">
             <p className="text-[10px] leading-4">
@@ -338,12 +358,17 @@ export default function IppbGuide() {
               account and withdrawn at the doorstep. The benefit travels the last mile through the postman.
             </p>
           </TopicRow>
-          <TopicRow icon={Link2} title="POSB ↔ IPPB linkage" badge="instant">
-            <p className="text-[10px] leading-4">
-              Link the IPPB account to a Post Office Savings Bank account for seamless, instant fund
-              movement in both directions — the savings schemes of POSB and the transactions muscle of
-              IPPB, joined at the hip.
-            </p>
+          <TopicRow icon={Link2} title="POSB ↔ IPPB Two-Way Sweep Facility" badge="auto sweep">
+            <div className="space-y-1 text-[10px] leading-4">
+              <p>
+                <strong>Automated Two-Way Sweep:</strong> Integrates the statutory ₹2,00,000 payments bank limit seamlessly with the unlimited deposit capability of Post Office Savings Bank (POSB).
+              </p>
+              <ul className="list-disc list-inside space-y-0.5 text-muted-foreground">
+                <li><strong>Sweep Out:</strong> Day-end balance exceeding ₹2,00,000 is automatically swept into the linked POSB account without any fee or customer intervention.</li>
+                <li><strong>Sweep In:</strong> If a merchant payment or withdrawal requires more funds than available in the IPPB account, money is automatically swept from the POSB account into IPPB to honor the transaction.</li>
+                <li><strong>Interest:</strong> Swept-out funds earn POSB interest (4.0% p.a.) in the postal book while maintaining full transactional liquidity.</li>
+              </ul>
+            </div>
           </TopicRow>
           <TopicRow icon={Handshake} title="Third-party products" badge="never its own">
             <p className="text-[10px] leading-4">
@@ -369,7 +394,7 @@ export default function IppbGuide() {
               ["Minimum balance", "₹0 — zero-balance accounts, no penalty"],
               ["Savings interest", "4.0% p.a. (Q3 FY27 rate book)"],
               ["Lending", "None — payments banks cannot lend; loans only facilitated"],
-              ["Doorstep visit", "₹5-25 per transaction"],
+              ["Doorstep visit", "₹20 + 18% GST (₹23.60) per request; cash limits ₹10,000/txn"],
               ["Nominee claim", "Form + death certificate → paid within 7 working days"],
             ].map(([k, v], i) => (
               <div key={i} className="rounded-md border border-border bg-muted/30 p-2">

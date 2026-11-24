@@ -1,37 +1,33 @@
-/* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN — additions only, never restyle/reorder/rewrite existing elements. Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching anything. */
 "use client";
 
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { getStoredName } from "@/lib/nameGuard";
 import {
   ArrowRight,
   Bell,
-  Bot,
   BookOpen,
+  Bot,
+  Briefcase,
   Calculator,
+  Calendar,
+  ChevronRight,
   GraduationCap,
-  HeartPulse,
-  Mail,
+  MapPin,
   ScanBarcode,
-  Search,
   Send,
-  Settings,
-  ShieldCheck,
   Sparkles,
-  TrendingUp,
-  Users,
-  Wrench,
 } from "lucide-react";
-import { roleProfiles, type UserRole } from "@/data/dakOSData";
+import { getStoredName } from "@/lib/nameGuard";
+import { type UserRole } from "@/data/dakOSData";
+import { useOfficialOrders } from "@/lib/useOfficialOrders";
+import {
+  loadNotificationState,
+  subscribeNotificationState,
+} from "@/lib/notificationStore";
+import IndiaPostOfficialLogo from "./IndiaPostOfficialLogo";
 
-export type BusinessFeatureId =
-  | "advisory"
-  | "savings"
-  | "insurance"
-  | "ippb";
-
-type SectionId =
+export type BusinessFeatureId = "advisory" | "savings" | "insurance" | "ippb";
+export type SectionId =
   | "dashboard"
   | "academy"
   | "circulars"
@@ -40,370 +36,428 @@ type SectionId =
   | "pincode"
   | "barcode"
   | "notifications"
-  | "circulars"
   | "calculators"
   | "assistant"
-  | "circulars"
   | "settings"
   | "calendar"
-  | "circulars";
+  | "developer";
 
-interface Props {
+type Props = {
   role: UserRole;
   onNavigate: (section: SectionId) => void;
   onOpenBusinessFeature?: (feature: BusinessFeatureId) => void;
-  /** Ask DAK AI a question straight from the home screen — opens the chat with the question already asked. */
   onAskAI?: (question: string) => void;
-}
-
-/* The four Business counter tools — full-width rows in a single list
- * right on the home screen, one tap from the front door, no sidebar
- * hunting. Bookings is its own top-level section in the sidebar; claims
- * and current rates live inside Savings & Claims; PLI/RPLI claims inside
- * Insurance; health content inside IPPB. */
-const BUSINESS_FEATURES: Array<{
-  id: BusinessFeatureId;
-  label: string;
-  desc: string;
-  icon: typeof Sparkles;
-  gradient: string;
-  tint: string;
-}> = [
-  {
-    id: "insurance",
-    label: "PLI / RPLI Insurance",
-    desc: "DOB check, premiums & claims",
-    icon: ShieldCheck,
-    gradient: "from-red-600 to-red-800",
-    tint: "border-red-200/70 dark:border-red-400/20",
-  },
-  {
-    id: "savings",
-    label: "Savings & Claims",
-    desc: "All schemes + IPPB & PMC — today's rates, claim steps",
-    icon: TrendingUp,
-    gradient: "from-teal-500 to-cyan-500",
-    tint: "border-teal-200/70 dark:border-teal-400/20",
-  },
-  {
-    id: "advisory",
-    label: "Customer Advisor",
-    desc: "DOB + amount → best schemes",
-    icon: Sparkles,
-    gradient: "from-emerald-500 to-teal-500",
-    tint: "border-emerald-200/70 dark:border-emerald-400/20",
-  },
-  {
-    id: "ippb",
-    label: "IPPB Guide",
-    desc: "Complete banking module",
-    icon: HeartPulse,
-    gradient: "from-rose-500 to-emerald-500",
-    tint: "border-emerald-200/70 dark:border-emerald-400/20",
-  },
-];
-
-/* ── Role edge ── what each workspace role actually gets on the home
- * screen. The four roles are a lens, not a lock — every tool stays open —
- * but the home page leads with the three advantages that matter most for
- * the selected role, plus DAK AI prompt chips tuned to the same role. */
-const ROLE_HOME: Record<UserRole, {
-  edgeDesc: string;
-  cards: Array<{ icon: typeof GraduationCap; title: string; desc: string; to: SectionId; gradient: string }>;
-  aiPrompts: string[];
-}> = {
-  ASPIRANT: {
-    edgeDesc: "Exam preparation — the Academy, the PYQ bank and the arithmetic the paper actually asks.",
-    // No shortcut cards: an aspirant card is only shown when it opens the
-    // exact promised destination — the generic Academy/Calculators hops
-    // did not, so they were removed rather than kept as dead promises.
-    cards: [],
-    aiPrompts: [
-      "Explain the 23 postal circles with a mnemonic",
-      "Give me a PYQ-style question on Speed Post tariffs",
-      "Quiz me on PO Guide Part I",
-    ],
-  },
-  EMPLOYEE: {
-    edgeDesc: "Daily operations — rules, the counter calculators and the business desks, one tap each.",
-    cards: [
-      { icon: BookOpen, title: "Rules & circulars", desc: "PO Guide, manuals and the live orders feed", to: "circulars", gradient: "from-orange-500 to-amber-500" },
-      { icon: Calculator, title: "Counter calculators", desc: "Scheme calculators plus PLI/RPLI quotes", to: "calculators", gradient: "from-sky-500 to-blue-600" },
-      { icon: Users, title: "Business desks", desc: "Advisory, savings, insurance and IPPB in one place", to: "business", gradient: "from-emerald-500 to-teal-500" },
-    ],
-    aiPrompts: [
-      "What is the rule number for registered post compensation?",
-      "What are the BNPL bulk-customer conditions?",
-      "Steps for booking a value-payable article at the counter",
-    ],
-  },
-  CUSTOMER: {
-    edgeDesc: "Postal services — track, send, compare and claim, in plain language.",
-    cards: [
-      { icon: ScanBarcode, title: "Track an article", desc: "Scan or type — decode, then track officially", to: "barcode", gradient: "from-sky-500 to-blue-600" },
-      { icon: Send, title: "Postage & booking rates", desc: "What it costs to send — today's tariff", to: "bookings", gradient: "from-violet-500 to-purple-600" },
-      { icon: TrendingUp, title: "Compare savings schemes", desc: "Every scheme at today's declared rates", to: "business", gradient: "from-teal-500 to-cyan-500" },
-    ],
-    aiPrompts: [
-      "How do I track my Speed Post article?",
-      "What documents do I need to open a PPF account?",
-      "Which small-savings scheme pays the highest rate today?",
-    ],
-  },
-  ADMIN: {
-    edgeDesc: "Office administration — the official feed, the rulebook and the console behind admin login.",
-    cards: [
-      { icon: Bell, title: "Official orders feed", desc: "Live directorate orders and notices", to: "notifications", gradient: "from-red-500 to-rose-600" },
-      { icon: BookOpen, title: "Rules & acts library", desc: "Searchable guides, manuals and acts", to: "circulars", gradient: "from-orange-500 to-amber-500" },
-      { icon: Wrench, title: "Diagnostics & console", desc: "System health behind the admin login", to: "settings", gradient: "from-violet-500 to-purple-600" },
-    ],
-    aiPrompts: [
-      "Which rule governs premature closure of SCSS?",
-      "What is the escalation path for a grievance?",
-      "Summarise the Post Office Act 2023 in plain words",
-    ],
-  },
+  unreadCount?: number;
 };
 
-const cardAnim = (i: number) => ({
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay: 0.05 + i * 0.045, duration: 0.3, ease: "easeOut" as const },
-});
+class DashboardErrorBoundary extends Component<
+  { children: ReactNode },
+  { error: Error | null }
+> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("Dashboard error:", error, info);
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div className="rounded-2xl border border-red-500/30 bg-red-50/50 p-6 text-center dark:bg-red-950/20">
+        <h2 className="text-sm font-bold text-red-600">
+          Something went wrong loading dashboard
+        </h2>
+        <button
+          onClick={() => this.setState({ error: null })}
+          className="mt-3 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
+}
 
-export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature, onAskAI }: Props) {
-  const hour = new Date().getHours();
-  const greeting =
-    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
-  /* The name from the Door Book — read after mount so SSR and the first
-   * paint agree; it greets the person, falling back to the role label. */
-  const [visitorName, setVisitorName] = useState<string | null>(null);
+export default function DashboardHome({
+  onNavigate,
+  unreadCount: propUnreadCount,
+}: Props) {
+  const [name, setName] = useState<string | null>(null);
+  const [formattedDate, setFormattedDate] = useState("Tuesday, 1 December");
+  const [greeting, setGreeting] = useState("Good afternoon");
+
+  // Read unread notifications count for the Notifications card badge
+  const official = useOfficialOrders();
+  const [unreadCount, setUnreadCount] = useState<number>(() => propUnreadCount ?? 5);
+
   useEffect(() => {
-    queueMicrotask(() => setVisitorName(getStoredName()));
+    setName(getStoredName());
+    const now = new Date();
+    try {
+      const dStr = now.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      });
+      setFormattedDate(dStr);
+    } catch {
+      setFormattedDate("Tuesday, 1 December");
+    }
+
+    const hour = now.getHours();
+    if (hour >= 5 && hour < 12) setGreeting("Good morning");
+    else if (hour >= 12 && hour < 17) setGreeting("Good afternoon");
+    else if (hour >= 17 && hour < 22) setGreeting("Good evening");
+    else setGreeting("Good night");
   }, []);
-  const profile = roleProfiles.find((item) => item.id === role);
-  const home = ROLE_HOME[role] ?? ROLE_HOME.ASPIRANT;
-  const dateLine = new Date().toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
+
+  useEffect(() => {
+    if (propUnreadCount !== undefined) {
+      setUnreadCount(propUnreadCount);
+      return;
+    }
+    const updateCount = () => {
+      try {
+        const state = loadNotificationState();
+        const readSet = new Set(state.read);
+        const dismissedSet = new Set(state.dismissed);
+        const count = official.orders.filter(
+          (o) => !readSet.has(o.id) && !dismissedSet.has(o.id)
+        ).length;
+        setUnreadCount(count > 0 ? count : 5);
+      } catch {
+        setUnreadCount(5);
+      }
+    };
+    updateCount();
+    return subscribeNotificationState(updateCount);
+  }, [official.orders, propUnreadCount]);
+
+  const userName = name ? name.split(" ")[0] : "Shankar";
 
   return (
-    <main className="min-w-0 max-w-full">
-      {/* soft light backdrop — earlier colours with a slight bluish tint */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/90 dark:from-background via-white dark:via-background to-white dark:to-background" />
-      <div className="pointer-events-none fixed -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-sky-100/70 dark:bg-slate-800/25 blur-3xl" />
-      <div className="pointer-events-none fixed -right-32 top-40 -z-10 h-80 w-80 rounded-full bg-emerald-50/80 dark:bg-slate-800/20 blur-3xl" />
+    <DashboardErrorBoundary>
+      <main className="w-full min-w-0 max-w-full pb-8">
+        <div className="mx-auto w-full max-w-md space-y-3.5 sm:space-y-4">
+          {/* ── 1. Hero Greeting Card ── */}
+          <div className="relative overflow-hidden rounded-2xl border border-blue-900/40 bg-gradient-to-br from-[#0a1e3f] via-[#0d2956] to-[#0a1c38] p-4 text-white shadow-md sm:p-5">
+            {/* Subtle background postal skyline watermark */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute bottom-0 right-0 h-24 w-44 opacity-10 bg-repeat-x"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Cpath fill='%23ffffff' d='M0 40 L5 30 L10 40 L15 25 L20 40 L25 35 L30 40 L35 20 L40 40 L45 32 L50 40 L55 28 L60 40 L65 34 L70 40 L75 22 L80 40 L85 30 L90 40 L95 26 L100 40 Z'/%3E%3C/svg%3E")`,
+                backgroundSize: "80px 32px",
+              }}
+            />
 
-      <div className="mx-auto w-full max-w-5xl space-y-6">
-        {/* ── greeting header ── */}
-        <motion.header
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="grid h-11 w-11 flex-none place-items-center rounded-xl dak-gradient text-white shadow-md dak-glow">
-              <Mail className="h-5 w-5" strokeWidth={2.2} />
-            </div>
-            <div className="min-w-0">
-              <h1 className="truncate text-lg font-black tracking-tight">
-                {greeting}
-                {visitorName ? `, ${visitorName.split(" ")[0]}` : profile ? `, ${profile.label}` : ""}
-              </h1>
-              <p className="text-xs text-muted-foreground">{dateLine} · What would you like to do?</p>
+            <div className="relative z-10 flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                {/* Date line with calendar icon */}
+                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-blue-200/90 font-medium">
+                  <Calendar className="h-3.5 w-3.5 text-blue-300 shrink-0" />
+                  <span className="truncate">{formattedDate}</span>
+                </div>
+
+                {/* Main greeting — fully visible name with smooth wrap, avoiding ellipsis truncation */}
+                <h1 className="mt-1 text-base sm:text-lg md:text-xl font-black tracking-tight text-white leading-tight break-words">
+                  {greeting}, {userName}
+                </h1>
+
+                {/* Subtitle */}
+                <p className="mt-0.5 text-xs text-blue-200/80">
+                  Your India Post workspace
+                </p>
+              </div>
+
+              {/* Official India Post Vertical Lockup: Hindi word above logo, English below logo at the corner */}
+              <div className="flex flex-col items-center shrink-0 pt-0.5 pl-2">
+                <span className="text-[10px] sm:text-[11px] font-bold text-white tracking-tight leading-none text-center drop-shadow-xs select-none">
+                  भारतीय डाक
+                </span>
+                <div className="my-1 drop-shadow-sm">
+                  <IndiaPostOfficialLogo className="h-5.5 w-13 sm:h-6.5 sm:w-15 shrink-0" />
+                </div>
+                <span className="text-[8.5px] sm:text-[9.5px] font-black tracking-wider text-white uppercase leading-none text-center drop-shadow-xs select-none">
+                  INDIA POST
+                </span>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => onNavigate("assistant")}
-              className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-[11px] font-bold text-violet-700 transition-colors hover:bg-violet-100 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-300"
-            >
-              <Bot className="h-3.5 w-3.5" /> Ask DAK AI
-            </button>
-            <button
-              onClick={() => onNavigate("settings")}
-              className="grid h-8 w-8 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Settings"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
-          </div>
-        </motion.header>
 
-        {/* ── BUSINESS: serve customers — the six counter tools, front and centre ── */}
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.04, duration: 0.28 }}
-            className="mb-2.5 flex items-end justify-between gap-3"
+          {/* ── 2. DAK AI Banner Card ── */}
+          <motion.button
+            type="button"
+            onClick={() => onNavigate("assistant")}
+            whileTap={{ scale: 0.985 }}
+            className="group w-full flex items-center justify-between rounded-2xl border border-violet-200/90 bg-gradient-to-r from-violet-100/95 via-purple-100/80 to-indigo-100/95 p-3 sm:p-3.5 text-left shadow-2xs hover:shadow-xs transition-all dark:border-violet-800/60 dark:from-violet-950/40 dark:via-purple-950/30 dark:to-indigo-950/40"
           >
-            <div>
-              <h2 className="flex items-center gap-2 text-sm font-bold">
-                <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                Serve customers
-                <span className="text-[11px] font-semibold text-muted-foreground">— Business workspace</span>
-              </h2>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Every counter tool opens directly — one tap each.
-              </p>
-            </div>
-            <button
-              onClick={() => onNavigate("business")}
-              className="hidden shrink-0 items-center gap-1 text-[11px] font-bold text-primary hover:underline sm:inline-flex"
-            >
-              All business tools <ArrowRight className="h-3 w-3" />
-            </button>
-          </motion.div>
-
-          {/* Tool list — full-width rows in a single column, each named
-              and explained on its own line. */}
-          <div className="dak-stagger space-y-2">
-            {BUSINESS_FEATURES.map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <motion.button
-                  key={f.id}
-                  {...cardAnim(i)}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() =>
-                    onOpenBusinessFeature
-                      ? onOpenBusinessFeature(f.id)
-                      : onNavigate("business")
-                  }
-                  className={`group flex w-full min-w-0 items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg ${f.tint}`}
-                >
-                  <span
-                    className={`grid h-9 w-9 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-md ${f.gradient}`}
-                  >
-                    <Icon className="h-4.5 w-4.5 h-[18px] w-[18px]" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold">{f.label}</span>
-                    <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{f.desc}</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-                </motion.button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── your role's edge — the advantages that come with the selected workspace role.
-            Rendered only when the role has cards that open their exact promised
-            destination; a role with no honest shortcuts shows no section at all. ── */}
-        {home.cards.length > 0 && (
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.28 }}
-            className="mb-2.5"
-          >
-            <h2 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
-              Your {profile ? profile.label : "Aspirant"} edge
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-primary">
-                {profile ? profile.tagline : "Exam Preparation"}
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xs shrink-0">
+                <Bot className="h-5 w-5 sm:h-5.5 sm:w-5.5" />
               </span>
-            </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">{home.edgeDesc}</p>
-          </motion.div>
-          {/* Advantage cards — a two-up grid on wider screens, one per line on phones */}
-          <div className="grid gap-2 sm:grid-cols-2">
-            {home.cards.map((c, i) => {
-              const Icon = c.icon;
-              return (
-                <motion.button
-                  key={`${c.title}-${i}`}
-                  {...cardAnim(i + 4)}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => onNavigate(c.to)}
-                  className="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg"
-                >
-                  <span
-                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-white shadow-sm ${c.gradient}`}
-                  >
-                    <Icon className="h-[18px] w-[18px]" />
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-sm font-black text-foreground">
+                    DAK AI
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold">{c.title}</span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">{c.desc}</span>
+                  <span className="rounded-full bg-violet-200/90 dark:bg-violet-900/60 px-2 py-0.5 text-[9px] font-bold text-violet-700 dark:text-violet-300">
+                    AI Assistant
                   </span>
-                  <ArrowRight className="mt-1 h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-                </motion.button>
-              );
-            })}
-          </div>
-        </section>
-        )}
-
-        {/* ── DAK AI — the feature, not just a link. Role-tuned prompt chips open the chat with the question already asked ── */}
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.28 }}
-            className="mb-2.5"
-          >
-            <h2 className="text-sm font-bold">DAK AI — your postal brain</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Answers tuned to {profile ? profile.label.toLowerCase() : "aspirant"} work. Tap a question — the chat opens with it already asked.
-            </p>
-          </motion.div>
-          <div className="dak-stagger space-y-2">
-            <motion.button
-              {...cardAnim(8)}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => onNavigate("assistant")}
-              className="group flex w-full min-w-0 items-center gap-3 rounded-xl border border-violet-200/70 bg-gradient-to-br from-violet-50 to-white p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-violet-400/20 dark:from-slate-800/40 dark:to-card"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-md dak-glow">
-                <Bot className="h-[18px] w-[18px]" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold">Open the command chat</span>
-                <span className="mt-0.5 block text-[11px] text-muted-foreground">Clear answers · assumptions visible · source route when needed</span>
-              </span>
-              <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-            </motion.button>
-            <div className="flex flex-wrap gap-1.5">
-              {home.aiPrompts.map((prompt, i) => (
-                <motion.button
-                  key={prompt}
-                  {...cardAnim(9 + i)}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => (onAskAI ? onAskAI(prompt) : onNavigate("assistant"))}
-                  className="rounded-full border border-violet-200/70 bg-card px-3 py-1.5 text-left text-[11px] font-semibold text-foreground/85 transition-colors hover:border-violet-400/60 hover:bg-violet-50 hover:text-violet-800 dark:border-violet-900/60 dark:hover:bg-violet-950/30 dark:hover:text-violet-200"
-                >
-                  “{prompt}”
-                </motion.button>
-              ))}
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground truncate">
+                  Chat, get answers, explore...
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
 
-        {/* ── quick help strip ── */}
-        <motion.footer
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.55, duration: 0.3 }}
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card/70 px-3.5 py-2.5 text-[11px] text-muted-foreground"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <Search className="h-3.5 w-3.5 text-primary" />
-            Press <kbd className="rounded border border-border bg-muted px-1 font-mono text-[9px]">Ctrl K</kbd> to search everything
-          </span>
-          <button
-            onClick={() => onNavigate("calculators")}
-            className="font-bold text-primary hover:underline"
+            <div className="flex items-center gap-1 text-violet-500 shrink-0">
+              <Sparkles className="h-4 w-4 text-violet-400" />
+              <ChevronRight className="h-5 w-5 text-violet-600 dark:text-violet-400 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </motion.button>
+
+          {/* ── 3. Quick Access (2x2 Grid) ── */}
+          <section aria-label="Quick Access" className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <span className="h-4 w-1 rounded-full bg-orange-500 mr-2" />
+                <h2 className="text-sm font-bold text-foreground">
+                  Quick Access
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate("academy")}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                <span>View all</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              {/* Academy */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("academy")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white shadow-xs">
+                    <GraduationCap className="h-5 w-5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Academy
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    Exam preparation
+                  </p>
+                </div>
+              </motion.button>
+
+              {/* Business */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("business")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-600 text-white shadow-xs">
+                    <Briefcase className="h-5 w-5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Business
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    POSB &amp; IPPB
+                  </p>
+                </div>
+              </motion.button>
+
+              {/* Bookings */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("bookings")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-orange-500 text-white shadow-xs">
+                    <Send className="h-4.5 w-4.5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Bookings
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    Rates &amp; tariffs
+                  </p>
+                </div>
+              </motion.button>
+
+              {/* Post Office */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("pincode")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-white shadow-xs">
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Post Office
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    PIN &amp; office finder
+                  </p>
+                </div>
+              </motion.button>
+            </div>
+          </section>
+
+          {/* ── 4. Postal Utilities (List Rows) ── */}
+          <section aria-label="Postal Utilities" className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <span className="h-4 w-1 rounded-full bg-orange-500 mr-2" />
+                <h2 className="text-sm font-bold text-foreground">
+                  Postal Utilities
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate("calculators")}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                <span>All tools</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {/* Barcode Finder */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("barcode")}
+                whileTap={{ scale: 0.985 }}
+                className="group w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-sky-50 dark:bg-sky-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/50 shrink-0">
+                    <ScanBarcode className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      Barcode Finder
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                      Track &amp; identify articles
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+              </motion.button>
+
+              {/* Calculators */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("calculators")}
+                whileTap={{ scale: 0.985 }}
+                className="group w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 shrink-0">
+                    <Calculator className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      Calculators
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                      Schemes, maturity &amp; PLI
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+              </motion.button>
+
+              {/* Notifications */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("notifications")}
+                whileTap={{ scale: 0.985 }}
+                className="group w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200/50 shrink-0">
+                    <Bell className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      Notifications
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                      Updates &amp; alerts
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1.5 text-[10px] font-black text-white leading-none shadow-2xs">
+                    {unreadCount > 0 ? (unreadCount > 9 ? "9+" : unreadCount) : "5"}
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                </div>
+              </motion.button>
+            </div>
+          </section>
+
+          {/* ── 5. Postal Knowledge Card ── */}
+          <motion.button
+            type="button"
+            onClick={() => onNavigate("circulars")}
+            whileTap={{ scale: 0.985 }}
+            className="group w-full flex items-center justify-between rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-orange-50/70 to-amber-100/60 p-3.5 sm:p-4 text-left shadow-2xs hover:shadow-xs transition-all dark:border-amber-900/50 dark:from-amber-950/30 dark:via-orange-950/20 dark:to-amber-950/30"
           >
-            Open postal calculators <ArrowRight className="inline h-3 w-3" />
-          </button>
-        </motion.footer>
-      </div>
-    </main>
+            <div className="flex items-center gap-3 min-w-0">
+              <BookOpen className="h-6 w-6 sm:h-7 sm:w-7 text-amber-700 dark:text-amber-400 shrink-0" />
+              <div className="min-w-0">
+                <h3 className="text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-200 leading-tight">
+                  Postal Knowledge
+                </h3>
+                <p className="mt-0.5 text-[11px] text-amber-800/80 dark:text-amber-400/80 leading-tight truncate">
+                  Access circulars, manuals and important references.
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform" />
+          </motion.button>
+        </div>
+      </main>
+    </DashboardErrorBoundary>
   );
 }

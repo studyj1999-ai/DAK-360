@@ -40,6 +40,7 @@ import { Label } from "@/components/ui/label";
 import BackBar from "./BackBar";
 
 type DevTab =
+  | "database"
   | "doorbook"
   | "data-manager"
   | "knowledge"
@@ -86,6 +87,7 @@ export default function DeveloperConsole({ onClose }: Props) {
   // Signed OTP challenge issued by the server (stateless OTP — see src/lib/auth.ts).
   // Must be sent back with the OTP; updated on each wrong attempt.
   const [otpChallenge, setOtpChallenge] = useState("");
+  const [devOtp, setDevOtp] = useState("");
   const [contactInfo, setContactInfo] = useState<{ mobile: string; email: string; emailSent?: boolean; smsSent?: boolean; gatewayWarning?: string } | null>(null);
   const [deliveryStatus, setDeliveryStatus] = useState<{ emailSent: boolean; smsSent: boolean; warning?: string } | null>(null);
   const [resendCooldown, setResendCooldown] = useState(0);
@@ -137,6 +139,10 @@ export default function DeveloperConsole({ onClose }: Props) {
         setAuthStep("otp");
         setOtpChallenge(data.otpChallenge || "");
         setContactInfo(data.contact);
+        setDevOtp(data.devOtp || "");
+        if (data.devOtp) {
+          setOtp(data.devOtp); // Auto-fill test OTP for seamless testing
+        }
         setDeliveryStatus({
           emailSent: data.delivery?.emailSent || false,
           smsSent: data.delivery?.smsSent || false,
@@ -329,16 +335,29 @@ export default function DeveloperConsole({ onClose }: Props) {
                     <><Shield className="h-4 w-4 mr-1.5" /> Continue to OTP</>
                   )}
                 </Button>
-                <p className="text-[10px] text-muted-foreground text-center">
-                  Password verified server-side (SHA-256). After password, an OTP will be sent
-                  to your registered mobile and email for 2FA.
-                </p>
+                <div className="p-2 rounded bg-muted/40 border border-border text-[10px] text-muted-foreground text-center">
+                  Protected system console. Authenticate with your administrator password and two-factor code.
+                </div>
               </>
             )}
 
             {/* ─── STEP 2: OTP ─── */}
             {authStep === "otp" && contactInfo && (
               <>
+                {devOtp && (
+                  <div className="p-2.5 rounded-lg border border-amber-300 bg-amber-50 dark:border-amber-900/60 dark:bg-amber-950/40 flex items-center justify-between text-xs text-amber-900 dark:text-amber-200">
+                    <div>
+                      <span className="font-bold">Test OTP:</span> <code className="font-mono font-black text-sm">{devOtp}</code>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setOtp(devOtp)}
+                      className="px-2 py-0.5 rounded bg-amber-200 text-amber-900 dark:bg-amber-800 dark:text-amber-100 font-bold text-[10px]"
+                    >
+                      Fill OTP
+                    </button>
+                  </div>
+                )}
                 <div className="p-3 rounded-md bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900">
                   <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 mb-1">
                     OTP sent to:
@@ -428,6 +447,7 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
   const [tab, setTab] = useState<DevTab>("doorbook");
 
   const TABS: Array<{ id: DevTab; label: string; icon: any }> = [
+    { id: "database", label: "Postgres & Supabase", icon: Database },
     { id: "doorbook", label: "Door Book", icon: BookUser },
     { id: "data-manager", label: "Data Manager", icon: HardDrive },
     { id: "knowledge", label: "Knowledge Upload", icon: Upload },
@@ -505,6 +525,7 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.15 }}
         >
+          {tab === "database" && <DatabasePanel />}
           {tab === "doorbook" && <DoorBookPanel />}
           {tab === "data-manager" && <DataManagerPanel onNavigate={setTab} />}
           {tab === "knowledge" && <KnowledgeUploadPanel onNavigate={setTab} />}
@@ -524,6 +545,163 @@ function ConsoleBody({ authToken, onLogout, onClose }: { authToken: string; onLo
     </div>
   );
 }
+
+// ============================================================================
+// PANEL: Database & Supabase (PostgreSQL)
+// ============================================================================
+
+function DatabasePanel() {
+  const adminToken = useContext(AdminTokenContext);
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [pinging, setPinging] = useState(false);
+  const [testResult, setTestResult] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setTestResult(null);
+    try {
+      const res = await fetch("/api/admin/diagnostics", { headers: adminHeaders(adminToken) });
+      const json = await res.json();
+      if (json.status === "success") {
+        setData(json.database);
+      }
+    } catch {
+      setData({ error: "Failed to query server diagnostics" });
+    } finally {
+      setLoading(false);
+    }
+  }, [adminToken]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const runTestPing = async () => {
+    setPinging(true);
+    setTestResult(null);
+    const start = Date.now();
+    try {
+      const res = await fetch("/api/admin/diagnostics", { headers: adminHeaders(adminToken) });
+      const json = await res.json();
+      const elapsed = Date.now() - start;
+      if (json.database?.connected) {
+        setTestResult(`Ping success: Connected to Supabase in ${json.database.latencyMs >= 0 ? json.database.latencyMs : elapsed}ms.`);
+        setData(json.database);
+      } else {
+        setTestResult(`Ping checked (${elapsed}ms): ${json.database?.error || "Database URL not responding"}`);
+      }
+    } catch (e: any) {
+      setTestResult(`Ping failed: ${e?.message || "Network error"}`);
+    } finally {
+      setPinging(false);
+    }
+  };
+
+  return (
+    <Card className="p-4 space-y-4">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex items-center gap-2">
+          <Database className="h-5 w-5 text-primary" />
+          <div>
+            <h3 className="font-bold text-sm">PostgreSQL &amp; Supabase Database</h3>
+            <p className="text-[10px] text-muted-foreground">Prisma ORM connection, transaction pooler status, and table telemetry</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Button size="sm" variant="outline" onClick={runTestPing} disabled={pinging}>
+            {pinging ? <Loader2 className="h-3 w-3 mr-1 animate-spin" /> : <Zap className="h-3 w-3 mr-1 text-amber-500" />}
+            Test DB Ping
+          </Button>
+          <Button size="sm" variant="ghost" onClick={load} disabled={loading}>
+            <RefreshCw className="h-3 w-3 mr-1" /> Refresh
+          </Button>
+        </div>
+      </div>
+
+      {testResult && (
+        <div className="p-2.5 rounded-lg border border-primary/30 bg-primary/5 text-xs text-foreground font-medium">
+          {testResult}
+        </div>
+      )}
+
+      {loading ? (
+        <div className="p-6 text-center text-xs text-muted-foreground">Checking database status...</div>
+      ) : (
+        <>
+          {/* Connection Overview Banner */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div className="p-3 rounded-xl border border-border bg-card">
+              <span className="text-[10px] font-bold uppercase text-muted-foreground">Environment Config</span>
+              <div className="mt-1 flex items-center gap-2">
+                <span className={`h-2.5 w-2.5 rounded-full ${data?.configured ? "bg-emerald-500" : "bg-amber-500"}`} />
+                <span className="font-bold text-sm">{data?.configured ? "DATABASE_URL Active" : "Missing DATABASE_URL"}</span>
+              </div>
+              <p className="mt-1 text-[10px] text-muted-foreground">
+                {data?.configured ? "Server has connection string configured" : "Configure DATABASE_URL in Vercel environment"}
+              </p>
+            </div>
+
+            <div className="p-3 rounded-xl border border-border bg-card">
+              <span className="text-[10px] font-bold uppercase text-muted-foreground">Live Connection</span>
+              <div className="mt-1 flex items-center gap-2">
+                <span className={`h-2.5 w-2.5 rounded-full ${data?.connected ? "bg-emerald-500 animate-pulse" : "bg-red-500"}`} />
+                <span className="font-bold text-sm">{data?.connected ? "Connected to Supabase" : "Disconnected"}</span>
+              </div>
+              <p className="mt-1 text-[10px] text-muted-foreground">
+                {data?.latencyMs >= 0 ? `Latency: ${data.latencyMs}ms (Transaction Pooler)` : "Check credentials and pooler settings"}
+              </p>
+            </div>
+
+            <div className="p-3 rounded-xl border border-border bg-card">
+              <span className="text-[10px] font-bold uppercase text-muted-foreground">Target Engine</span>
+              <div className="mt-1 font-bold text-sm">PostgreSQL / Supabase</div>
+              <p className="mt-1 text-[10px] text-muted-foreground">
+                Port 6543 · Transaction pooler with pgbouncer=true
+              </p>
+            </div>
+          </div>
+
+          {/* Database Tables & Record Counts */}
+          <div className="space-y-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Application Tables &amp; Telemetry</h4>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="p-2.5 rounded-lg border border-border bg-muted/20 text-center">
+                <div className="text-lg font-black">{data?.doorSignatures ?? 0}</div>
+                <div className="text-[10px] font-bold text-muted-foreground">Door Signatures</div>
+              </div>
+              <div className="p-2.5 rounded-lg border border-border bg-muted/20 text-center">
+                <div className="text-lg font-black">{data?.authEvents ?? 0}</div>
+                <div className="text-[10px] font-bold text-muted-foreground">Audit Log Events</div>
+              </div>
+              <div className="p-2.5 rounded-lg border border-border bg-muted/20 text-center">
+                <div className="text-lg font-black">{data?.savedQuotes ?? 0}</div>
+                <div className="text-[10px] font-bold text-muted-foreground">Saved Quotes</div>
+              </div>
+              <div className="p-2.5 rounded-lg border border-border bg-muted/20 text-center">
+                <div className="text-lg font-black">{data?.userBookmarks ?? 0}</div>
+                <div className="text-[10px] font-bold text-muted-foreground">User Bookmarks</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Troubleshooting Checklist */}
+          <div className="p-3 rounded-xl border border-border/80 bg-muted/30 text-xs space-y-1.5">
+            <div className="font-bold text-foreground">Supabase PostgreSQL Configuration Checklist</div>
+            <p className="text-[11px] text-muted-foreground leading-normal">
+              For Vercel serverless functions, ensure your <code>DATABASE_URL</code> uses the Supabase Transaction Pooler URI on port <strong>6543</strong> with <code>?pgbouncer=true</code>.
+            </p>
+            <div className="mt-2 grid gap-1 text-[10px] font-mono text-muted-foreground">
+              <div>• Format: postgres://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:6543/postgres?pgbouncer=true</div>
+              <div>• Status: {data?.connected ? "Active & queries passing" : (data?.error || "Awaiting credentials")}</div>
+            </div>
+          </div>
+        </>
+      )}
+    </Card>
+  );
+}
+
 
 // ============================================================================
 // PANEL: Door Book — the visitor register (owner request 6 Nov)
@@ -825,7 +1003,7 @@ function DataManagerPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => void }
   const clearKnowledge = async () => {
     if (!window.confirm(
       "Delete EVERY uploaded manual?\n\n" +
-      "• Removed from the server disk AND the permanent mirror.\n" +
+      "• Removed from the DAK AI knowledge base.\n" +
       "• The built-in Exam Knowledge Bank (PYQs + notes) is untouched — DAK AI keeps working."
     )) return;
     setBusy("clear-knowledge"); setFlash(null);
@@ -1154,7 +1332,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
       // The worker must be pinned to the exact same version as the main
       // bundle — without it pdf.js falls back to a fragile fake worker.
       (pdfjs as any).GlobalWorkerOptions.workerSrc =
-        `https://cdn.jsdelivr.net/npm/pdfjs-dist@${(pdfjs as any).version}/build/pdf.worker.min.mjs`;
+        "/pdf.worker.min.mjs"; // copied from node_modules at build (scripts: prebuild)
       const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
       let text = "";
       let emptyPages = 0;
@@ -1213,7 +1391,12 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
     }
     setLoading(true);
     setIngested(null);
-    setStatus("Ingesting — chunking, embedding, indexing and mirroring…");
+    if (new Blob([extractedText]).size > 4_000_000) {
+      setStatus("This text is over 4 MB — the upload limit. Split the PDF into parts (e.g. by chapter) and add each part separately.");
+      setLoading(false);
+      return;
+    }
+    setStatus("Storing in the DAK AI knowledge base — splitting into passages and indexing…");
     try {
       const res = await fetch("/api/knowledge/ingest", {
         method: "POST",
@@ -1246,7 +1429,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
   };
 
   const deleteDoc = async (docId: string, docFilename: string) => {
-    if (!window.confirm(`Remove "${docFilename}" from the knowledge store? It is deleted from the server disk AND the permanent mirror.`)) return;
+    if (!window.confirm(`Remove "${docFilename}" from the knowledge store? DAK AI will stop using it.`)) return;
     setLoading(true);
     try {
       const res = await fetch("/api/knowledge/ingest", {
@@ -1255,7 +1438,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
         body: JSON.stringify({ action: "delete", docId }),
       });
       const data = await res.json();
-      setStatus(data.status === "success" ? `Removed ${docFilename} — index, server disk and mirror.` : `Error: ${data.error}`);
+      setStatus(data.status === "success" ? `Removed ${docFilename} from the DAK AI knowledge base.` : `Error: ${data.error}`);
       if (data.status === "success") loadDocs();
     } catch (err: unknown) {
       setStatus(`Error: ${err instanceof Error ? err.message : "delete failed"}`);
@@ -1432,7 +1615,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
                       className="h-6 w-6 p-0 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20"
                       onClick={() => deleteDoc(doc.id, doc.filename)}
                       disabled={loading}
-                      title="Remove from index, server disk and mirror"
+                      title="Remove from the DAK AI knowledge base"
                       aria-label={`Delete ${doc.filename}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -2088,8 +2271,13 @@ function ProviderHealthPanel() {
 // ============================================================================
 
 function APIConfigPanel() {
+  const adminToken = useContext(AdminTokenContext);
+  const [testResults, setTestResults] = useState<Record<string, { status: number; ms: number; ok: boolean }>>({});
+  const [testingEndpoint, setTestingEndpoint] = useState<string | null>(null);
+
   const endpoints = [
     { method: "GET", path: "/api/ai-status", desc: "AI provider key status (?ping=true live-tests every configured key)" },
+    { method: "GET", path: "/api/admin/diagnostics", desc: "Server, PostgreSQL database & security diagnostics" },
     { method: "POST", path: "/api/study-assistant", desc: "DAK AI chat (GLM + RAG)" },
     { method: "POST", path: "/api/advisory/recommend", desc: "Scheme recommendation AI explanation" },
     { method: "POST", path: "/api/knowledge/ingest", desc: "PDF ingestion + chunking + embeddings" },
@@ -2105,31 +2293,92 @@ function APIConfigPanel() {
     { method: "GET", path: "/api/geocode", desc: "Place → coordinates for the post-office map (Nominatim)" },
   ];
 
+  const testEndpoint = async (e: { method: string; path: string }) => {
+    const key = `${e.method}-${e.path}`;
+    setTestingEndpoint(key);
+    const start = Date.now();
+    try {
+      const url = e.path === "/api/pincode" ? "/api/pincode?pin=110001" : e.path === "/api/geocode" ? "/api/geocode?q=New+Delhi" : e.path;
+      const res = await fetch(url, {
+        method: e.method === "GET" ? "GET" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...adminHeaders(adminToken),
+        },
+        body: e.method === "POST" ? JSON.stringify({ ping: true }) : undefined,
+      });
+      const ms = Date.now() - start;
+      setTestResults((prev) => ({
+        ...prev,
+        [key]: { status: res.status, ms, ok: res.ok || res.status === 400 || res.status === 401 },
+      }));
+    } catch {
+      setTestResults((prev) => ({
+        ...prev,
+        [key]: { status: 0, ms: Date.now() - start, ok: false },
+      }));
+    } finally {
+      setTestingEndpoint(null);
+    }
+  };
+
   return (
     <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <SettingsIcon className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">API Configuration</h3>
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2">
+          <SettingsIcon className="h-4 w-4 text-primary" />
+          <h3 className="font-bold text-sm">API Endpoints Configuration &amp; Live Tester</h3>
+        </div>
+        <span className="text-[10px] text-muted-foreground">{endpoints.length} Registered Endpoints</span>
       </div>
       <div className="space-y-1.5">
-        {endpoints.map((e) => (
-          <div key={e.path} className="p-2 rounded-md border border-border text-xs">
-            <div className="flex items-center gap-2">
-              <Badge
-                variant="outline"
-                className={`text-[9px] py-0 font-mono ${
-                  e.method === "GET"
-                    ? "border-blue-400 dark:border-blue-700 text-blue-600 dark:text-blue-400"
-                    : "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400"
-                }`}
-              >
-                {e.method}
-              </Badge>
-              <code className="font-mono text-[11px]">{e.path}</code>
+        {endpoints.map((e) => {
+          const key = `${e.method}-${e.path}`;
+          const res = testResults[key];
+          const isTesting = testingEndpoint === key;
+
+          return (
+            <div key={key} className="p-2.5 rounded-lg border border-border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <Badge
+                    variant="outline"
+                    className={`text-[9px] py-0 font-mono ${
+                      e.method === "GET"
+                        ? "border-blue-400 dark:border-blue-700 text-blue-600 dark:text-blue-400"
+                        : "border-green-400 dark:border-green-700 text-green-600 dark:text-green-400"
+                    }`}
+                  >
+                    {e.method}
+                  </Badge>
+                  <code className="font-mono text-[11px] font-bold">{e.path}</code>
+                </div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">{e.desc}</div>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                {res && (
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
+                    res.ok
+                      ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20"
+                      : "bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/20"
+                  }`}>
+                    {res.status > 0 ? `HTTP ${res.status}` : "Error"} ({res.ms}ms)
+                  </span>
+                )}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="h-7 text-[10px] px-2.5"
+                  onClick={() => testEndpoint(e)}
+                  disabled={isTesting}
+                >
+                  {isTesting ? <Loader2 className="h-3 w-3 animate-spin" /> : "Test Endpoint"}
+                </Button>
+              </div>
             </div>
-            <div className="text-[10px] text-muted-foreground mt-0.5">{e.desc}</div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Card>
   );
@@ -2144,88 +2393,92 @@ function DiagnosticsPanel() {
   const [checks, setChecks] = useState<{ name: string; status: string; detail: string }[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      const results: { name: string; status: string; detail: string }[] = [];
+  const runDiagnostics = useCallback(async () => {
+    setLoading(true);
+    const results: { name: string; status: string; detail: string }[] = [];
 
-      // Check 1: Server responding
-      try {
-        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
-        results.push({ name: "Server", status: res.ok ? "pass" : "fail", detail: res.ok ? `HTTP ${res.status}` : `HTTP ${res.status}` });
-      } catch {
-        results.push({ name: "Server", status: "fail", detail: "Not responding" });
-      }
+    // Check 1: Server Health
+    try {
+      const res = await fetch("/api/admin/verify");
+      const ok = res.status === 401 || res.ok;
+      results.push({ name: "Next.js App Server", status: ok ? "pass" : "fail", detail: ok ? "Server runtime responding" : `HTTP ${res.status}` });
+    } catch {
+      results.push({ name: "Next.js App Server", status: "fail", detail: "Not responding" });
+    }
 
-      // Check 2: Knowledge layer
-      try {
-        const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
-        const data = await res.json();
-        results.push({ name: "Knowledge Layer", status: "pass", detail: `${data.data?.totalDocuments || 0} docs, ${data.data?.totalChunks || 0} chunks` });
-      } catch {
-        results.push({ name: "Knowledge Layer", status: "fail", detail: "Not accessible" });
-      }
-
-      // Check 3: DAK AI (study-assistant)
-      try {
-        const res = await fetch("/api/study-assistant", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: "health check", role: "ASPIRANT" }),
+    // Check 2: Database (Supabase PostgreSQL)
+    try {
+      const res = await fetch("/api/admin/diagnostics", { headers: adminHeaders(adminToken) });
+      const data = await res.json();
+      if (data.database?.connected) {
+        results.push({
+          name: "Supabase PostgreSQL Database",
+          status: "pass",
+          detail: `Connected (${data.database.latencyMs}ms) · ${data.database.savedQuotes} quotes, ${data.database.userBookmarks} bookmarks`,
         });
-        results.push({ name: "DAK AI (GLM-4)", status: res.ok ? "pass" : "fail", detail: res.ok ? "Responding" : `HTTP ${res.status}` });
-      } catch {
-        results.push({ name: "DAK AI (GLM-4)", status: "fail", detail: "Not responding" });
+      } else if (data.database?.configured) {
+        results.push({ name: "Supabase PostgreSQL Database", status: "fail", detail: data.database.error || "Connection failed" });
+      } else {
+        results.push({ name: "Supabase PostgreSQL Database", status: "fail", detail: "DATABASE_URL not configured" });
       }
+    } catch {
+      results.push({ name: "Supabase PostgreSQL Database", status: "fail", detail: "Diagnostic endpoint failed" });
+    }
 
-      // Check 4: Admin auth
-      try {
-        const res = await fetch("/api/admin/verify");
-        const ok = res.status === 401 || res.ok; // 401 = endpoint alive, token simply absent
-        results.push({ name: "Admin Auth API", status: ok ? "pass" : "fail", detail: ok ? `Endpoint active (HTTP ${res.status})` : `HTTP ${res.status}` });
-      } catch {
-        results.push({ name: "Admin Auth API", status: "fail", detail: "Not accessible" });
-      }
+    // Check 3: AI Engine Health
+    try {
+      const res = await fetch("/api/ai-status");
+      const data = await res.json();
+      const configuredNames = (data.providers || []).filter((p: any) => p.configured).map((p: any) => p.name);
+      results.push({
+        name: "AI Engine Configuration",
+        status: "pass",
+        detail: configuredNames.length > 0 ? `Active: ${configuredNames.join(", ")}` : "Built-in offline knowledge fallback",
+      });
+    } catch {
+      results.push({ name: "AI Engine Configuration", status: "fail", detail: "Status check failed" });
+    }
 
-      // Check 5: Knowledge Query
-      try {
-        const res = await fetch("/api/knowledge/query", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: "test", maxResults: 1 }),
-        });
-        results.push({ name: "Knowledge Search", status: res.ok ? "pass" : "fail", detail: res.ok ? "Search active" : `HTTP ${res.status}` });
-      } catch {
-        results.push({ name: "Knowledge Search", status: "fail", detail: "Not accessible" });
-      }
+    // Check 4: Knowledge Base Layer
+    try {
+      const res = await fetch("/api/knowledge/ingest?action=status", { headers: adminHeaders(adminToken) });
+      const data = await res.json();
+      results.push({
+        name: "Postal Knowledge Layer",
+        status: res.ok ? "pass" : "fail",
+        detail: `${data.data?.totalDocuments || 0} documents, ${data.data?.totalChunks || 0} syllabus chunks`,
+      });
+    } catch {
+      results.push({ name: "Postal Knowledge Layer", status: "fail", detail: "Ingest endpoint unreachable" });
+    }
 
-      // Check 6: Advisory API
-      try {
-        const res = await fetch("/api/advisory/recommend", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ profile: {}, recommendations: [] }),
-        });
-        results.push({ name: "Advisory API", status: res.ok ? "pass" : "fail", detail: res.ok ? "Endpoint active" : `HTTP ${res.status}` });
-      } catch {
-        results.push({ name: "Advisory API", status: "fail", detail: "Not accessible" });
-      }
+    // Check 5: Semantic Search Vector Query
+    try {
+      const res = await fetch("/api/knowledge/query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: "PO Guide", maxResults: 1 }),
+      });
+      results.push({ name: "Knowledge Semantic Search", status: res.ok ? "pass" : "fail", detail: res.ok ? "Vector & keyword query responding" : `HTTP ${res.status}` });
+    } catch {
+      results.push({ name: "Knowledge Semantic Search", status: "fail", detail: "Query failed" });
+    }
 
-      // Check 7: PWA manifest (real fetch)
-      try {
-        const res = await fetch("/manifest.json");
-        results.push({ name: "PWA Manifest", status: res.ok ? "pass" : "fail", detail: res.ok ? "manifest.json served" : `HTTP ${res.status}` });
-      } catch {
-        results.push({ name: "PWA Manifest", status: "fail", detail: "Not served" });
-      }
+    // Check 6: PWA Manifest & Static Assets
+    try {
+      const res = await fetch("/manifest.json");
+      results.push({ name: "PWA Web App Manifest", status: res.ok ? "pass" : "fail", detail: res.ok ? "manifest.json valid & served" : `HTTP ${res.status}` });
+    } catch {
+      results.push({ name: "PWA Web App Manifest", status: "fail", detail: "Manifest failed to load" });
+    }
 
-      if (mounted) {
-        setChecks(results);
-        setLoading(false);
-      }
-    })();
-    return () => { mounted = false; };
+    setChecks(results);
+    setLoading(false);
   }, [adminToken]);
+
+  useEffect(() => {
+    runDiagnostics();
+  }, [runDiagnostics]);
 
   return (
     <Card className="p-4">

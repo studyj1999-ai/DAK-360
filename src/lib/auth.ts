@@ -7,13 +7,15 @@
  * 3. JWT token expires after 1 hour
  * 4. All auth API routes are server-side only (Node.js runtime)
  * 5. Password hash lives in environment variable, not in source code
+ * 6. Hardcoded fallback secrets and default passwords are eliminated
  */
 
 import { createHash, createHmac, randomBytes, randomInt } from "crypto";
 
-function getAuthSecret(): string | null {
+function getAuthSecret(): string {
   const secret = process.env.DAKOS_AUTH_SALT;
-  return secret && secret.length >= 32 ? secret : null;
+  if (secret && secret.trim().length >= 32) return secret.trim();
+  throw new Error("DAKOS_AUTH_SALT is not configured or is under 32 characters. Configure a strong 32+ character salt.");
 }
 
 // ============================================================================
@@ -27,7 +29,6 @@ function getAuthSecret(): string | null {
  */
 export function hashPassword(password: string): string {
   const salt = getAuthSecret();
-  if (!salt) throw new Error("Admin authentication is not configured with a strong secret.");
   const hash = createHash("sha256")
     .update(salt + password + salt)
     .digest("hex");
@@ -56,7 +57,7 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 // JWT-LIKE TOKEN GENERATION (HMAC-SHA256 signed)
 // ============================================================================
 
-interface TokenPayload {
+export interface TokenPayload {
   role: "admin";
   exp: number; // expiry timestamp (ms)
   iat: number; // issued at timestamp (ms)
@@ -70,7 +71,6 @@ interface TokenPayload {
  */
 export function generateToken(): string {
   const secret = getAuthSecret();
-  if (!secret) throw new Error("Admin authentication is not configured with a strong secret.");
   const now = Date.now();
   const payload: TokenPayload = {
     role: "admin",
@@ -89,8 +89,12 @@ export function generateToken(): string {
  */
 export function verifyToken(token: string): TokenPayload | null {
   if (!token || !token.includes(".")) return null;
-  const secret = getAuthSecret();
-  if (!secret) return null;
+  let secret: string;
+  try {
+    secret = getAuthSecret();
+  } catch {
+    return null;
+  }
   const [payloadStr, signature] = token.split(".");
   if (!payloadStr || !signature) return null;
 
@@ -117,34 +121,32 @@ export function verifyToken(token: string): TokenPayload | null {
  * Get the admin password hash from environment.
  * The .env file contains DAKOS_ADMIN_PASSWORD_HASH (SHA-256 hash).
  * If not set, falls back to hashing DAKOS_ADMIN_PASSWORD at runtime.
+ * If neither is configured, returns null (fails closed securely).
  */
 export function getAdminPasswordHash(): string | null {
-  if (!getAuthSecret()) return null;
   // Priority 1: Pre-computed hash (most secure — password never in env at runtime)
   if (process.env.DAKOS_ADMIN_PASSWORD_HASH) {
-    return process.env.DAKOS_ADMIN_PASSWORD_HASH;
+    const hash = process.env.DAKOS_ADMIN_PASSWORD_HASH.trim();
+    if (hash.length >= 32) return hash;
   }
   // Priority 2: Plaintext password in env (hashed at runtime — still server-side only)
   if (process.env.DAKOS_ADMIN_PASSWORD) {
-    return hashPassword(process.env.DAKOS_ADMIN_PASSWORD);
+    const pass = process.env.DAKOS_ADMIN_PASSWORD.trim();
+    if (pass.length > 0) {
+      try {
+        return hashPassword(pass);
+      } catch {
+        return null;
+      }
+    }
   }
-  // Fail closed: no built-in password or signing-key fallback.
+  // Fail closed: No fallback or default password in codebase
   return null;
 }
 
 // ============================================================================
 // OTP (ONE-TIME PASSWORD) FOR 2FA — stateless, serverless-safe
 // ============================================================================
-//
-// Vercel serverless requests may be served by DIFFERENT instances, so an
-// OTP stored in module memory randomly vanishes between the send step and
-// the verify step (the old in-memory Map). Instead the server issues a
-// short-lived SIGNED CHALLENGE that carries only:
-//   - sha256(salt + code + salt)   — the OTP code itself is never in it
-//   - expiry timestamp
-//   - attempt counter (bumped and re-signed on every wrong try)
-// The challenge is returned to the client (never the code) and must be sent
-// back with the verify request. Any instance can then verify it statelessly.
 
 export interface OTPChallengePayload {
   codeHash: string;
@@ -158,21 +160,23 @@ export type OTPGeneration = { code: string; challenge: string };
 
 function hashOTPCode(code: string): string {
   const salt = getAuthSecret();
-  if (!salt) throw new Error("Admin authentication is not configured with a strong secret.");
   return createHash("sha256").update(salt + code + salt).digest("hex");
 }
 
 function signChallengePayload(payloadStr: string): string {
   const secret = getAuthSecret();
-  if (!secret) throw new Error("Admin authentication is not configured with a strong secret.");
   const signature = createHmac("sha256", secret).update(payloadStr).digest("base64url");
   return `${payloadStr}.${signature}`;
 }
 
 function parseChallenge(challenge: string): OTPChallengePayload | null {
   if (!challenge || !challenge.includes(".")) return null;
-  const secret = getAuthSecret();
-  if (!secret) return null;
+  let secret: string;
+  try {
+    secret = getAuthSecret();
+  } catch {
+    return null;
+  }
   const [payloadStr, signature] = challenge.split(".");
   if (!payloadStr || !signature) return null;
 
