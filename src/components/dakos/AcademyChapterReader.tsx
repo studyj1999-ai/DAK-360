@@ -28,11 +28,13 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BarChart3,
   BookMarked,
   BookOpen,
+  Building2,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -40,18 +42,30 @@ import {
   Clock3,
   Compass,
   GraduationCap,
+  Globe,
+  Landmark,
   Lightbulb,
   ListChecks,
   ListOrdered,
+  Mail,
+  MapPin,
+  Network,
   NotebookPen,
+  Package,
+  Quote as QuoteIcon,
   Scale,
+  ShieldCheck,
   Sparkles,
+  Target,
   Timer,
+  Users,
+  Zap,
 } from "lucide-react";
 import type {
   AcademyChapter,
   ChapterSectionBlock,
   ChapterSection,
+  ConceptOrigin,
   ImportantRule,
 } from "@/data/academyChapters";
 import { VOL5_SOURCE, type Vol5Definition } from "@/data/academyVol5Definitions";
@@ -109,6 +123,31 @@ const DEF_TINTS = [
   { chip: "bg-teal-600 dark:bg-teal-700", card: "bg-teal-50/60 dark:bg-teal-950/25", edge: "border-teal-200/90 dark:border-teal-900/50", term: "text-teal-900 dark:text-teal-100", label: "text-teal-700 dark:text-teal-300", line: "border-l-teal-400 dark:border-l-teal-700", sub: "bg-teal-100/50 dark:bg-teal-950/40" },
   { chip: "bg-rose-500 dark:bg-rose-600", card: "bg-rose-50/60 dark:bg-rose-950/25", edge: "border-rose-200/90 dark:border-rose-900/50", term: "text-rose-900 dark:text-rose-100", label: "text-rose-700 dark:text-rose-300", line: "border-l-rose-400 dark:border-l-rose-700", sub: "bg-rose-100/50 dark:bg-rose-950/40" },
 ] as const;
+
+/* ── v2 premium blocks — concept card tones, icons and origin chips ────
+   Concept cards rotate through six muted tones and eight semantic icons;
+   the origin chip tells the reader where each card's knowledge comes
+   from — the book, the official website, an official volume, current
+   data, or the examiner's lens. */
+
+const CONCEPT_TONES = [
+  { bar: "bg-rose-500/85", iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400" },
+  { bar: "bg-amber-500/85", iconBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
+  { bar: "bg-emerald-500/85", iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
+  { bar: "bg-violet-500/85", iconBg: "bg-violet-500/10 text-violet-600 dark:text-violet-400" },
+  { bar: "bg-teal-500/85", iconBg: "bg-teal-500/10 text-teal-600 dark:text-teal-400" },
+  { bar: "bg-orange-500/85", iconBg: "bg-orange-500/10 text-orange-600 dark:text-orange-400" },
+] as const;
+
+const CONCEPT_ICONS = [Landmark, Network, Users, Building2, MapPin, Package, Clock3, ShieldCheck] as const;
+
+const ORIGIN_CHIPS: Record<ConceptOrigin, { label: string; className: string }> = {
+  book: { label: "The book", className: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300" },
+  website: { label: "Official website", className: "border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300" },
+  manual: { label: "Official volume", className: "border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300" },
+  current: { label: "Current data", className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" },
+  exam: { label: "Exam lens", className: "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300" },
+};
 
 /* ── The page model ────────────────────────────────────────────────────
    The chapter is laid out as an ordered list of sections. Long lists
@@ -340,9 +379,220 @@ function SectionBlockView({
     return <SingleChapterDiagram diagram={diagram} />;
   }
 
-  // block.kind === "stats"
-  if (!pack || pack.officialData.length === 0) return null;
-  return <ChapterOfficialDataStrip stats={pack.officialData} />;
+  if (block.kind === "stats") {
+    if (!pack || pack.officialData.length === 0) return null;
+    return <ChapterOfficialDataStrip stats={pack.officialData} />;
+  }
+
+  /* ── v2 premium blocks ─────────────────────────────────────────── */
+
+  if (block.kind === "concept") {
+    const tone = CONCEPT_TONES[toneIndex % CONCEPT_TONES.length];
+    const Icon = CONCEPT_ICONS[toneIndex % CONCEPT_ICONS.length];
+    const chip = block.origin ? ORIGIN_CHIPS[block.origin] : null;
+    return (
+      <article className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-md">
+        <span className={`block h-1 w-full ${tone.bar}`} aria-hidden />
+        <div className="p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 items-start gap-3.5">
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tone.iconBg}`}>
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-[15px] font-black leading-snug tracking-tight sm:text-base">{block.title}</h3>
+                {block.lead && (
+                  <p className="mt-0.5 text-[13px] font-semibold leading-5 text-muted-foreground">{block.lead}</p>
+                )}
+              </div>
+            </div>
+            {chip && (
+              <span
+                className={`hidden shrink-0 rounded-full border px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.12em] sm:inline-block ${chip.className}`}
+              >
+                {chip.label}
+              </span>
+            )}
+          </div>
+          <div className="mt-4 space-y-3.5 border-t border-border/60 pt-4">
+            {block.body.map((para, pi) => (
+              <p key={pi} className="text-[15px] leading-8 text-foreground/90">
+                {para}
+              </p>
+            ))}
+            {block.points && block.points.length > 0 && (
+              <ul className="space-y-2 rounded-xl bg-muted/40 p-3.5 sm:p-4">
+                {block.points.map((point, pt) => (
+                  <li key={pt} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" aria-hidden />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {block.source && <p className="mt-3.5 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+        </div>
+      </article>
+    );
+  }
+
+  if (block.kind === "steps") {
+    return (
+      <div>
+        {block.title && (
+          <p className="mb-2.5 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{block.title}</p>
+        )}
+        <ol className="relative space-y-3">
+          <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
+          {block.items.map((step, si) => (
+            <li key={si} className="relative flex items-start gap-4">
+              <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-black text-background shadow-sm">
+                {si + 1}
+              </span>
+              <div className="min-w-0 flex-1 rounded-xl border border-border bg-card p-3.5 shadow-sm">
+                <p className="text-sm font-black leading-6">{step.title}</p>
+                <p className="mt-1 text-sm leading-6 text-foreground/80">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {block.source && <p className="mt-2 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+      </div>
+    );
+  }
+
+  if (block.kind === "definition") {
+    return (
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm sm:flex-row sm:items-start sm:gap-5">
+        <span className="shrink-0 self-start rounded-lg bg-foreground px-3 py-1.5 text-center text-[11px] font-black uppercase tracking-[0.1em] text-background sm:min-w-[28%]">
+          {block.term}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] leading-8 text-foreground/90">{block.text}</p>
+          {block.source && <p className="mt-2.5 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+        </div>
+      </div>
+    );
+  }
+
+  if (block.kind === "compare") {
+    return (
+      <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="flex items-center gap-3 border-b border-border bg-muted/40 px-4 py-3 sm:px-5">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
+            <Scale className="h-4 w-4" aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[13px] font-black uppercase tracking-[0.08em]">{block.title}</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-muted-foreground">The book vs today — replaced, not repeated</p>
+          </div>
+        </div>
+        <div className="grid divide-y divide-border md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="bg-amber-50/50 p-4 dark:bg-amber-950/15 sm:p-5">
+            <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">
+              <BookOpen className="h-3.5 w-3.5" aria-hidden /> The book — the exam&apos;s source
+            </p>
+            <p className="mt-2 text-sm leading-7 text-foreground/90">{block.book}</p>
+          </div>
+          <div className="bg-teal-50/50 p-4 dark:bg-teal-950/15 sm:p-5">
+            <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">
+              <Globe className="h-3.5 w-3.5" aria-hidden /> Today — official position
+            </p>
+            <p className="mt-2 text-sm leading-7 text-foreground/90">{block.today}</p>
+          </div>
+        </div>
+        {block.examAnswer && (
+          <div className="border-t border-border bg-rose-50/60 px-4 py-3 dark:bg-rose-950/20 sm:px-5">
+            <p className="text-[13px] font-semibold leading-6 text-foreground/90">
+              <span className="mr-1.5 rounded-md bg-rose-500 px-1.5 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] text-white">
+                Write in the exam
+              </span>
+              {block.examAnswer}
+            </p>
+          </div>
+        )}
+        {block.source && <p className="border-t border-border/60 px-4 py-2 font-mono text-[10px] text-muted-foreground sm:px-5">{block.source}</p>}
+      </article>
+    );
+  }
+
+  if (block.kind === "callout") {
+    const CALLOUT_TONES = {
+      exam: {
+        icon: Target,
+        wrap: "border-rose-200/80 bg-rose-50/60 dark:border-rose-900/50 dark:bg-rose-950/25",
+        label: "text-rose-700 dark:text-rose-300",
+        chip: "bg-rose-500",
+        name: "Exam lens",
+      },
+      caution: {
+        icon: AlertTriangle,
+        wrap: "border-amber-200/80 bg-amber-50/60 dark:border-amber-900/50 dark:bg-amber-950/25",
+        label: "text-amber-700 dark:text-amber-300",
+        chip: "bg-amber-500",
+        name: "Handle with care",
+      },
+      insight: {
+        icon: Zap,
+        wrap: "border-violet-200/80 bg-violet-50/60 dark:border-violet-900/50 dark:bg-violet-950/25",
+        label: "text-violet-700 dark:text-violet-300",
+        chip: "bg-violet-500",
+        name: "Insight",
+      },
+    } as const;
+    const tone = CALLOUT_TONES[block.tone];
+    const Icon = tone.icon;
+    return (
+      <aside className={`rounded-2xl border p-5 shadow-sm ${tone.wrap}`}>
+        <p className="flex items-center gap-2">
+          <span className={`grid h-6 w-6 place-items-center rounded-full ${tone.chip} text-white shadow-sm`}>
+            <Icon className="h-3.5 w-3.5" aria-hidden />
+          </span>
+          <span className={`text-[10px] font-black uppercase tracking-[0.16em] ${tone.label}`}>{tone.name}</span>
+        </p>
+        <p className="mt-2.5 text-[15px] font-black leading-6">{block.title}</p>
+        <p className="mt-1.5 text-[15px] leading-8 text-foreground/90">{block.text}</p>
+      </aside>
+    );
+  }
+
+  if (block.kind === "factgrid") {
+    return (
+      <div>
+        {block.title && (
+          <p className="mb-2.5 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{block.title}</p>
+        )}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {block.facts.map((fact, fi) => (
+            <div key={fi} className="rounded-xl border border-border bg-card p-4 text-center shadow-sm">
+              <p className="text-lg font-black leading-tight sm:text-xl">{fact.value}</p>
+              <p className="mt-1 text-[10px] font-black uppercase tracking-[0.12em] text-muted-foreground">{fact.label}</p>
+            </div>
+          ))}
+        </div>
+        {block.source && <p className="mt-2 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+      </div>
+    );
+  }
+
+  // block.kind === "quote"
+  return (
+    <figure className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <QuoteIcon className="absolute -right-2 -top-2 h-20 w-20 text-muted-foreground/5" aria-hidden />
+      <div className="relative p-5 sm:p-6">
+        <figcaption className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-primary">{block.label}</figcaption>
+        <blockquote className="mt-3 border-l-[3px] border-primary/50 pl-4 text-[15px] font-medium italic leading-8 text-foreground/95">
+          {block.text}
+        </blockquote>
+        <div className="mt-4 rounded-xl bg-muted/45 p-4">
+          <p className="text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">In plain words</p>
+          <p className="mt-1 text-sm leading-7 text-foreground/90">{block.decode}</p>
+        </div>
+        <p className="mt-3 font-mono text-[10px] text-muted-foreground">{block.source}</p>
+      </div>
+    </figure>
+  );
 }
 
 export default function AcademyChapterReader({
@@ -394,7 +644,15 @@ export default function AcademyChapterReader({
     [chapter, studyPack]
   );
   const studyCards = useMemo(
-    () => sections.reduce((n, s) => n + s.blocks.filter((b) => b.kind === "card").length, 0),
+    () =>
+      sections.reduce(
+        (n, s) =>
+          n +
+          s.blocks.filter((b) =>
+            ["card", "concept", "quote", "definition", "compare", "steps"].includes(b.kind)
+          ).length,
+        0
+      ),
     [sections]
   );
 
@@ -403,6 +661,12 @@ export default function AcademyChapterReader({
     const list: ReaderPage[] = [{ kind: "opening", label: "Introduction" }];
     if (sectionsMode) {
       sections.forEach((section) => list.push({ kind: "section", label: section.heading, section }));
+      // Dictionary chapters (ch-34): the verbatim rule cards remain the
+      // chapter's heart — they follow the written sections as their own
+      // page instead of being replaced by them.
+      if (hasDictionary) {
+        list.push({ kind: "dictionary", label: `The dictionary (${dictionary.length})` });
+      }
     } else {
       if (hasDictionary) list.push({ kind: "bookmap", label: "How the book is organised" });
       if (!hasDictionary)
@@ -668,20 +932,53 @@ export default function AcademyChapterReader({
               aria-label={`${p.label} — page ${i + 1} of ${totalPages}`}
               className="scroll-mt-24 space-y-4"
             >
-              {/* ── PAGE: Introduction ─────────────────────────────────── */}
+              {/* ── PAGE: Introduction — the chapter brief ─────────────── */}
               {p.kind === "opening" && (
                 <>
                   <SectionHeading index={i + 1} label="Introduction" icon={Sparkles} tag={chapter.subject} />
+                  {/* The lead — what this chapter is, with a drop cap */}
                   <div className="rounded-2xl border border-border border-l-4 border-l-amber-400/90 bg-card p-5 shadow-sm dark:border-l-amber-600/80 sm:p-7">
-                    <p className="text-base leading-8 text-foreground/90 sm:text-lg sm:leading-9">{chapter.beginnerExplanation}</p>
-                    <div className="mt-4 border-t border-border/70 pt-4">
-                      <p className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">Why this topic exists</p>
-                      <p className="text-[15px] leading-8 text-foreground/85">{chapter.whyThisTopicExists}</p>
-                    </div>
+                    <p className="text-base leading-8 text-foreground/90 first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground sm:text-lg sm:leading-9">
+                      {chapter.brief?.lead ?? chapter.beginnerExplanation}
+                    </p>
                   </div>
-                  <div className="rounded-2xl border border-border border-l-4 border-l-rose-400/90 bg-card p-5 shadow-sm dark:border-l-rose-600/80 sm:p-6">
-                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">A real postal example</p>
-                    <p className="mt-2.5 text-[15px] leading-8 text-foreground/90">{chapter.realPostalExample}</p>
+                  {/* The path — this chapter's own sections, in order */}
+                  {sectionsMode && sections.length > 0 && (
+                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+                      <p className="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">The path through this chapter</p>
+                      <ol className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                        {sections.map((s, si) => (
+                          <li key={si} className="flex items-center gap-3 rounded-xl border border-border/70 bg-muted/30 px-3.5 py-2.5">
+                            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-foreground text-[11px] font-black text-background">
+                              {String(si + 1).padStart(2, "0")}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-bold">{s.heading}</span>
+                              {s.source && <span className="block truncate text-[10px] font-semibold text-muted-foreground">{s.source}</span>}
+                            </span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                  {/* Why it is examined + the counter scene — one woven pair */}
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="rounded-2xl border border-border border-l-4 border-l-emerald-400/90 bg-card p-5 shadow-sm dark:border-l-emerald-600/80">
+                      <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
+                        <Compass className="h-3.5 w-3.5" aria-hidden /> Why this topic is examined
+                      </p>
+                      <p className="mt-2.5 text-[15px] leading-8 text-foreground/85">
+                        {chapter.brief?.why ?? chapter.whyThisTopicExists}
+                      </p>
+                    </div>
+                    <div className="rounded-2xl border border-border border-l-4 border-l-rose-400/90 bg-card p-5 shadow-sm dark:border-l-rose-600/80">
+                      <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">
+                        <Mail className="h-3.5 w-3.5" aria-hidden /> Seen at the counter
+                      </p>
+                      <p className="mt-2.5 text-[15px] leading-8 text-foreground/85">
+                        {chapter.brief?.example ?? chapter.realPostalExample}
+                      </p>
+                    </div>
                   </div>
                 </>
               )}

@@ -25,6 +25,8 @@
  */
 
 import { vol5Definitions, type Vol5Definition } from "./academyVol5Definitions";
+// v2 premium chapters — the rewritten sections + briefs, attached below.
+import { attachAcademySections } from "./academySections";
 
 // ============================================================================
 // TYPES
@@ -54,10 +56,20 @@ export interface PreviousYearQuestion {
   explanation: string;
 }
 
+/** Provenance chip on a concept card — where the knowledge comes from.
+ *  Drives the corner chip + icon the reader prints on the card. */
+export type ConceptOrigin =
+  | "book" /** the referred guide/manual, as printed */
+  | "website" /** the official India Post website, today */
+  | "manual" /** an official volume quoted clause-by-clause */
+  | "current" /** current official data (rates, network figures) */
+  | "exam"; /** examiner's lens — how the topic is actually asked */
+
 /** One block of a structured chapter section. The kinds map 1:1 to the
  *  reader's block renderers: prose paragraphs, sub-heading cards,
  *  tables, lists, inline diagrams (by id, from the chapter's visual
- *  pack) and the official-data strip. */
+ *  pack) and the official-data strip — plus the v2 premium blocks
+ *  (concept, steps, definition, compare, callout, factgrid, quote). */
 export type ChapterSectionBlock =
   | { kind: "para"; text: string }
   | { kind: "card"; title: string; text: string; source?: string }
@@ -79,7 +91,77 @@ export type ChapterSectionBlock =
   /** A diagram from the chapter's visual pack, placed exactly here. */
   | { kind: "diagram"; diagramId: string }
   /** The visual pack's official-data strip (verified figures). */
-  | { kind: "stats" };
+  | { kind: "stats" }
+  /* ── v2 premium blocks ─────────────────────────────────────────── */
+  /** A proper sub-heading card: numbered, iconed, with its own explained
+   *  body — the primary building stone of a premium chapter. */
+  | {
+      kind: "concept";
+      title: string;
+      /** One-line subtitle under the title. */
+      lead?: string;
+      /** Body paragraphs, rendered in order. */
+      body: string[];
+      /** Compact key points inside the card. */
+      points?: string[];
+      source?: string;
+      origin?: ConceptOrigin;
+    }
+  /** A process the candidate must know in sequence. */
+  | {
+      kind: "steps";
+      title?: string;
+      /** Each step: a bold lead phrase plus its explanation. */
+      items: { title: string; text: string }[];
+      source?: string;
+    }
+  /** A term and its meaning, dictionary style. */
+  | {
+      kind: "definition";
+      term: string;
+      text: string;
+      source?: string;
+    }
+  /** The book's position vs today's official position — the honest way
+   *  to replace outdated textbook content without hiding the exam's
+   *  answer. */
+  | {
+      kind: "compare";
+      title: string;
+      /** The book's / old official position — often still the exam answer. */
+      book: string;
+      /** Today's official position, from the website or current data. */
+      today: string;
+      /** Which one to write in the exam, when it matters. */
+      examAnswer?: string;
+      source?: string;
+    }
+  /** An examiner's note — a trap, a caution or an insight, inline. */
+  | {
+      kind: "callout";
+      tone: "exam" | "caution" | "insight";
+      title: string;
+      text: string;
+    }
+  /** A strip of quick-reference figures. */
+  | {
+      kind: "factgrid";
+      title?: string;
+      facts: { label: string; value: string }[];
+      source?: string;
+    }
+  /** An official extract quoted faithfully and decoded in plain English —
+   *  woven into the exact place it belongs. */
+  | {
+      kind: "quote";
+      /** Short label, e.g. "Clause 66 — Registration fee". */
+      label: string;
+      /** The extract, faithful to the manual. */
+      text: string;
+      /** Plain-English decode for a zero-knowledge candidate. */
+      decode: string;
+      source: string;
+    };
 
 /** A structured section of a chapter. `heading` MUST come from the
  *  syllabus topic list, the referred guide/manual's own section title,
@@ -90,6 +172,18 @@ export interface ChapterSection {
  *  Guide Part I, Section I"). */
   source?: string;
   blocks: ChapterSectionBlock[];
+}
+
+/** The chapter brief — the tight, woven opening of a premium chapter.
+ *  Replaces the three legacy prose walls with one cohesive story. */
+export interface ChapterBrief {
+  /** The lead paragraph — what this chapter is, in two or three
+   *  sentences, in the syllabus's own terms. */
+  lead: string;
+  /** Why the syllabus carries this topic — one or two sentences. */
+  why: string;
+  /** A concrete at-the-counter scene that anchors the topic. */
+  example: string;
 }
 
 export interface AcademyChapter {
@@ -111,6 +205,10 @@ export interface AcademyChapter {
    *  the data as the AI study assistant's source text and are never
    *  shown in the reader, so no content repeats on screen). */
   sections?: ChapterSection[];
+
+  /** The tight, woven chapter brief shown on the reader's opening page.
+   *  When present it replaces the three legacy prose fields there. */
+  brief?: ChapterBrief;
 
   /** Editorially summarised rules. Omitted when the chapter carries a verbatim
    *  book extract instead (see `vol5Definitions`). */
@@ -161,179 +259,6 @@ export const academyChapters: AcademyChapter[] = [
       "R.M.S. Offices and Sections similarly controlled by Senior Superintendents or Superintendents RMS (Clause 1(ii))",
       "Army Postal Services headed by the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11",
       "Post Offices divided into three classes: Head Post Offices; Sub-Post Offices including E.D. Sub-Offices; E.D. Branch Post Offices",
-    ],
-    sections: [
-      {
-        heading: "Organization of the Department",
-        source: "Syllabus topic · PO Guide Part I, Section I",
-        blocks: [
-          {
-            kind: "para",
-            text: "Everything in the postal machine hangs from one chain of command. At the top sits the Directorate in New Delhi; below it the country is carved into Circles, the Circles into Regions, the Regions into Divisions, and the Divisions command every office that faces the public. This section walks that chain from the top down — the same order the Guide itself uses.",
-          },
-          {
-            kind: "card",
-            title: "The Directorate — who heads the Department",
-            text: "The Postal Department works under the administrative control of the Director General of Posts, New Delhi. The DG wears three hats at once: administrative head of the Department, Chairman of the Postal Board and Secretary of the Department of Posts.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "The Postal Services Board",
-            text: "The apex management body of the Department, as the India Post website prints it today: the Board comprises the Chairman and seven Members, who hold the portfolios of Personnel, Operations, Technology, Financial Services, HRD, Infrastructure and Service Quality & Marketing. The Additional Secretary and Financial Advisor to the Department is a permanent invitee to the Board, and a senior staff officer of the Directorate serves as its Secretary. Deputy Directors General, Directors and Assistant Directors General provide the functional support at the Headquarters.",
-            source: "India Post website — Our Organisation",
-          },
-          {
-            kind: "table",
-            title: "Ministry & administration — the latest chart",
-            columns: ["Office", "Officer"],
-            rows: [
-              ["Hon'ble Union Minister of Communications", "Shri Jyotiraditya M Scindia"],
-              ["Hon'ble Minister of State for Communications", "Dr. Chandra Sekhar Pemmasani"],
-              ["Secretary (Posts) & Chairperson, Postal Services Board", "Shri Subrat Das"],
-              ["Director General Postal Services", "Ms. Manisha Sinha"],
-              ["Member (Operations)", "Shri Harpreet Singh"],
-              ["Member (HRD)", "Col S F H Rizvi"],
-              ["Member (Personnel)", "Shri K. Prakash"],
-              ["Member (CS)", "Ms. Smriti Sharan"],
-              ["Member (Estates)", "Ms. Pratibha Nath"],
-              ["Member (Philately, Media & Communication)", "Ms. Mariamma Thomas"],
-              ["Member (Financial Services)", "Dr. Alok Pande"],
-              ["JS&FA, Postal Directorate", "Shri Shreeshail Malge"],
-              ["Secretary (PSB)", "Shri Supriyo Ghosh"],
-            ],
-            source: "India Post website — as on 08.10.2026",
-            note: "The syllabus names the India Post website as the reference for the current structure. Names change with appointments; the exam asks the offices and their holders as published there.",
-          },
-          {
-            kind: "card",
-            title: "Postal Circles — how the country is divided",
-            text: "For purposes of administration the entire country is divided into Postal Circles, each under a postmaster general — that is the Guide's rule. Today the website prints the number as twenty-three Circles, each co-terminus with a State and each headed by a Chief Postmaster General. Each Circle is further divided into Regions comprising field units called Divisions (Postal and RMS), and each Region is headed by a Postmaster General.",
-            source: "PO Guide Part I, Section I + India Post website",
-          },
-          {
-            kind: "list",
-            title: "The Circle exceptions to remember",
-            items: [
-              "Gujarat Circle — also administers Daman & Diu and Dadra & Nagar Haveli",
-              "Kerala Circle — includes Lakshadweep",
-              "Maharashtra Circle — has Goa within its jurisdiction",
-              "North East Circle — comprises six North Eastern States: Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland and Tripura",
-              "Punjab Circle — includes the Union Territory of Chandigarh",
-              "Tamil Nadu Circle — also administers the Union Territory of Pondicherry",
-              "West Bengal Circle — also administers Sikkim and the Andaman & Nicobar Islands",
-            ],
-          },
-          { kind: "diagram", diagramId: "ch01-command-tree" },
-          {
-            kind: "card",
-            title: "Divisions — Postal and RMS",
-            text: "In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices, who directly control the working of all the Post Offices under their jurisdiction. The R.M.S. (Railway Mail Service) Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS in each Circle. The address of the local Senior Superintendent or Superintendent of Post Offices or RMS can be ascertained from the Post Office or R.M.S. Office itself.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "The Army Postal Service and the Base Circle",
-            text: "The Head of the Army Postal Services is the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11 — the book's own printed Note. The website adds the present shape: besides the twenty-three Circles there is the Base Circle, which caters to the postal communication needs of the Armed Forces. It is headed by an Additional Director General, Army Postal Service, in the rank of a Major General; its officer cadre comes on deputation from civil posts, and seventy-five percent of its other ranks are drawn from the Department of Posts.",
-            source: "PO Guide Part I, Section I + India Post website",
-          },
-          {
-            kind: "card",
-            title: "Support units of a Circle",
-            text: "A Circle runs on three back-office units plus its training network. Circle Stamp Depots hold the stock of postage stamps and postal stationery and issue them to the Circle's offices. Postal Stores Depots stock the less glamorous necessities — forms, registers, mail bags, seals and locks, and the equipment an office needs to open its counters. The Mail Motor Service runs the Department's own fleet of mail vehicles, the road link between offices and stations in the bigger cities. Training runs on two tracks: the Rafi Ahmed Kidwai National Postal Academy at Ghaziabad, the apex academy for officer training, and the Postal Training Centres that coach in-service staff in postal and savings bank work.",
-            source: "India Post website + Postal Manual Vol V",
-          },
-          {
-            kind: "card",
-            title: "Specialised mail units beyond the three classes",
-            text: "The mail network includes units that are none of the three classes of post office: Transit Mail Offices (TMOs), which receive closed bags and forward them without sorting; Sorting Offices; Returned Letter Offices (RLOs) for undeliverable articles; Automatic Mail Processing Centres (AMPCs), where machines read addresses at high speed; Computerised Registration Sorting Centres (CRCs); and Nodal Delivery Sorting Offices for last-mile city delivery. Learn the abbreviations as one cluster — TMO, RLO, AMPC, CRC, Nodal.",
-            source: "PO Guide Part I + Postal Manual Vol V",
-          },
-          {
-            kind: "table",
-            title: "The sixteen Postal Circles — as printed in the Guide (corrected up to 1 July 1985)",
-            columns: ["Circle", "Jurisdiction", "Headquarters"],
-            rows: [
-              ["Andhra Pradesh", "Andhra Pradesh and Yanam", "Hyderabad-500001"],
-              ["North Eastern", "Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram", "Shillong-793001"],
-              ["Bihar", "Bihar State", "Patna-800001"],
-              ["Delhi", "Delhi U.T.", "New Delhi-110001"],
-              ["Gujarat", "Gujarat State, Daman & Diu", "Ahmedabad-380020"],
-              ["J&K", "Jammu & Kashmir State", "Srinagar-190001"],
-              ["Kerala", "Kerala State and Laccadive Islands", "Trivandrum-695001"],
-              ["Madhya Pradesh", "Madhya Pradesh State", "Bhopal-460012"],
-              ["Maharashtra", "Maharashtra State & Goa Union Territory", "Bombay-400001"],
-              ["Karnataka", "Karnataka State", "Bangalore-560001"],
-              ["Orissa", "Orissa State", "Bhubaneshwar-751001"],
-              ["North Western", "Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory", "Ambala Cantt-133001"],
-              ["Rajasthan", "Rajasthan State", "Jaipur-302007"],
-              ["Tamil Nadu", "Tamil Nadu State and Pondicherry U.T. (except Yanam)", "Madras-600002"],
-              ["Uttar Pradesh", "Uttar Pradesh State", "Lucknow-226001"],
-              ["West Bengal", "West Bengal, Andaman and Nicobar Islands and Sikkim", "Calcutta-700001"],
-            ],
-            source: "PO Guide Part I, Section I — the book's own table",
-            note: "The examiner's three traps: Yanam sits with Andhra Pradesh while the rest of Pondicherry sits with Tamil Nadu; the North Eastern Circle alone covers six jurisdictions; and the Army Postal Services stand outside every Circle, under their own Director.",
-          },
-        ],
-      },
-      {
-        heading: "Types of Post Offices",
-        source: "Syllabus topic · PO Guide Part I, Section I",
-        blocks: [
-          {
-            kind: "para",
-            text: "The Guide divides every post office in India into three classes — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices. The class decides how much business the office may transact, who keeps its accounts and who heads it. Learn the three side by side.",
-          },
-          { kind: "diagram", diagramId: "ch01-three-office-types" },
-          {
-            kind: "card",
-            title: "Head Post Offices",
-            text: "The Head Offices in the more important cities are in the charge of gazetted officers, and such offices are referred to as First Class Head Offices; the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices. Volume V adds a special case: the General Post Office (GPO) is a first-class Head Office situated at the headquarters of the Head of a Circle, placed in charge of a Chief Postmaster — every GPO is a Head Office, but not every Head Office is a GPO.",
-            source: "PO Guide Part I, Section I + Postal Manual Vol V, Rule 6",
-          },
-          {
-            kind: "card",
-            title: "Sub-Post Offices (including E.D. Sub-Offices)",
-            text: "An E.D. (Extra Departmental) Sub-Office is counted inside this class — the book's own wording. One special case from Volume V: a Sub-Office situated in the same town as its Head Office is called a Town Sub-Office; the account relationship is unchanged, it still consolidates into its Head Office.",
-            source: "PO Guide Part I, Section I + Postal Manual Vol V",
-          },
-          {
-            kind: "card",
-            title: "E.D. Branch Post Offices",
-            text: "A Branch Office is the only office whose accounts office can be either a Head Office or a Sub-Office — a repeated exam point. It is the village-level touch point of the network, and its work covers the main items of postal business, though in a restricted manner.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "What each class may transact",
-            text: "The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of work — delivery and dispatch of mails, booking of registered articles and parcels, accepting savings bank deposits and effecting savings bank withdrawals, and the issue and payment of money orders — though in a restricted manner. So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed are printed in the list of Post Offices published as Part III of the Guide.",
-            source: "PO Guide Part I, Section I",
-          },
-          {
-            kind: "card",
-            title: "How the accounts flow up the chain",
-            text: "Every Sub-Office closes its accounts by a fixed hour and dispatches a closed account bag to its Head Office; every Branch Office similarly accounts to its accounts office. The Head Office consolidates the accounts of its own and all subordinate offices and forwards them to the Divisional Office. Cash and stamp accounts flow up this chain every single working day — nothing is carried forward unexplained, which is why fraud is caught fast.",
-            source: "Postal Manual Vol V, Chapter I",
-          },
-          {
-            kind: "card",
-            title: "A printed Note the exam asks — Army addresses",
-            text: "Value-payable articles and money orders will not be booked to the address of Army Post Offices. A letter to a soldier is addressed by number, rank, name and unit, c/o 56 APO or 99 APO — never with a post town, so the unit's location stays secret.",
-            source: "PO Guide Part I, Section I — printed Note",
-          },
-        ],
-      },
-      {
-        heading: "The network in figures",
-        source: "India Post website — official figures",
-        blocks: [
-          {
-            kind: "para",
-            text: "The syllabus names the India Post website as the reference for the current picture, and the website's own numbers describe the machine this chapter has mapped — the largest postal network in the world, with roughly nine of every ten offices in a village.",
-          },
-          { kind: "stats" },
-        ],
-      },
     ],
     detailedExplanation:
       "This chapter is the book's front door, and it is best studied as two locked boxes: box one, the command chain and the Circle map of clause 1; box two, the three classes of offices of clause 2.\n\nThe command chain (Clause 1). One sentence carries the whole chain of command: the Postal Department is under the administrative control of the Director General of Posts, New Delhi, and the DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. Below the DG, the clause divides the entire country into Postal Circles 'for purposes of administration' — and it fixes, in a printed table, which state or territory each Circle covers and where each Circle is headquartered. From the book (PO Guide Part I, corrected up to 1 July 1985) — the sixteen Postal Circles as printed in Clause 1:\n\n1. Andhra Pradesh — Andhra Pradesh and Yanam — Hyderabad-500001\n\n2. North Eastern — Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram. — Shillong-793001\n\n3. Bihar — Bihar State — Patna-800001\n\n4. Delhi — Delhi U.T. — New Delhi-110001\n\n5. Gujarat — Gujarat State, Daman & Diu — Ahmedabad-380020\n\n6. J&K — Jammu & Kashmir State — Srinagar-190001\n\n7. Kerala — Kerala State and Laccadive Islands. — Trivandrum-695001\n\n8. Madhya Pradesh — Madhya Pradesh State — Bhopal-460012\n\n9. Maharashtra — Maharashtra State & Goa Union Territory — Bombay-400001\n\n10. Karnataka — Karnataka State — Bangalore-560001\n\n11. Orissa — Orissa State — Bhubaneshwar-751001\n\n12. North Western — Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory. — Ambala Cantt-133001\n\n13. Rajasthan — Rajasthan State — Jaipur-302007\n\n14. Tamil Nadu — Tamil Nadu State and Pondicherry U.T. (except Yanam) — Madras-600002\n\n15. Uttar Pradesh — Uttar Pradesh State — Lucknow-226001\n\n16. West Bengal — West Bengal, Andaman and Nicobar Islands and Sikkim — Calcutta-700001\n\nStudy that table as three columns — Circle, Jurisdiction, Head Quarters — and notice the three traps the exam sets with it: Yanam sits with Andhra Pradesh while the rest of Pondicherry sits with Tamil Nadu; the North Eastern Circle is the only one covering six jurisdictions; and the Army Postal Services are outside every Circle, under their own Director at Army Headquarters. Then close the clause with its two operational sentences — every Postal Division works under a Senior Superintendent or Superintendent of Post Offices who directly controls all the Post Offices in the jurisdiction, the R.M.S. Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS, and the address of the local Superintendent is ascertained from the Post Office or R.M.S. Office itself.\n\nThe three classes (Clause 2). The clause names them exactly — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices — and the rest of the clause explains the depth of business each class may do: the first two classes normally transact all types of postal business; Branch Post Offices carry the main items in a restricted manner; so far as the public is concerned there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions; and the restrictions imposed on certain offices are found in the list of Post Offices published as Part III of the Guide. Two printed Notes complete the clause and are asked as questions: the first-class Head Offices in the more important cities are in the charge of gazetted officers — the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices; and value-payable articles and money orders will not be booked to the address of Army Post Offices.\n\nA modern note, clearly marked as such: today, per the official India Post website, there are 23 postal circles plus the Base Circle for the Armed Forces — the 1985 Guide printed sixteen.",
@@ -6124,3 +6049,6 @@ export const academyChapters: AcademyChapter[] = [
   },
 
 ];
+
+// ── v2 premium chapters: attach the rewritten sections + briefs ──────────
+attachAcademySections(academyChapters);

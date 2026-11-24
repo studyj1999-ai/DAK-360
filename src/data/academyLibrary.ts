@@ -9,7 +9,7 @@
  * Everything here is local, static and instant: no backend fetches.
  */
 
-import { academyChapters, type AcademyChapter } from "./academyChapters";
+import { academyChapters, type AcademyChapter, type ChapterSectionBlock } from "./academyChapters";
 
 // ============================================================================
 // BOOK (MANUAL) TYPES
@@ -204,6 +204,36 @@ export const academyBooks: AcademyBook[] = [
 // DERIVED STATS & HELPERS
 // ============================================================================
 
+/** Every scrap of human-readable text inside one structured block. */
+function sectionBlockText(block: ChapterSectionBlock): string {
+  switch (block.kind) {
+    case "para":
+      return block.text;
+    case "card":
+      return `${block.title} ${block.text}`;
+    case "list":
+      return `${block.title ?? ""} ${block.items.join(" ")}`;
+    case "table":
+      return `${block.title} ${block.rows.flat().join(" ")}`;
+    case "concept":
+      return `${block.title} ${block.lead ?? ""} ${block.body.join(" ")} ${(block.points ?? []).join(" ")}`;
+    case "steps":
+      return `${block.title ?? ""} ${block.items.map((s) => `${s.title} ${s.text}`).join(" ")}`;
+    case "definition":
+      return `${block.term} ${block.text}`;
+    case "compare":
+      return `${block.title} ${block.book} ${block.today} ${block.examAnswer ?? ""}`;
+    case "callout":
+      return `${block.title} ${block.text}`;
+    case "factgrid":
+      return `${block.title ?? ""} ${block.facts.map((f) => `${f.label} ${f.value}`).join(" ")}`;
+    case "quote":
+      return `${block.label} ${block.text} ${block.decode}`;
+    default:
+      return "";
+  }
+}
+
 export function chapterWordCount(chapter: AcademyChapter): number {
   const text = [
     chapter.beginnerExplanation,
@@ -212,6 +242,8 @@ export function chapterWordCount(chapter: AcademyChapter): number {
     chapter.detailedExplanation,
     chapter.oneMinuteRevision,
     ...chapter.visualWorkflow,
+    ...(chapter.brief ? [chapter.brief.lead, chapter.brief.why, chapter.brief.example] : []),
+    ...(chapter.sections?.flatMap((s) => [s.heading, ...s.blocks.map(sectionBlockText)]) ?? []),
     ...(chapter.vol5Definitions?.flatMap((d) => [d.term, d.text, ...(d.subs ?? []).flatMap((s) => [s.label ?? "", s.text])]) ?? []),
     ...(chapter.importantRules?.flatMap((r) => [r.ruleText, r.plainExplanation]) ?? []),
     ...chapter.pyqs.flatMap((q) => [q.question, q.answer, q.explanation]),
@@ -227,11 +259,15 @@ export function chapterRuleCount(chapter: AcademyChapter): number {
   return (chapter.importantRules?.length ?? 0) + (chapter.vol5Definitions?.length ?? 0);
 }
 
-/** Study cards of a structured (sections) chapter — the sub-heading cards
- *  the reader shows in place of a rules page. */
+/** Study cards of a structured (sections) chapter — the explained
+ *  sub-heading cards the reader shows in place of a rules page. */
 export function chapterStudyCardCount(chapter: AcademyChapter): number {
   return (chapter.sections ?? []).reduce(
-    (n, s) => n + s.blocks.filter((b) => b.kind === "card").length,
+    (n, s) =>
+      n +
+      s.blocks.filter((b) =>
+        ["card", "concept", "quote", "definition", "compare", "steps"].includes(b.kind)
+      ).length,
     0
   );
 }
