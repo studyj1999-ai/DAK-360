@@ -1,12 +1,34 @@
 /* ═══════════════════════════════════════════════════════════════════
  * DAK 360 — KNOWLEDGE BRAIN · official updates feed (backend)
- * Sourced updates, Nov 2026. New items: 24/48 Speed Post launch,
- * the notified document definition, Q3 FY 2026-27 rate continuation.
+ * Sourced updates, Nov 2026. Newest: the Pan-India IMS rollout
+ * (OM 25-09/2026-LI, effective 25 Nov 2026) and the PostGPT
+ * employee AI assistant. Earlier: 24/48 Speed Post launch, the
+ * notified document definition, Q3 FY 2026-27 rate continuation.
  * ═══════════════════════════════════════════════════════════════════ */
 
 import type { FeedItem } from './types'
 
 export const FEED: FeedItem[] = [
+  {
+    id: 'f-ims-rollout',
+    tag: 'Insurance',
+    title: 'IMS — Insurance Management Solution rolls out Pan-India from 25 November 2026',
+    date: '23 November 2026',
+    sortDate: '2026-11-23',
+    summary:
+      'OM No. 25-09/2026-LI dated 23.11.2026: after a successful proof of concept at 6 CPCs, all PLI/RPLI processing moves to IMS — an end-to-end platform with an Agent Portal (eKYC onboarding, STP of eligible non-medical proposals, commission tracking) and a Customer Portal (online policy purchase, premium payment, grievance redressal). POLI Rules 2011 continue to govern operations; exceptional transactions are reported through APIT, and migrated-data discrepancies go to CEPT.',
+    link: { label: 'DOP Forum — WhatsApp channel', href: 'https://whatsapp.com/channel/0029VaZCmci4inoxXG5Kul3X' },
+  },
+  {
+    id: 'f-postgpt',
+    tag: 'Product',
+    title: 'PostGPT — India Post launches an AI knowledge assistant for employees',
+    date: 'November 2026',
+    sortDate: '2026-11-23',
+    summary:
+      'PostGPT answers postal rules, SOPs, manual and service-matter questions with document references — Postal Manual, SOP documents, Office Orders, Rule Books. Voice input, past chats grouped by day (Ctrl+K), Save-as-PDF with references, answer rating. For India Post employees only, at app.indiapost.gov.in/postgpt/home.',
+    link: { label: 'Open PostGPT', href: 'https://app.indiapost.gov.in/postgpt/home' },
+  },
   {
     id: 'f1',
     tag: 'Tariff',

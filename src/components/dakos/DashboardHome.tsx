@@ -10,6 +10,7 @@ import {
   Bot,
   BookOpen,
   Calculator,
+  ExternalLink,
   GraduationCap,
   HeartPulse,
   Mail,
@@ -22,6 +23,7 @@ import {
   TrendingUp,
   Users,
   Wrench,
+  Zap,
 } from "lucide-react";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
@@ -232,6 +234,68 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
             </button>
           </div>
         </motion.header>
+
+        {/* ── New from the Department — November 2026's official launches.
+            Pure addition to the frozen layout: two sourced cards, IMS opens
+            the Circular Intelligence entry that carries the full OM text,
+            PostGPT opens the Department's own portal. ── */}
+        <section>
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.02, duration: 0.28 }}
+            className="mb-2.5"
+          >
+            <h2 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
+              <Zap className="h-4 w-4 text-red-600 dark:text-red-400" />
+              New from the Department
+              <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-red-600 dark:text-red-400">
+                November 2026
+              </span>
+            </h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Official India Post launches — read the full text inside Circular Intelligence.
+            </p>
+          </motion.div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <motion.button
+              {...cardAnim(0)}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => onNavigate("circulars")}
+              className="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-red-200/70 bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-red-400/20"
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-md">
+                <ShieldCheck className="h-[18px] w-[18px]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold">IMS — Pan-India from 25 Nov 2026</span>
+                <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                  All PLI/RPLI processing moves to the Insurance Management Solution. Agent &amp; Customer Portals, STP proposals — full OM 25-09/2026-LI inside.
+                </span>
+              </span>
+              <ArrowRight className="mt-1 h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+            </motion.button>
+            <motion.a
+              {...cardAnim(1)}
+              whileTap={{ scale: 0.98 }}
+              href="https://app.indiapost.gov.in/postgpt/home"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-emerald-200/70 bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-emerald-400/20"
+            >
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md">
+                <Sparkles className="h-[18px] w-[18px]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold">PostGPT — the Department&apos;s AI assistant</span>
+                <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                  Answers on rules, SOPs and manuals with document references — for India Post employees. Opens the official portal.
+                </span>
+              </span>
+              <ExternalLink className="mt-1 h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+            </motion.a>
+          </div>
+        </section>
 
         {/* ── BUSINESS: serve customers — the six counter tools, front and centre ── */}
         <section>

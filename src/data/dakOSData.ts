@@ -462,6 +462,71 @@ export interface Circular {
 
 export const circulars: Circular[] = [
   {
+    id: "cir-7",
+    circularNo: "OM 25-09/2026-LI",
+    title: "Pan-India rollout of IMS — Insurance Management Solution, effective 25 November 2026",
+    issueDate: "2026-11-23",
+    subject: "PAN-INDIA ROLLOUT OF IMS — end-to-end platform for PLI/RPLI business and policy servicing",
+    category: "PLI",
+    circle: null,
+    content:
+      "The Directorate of Postal Life Insurance has announced the Pan-India rollout of IMS (Insurance Management Solution), effective 25 November 2026. IMS is an end-to-end system-based platform for administration and processing of Postal Life Insurance (PLI) and Rural Postal Life Insurance (RPLI) business and policy servicing. Following a successful proof of concept at 6 CPCs, rollout is extended Pan-India — all Central Processing Centres (CPCs), Post Offices and other authorised channels shall undertake PLI/RPLI processes through IMS. The IMS Agent Portal covers Aadhaar-based eKYC/non-eKYC onboarding, quote generation, proposal processing, premium collection and submission to CPC, straight-through processing (STP) of eligible non-medical policies, lead management, tour planning, agent diary, policy details, commission and incentive tracking, and performance analytics with MIS reports. The IMS Customer Portal offers secure registration and login, Aadhaar/DigiLocker-based eKYC, quote generation, online policy purchase, premium payment, proposal and policy tracking, loan repayment, financial and non-financial service requests, downloads of policy bonds and tax certificates, and customer support with grievance redressal. Important operational instructions: (1) the existing POLI Rules, 2011, amendments, SOPs and competent-authority instructions continue to govern PLI/RPLI operations; (2) follow the IMS User Guides for CPC, Counter, Administration, Agent Portal and Customer Portal; (3) access IMS only through authorised User ID and assigned role; (4) never share User ID, password or OTP — maintain strict confidentiality; (5) approvals must remain within assigned financial and functional limits; (6) review role mapping whenever posting, designation, delegation or functional responsibility changes; (7) verify, account for and reconcile all financial/accounting transactions, promptly report failed, unmatched, duplicate or exceptional transactions through the APIT Incident Management System, and report discrepancies between migrated IMS data and legacy records to CEPT for correction; (8) where inconsistency arises, statutory provisions, rules and specific competent-authority orders prevail. Heads of Circles are requested to disseminate these instructions and ensure strict compliance for successful IMS implementation.",
+    summary:
+      "IMS goes Pan-India from 25 Nov 2026 — all PLI/RPLI processing moves to the Insurance Management Solution. Agent Portal gains eKYC onboarding, STP proposals and commission tracking; Customer Portal gains online purchase, premium payment and grievance redressal. POLI Rules 2011 continue to govern; incidents go through APIT, data discrepancies to CEPT.",
+    impactAnalysis: {
+      affectedRules: ["POLI Rules 2011"],
+      affectedManuals: ["PLI_RULES"],
+      keyChanges: [
+        "IMS becomes the single end-to-end platform for PLI/RPLI business and policy servicing Pan-India",
+        "Agent Portal: eKYC onboarding, quote generation, STP of eligible non-medical policies, lead management, commission and incentive tracking",
+        "Customer Portal: online policy purchase, premium payment, loan repayment, policy-bond and tax-certificate downloads, grievance redressal",
+        "All CPCs, Post Offices and authorised channels must process PLI/RPLI through IMS",
+        "Exceptional transactions reported via the APIT Incident Management System; migrated-data discrepancies to CEPT",
+      ],
+      actionRequired: [
+        "Switch all PLI/RPLI processing to IMS from 25 November 2026",
+        "Work only from the IMS User Guides (CPC, Counter, Administration, Agent Portal, Customer Portal)",
+        "Use only the authorised User ID and assigned role — never share credentials or OTPs",
+        "Keep approvals within assigned financial and functional limits; review role mapping on every posting, designation or delegation change",
+        "Verify, account for and reconcile every financial transaction; report failed, unmatched or duplicate transactions through APIT promptly",
+        "Heads of Circles to disseminate the instructions and ensure strict compliance",
+      ],
+    },
+    relatedRuleIds: [],
+    uploadedBy: "DIRECTORATE OF POSTAL LIFE INSURANCE",
+  },
+  {
+    id: "cir-8",
+    circularNo: "PostGPT",
+    title: "PostGPT — the Department's AI-powered knowledge assistant for employees",
+    issueDate: "November 2026",
+    subject: "Reliable answers on postal rules, SOPs, manuals and service matters — with document references",
+    category: "IT",
+    circle: null,
+    content:
+      "India Post has introduced PostGPT, an AI-powered knowledge assistant for India Post employees only, available at https://app.indiapost.gov.in/postgpt/home. PostGPT gives reliable answers on postal rules, SOPs, manuals and service matters — with document references, so every answer can be traced to its source (Postal Manual, SOP documents, Office Orders, Rule Books). Key features: Ask a Question (type like you ask a colleague); Ask by Voice (speak and review before sending); Sample Questions (try examples to see answers); New Chat (a fresh chat for each topic); Past Chats (auto-saved, grouped by day, searchable with Ctrl+K); References (preview or download the source documents); Rate Answer (give feedback and say what was wrong); Copy/Print (copy or save as PDF with references); Add Note (keep a note for your file); Get Fresh Answer (try again for the latest result); Edit Question (modify to get a new answer); and Stop Generation (stop anytime or press Esc). Benefits: accurate and reliable, saves time, cites sources, builds confidence. For employees, by employees — secure and trusted.",
+    summary:
+      "PostGPT is live for India Post employees: AI answers on rules, SOPs, manuals and service matters with cited document references. Voice input, past-chats search (Ctrl+K), Save-as-PDF with references. Open it at app.indiapost.gov.in/postgpt/home.",
+    impactAnalysis: {
+      affectedRules: [],
+      affectedManuals: [],
+      keyChanges: [
+        "AI assistant covering postal rules, SOPs, manuals and service matters — employees only",
+        "Every answer carries document references that can be previewed or downloaded",
+        "Voice questions, past chats grouped by day with Ctrl+K search, Save-as-PDF with references",
+        "Answer rating and feedback built into every reply",
+      ],
+      actionRequired: [
+        "Open PostGPT via the official link (app.indiapost.gov.in/postgpt/home) and try the sample questions",
+        "Rate answers and flag what was wrong — feedback improves the assistant",
+        "Verify the cited source document before acting on an answer",
+        "Remember: PostGPT is for India Post employees only",
+      ],
+    },
+    relatedRuleIds: [],
+    uploadedBy: "INDIA POST",
+  },
+  {
     id: "cir-1",
     circularNo: "SB Order 09/2026",
     title: "Revision of interest rates for Small Savings Schemes for Q1 FY27",
