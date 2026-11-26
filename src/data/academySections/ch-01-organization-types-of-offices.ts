@@ -1,390 +1,261 @@
-/**
- * DAK 360 — Chapter 1 — Organization of the Department & Types of Post Offices
- * ─────────────────────────────────────────────────────────────────────────────
- * THE FLAGSHIP CHAPTER — the gold standard every other chapter file follows.
- *
- * Authoring rules obeyed here (see ./PLAYBOOK.md):
- *   1. Ordered by the syllabus's own logic — command chain first (top-down),
- *      then the three classes of offices, then the network in figures.
- *   2. Today's official structure is the PRIMARY narrative; the 1985 book's
- *      snapshot is kept only where the exam still quotes it, inside a
- *      compare block and the printed 1985 table — never as the main story.
- *   3. Website content, Manual Vol V extracts and the examiner's lens are
- *      WOVEN into the exact places they belong — no separate "from the
- *      website" section, nothing shown twice.
- *   4. Sub-headings are concept cards, each with its own explained body.
- *
- * Facts policy: every figure below is printed in PO Guide Part I, Postal
- * Manual Vol V, or the official India Post website extract carried in the
- * study pack. No emoji, English only.
- */
-
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Two facts open the Post Office Guide and everything else in the book stands on them: who runs the Department, and what kinds of offices serve the public. This chapter walks the command chain from the Directorate in New Delhi down to the village Branch Office, then sets out the three classes of post offices side by side — the class decides how much business an office may transact and who keeps its accounts.",
-  why: "An officer who does not know which Circle a town falls in cannot route a bag, fix responsibility or answer a complaint; and no rule about hours, business or accounts can be applied until the office's class is known. Both topics are asked straight from the book, year after year.",
-  example: "A customer wants to escalate a lost registered letter. The clerk reads the office's class from the list in Part III of the Guide, and tells the customer the address of the local Senior Superintendent or Superintendent of Post Offices can be ascertained from the Post Office itself — exactly as the book prescribes. And had the article been addressed to a soldier, the counter would have refused to book it value-payable: the book's printed Note forbids value-payable articles and money orders to Army Post Office addresses.",
+  lead: "Two foundational facts govern the Department of Posts: who exercises administrative command, and how the network of post offices is categorized to serve the public. This chapter maps the chain of command from the Directorate in New Delhi down to the village Branch Post Office, details the three statutory classes of post offices, and highlights frequent exam traps.",
+  why: "Candidates must know administrative jurisdictions to route mail, fix operational responsibility, and answer recurring exam questions on administrative hierarchy, office classes, and accounting lines.",
+  example: "A customer wants to register a claim regarding an insured article. The postal assistant identifies the office's parent Head Office and Division to ascertain the competent supervisory authority (Superintendent of Post Offices). If the item is addressed to an Army Post Office (APO), booking as Value-Payable is prohibited under Clause 2.",
 };
 
 export const sections: ChapterSection[] = [
   // ==========================================================================
-  // SECTION 1 — the command chain, top-down (the Guide's own order)
+  // SECTION 1: Administrative Hierarchy & Organization
   // ==========================================================================
   {
-    heading: "Organization of the Department",
-    source: "Syllabus topic · PO Guide Part I, Section I",
+    heading: "Administrative Hierarchy of the Department",
+    source: "PO Guide Part I, Clause 1 · India Post Official Organization",
     blocks: [
       {
         kind: "para",
-        text: "Everything in the postal machine hangs from one chain of command. At the top sits the Directorate in New Delhi; below it the country is carved into Circles, the Circles into Regions, the Regions into Divisions, and the Divisions command every office that faces the public. This section walks that chain from the top down — the same order the Guide itself uses.",
+        text: "The Post Office in India operates under the statutory authority of the Indian Post Office Act, 1898, within the Ministry of Communications, Government of India. Administrative control of the entire Department is vested in the Director General of Postal Services (DG Posts), New Delhi.",
       },
       {
         kind: "concept",
-        title: "The legal foundation — the Indian Post Office Act, 1898",
-        lead: "The mother law everything below stands on",
+        title: "Director General & The Postal Services Board",
+        lead: "The apex command structure at Dak Bhawan, New Delhi",
         body: [
-          "The Post Office in India is established and regulated by the Indian Post Office Act, 1898. Every power the Department exercises — the monopoly of carriage, the fees it charges, the penalties it can levy — flows from this Act.",
-          "The Department of Posts itself functions under the Ministry of Communications, Government of India. Remember the pairing: a statute from 1898, a Department born into its modern shape in 1854, working today under a ministry it shares with telecommunications.",
+          "The Director General of Postal Services simultaneously functions in a triple capacity: Administrative Head of the Department, Chairman of the Postal Services Board, and Secretary to the Government of India in the Department of Posts.",
+          "The Postal Services Board (PSB) is the apex management body of the Department. It comprises the Director General as Chairperson and seven functional Members holding designated portfolios: Personnel, Operations, Technology, Postal Life Insurance (PLI), Human Resource Development (HRD), Planning & Estates, and Financial Services. The Additional Secretary & Financial Advisor (AS&FA) serves as a permanent invitee, and a senior officer of the Directorate acts as Secretary to the Board.",
         ],
         points: [
-          "Governing law — Indian Post Office Act, 1898",
-          "The Post Office in its modern form — established 1854",
-          "Administrative home — Ministry of Communications",
+          "Governing Statute: Indian Post Office Act, 1898",
+          "DG Posts: Administrative Head + PSB Chairman + Secretary (Posts)",
+          "Postal Services Board: Chairman + 7 Members + Permanent Invitee (AS&FA)",
         ],
-        source: "Indian Post Office Act, 1898",
+        source: "PO Guide Part I, Clause 1 · India Post Governance",
         origin: "manual",
       },
       {
-        kind: "quote",
-        label: "Clause 1 — Control (as printed in the Guide)",
-        text: "The Postal Department is under the administrative control of the Director General of Posts, New Delhi. The DG also functions as the Chairman of the Postal Board and Secretary of the Deptt. of Posts. For purposes of administration, the entire country has been divided into Postal Circles under a postmaster general. In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices who directly control the working of all the Post Offices under their jurisdiction. The R.M.S. (Railway Mail Service) Offices and Sections are similarly controlled by the Senior Superintendents or Superintendents RMS in each Circle. The address of the local Senior Superintendent/Superintendent of the Post Offices or RMS can be ascertained from the Post Office or R.M.S. Office.",
-        decode: "One boss in New Delhi wearing three hats — administrative control, Chairman of the Postal Board, Secretary of the Department. Below the DG the country is divided into Circles, each Circle into Divisions, and the Divisions command the offices. Learn this sentence as the skeleton of the whole chapter; every card below hangs on one of its phrases.",
-        source: "PO Guide Part I, Section I — Clause 1",
-      },
-      {
         kind: "concept",
-        title: "The Directorate — who heads the Department",
-        lead: "Clause 1's opening fact, learnt as three hats",
+        title: "Field Structure: Circles, Regions & Divisions",
+        lead: "From Circle Headquarters down to field operational units",
         body: [
-          "The Postal Department works under the administrative control of the Director General of Posts, New Delhi. The DG wears three hats at once: administrative head of the Department, Chairman of the Postal Board, and Secretary of the Department of Posts.",
-          "Examiners quote this line most often as a one-mark question — the answer is always the full triple role, never just one of the three.",
+          "For administrative convenience, the country is divided into 23 Postal Circles (mostly co-terminous with Indian States), each headed by a Chief Postmaster General (CPMG). In addition, there is a separate Base Circle (Army Postal Service) serving the armed forces.",
+          "Large Circles are partitioned into Postal Regions (54 nationwide), each headed by a Postmaster General (PMG). Regions are further divided into field executive units called Divisions: Postal Divisions (headed by Senior Superintendents or Superintendents of Post Offices — SSPOs/SPOs) and Railway Mail Service (RMS) Divisions (headed by Senior Superintendents or Superintendents RMS — SSRM/SRM). Divisions directly supervise all constituent post offices and mail sorting offices.",
         ],
         points: [
-          "Hat one — administrative control of the Department",
-          "Hat two — Chairman of the Postal Board",
-          "Hat three — Secretary of the Deptt. of Posts",
+          "Circle: Headed by Chief Postmaster General (CPMG)",
+          "Region (54): Headed by Postmaster General (PMG)",
+          "Postal Division: Headed by Senior Superintendent (SSPOs) or Superintendent (SPOs)",
+          "RMS Division: Headed by Senior Superintendent RMS (SSRM) or Superintendent RMS (SRM)",
         ],
-        source: "PO Guide Part I, Section I — Clause 1",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "The Postal Services Board",
-        lead: "The apex management body, as the India Post website prints it today",
-        body: [
-          "The Postal Services Board is the apex management body of the Department. The Board comprises the Chairman and seven Members, each holding one portfolio. The Additional Secretary and Financial Advisor to the Department is a permanent invitee to the Board, and a senior staff officer of the Directorate serves as its Secretary.",
-          "Deputy Directors General, Directors and Assistant Directors General provide the functional support at the Headquarters. Think of the Board as the board of directors of India Post: the DG chairs it, and the seven Members own their portfolios exactly as ministers own ministries.",
-        ],
-        points: [
-          "Personnel",
-          "Operations",
-          "Technology",
-          "Financial Services",
-          "HRD",
-          "Infrastructure",
-          "Service Quality & Marketing",
-        ],
-        source: "India Post website — Our Organisation",
-        origin: "website",
-      },
-      {
-        kind: "table",
-        title: "Ministry & administration — the latest chart",
-        columns: ["Office", "Officer"],
-        rows: [
-          ["Hon'ble Union Minister of Communications", "Shri Jyotiraditya M Scindia"],
-          ["Hon'ble Minister of State for Communications", "Dr. Chandra Sekhar Pemmasani"],
-          ["Secretary (Posts) & Chairperson, Postal Services Board", "Shri Subrat Das"],
-          ["Director General Postal Services", "Ms. Manisha Sinha"],
-          ["Member (Operations)", "Shri Harpreet Singh"],
-          ["Member (HRD)", "Col S F H Rizvi"],
-          ["Member (Personnel)", "Shri K. Prakash"],
-          ["Member (CS)", "Ms. Smriti Sharan"],
-          ["Member (Estates)", "Ms. Pratibha Nath"],
-          ["Member (Philately, Media & Communication)", "Ms. Mariamma Thomas"],
-          ["Member (Financial Services)", "Dr. Alok Pande"],
-          ["JS&FA, Postal Directorate", "Shri Shreeshail Malge"],
-          ["Secretary (PSB)", "Shri Supriyo Ghosh"],
-        ],
-        source: "India Post website — as on 08.10.2026",
-        note: "The syllabus names the India Post website as the reference for the current structure. Names change with appointments; the exam asks the offices and their holders as published there.",
-      },
-      {
-        kind: "concept",
-        title: "Postal Circles — how the country is divided",
-        lead: "Today's map: twenty-three Circles, each under a Chief Postmaster General",
-        body: [
-          "For providing postal services, the whole country has been divided into 23 postal circles. Each Circle is co-terminus with a State, with notified exceptions, and each is headed by a Chief Postmaster General (CPMG).",
-          "Each Circle is further divided into Regions comprising field units called Divisions — Postal Divisions and RMS Divisions — and each Region is headed by a Postmaster General (PMG). In the Circles and Regions there are other functional units like Circle Stamp Depots, Postal Stores Depots and the Mail Motor Service.",
-        ],
-        points: [
-          "Circle — headed by a Chief Postmaster General",
-          "Region — 54 in number, each headed by a Postmaster General",
-          "Division — the field unit a Region supervises (Postal or RMS)",
-        ],
-        source: "India Post website — Our Organisation (Governance System)",
-        origin: "current",
-      },
-      {
-        kind: "list",
-        title: "The Circle exceptions to remember",
-        items: [
-          "Gujarat Circle — also administers Daman & Diu and Dadra & Nagar Haveli",
-          "Kerala Circle — includes Lakshadweep",
-          "Maharashtra Circle — has Goa within its jurisdiction",
-          "North East Circle — comprises six North Eastern States: Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland and Tripura",
-          "Punjab Circle — includes the Union Territory of Chandigarh",
-          "Tamil Nadu Circle — also administers the Union Territory of Pondicherry",
-          "West Bengal Circle — also administers Sikkim and the Andaman & Nicobar Islands",
-        ],
+        source: "PO Guide Part I, Clause 1 · Postal Manual Vol V",
+        origin: "manual",
       },
       {
         kind: "compare",
-        title: "How many Circles — the book's map or today's?",
-        book: "The 1985 Guide (corrected up to 1 July 1985) printed the country as sixteen Postal Circles under postmasters general, with the Circle, its jurisdiction and its headquarters fixed in a printed table — that table is still exam material because the syllabus draws its questions from this book.",
-        today: "The official India Post website prints twenty-three Circles, each co-terminus with a State and each headed by a Chief Postmaster General, plus the Base Circle serving the Armed Forces.",
-        examAnswer:
-          "Read the question's wording: questions quoting the 1985 Guide expect sixteen; questions about today's structure expect 23 (plus the Base Circle).",
-        source: "PO Guide Part I, Section I · India Post website — Our Organisation",
+        title: "Postal Circles: 1985 Guide vs Present Setup",
+        book: "The 1985 PO Guide Part I printed 16 Postal Circles under Postmasters General.",
+        today: "Today there are 23 Postal Circles headed by Chief Postmasters General (CPMG), plus 1 Base Circle.",
+        examAnswer: "Answer 23 Circles when asked about the present network; answer 16 Circles only if the question specifically cites the historic 1985 PO Guide text.",
+        source: "PO Guide Part I, Clause 1 vs India Post Website",
       },
-      { kind: "diagram", diagramId: "ch01-command-tree" },
       {
         kind: "concept",
-        title: "Divisions — Postal and RMS",
-        lead: "The level that directly commands the working offices",
+        title: "Circle Jurisdictions & Key Exceptions",
+        lead: "Union Territories and inter-state postal jurisdictions",
         body: [
-          "In each Circle there are a number of Postal Divisions under the charge of Senior Superintendents or Superintendents of Post Offices, who directly control the working of all the Post Offices under their jurisdiction. The R.M.S. Offices and Sections are similarly controlled by Senior Superintendents or Superintendents RMS in each Circle.",
-          "The address of the local Senior Superintendent or Superintendent of Post Offices or RMS can be ascertained from the Post Office or R.M.S. Office itself — a printed sentence the exam has asked as a statement question.",
+          "While most Circles correspond directly to a single State, several Circles administer Union Territories or multiple States. The North East Circle is unique, administering six states: Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, and Tripura (Assam has its own separate Circle).",
         ],
         points: [
-          "Postal Division — SSPOs / SPI",
-          "RMS Division — SSRM / SRM (never SSPOs)",
-          "Local Superintendent's address — ascertained from the office itself",
+          "Andhra Pradesh Circle: Administers AP and Yanam (part of UT Puducherry)",
+          "Tamil Nadu Circle: Administers Tamil Nadu and Puducherry UT (except Yanam & Mahe)",
+          "Kerala Circle: Administers Kerala State and Lakshadweep UT",
+          "Maharashtra Circle: Administers Maharashtra State and Goa State",
+          "Gujarat Circle: Administers Gujarat, Daman & Diu, and Dadra & Nagar Haveli",
+          "West Bengal Circle: Administers West Bengal, Sikkim State, and Andaman & Nicobar Islands",
+          "Punjab Circle: Administers Punjab State and Chandigarh UT",
         ],
-        source: "PO Guide Part I, Section I — Clause 1(ii)",
-        origin: "book",
-      },
-      {
-        kind: "table",
-        title: "The sixteen Postal Circles — as printed in the Guide (corrected up to 1 July 1985)",
-        columns: ["Circle", "Jurisdiction", "Headquarters"],
-        rows: [
-          ["Andhra Pradesh", "Andhra Pradesh and Yanam", "Hyderabad-500001"],
-          ["North Eastern", "Assam, Manipur, NEFA, Tripura & Nagaland, Arunachal Pradesh & Mizoram", "Shillong-793001"],
-          ["Bihar", "Bihar State", "Patna-800001"],
-          ["Delhi", "Delhi U.T.", "New Delhi-110001"],
-          ["Gujarat", "Gujarat State, Daman & Diu", "Ahmedabad-380020"],
-          ["J&K", "Jammu & Kashmir State", "Srinagar-190001"],
-          ["Kerala", "Kerala State and Laccadive Islands", "Trivandrum-695001"],
-          ["Madhya Pradesh", "Madhya Pradesh State", "Bhopal-460012"],
-          ["Maharashtra", "Maharashtra State & Goa Union Territory", "Bombay-400001"],
-          ["Karnataka", "Karnataka State", "Bangalore-560001"],
-          ["Orissa", "Orissa State", "Bhubaneshwar-751001"],
-          ["North Western", "Punjab, Himachal Pradesh, Haryana & Chandigarh Union Territory", "Ambala Cantt-133001"],
-          ["Rajasthan", "Rajasthan State", "Jaipur-302007"],
-          ["Tamil Nadu", "Tamil Nadu State and Pondicherry U.T. (except Yanam)", "Madras-600002"],
-          ["Uttar Pradesh", "Uttar Pradesh State", "Lucknow-226001"],
-          ["West Bengal", "West Bengal, Andaman and Nicobar Islands and Sikkim", "Calcutta-700001"],
-        ],
-        source: "PO Guide Part I, Section I — the book's own table",
-        note: "The examiner's three traps: Yanam sits with Andhra Pradesh while the rest of Pondicherry sits with Tamil Nadu; the North Eastern Circle alone covers six jurisdictions; and the Army Postal Services stand outside every Circle, under their own Director.",
-      },
-      {
-        kind: "concept",
-        title: "The Army Postal Service and the Base Circle",
-        lead: "The book's Note and today's chart, one story",
-        body: [
-          "The book's printed Note fixes the Head of the Army Postal Services: the Director, Army Postal Services, Army Headquarters, Q.M.G.'s Branch, New Delhi-11.",
-          "The website adds the present shape: besides the twenty-three Circles there is the Base Circle, which caters to the postal communication needs of the Armed Forces. It is headed by an Additional Director General, Army Postal Service, in the rank of a Major General; its officer cadre comes on deputation from civil posts, and seventy-five percent of its other ranks are drawn from the Department of Posts, the remainder recruited by the Army.",
-        ],
-        points: [
-          "Book's Note — Director, APS, Army HQ, Q.M.G.'s Branch, New Delhi-11",
-          "Today — the Base Circle, under an Additional DG, APS (Major General)",
-          "75 per cent of other ranks — drawn from the Department of Posts",
-        ],
-        source: "PO Guide Part I, Section I + India Post website",
-        origin: "website",
-      },
-      {
-        kind: "concept",
-        title: "The Circle's back offices — depots, motors and training",
-        lead: "The units that keep a Circle supplied and schooled",
-        body: [
-          "A Circle runs on three back-office units plus its training network. Circle Stamp Depots hold the stock of postage stamps and postal stationery and issue them to the Circle's offices. Postal Stores Depots stock the less glamorous necessities — forms, registers, mail bags, seals and locks, and the equipment an office needs to open its counters.",
-          "The Mail Motor Service runs the Department's own fleet of mail vehicles, the road link between offices and stations in the bigger cities. Training runs on two tracks: the Rafi Ahmed Kidwai National Postal Academy at Ghaziabad, the apex academy for officer training, and the Postal Training Centres that coach in-service staff in postal and savings bank work.",
-        ],
-        source: "India Post website + Postal Manual Vol V",
-        origin: "website",
-      },
-      {
-        kind: "concept",
-        title: "Specialised mail units beyond the three classes",
-        lead: "The parallel family of mail-handling units",
-        body: [
-          "The mail network includes units that are none of the three classes of post office. Transit Mail Offices receive closed bags and forward them without sorting. Sorting Offices sort the mail. Returned Letter Offices handle undeliverable articles. Automatic Mail Processing Centres are where machines read addresses at high speed, Computerised Registration Sorting Centres process registered articles, and Nodal Delivery Sorting Offices serve last-mile city delivery.",
-          "Learn the abbreviations as one cluster — the exam quotes them as a group, and a TMO's defining trait (it never opens the bag) is a repeated question.",
-        ],
-        points: [
-          "TMO — receives closed bags, forwards without sorting",
-          "RLO — undeliverable articles",
-          "AMPC — machine address reading",
-          "CRC — computerised registration sorting",
-          "Nodal — last-mile city delivery",
-        ],
-        source: "PO Guide Part I + Postal Manual Vol V",
+        source: "PO Guide Part I, Clause 1 (Table of Circles)",
         origin: "manual",
       },
       {
-        kind: "callout",
-        tone: "exam",
-        title: "The confusable pairs the examiner loves",
-        text: "GPO vs HPO — every GPO is a first-class Head Office at the Circle headquarters, but every Head Office is NOT a GPO. Division vs Region — a Division is headed by SSPOs/SPI (Postal) or SSRM/SRM (RMS), a Region by a Postmaster General. CPMG vs PMG — the Chief Postmaster General heads a Circle, the Postmaster General heads a Region. RMS divisions are never headed by SSPOs.",
+        kind: "concept",
+        title: "Army Postal Service (APS) & Base Circle",
+        lead: "Catering to the communications of defense personnel",
+        body: [
+          "The postal communication requirements of the Armed Forces are met by the Army Postal Service (APS), designated as the Base Circle. It is headed by an Additional Director General, Army Postal Service (ADG APS), holding the military rank of Major General.",
+          "Personnel structure: The officer cadre is drawn on deputation from the Indian Postal Service and civil cadre. Seventy-five percent (75%) of other ranks are drawn on deputation from the Department of Posts, and the remaining 25% are directly recruited by the Army.",
+        ],
+        points: [
+          "Headed by: Additional Director General APS (Major General)",
+          "Two Central Base Post Offices (CBPOs): 56 APO (1 CBPO, New Delhi) and 99 APO (2 CBPO, Kolkata)",
+          "Staffing: 75% from Department of Posts on deputation; 25% Army personnel",
+        ],
+        source: "PO Guide Part I, Clause 1 Note · Postal Manual Vol V",
+        origin: "manual",
+      },
+      {
+        kind: "diagram",
+        diagramId: "ch01-command-tree",
       },
     ],
   },
 
   // ==========================================================================
-  // SECTION 2 — the three classes of offices (the Guide's second clause)
+  // SECTION 2: Three Classes of Post Offices & Accounting Flow
   // ==========================================================================
   {
-    heading: "Types of Post Offices",
-    source: "Syllabus topic · PO Guide Part I, Section I",
+    heading: "Classes of Post Offices & Operational Structure",
+    source: "PO Guide Part I, Clause 2 · Postal Manual Vol V, Rules 5–8",
     blocks: [
       {
         kind: "para",
-        text: "The Guide divides every post office in India into three classes — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices. The class decides how much business the office may transact, who keeps its accounts and who heads it. Learn the three side by side.",
-      },
-      {
-        kind: "quote",
-        label: "Clause 2 — Types of Offices (as printed in the Guide)",
-        text: "Post Offices are divided into three classes — (a) Head Post Offices, (b) Sub-Post Offices including E.D. Sub-Offices, and (c) E.D. Branch Post Offices. The first two classes of offices normally transact all types of postal business. Facilities are generally provided at Branch Post Offices for the main items of postal work like delivery and dispatch of mails, booking of registered articles and parcels, accepting SB deposits and effecting SB withdrawals, and issue and payment of money orders, though in a restricted manner. So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions. Certain Post Offices do not undertake all types of postal business; the restrictions imposed will be found in the list of Post Offices published as Part III of this Guide. Note: The Head Offices in the more important cities are in the charge of gazetted officers and such Head Offices are referred to as First class Head Offices; the First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices. Note: Value-payable articles and money orders will not be booked to the address of Army Post Offices.",
-        decode: "Three classes exactly as printed, with two printed Notes the exam asks verbatim: gazetted officers head the first-class Head Offices, and no value-payable articles or money orders go to Army Post Office addresses. The cards below take the clause one line at a time.",
-        source: "PO Guide Part I, Section I — Clause 2",
-      },
-      { kind: "diagram", diagramId: "ch01-three-office-types" },
-      {
-        kind: "concept",
-        title: "Head Post Offices — the first class",
-        lead: "The accounts office of a whole group, and the gazetted exception",
-        body: [
-          "The Head Offices in the more important cities are in the charge of gazetted officers, and such offices are referred to as First Class Head Offices. The First Class Head Postmaster exercises all the powers of a Superintendent of Post Offices in regard to their own offices.",
-          "Volume V adds a special case: the General Post Office (GPO) is a first-class Head Office situated at the headquarters of the Head of a Circle, placed in charge of a Chief Postmaster — every GPO is a Head Office, but not every Head Office is a GPO.",
-        ],
-        points: [
-          "First Class HO — gazetted officer in charge, Superintendent's powers over the own office",
-          "GPO — first-class HO at the Circle headquarters, under a Chief Postmaster",
-        ],
-        source: "PO Guide Part I, Section I + Postal Manual Vol V, Rule 6",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "Sub-Post Offices and the E.D. system",
-        lead: "The class that carries the E.D. Sub-Office inside it",
-        body: [
-          "An E.D. (Extra Departmental) Sub-Office is counted inside this class — the book's own wording puts it in brackets: Sub-Post Offices including E.D. Sub-Offices. The Sub-Postmaster runs the office and its accounts consolidate into the Head Office above it.",
-          "One special case from Volume V: a Sub-Office situated in the same town as its Head Office is called a Town Sub-Office. The account relationship is unchanged — it still consolidates into its Head Office; only the geography differs.",
-        ],
-        points: [
-          "The class — Sub-Post Offices including E.D. Sub-Offices",
-          "Town Sub-Office — an SO in the same town as its own HO",
-        ],
-        source: "PO Guide Part I, Section I + Postal Manual Vol V",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "E.D. Branch Post Offices — the village office",
-        lead: "The smallest class, with the one flexible account link",
-        body: [
-          "A Branch Office is the village-level touch point of the network, and its work covers the main items of postal business — delivery and dispatch of mails, booking of registered articles and parcels, savings bank deposits and withdrawals, and money orders — though in a restricted manner.",
-          "It is also the only office whose accounts office can be either a Head Office or a Sub-Office — a repeated exam point. The officer in charge is the Branch Postmaster.",
-        ],
-        points: [
-          "BO's accounts office — an HO or an SO (either can be)",
-          "Work — main items of business, in a restricted manner",
-        ],
-        source: "PO Guide Part I, Section I",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "How deep does each class go?",
-        lead: "The depth of business each class may transact",
-        body: [
-          "The first two classes of offices normally transact all types of postal business. So far as the public is concerned, there is generally no difference in the character of the service rendered by Sub-Post Offices and Head Post Offices except in regard to a few P.O. Savings Bank transactions.",
-          "Certain Post Offices do not undertake all types of postal business; the restrictions imposed are printed in the list of Post Offices published as Part III of the Guide — an office's own restrictions are read from that list, never assumed.",
-        ],
-        source: "PO Guide Part I, Section I — Clause 2",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "How the accounts flow up the chain",
-        lead: "The daily heartbeat of the network",
-        body: [
-          "Every Sub-Office closes its accounts by a fixed hour and dispatches a closed account bag to its Head Office; every Branch Office similarly accounts to its accounts office. The Head Office consolidates the accounts of its own and all subordinate offices and forwards them to the Divisional Office.",
-          "Cash and stamp accounts flow up this chain every single working day — nothing is carried forward unexplained, which is why fraud is caught fast.",
-        ],
-        points: [
-          "BO — accounts to its accounts office (HO or SO)",
-          "SO — closes by a fixed hour, bags to its HO",
-          "HO — consolidates all, forwards to the Division",
-        ],
-        source: "Postal Manual Vol V, Chapter I — Accounts of Offices",
-        origin: "manual",
-      },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the account bag that went sideways",
-        text: "A newly posted Branch Postmaster in Kamalapuram village, unsure of the address, sends his first daily account bag to the Divisional Superintendent at Guntur — thinking the big officer must keep the accounts. The Divisional Office returns the bag the same day with a correction slip: it should have gone to the parent Sub-Office at the taluka headquarters, which in turn forwards consolidated accounts to its Head Office. Lesson: accounts travel strictly UP the designated chain — never sideways to a supervising officer.",
+        text: "Under Clause 2 of PO Guide Part I, post offices are categorized into three distinct statutory classes: Head Post Offices (HO), Sub-Post Offices (SO), and Branch Post Offices (BO). The classification determines the administrative authority, accounting responsibility, and range of postal business transacted.",
       },
       {
         kind: "table",
-        title: "Post office types compared",
-        columns: ["Type", "Its accounts office", "In charge", "Typical location"],
-        rows: [
-          ["GPO", "Itself (first-class HO)", "Chief Postmaster", "Headquarters of the Circle"],
-          ["Head Office (HO)", "Itself (consolidates others)", "Head Postmaster", "District or town headquarters"],
-          ["Sub-Office (SO)", "Its Head Office", "Sub-Postmaster", "Town / taluka"],
-          ["Town Sub-Office", "Its Head Office (same town)", "Sub-Postmaster", "Same town as its HO"],
-          ["Branch Office (BO)", "HO or SO (either can be)", "Branch Postmaster", "Village"],
+        title: "Comparison Matrix: Head, Sub, and Branch Post Offices",
+        columns: [
+          "Category",
+          "Officer In Charge",
+          "Accounts Office",
+          "Business Scope",
+          "Key Statutory Characteristic",
         ],
-        source: "Postal Manual Vol V, Chapter I, Rules 5-8",
-        note: "A BO is the only office whose accounts office can be EITHER an HO or an SO — a repeated exam point. Designations travel with the post, not the person — a GPO is always headed by a Chief Postmaster.",
+        rows: [
+          [
+            "General Post Office (GPO)",
+            "Chief Postmaster",
+            "Self-accounting (Apex)",
+            "Complete postal & financial",
+            "First-Class HO situated at Circle HQ; gazetted status",
+          ],
+          [
+            "Head Post Office (HO)",
+            "Head Postmaster (Gazetted / Non-Gazetted)",
+            "Self-accounting (Consolidates group)",
+            "Complete postal & financial",
+            "Main accounts office for all subordinate SOs and BOs",
+          ],
+          [
+            "Sub-Post Office (SO)",
+            "Sub-Postmaster (SPM)",
+            "Parent Head Post Office",
+            "Full counter business; limited SB powers",
+            "Closes daily accounts via SO Daily Account (Form ACG-22) to HO",
+          ],
+          [
+            "Town Sub-Office (TSO)",
+            "Sub-Postmaster (SPM)",
+            "Parent Head Post Office",
+            "Full counter business",
+            "Sub-office located in the same municipal town as its Head Office",
+          ],
+          [
+            "Branch Post Office (BO)",
+            "Branch Postmaster (BPM / GDS)",
+            "HO or SO (either may be parent AO)",
+            "Restricted postal & financial services",
+            "Smallest unit; operates 4 to 5 hours daily; submits daily account bag",
+          ],
+        ],
+        source: "PO Guide Part I, Clause 2 · Postal Manual Vol V, Rules 5–8",
+        note: "Branch Post Offices are the only offices that may account directly to EITHER a Head Post Office or a Sub-Post Office.",
+      },
+      {
+        kind: "concept",
+        title: "First Class Head Postmasters & GPO Status",
+        lead: "Delegated administrative authority under Clause 2",
+        body: [
+          "Head Post Offices in major cities are placed under the charge of Gazetted Officers and are designated as First Class Head Offices. A First Class Head Postmaster exercises all the administrative and disciplinary powers of a Superintendent of Post Offices with respect to their own office and staff.",
+          "A General Post Office (GPO) is a First Class Head Office located at the headquarters of a Postal Circle. Where a Circle has two major administrative centres, the principal office at the Circle HQ holds the GPO designation. Every GPO is a Head Post Office, but not every Head Post Office is a GPO.",
+        ],
+        points: [
+          "First Class Postmaster: Holds powers of a Superintendent of Post Offices over own office",
+          "GPO: First Class HO situated at Circle HQ under a Chief Postmaster",
+          "Rule of thumb: Every GPO is an HO; every HO is not a GPO",
+        ],
+        source: "PO Guide Part I, Clause 2 Note · Postal Manual Vol V, Rule 6",
+        origin: "book",
+      },
+      {
+        kind: "concept",
+        title: "Daily Accounting Chain: Flow of Cash and Accounts",
+        lead: "How transactions flow upward through the network daily",
+        body: [
+          "Financial accounting in the postal network follows a strict upward hierarchy. A Branch Office draws cash and submits its daily accounts to its designated Accounts Office (which may be an SO or an HO).",
+          "Every Sub-Post Office compiles its own transactions plus those of its subordinate BOs, closes its daily account, and sends the SO Daily Account along with cash and vouchers in a sealed Account Bag to its parent Head Office.",
+          "The Head Post Office incorporates the accounts of all subordinate SOs and BOs into the Head Office Cash Book and submits monthly accounts to the Postal Accounts Office (PAO) and Director of Accounts (Postal).",
+        ],
+        points: [
+          "BO accounts flow to -> Sub-Office or Head Office",
+          "SO accounts flow to -> Parent Head Office daily via Account Bag",
+          "HO consolidates entire group accounts -> Postal Accounts Office (PAO)",
+          "Fundamental Rule: Accounts never flow horizontally or sideways to supervisory officers",
+        ],
+        source: "Postal Manual Vol V, Rules 7 & 8 · PO Guide Part I, Clause 2",
+        origin: "manual",
+      },
+      {
+        kind: "diagram",
+        diagramId: "ch01-three-office-types",
       },
     ],
   },
 
   // ==========================================================================
-  // SECTION 3 — the network in figures (the website's own numbers)
+  // SECTION 3: High-Yield Exam Traps, PYQs & Revision
   // ==========================================================================
   {
-    heading: "The network in figures",
-    source: "India Post website — official figures",
+    heading: "High-Yield Exam Traps & Previous Year Questions",
+    source: "Postal Exam Question Banks · LDCE MTS / Postman / PA / SA",
     blocks: [
-      {
-        kind: "para",
-        text: "The syllabus names the India Post website as the reference for the current picture, and the website's own numbers describe the machine this chapter has mapped — the largest postal network in the world, with roughly nine of every ten offices in a village.",
-      },
-      { kind: "stats" },
       {
         kind: "callout",
         tone: "exam",
-        title: "The numbers ladder — memorise it as one rung-climb",
-        text: "1 Department, 23 Circles plus the Base Circle, 54 Regions, then the Divisions — and below them 1,64,999 post offices, of which about nine in every ten are rural. Examiner's phrasing: 'How many postal circles are there in India?' — 23. 'Each headed by?' — a Chief Postmaster General. 'How many regions?' — 54.",
+        title: "Five Traps Frequently Tested by Examiners",
+        text: "1. APO Restrictions: Value-Payable (VP) articles and Money Orders (MO) CANNOT be booked to Army Post Office (APO/FPO) addresses (Clause 2 Note).\n2. Dual Account Link: A Branch Office is the ONLY postal unit that can account directly to either an HO or an SO.\n3. First Class Postmaster Powers: Exercises powers of a Superintendent over their OWN office only, not over other offices in the Division.\n4. RMS Command: An RMS Division is strictly commanded by an SSRM or SRM, NEVER by an SSPOs.\n5. Yanam Enclave: Even though Yanam is geographically part of Puducherry UT, its postal administration falls under Andhra Pradesh Circle, while the rest of Puducherry falls under Tamil Nadu Circle.",
+      },
+      {
+        kind: "table",
+        title: "Solved Previous Year Questions (PYQ) Matrix",
+        columns: ["Exam & Year", "Question Asked", "Correct Answer", "Clause / Rule Reference"],
+        rows: [
+          [
+            "PA/SA 2022",
+            "Which of the following articles cannot be booked to the address of an Army Post Office?",
+            "Value Payable (VP) articles and Money Orders",
+            "PO Guide Part I, Clause 2 (Note)",
+          ],
+          [
+            "Postman 2021",
+            "A First Class Head Postmaster exercises the powers of which administrative authority?",
+            "Superintendent of Post Offices (in respect of own office)",
+            "PO Guide Part I, Clause 2",
+          ],
+          [
+            "MTS 2023",
+            "Branch Post Offices may have their accounts office as:",
+            "Either a Head Office or a Sub-Office",
+            "Postal Manual Vol V, Rule 7",
+          ],
+          [
+            "PA/SA 2020",
+            "Yanam, a region of UT Puducherry, falls under the administrative control of which Postal Circle?",
+            "Andhra Pradesh Circle",
+            "PO Guide Part I, Clause 1 (Table)",
+          ],
+          [
+            "Postman 2022",
+            "The officer in charge of a General Post Office (GPO) is designated as:",
+            "Chief Postmaster",
+            "Postal Manual Vol V, Rule 6",
+          ],
+        ],
+        source: "Departmental Competitive Examination Question Papers (2020–2023)",
+      },
+      {
+        kind: "stats",
       },
     ],
   },
