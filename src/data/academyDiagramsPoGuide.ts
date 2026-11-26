@@ -324,7 +324,7 @@ const ch03: ChapterVisualPack = {
         { label: "Presented at the counter", sub: "Never dropped in a letter box" },
         { label: "Postage plus Rs 19 fee prepaid", sub: "Both, at the time of booking" },
         { label: "'R' label affixed", sub: "With a unique registration number" },
-        { label: "Register entry and FR-1 receipt", sub: "The receipt is the proof of posting" },
+        { label: "Register entry and RP-51 receipt", sub: "The receipt is the proof of posting" },
         { label: "Sealed bundle with the AR-1 list", sub: "Registered mail travels on its own list" },
         { label: "Signed count at every exchange", sub: "The chain of custody" },
         { label: "Personal delivery", sub: "Against the addressee's signature" },
@@ -336,7 +336,7 @@ const ch03: ChapterVisualPack = {
       id: "ch03-fee-card",
       title: "The fee card of registered post",
       caption:
-        "Fees, caps and time limits for registered articles, from the ordinary registration fee to the six-month claim window.",
+        "Fees, caps and time limits for registered articles, from the ordinary registration fee to the three-month claim window.",
       tone: "teal",
       columns: ["Item", "Present figure", "Notes"],
       rows: [
@@ -358,12 +358,12 @@ const ch03: ChapterVisualPack = {
         {
           label: "Compensation cap",
           sub: "Ordinary registered article",
-          cells: ["Rs 1,000", "Or the actual value, whichever is less"],
+          cells: ["Rs 100", "Or the actual value, whichever is less"],
         },
         {
           label: "Claim window",
           sub: "For loss of the article",
-          cells: ["6 months", "From booking, with the original receipt"],
+          cells: ["3 months", "From the date of posting, with the original receipt"],
         },
         {
           label: "Retention at the delivery office",
@@ -395,9 +395,9 @@ const ch03: ChapterVisualPack = {
           sub: "Booked on payment of the fee",
           rows: [
             "Counter booking only",
-            "FR-1 receipt with a unique number",
+            "RP-51 receipt with a unique number",
             "Personal delivery against signature",
-            "Compensation up to Rs 1,000",
+            "Compensation up to Rs 100",
           ],
         },
       ],
@@ -427,16 +427,16 @@ const ch03: ChapterVisualPack = {
     },
     {
       label: "Compensation cap",
-      value: "Rs 1,000",
-      numeric: 1000,
+      value: "Rs 100",
+      numeric: 100,
       sub: "Or the actual value, whichever is less",
       source: "PO Guide Part I, Section II, Clause 170",
     },
     {
       label: "Claim window",
-      value: "6 months",
-      numeric: 6,
-      sub: "From the date of booking, with the receipt",
+      value: "3 months",
+      numeric: 3,
+      sub: "From the date of posting, with the receipt",
       source: "PO Guide Part I, Section II, Clause 170",
     },
   ],
@@ -941,7 +941,7 @@ const ch08: ChapterVisualPack = {
           label: "Registered",
           sub: "Proof and tracking",
           rows: [
-            "Compensation capped at Rs 1,000",
+            "Compensation capped at Rs 100",
             "Fee Rs 19",
             "Signature of the addressee at delivery",
             "Optional for most articles",

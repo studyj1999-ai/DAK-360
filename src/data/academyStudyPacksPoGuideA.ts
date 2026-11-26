@@ -247,7 +247,7 @@ export const studyPacksPoGuideA: StudyPack[] = [
       },
       {
         heading: "Compensation: what a lost registered article is worth",
-        text: "If a registered article is lost, mis-delivered or damaged in the post, the sender may claim compensation. For an ordinary registered article the limit is Rs 1,000 or the actual value of the contents, whichever is less — which is why valuable contents are excluded and must travel insured, where the cover runs to the full insured value. The claim must be lodged within six months of the date of posting, supported by the receipt granted at booking; a claim without the receipt or beyond the window fails. Compensation is refused where the loss flows from force majeure such as flood, fire or riot, from the sender's own faulty packing, or from contents whose transmission was itself prohibited.",
+        text: "If a registered article is lost, mis-delivered or damaged in the post, the sender may claim compensation. For an ordinary registered article the limit is Rs 100 or the actual value of the contents, whichever is less — granted by the Head of the Circle as an act of grace, which is why valuable contents are excluded and must travel insured, where the cover runs to the full insured value. The claim must be lodged within three months of the date of posting, supported by the receipt granted at booking; a claim without the receipt or beyond the window fails. Compensation is refused where the loss flows from force majeure such as flood, fire or riot, from the sender's own faulty packing, or from contents whose transmission was itself prohibited.",
       },
     ],
     officialExtracts: [
@@ -263,7 +263,7 @@ export const studyPacksPoGuideA: StudyPack[] = [
       },
       {
         heading: "Compensation for loss",
-        text: "Compensation for the loss, mis-delivery or damage of a registered article is payable up to the prescribed limit — Rs 1,000 or the actual value of the article, whichever is less — on application within six months of the date of posting, supported by the receipt. No compensation is payable where the loss arose from force majeure, from the sender's own fault in packing, or from prohibited contents.",
+        text: "Compensation for the loss, mis-delivery or damage of a registered article is payable up to the prescribed limit — Rs 100 or the actual value of the article, whichever is less — on application within 3 months of the date of posting, supported by the receipt. No compensation is payable where the loss arose from force majeure, from the sender's own fault in packing, or from prohibited contents.",
         source: "PO Guide Part I, Section II, Clause 170",
       },
     ],
@@ -281,8 +281,8 @@ export const studyPacksPoGuideA: StudyPack[] = [
           ["Late fee", "As prescribed", "Booking after the late-fee cut-off time"],
           [
             "Compensation limit (loss)",
-            "Rs 1,000 or the actual value, whichever is less",
-            "Claim within 6 months of posting with the original receipt",
+            "Rs 100 or the actual value, whichever is less",
+            "Claim within 3 months of posting with the original receipt",
           ],
         ],
         source: "PO Guide Part I, Section II (registration)",
