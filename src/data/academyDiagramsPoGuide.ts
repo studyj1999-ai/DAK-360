@@ -28,7 +28,7 @@ const ch01: ChapterVisualPack = {
       title: "From the Directorate to the village Branch Office",
       caption:
         "The whole chain of command in one tree: Directorate at the top, Circles and Regions in the middle, and the three classes of post offices at the bottom.",
-      tone: "rose",
+      tone: "teal",
       root: {
         label: "Department of Posts",
         sub: "Ministry of Communications, Government of India",

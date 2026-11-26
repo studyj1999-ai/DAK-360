@@ -213,7 +213,7 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
     <div className="space-y-4">
       <div className="flex justify-center">
         <span
-          className={`inline-flex max-w-full flex-col items-center rounded-2xl bg-gradient-to-br ${tone.grad} px-5 py-2.5 text-center text-white shadow-lg`}
+          className={`inline-flex max-w-full min-w-0 flex-col items-center rounded-2xl bg-gradient-to-br ${tone.grad} px-5 py-2.5 text-center text-white shadow-lg break-words [overflow-wrap:anywhere]`}
         >
           <span className="text-sm font-black leading-5">{diagram.root.label}</span>
           {diagram.root.sub && (
@@ -230,7 +230,7 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
         {diagram.branches.map((branch) => (
           <div
             key={branch.label}
-            className={`rounded-xl border ${tone.edge} ${tone.soft} p-3.5`}
+            className={`min-w-0 break-words rounded-xl border ${tone.edge} ${tone.soft} p-3.5 [overflow-wrap:anywhere]`}
           >
             <p className="text-[13px] font-black leading-5">{branch.label}</p>
             {branch.sub && (
@@ -242,7 +242,7 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
               {branch.children.map((child) => (
                 <li
                   key={child.label}
-                  className={`rounded-lg border-l-[3px] ${tone.bar} bg-card px-2.5 py-1.5`}
+                  className={`min-w-0 break-words rounded-lg border-l-[3px] ${tone.bar} bg-card px-2.5 py-1.5 [overflow-wrap:anywhere]`}
                 >
                   <p className="text-xs font-bold leading-4">{child.label}</p>
                   {child.sub && (
