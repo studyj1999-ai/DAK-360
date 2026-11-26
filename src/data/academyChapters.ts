@@ -161,6 +161,14 @@ export type ChapterSectionBlock =
       /** Plain-English decode for a zero-knowledge candidate. */
       decode: string;
       source: string;
+    }
+  /** A solved exam question with its model answer — a self-contained
+   *  Q&A card for the exam-readiness sections. */
+  | {
+      kind: "qa";
+      question: string;
+      answer: string;
+      source?: string;
     };
 
 /** A structured section of a chapter. `heading` MUST come from the

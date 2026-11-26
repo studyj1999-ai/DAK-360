@@ -576,6 +576,32 @@ function SectionBlockView({
     );
   }
 
+  if (block.kind === "qa") {
+    return (
+      <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/40 px-4 py-3 sm:px-5">
+          <p className="flex items-start gap-2">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-foreground text-[10px] font-black text-background">
+              Q
+            </span>
+            <span className="text-[15px] font-black leading-7 text-foreground/95">{block.question}</span>
+          </p>
+        </div>
+        <div className="bg-emerald-50/50 px-4 py-4 dark:bg-emerald-950/15 sm:px-5">
+          <p className="flex items-start gap-2">
+            <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-[10px] font-black text-white">
+              A
+            </span>
+            <span className="text-sm leading-7 text-foreground/90">{block.answer}</span>
+          </p>
+          {block.source && (
+            <p className="mt-2.5 pl-8 font-mono text-[10px] text-muted-foreground">{block.source}</p>
+          )}
+        </div>
+      </figure>
+    );
+  }
+
   // block.kind === "quote"
   return (
     <figure className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
