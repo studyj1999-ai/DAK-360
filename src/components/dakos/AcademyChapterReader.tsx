@@ -698,8 +698,6 @@ export default function AcademyChapterReader({
   const minutes = chapterReadingMinutes(chapter);
   const next = nextChapterInTrack(examTrack, chapter.id);
   const previous = previousChapterInTrack(examTrack, chapter.id);
-  const crossBookNext = next && next.book.id !== book.id;
-  const crossBookPrev = previous && previous.book.id !== book.id;
   const alsoIn = examTrack.papers.length > 1 ? alsoAskedIn(chapter.id) : null;
   const paperTag = examTrack.papers.length === 1 ? "Part A" : chapter.paper;
   const paragraphs = chapter.detailedExplanation.split(/\n\n+/).filter(Boolean);
@@ -1258,75 +1256,62 @@ export default function AcademyChapterReader({
                     ))}
                   </ul>
 
-                  {/* The finish line — no recap prose, just the close. */}
-                  <div className={`overflow-hidden rounded-2xl bg-gradient-to-br ${book.palette.gradient} p-5 text-white shadow-lg sm:p-6`}>
-                    <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-white/85">
-                      <Timer className="h-3.5 w-3.5" /> Finish line
-                    </p>
-                    <h3 className="mt-2 text-xl font-black leading-snug">Chapter {indexInBook + 1} complete.</h3>
-                    <p className="mt-1.5 max-w-xl text-sm leading-6 text-white/85">
-                      {read
-                        ? "Marked as read — your progress is saved. Keep the streak going."
-                        : "Mark it read to save your progress, then keep the streak going."}
-                    </p>
-                    {next && (
+                  {/* ── End-of-chapter completion & navigation ──────────────── */}
+                  <div className="mt-8 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      {/* Left: Mark as completed status toggle */}
                       <button
                         type="button"
-                        onClick={() => {
-                          if (!read) onToggleRead();
-                          onOpenChapter(next.book, next.chapter);
-                        }}
-                        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-black text-gray-900 shadow-md transition hover:opacity-90"
+                        onClick={onToggleRead}
+                        className={`inline-flex items-center gap-2 self-start rounded-xl border px-3.5 py-2 text-xs font-bold transition sm:self-auto ${
+                          read
+                            ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
+                            : "border-border bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
+                        }`}
                       >
-                        {read ? "Continue" : "Mark read & continue"} · Ch {next.book.chapters.findIndex((c) => c.id === next.chapter.id) + 1}
-                        <ArrowRight className="h-4 w-4" />
+                        <CheckCircle2 className={`h-4 w-4 ${read ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`} />
+                        <span>{read ? "Chapter completed" : "Mark as completed"}</span>
                       </button>
-                    )}
-                  </div>
 
-                  {/* Chapter navigation */}
-                  <nav aria-label="Chapter navigation" className="grid gap-3 sm:grid-cols-2">
-                    {previous ? (
-                      <button
-                        type="button"
-                        onClick={() => onOpenChapter(previous.book, previous.chapter)}
-                        className="group flex items-center gap-3 rounded-2xl border bg-card p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                      >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground transition group-hover:bg-foreground group-hover:text-background">
-                          <ChevronLeft className="h-4.5 w-4.5" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
-                            {crossBookPrev ? `Previous book · ${previous.book.shortTitle}` : "Previous chapter"}
+                      {/* Right: Chapter navigation */}
+                      <div className="flex items-center gap-2 self-end sm:self-auto">
+                        {previous && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenChapter(previous.book, previous.chapter)}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-2 text-xs font-bold text-foreground transition hover:bg-muted"
+                            title={previous.chapter.syllabusTopic}
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                            <span className="hidden sm:inline">Prev Chapter</span>
+                            <span className="sm:hidden">Prev</span>
+                          </button>
+                        )}
+                        {next ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!read) onToggleRead();
+                              onOpenChapter(next.book, next.chapter);
+                            }}
+                            className={`inline-flex items-center gap-2 rounded-xl bg-gradient-to-br ${book.palette.gradient} px-4 py-2 text-xs font-black text-white shadow-sm transition hover:opacity-90`}
+                          >
+                            <span>
+                              Next: Ch {next.book.chapters.findIndex((c) => c.id === next.chapter.id) + 1}
+                            </span>
+                            <span className="hidden max-w-[180px] truncate md:inline opacity-90">
+                              · {next.chapter.syllabusTopic}
+                            </span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        ) : (
+                          <span className="inline-flex items-center rounded-xl border border-dashed px-3 py-2 text-xs font-bold text-muted-foreground">
+                            Course completed
                           </span>
-                          <span className="mt-0.5 block truncate text-sm font-bold">{previous.chapter.syllabusTopic}</span>
-                        </span>
-                      </button>
-                    ) : (
-                      <span className="hidden sm:block" aria-hidden />
-                    )}
-                    {next ? (
-                      <button
-                        type="button"
-                        onClick={() => onOpenChapter(next.book, next.chapter)}
-                        className="group flex items-center justify-end gap-3 rounded-2xl border bg-card p-4 text-right shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                      >
-                        <span className="min-w-0">
-                          <span className="block text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
-                            {crossBookNext ? `Next book · ${next.book.shortTitle}` : "Next chapter"}
-                          </span>
-                          <span className="mt-0.5 block truncate text-sm font-bold">{next.chapter.syllabusTopic}</span>
-                        </span>
-                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${book.palette.gradient} text-white shadow-md`}>
-                          <ChevronRight className="h-4.5 w-4.5" />
-                        </span>
-                      </button>
-                    ) : (
-                      <div className="flex items-center justify-end rounded-2xl border border-dashed bg-muted/40 p-4 text-right">
-                        <span className="text-xs font-bold text-muted-foreground">You reached the end of this exam&apos;s study materials.</span>
+                        )}
                       </div>
-                    )}
-                  </nav>
+                    </div>
+                  </div>
                 </>
               )}
             </section>
