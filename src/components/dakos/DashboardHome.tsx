@@ -42,13 +42,11 @@ type SectionId =
   | "pincode"
   | "barcode"
   | "notifications"
-  | "circulars"
   | "calculators"
   | "assistant"
-  | "circulars"
   | "settings"
   | "calendar"
-  | "circulars";
+  | "developer";
 
 interface Props {
   role: UserRole;
@@ -115,15 +113,42 @@ const ROLE_HOME: Record<UserRole, {
   aiPrompts: string[];
 }> = {
   ASPIRANT: {
-    edgeDesc: "Exam preparation — the Academy, the PYQ bank and the arithmetic the paper actually asks.",
-    // No shortcut cards: an aspirant card is only shown when it opens the
-    // exact promised destination — the generic Academy/Calculators hops
-    // did not, so they were removed rather than kept as dead promises.
-    cards: [],
+    edgeDesc: "Exam preparation — Paper I & II syllabus, multi-circle solved PYQs, and statutory rules vault.",
+    cards: [
+      {
+        icon: GraduationCap,
+        title: "Postal Academy (Syllabus)",
+        desc: "PO Guide Part I, Postal Manuals Vol V, VI & VII with visual diagrams",
+        to: "academy",
+        gradient: "from-blue-600 to-indigo-700",
+      },
+      {
+        icon: BookOpen,
+        title: "Rules & Circulars Feed",
+        desc: "Official Directorate orders, acts, and statutory clause citations",
+        to: "circulars",
+        gradient: "from-amber-500 to-orange-600",
+      },
+      {
+        icon: Calculator,
+        title: "Postal Maths & Calculators",
+        desc: "Tariff calculators and syllabus arithmetic reference",
+        to: "calculators",
+        gradient: "from-teal-500 to-emerald-600",
+      },
+      {
+        icon: Bell,
+        title: "Official Notifications",
+        desc: "Live Directorate orders, exam schedules & OM releases",
+        to: "notifications",
+        gradient: "from-rose-500 to-red-600",
+      },
+    ],
     aiPrompts: [
-      "Explain the 23 postal circles with a mnemonic",
-      "Give me a PYQ-style question on Speed Post tariffs",
-      "Quiz me on PO Guide Part I",
+      "Explain the 23 postal circles with their headquarters and exceptions",
+      "What are the working hours and permitted business of Night Post Offices?",
+      "What is the staff deputation ratio from Dept of Posts in Army Postal Service?",
+      "Give me 5 high-yield PYQs on PO Guide Part I Clauses 1 to 4",
     ],
   },
   EMPLOYEE: {
