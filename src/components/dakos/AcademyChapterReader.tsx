@@ -334,16 +334,45 @@ function SectionBlockView({
 
   if (block.kind === "table") {
     return (
-      <div className="overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
+      <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-teal-200/80 bg-card shadow-sm dark:border-teal-900/50">
         <div className="border-b border-teal-100 bg-teal-50/70 px-4 py-2.5 dark:border-teal-900/50 dark:bg-teal-950/25">
-          <p className="text-xs font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200">{block.title}</p>
+          <p className="break-words text-xs font-black uppercase tracking-[0.12em] text-teal-800 dark:text-teal-200 [overflow-wrap:anywhere]">{block.title}</p>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+
+        {/* Phone layout: each row becomes a readable definition card. This
+            avoids forcing a multi-column table wider than the reading pane. */}
+        <div className="grid gap-2.5 p-3 sm:hidden">
+          {block.rows.map((row, ri) => (
+            <article key={ri} className="min-w-0 rounded-xl border border-border/80 bg-background p-3">
+              <h3 className="break-words text-sm font-black leading-6 text-foreground [overflow-wrap:anywhere]">
+                {row[0] ?? `Item ${ri + 1}`}
+              </h3>
+              {block.columns.length > 1 && (
+                <dl className="mt-2.5 space-y-2.5">
+                  {block.columns.slice(1).map((column, ci) => {
+                    const value = row[ci + 1];
+                    if (value == null || value === "") return null;
+                    return (
+                      <div key={`${column}-${ci}`} className="min-w-0 border-t border-border/70 pt-2 first:border-0 first:pt-0">
+                        <dt className="text-[9px] font-black uppercase tracking-[0.12em] text-muted-foreground">{column}</dt>
+                        <dd className="mt-0.5 break-words text-xs leading-5 text-foreground/85 [overflow-wrap:anywhere]">{value}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              )}
+            </article>
+          ))}
+        </div>
+
+        {/* Larger screens retain the comparison table; horizontal scrolling is
+            constrained to this frame if a very wide matrix needs it. */}
+        <div className="hidden max-w-full overflow-x-auto overscroll-x-contain sm:block">
+          <table className="w-full min-w-[38rem] table-fixed text-sm">
             <thead>
               <tr className="border-b border-border bg-muted/40">
                 {block.columns.map((col) => (
-                  <th key={col} className="whitespace-nowrap px-4 py-2.5 text-left text-[11px] font-black uppercase tracking-wider text-muted-foreground">
+                  <th key={col} className="break-words px-4 py-2.5 text-left text-[10px] font-black uppercase tracking-wider text-muted-foreground [overflow-wrap:anywhere]">
                     {col}
                   </th>
                 ))}
@@ -362,14 +391,15 @@ function SectionBlockView({
             </tbody>
           </table>
         </div>
+
         {block.note && (
           <div className="border-t border-border bg-muted/30 px-4 py-2.5">
             <p className="break-words text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{block.note}</p>
           </div>
         )}
         {block.source && (
-          <div className="border-t border-border px-4 py-2">
-            <p className="font-mono text-[10px] text-muted-foreground">{block.source}</p>
+          <div className="min-w-0 border-t border-border px-4 py-2">
+            <p className="break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>
           </div>
         )}
       </div>
@@ -946,7 +976,7 @@ export default function AcademyChapterReader({
   );
 
   return (
-    <div className="space-y-6 pb-8 sm:space-y-8">
+    <div className="w-full min-w-0 max-w-full space-y-6 overflow-x-clip pb-8 sm:space-y-8">
       {/* ── Sticky reading bar ─────────────────────────────────────────── */}
       <div
         className={`sticky z-30 -top-4 -mx-1 border-b border-border bg-background transition-all duration-300 lg:-top-6 ${
@@ -1051,7 +1081,7 @@ export default function AcademyChapterReader({
       </div>
 
       {/* ── Reading body: page rail + the continuous flow ──────────────── */}
-      <div className="mx-auto flex max-w-5xl items-start gap-8">
+      <div className="mx-auto flex w-full min-w-0 max-w-5xl items-start gap-8">
         <nav
           aria-label="Pages"
           className="sticky top-24 hidden w-48 shrink-0 overflow-y-auto pb-2 pr-1 max-h-[calc(100vh-10.5rem)] xl:block [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border"
@@ -1083,7 +1113,7 @@ export default function AcademyChapterReader({
         {/* The continuous chapter — every page in one flow, the page
             number following the scroll. */}
         <article
-          className="mx-auto w-full max-w-3xl space-y-14 sm:space-y-16"
+          className="mx-auto w-full min-w-0 max-w-3xl space-y-14 sm:space-y-16"
           aria-label={`Chapter content — ${totalPages} pages`}
           onClick={(event) => {
             // Kindle-style: a tap on the reading area toggles the HUD;
@@ -1100,7 +1130,7 @@ export default function AcademyChapterReader({
               ref={setSectionRef(i)}
               id={`reader-page-${i + 1}`}
               aria-label={`${p.label} — page ${i + 1} of ${totalPages}`}
-              className="scroll-mt-24 space-y-4"
+              className="min-w-0 max-w-full scroll-mt-24 space-y-4"
             >
               {/* ── PAGE: Introduction — the chapter brief ─────────────── */}
               {p.kind === "opening" && (

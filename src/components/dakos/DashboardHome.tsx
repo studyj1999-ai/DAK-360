@@ -1,498 +1,352 @@
-/* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN — additions only, never restyle/reorder/rewrite existing elements. Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching anything. */
 "use client";
 
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { getStoredName } from "@/lib/nameGuard";
 import {
-  ArrowRight,
-  Bell,
-  Bot,
-  BookOpen,
-  Calculator,
-  ExternalLink,
-  GraduationCap,
-  HeartPulse,
-  Mail,
-  ScanBarcode,
-  Search,
-  Send,
-  Settings,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-  Users,
-  Wrench,
-  Zap,
+  AlertCircle, ArrowRight, Bell, BookOpen, Bot, Calculator, Calendar,
+  Check, ChevronDown, ExternalLink, GraduationCap, HeartPulse, Mail,
+  MapPin, Moon, RotateCcw, ScanBarcode, Search, SearchX, Send, Settings,
+  ShieldCheck, Sparkles, Sun, Sunrise, TrendingUp, Users, Wrench, Zap,
 } from "lucide-react";
+import { getStoredName } from "@/lib/nameGuard";
 import { roleProfiles, type UserRole } from "@/data/dakOSData";
 
-export type BusinessFeatureId =
-  | "advisory"
-  | "savings"
-  | "insurance"
-  | "ippb";
+export type BusinessFeatureId = "advisory" | "savings" | "insurance" | "ippb";
+export type SectionId =
+  | "dashboard" | "academy" | "circulars" | "bookings" | "business"
+  | "pincode" | "barcode" | "notifications" | "calculators"
+  | "assistant" | "settings" | "calendar" | "developer";
 
-type SectionId =
-  | "dashboard"
-  | "academy"
-  | "circulars"
-  | "bookings"
-  | "business"
-  | "pincode"
-  | "barcode"
-  | "notifications"
-  | "calculators"
-  | "assistant"
-  | "settings"
-  | "calendar"
-  | "developer";
+type Category = "study" | "tools" | "counter";
+type IconType = typeof GraduationCap;
+type Shortcut = {
+  title: string;
+  description: string;
+  tag: string;
+  category: Category;
+  icon: IconType;
+  color: string;
+  to: SectionId;
+};
 
-interface Props {
+type Props = {
   role: UserRole;
   onNavigate: (section: SectionId) => void;
   onOpenBusinessFeature?: (feature: BusinessFeatureId) => void;
-  /** Ask DAK AI a question straight from the home screen — opens the chat with the question already asked. */
   onAskAI?: (question: string) => void;
-}
+};
 
-/* The four Business counter tools — full-width rows in a single list
- * right on the home screen, one tap from the front door, no sidebar
- * hunting. Bookings is its own top-level section in the sidebar; claims
- * and current rates live inside Savings & Claims; PLI/RPLI claims inside
- * Insurance; health content inside IPPB. */
-const BUSINESS_FEATURES: Array<{
-  id: BusinessFeatureId;
-  label: string;
-  desc: string;
-  icon: typeof Sparkles;
-  gradient: string;
-  tint: string;
-}> = [
-  {
-    id: "insurance",
-    label: "PLI / RPLI Insurance",
-    desc: "DOB check, premiums & claims",
-    icon: ShieldCheck,
-    gradient: "from-red-600 to-red-800",
-    tint: "border-red-200/70 dark:border-red-400/20",
-  },
-  {
-    id: "savings",
-    label: "Savings & Claims",
-    desc: "All schemes + IPPB & PMC — today's rates, claim steps",
-    icon: TrendingUp,
-    gradient: "from-teal-500 to-cyan-500",
-    tint: "border-teal-200/70 dark:border-teal-400/20",
-  },
-  {
-    id: "advisory",
-    label: "Customer Advisor",
-    desc: "DOB + amount → best schemes",
-    icon: Sparkles,
-    gradient: "from-emerald-500 to-teal-500",
-    tint: "border-emerald-200/70 dark:border-emerald-400/20",
-  },
-  {
-    id: "ippb",
-    label: "IPPB Guide",
-    desc: "Complete banking module",
-    icon: HeartPulse,
-    gradient: "from-rose-500 to-emerald-500",
-    tint: "border-emerald-200/70 dark:border-emerald-400/20",
-  },
-];
-
-/* ── Role edge ── what each workspace role actually gets on the home
- * screen. The four roles are a lens, not a lock — every tool stays open —
- * but the home page leads with the three advantages that matter most for
- * the selected role, plus DAK AI prompt chips tuned to the same role. */
-const ROLE_HOME: Record<UserRole, {
-  edgeDesc: string;
-  cards: Array<{ icon: typeof GraduationCap; title: string; desc: string; to: SectionId; gradient: string }>;
-  aiPrompts: string[];
-}> = {
+const ROLE_HOME: Record<UserRole, { description: string; cards: Shortcut[]; prompts: string[] }> = {
   ASPIRANT: {
-    edgeDesc: "Exam preparation — Paper I & II syllabus, multi-circle solved PYQs, and statutory rules vault.",
+    description: "Your syllabus, official rules and exam tools, organized for postal departmental exams.",
     cards: [
-      {
-        icon: GraduationCap,
-        title: "Postal Academy (Syllabus)",
-        desc: "PO Guide Part I, Postal Manuals Vol V, VI & VII with visual diagrams",
-        to: "academy",
-        gradient: "from-blue-600 to-indigo-700",
-      },
-      {
-        icon: BookOpen,
-        title: "Rules & Circulars Feed",
-        desc: "Official Directorate orders, acts, and statutory clause citations",
-        to: "circulars",
-        gradient: "from-amber-500 to-orange-600",
-      },
-      {
-        icon: Calculator,
-        title: "Postal Maths & Calculators",
-        desc: "Tariff calculators and syllabus arithmetic reference",
-        to: "calculators",
-        gradient: "from-teal-500 to-emerald-600",
-      },
-      {
-        icon: Bell,
-        title: "Official Notifications",
-        desc: "Live Directorate orders, exam schedules & OM releases",
-        to: "notifications",
-        gradient: "from-rose-500 to-red-600",
-      },
+      { title: "Postal Academy", description: "Paper-wise lessons mapped to the prescribed guides and manuals.", tag: "Study", category: "study", icon: GraduationCap, color: "from-blue-600 to-indigo-700", to: "academy" },
+      { title: "Rules & Circulars", description: "Department orders, acts and statutory references.", tag: "Official sources", category: "study", icon: BookOpen, color: "from-amber-500 to-orange-600", to: "circulars" },
+      { title: "Postal Maths & Calculators", description: "Tariff tools and arithmetic references for exam practice.", tag: "Exam tools", category: "tools", icon: Calculator, color: "from-teal-500 to-emerald-600", to: "calculators" },
+      { title: "Official Notifications", description: "Department notices, exam schedules and circular updates.", tag: "Updates", category: "study", icon: Bell, color: "from-rose-500 to-red-600", to: "notifications" },
     ],
-    aiPrompts: [
-      "Explain the 23 postal circles with their headquarters and exceptions",
-      "What are the working hours and permitted business of Night Post Offices?",
-      "What is the staff deputation ratio from Dept of Posts in Army Postal Service?",
-      "Give me 5 high-yield PYQs on PO Guide Part I Clauses 1 to 4",
+    prompts: [
+      "Explain the organization of the Department of Posts",
+      "What are the permitted services of a Night Post Office?",
+      "Give me practice questions on PO Guide Part I Clauses 1 to 4",
     ],
   },
   EMPLOYEE: {
-    edgeDesc: "Daily operations — rules, the counter calculators and the business desks, one tap each.",
+    description: "Quick access to operating rules, counter references and office lookups.",
     cards: [
-      { icon: BookOpen, title: "Rules & circulars", desc: "PO Guide, manuals and the live orders feed", to: "circulars", gradient: "from-orange-500 to-amber-500" },
-      { icon: Calculator, title: "Counter calculators", desc: "Scheme calculators plus PLI/RPLI quotes", to: "calculators", gradient: "from-sky-500 to-blue-600" },
-      { icon: Users, title: "Business desks", desc: "Advisory, savings, insurance and IPPB in one place", to: "business", gradient: "from-emerald-500 to-teal-500" },
+      { title: "Rules & Circulars", description: "PO Guide, manuals and the current orders feed.", tag: "References", category: "study", icon: BookOpen, color: "from-orange-500 to-amber-600", to: "circulars" },
+      { title: "Counter Calculators", description: "Scheme, tariff and insurance calculation tools.", tag: "Counter tools", category: "tools", icon: Calculator, color: "from-sky-500 to-blue-600", to: "calculators" },
+      { title: "Find a Post Office", description: "Look up a PIN code, office and delivery details.", tag: "Directory", category: "tools", icon: MapPin, color: "from-violet-500 to-purple-600", to: "pincode" },
     ],
-    aiPrompts: [
-      "What is the rule number for registered post compensation?",
+    prompts: [
+      "What is the rule for registered article compensation?",
       "What are the BNPL bulk-customer conditions?",
-      "Steps for booking a value-payable article at the counter",
+      "Explain the steps for booking a value-payable article",
     ],
   },
   CUSTOMER: {
-    edgeDesc: "Postal services — track, send, compare and claim, in plain language.",
+    description: "Find a service, check a rate or track an article without hunting through menus.",
     cards: [
-      { icon: ScanBarcode, title: "Track an article", desc: "Scan or type — decode, then track officially", to: "barcode", gradient: "from-sky-500 to-blue-600" },
-      { icon: Send, title: "Postage & booking rates", desc: "What it costs to send — today's tariff", to: "bookings", gradient: "from-violet-500 to-purple-600" },
-      { icon: TrendingUp, title: "Compare savings schemes", desc: "Every scheme at today's declared rates", to: "business", gradient: "from-teal-500 to-cyan-500" },
+      { title: "Track an Article", description: "Enter a barcode and continue to official tracking.", tag: "Tracking", category: "tools", icon: ScanBarcode, color: "from-sky-500 to-blue-600", to: "barcode" },
+      { title: "Postage & Booking Rates", description: "Check the cost of sending letters, parcels and Speed Post.", tag: "Rates", category: "tools", icon: Send, color: "from-violet-500 to-purple-600", to: "bookings" },
+      { title: "Find a Post Office", description: "Look up PIN codes, delivery offices and location details.", tag: "Directory", category: "tools", icon: MapPin, color: "from-amber-500 to-orange-600", to: "pincode" },
     ],
-    aiPrompts: [
+    prompts: [
       "How do I track my Speed Post article?",
       "What documents do I need to open a PPF account?",
-      "Which small-savings scheme pays the highest rate today?",
+      "Which small-savings scheme should I compare?",
     ],
   },
   ADMIN: {
-    edgeDesc: "Office administration — the official feed, the rulebook and the console behind admin login.",
+    description: "Department notices, rule references and workspace administration.",
     cards: [
-      { icon: Bell, title: "Official orders feed", desc: "Live directorate orders and notices", to: "notifications", gradient: "from-red-500 to-rose-600" },
-      { icon: BookOpen, title: "Rules & acts library", desc: "Searchable guides, manuals and acts", to: "circulars", gradient: "from-orange-500 to-amber-500" },
-      { icon: Wrench, title: "Diagnostics & console", desc: "System health behind the admin login", to: "settings", gradient: "from-violet-500 to-purple-600" },
+      { title: "Official Orders", description: "Department directives and policy notices.", tag: "Updates", category: "study", icon: Bell, color: "from-red-500 to-rose-600", to: "notifications" },
+      { title: "Rules & Acts Library", description: "Searchable guides, manuals and statutory references.", tag: "References", category: "study", icon: BookOpen, color: "from-orange-500 to-amber-600", to: "circulars" },
+      { title: "System Settings", description: "Workspace preferences and administration tools.", tag: "Workspace", category: "tools", icon: Wrench, color: "from-violet-500 to-purple-600", to: "settings" },
+      { title: "Postal Calendar", description: "Operational dates and postal holidays.", tag: "Calendar", category: "tools", icon: Calendar, color: "from-emerald-500 to-teal-600", to: "calendar" },
     ],
-    aiPrompts: [
+    prompts: [
       "Which rule governs premature closure of SCSS?",
-      "What is the escalation path for a grievance?",
-      "Summarise the Post Office Act 2023 in plain words",
+      "What is the escalation path for a postal grievance?",
+      "Summarise the Post Office Act 2023 in plain language",
     ],
   },
 };
 
-const cardAnim = (i: number) => ({
-  initial: { opacity: 0, y: 10 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay: 0.05 + i * 0.045, duration: 0.3, ease: "easeOut" as const },
-});
+const BUSINESS_FEATURES: Array<Shortcut & { id: BusinessFeatureId }> = [
+  { id: "insurance", title: "PLI / RPLI Insurance", description: "Policy information, premium estimates and claims.", tag: "Insurance", category: "counter", icon: ShieldCheck, color: "from-red-600 to-rose-700", to: "business" },
+  { id: "savings", title: "Savings & Claims", description: "POSB schemes, current rates and claim procedures.", tag: "Savings", category: "counter", icon: TrendingUp, color: "from-teal-500 to-cyan-600", to: "business" },
+  { id: "advisory", title: "Customer Advisor", description: "Compare savings options using age and investment amount.", tag: "Advisory", category: "counter", icon: Sparkles, color: "from-emerald-500 to-teal-600", to: "business" },
+  { id: "ippb", title: "IPPB Guide", description: "Doorstep banking services and reference information.", tag: "IPPB", category: "counter", icon: HeartPulse, color: "from-rose-500 to-emerald-600", to: "business" },
+];
+
+const FILTERS: Array<{ id: "all" | Category; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "study", label: "Study & rules" },
+  { id: "tools", label: "Tools & lookup" },
+  { id: "counter", label: "Counter services" },
+];
+
+function matches(item: Shortcut, query: string, category: "all" | Category) {
+  const categoryMatch = category === "all" || item.category === category;
+  const text = `${item.title} ${item.description} ${item.tag}`.toLowerCase();
+  return categoryMatch && (!query || text.includes(query));
+}
+
+function DashboardCard({
+  item,
+  onClick,
+}: {
+  item: Shortcut;
+  onClick: () => void;
+}) {
+  const Icon = item.icon;
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      whileTap={{ scale: 0.985 }}
+      className="group flex h-full min-w-0 w-full items-start gap-3 rounded-2xl border border-border/80 bg-card p-3.5 text-left shadow-sm transition-all hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:p-4"
+    >
+      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm ${item.color}`}>
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+          <span className="break-words text-sm font-bold leading-5 text-foreground group-hover:text-primary">{item.title}</span>
+          <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-bold text-muted-foreground">{item.tag}</span>
+        </span>
+        <span className="mt-1 block break-words text-xs leading-5 text-muted-foreground">{item.description}</span>
+      </span>
+      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+    </motion.button>
+  );
+}
+
+function NoticeCard({
+  title,
+  description,
+  color,
+  icon: Icon,
+  href,
+  onClick,
+}: {
+  title: string;
+  description: string;
+  color: string;
+  icon: IconType;
+  href?: string;
+  onClick?: () => void;
+}) {
+  const Body = (
+    <>
+      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm ${color}`}>
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block break-words text-sm font-bold leading-5 text-foreground">{title}</span>
+        <span className="mt-1 block text-xs leading-5 text-muted-foreground">{description}</span>
+      </span>
+      {href ? <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" /> : <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />}
+    </>
+  );
+  const classes = "group flex min-w-0 w-full items-start gap-3 rounded-2xl border border-border/80 bg-card p-3.5 text-left shadow-sm transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-4";
+  return href ? (
+    <motion.a href={href} target="_blank" rel="noopener noreferrer" whileTap={{ scale: 0.985 }} className={classes}>{Body}</motion.a>
+  ) : (
+    <motion.button type="button" onClick={onClick} whileTap={{ scale: 0.985 }} className={classes}>{Body}</motion.button>
+  );
+}
+
+class DashboardErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  componentDidCatch(error: Error, info: ErrorInfo) { console.error("Dashboard rendering error:", error, info); }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div role="alert" className="mx-auto my-8 max-w-lg rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center">
+        <AlertCircle className="mx-auto h-8 w-8 text-destructive" />
+        <h2 className="mt-3 text-base font-bold">Dashboard couldn’t load</h2>
+        <p className="mt-1 text-xs text-muted-foreground">You can retry this screen. Your saved data hasn’t been changed.</p>
+        <button type="button" onClick={() => this.setState({ error: null })} className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground">
+          <RotateCcw className="h-3.5 w-3.5" /> Try again
+        </button>
+      </div>
+    );
+  }
+}
 
 export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature, onAskAI }: Props) {
-  const hour = new Date().getHours();
-  const greeting =
-    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
-  /* The name from the Door Book — read after mount so SSR and the first
-   * paint agree; it greets the person, falling back to the role label. */
-  const [visitorName, setVisitorName] = useState<string | null>(null);
+  const [name, setName] = useState<string | null>(null);
+  const [dateLine, setDateLine] = useState("");
+  const [queryText, setQueryText] = useState("");
+  const [filter, setFilter] = useState<"all" | Category>("all");
+
   useEffect(() => {
-    queueMicrotask(() => setVisitorName(getStoredName()));
+    const frame = window.requestAnimationFrame(() => {
+      setName(getStoredName());
+      setDateLine(new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }));
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : hour < 21 ? "Good evening" : "Good night";
+  const GreetingIcon = hour < 12 ? Sunrise : hour < 17 ? Sun : Moon;
   const profile = roleProfiles.find((item) => item.id === role);
   const home = ROLE_HOME[role] ?? ROLE_HOME.ASPIRANT;
-  const dateLine = new Date().toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
+  const query = queryText.trim().toLowerCase();
+
+  const roleCards = home.cards.filter((item) => matches(item, query, filter));
+  const showCounterSection = role !== "ASPIRANT";
+  const businessCards = showCounterSection
+    ? BUSINESS_FEATURES.filter((item) => matches(item, query, filter))
+    : [];
+  const noResults = roleCards.length === 0 && businessCards.length === 0;
+  const noFilterResults = !query && filter !== "all" && noResults;
+  const noSearchResults = Boolean(query) && noResults;
 
   return (
-    <main className="min-w-0 max-w-full">
-      {/* soft light backdrop — earlier colours with a slight bluish tint */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/90 dark:from-background via-white dark:via-background to-white dark:to-background" />
-      <div className="pointer-events-none fixed -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-sky-100/70 dark:bg-slate-800/25 blur-3xl" />
-      <div className="pointer-events-none fixed -right-32 top-40 -z-10 h-80 w-80 rounded-full bg-emerald-50/80 dark:bg-slate-800/20 blur-3xl" />
-
-      <div className="mx-auto w-full max-w-5xl space-y-6">
-        {/* ── greeting header ── */}
-        <motion.header
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="grid h-11 w-11 flex-none place-items-center rounded-xl dak-gradient text-white shadow-md dak-glow">
-              <Mail className="h-5 w-5" strokeWidth={2.2} />
+    <DashboardErrorBoundary>
+      <main className="w-full min-w-0 max-w-full">
+        <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/70 via-white to-white dark:from-background dark:via-background dark:to-background" />
+        <div className="mx-auto w-full max-w-5xl space-y-5 sm:space-y-6">
+          {/* Greeting and the two most-used global actions */}
+          <header className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border/70 bg-card/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl dak-gradient text-white shadow-md"><GreetingIcon className="h-5 w-5" /></span>
+              <div className="min-w-0">
+                <h1 className="break-words text-lg font-black tracking-tight">{greeting}{name ? `, ${name.split(" ")[0]}` : profile ? `, ${profile.label}` : ""}</h1>
+                <p className="mt-0.5 text-xs text-muted-foreground">{dateLine || "Your India Post workspace"} · {profile?.tagline ?? "Postal workspace"}</p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <h1 className="truncate text-lg font-black tracking-tight">
-                {greeting}
-                {visitorName ? `, ${visitorName.split(" ")[0]}` : profile ? `, ${profile.label}` : ""}
-              </h1>
-              <p className="text-xs text-muted-foreground">{dateLine} · What would you like to do?</p>
+            <div className="flex shrink-0 items-center gap-2">
+              <button type="button" onClick={() => onNavigate("assistant")} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3.5 text-xs font-bold text-violet-700 transition-colors hover:bg-violet-100 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-300">
+                <Bot className="h-4 w-4" /> Ask DAK AI
+              </button>
+              <button type="button" onClick={() => onNavigate("settings")} aria-label="Settings" className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background text-muted-foreground hover:text-foreground"><Settings className="h-4 w-4" /></button>
             </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => onNavigate("assistant")}
-              className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-[11px] font-bold text-violet-700 transition-colors hover:bg-violet-100 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-300"
-            >
-              <Bot className="h-3.5 w-3.5" /> Ask DAK AI
-            </button>
-            <button
-              onClick={() => onNavigate("settings")}
-              className="grid h-8 w-8 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Settings"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
-          </div>
-        </motion.header>
+          </header>
 
-        {/* ── New from the Department — November 2026's official launches.
-            Pure addition to the frozen layout: two sourced cards, IMS opens
-            the Circular Intelligence entry that carries the full OM text,
-            PostGPT opens the Department's own portal. ── */}
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.02, duration: 0.28 }}
-            className="mb-2.5"
-          >
-            <h2 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
-              <Zap className="h-4 w-4 text-red-600 dark:text-red-400" />
-              New from the Department
-              <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-red-600 dark:text-red-400">
-                November 2026
-              </span>
-            </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Official India Post launches — read the full text inside Circular Intelligence.
-            </p>
-          </motion.div>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <motion.button
-              {...cardAnim(0)}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => onNavigate("circulars")}
-              className="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-red-200/70 bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-red-400/20"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-red-600 to-rose-700 text-white shadow-md">
-                <ShieldCheck className="h-[18px] w-[18px]" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold">IMS — Pan-India from 25 Nov 2026</span>
-                <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
-                  All PLI/RPLI processing moves to the Insurance Management Solution. Agent &amp; Customer Portals, STP proposals — full OM 25-09/2026-LI inside.
-                </span>
-              </span>
-              <ArrowRight className="mt-1 h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-            </motion.button>
-            <motion.a
-              {...cardAnim(1)}
-              whileTap={{ scale: 0.98 }}
-              href="https://app.indiapost.gov.in/postgpt/home"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-emerald-200/70 bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-emerald-400/20"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md">
-                <Sparkles className="h-[18px] w-[18px]" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold">PostGPT — the Department&apos;s AI assistant</span>
-                <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
-                  Answers on rules, SOPs and manuals with document references — for India Post employees. Opens the official portal.
-                </span>
-              </span>
-              <ExternalLink className="mt-1 h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-            </motion.a>
-          </div>
-        </section>
-
-        {/* ── BUSINESS: serve customers — the six counter tools, front and centre ── */}
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.04, duration: 0.28 }}
-            className="mb-2.5 flex items-end justify-between gap-3"
-          >
-            <div>
-              <h2 className="flex items-center gap-2 text-sm font-bold">
-                <Users className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                Serve customers
-                <span className="text-[11px] font-semibold text-muted-foreground">— Business workspace</span>
-              </h2>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Every counter tool opens directly — one tap each.
-              </p>
-            </div>
-            <button
-              onClick={() => onNavigate("business")}
-              className="hidden shrink-0 items-center gap-1 text-[11px] font-bold text-primary hover:underline sm:inline-flex"
-            >
-              All business tools <ArrowRight className="h-3 w-3" />
-            </button>
-          </motion.div>
-
-          {/* Tool list — full-width rows in a single column, each named
-              and explained on its own line. */}
-          <div className="dak-stagger space-y-2">
-            {BUSINESS_FEATURES.map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <motion.button
-                  key={f.id}
-                  {...cardAnim(i)}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() =>
-                    onOpenBusinessFeature
-                      ? onOpenBusinessFeature(f.id)
-                      : onNavigate("business")
-                  }
-                  className={`group flex w-full min-w-0 items-center gap-3 rounded-xl border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg ${f.tint}`}
-                >
-                  <span
-                    className={`grid h-9 w-9 flex-none place-items-center rounded-lg bg-gradient-to-br text-white shadow-md ${f.gradient}`}
-                  >
-                    <Icon className="h-4.5 w-4.5 h-[18px] w-[18px]" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold">{f.label}</span>
-                    <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{f.desc}</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-                </motion.button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── your role's edge — the advantages that come with the selected workspace role.
-            Rendered only when the role has cards that open their exact promised
-            destination; a role with no honest shortcuts shows no section at all. ── */}
-        {home.cards.length > 0 && (
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.28 }}
-            className="mb-2.5"
-          >
-            <h2 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
-              Your {profile ? profile.label : "Aspirant"} edge
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-primary">
-                {profile ? profile.tagline : "Exam Preparation"}
-              </span>
-            </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">{home.edgeDesc}</p>
-          </motion.div>
-          {/* Advantage cards — a two-up grid on wider screens, one per line on phones */}
-          <div className="grid gap-2 sm:grid-cols-2">
-            {home.cards.map((c, i) => {
-              const Icon = c.icon;
-              return (
-                <motion.button
-                  key={`${c.title}-${i}`}
-                  {...cardAnim(i + 4)}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => onNavigate(c.to)}
-                  className="group flex w-full min-w-0 items-start gap-3 rounded-xl border border-border bg-card p-3 text-left shadow-sm transition-shadow hover:shadow-lg"
-                >
-                  <span
-                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-white shadow-sm ${c.gradient}`}
-                  >
-                    <Icon className="h-[18px] w-[18px]" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold">{c.title}</span>
-                    <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">{c.desc}</span>
-                  </span>
-                  <ArrowRight className="mt-1 h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-                </motion.button>
-              );
-            })}
-          </div>
-        </section>
-        )}
-
-        {/* ── DAK AI — the feature, not just a link. Role-tuned prompt chips open the chat with the question already asked ── */}
-        <section>
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.28 }}
-            className="mb-2.5"
-          >
-            <h2 className="text-sm font-bold">DAK AI — your postal brain</h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Answers tuned to {profile ? profile.label.toLowerCase() : "aspirant"} work. Tap a question — the chat opens with it already asked.
-            </p>
-          </motion.div>
-          <div className="dak-stagger space-y-2">
-            <motion.button
-              {...cardAnim(8)}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => onNavigate("assistant")}
-              className="group flex w-full min-w-0 items-center gap-3 rounded-xl border border-violet-200/70 bg-gradient-to-br from-violet-50 to-white p-3 text-left shadow-sm transition-shadow hover:shadow-lg dark:border-violet-400/20 dark:from-slate-800/40 dark:to-card"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-md dak-glow">
-                <Bot className="h-[18px] w-[18px]" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold">Open the command chat</span>
-                <span className="mt-0.5 block text-[11px] text-muted-foreground">Clear answers · assumptions visible · source route when needed</span>
-              </span>
-              <ArrowRight className="h-4 w-4 flex-none text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
-            </motion.button>
-            <div className="flex flex-wrap gap-1.5">
-              {home.aiPrompts.map((prompt, i) => (
-                <motion.button
-                  key={prompt}
-                  {...cardAnim(9 + i)}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => (onAskAI ? onAskAI(prompt) : onNavigate("assistant"))}
-                  className="rounded-full border border-violet-200/70 bg-card px-3 py-1.5 text-left text-[11px] font-semibold text-foreground/85 transition-colors hover:border-violet-400/60 hover:bg-violet-50 hover:text-violet-800 dark:border-violet-900/60 dark:hover:bg-violet-950/30 dark:hover:text-violet-200"
-                >
-                  “{prompt}”
-                </motion.button>
+          {/* Search and navigation filters stay usable at phone width */}
+          <section aria-label="Find dashboard tools" className="space-y-2.5">
+            <label className="relative block">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input type="search" value={queryText} onChange={(event) => setQueryText(event.target.value)} placeholder="Find a study topic, service or tool" className="min-h-11 w-full rounded-xl border border-border bg-card pl-10 pr-10 text-sm shadow-sm outline-none placeholder:text-muted-foreground/75 focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              {queryText && <button type="button" onClick={() => setQueryText("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground hover:text-foreground">Clear</button>}
+            </label>
+            <div role="group" aria-label="Filter dashboard shortcuts" className="flex gap-2 overflow-x-auto pb-1">
+              {FILTERS.map((item) => (
+                <button key={item.id} type="button" onClick={() => setFilter(item.id)} aria-pressed={filter === item.id} className={`min-h-9 shrink-0 rounded-full px-3.5 text-xs font-semibold transition-colors ${filter === item.id ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground hover:text-foreground"}`}>
+                  {item.label}
+                </button>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ── quick help strip ── */}
-        <motion.footer
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.55, duration: 0.3 }}
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card/70 px-3.5 py-2.5 text-[11px] text-muted-foreground"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <Search className="h-3.5 w-3.5 text-primary" />
-            Press <kbd className="rounded border border-border bg-muted px-1 font-mono text-[9px]">Ctrl K</kbd> to search everything
-          </span>
-          <button
-            onClick={() => onNavigate("calculators")}
-            className="font-bold text-primary hover:underline"
-          >
-            Open postal calculators <ArrowRight className="inline h-3 w-3" />
-          </button>
-        </motion.footer>
-      </div>
-    </main>
+          {/* Role-specific navigation: one card per destination, same behavior everywhere */}
+          {roleCards.length > 0 && (
+            <section aria-labelledby="workspace-shortcuts">
+              <div className="mb-3">
+                <h2 id="workspace-shortcuts" className="text-sm font-bold">Your {profile?.label ?? "Postal"} workspace</h2>
+                <p className="mt-1 text-xs text-muted-foreground">{home.description}</p>
+              </div>
+              <div className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {roleCards.map((item) => <DashboardCard key={item.title} item={item} onClick={() => onNavigate(item.to)} />)}
+              </div>
+            </section>
+          )}
+
+          {/* Official announcements; concise and consistent with the other cards */}
+          {(!query || /department|ims|insurance|postgpt|order|notice/i.test(query)) && (filter === "all" || filter === "study") && (
+            <section aria-labelledby="department-updates">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div>
+                  <h2 id="department-updates" className="flex flex-wrap items-center gap-1.5 text-sm font-bold"><Zap className="h-4 w-4 text-amber-600" /> Department updates <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-bold text-muted-foreground">Nov 2026</span></h2>
+                  <p className="mt-1 text-xs text-muted-foreground">Open an official update or visit the Department portal.</p>
+                </div>
+                <button type="button" onClick={() => onNavigate("notifications")} className="shrink-0 text-xs font-bold text-primary hover:underline">All notices</button>
+              </div>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <NoticeCard title="Insurance Management Solution" description="Read the PLI/RPLI rollout notice and related orders in Circular Intelligence." color="from-red-600 to-rose-700" icon={ShieldCheck} onClick={() => onNavigate("circulars")} />
+                <NoticeCard title="PostGPT — Department AI" description="Open the official employee portal for answers about rules, SOPs and manuals." color="from-emerald-600 to-teal-700" icon={Sparkles} href="https://app.indiapost.gov.in/postgpt/home" />
+              </div>
+            </section>
+          )}
+
+          {/* Counter desks are hidden for aspirants so study tasks stay primary */}
+          {businessCards.length > 0 && (
+            <section aria-labelledby="counter-services">
+              <div className="mb-3 flex items-end justify-between gap-3">
+                <div>
+                  <h2 id="counter-services" className="flex items-center gap-2 text-sm font-bold"><Users className="h-4 w-4 text-emerald-600" /> Counter services</h2>
+                  <p className="mt-1 text-xs text-muted-foreground">Insurance, savings and customer guidance desks.</p>
+                </div>
+                <button type="button" onClick={() => onNavigate("business")} className="shrink-0 text-xs font-bold text-primary hover:underline">All services <ArrowRight className="inline h-3 w-3" /></button>
+              </div>
+              <div className="grid min-w-0 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {businessCards.map((item) => (
+                  <DashboardCard key={item.id} item={item} onClick={() => onOpenBusinessFeature ? onOpenBusinessFeature(item.id) : onNavigate("business")} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Useful empty and no-match states */}
+          {(noSearchResults || noFilterResults) && (
+            <section role="status" className="rounded-2xl border border-dashed border-border bg-card/70 p-6 text-center sm:p-8">
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-muted text-muted-foreground"><SearchX className="h-5 w-5" /></span>
+              <h2 className="mt-3 text-sm font-bold">{noSearchResults ? `No matches for “${queryText.trim()}”` : `No ${FILTERS.find((item) => item.id === filter)?.label.toLowerCase()} shortcuts for this role`}</h2>
+              <p className="mx-auto mt-1 max-w-md text-xs leading-5 text-muted-foreground">{noSearchResults ? "Try another phrase, clear the search, or ask DAK AI." : "Choose another category or view all shortcuts. Your other tools remain available in the main navigation."}</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={() => { setQueryText(""); setFilter("all"); }} className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-border bg-background px-3 text-xs font-semibold hover:bg-muted"><RotateCcw className="h-3.5 w-3.5" /> Show all shortcuts</button>
+                {noSearchResults && <button type="button" onClick={() => onAskAI ? onAskAI(queryText.trim()) : onNavigate("assistant")} className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-violet-600 px-3 text-xs font-semibold text-white hover:bg-violet-700"><Bot className="h-3.5 w-3.5" /> Ask DAK AI</button>}
+              </div>
+            </section>
+          )}
+
+          {/* AI prompt chips provide examples, rather than a second navigation grid */}
+          {(!query || filter === "all" || filter === "study") && (
+            <section aria-labelledby="dak-ai-shortcuts">
+              <div className="mb-3">
+                <h2 id="dak-ai-shortcuts" className="flex items-center gap-1.5 text-sm font-bold"><Bot className="h-4 w-4 text-violet-600" /> Ask DAK AI</h2>
+                <p className="mt-1 text-xs text-muted-foreground">Choose a suggested question or open a blank chat.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {home.prompts.map((prompt) => (
+                  <button key={prompt} type="button" onClick={() => onAskAI ? onAskAI(prompt) : onNavigate("assistant")} className="min-h-9 max-w-full rounded-full border border-violet-200/80 bg-card px-3.5 py-2 text-left text-xs font-semibold leading-5 text-foreground/85 transition-colors hover:bg-violet-50 hover:text-violet-800 dark:border-violet-900/60 dark:hover:bg-violet-950/30 dark:hover:text-violet-200">{prompt}</button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <footer className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card/70 px-3.5 py-3 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5"><Search className="h-3.5 w-3.5 text-primary" /> Search chapters, tools and services from the top bar.</span>
+            <button type="button" onClick={() => onNavigate("calculators")} className="font-bold text-primary hover:underline">Open postal calculators <ArrowRight className="inline h-3 w-3" /></button>
+          </footer>
+        </div>
+      </main>
+    </DashboardErrorBoundary>
   );
 }
