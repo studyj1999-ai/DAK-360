@@ -220,7 +220,7 @@ export function DonutChart({
         {segments.map((seg) => (
           <li key={seg.label} className="flex items-center gap-2 text-[10px] sm:text-xs">
             <span className="h-2.5 w-2.5 shrink-0 rounded-[4px]" style={{ background: seg.color }} />
-            <span className="min-w-0 flex-1 truncate font-semibold text-foreground/90">{seg.label}</span>
+            <span className="min-w-0 flex-1 break-words font-semibold text-foreground/90 [overflow-wrap:anywhere]">{seg.label}</span>
             <span className="shrink-0 font-black tabular-nums">{formatValue ? formatValue(seg.value) : seg.value}</span>
             <span className="shrink-0 text-[9px] font-semibold text-muted-foreground tabular-nums">
               {Math.round((seg.value / total) * 100)}%
@@ -247,7 +247,7 @@ export function HBarList({ items, max, unit = "", barHeight = "h-2.5" }: { items
         return (
           <li key={item.label}>
             <div className="mb-1 flex items-baseline justify-between gap-2">
-              <span className="min-w-0 truncate text-xs font-bold text-foreground/90">{item.label}</span>
+              <span className="min-w-0 break-words text-xs font-bold text-foreground/90 [overflow-wrap:anywhere]">{item.label}</span>
               <span className="shrink-0 text-xs font-black tabular-nums" style={{ color }}>
                 {item.value}
                 {unit}

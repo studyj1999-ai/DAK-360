@@ -187,10 +187,10 @@ export default function AcademyExamHome({
             >
               <PlayCircle className="h-6 w-6" />
             </button>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">Continue reading</p>
-              <h2 className="mt-0.5 truncate text-base font-black">{lastChapter.syllabusTopic}</h2>
-              <p className="mt-0.5 text-xs font-semibold text-muted-foreground">
+              <h2 className="mt-0.5 break-words text-base font-black leading-snug [overflow-wrap:anywhere]">{lastChapter.syllabusTopic}</h2>
+              <p className="mt-0.5 break-words text-xs font-semibold text-muted-foreground [overflow-wrap:anywhere]">
                 {lastBook.shortTitle} · {lastChapter.paper} · Chapter {lastBook.chapters.findIndex((c) => c.id === lastChapter.id) + 1}
               </p>
             </div>
@@ -373,7 +373,7 @@ function PaperSection({
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="flex flex-wrap items-center gap-2">
-                                <span className="truncate text-sm font-bold">{chapter.syllabusTopic}</span>
+                                <span className="break-words text-sm font-bold leading-snug [overflow-wrap:anywhere]">{chapter.syllabusTopic}</span>
                                 {!singlePaperTrack && (
                                   <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">
                                     {chapter.paper}

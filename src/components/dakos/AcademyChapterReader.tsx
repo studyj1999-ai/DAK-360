@@ -244,13 +244,13 @@ function SectionHeading({
   tag?: string;
 }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-[11px] font-black text-primary">
         {String(index).padStart(2, "0")}
       </span>
       <h2 className="min-w-0 flex-1 break-words text-xs font-black uppercase tracking-[0.12em] sm:text-sm [overflow-wrap:anywhere]">{label}</h2>
       {tag && (
-        <span className="hidden min-w-0 shrink-0 truncate text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground/70 md:inline">
+        <span className="hidden min-w-0 max-w-[220px] break-words text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground/70 lg:inline [overflow-wrap:anywhere]">
           {tag}
         </span>
       )}
@@ -424,18 +424,18 @@ function SectionBlockView({
     const Icon = CONCEPT_ICONS[toneIndex % CONCEPT_ICONS.length];
     const chip = block.origin ? ORIGIN_CHIPS[block.origin] : null;
     return (
-      <article className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-md">
+      <article className="group min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:shadow-md">
         <span className={`block h-1 w-full ${tone.bar}`} aria-hidden />
-        <div className="p-5 sm:p-6">
+        <div className="p-4 sm:p-6">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-start gap-3.5">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
               <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tone.iconBg}`}>
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
-              <div className="min-w-0">
-                <h3 className="text-[15px] font-black leading-snug tracking-tight sm:text-base">{block.title}</h3>
+              <div className="min-w-0 flex-1">
+                <h3 className="break-words text-[15px] font-black leading-snug tracking-tight sm:text-base [overflow-wrap:anywhere]">{block.title}</h3>
                 {block.lead && (
-                  <p className="mt-0.5 text-[13px] font-semibold leading-5 text-muted-foreground">{block.lead}</p>
+                  <p className="mt-0.5 break-words text-[13px] font-semibold leading-5 text-muted-foreground [overflow-wrap:anywhere]">{block.lead}</p>
                 )}
               </div>
             </div>
@@ -449,22 +449,22 @@ function SectionBlockView({
           </div>
           <div className="mt-4 space-y-3.5 border-t border-border/60 pt-4">
             {block.body.map((para, pi) => (
-              <p key={pi} className="text-[15px] leading-8 text-foreground/90">
+              <p key={pi} className="break-words text-[15px] leading-8 text-foreground/90 [overflow-wrap:anywhere]">
                 {para}
               </p>
             ))}
             {block.points && block.points.length > 0 && (
-              <ul className="space-y-2 rounded-xl bg-muted/40 p-3.5 sm:p-4">
+              <ul className="space-y-2 rounded-xl bg-muted/40 p-3 sm:p-4">
                 {block.points.map((point, pt) => (
-                  <li key={pt} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
+                  <li key={pt} className="flex min-w-0 break-words items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90 [overflow-wrap:anywhere]">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" aria-hidden />
-                    {point}
+                    <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{point}</span>
                   </li>
                 ))}
               </ul>
             )}
           </div>
-          {block.source && <p className="mt-3.5 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+          {block.source && <p className="mt-3.5 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
         </div>
       </article>
     );
@@ -472,38 +472,38 @@ function SectionBlockView({
 
   if (block.kind === "steps") {
     return (
-      <div>
+      <div className="min-w-0">
         {block.title && (
-          <p className="mb-2.5 text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground">{block.title}</p>
+          <p className="mb-2.5 break-words text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground [overflow-wrap:anywhere]">{block.title}</p>
         )}
         <ol className="relative space-y-3">
           <span className="absolute bottom-4 left-[15px] top-4 w-0.5 rounded-full bg-border" aria-hidden />
           {block.items.map((step, si) => (
-            <li key={si} className="relative flex items-start gap-4">
+            <li key={si} className="relative flex min-w-0 items-start gap-3 sm:gap-4">
               <span className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-black text-background shadow-sm">
                 {si + 1}
               </span>
-              <div className="min-w-0 flex-1 rounded-xl border border-border bg-card p-3.5 shadow-sm">
-                <p className="text-sm font-black leading-6">{step.title}</p>
-                <p className="mt-1 text-sm leading-6 text-foreground/80">{step.text}</p>
+              <div className="min-w-0 flex-1 break-words rounded-xl border border-border bg-card p-3.5 shadow-sm [overflow-wrap:anywhere]">
+                <p className="break-words text-sm font-black leading-6 [overflow-wrap:anywhere]">{step.title}</p>
+                <p className="mt-1 break-words text-sm leading-6 text-foreground/80 [overflow-wrap:anywhere]">{step.text}</p>
               </div>
             </li>
           ))}
         </ol>
-        {block.source && <p className="mt-2 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+        {block.source && <p className="mt-2 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
       </div>
     );
   }
 
   if (block.kind === "definition") {
     return (
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm sm:flex-row sm:items-start sm:gap-5">
+      <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-sm sm:flex-row sm:items-start sm:gap-5">
         <span className="min-w-0 shrink-0 self-start break-words rounded-lg bg-foreground px-3 py-1.5 text-center text-[11px] font-black uppercase tracking-[0.1em] text-background [overflow-wrap:anywhere] sm:min-w-[28%]">
           {block.term}
         </span>
         <div className="min-w-0 flex-1">
           <p className="break-words text-[15px] leading-8 text-foreground/90 [overflow-wrap:anywhere]">{block.text}</p>
-          {block.source && <p className="mt-2.5 font-mono text-[10px] text-muted-foreground">{block.source}</p>}
+          {block.source && <p className="mt-2.5 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
         </div>
       </div>
     );
@@ -577,15 +577,15 @@ function SectionBlockView({
     const tone = CALLOUT_TONES[block.tone];
     const Icon = tone.icon;
     return (
-      <aside className={`rounded-2xl border p-5 shadow-sm ${tone.wrap}`}>
+      <aside className={`min-w-0 rounded-2xl border p-4 sm:p-5 shadow-sm ${tone.wrap}`}>
         <p className="flex items-center gap-2">
           <span className={`grid h-6 w-6 place-items-center rounded-full ${tone.chip} text-white shadow-sm`}>
             <Icon className="h-3.5 w-3.5" aria-hidden />
           </span>
-          <span className={`text-[10px] font-black uppercase tracking-[0.16em] ${tone.label}`}>{tone.name}</span>
+          <span className={`break-words text-[10px] font-black uppercase tracking-[0.16em] [overflow-wrap:anywhere] ${tone.label}`}>{tone.name}</span>
         </p>
-        <p className="mt-2.5 text-[15px] font-black leading-6">{block.title}</p>
-        <p className="mt-1.5 text-[15px] leading-8 text-foreground/90">{block.text}</p>
+        <p className="mt-2.5 break-words text-[15px] font-black leading-6 [overflow-wrap:anywhere]">{block.title}</p>
+        <p className="mt-1.5 break-words text-[15px] leading-8 text-foreground/90 [overflow-wrap:anywhere] whitespace-pre-line">{block.text}</p>
       </aside>
     );
   }
@@ -611,24 +611,24 @@ function SectionBlockView({
 
   if (block.kind === "qa") {
     return (
-      <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <figure className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="border-b border-border bg-muted/40 px-4 py-3 sm:px-5">
-          <p className="flex items-start gap-2">
+          <p className="flex min-w-0 items-start gap-2.5">
             <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-foreground text-[10px] font-black text-background">
               Q
             </span>
-            <span className="text-[15px] font-black leading-7 text-foreground/95">{block.question}</span>
+            <span className="min-w-0 flex-1 break-words text-[15px] font-black leading-7 text-foreground/95 [overflow-wrap:anywhere]">{block.question}</span>
           </p>
         </div>
         <div className="bg-emerald-50/50 px-4 py-4 dark:bg-emerald-950/15 sm:px-5">
-          <p className="flex items-start gap-2">
+          <p className="flex min-w-0 items-start gap-2.5">
             <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500 text-[10px] font-black text-white">
               A
             </span>
-            <span className="text-sm leading-7 text-foreground/90">{block.answer}</span>
+            <span className="min-w-0 flex-1 break-words text-sm leading-7 text-foreground/90 [overflow-wrap:anywhere]">{block.answer}</span>
           </p>
           {block.source && (
-            <p className="mt-2.5 pl-8 font-mono text-[10px] text-muted-foreground">{block.source}</p>
+            <p className="mt-2.5 break-words pl-8 font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>
           )}
         </div>
       </figure>
@@ -637,18 +637,18 @@ function SectionBlockView({
 
   // block.kind === "quote"
   return (
-    <figure className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+    <figure className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <QuoteIcon className="absolute -right-2 -top-2 h-20 w-20 text-muted-foreground/5" aria-hidden />
-      <div className="relative p-5 sm:p-6">
-        <figcaption className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-primary">{block.label}</figcaption>
-        <blockquote className="mt-3 border-l-[3px] border-primary/50 pl-4 text-[15px] font-medium italic leading-8 text-foreground/95">
+      <div className="relative p-4 sm:p-6">
+        <figcaption className="break-words font-mono text-[10px] font-black uppercase tracking-[0.14em] text-primary [overflow-wrap:anywhere]">{block.label}</figcaption>
+        <blockquote className="mt-3 break-words border-l-[3px] border-primary/50 pl-4 text-[15px] font-medium italic leading-8 text-foreground/95 [overflow-wrap:anywhere]">
           {block.text}
         </blockquote>
-        <div className="mt-4 rounded-xl bg-muted/45 p-4">
-          <p className="text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">In plain words</p>
-          <p className="mt-1 text-sm leading-7 text-foreground/90">{block.decode}</p>
+        <div className="mt-4 rounded-xl bg-muted/45 p-3.5 sm:p-4">
+          <p className="break-words text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground [overflow-wrap:anywhere]">In plain words</p>
+          <p className="mt-1 break-words text-sm leading-7 text-foreground/90 [overflow-wrap:anywhere]">{block.decode}</p>
         </div>
-        <p className="mt-3 font-mono text-[10px] text-muted-foreground">{block.source}</p>
+        {block.source && <p className="mt-3 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
       </div>
     </figure>
   );
@@ -1051,7 +1051,7 @@ export default function AcademyChapterReader({
               </span>
             )}
           </div>
-          <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight sm:text-4xl">{chapter.syllabusTopic}</h1>
+          <h1 className="mt-4 break-words text-2xl font-black leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-4xl">{chapter.syllabusTopic}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">{chapter.subject} · one continuous read, presented in the syllabus&apos;s own order.</p>
           <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em]">
             <span className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">
@@ -1291,7 +1291,7 @@ export default function AcademyChapterReader({
                               <span className={`grid h-6 w-6 place-items-center rounded-full ${tint.chip} text-[10px] font-black text-white shadow-sm`} aria-hidden>
                                 {gi + 1}
                               </span>
-                              <Scale className="h-3.5 w-3.5" /> {ruleCardTitle(rule)}
+                              <Scale className="h-3.5 w-3.5 shrink-0" /> <span className="break-words [overflow-wrap:anywhere]">{ruleCardTitle(rule)}</span>
                             </span>
                             <span className="font-mono text-[10px] text-muted-foreground">{displayRuleNumber(rule.source)}</span>
                           </div>
@@ -1375,11 +1375,11 @@ export default function AcademyChapterReader({
                     <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-700 dark:text-red-300">What the examiner checks</p>
                     <ul className="mt-3 space-y-2.5">
                       {chapter.examFocus.map((focus, fi) => (
-                        <li key={focus} className="flex items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
+                        <li key={focus} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
                           <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-500 text-[10px] font-black text-white shadow-sm" aria-hidden>
                             {fi + 1}
                           </span>
-                          {focus}
+                          <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{focus}</span>
                         </li>
                       ))}
                     </ul>
@@ -1404,7 +1404,7 @@ export default function AcademyChapterReader({
                             <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">{pyq.examCode.replace("_", " ")}</span>
                           </div>
                           <div className="p-4 sm:p-5">
-                            <p className="text-sm font-bold leading-7">{pyq.question}</p>
+                            <p className="break-words text-sm font-bold leading-7 [overflow-wrap:anywhere]">{pyq.question}</p>
                             <button
                               type="button"
                               onClick={() => setRevealed((state) => ({ ...state, [String(gi)]: !state[String(gi)] }))}
@@ -1450,9 +1450,9 @@ export default function AcademyChapterReader({
                         key={trick}
                         className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-4 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/25"
                       >
-                        <p className="flex items-start gap-2 text-sm font-semibold leading-6 text-foreground/90">
+                        <p className="flex min-w-0 items-start gap-2 text-sm font-semibold leading-6 text-foreground/90">
                           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
-                          {trick}
+                          <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{trick}</span>
                         </p>
                       </li>
                     ))}
@@ -1499,8 +1499,8 @@ export default function AcademyChapterReader({
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          <div className="min-w-0 px-0.5 text-center">
-            <p className="truncate text-[11px] font-black uppercase tracking-[0.1em] text-muted-foreground">
+          <div className="min-w-0 flex-1 px-1 text-center">
+            <p className="truncate text-[10px] font-black uppercase tracking-[0.08em] sm:text-[11px] sm:tracking-[0.1em] text-muted-foreground">
               Page {currentPage + 1} <span className="text-muted-foreground/50">of {totalPages}</span>
               <span className="mx-1.5 text-muted-foreground/40">·</span>
               <span className="text-foreground/80">{activePage.label}</span>

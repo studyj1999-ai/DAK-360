@@ -441,7 +441,7 @@ function PaperCard({
                       </span>
                     </span>
                     {group.source && (
-                      <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">{group.source}</span>
+                      <span className="mt-0.5 block break-words text-[11px] text-muted-foreground [overflow-wrap:anywhere]">{group.source}</span>
                     )}
                   </span>
                   <ChevronDown
