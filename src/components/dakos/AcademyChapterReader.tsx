@@ -248,13 +248,13 @@ function SectionHeading({
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-[11px] font-black text-primary">
         {String(index).padStart(2, "0")}
       </span>
-      <h2 className="text-xs font-black uppercase tracking-[0.16em] sm:text-sm">{label}</h2>
+      <h2 className="min-w-0 flex-1 break-words text-xs font-black uppercase tracking-[0.12em] sm:text-sm [overflow-wrap:anywhere]">{label}</h2>
       {tag && (
-        <span className="hidden min-w-0 truncate text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground/70 md:inline">
+        <span className="hidden min-w-0 shrink-0 truncate text-[10px] font-bold uppercase tracking-[0.08em] text-muted-foreground/70 md:inline">
           {tag}
         </span>
       )}
-      <span className="h-px min-w-4 flex-1 bg-border" aria-hidden />
+      <span className="hidden h-px min-w-3 flex-1 bg-border sm:block" aria-hidden />
       <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
     </div>
   );
@@ -1152,10 +1152,10 @@ export default function AcademyChapterReader({
                             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-foreground text-[11px] font-black text-background">
                               {String(si + 1).padStart(2, "0")}
                             </span>
-                            <span className="min-w-0">
-                              <span className="block truncate text-sm font-bold">{s.heading}</span>
-                              {s.source && <span className="block truncate text-[10px] font-semibold text-muted-foreground">{s.source}</span>}
-                            </span>
+                            <div className="min-w-0 flex-1">
+                              <p className="break-words text-sm font-bold leading-snug text-foreground [overflow-wrap:anywhere]">{s.heading}</p>
+                              {s.source && <p className="mt-1 break-words text-[11px] font-medium leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{s.source}</p>}
+                            </div>
                           </li>
                         ))}
                       </ol>

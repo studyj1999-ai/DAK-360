@@ -3,7 +3,7 @@ import type { ChapterBrief, ChapterSection } from "../academyChapters";
 export const brief: ChapterBrief = {
   lead: "Two foundational pillars govern the Department of Posts: apex administrative command from Dak Bhawan, and the operational classification of post offices across India. This chapter maps the chain of command from the Directorate down to the village Branch Post Office, details the 23 Postal Circles plus Base Circle, outlines the statutory rules for Night and Mobile Post Offices, and provides high-yield exam traps with authentic multi-circle solved questions.",
   why: "Every departmental exam (MTS, Postman/Mail Guard, Postal Assistant/Sorting Assistant, and Inspector of Posts) begins with PO Guide Part I Clauses 1 to 4 and Postal Manual Volume V Rules 1 to 8. Mastering administrative jurisdictions, Circle headquarters, office classes, and operational limits is essential for maximum scoring in Paper I.",
-  example: "An examination candidate must know: (1) Value Payable (VP) articles and Money Orders can NEVER be booked to the address of an Army Post Office (APO); (2) Night Post Offices can operate up to 8:30 PM on weekdays under CPMG authorization, but never transact Money Orders or Savings Bank business during extended hours; and (3) a Branch Post Office is the only office that can account directly to either an HO or an SO.",
+  example: "An examination candidate must know: (1) Value Payable (VP) articles and Money Orders can NEVER be booked to the address of an Army Post Office (APO); (2) Night Post Offices can operate up to 8:30 PM on weekdays under CPMG authorization, but never transact Money Orders or Savings Bank business during extended hours; and (3) a Branch Post Office is the only office authorized to account directly to either an HO or an SO.",
 };
 
 export const sections: ChapterSection[] = [
@@ -137,7 +137,7 @@ export const sections: ChapterSection[] = [
   },
 
   // ==========================================================================
-  // SECTION 2: Three Classes of Post Offices, Night PO & Mobile PO
+  // SECTION 2: Classes of Post Offices, Night PO & Mobile PO
   // ==========================================================================
   {
     heading: "Classes of Post Offices, Night Post Offices & Mobile Post Offices",
@@ -145,74 +145,57 @@ export const sections: ChapterSection[] = [
     blocks: [
       {
         kind: "para",
-        text: "Post offices in India are classified into three distinct statutory classes under Clause 2 of PO Guide Part I: Head Post Offices (HO), Sub-Post Offices (SO), and Branch Post Offices (BO). In addition, Clauses 3 and 4 establish specialized facilities: Night Post Offices with extended evening hours, and Mobile Post Offices on motor vehicles.",
+        text: "Under Clause 2 of PO Guide Part I and Postal Manual Volume V, post offices in India are categorized into three statutory classes: Head Post Offices (HO), Sub-Post Offices (SO), and Branch Post Offices (BO). In addition, specialized postal facilities operate under Clauses 3 and 4 to meet extended evening and suburban public needs.",
       },
       {
         kind: "table",
-        title: "Statutory Comparison Matrix: Head, Sub & Branch Post Offices",
+        title: "Statutory Classification: Head, Sub & Branch Post Offices",
         columns: [
-          "Category",
+          "Office Class",
           "Designation of In-Charge",
-          "Accounting Status & AO",
+          "Accounting Status & Link",
           "Permitted Scope of Business",
-          "Working Hours & Key Rule",
+          "Key Statutory Powers & Working Hours",
         ],
         rows: [
           [
             "General Post Office (GPO)",
-            "Chief Postmaster (Gazetted)",
-            "Apex Self-Accounting Office",
-            "Full postal, banking, insurance, parcel & foreign mail",
-            "First-Class HO situated at Circle HQ; 8 hours daily",
+            "Chief Postmaster (Gazetted, STS/JAG rank)",
+            "Apex Self-Accounting Head Office situated at Circle HQ",
+            "Full postal, banking (POSB), insurance (PLI/RPLI), foreign mail & parcels",
+            "8 hours daily. Statutory Rule: Every GPO is a Head Office, but every Head Office is NOT a GPO.",
           ],
           [
             "Head Post Office (HO)",
-            "Head Postmaster (Gazetted / Non-Gazetted)",
-            "Self-Accounting; accounts to Postal Accounts Office (PAO)",
-            "Full postal, banking (POSB), insurance (PLI/RPLI), investments",
-            "Main accounts office for a group of subordinate SOs and BOs",
+            "Head Postmaster (Gazetted or Non-Gazetted)",
+            "Self-Accounting unit; directly in account with Postal Accounts Office (PAO)",
+            "Main accounts office consolidating all financial transactions of subordinate SOs & BOs",
+            "First Class Head Postmasters exercise all administrative and disciplinary powers of an SPO over own office and staff (Vol V, Rule 6).",
           ],
           [
             "Sub-Post Office (SO)",
             "Sub-Postmaster (SPM)",
-            "Subordinate; Accounts Office is its parent HO",
-            "Full counter business, limited SB sanction powers",
-            "Submits daily accounts (ACG-22) and cash in Account Bag to HO",
+            "Subordinate office; Accounts Office is strictly its parent Head Office (HO)",
+            "Full counter business: mail, POSB, certificates, and delivery within its beat",
+            "Submits daily accounts (ACG-22) and cash remittance in Account Bag to parent HO.",
           ],
           [
             "Town Sub-Office (TSO)",
             "Sub-Postmaster (SPM)",
-            "Subordinate; Accounts Office is its parent HO",
-            "Full counter business in municipal areas",
-            "An SO situated within the same municipal town as its parent HO",
+            "Subordinate office in account with parent HO",
+            "Standard counter and delivery facilities for municipal and urban zones",
+            "A Sub-Office situated within the same municipal town as its parent Head Office.",
           ],
           [
             "Branch Post Office (BO)",
             "Branch Postmaster (GDS BPM)",
-            "Direct AO may be EITHER a Head Office OR a Sub-Office",
-            "Restricted postal, micro-banking, and delivery operations",
-            "Fixed 4 to 5 hours daily; operates under Darpan / digital device",
+            "Unique Accounting Link: May account directly to EITHER an HO OR an SO (Rule 7)",
+            "Basic postal, micro-savings, money orders, and rural mail delivery via Darpan terminal",
+            "Strictly 4 to 5 hours maximum daily. Branch Post Offices are the ONLY units that can account directly to either an HO or an SO.",
           ],
         ],
         source: "PO Guide Part I, Clause 2 · Postal Manual Vol V, Rules 5–8",
-        note: "Branch Post Offices are the ONLY postal units authorized to account directly to either an HO or an SO. Sub-Offices can only account to an HO.",
-      },
-      {
-        kind: "concept",
-        title: "First Class Head Postmasters & General Post Offices (GPOs)",
-        lead: "Statutory administrative and disciplinary powers under Clause 2",
-        body: [
-          "Head Post Offices situated in important cities and divisional headquarters are placed under the charge of Gazetted Officers and designated as First Class Head Offices. A First Class Head Postmaster exercises all the administrative and disciplinary powers of a Superintendent of Post Offices in respect of their own office and staff.",
-          "A General Post Office (GPO) is a First Class Head Office located at the headquarters of a Postal Circle (or at the principal seat of government). The in-charge of a GPO is designated as the Chief Postmaster (holding Senior Time Scale or Junior Administrative Grade rank).",
-          "Statutory Rule of Thumb: Every GPO is a Head Post Office, but every Head Post Office is NOT a GPO!",
-        ],
-        points: [
-          "First Class Head Postmaster: Exercises powers of a Superintendent of Post Offices over own office",
-          "GPO: First Class HO at Circle HQ headed by a Chief Postmaster",
-          "Disciplinary jurisdiction: Applies only to staff working within the First Class Head Office",
-        ],
-        source: "PO Guide Part I, Clause 2 · Postal Manual Vol V, Rule 6",
-        origin: "manual",
+        note: "Statutory Distinction: An HO accounts to PAO; an SO accounts only to its HO; a BO is uniquely authorized to account to either an HO or an SO. A First Class Postmaster's powers apply strictly to their own office, not the entire division.",
       },
       {
         kind: "concept",
@@ -249,10 +232,6 @@ export const sections: ChapterSection[] = [
         ],
         source: "PO Guide Part I, Clause 4 · Postal Manual Vol V",
         origin: "manual",
-      },
-      {
-        kind: "diagram",
-        diagramId: "ch01-three-office-types",
       },
     ],
   },
@@ -302,9 +281,9 @@ export const sections: ChapterSection[] = [
       },
       {
         kind: "qa",
-        question: "What administrative and disciplinary powers does a First Class Head Postmaster exercise?",
-        answer: "All the powers of a Superintendent of Post Offices in respect of their own office and staff only. Under PO Guide Part I Clause 2 and Postal Manual Vol V Rule 6, a First Class Postmaster cannot exercise supervisory powers over other post offices in the division.",
-        source: "Postman / Mail Guard Exam (Maharashtra Circle) · Postal Manual Vol V, Rule 6",
+        question: "What administrative and disciplinary powers does a First Class Head Postmaster exercise, and who heads a General Post Office (GPO)?",
+        answer: "Under Postal Manual Volume V Rule 6 and PO Guide Part I Clause 2, a First Class Head Postmaster exercises all the administrative and disciplinary powers of a Superintendent of Post Offices in respect of their own office and staff only. A General Post Office (GPO) is a First Class Head Office located at Circle Headquarters and is headed by a Chief Postmaster.",
+        source: "Postman / Mail Guard Exam (Maharashtra & UP Circles) · Postal Manual Vol V, Rule 6",
       },
       {
         kind: "qa",
@@ -344,9 +323,9 @@ export const sections: ChapterSection[] = [
       },
       {
         kind: "qa",
-        question: "What is the official designation of the officer in charge of a General Post Office (GPO)?",
-        answer: "Chief Postmaster. Under Postal Manual Volume V Rule 6, a General Post Office is a First Class Head Office situated at the headquarters of a Postal Circle and is commanded by a Chief Postmaster.",
-        source: "Postman / Mail Guard Exam (UP Circle) · Postal Manual Vol V, Rule 6",
+        question: "What are the prescribed daily working hours of a Branch Post Office under Postal Manual Volume V Rule 7?",
+        answer: "Between 4 and 5 hours maximum per day. The working hours of a Branch Post Office are fixed by the appointing authority / Superintendent of Post Offices based on local public convenience and mail dispatch timings.",
+        source: "MTS & Postman Examination (Karnataka Circle) · Postal Manual Vol V, Rule 7",
       },
       {
         kind: "qa",
