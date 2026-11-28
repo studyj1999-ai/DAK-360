@@ -156,7 +156,7 @@ def calculate_tariff(req: TariffRequest):
 @app.get("/api/v1/schemes/posb")
 def get_posb_schemes():
     return {
-        "quarter": "Q2 FY 2026-27",
+        "quarter": "Q3 FY 2026-27 (1 Oct 2026 – 31 Dec 2026)",
         "ministry": "Ministry of Finance / Department of Posts",
         "schemes": [
             {"code": "SB", "name": "Post Office Savings Account", "rate": "4.0% p.a.", "min_deposit": 500, "compounding": "Annual", "tax_benefit": "80TTA up to ₹10,000"},
@@ -228,4 +228,106 @@ def get_syllabus():
                 ]
             }
         }
+    }
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. POSTAL LIFE INSURANCE (PLI & RPLI) SCHEMES
+# ─────────────────────────────────────────────────────────────────────────────
+
+@app.get("/api/v1/insurance/schemes")
+def get_insurance_schemes():
+    return {
+        "verified_on": "2026-11-01",
+        "pli": {
+            "title": "Postal Life Insurance (PLI)",
+            "eligibility": "Employees of Central/State Govt, Defence, Para-military, PSUs, Educational Institutions, Listed Companies",
+            "max_sum_assured": 5000000,
+            "min_sum_assured": 20000,
+            "plans": [
+                {"code": "WLA", "name": "Whole Life Assurance (Suraksha)", "bonus_per_thousand": 76, "min_age": 19, "max_age": 55},
+                {"code": "EA", "name": "Endowment Assurance (Santosh)", "bonus_per_thousand": 52, "min_age": 19, "max_age": 55},
+                {"code": "CWLA", "name": "Convertible Whole Life Assurance (Suvidha)", "bonus_per_thousand": 76, "min_age": 19, "max_age": 50},
+                {"code": "AEA", "name": "Anticipated Endowment Assurance (Sumangal)", "bonus_per_thousand": 48, "terms": [15, 20]},
+                {"code": "YUGAL", "name": "Joint Life Assurance (Yugal Suraksha)", "bonus_per_thousand": 52, "min_age": 21, "max_age": 45},
+                {"code": "BJB", "name": "Children Policy (Bal Jeevan Bima)", "bonus_per_thousand": 52, "max_children": 2}
+            ]
+        },
+        "rpli": {
+            "title": "Rural Postal Life Insurance (RPLI)",
+            "eligibility": "All persons residing in rural areas of India",
+            "max_sum_assured": 1000000,
+            "min_sum_assured": 10000,
+            "plans": [
+                {"code": "GWLA", "name": "Gram Suraksha (Whole Life)", "bonus_per_thousand": 60},
+                {"code": "GEA", "name": "Gram Santosh (Endowment)", "bonus_per_thousand": 48},
+                {"code": "GCWLA", "name": "Gram Suvidha (Convertible Whole Life)", "bonus_per_thousand": 60},
+                {"code": "GAEA", "name": "Gram Sumangal (Anticipated Endowment)", "bonus_per_thousand": 45},
+                {"code": "GP", "name": "Gram Priya (10-Year Rural PLI)", "bonus_per_thousand": 45},
+                {"code": "GBJB", "name": "Gram Bal Jeevan Bima", "bonus_per_thousand": 48}
+            ]
+        }
+    }
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. POSTAL CIRCLES & JURISDICTION (23 CIRCLES + 1 BASE CIRCLE APS)
+# ─────────────────────────────────────────────────────────────────────────────
+
+@app.get("/api/v1/postal/circles")
+def get_postal_circles():
+    return {
+        "total_circles": 23,
+        "base_circle": {
+            "code": "APS",
+            "name": "Army Postal Service (Base Circle)",
+            "headquarters": "New Delhi",
+            "apo_units": ["56 APO (1 CBPO, New Delhi)", "99 APO (2 CBPO, Kolkata)"],
+            "headed_by": "Additional Director General, Army Postal Service (Major General)"
+        },
+        "circles": [
+            {"code": "AP", "name": "Andhra Pradesh", "hq": "Vijayawada", "jurisdiction": "Andhra Pradesh"},
+            {"code": "AS", "name": "Assam", "hq": "Guwahati", "jurisdiction": "Assam"},
+            {"code": "BR", "name": "Bihar", "hq": "Patna", "jurisdiction": "Bihar"},
+            {"code": "CG", "name": "Chhattisgarh", "hq": "Raipur", "jurisdiction": "Chhattisgarh"},
+            {"code": "DL", "name": "Delhi", "hq": "New Delhi", "jurisdiction": "Delhi"},
+            {"code": "GJ", "name": "Gujarat", "hq": "Ahmedabad", "jurisdiction": "Gujarat, Dadra & Nagar Haveli and Daman & Diu"},
+            {"code": "HR", "name": "Haryana", "hq": "Ambala", "jurisdiction": "Haryana"},
+            {"code": "HP", "name": "Himachal Pradesh", "hq": "Shimla", "jurisdiction": "Himachal Pradesh"},
+            {"code": "JK", "name": "Jammu & Kashmir", "hq": "Srinagar", "jurisdiction": "Jammu & Kashmir and Ladakh"},
+            {"code": "JH", "name": "Jharkhand", "hq": "Ranchi", "jurisdiction": "Jharkhand"},
+            {"code": "KA", "name": "Karnataka", "hq": "Bengaluru", "jurisdiction": "Karnataka"},
+            {"code": "KL", "name": "Kerala", "hq": "Thiruvananthapuram", "jurisdiction": "Kerala and Lakshadweep"},
+            {"code": "MP", "name": "Madhya Pradesh", "hq": "Bhopal", "jurisdiction": "Madhya Pradesh"},
+            {"code": "MH", "name": "Maharashtra", "hq": "Mumbai", "jurisdiction": "Maharashtra and Goa"},
+            {"code": "NE", "name": "North East", "hq": "Shillong", "jurisdiction": "Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura"},
+            {"code": "OD", "name": "Odisha", "hq": "Bhubaneswar", "jurisdiction": "Odisha"},
+            {"code": "PB", "name": "Punjab", "hq": "Chandigarh", "jurisdiction": "Punjab and Chandigarh (UT)"},
+            {"code": "RJ", "name": "Rajasthan", "hq": "Jaipur", "jurisdiction": "Rajasthan"},
+            {"code": "TN", "name": "Tamil Nadu", "hq": "Chennai", "jurisdiction": "Tamil Nadu and Puducherry"},
+            {"code": "TS", "name": "Telangana", "hq": "Hyderabad", "jurisdiction": "Telangana"},
+            {"code": "UT", "name": "Uttarakhand", "hq": "Dehradun", "jurisdiction": "Uttarakhand"},
+            {"code": "UP", "name": "Uttar Pradesh", "hq": "Lucknow", "jurisdiction": "Uttar Pradesh"},
+            {"code": "WB", "name": "West Bengal", "hq": "Kolkata", "jurisdiction": "West Bengal, Sikkim, Andaman & Nicobar Islands"}
+        ]
+    }
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 6. SYSTEM & DEVELOPER INFORMATION
+# ─────────────────────────────────────────────────────────────────────────────
+
+@app.get("/api/v1/system/info")
+def get_system_info():
+    return {
+        "platform": "DAK 360",
+        "tagline": "डाक सेवा · जन सेवा",
+        "developer": "Shankar Jadhav",
+        "role": "Sole Developer, Architect & Designer",
+        "version": "2.0.0",
+        "release_date": "2026-11-28",
+        "architecture": {
+            "frontend": "Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS",
+            "backend": "Python 3.12 (FastAPI), Pydantic v2, Uvicorn ASGI",
+            "deployment": "Docker on Render + Vercel PWA",
+            "knowledge_base": "Post Office Guide Part I, PM Vol V, VI Pt III, VII, POSB CBS Manual"
+        },
+        "status": "operational"
     }

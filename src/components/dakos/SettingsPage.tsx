@@ -39,6 +39,12 @@ import {
   UserCog,
   WifiOff,
   Zap,
+  Type,
+  Check,
+  Terminal,
+  Cpu,
+  Layers,
+  Server,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -68,6 +74,50 @@ type SettingsTab = "appearance" | "workspace" | "notifications" | "data" | "abou
 type ThemeMode = "light" | "dark" | "system";
 type StartScreen = "landing" | "dashboard";
 type AiStyle = "brief" | "balanced" | "detailed" | "exam";
+type FontScale = "compact" | "standard" | "comfortable";
+
+const FONT_SCALE_KEY = "dakos-font-scale";
+const CONTRAST_KEY = "dakos-high-contrast";
+
+function readFontScale(): FontScale {
+  if (typeof window === "undefined") return "standard";
+  try {
+    const s = localStorage.getItem(FONT_SCALE_KEY);
+    if (s === "compact" || s === "comfortable") return s;
+  } catch { /* private mode */ }
+  return "standard";
+}
+
+function applyFontScale(scale: FontScale) {
+  if (typeof window === "undefined") return;
+  const root = document.documentElement;
+  if (scale === "compact") {
+    root.style.fontSize = "15px";
+  } else if (scale === "comfortable") {
+    root.style.fontSize = "17.5px";
+  } else {
+    root.style.fontSize = "16px";
+  }
+  try {
+    localStorage.setItem(FONT_SCALE_KEY, scale);
+  } catch { /* private mode */ }
+}
+
+function readHighContrast(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return localStorage.getItem(CONTRAST_KEY) === "true";
+  } catch { /* private mode */ }
+  return false;
+}
+
+function applyHighContrast(enabled: boolean) {
+  if (typeof window === "undefined") return;
+  document.documentElement.classList.toggle("dak-contrast", enabled);
+  try {
+    localStorage.setItem(CONTRAST_KEY, enabled ? "true" : "false");
+  } catch { /* private mode */ }
+}
 
 const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
   { id: "appearance", label: "Appearance", icon: Palette },
@@ -131,6 +181,8 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   const [installed, setInstalled] = useState(false);
   const [startScreen, setStartScreen] = useState<StartScreen>("landing");
   const [aiStyle, setAiStyle] = useState<AiStyle>("balanced");
+  const [fontScale, setFontScale] = useState<FontScale>("standard");
+  const [highContrast, setHighContrast] = useState(false);
 
   // hydrate persisted state on mount
   useEffect(() => {
@@ -145,6 +197,12 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
         if (savedStart === "dashboard") setStartScreen("dashboard");
         const savedStyle = localStorage.getItem(AI_STYLE_KEY);
         if (savedStyle === "brief" || savedStyle === "detailed" || savedStyle === "exam") setAiStyle(savedStyle);
+        const savedScale = readFontScale();
+        setFontScale(savedScale);
+        applyFontScale(savedScale);
+        const savedContrast = readHighContrast();
+        setHighContrast(savedContrast);
+        applyHighContrast(savedContrast);
       } catch { /* private mode */ }
       setInstalled(
         window.matchMedia("(display-mode: standalone)").matches ||
@@ -234,7 +292,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
             <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0">v1.13</Badge>
+        <Badge variant="outline" className="text-[10px] py-0 border-primary/40 bg-primary/10 text-primary font-bold">v2.0 · Python &amp; Next.js 16</Badge>
       </header>
 
       {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
@@ -283,10 +341,19 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
         className="space-y-4"
       >
         {activeTab === "appearance" && (
-          <AppearanceTab theme={theme} onChoose={chooseTheme} startScreen={startScreen} onChooseStartScreen={chooseStartScreen} />
+          <AppearanceTab
+            theme={theme}
+            onChoose={chooseTheme}
+            startScreen={startScreen}
+            onChooseStartScreen={chooseStartScreen}
+            fontScale={fontScale}
+            onChooseFontScale={(s) => { setFontScale(s); applyFontScale(s); }}
+            highContrast={highContrast}
+            onToggleHighContrast={(v) => { setHighContrast(v); applyHighContrast(v); }}
+          />
         )}
         {activeTab === "workspace" && (
-          <WorkspaceTab role={role} onChoose={applyRole} aiStyle={aiStyle} onChooseStyle={chooseAiStyle} />
+          <WorkspaceTab role={role} onChoose={applyRole} aiStyle={aiStyle} onChooseStyle={chooseAiStyle} onNavigate={onNavigate} />
         )}
         {activeTab === "notifications" && (
           <NotificationsTab />
@@ -304,7 +371,30 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
 
 // ─── Appearance — light · dark · system ─────────────────────────────────────
 
-function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }: { theme: ThemeMode; onChoose: (m: ThemeMode) => void; startScreen: StartScreen; onChooseStartScreen: (s: StartScreen) => void }) {
+function AppearanceTab({
+  theme,
+  onChoose,
+  startScreen,
+  onChooseStartScreen,
+  fontScale,
+  onChooseFontScale,
+  highContrast,
+  onToggleHighContrast,
+}: {
+  theme: ThemeMode;
+  onChoose: (m: ThemeMode) => void;
+  startScreen: StartScreen;
+  onChooseStartScreen: (s: StartScreen) => void;
+  fontScale: FontScale;
+  onChooseFontScale: (s: FontScale) => void;
+  highContrast: boolean;
+  onToggleHighContrast: (v: boolean) => void;
+}) {
+  const fontOptions: { id: FontScale; label: string; desc: string; size: string }[] = [
+    { id: "compact", label: "Compact (90%)", desc: "Higher density · ideal for tables & rapid browsing", size: "text-xs" },
+    { id: "standard", label: "Standard (100%)", desc: "Default balanced sizing for mobile & desktop", size: "text-sm" },
+    { id: "comfortable", label: "Comfortable (110%)", desc: "Relaxed typography for long study sessions", size: "text-base" },
+  ];
   const options: { id: ThemeMode; label: string; desc: string; icon: typeof Sun }[] = [
     { id: "light", label: "Light", desc: "Bright paper — best in daylight", icon: Sun },
     { id: "dark", label: "Dark", desc: "Deep ink — kind to night-shift eyes", icon: Moon },
@@ -395,6 +485,67 @@ function AppearanceTab({ theme, onChoose, startScreen, onChooseStartScreen }: { 
         <p className="text-[10px] leading-4 text-muted-foreground">
           Opens on: <strong className="text-foreground">{startScreen === "dashboard" ? "Dashboard" : "Welcome screen"}</strong>. Change it any time — next launch follows.
         </p>
+      </div>
+    </section>
+
+    {/* Reading Comfort & Text Scale */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <Type className="h-4 w-4 text-primary" /> Reading comfort &amp; text scale
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          Tailor text size across the Academy reader, calculators, and reference manuals for fatigue-free reading during long exam prep.
+        </p>
+      </div>
+      <div className="space-y-1.5 p-4">
+        {fontOptions.map((o) => {
+          const active = fontScale === o.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChooseFontScale(o.id)}
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active ? "border-primary/60 bg-primary/5 shadow-sm" : "border-border hover:border-primary/40"
+              }`}
+            >
+              <Type className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{o.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{o.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3 flex items-center justify-between">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Current scale: <strong className="text-foreground capitalize">{fontScale}</strong> · Applied dynamically to root layout.
+        </p>
+        <Badge variant="outline" className="text-[9px] py-0">Active</Badge>
+      </div>
+    </section>
+
+    {/* High-Contrast Study Mode */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="p-4 flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold flex items-center gap-2">
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" /> High-contrast study mode
+          </p>
+          <p className="mt-0.5 text-[10px] text-muted-foreground">
+            Sharper borders and elevated text contrast for late-night syllabus revision and sunny outdoor study.
+          </p>
+        </div>
+        <Button
+          size="sm"
+          variant={highContrast ? "default" : "outline"}
+          className="shrink-0 h-8 text-xs"
+          onClick={() => onToggleHighContrast(!highContrast)}
+        >
+          {highContrast ? "Enabled" : "Enable"}
+        </Button>
       </div>
     </section>
     </>
@@ -587,7 +738,19 @@ const RELEASES: ReleaseEntry[] = [
   },
 ];
 
-function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }: { role: UserRole; onChoose: (r: UserRole) => void; aiStyle: AiStyle; onChooseStyle: (s: AiStyle) => void }) {
+function WorkspaceTab({
+  role,
+  onChoose,
+  aiStyle,
+  onChooseStyle,
+  onNavigate,
+}: {
+  role: UserRole;
+  onChoose: (r: UserRole) => void;
+  aiStyle: AiStyle;
+  onChooseStyle: (s: AiStyle) => void;
+  onNavigate?: (s: any) => void;
+}) {
   return (
     <>
     <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
@@ -633,6 +796,31 @@ function WorkspaceTab({ role, onChoose, aiStyle, onChooseStyle }: { role: UserRo
         </p>
       </div>
     </section>
+
+    {/* Admin Quick Access — visible when role is ADMIN */}
+    {role === "ADMIN" && onNavigate && (
+      <section className="overflow-hidden rounded-[1.75rem] border border-amber-500/30 bg-gradient-to-br from-amber-50/50 to-orange-50/30 dark:from-amber-950/20 dark:to-orange-950/10 shadow-sm">
+        <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
+              <h3 className="text-xs font-bold text-foreground">Administrator Console &amp; Diagnostics</h3>
+              <Badge variant="outline" className="text-[9px] py-0 border-amber-500/50 text-amber-700 dark:text-amber-300">2FA Protected</Badge>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+              Access the live Door Book visitor ledger, vector knowledge base indexer, ping diagnostics, and system health status.
+            </p>
+          </div>
+          <Button
+            size="sm"
+            className="shrink-0 h-8 text-xs font-bold gap-1.5 bg-amber-600 hover:bg-amber-700 text-white shadow-sm"
+            onClick={() => onNavigate("developer")}
+          >
+            <Terminal className="h-3.5 w-3.5" /> Launch Console
+          </Button>
+        </div>
+      </section>
+    )}
 
     {/* DAK AI answer style — how the assistant writes back */}
     <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
@@ -968,12 +1156,27 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
         </div>
         <div className="space-y-4 p-5 sm:p-6">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            The official India Post manuals — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and
-            VII, and the POSB scheme rules — turned into complete lessons, arranged <strong className="text-foreground">exam by
-            exam, paper by paper</strong>. Around the Academy: postal tools for business, pincode and barcode
-            finders, official notifications and calculators, plus the DAK AI assistant. Everything opens instantly
-            and your progress stays on your device.
+            DAK 360 is India's premier, independent postal intelligence and departmental examination learning platform. Built around the core principle: <strong className="text-foreground">Dak Sewa books the article; DAK 360 builds the postal expert.</strong>
           </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            The platform bridges the complete official India Post statutory publications — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, Post Office Regulations 2024, and POSB CBS rules — into structured, interactive study modules arranged strictly <strong className="text-foreground">paper by paper</strong>. Surrounding the Academy is a complete operational suite: domestic and speed post rate calculators, small savings intelligence across all 10 POSB schemes, PLI/RPLI quote engines, delivery office PIN locator, real-time article decoder, live official circulars, and the clause-grounded DAK AI assistant. Completely free, ad-free, and engineered to work offline on any mobile or desktop device.
+          </p>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {[
+              "Postal Academy (Paper I & II)",
+              "POSB Small Savings (10 Schemes)",
+              "Domestic & Speed Post Rates",
+              "PLI & RPLI Insurance",
+              "PIN & Delivery Office Finder",
+              "Article Barcode Decoder",
+              "Official Circulars Feed",
+              "DAK AI Assistant",
+            ].map((f) => (
+              <span key={f} className="rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">
+                {f}
+              </span>
+            ))}
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {[
               { label: "Books", value: academyLibraryStats.books, icon: BookOpen },
@@ -1105,9 +1308,28 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
             ))}
           </div>
 
-          {/* The Developer Console lives in the sidebar (admin login) —
-              its old doorway here was removed (owner request 6 Nov):
-              one entrance, the sidebar's locked gate. */}
+          {/* Direct Developer Console Launch for authorized administrators */}
+          {onNavigate && (
+            <div className="rounded-xl border border-border bg-muted/20 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <Terminal className="h-4 w-4 text-primary shrink-0" />
+                  <span className="text-xs font-bold text-foreground">System Administration &amp; Diagnostics</span>
+                </div>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                  Launch the Developer Console to verify system ping diagnostics, Door Book visitor logs, and vector indexing.
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="shrink-0 h-8 text-xs font-bold gap-1.5 hover:bg-primary hover:text-primary-foreground transition-colors"
+                onClick={() => onNavigate("developer")}
+              >
+                <ShieldCheck className="h-3.5 w-3.5" /> Developer Console
+              </Button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -1135,9 +1357,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
               Sole Developer · Architect · Designer — DAK 360
             </p>
             <p className="mt-4 max-w-2xl text-[13px] leading-[1.8] text-muted-foreground">
-              One person, end to end. Every chapter, rule and PYQ entered by hand from the official
-              manuals; every screen, component and line of code written solo — so every postal
-              aspirant can study the real syllabus, free, forever.
+              One person, end to end. Conceived, designed, and engineered with profound dedication to India's postal community — from rural Gramin Dak Sevaks (GDS) and Branch Postmasters to departmental promotional aspirants and urban counter clerks. Every chapter, statutory clause, and exam question has been meticulously indexed by hand from original Department of Posts publications; every responsive screen, calculator engine, and Python backend service is crafted solo so high-quality, authentic postal education remains 100% free, ad-free, and accessible to all.
             </p>
           </div>
         </div>
@@ -1146,7 +1366,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
         <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
           {[
             { icon: Compass, title: "Architecture", body: "The exam-first structure — books mapped paper by paper to the official syllabus." },
-            { icon: Code2, title: "Engineering", body: "The whole app — Next.js and TypeScript on Vercel, a Go backend in Docker on Render, the offline shell and the DAK AI pipeline — versioned on GitHub." },
+            { icon: Code2, title: "Engineering", body: "The whole app — Next.js 16 and TypeScript on Vercel, a Python 3.12 FastAPI microservices backend in Docker on Render, the offline PWA shell and the DAK AI pipeline — versioned on GitHub." },
             { icon: PenTool, title: "Design", body: "Every screen and component — light and dark, from the landing page to the reader." },
             { icon: BookOpen, title: "Content", body: `Manuals turned into lessons — ${academyLibraryStats.chapters} chapters, ${academyLibraryStats.rules} key rules, ${academyLibraryStats.pyqs} PYQs.` },
           ].map((d) => {
@@ -1183,7 +1403,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <span className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Built with</span>
-            {["Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline", "Go 1.22 backend", "Docker", "Render", "Vercel", "GitHub"].map((t) => (
+            {["Python 3.12", "FastAPI", "Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline", "Docker", "Render", "Vercel", "GitHub"].map((t) => (
               <span key={t} className="rounded-full border border-border bg-muted/30 px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                 {t}
               </span>

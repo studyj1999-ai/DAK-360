@@ -83,6 +83,7 @@ const ROLE_HOME: Record<UserRole, { description: string; cards: Shortcut[]; prom
       { title: "Official Orders", description: "Department directives and policy notices.", tag: "Updates", category: "study", icon: Bell, color: "from-red-500 to-rose-600", to: "notifications" },
       { title: "Rules & Acts Library", description: "Searchable guides, manuals and statutory references.", tag: "References", category: "study", icon: BookOpen, color: "from-orange-500 to-amber-600", to: "circulars" },
       { title: "System Settings", description: "Workspace preferences and administration tools.", tag: "Workspace", category: "tools", icon: Wrench, color: "from-violet-500 to-purple-600", to: "settings" },
+      { title: "Developer Console", description: "System diagnostics, Door Book ledger and API tools.", tag: "Admin", category: "tools", icon: ShieldCheck, color: "from-slate-700 to-slate-900", to: "developer" },
       { title: "Postal Calendar", description: "Operational dates and postal holidays.", tag: "Calendar", category: "tools", icon: Calendar, color: "from-emerald-500 to-teal-600", to: "calendar" },
     ],
     prompts: [
