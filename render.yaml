@@ -1,13 +1,8 @@
 # ═══════════════════════════════════════════════════════════════════════════
-# Render blueprint — DAK 360 web service (Next.js in Docker)
+# Render blueprint — DAK 360 Full-Stack Services
 #
-# Deploy: Render Dashboard → New → Blueprint → select this repository.
-# The Go backend (dak-os-backend) already runs as a separate Render service
-# and is reached through the /api/v1/* rewrite in next.config.ts.
-#
-# IMPORTANT: after the first deploy, set the secrets in the Render dashboard
-# (Environment → Add secret): DAKOS_ADMIN_PASSWORD, DAKOS_AUTH_SALT,
-# DAKOS_ADMIN_EMAIL, and the OTP gateway keys. Never commit real secrets.
+# 1. dak360 — Next.js Standalone Frontend in Docker
+# 2. dak360-backend — Python FastAPI Services in Docker
 # ═══════════════════════════════════════════════════════════════════════════
 services:
   - type: web
@@ -22,8 +17,9 @@ services:
         value: production
       - key: DATABASE_URL
         value: file:/tmp/custom.db
-      # Secrets — set real values in the Render dashboard (sync: false keeps
-      # them out of the repo):
+      - key: PYTHON_BACKEND_URL
+        value: http://dak360-backend:8000
+      # Secrets — set real values in Render dashboard
       - key: DAKOS_ADMIN_PASSWORD
         sync: false
       - key: DAKOS_AUTH_SALT
@@ -42,3 +38,14 @@ services:
         sync: false
       - key: OPENROUTER_API_KEY
         sync: false
+
+  - type: web
+    name: dak360-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8000"

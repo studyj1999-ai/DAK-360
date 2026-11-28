@@ -235,7 +235,15 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
           {/* Greeting and the two most-used global actions */}
           <header className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border/70 bg-card/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div className="flex min-w-0 items-center gap-3">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl dak-gradient text-white shadow-md"><GreetingIcon className="h-5 w-5" /></span>
+              <div className="relative h-12 w-12 shrink-0 flex items-center justify-center">
+                <img
+                  src="/logo.png"
+                  alt="DAK 360 Seal Logo"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 rounded-xl object-contain drop-shadow-md ring-1 ring-border/50"
+                />
+              </div>
               <div className="min-w-0">
                 <h1 className="break-words text-lg font-black tracking-tight">{greeting}{name ? `, ${name.split(" ")[0]}` : profile ? `, ${profile.label}` : ""}</h1>
                 <p className="mt-0.5 text-xs text-muted-foreground">{dateLine || "Your India Post workspace"} · {profile?.tagline ?? "Postal workspace"}</p>

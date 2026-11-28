@@ -165,58 +165,25 @@ function DateStamp() {
         }}
       />
 
-      <motion.svg
-        width="205"
-        height="205"
-        viewBox="0 0 200 200"
-        className="relative z-10 max-w-full h-auto"
-        initial={{ scale: 0.85, opacity: 0, rotate: -8 }}
-        animate={{ scale: 1, opacity: 1, rotate: 0 }}
-        transition={{ duration: 0.9, delay: 0.5, ease: [0.215, 0.61, 0.355, 1] }}
-        style={{ filter: "drop-shadow(0 10px 24px rgba(0,0,0,0.35))" }}
+      <motion.div
+        className="relative z-10 flex flex-col items-center justify-center"
+        initial={{ scale: 0.85, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
       >
-        <defs>
-          <path id="stampTopArc" d="M 32,100 A 68,68 0 0,1 168,100" fill="none" />
-          {/* Bottom arc sits slightly wider (r=74) than the top so भारतीय डाक
-              clears the डाक सेवा · जन सेवा caption inside — no overlap. */}
-          <path id="stampBottomArc" d="M 26,100 A 74,74 0 0,0 174,100" fill="none" />
-          <linearGradient id="stampInk" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#E04658" />
-            <stop offset="50%" stopColor="#C8102E" />
-            <stop offset="100%" stopColor="#8E1230" />
-          </linearGradient>
-        </defs>
-
-        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#stampInk)" strokeWidth="3.5" />
-        <circle cx="100" cy="100" r="85" fill="none" stroke="url(#stampInk)" strokeWidth="1.2" opacity="0.7" />
-
-        <text fontSize="14" fontWeight="800" fill="#F6E8D6" letterSpacing="3.5" fontFamily="Inter, system-ui, sans-serif">
-          <textPath href="#stampTopArc" startOffset="50%" textAnchor="middle">INDIA POST</textPath>
-        </text>
-        <text x="34" y="106" textAnchor="middle" fontSize="13" fill="#F6E8D6" fontWeight="700">★</text>
-        <text x="166" y="106" textAnchor="middle" fontSize="13" fill="#F6E8D6" fontWeight="700">★</text>
-        <text fontSize="10" fontWeight="700" fill="#F6E8D6" letterSpacing="1.5" fontFamily="Inter, system-ui, sans-serif">
-          <textPath href="#stampBottomArc" startOffset="50%" textAnchor="middle">भारतीय डाक</textPath>
-        </text>
-
-        <text x="100" y="80" textAnchor="middle" fontSize="10" fontWeight="700" fill="#F5C542" letterSpacing="2" fontFamily="Inter, system-ui, sans-serif">
-          DAK 360
-        </text>
-        <line x1="58" y1="87" x2="142" y2="87" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
-        <text x="100" y="108" textAnchor="middle" fontSize="20" fontWeight="900" fill="#FFFFFF" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif">
-          {dayMonth}
-        </text>
-        <text x="100" y="123" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" letterSpacing="3" fontFamily="Inter, system-ui, sans-serif">
-          {year}
-        </text>
-        <line x1="58" y1="128" x2="142" y2="128" stroke="#F5C542" strokeWidth="0.6" opacity="0.7" />
-        <text x="100" y="140" textAnchor="middle" fontSize="8" fontWeight="700" fill="#F5C542" letterSpacing="1.5" fontFamily="Inter, system-ui, sans-serif">
-          KNOWLEDGE PLATFORM
-        </text>
-        <text x="100" y="150" textAnchor="middle" fontSize="7" fontWeight="600" fill="#F6E8D6" letterSpacing="1" fontFamily="Inter, system-ui, sans-serif" opacity="0.85">
-          डाक सेवा · जन सेवा
-        </text>
-      </motion.svg>
+        <img
+          src="/logo.png"
+          alt="DAK 360 — India Post Knowledge Platform"
+          width={210}
+          height={210}
+          className="h-[185px] w-[185px] sm:h-[210px] sm:w-[210px] rounded-full object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.55)]"
+        />
+        <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#0A1F44]/90 px-3 py-1 text-[11px] font-bold tracking-widest text-[#F5C542] border border-[#F5C542]/40 shadow-sm backdrop-blur">
+          <span>{dayMonth}</span>
+          <span className="text-white/40">·</span>
+          <span className="text-white">{year}</span>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -304,11 +271,14 @@ function GovtHeader({ onEnter }: { onEnter: () => void }) {
         style={{ background: `linear-gradient(90deg, ${NAVY_900} 0%, ${NAVY_700} 60%, #16337A 100%)` }}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div
-            className="h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0 border"
-            style={{ background: "linear-gradient(135deg, #C8102E, #8E1230)", borderColor: "rgba(245,197,66,0.5)" }}
-          >
-            <Mail className="h-4 w-4 text-white" />
+          <div className="relative h-9 w-9 flex-shrink-0 flex items-center justify-center">
+            <img
+              src="/logo.png"
+              alt="DAK 360 Seal Logo"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full object-cover ring-2 ring-[#F5C542]/70 shadow-md"
+            />
           </div>
           <div className="min-w-0">
             <div className="text-sm font-extrabold tracking-tight text-white leading-tight">
@@ -578,6 +548,134 @@ function GovtFooter() {
  * Main landing page — the classic intro screen, then the door straight to the app
  * ───────────────────────────────────────────────────────────────────── */
 
+
+/* ─────────────────────────────────────────────────────────────────────
+ * Featured Suites Section — the core operational & learning pillars
+ * ───────────────────────────────────────────────────────────────────── */
+
+function FeaturedSuites({ onNavigate }: { onNavigate: (target: string) => void }) {
+  const suites = [
+    {
+      id: "academy",
+      title: "Postal Academy",
+      subtitle: "Official Syllabus & Exam Vault",
+      description: "Comprehensive Paper I & II prep covering PO Guide Part I, Postal Manuals (Vol V, VI Part III, VII), and POSB CBS with statutory rules, 10 exam traps, and multi-circle authentic PYQs.",
+      badge: "Syllabus Prescribed",
+      badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
+      cta: "Open Academy",
+      accent: "#16337A",
+      icon: "🎓",
+    },
+    {
+      id: "calculators",
+      title: "Counter & Tariffs Desk",
+      subtitle: "Postage & Compliance Engine",
+      description: "Live calculation of Speed Post, Registered Post, Parcels, and Packets with distance slabs, weight limits, roll/rectangular dimension checks, and GST.",
+      badge: "Live Tariff Rules",
+      badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+      cta: "Calculate Rates",
+      accent: "#138808",
+      icon: "⚡",
+    },
+    {
+      id: "business",
+      title: "POSB & Schemes Hub",
+      subtitle: "10 Schemes & PLI/RPLI",
+      description: "All 10 National Savings Schemes (SB, RD, TD, MIS, SCSS, PPF, SSA, KVP, NSC, MSSC) with Q2 FY 2026-27 interest tables, PLI/RPLI premium formulas, and IPPB services.",
+      badge: "Interest & Premium",
+      badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+      cta: "Explore Schemes",
+      accent: "#FF9933",
+      icon: "💰",
+    },
+    {
+      id: "circulars",
+      title: "Directorate Circulars",
+      subtitle: "Gazettes & Official Orders",
+      description: "Centralized archive of official Department of Posts notifications, recruitment orders, establishment circulars, and Directorate instructions.",
+      badge: "Official Gazette",
+      badgeColor: "bg-rose-50 text-rose-700 border-rose-200",
+      cta: "Read Circulars",
+      accent: "#C8102E",
+      icon: "📜",
+    },
+    {
+      id: "assistant",
+      title: "PostGPT / Dak Assistant",
+      subtitle: "Clause-Grounded AI",
+      description: "Specialized departmental query assistant providing statutory clause citations, manual cross-references, and procedural guidance for postal personnel.",
+      badge: "Statutory Citations",
+      badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
+      cta: "Ask Assistant",
+      accent: "#6B21A8",
+      icon: "🤖",
+    },
+    {
+      id: "pincode",
+      title: "PIN Code & PO Directory",
+      subtitle: "1,64,999 Post Offices",
+      description: "Complete postal directory with delivery status, branch office mappings, RMS sorting division contacts, and geolocation across all 23 Postal Circles.",
+      badge: "All-India Directory",
+      badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
+      cta: "Find Post Office",
+      accent: "#0A1F44",
+      icon: "📍",
+    },
+  ];
+
+  return (
+    <section className="py-16 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto bg-slate-50/60 border-b border-slate-200/80">
+      <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-[#0A1F44] bg-[#0A1F44]/5 border border-[#0A1F44]/15 mb-3">
+          DAK 360 Ecosystem
+        </div>
+        <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+          Everything You Need for Postal Mastery & Operations
+        </h2>
+        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Integrated workspaces built for departmental exam aspirants, postal employees, and citizens seeking verified India Post knowledge.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {suites.map((s) => (
+          <motion.div
+            key={s.id}
+            whileHover={{ y: -4, transition: { duration: 0.2 } }}
+            className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sm border border-slate-200 hover:shadow-md hover:border-slate-300 transition-all"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-3xl">{s.icon}</span>
+                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${s.badgeColor}`}>
+                  {s.badge}
+                </span>
+              </div>
+              <h3 className="text-lg font-bold text-slate-900 leading-snug">
+                {s.title}
+              </h3>
+              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-0.5 mb-2.5">
+                {s.subtitle}
+              </p>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                {s.description}
+              </p>
+            </div>
+
+            <Button
+              onClick={() => onNavigate(s.id)}
+              className="w-full justify-between text-xs font-bold py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 hover:bg-[#0A1F44] hover:text-white transition-colors"
+            >
+              <span>{s.cta}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) => void }) {
   /* The Door Book — every path into the app passes the register once.
    * A signed visitor walks straight through; a first-timer signs their
@@ -602,6 +700,7 @@ export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) =
     <div className="bg-white text-slate-900">
       <GovtHeader onEnter={handleEnter} />
       <Hero onEnter={handleEnter} />
+      <FeaturedSuites onNavigate={(s) => throughDoor(s)} />
       <WhyDak360 onNavigate={(s) => throughDoor(s)} />
       <GovtFooter />
       {gateTarget !== null && (

@@ -1,15 +1,15 @@
 # ═══════════════════════════════════════════════════════════════════════════
-# DAK 360 — local / single-host production stack
+# DAK 360 — Production / Dev Multi-Container Stack
 #   docker compose up --build
-# The app serves on http://localhost:3000 — identical build to the Render
-# deployment (same Dockerfile).
+# - Frontend: Next.js DakOS serves on http://localhost:3000
+# - Backend: Python FastAPI services on http://localhost:8000
 # ═══════════════════════════════════════════════════════════════════════════
 services:
   dak360:
     build:
       context: .
       dockerfile: Dockerfile
-    image: dak360
+    image: dak360-frontend
     container_name: dak360
     ports:
       - "3000:3000"
@@ -18,5 +18,21 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - PYTHON_BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: dak360-python-backend
+    container_name: dak360-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
       - HOSTNAME=0.0.0.0
     restart: unless-stopped
