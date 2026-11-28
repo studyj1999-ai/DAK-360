@@ -43,7 +43,7 @@ const ROLE_HOME: Record<UserRole, { description: string; cards: Shortcut[]; prom
       { title: "Postal Academy", description: "Paper-wise lessons mapped to the prescribed guides and manuals.", tag: "Study", category: "study", icon: GraduationCap, color: "from-blue-600 to-indigo-700", to: "academy" },
       { title: "Rules & Circulars", description: "Department orders, acts and statutory references.", tag: "Official sources", category: "study", icon: BookOpen, color: "from-amber-500 to-orange-600", to: "circulars" },
       { title: "Postal Maths & Calculators", description: "Tariff tools and arithmetic references for exam practice.", tag: "Exam tools", category: "tools", icon: Calculator, color: "from-teal-500 to-emerald-600", to: "calculators" },
-      { title: "Official Notifications", description: "Department notices, exam schedules and circular updates.", tag: "Updates", category: "study", icon: Bell, color: "from-rose-500 to-red-600", to: "notifications" },
+      { title: "Find Post Office", description: "Look up any PIN code, delivery office and circle jurisdiction.", tag: "Directory", category: "tools", icon: MapPin, color: "from-rose-500 to-red-600", to: "pincode" },
     ],
     prompts: [
       "Explain the organization of the Department of Posts",
@@ -80,10 +80,9 @@ const ROLE_HOME: Record<UserRole, { description: string; cards: Shortcut[]; prom
   ADMIN: {
     description: "Department notices, rule references and workspace administration.",
     cards: [
-      { title: "Official Orders", description: "Department directives and policy notices.", tag: "Updates", category: "study", icon: Bell, color: "from-red-500 to-rose-600", to: "notifications" },
+      { title: "Find Post Office", description: "Look up PIN codes, delivery offices and location details.", tag: "Directory", category: "tools", icon: MapPin, color: "from-red-500 to-rose-600", to: "pincode" },
       { title: "Rules & Acts Library", description: "Searchable guides, manuals and statutory references.", tag: "References", category: "study", icon: BookOpen, color: "from-orange-500 to-amber-600", to: "circulars" },
       { title: "System Settings", description: "Workspace preferences and administration tools.", tag: "Workspace", category: "tools", icon: Wrench, color: "from-violet-500 to-purple-600", to: "settings" },
-      { title: "Developer Console", description: "System diagnostics, Door Book ledger and API tools.", tag: "Admin", category: "tools", icon: ShieldCheck, color: "from-slate-700 to-slate-900", to: "developer" },
       { title: "Postal Calendar", description: "Operational dates and postal holidays.", tag: "Calendar", category: "tools", icon: Calendar, color: "from-emerald-500 to-teal-600", to: "calendar" },
     ],
     prompts: [
@@ -236,15 +235,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
           {/* Greeting and the two most-used global actions */}
           <header className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border/70 bg-card/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="relative h-12 w-12 shrink-0 flex items-center justify-center">
-                <img
-                  src="/logo.png"
-                  alt="DAK 360 Seal Logo"
-                  width={48}
-                  height={48}
-                  className="h-12 w-12 rounded-xl object-contain drop-shadow-md ring-1 ring-border/50"
-                />
-              </div>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl dak-gradient text-white shadow-md"><GreetingIcon className="h-5 w-5" /></span>
               <div className="min-w-0">
                 <h1 className="break-words text-lg font-black tracking-tight">{greeting}{name ? `, ${name.split(" ")[0]}` : profile ? `, ${profile.label}` : ""}</h1>
                 <p className="mt-0.5 text-xs text-muted-foreground">{dateLine || "Your India Post workspace"} · {profile?.tagline ?? "Postal workspace"}</p>
@@ -288,23 +279,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
           )}
 
           {/* Official announcements; concise and consistent with the other cards */}
-          {(!query || /department|ims|insurance|postgpt|order|notice/i.test(query)) && (filter === "all" || filter === "study") && (
-            <section aria-labelledby="department-updates">
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <div>
-                  <h2 id="department-updates" className="flex flex-wrap items-center gap-1.5 text-sm font-bold"><Zap className="h-4 w-4 text-amber-600" /> Department updates <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-bold text-muted-foreground">Nov 2026</span></h2>
-                  <p className="mt-1 text-xs text-muted-foreground">Open an official update or visit the Department portal.</p>
-                </div>
-                <button type="button" onClick={() => onNavigate("notifications")} className="shrink-0 text-xs font-bold text-primary hover:underline">All notices</button>
-              </div>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <NoticeCard title="Insurance Management Solution" description="Read the PLI/RPLI rollout notice and related orders in Circular Intelligence." color="from-red-600 to-rose-700" icon={ShieldCheck} onClick={() => onNavigate("circulars")} />
-                <NoticeCard title="PostGPT — Department AI" description="Open the official employee portal for answers about rules, SOPs and manuals." color="from-emerald-600 to-teal-700" icon={Sparkles} href="https://app.indiapost.gov.in/postgpt/home" />
-              </div>
-            </section>
-          )}
-
-          {/* Counter desks are hidden for aspirants so study tasks stay primary */}
+                    {/* Counter desks are hidden for aspirants so study tasks stay primary */}
           {businessCards.length > 0 && (
             <section aria-labelledby="counter-services">
               <div className="mb-3 flex items-end justify-between gap-3">

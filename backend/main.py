@@ -36,6 +36,46 @@ def read_root():
 def health_check():
     return {"status": "ok", "runtime": "python-fastapi"}
 
+import os
+
+@app.get("/api/v1/health/db")
+def db_health_check():
+    db_url = os.getenv("DATABASE_URL", "").strip()
+    if not db_url:
+        return {
+            "status": "unconfigured",
+            "provider": "none",
+            "message": "DATABASE_URL environment variable is not configured."
+        }
+    is_postgres = db_url.startswith("postgres://") or db_url.startswith("postgresql://")
+    provider = "postgresql" if is_postgres else "other"
+    if is_postgres:
+        try:
+            from sqlalchemy import create_engine, text
+            sa_url = db_url.replace("postgres://", "postgresql://", 1)
+            engine = create_engine(sa_url, pool_pre_ping=True, connect_args={"connect_timeout": 3})
+            with engine.connect() as conn:
+                res = conn.execute(text("SELECT 1")).scalar()
+            return {
+                "status": "connected",
+                "provider": "postgresql",
+                "result": res,
+                "message": "PostgreSQL connection active."
+            }
+        except Exception as e:
+            return {
+                "status": "error",
+                "provider": "postgresql",
+                "error": str(e)[:120],
+                "message": "PostgreSQL configured but connection attempt failed."
+            }
+    return {
+        "status": "configured",
+        "provider": provider,
+        "message": f"Database configured ({provider})."
+    }
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. POSTAGE TARIFF CALCULATOR
 # ─────────────────────────────────────────────────────────────────────────────
