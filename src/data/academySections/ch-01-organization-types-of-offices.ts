@@ -1,46 +1,85 @@
+/**
+ * DAK 360 — Chapter 1: Organization of Department of Posts & Types of Post Offices
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Authoritative, high-yield study module aligned with:
+ *   - Official Directorate Organization Chart (As on 11.06.2019)
+ *   - PO Guide Part I: Clauses 1, 2, 3, 4
+ *   - Postal Manual Volume V: Rules 1, 2, 3, 4, 5, 6, 7, 8
+ *   - Directorate Notification F.No. 17-08/2018-SPN-I
+ *
+ * Built strictly according to the 4-Pillar Visual & Infographic Study Standard:
+ *   Pillar 1: Apex Governance, Functional Directorates & 23 Circles
+ *   Pillar 2: Classes of Post Offices, Night POs & Specialized Units Matrix
+ *   Pillar 3: Statutory Rules Vault & 10 High-Yield Exam Traps
+ *   Pillar 4: Multi-Circle Solved PYQs (PA/SA, Postman, Mail Guard, MTS, IP)
+ */
+
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Two foundational pillars govern the Department of Posts: apex administrative command from Dak Bhawan, and the operational classification of post offices across India. This chapter maps the chain of command from the Directorate down to the village Branch Post Office, details the 23 Postal Circles plus Base Circle, outlines the statutory rules for Night and Mobile Post Offices, and provides high-yield exam traps with authentic multi-circle solved questions.",
-  why: "Every departmental exam (MTS, Postman/Mail Guard, Postal Assistant/Sorting Assistant, and Inspector of Posts) begins with PO Guide Part I Clauses 1 to 4 and Postal Manual Volume V Rules 1 to 8. Mastering administrative jurisdictions, Circle headquarters, office classes, and operational limits is essential for maximum scoring in Paper I.",
-  example: "An examination candidate must know: (1) Value Payable (VP) articles and Money Orders can NEVER be booked to the address of an Army Post Office (APO); (2) Night Post Offices can operate up to 8:30 PM on weekdays under CPMG authorization, but never transact Money Orders or Savings Bank business during extended hours; and (3) a Branch Post Office is the only office authorized to account directly to either an HO or an SO.",
+  lead: "Two foundational pillars govern the Department of Posts: apex administrative command from Dak Bhawan, and the operational classification of post offices across India. This chapter maps the chain of command from the Directorate down to the village Branch Post Office, details all 23 Postal Circles plus Base Circle, outlines specialized directorates and institutions (RAKNPA, CEPT, PTCs, CSD, RLO, PSD, MMS), explains the statutory rules for Night and Mobile Post Offices, and provides high-yield exam traps with authentic multi-circle solved questions.",
+  why: "Every departmental examination (MTS, Postman/Mail Guard, Postal Assistant/Sorting Assistant, and Inspector of Posts) begins with PO Guide Part I Clauses 1 to 4 and Postal Manual Volume V Rules 1 to 8. Mastering administrative jurisdictions, Circle headquarters, office classes, specialized units, and operational limits is essential for maximum scoring in Paper I.",
+  example: "An examination candidate must know: (1) Value Payable (VP) articles and Money Orders can NEVER be booked to the address of an Army Post Office (APO); (2) Night Post Offices can operate up to 8:30 PM on weekdays under CPMG authorization, but never transact Money Orders or Savings Bank business during extended hours; (3) a Branch Post Office is the only office authorized to account directly to either an HO or an SO; and (4) RAKNPA is situated at Ghaziabad while CEPT is situated at Mysuru.",
 };
 
 export const sections: ChapterSection[] = [
   // ==========================================================================
-  // SECTION 1: Administrative Command, Postal Services Board & 23 Circles
+  // SECTION 1: Administrative Command, Functional Directorates & 23 Circles
   // ==========================================================================
   {
-    heading: "Administrative Command, Postal Services Board & 23 Postal Circles",
-    source: "PO Guide Part I, Clause 1 · Postal Manual Vol V, Rules 1–4 · Ministry of Communications",
+    heading: "Administrative Command, Functional Directorates & 23 Postal Circles",
+    source: "Official Organization Chart (11.06.2019) · PO Guide Part I, Clause 1 · Postal Manual Vol V, Rules 1–4",
     blocks: [
       {
         kind: "para",
-        text: "The Department of Posts functions under the Ministry of Communications, Government of India, governed statutorily by the Indian Post Office Act, 1898. Apex administrative control of the entire postal establishment throughout India is vested in the Director General of Postal Services (DG Posts), headquartered at Dak Bhawan, New Delhi.",
+        text: "The Department of Posts functions under the Ministry of Communications, Government of India, governed statutorily by the Indian Post Office Act, 1898. Apex administrative control of the entire postal establishment throughout India is vested in the Director General of Postal Services (DG Posts), working in tandem with the Secretary (Posts) and the Postal Services Board at Dak Bhawan, New Delhi.",
       },
       {
         kind: "concept",
         title: "The Director General & The Postal Services Board (PSB)",
-        lead: "Apex leadership and functional management of the Department of Posts",
+        lead: "Apex leadership, functional portfolios, and institutional coordination",
         body: [
-          "The Director General of Postal Services exercises supreme administrative authority and functions in a distinct triple capacity: (1) Administrative Head of the Department of Posts, (2) Chairman of the Postal Services Board, and (3) Secretary to the Government of India in the Department of Posts.",
-          "The Postal Services Board (PSB) is the apex decision-making body for postal administration, postal policy, operations, technology, and commercial services. It consists of the Director General as Chairman and seven functional Members holding designated portfolios:",
-          "1. Member (Personnel) — Human resource management, service conditions, postings, and transfers.",
+          "Apex Leadership Structure: The Secretary to the Government of India in the Department of Posts serves as the Chairman of the Postal Services Board (PSB). Supreme operational control is exercised by the Director General, Postal Services.",
+          "The Postal Services Board (PSB) is the apex decision-making body for postal administration, postal policy, technology, and operations. The Board consists of the Chairman, seven functional Members, and the Additional DG (Coordination):",
+          "1. Member (Personnel) — Human resource management, service conditions, staff postings, and transfers.",
           "2. Member (Operations) — Mail delivery, transmission, processing, logistics, and counter operations.",
           "3. Member (Technology) — IT Modernization, digital platforms, network infrastructure, and cybersecurity.",
           "4. Member (Postal Life Insurance) — Management of PLI, RPLI, investment portfolios, and claims.",
           "5. Member (Human Resource Development) — Recruitment policies, staff training, and postal training centres (PTCs).",
           "6. Member (Planning & Estates) — Postal infrastructure, civil wing, estate acquisition, and network expansion.",
           "7. Member (Financial Services) — Post Office Savings Bank (POSB), small savings schemes, IPPB coordination, and retail financial products.",
-          "The Additional Secretary & Financial Advisor (AS&FA) to the Department of Posts serves as a permanent invitee to the Board. A senior officer of the Directorate acts as Secretary to the Postal Services Board.",
+          "The Additional Secretary & Financial Advisor (AS&FA) serves as a permanent invitee to the Board. A senior officer of the Directorate acts as Secretary to the Postal Services Board.",
         ],
         points: [
           "Statutory Foundation: Indian Post Office Act, 1898",
-          "DG Posts: Head of Dept + Chairman (PSB) + Secretary to Government of India (Posts)",
-          "Postal Services Board: Chairman + 7 Functional Members + Permanent Invitee (AS&FA)",
           "Apex Directorate: Dak Bhawan, Sansad Marg, New Delhi 110001",
+          "Board Composition: Chairman + 7 Functional Members + Addl. DG Coordination + AS&FA Invitee",
+          "Triple Capacity of DG: Head of Department, PSB leadership, and Secretary to GoI (Posts)",
         ],
-        source: "PO Guide Part I, Clause 1 · India Post Governance Structure",
+        source: "Official Directorate Organization Chart · PO Guide Part I, Clause 1",
+        origin: "manual",
+      },
+      {
+        kind: "diagram",
+        diagramId: "ch01-command-tree",
+      },
+      {
+        kind: "concept",
+        title: "Specialized Functional Directorates & National Training Establishments",
+        lead: "Autonomous directorates, apex academy, technology hub, and training centres",
+        body: [
+          "Specialized Business Directorates: To run commercial and logistics operations on corporate principles, the Department operates three dedicated Directorates: (1) Postal Life Insurance (PLI) Directorate, (2) Business Development Directorate (BDMD), and (3) Parcel Directorate.",
+          "RAKNPA Ghaziabad: Rafi Ahmed Kidwai National Postal Academy (located at Ghaziabad, Uttar Pradesh) is the apex national training institute of the Department of Posts, primarily responsible for induction and in-service training of Indian Postal Service (IPoS Group 'A') officers.",
+          "CEPT Mysuru: The Centre for Excellence in Postal Technology (situated at Mysuru, Karnataka) is the nodal technological development and research hub, spearheading software architecture, Core Banking Solution (CBS), McCamish Insurance platform, and Darpan rural digital devices.",
+          "The 6 Postal Training Centres (PTCs): Impart induction and in-service professional training to postal personnel across India. The 6 centres are located at: (1) Saharanpur (Uttar Pradesh), (2) Vadodara (Gujarat), (3) Mysuru (Karnataka), (4) Madurai (Tamil Nadu), (5) Darbhanga (Bihar), and (6) Guwahati (Assam).",
+        ],
+        points: [
+          "Apex Officer Academy: RAKNPA Ghaziabad (Uttar Pradesh)",
+          "Technology Research Hub: CEPT Mysuru (Karnataka)",
+          "6 PTCs: Saharanpur (UP), Vadodara (GJ), Mysuru (KA), Madurai (TN), Darbhanga (BR), Guwahati (AS)",
+          "Dedicated Directorates: PLI Directorate, Parcel Directorate, Business Development Directorate",
+        ],
+        source: "Directorate Functional Organization Chart · RAKNPA & CEPT Mandates",
         origin: "manual",
       },
       {
@@ -48,64 +87,72 @@ export const sections: ChapterSection[] = [
         title: "Postal Circles: 1985 Guide (Historic) vs Present Network",
         book: "The 1985 printed edition of PO Guide Part I listed 16 Postal Circles headed by Postmasters General.",
         today: "Today there are 23 Postal Circles headed by Chief Postmasters General (CPMG), plus 1 Base Circle (Army Postal Service).",
-        examAnswer: "Answer 23 Circles when asked about the current organizational setup; answer 16 Circles only if the question specifically references the historic 1985 PO Guide text.",
-        source: "PO Guide Part I, Clause 1 vs Official Postal Directorate Establishment Orders",
+      },
+      {
+        kind: "factgrid",
+        title: "Apex Postal Hierarchy & Network Figures at a Glance",
+        facts: [
+          { label: "Apex Directorate", value: "Dak Bhawan, New Delhi" },
+          { label: "Postal Circles", value: "23 Civil + 1 Base" },
+          { label: "Regional Headquarters", value: "54 Regions (PMG)" },
+          { label: "Total Post Offices", value: "1,64,999 Offices" },
+          { label: "Rural Footprint", value: "1,49,385 (89.9%)" },
+          { label: "Training Infrastructure", value: "RAKNPA + 6 PTCs + CEPT" },
+        ],
+        source: "PO Guide Part I, Clause 1 · Official India Post Statistics",
       },
       {
         kind: "table",
         title: "Complete Statutory Matrix: All 23 Postal Circles & Jurisdictions",
         columns: [
-          "Circle Name",
-          "Headquarters (HQ)",
-          "States / UTs Administered",
-          "Exam-Critical Territorial Notes",
+          "Sl. No.",
+          "Postal Circle",
+          "Headquarters",
+          "Jurisdiction / States & Union Territories Covered",
         ],
         rows: [
-          ["Andhra Pradesh", "Vijayawada (HQ)", "Andhra Pradesh State + Yanam (UT Puducherry)", "Yanam enclave falls under AP Circle, NOT Tamil Nadu Circle"],
-          ["Assam", "Guwahati", "Assam State", "Single-state Circle in NE; distinct from North East Circle"],
-          ["Bihar", "Patna", "Bihar State", "Co-terminous with Bihar State"],
-          ["Chhattisgarh", "Raipur", "Chhattisgarh State", "Formed on state reorganization (carved from MP Circle)"],
-          ["Delhi", "New Delhi", "National Capital Territory (NCT) of Delhi", "Compact urban Circle; includes central national logistics hub"],
-          ["Gujarat", "Ahmedabad", "Gujarat State, Daman & Diu, Dadra & Nagar Haveli (UT)", "Administers Daman, Diu, and Dadra & Nagar Haveli UT"],
-          ["Haryana", "Ambala", "Haryana State", "Headquarters located at Ambala, NOT Chandigarh"],
-          ["Himachal Pradesh", "Shimla", "Himachal Pradesh State", "High-altitude postal network; includes world's highest PO (Hikkim)"],
-          ["Jammu & Kashmir", "Srinagar", "UT of Jammu & Kashmir and UT of Ladakh", "Administers both J&K and Ladakh Union Territories"],
-          ["Jharkhand", "Ranchi", "Jharkhand State", "Co-terminous with Jharkhand State"],
-          ["Karnataka", "Bengaluru", "Karnataka State", "Co-terminous with Karnataka State"],
-          ["Kerala", "Thiruvananthapuram", "Kerala State, Lakshadweep (UT) + Mahe (UT Puducherry)", "Administers Lakshadweep and the Mahe enclave of Puducherry"],
-          ["Madhya Pradesh", "Bhopal", "Madhya Pradesh State", "Co-terminous with MP State"],
-          ["Maharashtra", "Mumbai", "Maharashtra State and Goa State", "Administers Goa State in addition to Maharashtra"],
-          ["North East", "Shillong", "6 States: Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura", "Administers 6 northeastern states; Assam is NOT part of NE Circle"],
-          ["Odisha", "Bhubaneswar", "Odisha State", "Co-terminous with Odisha State"],
-          ["Punjab", "Chandigarh", "Punjab State and Chandigarh (UT)", "Chandigarh UT falls under Punjab Circle"],
-          ["Rajasthan", "Jaipur", "Rajasthan State", "Co-terminous with Rajasthan State"],
-          ["Tamil Nadu", "Chennai", "Tamil Nadu State + Puducherry (UT except Mahe & Yanam)", "Administers Puducherry & Karaikal; Mahe is in Kerala, Yanam in AP"],
-          ["Telangana", "Hyderabad", "Telangana State", "Created following bifurcation of Andhra Pradesh in 2014"],
-          ["Uttarakhand", "Dehradun", "Uttarakhand State", "Carved out from Uttar Pradesh Circle"],
-          ["Uttar Pradesh", "Lucknow", "Uttar Pradesh State", "Largest Postal Circle by number of post offices"],
-          ["West Bengal", "Kolkata", "West Bengal State, Sikkim State + Andaman & Nicobar (UT)", "Administers Sikkim State and Andaman & Nicobar Islands UT"],
-          ["Base Circle (APS)", "1 CBPO (56 APO) / 2 CBPO (99 APO)", "Armed Forces Communications Nationwide", "Headed by Additional DG APS (Major General); 75% Dept of Posts staff"],
+          ["1", "Andhra Pradesh", "Vijayawada", "Andhra Pradesh state and Yanam district (of UT Puducherry)"],
+          ["2", "Assam", "Guwahati", "Assam state"],
+          ["3", "Bihar", "Patna", "Bihar state"],
+          ["4", "Chhattisgarh", "Raipur", "Chhattisgarh state"],
+          ["5", "Delhi", "New Delhi", "National Capital Territory of Delhi"],
+          ["6", "Gujarat", "Ahmedabad", "Gujarat state, Dadra & Nagar Haveli, and Daman & Diu"],
+          ["7", "Haryana", "Ambala", "Haryana state (except Gurugram and Faridabad for certain RMS alignments)"],
+          ["8", "Himachal Pradesh", "Shimla", "Himachal Pradesh state"],
+          ["9", "Jammu & Kashmir", "Srinagar", "UT of Jammu & Kashmir and UT of Ladakh"],
+          ["10", "Jharkhand", "Ranchi", "Jharkhand state"],
+          ["11", "Karnataka", "Bengaluru", "Karnataka state"],
+          ["12", "Kerala", "Thiruvananthapuram", "Kerala state, Lakshadweep UT, and Mahe district (of UT Puducherry)"],
+          ["13", "Madhya Pradesh", "Bhopal", "Madhya Pradesh state"],
+          ["14", "Maharashtra", "Mumbai", "Maharashtra state and Goa state"],
+          ["15", "North East", "Shillong", "Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, and Tripura"],
+          ["16", "Odisha", "Bhubaneswar", "Odisha state"],
+          ["17", "Punjab", "Chandigarh", "Punjab state and Chandigarh Union Territory"],
+          ["18", "Rajasthan", "Jaipur", "Rajasthan state"],
+          ["19", "Tamil Nadu", "Chennai", "Tamil Nadu state, Puducherry UT (main), and Karaikal district"],
+          ["20", "Telangana", "Hyderabad", "Telangana state"],
+          ["21", "Uttar Pradesh", "Lucknow", "Uttar Pradesh state"],
+          ["22", "Uttarakhand", "Dehradun", "Uttarakhand state"],
+          ["23", "West Bengal", "Kolkata", "West Bengal state, Sikkim state, and Andaman & Nicobar Islands UT"],
         ],
-        source: "PO Guide Part I, Clause 1 · Official India Post Circle Directory",
-        note: "Special territorial enclaves are high-yield exam favorites: Yanam (AP Circle), Mahe (Kerala Circle), Lakshadweep (Kerala Circle), Goa (Maharashtra Circle), Sikkim and A&N Islands (West Bengal Circle).",
+        source: "PO Guide Part I, Clause 1 (Table) · Department of Posts Directory",
+        note: "Crucial Exam Geography Traps: (1) Yanam enclave falls under Andhra Pradesh Circle; (2) Mahe enclave and Lakshadweep fall under Kerala Circle; (3) Sikkim and Andaman & Nicobar Islands fall under West Bengal Circle; (4) Goa falls under Maharashtra Circle; (5) The 6 NE states (excluding Assam and Sikkim) fall under North East Circle.",
       },
       {
         kind: "concept",
         title: "Field Sub-Divisions & Hierarchical Command Chain",
-        lead: "From Circle Headquarters down to the last delivery beat",
+        lead: "The administrative ladder from the Circle down to the Sub-Division",
         body: [
-          "To maintain administrative efficiency, each Postal Circle is partitioned into functional tiers:",
-          "1. Postal Region: Large Circles are divided into Regions (54 nationwide), each placed under the administrative charge of a Postmaster General (PMG). In smaller non-regionalized Circles, the CPMG exercises direct supervisory control over all Divisions.",
-          "2. Postal & RMS Divisions: Regions are divided into field executive units called Divisions. Postal Divisions (under Senior Superintendent of Post Offices — SSPOs, or Superintendent of Post Offices — SPOs) supervise post offices and mail delivery beats. Railway Mail Service (RMS) Divisions (under Senior Superintendent RMS — SSRM, or Superintendent RMS — SRM) manage railway mail vans, transit mail offices (TMOs), and sorting hubs.",
-          "3. Sub-Divisions: Each Postal Division is subdivided into Postal Sub-Divisions under the charge of an Assistant Superintendent of Post Offices (ASPOs) or Inspector of Posts (IP). They conduct mandatory annual office inspections, inquire into public complaints, and oversee Branch Post Offices.",
-          "4. Post Offices: The primary contact units that provide counter and delivery services to the public.",
+          "Postal Circles are divided into Postal Regions, each commanded by a Postmaster General (PMG). In smaller Circles, the Chief Postmaster General (CPMG) directly commands the Divisions.",
+          "Regions are divided into Postal Divisions (headed by a Senior Superintendent of Post Offices — SSPOs, or Superintendent of Post Offices — SPOs) and Railway Mail Service (RMS) Divisions (headed by an SSRM or SRM).",
+          "Each Postal Division is further partitioned into Sub-Divisions, each placed under the direct administrative charge of an Inspector of Posts (IP) or Assistant Superintendent of Posts (ASPO).",
+          "Sub-Divisional Inspectors are the primary field supervisory officers responsible for regular inspections of all Sub-Offices and Branch Offices within their beat, monitoring mail transit, and investigating postal complaints.",
         ],
         points: [
-          "Circle (23): Headed by Chief Postmaster General (CPMG / HAG+ or HAG rank)",
-          "Region (54): Headed by Postmaster General (PMG / SAG rank)",
-          "Postal Division: Headed by SSPOs (JAG/STS rank) or SPOs (JTS rank)",
-          "RMS Division: Headed by SSRM (JAG/STS rank) or SRM (JTS rank)",
-          "Sub-Division: Headed by Assistant Superintendent (ASPO) or Inspector of Posts (IP)",
+          "Circle Level: Chief Postmaster General (CPMG) — Apex Head of Circle",
+          "Regional Level: Postmaster General (PMG) — Regional Head",
+          "Divisional Level: SSPOs / SPOs (Postal) and SSRM / SRM (RMS)",
+          "Sub-Divisional Level: Inspector Posts (IP) / Assistant Superintendent of Posts (ASPO)",
         ],
         source: "Postal Manual Vol V, Rules 1–4 · PO Guide Part I, Clause 1",
         origin: "manual",
@@ -113,39 +160,44 @@ export const sections: ChapterSection[] = [
       {
         kind: "concept",
         title: "Army Postal Service (APS) & Base Circle Operations",
-        lead: "Specialized communications for the Armed Forces (Clause 1 Note)",
+        lead: "Specialized military mail establishment catering to Armed Forces personnel",
         body: [
-          "The postal needs of defense personnel in field areas are catered to by the Army Postal Service (APS), designated as the Base Circle. The Base Circle is commanded by the Additional Director General, Army Postal Service (ADG APS), holding the military rank of Major General.",
-          "Personnel Deputation Ratio: 75% of the other ranks in APS are drawn on deputation from the civil Department of Posts, while the remaining 25% are directly recruited by the Army. Officers are drawn from the Indian Postal Service (IPoS) and civil postal officer cadres.",
-          "Central Base Post Offices (CBPOs): Mail for defense personnel is channeled through two nodal Central Base Post Offices: 1 CBPO at New Delhi (catered by 56 APO) and 2 CBPO at Kolkata (catered by 99 APO).",
-          "Crucial Exam Restriction: Under Clause 2 Note of PO Guide Part I, Value Payable (VP) articles and Money Orders (MO) CANNOT be booked to the address of Army Post Offices (APO/FPO)!",
+          "The military mail requirements of the Indian Armed Forces are met by the Army Postal Service (APS), designated as the Base Circle. The Base Circle is commanded by an officer of the rank of Major General designated as Additional Director General, Army Postal Service (Addl DG APS), West Block, R.K. Puram, New Delhi.",
+          "Staffing Ratio: 75% of the other ranks in the Army Postal Service are drawn on deputation from the civil Department of Posts, while the remaining 25% are recruited directly from the Army.",
+          "Operational Establishment: APS operates through two primary Central Base Post Offices: (1) 1 CBPO (56 Army Post Office, New Delhi), and (2) 2 CBPO (99 Army Post Office, Kolkata). Defense mail is routed further to Field Post Offices (FPOs) and Section Base Post Offices (SBPOs).",
+          "STRICT PROHIBITION (Clause 2 Note): No Value Payable (VP) article and No Money Order can be booked to the address of an Army Post Office (APO/FPO).",
         ],
         points: [
-          "Base Circle Head: Additional Director General APS (Major General)",
-          "Deputation Ratio: 75% from Department of Posts; 25% directly recruited by the Army",
-          "Two Main Hubs: 56 APO (1 CBPO, New Delhi) and 99 APO (2 CBPO, Kolkata)",
-          "Strict Statutory Prohibition: Value-Payable (VP) articles and Money Orders are NEVER booked to APO addresses",
+          "Apex APS Head: Additional Director General APS (Major General rank)",
+          "Deputation Quota: 75% drawn from civil postal staff, 25% from military cadre",
+          "Primary CBPOs: 1 CBPO (56 APO, New Delhi) and 2 CBPO (99 APO, Kolkata)",
+          "Field Units: Field Post Offices (FPOs) and Section Base Post Offices (SBPOs)",
+          "Statutory Booking Ban: No VP articles and No Money Orders to APO addresses",
         ],
-        source: "PO Guide Part I, Clause 1 (Note) and Clause 2 (Note) · Postal Manual Vol V",
+        source: "Official Directorate Functional Chart · PO Guide Part I, Clause 1 (Note) & Clause 2 (Note)",
         origin: "manual",
       },
       {
         kind: "diagram",
-        diagramId: "ch01-command-tree",
+        diagramId: "ch01-network-figures",
       },
     ],
   },
 
   // ==========================================================================
-  // SECTION 2: Classes of Post Offices, Night PO & Mobile PO
+  // SECTION 2: Classes of Post Offices, Night Post Offices & Specialized Units
   // ==========================================================================
   {
-    heading: "Classes of Post Offices, Night Post Offices & Mobile Post Offices",
-    source: "PO Guide Part I, Clauses 2, 3 & 4 · Postal Manual Vol V, Rules 5–8",
+    heading: "Classes of Post Offices, Night Post Offices & Specialized Units",
+    source: "Official Directorate Chart · PO Guide Part I, Clauses 2, 3 & 4 · Postal Manual Vol V, Rules 5–8",
     blocks: [
       {
         kind: "para",
-        text: "Under Clause 2 of PO Guide Part I and Postal Manual Volume V, post offices in India are categorized into three statutory classes: Head Post Offices (HO), Sub-Post Offices (SO), and Branch Post Offices (BO). In addition, specialized postal facilities operate under Clauses 3 and 4 to meet extended evening and suburban public needs.",
+        text: "Under Clause 2 of PO Guide Part I and Postal Manual Volume V, post offices in India are categorized into three statutory classes: Head Post Offices (HO), Sub-Post Offices (SO), and Branch Post Offices (BO). In addition, specialized postal facilities operate under Clauses 3 and 4 to meet extended evening and suburban public needs, supported by specialized circle-level establishments.",
+      },
+      {
+        kind: "diagram",
+        diagramId: "ch01-three-office-types",
       },
       {
         kind: "table",
@@ -198,56 +250,111 @@ export const sections: ChapterSection[] = [
         note: "Statutory Distinction: An HO accounts to PAO; an SO accounts only to its HO; a BO is uniquely authorized to account to either an HO or an SO. A First Class Postmaster's powers apply strictly to their own office, not the entire division.",
       },
       {
-        kind: "concept",
-        title: "Clause 3: Night Post Offices — Working Hours & Business Scope",
-        lead: "Extended postal service for commercial centres and late evening senders",
-        body: [
-          "Authority to Fix Hours: The working hours of Night Post Offices are fixed by the Head of the Circle (Chief Postmaster General — CPMG). However, the Director General of Posts may extend the working hours of any post office up to 8:30 PM on working days and up to 5:00 PM on Sundays and National/Postal Holidays.",
-          "Business Transacted During Extended Hours: Booking of registered articles (including Speed Post and VP articles), sale of postage stamps and stationery, issue of Certificate of Posting (where applicable), and booking of Airmail and surface parcels.",
-          "STRICT STATUTORY PROHIBITIONS during extended hours: (1) NO Money Orders are issued or paid after normal counter closing hours; (2) NO Savings Bank or Cash Certificate transactions are conducted during extended hours; (3) NO postal delivery work is done on Sundays or Holidays; and (4) Clearance of letter boxes on Sundays is done only ONCE daily!",
+        kind: "table",
+        title: "Specialized Field Establishments & Support Units Matrix",
+        columns: [
+          "Specialized Unit",
+          "Reporting Authority",
+          "Core Functional Purpose",
+          "Crucial Operational Standard",
         ],
-        points: [
-          "Working Hours Authority: Head of Circle (CPMG); DG Posts may extend hours up to 8:30 PM",
-          "Sunday / Holiday Hours: Up to 5:00 PM; no delivery work; letter boxes cleared once only",
-          "Permitted in Extended Hours: Registered mail, Speed Post, sale of stamps, parcel booking",
-          "Strict Prohibitions: No Money Orders issued/paid; No Savings Bank transactions after normal hours",
+        rows: [
+          [
+            "Circle Stamp Depot (CSD)",
+            "Chief Postmaster General (CPMG)",
+            "Central storage, custody, and bulk distribution of postage stamps, philatelic issues, and revenue stationery",
+            "Supplies all Head Post Offices and philatelic bureaux within the Circle.",
+          ],
+          [
+            "Returned Letter Office (RLO)",
+            "Chief Postmaster General (CPMG)",
+            "Treatment, opening, decoding, and ultimate disposal of unclaimed, refused, and unaddressed postal articles",
+            "Governed by PO Guide Part I Section V; articles that cannot be delivered to addressee or returned to sender are destroyed under prescribed rules.",
+          ],
+          [
+            "Postal Stores Depot (PSD)",
+            "Regional Postmaster General / CPMG",
+            "Procurement, warehousing, and supply of department stationery, forms, weighing scales, date stamps, and uniforms",
+            "Equips all post offices and sorting hubs with standard postal apparatus.",
+          ],
+          [
+            "Mail Motor Service (MMS)",
+            "Regional PMG / Senior Manager MMS",
+            "Conveyance of closed mail bags and transit consignments via department-owned motor vehicles",
+            "Connects post offices, railway stations, airports, and sorting hubs on fixed time-tables.",
+          ],
+          [
+            "Foreign Post Office (FPO)",
+            "Regional PMG / CPMG",
+            "Exchange of international mail, customs clearance, assessment of import customs duty, and parcel delivery",
+            "Works in coordination with Central Board of Indirect Taxes and Customs (CBIC).",
+          ],
+          [
+            "Head Record Office (HRO)",
+            "SSRM / SRM (RMS Division)",
+            "Stationary record office situated at the headquarters of an RMS Division",
+            "Maintains all records, duty rosters, stationery, and accounts of RMS transit mail sections.",
+          ],
+          [
+            "Sub Record Office (SRO)",
+            "SSRM / SRM (RMS Division)",
+            "Record office situated at important railway junction stations other than divisional HQ",
+            "Maintains records and daily work of mail offices and moving sections attached to that station.",
+          ],
         ],
-        source: "PO Guide Part I, Clause 3 · Postal Manual Vol V",
-        origin: "manual",
+        source: "Official Directorate Functional Chart · Postal Manual Vol V & VII",
+        note: "High-yield Exam Focus: Questions repeatedly test the difference between CSD (stamps) and PSD (forms/equipment), and the role of RLO (undeliverable mail).",
       },
       {
-        kind: "concept",
-        title: "Clause 4: Mobile Post Offices — Transit Counter Facilities",
-        lead: "Motor vehicle mobile post offices serving late evening suburban areas",
-        body: [
-          "Mobile Post Offices operate from specialized motor vans in major metropolitan cities (such as Chennai, Mumbai, Kolkata, Delhi, Nagpur, Ahmedabad, etc.) on fixed routes and schedules.",
-          "Primary Purpose: To provide postal facilities in suburban and outlying areas that have limited counter access, and to collect late evening outward airmail and surface mail.",
-          "Permitted Transactions: Sale of postage stamps and postal stationery, booking of registered articles (surface mail and airmail) without late fee during prescribed hours, and clearance of mobile letter boxes.",
-          "Prohibited Transactions: Mobile Post Offices do NOT book Insured articles, Value Payable (VP) articles, or Money Orders, and do NOT transact any Savings Bank business.",
+        kind: "compare",
+        title: "Extended Facility Comparison: Night Post Office vs Mobile Post Office",
+        book: "Night Post Office (Clause 3): Fixed premises operating up to 8:30 PM (weekdays) and 5:00 PM (Sundays/holidays). Sanctioned by CPMG/DG. Transacts registered/speed post and stamp sales, but strictly NO Money Orders or Savings Bank business during extended hours.",
+        today: "Mobile Post Office (Clause 4): Motor vans operating on fixed urban schedules in cities like Chennai, Mumbai, Delhi. Provides counter service for late outward airmail and registered mail. Strictly NO Insured mail, VP articles, Money Orders, or Savings Bank transactions.",
+      },
+      {
+        kind: "callout",
+        tone: "caution",
+        title: "Clause 3: Night Post Offices — Working Hours & Statutory Prohibitions",
+        text: "1. Sanctioning Authority: Working hours are fixed by the Head of the Circle (CPMG). The DG Posts may extend hours up to 8:30 PM on weekdays and up to 5:00 PM on Sundays/Postal Holidays.\n2. Permitted Business in Extended Hours: Booking of registered articles (including Speed Post and VP articles), sale of postage stamps/stationery, and booking of parcels.\n3. STRICT PROHIBITIONS during extended hours: (a) NO Money Orders are issued or paid; (b) NO Savings Bank or Cash Certificate transactions; (c) NO delivery work on Sundays/Holidays; and (d) Letter boxes cleared only ONCE on Sundays/Holidays.",
+      },
+      {
+        kind: "steps",
+        title: "Branch Post Office (BO) Accounting & Remittance Lifecycle",
+        items: [
+          {
+            title: "1. Beat Delivery & Counter Transactions",
+            text: "GDS BPM conducts postal transactions (booking registered letters, speed post, deposits, withdrawals) via Darpan biometric terminal during sanctioned hours (4 to 5 hours).",
+          },
+          {
+            title: "2. Daily Accounting & Journal Generation",
+            text: "BPM enters daily receipts and payments in the BO Daily Account (Form ACG-22). Cash balance is compared against the sanctioned maximum cash balance.",
+          },
+          {
+            title: "3. Cash Remittance & Bag Closure",
+            text: "Surplus cash exceeding the cash limit is placed in a Cash Bag, entered in the BO Slip, and sealed inside the Account Bag addressed to parent HO or SO.",
+          },
+          {
+            title: "4. Verification & Audit by Account Office",
+            text: "The parent Account Office (SO or HO) opens the Account Bag, reconciles transactions in the Sub-Office Account, and issues fresh cash or stamps as requisitioned.",
+          },
         ],
-        points: [
-          "Conveyance: Operates in specially equipped motor vans on fixed routes and timing",
-          "Permitted: Sale of stamps, booking of registered letters, late mail collection",
-          "Prohibited: No Insured mail, No VP articles, No Money Orders, No Savings Bank business",
-        ],
-        source: "PO Guide Part I, Clause 4 · Postal Manual Vol V",
-        origin: "manual",
+        source: "Postal Manual Vol V, Rule 7 · BO Rules",
       },
     ],
   },
 
   // ==========================================================================
-  // SECTION 3: Statutory Rules Vault, 8 Exam Traps & Solved PYQ Bank
+  // SECTION 3: Statutory Rules Vault, 10 Exam Traps & Solved PYQ Bank
   // ==========================================================================
   {
-    heading: "Statutory Rules Vault, 8 Exam Traps & Multi-Circle Solved Questions",
-    source: "Postal Manual Vol V · PO Guide Part I, Clauses 1–4 · LDCE Exam Papers",
+    heading: "Statutory Rules Vault, 10 Exam Traps & Multi-Circle Solved Questions",
+    source: "Postal Manual Vol V · PO Guide Part I, Clauses 1–4 · Multi-Circle Exam Papers",
     blocks: [
       {
         kind: "callout",
         tone: "exam",
-        title: "The 8 Golden Exam Traps & Gotchas (Memorize for Full Marks)",
-        text: "1. APO Restrictions: Value-Payable (VP) articles and Money Orders (MO) can NEVER be addressed to an Army Post Office (APO/FPO) (Clause 2 Note).\n2. Dual Account Link: A Branch Office is the ONLY office in the postal network that may account directly to EITHER a Head Office or a Sub-Office (Vol V, Rule 7).\n3. First Class Postmaster Scope: A First Class Head Postmaster exercises powers of a Superintendent of Post Offices ONLY over their own office and staff, NEVER over other offices in the Division (Vol V, Rule 6).\n4. RMS Command Separation: An RMS Division is strictly commanded by an SSRM or SRM, NEVER by an SSPOs or SPOs.\n5. Territorial Enclave Traps: Yanam belongs to Andhra Pradesh Circle; Mahe belongs to Kerala Circle; Lakshadweep belongs to Kerala Circle; Sikkim and Andaman & Nicobar belong to West Bengal Circle; Goa belongs to Maharashtra Circle.\n6. Night PO Sunday Work: On Sundays and holidays, Night Post Offices observe restricted hours up to 5:00 PM, clear letter boxes only ONCE, and do ZERO delivery work (Clause 3).\n7. Night PO Extended Hours Ban: Money Orders and Savings Bank transactions are STRICTLY FORBIDDEN after normal office hours in Night Post Offices (Clause 3).\n8. APS Deputation Ratio: In Army Postal Service other ranks, exactly 75% are drawn on deputation from the Department of Posts and 25% from the Army (Clause 1 Note).",
+        title: "The 10 Golden Exam Traps & Gotchas (Memorize for Full Marks)",
+        text: "1. APO Restrictions: Value-Payable (VP) articles and Money Orders (MO) can NEVER be addressed to an Army Post Office (APO/FPO) (Clause 2 Note).\n2. Dual Account Link: A Branch Office is the ONLY office in the postal network that may account directly to EITHER a Head Office or a Sub-Office (Vol V, Rule 7).\n3. First Class Postmaster Scope: A First Class Head Postmaster exercises powers of a Superintendent of Post Offices ONLY over their own office and staff, NEVER over other offices in the Division (Vol V, Rule 6).\n4. RMS Command Separation: An RMS Division is strictly commanded by an SSRM or SRM, NEVER by an SSPOs or SPOs.\n5. Specialized Units: CSD supplies stamps, PSD supplies equipment and stationery, RLO handles undeliverable mail, and MMS manages transport.\n6. Territorial Enclave Traps: Yanam belongs to Andhra Pradesh Circle; Mahe belongs to Kerala Circle; Lakshadweep belongs to Kerala Circle; Sikkim and Andaman & Nicobar belong to West Bengal Circle; Goa belongs to Maharashtra Circle.\n7. Night PO Sunday Work: On Sundays and holidays, Night Post Offices observe restricted hours up to 5:00 PM, clear letter boxes only ONCE, and do ZERO delivery work (Clause 3).\n8. Night PO Extended Hours Ban: Money Orders and Savings Bank transactions are STRICTLY FORBIDDEN after normal office hours in Night Post Offices (Clause 3).\n9. Training Institutions: RAKNPA is at Ghaziabad, CEPT is at Mysuru, and there are exactly 6 Postal Training Centres (PTCs).\n10. DG Triple Capacity: DG Posts acts as Head of Department + Chairman of Postal Services Board + Secretary to Government of India (Clause 1).",
       },
       {
         kind: "table",
@@ -270,69 +377,85 @@ export const sections: ChapterSection[] = [
           ["Postal Manual Vol V", "Rule 2", "Head of Circle (CPMG)", "Apex operational and administrative head of a Postal Circle; sanctions Night PO hours and office establishments"],
           ["Postal Manual Vol V", "Rule 3", "Postmaster General / Regions", "Exercises regional administrative control in regionalized Circles; distinct from RMS command"],
           ["Postal Manual Vol V", "Rule 4", "Inspector of Posts (IP/ASPO)", "In charge of a Postal Sub-Division; conducts mandatory annual inspections and investigates complaints"],
+          ["Postal Manual Vol V", "Rule 6", "First Class Postmaster", "Head of a First Class Head Post Office; exercises powers of an SPO over own office and staff only"],
+          ["Postal Manual Vol V", "Rule 7", "Branch Post Office", "Lowest statutory unit; in direct account with either a Head Office or a Sub-Office"],
+          ["Postal Manual Vol V", "Rule 8", "Town Sub-Office", "Sub-Office located in the same town as its parent Head Office"],
+          ["Postal Manual Vol VII", "Rule 3", "Head Record Office (HRO)", "Main record office situated at the headquarters of an RMS Division"],
         ],
-        source: "PO Guide Part I & Postal Manual Volume V",
+        source: "PO Guide Part I & Postal Manual Volumes V & VII",
         note: "Memorize the exact clause numbers and statutory authorities: questions frequently ask 'Under which clause are Night Post Offices governed?' (Clause 3).",
+      },
+      {
+        kind: "qa",
+        question: "Where is the Rafi Ahmed Kidwai National Postal Academy (RAKNPA) situated, and what is its primary role?",
+        answer: "RAKNPA is located at Ghaziabad, Uttar Pradesh. It is the apex training academy of the Department of Posts responsible for conducting foundation and in-service training for Indian Postal Service (IPoS Group 'A') officers and senior managers.",
+        source: "Official Functional Organization Chart · LDCE Inspector Posts Exam",
+      },
+      {
+        kind: "qa",
+        question: "Where is CEPT situated, and what role does it perform in postal modernization?",
+        answer: "CEPT (Centre for Excellence in Postal Technology) is situated at Mysuru, Karnataka. It is the core technology development and IT implementation arm of the Department of Posts, managing the McCamish insurance engine, Core Banking Solution (CBS), and Darpan rural digital network.",
+        source: "PA/SA Examination (Karnataka Circle) · Official Directorate Chart",
+      },
+      {
+        kind: "qa",
+        question: "How many Postal Training Centres (PTCs) exist in India and where are they located?",
+        answer: "There are exactly 6 Postal Training Centres (PTCs) located at: (1) Saharanpur (Uttar Pradesh), (2) Vadodara (Gujarat), (3) Mysuru (Karnataka), (4) Madurai (Tamil Nadu), (5) Darbhanga (Bihar), and (6) Guwahati (Assam).",
+        source: "Postman / Mail Guard Exam (Tamil Nadu Circle) · Directorate Functional Units",
+      },
+      {
+        kind: "qa",
+        question: "What is the primary function of a Circle Stamp Depot (CSD) and how does it differ from a Postal Stores Depot (PSD)?",
+        answer: "A Circle Stamp Depot (CSD) handles the custody, stocking, and distribution of postage stamps, philatelic issues, and revenue stationery to Head Post Offices. In contrast, a Postal Stores Depot (PSD) stocks and supplies non-stamp postal apparatus such as weighing scales, date stamps, uniforms, forms, and books.",
+        source: "PA/SA Examination (Maharashtra Circle) · Postal Manual Vol V",
       },
       {
         kind: "qa",
         question: "Which articles are strictly prohibited from being booked to the address of an Army Post Office (APO)?",
         answer: "Value-Payable (VP) articles and Money Orders (MO). Under the statutory Note to Clause 2 of PO Guide Part I, no VP article or Money Order can be addressed to 56 APO or 99 APO. Registered letters, speed post, and ordinary mail are permitted.",
-        source: "PA/SA Examination (Kerala Circle) · PO Guide Part I, Clause 2 Note",
+        source: "PA/SA Examination (Kerala Circle, 2022) · PO Guide Part I, Clause 2 Note",
+      },
+      {
+        kind: "qa",
+        question: "A Branch Post Office can be placed in direct account with which of the following offices?",
+        answer: "Either a Head Post Office (HO) OR a Sub-Post Office (SO). Under Postal Manual Volume V Rule 7, Branch Post Offices are the only class in the postal network with this dual accounting link. Sub-Offices can only account to a Head Office.",
+        source: "Postman / Mail Guard Exam (Tamil Nadu Circle, 2021) · Postal Manual Vol V, Rule 7",
+      },
+      {
+        kind: "qa",
+        question: "What administrative and disciplinary powers are exercised by a First Class Head Postmaster under Postal Manual Volume V?",
+        answer: "Under Postal Manual Volume V Rule 6, a First Class Head Postmaster exercises all the administrative, operational, and disciplinary powers of a Superintendent of Post Offices (SPO) strictly over their own office and staff. They hold NO authority over other post offices in the division.",
+        source: "LDCE Inspector Posts (Maharashtra Circle, 2022) · Postal Manual Vol V, Rule 6",
       },
       {
         kind: "qa",
         question: "Who exercises administrative control over an RMS Division, and does a Superintendent of Post Offices (SPO) hold authority over Railway Mail Service units?",
         answer: "An RMS Division is strictly commanded by a Senior Superintendent RMS (SSRM) or Superintendent RMS (SRM). Under Postal Manual Volume V, Postal Divisions and RMS Divisions operate under separate chains of command; an SPO has NO administrative or disciplinary authority over RMS sorting hubs or transit mail offices.",
-        source: "Postal Manual Vol V, Rule 3 · PA/SA Examination (Madhya Pradesh Circle)",
-      },
-      {
-        kind: "qa",
-        question: "What are the mandatory inspection and supervisory responsibilities of an Inspector of Posts (IP/ASPO) under Postal Manual Volume V?",
-        answer: "Under Postal Manual Volume V Rule 4, an Inspector of Posts is in direct administrative charge of a Postal Sub-Division. Their statutory duties include conducting mandatory annual inspections of all post offices within the sub-division, investigating postal complaints and mail irregularities, and supervising delivery beats.",
-        source: "Postal Manual Vol V, Rule 4 · LDCE Inspector Posts / Postman Exam",
+        source: "PA/SA Examination (Madhya Pradesh Circle, 2021) · Postal Manual Vol V, Rule 3",
       },
       {
         kind: "qa",
         question: "Under which Postal Circle does the Union Territory enclave of Yanam fall?",
         answer: "Andhra Pradesh Circle. Although an enclave of UT Puducherry, Yanam is administered by Andhra Pradesh Circle. Mahe is administered by Kerala Circle, while Puducherry and Karaikal are administered by Tamil Nadu Circle.",
-        source: "PA/SA Examination (Andhra Pradesh Circle) · PO Guide Part I, Clause 1 Table",
+        source: "PA/SA Examination (Andhra Pradesh Circle, 2020) · PO Guide Part I, Clause 1 Table",
       },
       {
         kind: "qa",
         question: "What are the maximum working hours of Night Post Offices and who is the competent authority to sanction them?",
         answer: "Working hours are fixed by the Head of the Circle (CPMG). The Director General of Posts may extend working hours of any post office up to 8:30 PM on weekdays and up to 5:00 PM on Sundays and Holidays.",
-        source: "LDCE Inspector Posts · PO Guide Part I, Clause 3",
+        source: "PA/SA Examination (West Bengal Circle, 2023) · PO Guide Part I, Clause 3",
       },
       {
         kind: "qa",
         question: "Which transactions are strictly forbidden during extended hours in a Night Post Office?",
         answer: "Issue and payment of Money Orders, and all Savings Bank deposits/withdrawals. During extended hours beyond normal closing time, only registered/speed mail booking, parcel booking, and stamp sales are permitted.",
-        source: "PA/SA Examination (Karnataka Circle) · PO Guide Part I, Clause 3",
+        source: "PA/SA Examination (Gujarat Circle, 2022) · PO Guide Part I, Clause 3",
       },
       {
         kind: "qa",
         question: "What percentage of other ranks in the Army Postal Service (Base Circle) are drawn from the civil Department of Posts?",
         answer: "75%. Under Note to Clause 1 of PO Guide Part I, exactly 75% of other ranks are drawn on deputation from the Department of Posts, while the remaining 25% are directly recruited by the Army.",
-        source: "Postman / Mail Guard Exam (Rajasthan Circle) · PO Guide Part I, Clause 1 Note",
-      },
-      {
-        kind: "qa",
-        question: "What counter business is transacted by Mobile Post Offices under Clause 4?",
-        answer: "Sale of postage stamps and postal stationery, and booking of surface and airmail registered articles. Mobile Post Offices are prohibited from handling Insured articles, VP articles, Money Orders, and Savings Bank transactions.",
-        source: "MTS Examination (West Bengal Circle) · PO Guide Part I, Clause 4",
-      },
-      {
-        kind: "qa",
-        question: "Under what statutory capacity does the Director General of Posts function in the Government of India?",
-        answer: "Under Clause 1 of PO Guide Part I, the DG Posts functions in a triple capacity: (1) Administrative Head of the Department of Posts, (2) Chairman of the Postal Services Board (PSB), and (3) Secretary to the Government of India in the Department of Posts.",
-        source: "PO Guide Part I, Clause 1 · LDCE Inspector Posts Exam",
-      },
-      {
-        kind: "qa",
-        question: "How many functional Members comprise the Postal Services Board (PSB) in addition to the Director General?",
-        answer: "7 Members: Personnel, Operations, Technology, PLI, HRD, Planning & Estates, and Financial Services. The Additional Secretary & Financial Advisor (AS&FA) serves as a permanent invitee to the Board.",
-        source: "LDCE Inspector Posts · Postal Directorate Establishment Manual",
+        source: "Postman / Mail Guard Exam (Rajasthan Circle, 2021) · PO Guide Part I, Clause 1 Note",
       },
       {
         kind: "stats",

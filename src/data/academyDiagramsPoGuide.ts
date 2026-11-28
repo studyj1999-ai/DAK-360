@@ -25,49 +25,83 @@ const ch01: ChapterVisualPack = {
     {
       kind: "hierarchy",
       id: "ch01-command-tree",
-      title: "From the Directorate to the village Branch Office",
+      title: "Department of Posts — Apex Governance & Functional Units",
       caption:
-        "The whole chain of command in one tree: Directorate at the top, Circles and Regions in the middle, and the three classes of post offices at the bottom.",
+        "Official Directorate structure: Apex PSB leadership, functional Directorates, training academies (RAKNPA, CEPT, PTCs), Circle field commands (Postal & RMS), and specialized support units (CSD, RLO, PSD, MMS, APS).",
       tone: "teal",
       root: {
-        label: "Department of Posts",
-        sub: "Ministry of Communications, Government of India",
+        label: "Department of Posts — Ministry of Communications",
+        sub: "Secretary (Posts) / Chairman PSB · Director General Postal Services · Addl. DG Coordination",
       },
       branches: [
         {
-          label: "Postal Directorate",
-          sub: "New Delhi",
+          label: "Directorate & Special Wings",
+          sub: "Dak Bhawan & National Institutions",
           children: [
             {
-              label: "DG Posts",
-              sub: "Apex head; ex-officio Chairman of the Postal Services Board",
+              label: "Postal Services Board (PSB)",
+              sub: "Chairman + 7 Functional Members + AS&FA Invitee",
             },
             {
-              label: "Postal Services Board",
-              sub: "Chairman plus seven Members",
+              label: "Functional Directorates",
+              sub: "PLI Directorate · Parcel Directorate · BDMD",
             },
             {
-              label: "DDGs, Directors and ADGs",
-              sub: "Functional support at Headquarters",
+              label: "RAKNPA Ghaziabad",
+              sub: "Rafi Ahmed Kidwai National Postal Academy (Officer Training)",
+            },
+            {
+              label: "CEPT Mysuru",
+              sub: "Centre for Excellence in Postal Technology (Software & IT)",
+            },
+            {
+              label: "6 Postal Training Centres (PTCs)",
+              sub: "Saharanpur, Vadodara, Mysuru, Madurai, Darbhanga, Guwahati",
             },
           ],
         },
         {
-          label: "23 Circles + Base Circle",
-          sub: "Each headed by a Chief Postmaster General",
+          label: "Field Command & Operations",
+          sub: "23 Circles (CPMG) & 54 Regions (PMG)",
           children: [
-            { label: "54 Regions", sub: "Each headed by a Postmaster General" },
-            { label: "Postal Divisions", sub: "Headed by SSPOs or SPI" },
-            { label: "RMS Divisions", sub: "Headed by SSRM or SRM" },
+            {
+              label: "Postal Division (SSPOs / SPO)",
+              sub: "Sub-Division (IP/ASPO) -> Head Office -> Sub-Office -> Branch Office",
+            },
+            {
+              label: "RMS Division (SSRM / SRM)",
+              sub: "Sub-Division -> Head Record Office (HRO) -> Sub Record Office (SRO) -> Mail Office",
+            },
+            {
+              label: "General Post Office (GPO)",
+              sub: "Apex First-Class Head Office at Circle HQ under Chief Postmaster",
+            },
+            {
+              label: "Foreign Post Offices (FPO)",
+              sub: "Offices of exchange for customs and international mail",
+            },
           ],
         },
         {
-          label: "Post offices",
-          sub: "1,64,999 in all — the largest postal network in the world",
+          label: "Specialized Field Units & APS",
+          sub: "Circle Infrastructure & Military Mail",
           children: [
-            { label: "Head Offices", sub: "Accounts offices for their groups" },
-            { label: "Sub-Offices", sub: "In account with a Head Office" },
-            { label: "Branch Offices", sub: "The village-level touch points" },
+            {
+              label: "Circle Stamp Depot (CSD)",
+              sub: "Distribution of postage stamps and postal stationery",
+            },
+            {
+              label: "Returned Letter Office (RLO)",
+              sub: "Treatment and return of unclaimed/undeliverable mail",
+            },
+            {
+              label: "Postal Stores Depot (PSD) & MMS",
+              sub: "Equipment, seals, forms & Mail Motor Service vehicular fleet",
+            },
+            {
+              label: "Army Postal Service (Base Circle)",
+              sub: "1 CBPO (56 APO, Delhi) & 2 CBPO (99 APO, Kolkata) -> FPO / Section Base PO",
+            },
           ],
         },
       ],
