@@ -377,6 +377,14 @@ function SchemeCalculator({ schemeCode, accent, icon }: { schemeCode: Exclude<Ca
 }
 
 function TenureControl({ scheme, months, onChange }: { scheme: SchemeConfig; months: number; onChange: (months: number) => void }) {
+  if (scheme.code === "SB") {
+    return (
+      <div className="rounded-md border border-border bg-muted/30 px-3 py-2.5">
+        <div className="text-[10px] uppercase font-bold text-muted-foreground">Interest Crediting</div>
+        <div className="text-xs font-semibold mt-0.5">Calculated on min. balance between 10th & end of each month (credited annually at 4.0% p.a.)</div>
+      </div>
+    );
+  }
   const termOptions = getTenureOptions(scheme.code as PostalCalculatorCode);
   const isFixedTerm = scheme.minTenureMonths > 0 && scheme.minTenureMonths === scheme.maxTenureMonths;
 
@@ -490,6 +498,26 @@ function PLICalculator({ type, onNavigate, accent }: { type: "PLI" | "RPLI"; onN
           <div className="space-y-3">
             <div>
               <Label className="text-xs">Date of Birth</Label>
+              <div className="flex flex-wrap items-center gap-1 my-1.5">
+                <span className="text-[10px] text-muted-foreground mr-1">Quick age:</span>
+                {[21, 25, 30, 35, 40, 45, 50, 55].map((age) => (
+                  <button
+                    key={age}
+                    type="button"
+                    onClick={() => {
+                      const curY = new Date().getFullYear();
+                      setDateOfBirth(`${curY - age}-01-01`);
+                    }}
+                    className={`px-2 py-0.5 rounded text-[10px] font-medium border transition-colors ${
+                      calculatedAge === age
+                        ? "border-primary bg-primary text-primary-foreground font-bold"
+                        : "border-border bg-background text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {age}y
+                  </button>
+                ))}
+              </div>
               <Input
                 type="date"
                 value={dateOfBirth}

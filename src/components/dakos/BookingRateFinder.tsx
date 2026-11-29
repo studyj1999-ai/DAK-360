@@ -220,7 +220,7 @@ function BookingTypePanel({ svc }: { svc: RowMeta }) {
   const isParcelFamily = svc.id === "parcel" || svc.id === "speed-parcel";
 
   const [weightInput, setWeightInput] = useState("");
-  const [band, setBand] = useState<DestinationBand | null>(null);
+  const [band, setBand] = useState<DestinationBand>("local");
   const [speedDocBand, setSpeedDocBand] = useState<SpeedDocBand>("local");
   const [withPod, setWithPod] = useState(false);
   const [emoAmountInput, setEmoAmountInput] = useState("");
