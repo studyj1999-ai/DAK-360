@@ -24,3 +24,33 @@ model Post {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model DoorSignature {
+  id        String   @id @default(cuid())
+  h         String   @unique
+  n         String
+  sig       String?
+  anon      Boolean  @default(false)
+  firstSeen BigInt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([h])
+  @@index([createdAt])
+}
+
+model AdminAuthEvent {
+  id        String   @id @default(cuid())
+  type      String
+  detail    String
+  timestamp BigInt
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model AppCounter {
+  key       String   @id
+  value     BigInt   @default(0)
+  updatedAt DateTime @updatedAt
+}

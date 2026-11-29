@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyToken, getAdminContact } from "@/lib/auth";
 import { getZaiDirectConfig, getLastZaiDiagnostic, getFreeProviderStatuses, getLastFreeProviderDiagnostic } from "@/lib/ai-fallback";
+import { db, isDatabaseConfigured } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,10 +10,8 @@ export const dynamic = "force-dynamic";
  * GET /api/admin/diagnostics
  * Header: Authorization: Bearer <token>
  *
- * Server-side insight for the Developer Console "Session & Security" tab:
- * session state, auth vault configuration, OTP delivery roads (masked —
- * no secrets ever leave the server), runtime health and the last known
- * AI provider diagnostics from the fallback chain's in-module memory.
+ * Server-side insight for the Developer Console "Session & Security" and
+ * "System Diagnostics" tabs.
  */
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
@@ -34,8 +33,7 @@ export async function GET(req: NextRequest) {
     (process.env.DAKOS_ADMIN_PASSWORD || "").trim()
   );
 
-  // OTP delivery roads — configured checks only (same env logic as
-  // src/lib/otp-delivery.ts, but nothing is ever sent here).
+  // OTP delivery roads
   const emailUser = (process.env.EMAIL_USER || process.env.DAKOS_ADMIN_EMAIL || "").trim();
   const emailRoad = {
     configured: Boolean(emailUser && (process.env.EMAIL_APP_PASSWORD || "").trim() && (process.env.DAKOS_ADMIN_EMAIL || "").trim()),
@@ -53,7 +51,34 @@ export async function GET(req: NextRequest) {
     ].filter(Boolean) as string[],
   };
 
-  // AI providers + the fallback chain's last in-memory diagnostics.
+  // Database status
+  const dbStatus = {
+    configured: isDatabaseConfigured(),
+    connected: false,
+    provider: "postgresql (Supabase)",
+    doorSignatures: 0,
+    authEvents: 0,
+    latencyMs: -1,
+    error: null as string | null,
+  };
+
+  if (isDatabaseConfigured()) {
+    try {
+      const t0 = Date.now();
+      const [doorCount, authCount] = await Promise.all([
+        db.doorSignature.count().catch(() => 0),
+        db.adminAuthEvent.count().catch(() => 0),
+      ]);
+      dbStatus.connected = true;
+      dbStatus.doorSignatures = doorCount;
+      dbStatus.authEvents = authCount;
+      dbStatus.latencyMs = Date.now() - t0;
+    } catch (err: unknown) {
+      dbStatus.error = err instanceof Error ? err.message.slice(0, 150) : "Connection failed";
+    }
+  }
+
+  // AI providers + the fallback chain diagnostics
   const zai = getZaiDirectConfig();
   const freeProviders = getFreeProviderStatuses();
   const zaiDiag = getLastZaiDiagnostic();
@@ -107,6 +132,7 @@ export async function GET(req: NextRequest) {
       emailRoad,
       smsRoad,
     },
+    database: dbStatus,
     ai: { providers: providerDiagnostics },
     runtime: {
       nodeVersion: process.version,

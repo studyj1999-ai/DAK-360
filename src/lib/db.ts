@@ -4,10 +4,16 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined
 }
 
+/** Check if DATABASE_URL is configured in environment */
+export function isDatabaseConfigured(): boolean {
+  const url = process.env.DATABASE_URL
+  return Boolean(url && url.trim().length > 0 && !url.includes('[YOUR-PASSWORD]'))
+}
+
 export const db =
   globalForPrisma.prisma ??
   new PrismaClient({
-    log: ['query'],
+    log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
   })
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
