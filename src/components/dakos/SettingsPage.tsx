@@ -1,44 +1,83 @@
+/* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN — additions only, never restyle/reorder/rewrite existing elements. Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching anything. */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import {
-  Palette,
+  Award,
   BellRing,
-  Sparkles,
-  Sun,
-  Moon,
-  Monitor,
-  Check,
+  BookOpen,
+  BookOpenText,
   CheckCheck,
-  ExternalLink,
-  RotateCcw,
-  Terminal,
+  CloudDownload,
+  Code2,
+  Compass,
   Database,
-  Cpu,
-  Server,
-  Layers,
+  Download,
+  Eraser,
+  ExternalLink,
+  GraduationCap,
+  Heart,
   Home,
   LayoutDashboard,
+  MapPin,
+  Monitor,
+  Moon,
+  NotebookPen,
+  PackageCheck,
+  Palette,
+  PenTool,
+  Play,
+  RotateCcw,
+  Scale,
+  Settings as SettingsIcon,
   ShieldCheck,
-  Download,
+  Sparkles,
+  Sun,
+  Target,
+  Upload,
+  UserCog,
   WifiOff,
+  Zap,
+  Type,
+  Check,
+  Terminal,
+  Cpu,
+  Layers,
+  Server,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { academyLibraryStats } from "@/data/academyLibrary";
 import BackBar from "./BackBar";
+import GetAppCard from "./GetAppCard";
+import { type UserRole } from "@/data/dakOSData";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
 import { orderToNotification, recentOrdersForBell } from "@/lib/officialOrders";
 import { markAllNotificationsRead, resetNotificationState } from "@/lib/notificationStore";
 
-type SettingsTab = "appearance" | "notifications" | "developer" | "about";
+/**
+ * Settings — five tabs of things that actually do something.
+ *
+ * Appearance switches the whole app between light, dark and system (saved on
+ * the device, applied before first paint) and picks the start screen —
+ * welcome tour or straight into the dashboard. Workspace changes the role
+ * the dashboard greets you by and the DAK AI answer style (brief ·
+ * balanced · detailed · exam focus — sent with every question). Data adds
+ * a real backup: export every progress and preference key as one JSON
+ * file, restore it on any device. Notifications manages the read history
+ * and the offline cache. About keeps the honest numbers, the official
+ * links and the developer credit — with no source-code links.
+ */
+
+type SettingsTab = "appearance" | "workspace" | "notifications" | "data" | "about";
 type ThemeMode = "light" | "dark" | "system";
 type StartScreen = "landing" | "dashboard";
+type AiStyle = "brief" | "balanced" | "detailed" | "exam";
 type FontScale = "compact" | "standard" | "comfortable";
 
 const FONT_SCALE_KEY = "dakos-font-scale";
 const CONTRAST_KEY = "dakos-high-contrast";
-const THEME_KEY = "dakos-theme";
-const START_SCREEN_KEY = "dakos-start-screen";
 
 function readFontScale(): FontScale {
   if (typeof window === "undefined") return "standard";
@@ -80,6 +119,35 @@ function applyHighContrast(enabled: boolean) {
   } catch { /* private mode */ }
 }
 
+const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
+  { id: "appearance", label: "Appearance", icon: Palette },
+  { id: "workspace", label: "Workspace", icon: UserCog },
+  { id: "notifications", label: "Notifications", icon: BellRing },
+  { id: "data", label: "Data", icon: Database },
+  { id: "about", label: "About", icon: Sparkles },
+];
+
+const ROLE_META: Record<UserRole, { label: string; desc: string; icon: typeof GraduationCap }> = {
+  ASPIRANT: { label: "Aspirant", desc: "Exam candidate — MTS, Postman, Mail Guard study path", icon: GraduationCap },
+  EMPLOYEE: { label: "Employee", desc: "Working postal staff — counter rules and operations", icon: BookOpen },
+  CUSTOMER: { label: "Customer", desc: "Postal service user — tracking, rates, schemes and complaints in plain language", icon: PackageCheck },
+  ADMIN: { label: "Admin", desc: "Office administrator — orders, audit and system health", icon: ShieldCheck },
+};
+
+const THEME_KEY = "dakos-theme";
+const ROLE_KEY = "dakos-role";
+const START_SCREEN_KEY = "dakos-start-screen";
+const AI_STYLE_KEY = "dakos-ai-style";
+
+// ─── Google Play listing ──────────────────────────────────────────────────────
+// The day the store release goes live, paste the listing URL here and the
+// Google Play row in Settings → About flips from the Soon mark to a live link
+// on its own. Expected shape (package chosen when packaging the store build):
+// https://play.google.com/store/apps/details?id=com.dak360.app
+const PLAY_STORE_URL: string | null = null;
+
+// ─── theme helpers — one source of truth for the whole app ──────────────────
+
 function readTheme(): ThemeMode {
   if (typeof window === "undefined") return "system";
   try {
@@ -98,12 +166,7 @@ function applyTheme(mode: ThemeMode) {
   } catch { /* private mode */ }
 }
 
-const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
-  { id: "appearance", label: "Appearance", icon: Palette },
-  { id: "notifications", label: "Updates & Alerts", icon: BellRing },
-  { id: "developer", label: "Developer & System", icon: Terminal },
-  { id: "about", label: "About DAK 360", icon: Sparkles },
-];
+// ─── the page ───────────────────────────────────────────────────────────────
 
 interface SettingsProps {
   onNavigate?: (s: any) => void;
@@ -112,563 +175,1259 @@ interface SettingsProps {
 export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   const [activeTab, setActiveTab] = useState<SettingsTab>("appearance");
   const [theme, setTheme] = useState<ThemeMode>("system");
-  const [startScreen, setStartScreen] = useState<StartScreen>("dashboard");
+  const [role, setRole] = useState<UserRole>("ASPIRANT");
+  const [storageBytes, setStorageBytes] = useState<number | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [installed, setInstalled] = useState(false);
+  const [startScreen, setStartScreen] = useState<StartScreen>("landing");
+  const [aiStyle, setAiStyle] = useState<AiStyle>("balanced");
   const [fontScale, setFontScale] = useState<FontScale>("standard");
   const [highContrast, setHighContrast] = useState(false);
 
+  // hydrate persisted state on mount
   useEffect(() => {
     queueMicrotask(() => {
       setTheme(readTheme());
-      const savedStart = localStorage.getItem(START_SCREEN_KEY);
-      if (savedStart === "landing") setStartScreen("landing");
-      else setStartScreen("dashboard");
-      setFontScale(readFontScale());
-      setHighContrast(readHighContrast());
+      try {
+        const savedRole = localStorage.getItem(ROLE_KEY);
+        if (savedRole && Object.prototype.hasOwnProperty.call(ROLE_META, savedRole)) {
+          setRole(savedRole as UserRole);
+        }
+        const savedStart = localStorage.getItem(START_SCREEN_KEY);
+        if (savedStart === "dashboard") setStartScreen("dashboard");
+        const savedStyle = localStorage.getItem(AI_STYLE_KEY);
+        if (savedStyle === "brief" || savedStyle === "detailed" || savedStyle === "exam") setAiStyle(savedStyle);
+        const savedScale = readFontScale();
+        setFontScale(savedScale);
+        applyFontScale(savedScale);
+        const savedContrast = readHighContrast();
+        setHighContrast(savedContrast);
+        applyHighContrast(savedContrast);
+      } catch { /* private mode */ }
+      setInstalled(
+        window.matchMedia("(display-mode: standalone)").matches ||
+          (window.navigator as any).standalone === true,
+      );
+      const stash = (window as any).__dakInstallPrompt;
+      if (stash) setInstallPrompt(stash);
     });
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      (window as any).__dakInstallPrompt = e;
+      setInstallPrompt(e);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    // stay in sync when the header sun/moon quick-toggle flips the theme
+    const onThemeChange = () => setTheme(readTheme());
+    window.addEventListener("dakos-theme-change", onThemeChange);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("dakos-theme-change", onThemeChange);
+    };
   }, []);
 
-  const chooseTheme = (t: ThemeMode) => {
-    setTheme(t);
-    applyTheme(t);
+  // keep "system" live when the device flips between light and dark
+  useEffect(() => {
+    if (theme !== "system") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => applyTheme("system");
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [theme]);
+
+  /** Storage meter — measured when the Data tab opens (localStorage is client-only). */
+  const measureStorage = () => {
+    try {
+      let total = 0;
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i) ?? "";
+        total += (k.length + (localStorage.getItem(k)?.length ?? 0)) * 2;
+      }
+      setStorageBytes(total);
+    } catch {
+      setStorageBytes(null);
+    }
   };
 
-  const chooseStartScreen = (s: StartScreen) => {
-    setStartScreen(s);
+  const chooseTheme = (mode: ThemeMode) => {
+    setTheme(mode);
+    applyTheme(mode);
+  };
+
+  const applyRole = (next: UserRole) => {
+    setRole(next);
     try {
-      localStorage.setItem(START_SCREEN_KEY, s);
+      localStorage.setItem(ROLE_KEY, next);
+    } catch { /* private mode */ }
+    window.dispatchEvent(new CustomEvent("dakos-role-change", { detail: next }));
+  };
+
+  const chooseStartScreen = (next: StartScreen) => {
+    setStartScreen(next);
+    try {
+      localStorage.setItem(START_SCREEN_KEY, next);
     } catch { /* private mode */ }
   };
 
-  const chooseFontScale = (s: FontScale) => {
-    setFontScale(s);
-    applyFontScale(s);
-  };
-
-  const toggleContrast = () => {
-    const next = !highContrast;
-    setHighContrast(next);
-    applyHighContrast(next);
+  const chooseAiStyle = (next: AiStyle) => {
+    setAiStyle(next);
+    try {
+      localStorage.setItem(AI_STYLE_KEY, next);
+    } catch { /* private mode */ }
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-5 pb-12">
+    <div className="mx-auto max-w-3xl space-y-4">
+      {/* The way back — pinned, one tap away */}
       {onNavigate && <BackBar onBack={() => onNavigate("dashboard")} label="Dashboard" />}
 
       {/* Header */}
-      <div>
-        <h1 className="text-xl font-bold tracking-tight">Settings</h1>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Display preferences, system status, and application configuration.
-        </p>
-      </div>
+      <header className="flex items-center justify-between gap-3 px-1">
+        <div className="flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded-lg dak-gradient grid place-items-center shadow-md">
+            <SettingsIcon className="h-4.5 w-4.5 text-white" />
+          </div>
+          <div>
+            <h1 className="text-base font-bold tracking-tight">Settings</h1>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
+          </div>
+        </div>
+        <Badge variant="outline" className="text-[10px] py-0 border-primary/40 bg-primary/10 text-primary font-bold">v2.0 · Python &amp; Next.js 16</Badge>
+      </header>
 
-      {/* Responsive Horizontal Tab Rail */}
-      <nav aria-label="Settings navigation" className="flex gap-1.5 overflow-x-auto pb-1 dak-scroll">
-        {TABS.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
+      {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
+          Settings for any reason sees first, before any tab, that DAK 360
+          installs as a real app — no store, no account — and where the web
+          app lives) */}
+      <GetAppCard
+        installPrompt={installPrompt}
+        installed={installed}
+        onInstalled={() => { setInstalled(true); setInstallPrompt(null); }}
+      />
+
+      {/* Tab strip */}
+      <div className="flex items-center gap-1.5 overflow-x-auto dak-scroll border-b border-border pb-2" role="tablist" aria-label="Settings sections">
+        {TABS.map((t) => {
+          const Icon = t.icon;
+          const active = activeTab === t.id;
           return (
             <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex h-10 shrink-0 items-center gap-2 rounded-xl px-4 text-xs font-semibold transition-all ${
-                isActive
-                  ? "bg-primary text-primary-foreground shadow-sm"
-                  : "border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                setActiveTab(t.id);
+                if (t.id === "data") measureStorage();
+              }}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition-colors ${
+                active
+                  ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {tab.label}
+              <Icon className="h-3.5 w-3.5" />
+              {t.label}
             </button>
           );
         })}
-      </nav>
+      </div>
 
-      {/* Active Tab Panel */}
-      <div className="space-y-4">
+      <motion.div
+        key={activeTab}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25 }}
+        className="space-y-4"
+      >
         {activeTab === "appearance" && (
-          <AppearanceSection
+          <AppearanceTab
             theme={theme}
-            onSelectTheme={chooseTheme}
+            onChoose={chooseTheme}
             startScreen={startScreen}
-            onSelectStart={chooseStartScreen}
+            onChooseStartScreen={chooseStartScreen}
             fontScale={fontScale}
-            onSelectFont={chooseFontScale}
+            onChooseFontScale={(s) => { setFontScale(s); applyFontScale(s); }}
             highContrast={highContrast}
-            onToggleContrast={toggleContrast}
+            onToggleHighContrast={(v) => { setHighContrast(v); applyHighContrast(v); }}
           />
         )}
-
+        {activeTab === "workspace" && (
+          <WorkspaceTab role={role} onChoose={applyRole} aiStyle={aiStyle} onChooseStyle={chooseAiStyle} onNavigate={onNavigate} />
+        )}
         {activeTab === "notifications" && (
-          <NotificationsSection onNavigate={onNavigate} />
+          <NotificationsTab />
         )}
-
-        {activeTab === "developer" && (
-          <DeveloperSection onNavigate={onNavigate} />
+        {activeTab === "data" && (
+          <DataTab storageBytes={storageBytes} />
         )}
-
         {activeTab === "about" && (
-          <AboutSection onNavigate={onNavigate} />
+          <AboutTab onNavigate={onNavigate} />
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
- * 1. APPEARANCE SECTION
- * ───────────────────────────────────────────────────────────────────────────── */
-function AppearanceSection({
+// ─── Appearance — light · dark · system ─────────────────────────────────────
+
+function AppearanceTab({
   theme,
-  onSelectTheme,
+  onChoose,
   startScreen,
-  onSelectStart,
+  onChooseStartScreen,
   fontScale,
-  onSelectFont,
+  onChooseFontScale,
   highContrast,
-  onToggleContrast,
+  onToggleHighContrast,
 }: {
   theme: ThemeMode;
-  onSelectTheme: (t: ThemeMode) => void;
+  onChoose: (m: ThemeMode) => void;
   startScreen: StartScreen;
-  onSelectStart: (s: StartScreen) => void;
+  onChooseStartScreen: (s: StartScreen) => void;
   fontScale: FontScale;
-  onSelectFont: (s: FontScale) => void;
+  onChooseFontScale: (s: FontScale) => void;
   highContrast: boolean;
-  onToggleContrast: () => void;
+  onToggleHighContrast: (v: boolean) => void;
 }) {
-  const themes: { id: ThemeMode; label: string; icon: typeof Sun }[] = [
-    { id: "light", label: "Light", icon: Sun },
-    { id: "dark", label: "Dark", icon: Moon },
-    { id: "system", label: "System", icon: Monitor },
+  const fontOptions: { id: FontScale; label: string; desc: string; size: string }[] = [
+    { id: "compact", label: "Compact (90%)", desc: "Higher density · ideal for tables & rapid browsing", size: "text-xs" },
+    { id: "standard", label: "Standard (100%)", desc: "Default balanced sizing for mobile & desktop", size: "text-sm" },
+    { id: "comfortable", label: "Comfortable (110%)", desc: "Relaxed typography for long study sessions", size: "text-base" },
   ];
-
-  const fontOptions: { id: FontScale; label: string; desc: string }[] = [
-    { id: "compact", label: "Compact", desc: "90% · High density" },
-    { id: "standard", label: "Standard", desc: "100% · Default balanced" },
-    { id: "comfortable", label: "Comfortable", desc: "110% · Relaxed reading" },
+  const options: { id: ThemeMode; label: string; desc: string; icon: typeof Sun }[] = [
+    { id: "light", label: "Light", desc: "Bright paper — best in daylight", icon: Sun },
+    { id: "dark", label: "Dark", desc: "Deep ink — kind to night-shift eyes", icon: Moon },
+    { id: "system", label: "System", desc: "Follows your device setting", icon: Monitor },
   ];
-
+  const activeDesc = options.find((o) => o.id === theme)?.desc ?? "Follows your device setting";
   return (
-    <div className="space-y-4">
-      {/* Theme Card */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-3">
-        <div>
-          <h2 className="text-sm font-bold">Theme</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">Select interface appearance.</p>
-        </div>
-        <div className="grid grid-cols-3 gap-2.5">
-          {themes.map((t) => {
-            const Icon = t.icon;
-            const isSelected = theme === t.id;
+    <>
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <Palette className="h-4 w-4 text-primary" /> Theme
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          Saved on this device and applied before the app paints — pick once and every screen follows, instantly.
+        </p>
+      </div>
+      {/* Compact one-line picker — the active mode fills with the accent and its
+          icon (sun / moon / monitor) marks the choice. No big preview boxes. */}
+      <div className="p-4">
+        <div className="grid w-full max-w-sm grid-cols-3 gap-1 rounded-full border border-border bg-muted/30 p-1" role="radiogroup" aria-label="Theme mode">
+          {options.map((o) => {
+            const Icon = o.icon;
+            const active = theme === o.id;
             return (
               <button
-                key={t.id}
+                key={o.id}
                 type="button"
-                onClick={() => onSelectTheme(t.id)}
-                className={`flex flex-col items-center justify-center gap-2 rounded-xl border p-3 text-xs font-semibold transition-all ${
-                  isSelected
-                    ? "border-primary bg-primary/10 text-primary shadow-sm"
-                    : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                role="radio"
+                aria-checked={active}
+                onClick={() => onChoose(o.id)}
+                className={`flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-[11px] font-bold transition-all ${
+                  active
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Icon className="h-5 w-5" />
-                {t.label}
+                <Icon className="h-3.5 w-3.5" />
+                {o.label}
               </button>
             );
           })}
         </div>
-      </section>
+        <p className="mt-2.5 text-[10px] leading-4 text-muted-foreground">
+          {activeDesc}. Every screen re-inks instantly — cards, charts, calculators and the Academy reader — postal-red accent on a deep graphite ground.
+        </p>
+      </div>
+    </section>
 
-      {/* Font Size Card */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-3">
-        <div>
-          <h2 className="text-sm font-bold">Reading Scale</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">Adjust text sizing across the application.</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          {fontOptions.map((f) => {
-            const isSelected = fontScale === f.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => onSelectFont(f.id)}
-                className={`flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-all ${
-                  isSelected
-                    ? "border-primary bg-primary/10 text-primary shadow-sm"
-                    : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                }`}
-              >
-                <span className="text-xs font-bold text-foreground">{f.label}</span>
-                <span className="text-[10px] text-muted-foreground">{f.desc}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+    {/* Start screen — what opens on launch */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <LayoutDashboard className="h-4 w-4 text-primary" /> Start screen
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          Choose what DAK 360 opens on — the welcome screen or straight into your workspace. Saved on this device and applied on every launch.
+        </p>
+      </div>
+      <div className="space-y-1.5 p-4">
+        {([
+          { id: "landing", label: "Welcome screen", desc: "The DAK 360 landing — the tour, then you enter", icon: Home },
+          { id: "dashboard", label: "Dashboard", desc: "Skip the tour — open straight into your workspace", icon: LayoutDashboard },
+        ] as { id: StartScreen; label: string; desc: string; icon: typeof Home }[]).map((o) => {
+          const Icon = o.icon;
+          const active = startScreen === o.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChooseStartScreen(o.id)}
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active
+                  ? "border-primary/60 bg-primary/5 shadow-sm"
+                  : "border-border hover:border-primary/40"
+              }`}
+            >
+              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{o.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{o.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Opens on: <strong className="text-foreground">{startScreen === "dashboard" ? "Dashboard" : "Welcome screen"}</strong>. Change it any time — next launch follows.
+        </p>
+      </div>
+    </section>
 
-      {/* Start Screen Card */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-3">
-        <div>
-          <h2 className="text-sm font-bold">Initial Screen</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">Where the app opens when first loaded.</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={() => onSelectStart("dashboard")}
-            className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all ${
-              startScreen === "dashboard"
-                ? "border-primary bg-primary/10 text-primary shadow-sm"
-                : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
-            }`}
-          >
-            <LayoutDashboard className="h-5 w-5 shrink-0" />
-            <div>
-              <div className="text-xs font-bold text-foreground">Dashboard (Direct)</div>
-              <div className="text-[10px] text-muted-foreground">Jump directly to your tools and academy</div>
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectStart("landing")}
-            className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all ${
-              startScreen === "landing"
-                ? "border-primary bg-primary/10 text-primary shadow-sm"
-                : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground"
-            }`}
-          >
-            <Home className="h-5 w-5 shrink-0" />
-            <div>
-              <div className="text-xs font-bold text-foreground">Welcome Screen</div>
-              <div className="text-[10px] text-muted-foreground">Classic portal welcome tour</div>
-            </div>
-          </button>
-        </div>
-      </section>
+    {/* Reading Comfort & Text Scale */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <Type className="h-4 w-4 text-primary" /> Reading comfort &amp; text scale
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          Tailor text size across the Academy reader, calculators, and reference manuals for fatigue-free reading during long exam prep.
+        </p>
+      </div>
+      <div className="space-y-1.5 p-4">
+        {fontOptions.map((o) => {
+          const active = fontScale === o.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChooseFontScale(o.id)}
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active ? "border-primary/60 bg-primary/5 shadow-sm" : "border-border hover:border-primary/40"
+              }`}
+            >
+              <Type className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{o.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{o.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3 flex items-center justify-between">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Current scale: <strong className="text-foreground capitalize">{fontScale}</strong> · Applied dynamically to root layout.
+        </p>
+        <Badge variant="outline" className="text-[9px] py-0">Active</Badge>
+      </div>
+    </section>
 
-      {/* High Contrast Toggle */}
-      <section className="flex items-center justify-between rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm">
-        <div>
-          <h2 className="text-sm font-bold">High Contrast</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">Enhanced borders and contrast for bright outdoor light.</p>
+    {/* High-Contrast Study Mode */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="p-4 flex items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold flex items-center gap-2">
+            <Sparkles className="h-3.5 w-3.5 text-amber-500" /> High-contrast study mode
+          </p>
+          <p className="mt-0.5 text-[10px] text-muted-foreground">
+            Sharper borders and elevated text contrast for late-night syllabus revision and sunny outdoor study.
+          </p>
         </div>
         <Button
-          type="button"
-          variant={highContrast ? "default" : "outline"}
           size="sm"
-          onClick={onToggleContrast}
-          className="h-9 px-4 text-xs"
+          variant={highContrast ? "default" : "outline"}
+          className="shrink-0 h-8 text-xs"
+          onClick={() => onToggleHighContrast(!highContrast)}
         >
-          {highContrast ? "Enabled" : "Disabled"}
+          {highContrast ? "Enabled" : "Enable"}
         </Button>
-      </section>
-    </div>
+      </div>
+    </section>
+    </>
   );
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
- * 2. NOTIFICATIONS SECTION
- * ───────────────────────────────────────────────────────────────────────────── */
-function NotificationsSection({ onNavigate }: { onNavigate?: (s: string) => void }) {
-  const orders = useOfficialOrders();
-  const [marked, setMarked] = useState(false);
+// ─── Workspace — the role the app greets you by ─────────────────────────────
 
-  const bellItems = useMemo(
-    () => recentOrdersForBell(orders.orders).map((o) => orderToNotification(o)),
-    [orders.orders]
-  );
+const AI_STYLE_META: { id: AiStyle; label: string; desc: string; icon: typeof Zap }[] = [
+  { id: "brief", label: "Brief", desc: "The direct answer in a sentence or two — at most three bullets", icon: Zap },
+  { id: "balanced", label: "Balanced", desc: "Direct answer first, then the key rules and steps — the default", icon: Scale },
+  { id: "detailed", label: "Detailed", desc: "Full context — background, rules, worked example and common mistakes", icon: BookOpenText },
+  { id: "exam", label: "Exam focus", desc: "Framed like a marked answer — rule, memory hook, PYQ angle, revision note", icon: Target },
+];
 
-  const handleMarkAllRead = () => {
-    markAllNotificationsRead(bellItems.map((n) => n.id));
-    setMarked(true);
-    setTimeout(() => setMarked(false), 3000);
-  };
+/**
+ * The changelog — managed like a real product. Every release is one entry,
+ * every change is filed under exactly one of five kinds, and the same note
+ * ships to three places at once: this card, the git tag, and the GitHub
+ * release. Newest first; the current build carries the "This build" mark.
+ */
+type ChangeKind = "new" | "faster" | "fixed" | "rates" | "content";
 
-  const handleResetHistory = () => {
-    resetNotificationState();
-    setMarked(true);
-    setTimeout(() => setMarked(false), 3000);
-  };
+const CHANGE_KIND_META: Record<ChangeKind, { label: string; chip: string }> = {
+  new: { label: "New", chip: "border-primary/50 bg-primary/10 text-primary" },
+  faster: { label: "Faster", chip: "border-amber-400/60 bg-amber-400/10 text-amber-700 dark:text-amber-300" },
+  fixed: { label: "Fixed", chip: "border-red-400/60 bg-red-400/10 text-red-700 dark:text-red-300" },
+  rates: { label: "Rates", chip: "border-emerald-400/60 bg-emerald-400/10 text-emerald-700 dark:text-emerald-300" },
+  content: { label: "Content", chip: "border-violet-400/60 bg-violet-400/10 text-violet-700 dark:text-violet-300" },
+};
 
+interface ReleaseEntry {
+  version: string;
+  date: string;
+  title: string;
+  current?: boolean;
+  changes: { kind: ChangeKind; text: string }[];
+}
+
+const RELEASES: ReleaseEntry[] = [
+  {
+    version: "v1.13", date: "23 Nov 2026", current: true,
+    title: "The Academy reads like the book — syllabus order, nothing repeated",
+    changes: [
+      { kind: "content", text: "Chapters re-authored as syllabus-ordered sections — every heading now comes from the syllabus topic, the guide or manual's own printed title, or the official website's page title; invented headings and every visible “Clause” label are gone" },
+      { kind: "content", text: "India Post website material woven in beside the book's text — today's organisation chart (the ministry and the Postal Services Board as on 08.10.2026), the 23-Circle governance text and the official network figures — while the 1985 Guide's sixteen-circle table stays as exam canon" },
+      { kind: "content", text: "Nothing dropped, nothing repeated: every rule, extract, table and diagram now sits inside its own section — the address chapter regains its printed two-column order, the four model addresses and the definite/indefinite examples; the delivery chapter gains the free delivery area, window, afternoon and special delivery" },
+      { kind: "fixed", text: "Rule cards on the remaining chapters carry the manual's own printed headings (Sealing, Letter Boxes, Postman's book…) instead of a generic label; the chapter list counts study cards honestly for re-authored chapters" },
+    ],
+  },
+  {
+    version: "v1.12", date: "6 Nov 2026",
+    title: "The postmaster's copy of the Door Book",
+    changes: [
+      { kind: "new", text: "The Developer Console opens on the Door Book — after admin login, the register itself: every name signed at the door, newest first, with first-seen times and the live count — the admin's eyes only" },
+      { kind: "new", text: "The names now travel to the postmaster's private register (a private ledger on the repository's doorbook branch) — the copy at the door says it honestly: kept privately, never shared, never sold" },
+      { kind: "fixed", text: "The Developer Console has one entrance — the sidebar's locked gate; its old doorway in Settings is gone, and the way back from the console reads Dashboard, matching the app's named-row pattern (owner request)" },
+    ],
+  },
+  {
+    version: "v1.11", date: "6 Nov 2026",
+    title: "The Door Book — every visitor signs at the door",
+    changes: [
+      { kind: "new", text: "A name register at the door of the app — Enter now opens the Door Book, a postal-heritage signing moment: your good name, validated gently (letters, 1–3 words; abuse and placeholders politely refused), remembered on your device" },
+      { kind: "new", text: "The dashboard greets you by name — Good morning, Padma — the personal touch over the old role label; every path into the app (Enter and the landing shortcuts) passes the register exactly once" },
+      { kind: "new", text: "One anonymous count per first signature — no names, no ids — so the door knows how many people walked in; you see your own visitor number the moment you sign" },
+    ],
+  },
+  {
+    version: "v1.10", date: "6 Nov 2026",
+    title: "The whole platform, told inside the app",
+    changes: [
+      { kind: "new", text: "Get DAK 360 front door — an Android APK row joins install and the web app: PWABuilder packages the live PWA into a real, signed APK, free and with no store account — a direct download for any Android phone" },
+      { kind: "content", text: "Built-with now names the whole platform — the Go 1.22 backend, Docker, Render, Vercel and GitHub join the list, the same deployment architecture the repository documents" },
+      { kind: "content", text: "The Engineering card says it in prose too — Next.js and TypeScript on Vercel, a Go backend in Docker on Render, the offline shell and the DAK AI pipeline, versioned on GitHub" },
+    ],
+  },
+  {
+    version: "v1.9", date: "6 Nov 2026",
+    title: "The way back, named and placed like every feature",
+    changes: [
+      { kind: "fixed", text: "The back button is gone from the main bar — the top strip carries only the section name, search and the bell; the way back is a named row in the page, the pattern every feature already used (owner request)" },
+      { kind: "fixed", text: "DAK AI — back moves out of the chat header into the standard “← Dashboard” row; the header keeps only New chat" },
+      { kind: "new", text: "Academy's exam shelf, Business, Bookings and Calculators each carry their own Dashboard back row at the top level — one named row at a time, the deeper levels keep their own (All exams, All tools, All booking tools, All calculators)" },
+    ],
+  },
+  {
+    version: "v1.8", date: "6 Nov 2026",
+    title: "Get DAK 360 — the front door of Settings",
+    changes: [
+      { kind: "new", text: "Settings now opens on Get DAK 360 — the brand mark, the install row and the web app, before any tab; whoever comes in for any reason sees first that DAK 360 installs as a real app" },
+      { kind: "new", text: "The install row carries its three honest states — the Install button when the browser offers it, the per-platform path when it hasn't (Chrome ⋮, Safari Share ↑, the desktop address-bar icon), and a quiet check once installed" },
+      { kind: "new", text: "The web app row — dak-360.vercel.app with one-tap copy and open, so the link travels by chat without a store in sight" },
+      { kind: "fixed", text: "The landing emblem's rotating gold ring tightened — Ø202 now hugs the stamp's Ø189 red rim with a ~3px air gap, smaller and closer, the way a real rim wears its reeding; the navy halo pulled inside the ring" },
+      { kind: "content", text: "About carries one job now — the Play roadmap and the official links; the install row and the web-app link moved to the front door, so nothing appears twice" },
+    ],
+  },
+  {
+    version: "v1.7", date: "5 Nov 2026",
+    title: "The PWA, finished properly",
+    changes: [
+      { kind: "new", text: "DAK AI answers offline — the knowledge bank the server searches now runs on your device, so questions still get real answers with no connection, badged “Offline knowledge mode”" },
+      { kind: "new", text: "A branded offline page replaces the browser error screen on a cold load with no cache — with one tap to retry once the network returns" },
+      { kind: "fixed", text: "iPhone installs get the real DAK 360 post mark on the home screen — apple-touch-icon and standalone iOS tags were missing" },
+      { kind: "fixed", text: "Manifest completed for installers and store tooling — app id, language, categories and real screenshots in the install sheet" },
+      { kind: "content", text: "Install and Play copy made exact: the app installs from the page with no store and no account, offline included; Play is on the roadmap, not “coming soon”" },
+    ],
+  },
+  {
+    version: "v1.6", date: "5 Nov 2026",
+    title: "Install without a store — Play-ready",
+    changes: [
+      { kind: "new", text: "Settings → About — a Google Play row joins the install card. It carries the store link the day the listing goes live; until then it honestly says Soon instead of opening a dead page" },
+      { kind: "new", text: "App icons rebuilt as real PNGs — 512, 192 and a maskable — alongside the SVG original, which is what the Play Store and every phone installer expect" },
+      { kind: "content", text: "The install card now says it in words: the full app installs straight from the page — no store, no account, no download wait" },
+    ],
+  },
+  {
+    version: "v1.5", date: "5 Nov 2026",
+    title: "The calculator you pick is the calculator you see",
+    changes: [
+      { kind: "new", text: "Calculators — once you pick a scheme the big grid collapses into a one-line chip rail pinned under the back bar, so the selector and the calculation share the first screen instead of hiding the results below the fold" },
+      { kind: "new", text: "Scheme cards everywhere in Calculators are small and tight — icon and code, one line — and the active calculator wears its own colour strip" },
+      { kind: "faster", text: "Every calculator now opens on a representative amount (₹5 lakh MIS, ₹1 lakh TD, ₹1.5 lakh PPF) instead of the bare minimum, so the first result is meaningful" },
+      { kind: "fixed", text: "Booking Rates rows carry their price on the right spine — ₹2.50, ₹5 / 20 g, from ₹28 — one glance, the same pattern the savings rows always had" },
+      { kind: "fixed", text: "Switching calculators from the chip rail keeps the panel in view — no more scrolling blind" },
+    ],
+  },
+  {
+    version: "v1.4.1", date: "5 Nov 2026",
+    title: "PLI policies read as calm as RPLI",
+    changes: [
+      { kind: "fixed", text: "PLI policy cards — scheme names, pitch lines, bonus figures and age labels now sit in the same deep postal-maroon tone RPLI always had, instead of shouting bright red" },
+      { kind: "fixed", text: "Dark mode — the same texts lift to a soft red that stays readable on the graphite canvas" },
+      { kind: "content", text: "RPLI untouched in light mode — its greens keep the exact shades you already know" },
+    ],
+  },
+  {
+    version: "v1.4", date: "5 Nov 2026",
+    title: "Every section finds its way back",
+    changes: [
+      { kind: "new", text: "Back button in the top bar of every section — Academy, Business, Bookings, Calculators and the rest all return to the dashboard in one tap" },
+      { kind: "fixed", text: "Dashboard shortcut cards that promised more than they opened — removed; a card is only shown when it opens its exact destination" },
+      { kind: "fixed", text: "Version history list removed from Settings — the Software update card keeps the current build and what's new, phone-style" },
+      { kind: "fixed", text: "GitHub links removed — the app stays self-contained; nothing points outside the app from About" },
+      { kind: "content", text: "Built-with now lists the full real stack, not just the foundations" },
+    ],
+  },
+  {
+    version: "v1.3", date: "5 Nov 2026",
+    title: "The changelog, managed like a real product",
+    changes: [
+      { kind: "new", text: "Software update page — up-to-date status and \u201cWhat\u2019s new\u201d, laid out like a phone\u2019s settings" },
+      { kind: "new", text: "Every change now filed under one of five kinds — New, Faster, Fixed, Rates, Content" },
+      { kind: "content", text: "v1.0–v1.2 histories rebuilt from the git record — real dates, real commits, no filler" },
+    ],
+  },
+  {
+    version: "v1.2", date: "5 Nov 2026",
+    title: "Settings that actually do something",
+    changes: [
+      { kind: "new", text: "DAK AI answer style — brief, balanced, detailed or exam focus, saved on the device" },
+      { kind: "new", text: "Start screen choice — the welcome tour or straight into the dashboard" },
+      { kind: "new", text: "Backup export & restore — one JSON file carries progress to any device" },
+      { kind: "new", text: "The developer card rebuilt — display typography and live library numbers" },
+    ],
+  },
+  {
+    version: "v1.1", date: "4–5 Nov 2026",
+    title: "Match the official record",
+    changes: [
+      { kind: "new", text: "Full-app dark mode — deep graphite canvas, 290+ dark variants, sun/moon toggle" },
+      { kind: "rates", text: "Speed Post rebuilt on the official 24/48-hour guaranteed D+1/D+2 tiers from indiapost.gov.in" },
+      { kind: "content", text: "Franking solution in the payment chapter; PA/SA syllabus trimmed to postal topics" },
+      { kind: "fixed", text: "Three PLI/RPLI misinformation items corrected from official portal PDFs — AEA money-back schedule, Sumangal entry window, Yugal Suraksha spouse rule" },
+      { kind: "fixed", text: "Three-layer AI engine hardened for serverless — no more empty replies on cold starts" },
+    ],
+  },
+  {
+    version: "v1.0", date: "30 Oct 2026",
+    title: "First release",
+    changes: [
+      { kind: "new", text: "The complete app in one build — Academy, Bookings, Business, every finder and calculator" },
+      { kind: "new", text: "DAK AI with the three-layer engine and the knowledge bank" },
+      { kind: "new", text: "Four workspace roles — Aspirant, Employee, Customer, Admin" },
+      { kind: "new", text: "PWA — installable, works offline" },
+      { kind: "fixed", text: "Barcode and Article Finder camera on real devices" },
+      { kind: "content", text: "All POSB schemes brought to current rates; the colourful infographic chapter reader" },
+    ],
+  },
+];
+
+function WorkspaceTab({
+  role,
+  onChoose,
+  aiStyle,
+  onChooseStyle,
+  onNavigate,
+}: {
+  role: UserRole;
+  onChoose: (r: UserRole) => void;
+  aiStyle: AiStyle;
+  onChooseStyle: (s: AiStyle) => void;
+  onNavigate?: (s: any) => void;
+}) {
   return (
-    <div className="space-y-4">
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div>
-            <h2 className="text-sm font-bold flex items-center gap-2">
-              <BellRing className="h-4 w-4 text-primary" /> Official Department Orders & Circulars
-            </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Live updates synchronized from indiapost.gov.in.
+    <>
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <UserCog className="h-4 w-4 text-primary" /> Workspace role
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          Choose how you use DAK 360. The role is saved on this device, appears in the home greeting, and DAK AI tailors its answers to it — every workspace stays open to everyone.
+        </p>
+      </div>
+      {/* Compact one-line-per-role list — icon, label, description and a
+          check indicator on the active row. No tall boxes. */}
+      <div className="space-y-1.5 p-4">
+        {(Object.keys(ROLE_META) as UserRole[]).map((r) => {
+          const meta = ROLE_META[r];
+          const Icon = meta.icon;
+          const active = role === r;
+          return (
+            <button
+              key={r}
+              type="button"
+              aria-pressed={active}
+              title={meta.desc}
+              onClick={() => onChoose(r)}
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active
+                  ? "border-primary/60 bg-primary/5 shadow-sm"
+                  : "border-border hover:border-primary/40"
+              }`}
+            >
+              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{meta.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{meta.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Current role: <strong className="text-foreground">{ROLE_META[role].label}</strong>. Switching changes the greeting and how DAK AI answers — it never locks a tool away.
+        </p>
+      </div>
+    </section>
+
+    {/* Admin Quick Access — visible when role is ADMIN */}
+    {role === "ADMIN" && onNavigate && (
+      <section className="overflow-hidden rounded-[1.75rem] border border-amber-500/30 bg-gradient-to-br from-amber-50/50 to-orange-50/30 dark:from-amber-950/20 dark:to-orange-950/10 shadow-sm">
+        <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
+              <h3 className="text-xs font-bold text-foreground">Administrator Console &amp; Diagnostics</h3>
+              <Badge variant="outline" className="text-[9px] py-0 border-amber-500/50 text-amber-700 dark:text-amber-300">2FA Protected</Badge>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+              Access the live Door Book visitor ledger, vector knowledge base indexer, ping diagnostics, and system health status.
             </p>
           </div>
-          <Badge variant="secondary" className="text-xs">
-            {bellItems.length} Recent Orders
-          </Badge>
-        </div>
-
-        <div className="flex flex-wrap gap-2.5 pt-2">
           <Button
-            type="button"
-            variant="outline"
             size="sm"
-            onClick={handleMarkAllRead}
-            className="h-9 gap-1.5 text-xs"
+            className="shrink-0 h-8 text-xs font-bold gap-1.5 bg-amber-600 hover:bg-amber-700 text-white shadow-sm"
+            onClick={() => onNavigate("developer")}
           >
-            {marked ? <Check className="h-4 w-4 text-emerald-600" /> : <CheckCheck className="h-4 w-4" />}
-            {marked ? "Marked as read" : "Mark all as read"}
+            <Terminal className="h-3.5 w-3.5" /> Launch Console
           </Button>
-
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={handleResetHistory}
-            className="h-9 gap-1.5 text-xs text-muted-foreground"
-          >
-            <RotateCcw className="h-3.5 w-3.5" /> Reset read status
-          </Button>
-
-          {onNavigate && (
-            <Button
-              type="button"
-              variant="default"
-              size="sm"
-              onClick={() => onNavigate("notifications")}
-              className="ml-auto h-9 gap-1.5 text-xs"
-            >
-              Open Notifications Feed <ExternalLink className="h-3.5 w-3.5" />
-            </Button>
-          )}
         </div>
       </section>
-    </div>
+    )}
+
+    {/* DAK AI answer style — how the assistant writes back */}
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <Zap className="h-4 w-4 text-primary" /> DAK AI answer style
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          How the assistant writes back — pick the depth once and every answer follows, from your next question. It works together with your role: the role sets <em>who</em> you are, the style sets <em>how much</em> you get.
+        </p>
+      </div>
+      <div className="space-y-1.5 p-4">
+        {AI_STYLE_META.map((s) => {
+          const Icon = s.icon;
+          const active = aiStyle === s.id;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={active}
+              title={s.desc}
+              onClick={() => onChooseStyle(s.id)}
+              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
+                active
+                  ? "border-primary/60 bg-primary/5 shadow-sm"
+                  : "border-border hover:border-primary/40"
+              }`}
+            >
+              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
+              <span className="shrink-0 text-xs font-bold">{s.label}</span>
+              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{s.desc}</span>
+              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Answer style: <strong className="text-foreground">{AI_STYLE_META.find((s) => s.id === aiStyle)?.label}</strong> — saved on this device, applied from your next question in DAK AI.
+        </p>
+      </div>
+    </section>
+    </>
   );
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
- * 3. DEVELOPER & SYSTEM STATUS SECTION
- * ───────────────────────────────────────────────────────────────────────────── */
-function DeveloperSection({ onNavigate }: { onNavigate?: (s: string) => void }) {
-  const [cacheCleared, setCacheCleared] = useState(false);
-  const [diagData, setDiagData] = useState<{
-    status?: string;
-    services?: Record<string, string>;
-    environment?: string;
-    version?: string;
-  } | null>(null);
-  const [loading, setLoading] = useState(true);
+// ─── Notifications — the official-orders bell ───────────────────────────────
 
-  useEffect(() => {
-    fetch("/api")
-      .then((res) => res.json())
-      .then((data) => {
-        setDiagData(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, []);
+function NotificationsTab() {
+  const orders = useOfficialOrders();
+  const [done, setDone] = useState<"read" | "reset" | null>(null);
+  const bellIds = useMemo(
+    () => recentOrdersForBell(orders.orders).map((o) => orderToNotification(o).id),
+    [orders.orders],
+  );
 
-  const clearAppCache = async () => {
+  return (
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <BellRing className="h-4 w-4 text-primary" /> Notifications
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          The bell carries one feed only — the Department of Posts&apos; own orders and notices from indiapost.gov.in. {bellIds.length} recent orders are being tracked on this device right now.
+        </p>
+      </div>
+      <div className="space-y-2.5 p-5">
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <CheckCheck className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Mark every order as read</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">Clears the unread count on the bell — the orders stay in the list with their PDF links.</p>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            className="shrink-0 h-8"
+            disabled={bellIds.length === 0 || done === "read"}
+            onClick={() => { markAllNotificationsRead(bellIds); setDone("read"); }}
+          >
+            {done === "read" ? "Done" : "Mark read"}
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <RotateCcw className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Reset read &amp; dismissed history</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">Everything you dismissed comes back and shows as unread — useful for a fresh drill of the latest orders.</p>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            className="shrink-0 h-8"
+            disabled={done === "reset"}
+            onClick={() => { resetNotificationState(); setDone("reset"); }}
+          >
+            {done === "reset" ? "Done" : "Reset"}
+          </Button>
+        </div>
+      </div>
+      <div className="border-t border-border bg-muted/20 px-5 py-3">
+        <p className="text-[10px] leading-4 text-muted-foreground">
+          Read and dismissed state lives only on this device — nothing about your reading is sent anywhere.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ─── Data — storage, offline cache, reset ───────────────────────────────────
+
+function DataTab({ storageBytes }: { storageBytes: number | null }) {
+  const [cleared, setCleared] = useState(false);
+  const [exported, setExported] = useState(false);
+  const [importState, setImportState] = useState<null | "bad">(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const kb = storageBytes === null ? null : storageBytes / 1024;
+  const meterPct = kb === null ? 0 : Math.min(100, (kb / 5120) * 100);
+
+  const clearCache = async () => {
     try {
       if ("caches" in window) {
         const keys = await caches.keys();
         await Promise.all(keys.map((k) => caches.delete(k)));
       }
-      setCacheCleared(true);
-      setTimeout(() => setCacheCleared(false), 3000);
+      setCleared(true);
     } catch {
-      setCacheCleared(false);
+      setCleared(false);
     }
   };
 
+  /** Download every dak360.* / dakos-* key as one JSON file — a real,
+   *  restorable backup of progress, preferences and read state. */
+  const exportData = () => {
+    try {
+      const payload: Record<string, string> = {};
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i) ?? "";
+        if (k.startsWith("dak360.") || k.startsWith("dakos-")) {
+          payload[k] = localStorage.getItem(k) ?? "";
+        }
+      }
+      const blob = new Blob(
+        [JSON.stringify({ app: "DAK 360", version: 1, exportedAt: new Date().toISOString(), data: payload }, null, 2)],
+        { type: "application/json" },
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dak360-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      setExported(true);
+    } catch {
+      setExported(false);
+    }
+  };
+
+  /** Restore keys from an exported backup file, then reload so every
+   *  screen picks up the restored progress and preferences. */
+  const importData = async (file: File) => {
+    setImportState(null);
+    try {
+      const parsed = JSON.parse(await file.text());
+      const entries: unknown = parsed?.data;
+      if (!entries || typeof entries !== "object") throw new Error("not a DAK 360 backup");
+      let count = 0;
+      for (const [k, v] of Object.entries(entries as Record<string, unknown>)) {
+        if ((k.startsWith("dak360.") || k.startsWith("dakos-")) && typeof v === "string") {
+          localStorage.setItem(k, v);
+          count += 1;
+        }
+      }
+      if (count === 0) throw new Error("no DAK 360 keys in file");
+      window.location.reload();
+    } catch {
+      setImportState("bad");
+    }
+  };
+
+  const resetAll = () => {
+    try {
+      resetNotificationState();
+      const keep: string[] = [];
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i) ?? "";
+        if (k.startsWith("dakos-")) keep.push(k);
+      }
+      keep.forEach((k) => localStorage.removeItem(k));
+    } catch { /* private mode */ }
+    window.location.reload();
+  };
+
   return (
-    <div className="space-y-4">
-      {/* Database & Backend Status Card */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-bold flex items-center gap-2">
-              <Database className="h-4 w-4 text-emerald-600" /> Database & Storage
-            </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Production PostgreSQL database hosted on Supabase.
+    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+      <div className="border-b border-border bg-muted/30 px-5 py-4">
+        <h2 className="text-sm font-bold flex items-center gap-2">
+          <Database className="h-4 w-4 text-primary" /> Data &amp; storage
+        </h2>
+        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
+          Everything DAK 360 saves — reading progress, preferences, read state — lives on this device. Nothing is uploaded.
+        </p>
+      </div>
+      <div className="space-y-2.5 p-5">
+        {/* storage meter */}
+        <div className="rounded-xl border border-border bg-muted/20 p-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="text-xs font-bold">Local storage used</p>
+            <p className="text-[11px] font-black tabular-nums text-primary">
+              {kb === null ? "—" : kb < 1024 ? `${Math.round(kb)} KB` : `${(kb / 1024).toFixed(1)} MB`}
             </p>
           </div>
-          <Badge className="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px]">
-            Active
-          </Badge>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Provider</div>
-            <div className="text-xs font-bold text-foreground mt-0.5">PostgreSQL (Supabase)</div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full border border-border bg-background">
+            <div className="h-full rounded-full dak-gradient" style={{ width: `${Math.max(3, meterPct)}%` }} />
           </div>
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">ORM Layer</div>
-            <div className="text-xs font-bold text-foreground mt-0.5">Prisma 6.19.2</div>
-          </div>
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Connection</div>
-            <div className="text-xs font-bold text-foreground mt-0.5">Transaction Pooler (:6543)</div>
-          </div>
-        </div>
-      </section>
-
-      {/* Architecture & Services Card */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-3">
-        <div>
-          <h2 className="text-sm font-bold flex items-center gap-2">
-            <Server className="h-4 w-4 text-violet-600" /> System Architecture & Runtime
-          </h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Full-stack Next.js 16 (Turbopack) & FastAPI on Render.
+          <p className="mt-1.5 text-[10px] leading-4 text-muted-foreground">
+            Meter scaled against a 5 MB budget — the typical browser allowance. Study progress and preferences together usually stay well under 1 MB.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Frontend</div>
-            <div className="text-xs font-bold text-foreground mt-0.5">Next.js 16.1.3</div>
+        {/* offline cache */}
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
+            <Eraser className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Clear offline cache</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+              Drops the cached app shell and icons; they re-download fresh on the next visit. Your progress and settings stay untouched.
+            </p>
           </div>
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Backend</div>
-            <div className="text-xs font-bold text-foreground mt-0.5">FastAPI (Python)</div>
-          </div>
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">UI Tokens</div>
-            <div className="text-xs font-bold text-foreground mt-0.5">Tailwind CSS 4</div>
-          </div>
-          <div className="rounded-xl border border-border/70 bg-muted/20 p-3">
-            <div className="text-[10px] uppercase font-bold text-muted-foreground">Package Mgr</div>
-            <div className="text-xs font-bold text-foreground mt-0.5">Bun 1.4</div>
-          </div>
-        </div>
-
-        {diagData && diagData.services && (
-          <div className="pt-2">
-            <div className="text-[11px] font-bold text-muted-foreground mb-1.5">Microservice Health</div>
-            <div className="flex flex-wrap gap-2">
-              {Object.entries(diagData.services).map(([key, val]) => (
-                <Badge key={key} variant="outline" className="text-[10px] font-mono py-0.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 mr-1.5" />
-                  {key}: {val}
-                </Badge>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* Cache Management & Developer Console Access */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="text-sm font-bold flex items-center gap-2">
-            <Terminal className="h-4 w-4 text-primary" /> Developer Console
-          </h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Restricted access portal with audit logs, AI telemetry, and security vault.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={clearAppCache}
-            className="h-9 text-xs"
-          >
-            {cacheCleared ? <Check className="h-3.5 w-3.5 text-emerald-600 mr-1" /> : null}
-            {cacheCleared ? "Cache Cleared" : "Clear Browser Cache"}
+          <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={clearCache}>
+            {cleared ? "Cleared" : "Clear"}
           </Button>
-          {onNavigate && (
-            <Button
-              type="button"
-              variant="default"
-              size="sm"
-              onClick={() => onNavigate("developer")}
-              className="h-9 text-xs"
-            >
-              Open Console
-            </Button>
-          )}
         </div>
-      </section>
-    </div>
+
+        {/* backup export */}
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <Download className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Export my data</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+              Saves your study progress, read state and preferences as one small JSON file — move DAK 360 to a new phone or keep a backup.
+            </p>
+          </div>
+          <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={exportData}>
+            {exported ? "Saved" : "Export"}
+          </Button>
+        </div>
+
+        {/* backup import */}
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
+            <Upload className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Restore a backup</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+              {importState === "bad"
+                ? "That file is not a DAK 360 backup — pick the JSON you exported earlier."
+                : "Pick an exported backup file — your progress and preferences come back exactly as they were."}
+            </p>
+          </div>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) void importData(f); }}
+          />
+          <Button size="sm" variant="outline" className="shrink-0 h-8" onClick={() => fileRef.current?.click()}>
+            Restore
+          </Button>
+        </div>
+
+        {/* reset */}
+        <div className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50/50 p-3 dark:border-red-900 dark:bg-red-950/20">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-500/10 text-red-600 dark:text-red-400">
+            <RotateCcw className="h-4 w-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">Reset app preferences</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+              Clears theme, role, notification history and other dakos keys — the app returns to its first-run state.
+            </p>
+          </div>
+          <Button size="sm" variant="outline" className="shrink-0 h-8 border-red-300 text-red-700 hover:bg-red-100 dark:hover:bg-red-950/30 dark:border-red-800 dark:text-red-300" onClick={resetAll}>
+            Reset
+          </Button>
+        </div>
+      </div>
+    </section>
   );
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
- * 4. ABOUT SECTION
- * ───────────────────────────────────────────────────────────────────────────── */
-function AboutSection({ onNavigate }: { onNavigate?: (s: string) => void }) {
+// ─── About — the app, the store roadmap, official links, the developer ────────
+
+function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
+  const activeTrack = { title: "MTS / Postman / Mail Guard" };
+
   return (
-    <div className="space-y-4">
-      {/* App Branding Card */}
-      <section className="rounded-2xl border border-border/80 bg-card p-5 sm:p-6 shadow-sm space-y-4">
-        <div className="flex items-start gap-4">
-          <div className="h-12 w-12 rounded-xl dak-gradient grid place-items-center shadow-md text-white font-black text-lg shrink-0">
-            DAK
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-base font-bold">DAK 360</h2>
-              <Badge variant="outline" className="text-[10px] py-0 font-mono">v2.0.0</Badge>
+    <>
+      {/* the app */}
+      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+        <div className="relative bg-gradient-to-br from-orange-50 to-red-50 p-5 dark:from-orange-950/30 dark:to-red-950/20 sm:p-6">
+          <div className="flex items-start gap-4">
+            <div className="h-14 w-14 rounded-2xl dak-gradient grid place-items-center shadow-lg shadow-primary/25 shrink-0">
+              <span className="text-lg font-extrabold text-white">DAK</span>
             </div>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              India Post Knowledge, Operations & Exam Platform
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <Badge variant="secondary" className="text-[10px]">
-                <WifiOff className="h-2.5 w-2.5 mr-1" /> Offline PWA Capable
-              </Badge>
-              <Badge variant="secondary" className="text-[10px]">
-                <ShieldCheck className="h-2.5 w-2.5 mr-1" /> Statutory Syllabus Mapped
-              </Badge>
+            <div className="min-w-0">
+              <h2 className="text-xl font-bold tracking-tight">DAK 360</h2>
+              <p className="text-xs text-muted-foreground">Postal knowledge, services &amp; learning — in one app</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                <Badge variant="outline" className="text-[10px] py-0">
+                  <WifiOff className="h-2.5 w-2.5 mr-1" /> PWA · works offline
+                </Badge>
+                <Badge variant="outline" className="text-[10px] py-0 text-emerald-700 border-emerald-400 dark:border-emerald-700 dark:text-emerald-300">
+                  Free · no ads
+                </Badge>
+                <Badge variant="outline" className="text-[10px] py-0">
+                  <Sparkles className="h-2.5 w-2.5 mr-1" /> Active development
+                </Badge>
+              </div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Official Links */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm space-y-2.5">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Official Government Sources</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-          <a
-            href="https://www.indiapost.gov.in"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between rounded-xl border border-border/70 bg-background p-3 hover:border-primary/50 transition-colors"
-          >
-            <span className="font-semibold">India Post Official Portal</span>
-            <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
-          </a>
-          <a
-            href="https://pli.indiapost.gov.in"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-between rounded-xl border border-border/70 bg-background p-3 hover:border-primary/50 transition-colors"
-          >
-            <span className="font-semibold">Postal Life Insurance Portal</span>
-            <ExternalLink className="h-3.5 w-3.5 text-muted-foreground" />
-          </a>
+        <div className="space-y-4 p-5 sm:p-6">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            DAK 360 is India's premier, independent postal intelligence and departmental examination learning platform. Built around the core principle: <strong className="text-foreground">Dak Sewa books the article; DAK 360 builds the postal expert.</strong>
+          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            The platform bridges the complete official India Post statutory publications — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, Post Office Regulations 2024, and POSB CBS rules — into structured, interactive study modules arranged strictly <strong className="text-foreground">paper by paper</strong>. Surrounding the Academy is a complete operational suite: domestic and speed post rate calculators, small savings intelligence across all 10 POSB schemes, PLI/RPLI quote engines, delivery office PIN locator, real-time article decoder, live official circulars, and the clause-grounded DAK AI assistant. Completely free, ad-free, and engineered to work offline on any mobile or desktop device.
+          </p>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {[
+              "Postal Academy (Paper I & II)",
+              "POSB Small Savings (10 Schemes)",
+              "Domestic & Speed Post Rates",
+              "PLI & RPLI Insurance",
+              "PIN & Delivery Office Finder",
+              "Article Barcode Decoder",
+              "Official Circulars Feed",
+              "DAK AI Assistant",
+            ].map((f) => (
+              <span key={f} className="rounded-md border border-border/80 bg-muted/40 px-2.5 py-1 text-[10px] font-semibold text-muted-foreground">
+                {f}
+              </span>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {[
+              { label: "Books", value: academyLibraryStats.books, icon: BookOpen },
+              { label: "Chapters", value: academyLibraryStats.chapters, icon: GraduationCap },
+              { label: "Key rules", value: academyLibraryStats.rules, icon: NotebookPen },
+              { label: "PYQs", value: academyLibraryStats.pyqs, icon: Award },
+            ].map((s) => {
+              const Icon = s.icon;
+              return (
+                <div key={s.label} className="rounded-xl border bg-muted/20 p-3 text-center">
+                  <Icon className="h-4 w-4 mx-auto mb-1 text-primary" />
+                  <div className="text-lg font-bold leading-none">{s.value}</div>
+                  <div className="text-[10px] uppercase tracking-wide text-muted-foreground mt-1">{s.label}</div>
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+            <GraduationCap className="h-3 w-3 shrink-0" />
+            Studying now: {activeTrack.title} · PA/SA track comes next
+          </p>
         </div>
       </section>
 
-      {/* Developer Credits */}
-      <section className="rounded-2xl border border-border/80 bg-card p-4 sm:p-5 shadow-sm text-xs text-muted-foreground">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      {/* software update — the phone-style status + what's new */}
+      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/30 px-5 py-4">
+          <h2 className="text-sm font-bold flex items-center gap-2">
+            <CloudDownload className="h-4 w-4 text-primary" /> Software update
+          </h2>
+        </div>
+        <div className="p-5 space-y-4">
+          {/* status row */}
+          <div className="flex items-center gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <CheckCheck className="h-5 w-5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold">DAK 360 is up to date</p>
+              <p className="text-[11px] text-muted-foreground">{RELEASES[0].version} · built {RELEASES[0].date}</p>
+            </div>
+            <span className="shrink-0 rounded-full border border-primary/60 bg-primary/10 px-2.5 py-1 text-[10px] font-black tabular-nums text-primary">
+              {RELEASES[0].version}
+            </span>
+          </div>
+
+          <div className="border-t border-border" />
+
+          {/* what's new in this build */}
           <div>
-            <span className="font-semibold text-foreground">DAK 360 Platform</span> · Created &amp; Maintained by Shankar
+            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
+              What&apos;s new in {RELEASES[0].version}
+            </p>
+            <p className="mt-1 text-xs font-bold">{RELEASES[0].title}</p>
+            <ul className="mt-2.5 space-y-2">
+              {RELEASES[0].changes.map((c) => {
+                const meta = CHANGE_KIND_META[c.kind];
+                return (
+                  <li key={c.text} className="flex items-start gap-2.5">
+                    <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}>
+                      {meta.label}
+                    </span>
+                    <span className="min-w-0 flex-1 text-[11px] leading-[1.65] text-muted-foreground">{c.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <div className="text-[11px] font-mono text-muted-foreground">
-            study.j1999@gmail.com
+        </div>
+        <div className="border-t border-border bg-muted/20 px-5 py-3">
+          <p className="text-[10px] leading-4 text-muted-foreground">
+            Updates arrive silently — refresh or reopen the app and you are on the latest build.
+          </p>
+        </div>
+      </section>
+
+      {/* store & links — the Play roadmap and the official record; the
+          install row and the web app live at the front door now, so nothing
+          appears twice */}
+      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+        <div className="border-b border-border bg-muted/30 px-5 py-4">
+          <h2 className="text-sm font-bold flex items-center gap-2">
+            <Play className="h-4 w-4 text-primary" /> Store &amp; links
+          </h2>
+        </div>
+        <div className="space-y-2.5 p-5">
+          {/* Google Play — the store release. The row carries the listing link
+              the day it goes live (PLAY_STORE_URL up top); until then it says
+              Soon rather than promising a page it can't open. */}
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <Play className="h-4 w-4" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-bold">Google Play</p>
+              <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">
+                {PLAY_STORE_URL
+                  ? "The official Android release — installs and updates from the Play Store."
+                  : "On the roadmap — a Play Store release comes later. Until then the app installs directly from this page; the link lands here the day it goes live."}
+              </p>
+            </div>
+            {PLAY_STORE_URL ? (
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="shrink-0">
+                <Button size="sm" variant="outline" className="h-8">Open</Button>
+              </a>
+            ) : (
+              <span className="shrink-0 rounded-full border border-amber-400/60 bg-amber-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                Soon
+              </span>
+            )}
+          </div>
+
+          {/* official links */}
+          <div className="grid gap-2 sm:grid-cols-2">
+            {[
+              { label: "Official India Post", note: "Department of Posts website", href: "https://www.indiapost.gov.in/" },
+              { label: "PLI Customer Portal", note: "Policy service and premium payment", href: "https://pli.indiapost.gov.in/" },
+              { label: "CPGRAMS Grievances", note: "Lodge and track complaints", href: "https://pgportal.gov.in/" },
+            ].map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" className="w-full h-11 justify-start">
+                  <ExternalLink className="h-4 w-4 mr-3 shrink-0" />
+                  <span className="text-left min-w-0">
+                    <span className="block text-xs font-semibold truncate">{l.label}</span>
+                    <span className="block text-[10px] text-muted-foreground truncate">{l.note}</span>
+                  </span>
+                </Button>
+              </a>
+            ))}
+          </div>
+
+          {/* Direct Developer Console Launch for authorized administrators */}
+          {onNavigate && (
+            <div className="rounded-xl border border-border bg-muted/20 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <Terminal className="h-4 w-4 text-primary shrink-0" />
+                  <span className="text-xs font-bold text-foreground">System Administration &amp; Diagnostics</span>
+                </div>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">
+                  Launch the Developer Console to verify system ping diagnostics, Door Book visitor logs, and vector indexing.
+                </p>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="shrink-0 h-8 text-xs font-bold gap-1.5 hover:bg-primary hover:text-primary-foreground transition-colors"
+                onClick={() => onNavigate("developer")}
+              >
+                <ShieldCheck className="h-3.5 w-3.5" /> Developer Console
+              </Button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* the developer — editorial premium card */}
+      <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+        {/* Masthead — quiet warm paper, display typography */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-[#fbf6f0] to-red-50/70 px-5 py-7 sm:px-8 sm:py-9 dark:from-orange-950/25 dark:via-background dark:to-red-950/15">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-primary/10 blur-3xl"
+          />
+          <div className="relative">
+            <p className="text-[10px] font-black uppercase tracking-[0.24em] text-primary">
+              The Developer
+            </p>
+            <div className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2">
+              <h2 className="text-3xl font-black leading-none tracking-tight sm:text-4xl">
+                Shankar&nbsp;Jadhav
+              </h2>
+              <span className="mb-0.5 inline-flex items-center gap-1 rounded-full border border-border bg-card/80 px-2.5 py-1 text-[10px] font-bold text-muted-foreground backdrop-blur-sm">
+                <MapPin className="h-3 w-3 text-primary" aria-hidden /> India
+              </span>
+            </div>
+            <p className="mt-2.5 max-w-xl text-[12px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Sole Developer · Architect · Designer — DAK 360
+            </p>
+            <p className="mt-4 max-w-2xl text-[13px] leading-[1.8] text-muted-foreground">
+              One person, end to end. Conceived, designed, and engineered with profound dedication to India's postal community — from rural Gramin Dak Sevaks (GDS) and Branch Postmasters to departmental promotional aspirants and urban counter clerks. Every chapter, statutory clause, and exam question has been meticulously indexed by hand from original Department of Posts publications; every responsive screen, calculator engine, and Python backend service is crafted solo so high-quality, authentic postal education remains 100% free, ad-free, and accessible to all.
+            </p>
+          </div>
+        </div>
+
+        {/* Disciplines — what the solo role actually covers */}
+        <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
+          {[
+            { icon: Compass, title: "Architecture", body: "The exam-first structure — books mapped paper by paper to the official syllabus." },
+            { icon: Code2, title: "Engineering", body: "The whole app — Next.js 16 and TypeScript on Vercel, a Python 3.12 FastAPI microservices backend in Docker on Render, the offline PWA shell and the DAK AI pipeline — versioned on GitHub." },
+            { icon: PenTool, title: "Design", body: "Every screen and component — light and dark, from the landing page to the reader." },
+            { icon: BookOpen, title: "Content", body: `Manuals turned into lessons — ${academyLibraryStats.chapters} chapters, ${academyLibraryStats.rules} key rules, ${academyLibraryStats.pyqs} PYQs.` },
+          ].map((d) => {
+            const Icon = d.icon;
+            return (
+              <div key={d.title} className="flex items-start gap-3 px-5 py-4 sm:px-6">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/5 text-primary">
+                  <Icon className="h-4 w-4" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">{d.title}</p>
+                  <p className="mt-1 text-[12px] leading-[1.65] text-muted-foreground">{d.body}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* By the numbers + built with + GitHub — the record strip */}
+        <div className="space-y-5 px-5 py-5 sm:px-8">
+          <div className="grid grid-cols-4 gap-2">
+            {[
+              { label: "Books", value: academyLibraryStats.books },
+              { label: "Chapters", value: academyLibraryStats.chapters },
+              { label: "Key rules", value: academyLibraryStats.rules },
+              { label: "PYQs", value: academyLibraryStats.pyqs },
+            ].map((s) => (
+              <div key={s.label} className="rounded-xl border bg-muted/20 px-2 py-3 text-center">
+                <div className="text-xl font-black tabular-nums leading-none">{s.value}</div>
+                <div className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{s.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+            <span className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Built with</span>
+            {["Python 3.12", "FastAPI", "Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline", "Docker", "Render", "Vercel", "GitHub"].map((t) => (
+              <span key={t} className="rounded-full border border-border bg-muted/30 px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold">DAK 360</p>
+            <p className="mt-0.5 text-[10px] leading-[1.5] text-muted-foreground">Postal knowledge, services &amp; learning — in one app, free, no ads.</p>
           </div>
         </div>
       </section>
-    </div>
+
+      {/* footnote */}
+      <footer className="rounded-[1.75rem] border border-dashed bg-muted/20 p-4 text-[11px] leading-5 text-muted-foreground">
+        <p>
+          Sources: Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) &amp; VII, POSB scheme rules, and
+          the India Post website. DAK 360 is an independent educational project — not affiliated with the
+          Department of Posts. Always verify critical rules in the official publications.
+        </p>
+        <p className="mt-2.5 flex items-center gap-1.5 font-semibold text-foreground">
+          <Heart className="h-3 w-3 text-red-500" /> Built by Shankar Jadhav · 2026
+        </p>
+      </footer>
+    </>
   );
 }

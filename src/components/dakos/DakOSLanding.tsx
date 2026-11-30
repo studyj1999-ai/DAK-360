@@ -14,7 +14,8 @@ import {
   Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-// Streamlined landing — direct access, no name-gate barrier
+import WhyDak360 from "./WhyDak360";
+import NameGateDialog from "./NameGateDialog";
 import { getStoredName } from "@/lib/nameGuard";
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -583,15 +584,35 @@ export default function DakOSLanding({ onNavigate }: { onNavigate: (s: string) =
    * name (validated, respectful), then continues to wherever they were
    * headed. The gate target is remembered so feature shortcuts from
    * the marketing section land where they pointed. */
-  const handleEnter = (target: string = "dashboard") => {
-    onNavigate(target);
+  const [gateTarget, setGateTarget] = useState<string | null>(null);
+
+  const throughDoor = (target: string) => {
+    if (getStoredName()) {
+      onNavigate(target);
+      return;
+    }
+    setGateTarget(target);
+  };
+
+  const handleEnter = () => {
+    throughDoor("dashboard");
   };
 
   return (
     <div className="bg-white text-slate-900">
-      <GovtHeader onEnter={() => handleEnter("dashboard")} />
-      <Hero onEnter={() => handleEnter("dashboard")} />
+      <GovtHeader onEnter={handleEnter} />
+      <Hero onEnter={handleEnter} />
+      <WhyDak360 onNavigate={(s) => throughDoor(s)} />
       <GovtFooter />
+      {gateTarget !== null && (
+        <NameGateDialog
+          onDone={() => {
+            const target = gateTarget;
+            setGateTarget(null);
+            onNavigate(target);
+          }}
+        />
+      )}
     </div>
   );
 }

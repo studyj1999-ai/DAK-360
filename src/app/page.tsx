@@ -116,7 +116,7 @@ function loadRole(): UserRole {
 }
 
 export default function Home() {
-  const [activeSection, setActiveSection] = useState<SectionId>("dashboard");
+  const [activeSection, setActiveSection] = useState<SectionId>("landing");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifFilter, setNotifFilter] = useState<"all" | "new">("all");
@@ -151,9 +151,8 @@ export default function Home() {
       // Start-screen preference (Settings → Appearance): open straight into
       // the dashboard instead of the landing page when the user chose it.
       try {
-        const savedStart = localStorage.getItem("dakos-start-screen");
-        if (savedStart === "landing") {
-          setActiveSection("landing");
+        if (localStorage.getItem("dakos-start-screen") === "dashboard") {
+          setActiveSection((current) => (current === "landing" ? "dashboard" : current));
         }
       } catch { /* private mode */ }
     });
