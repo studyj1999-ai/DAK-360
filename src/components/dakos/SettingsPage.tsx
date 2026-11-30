@@ -70,7 +70,7 @@ import { markAllNotificationsRead, resetNotificationState } from "@/lib/notifica
  * links and the developer credit — with no source-code links.
  */
 
-type SettingsTab = "appearance" | "workspace" | "notifications" | "data" | "about";
+type SettingsTab = "appearance" | "workspace" | "notifications" | "about";
 type ThemeMode = "light" | "dark" | "system";
 type StartScreen = "landing" | "dashboard";
 type AiStyle = "brief" | "balanced" | "detailed" | "exam";
@@ -121,10 +121,9 @@ function applyHighContrast(enabled: boolean) {
 
 const TABS: { id: SettingsTab; label: string; icon: typeof Palette }[] = [
   { id: "appearance", label: "Appearance", icon: Palette },
-  { id: "workspace", label: "Workspace", icon: UserCog },
-  { id: "notifications", label: "Notifications", icon: BellRing },
-  { id: "data", label: "Data", icon: Database },
-  { id: "about", label: "About", icon: Sparkles },
+  { id: "workspace", label: "Preferences & AI", icon: Zap },
+  { id: "notifications", label: "Updates & Alerts", icon: BellRing },
+  { id: "about", label: "About DAK 360", icon: Sparkles },
 ];
 
 const ROLE_META: Record<UserRole, { label: string; desc: string; icon: typeof GraduationCap }> = {
@@ -318,7 +317,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
               aria-selected={active}
               onClick={() => {
                 setActiveTab(t.id);
-                if (t.id === "data") measureStorage();
+                
               }}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition-colors ${
                 active
@@ -358,9 +357,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
         {activeTab === "notifications" && (
           <NotificationsTab />
         )}
-        {activeTab === "data" && (
-          <DataTab storageBytes={storageBytes} />
-        )}
+
         {activeTab === "about" && (
           <AboutTab onNavigate={onNavigate} />
         )}
@@ -753,52 +750,10 @@ function WorkspaceTab({
 }) {
   return (
     <>
-    <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
-      <div className="border-b border-border bg-muted/30 px-5 py-4">
-        <h2 className="text-sm font-bold flex items-center gap-2">
-          <UserCog className="h-4 w-4 text-primary" /> Workspace role
-        </h2>
-        <p className="mt-1 text-[11px] leading-[1.6] text-muted-foreground">
-          Choose how you use DAK 360. The role is saved on this device, appears in the home greeting, and DAK AI tailors its answers to it — every workspace stays open to everyone.
-        </p>
-      </div>
-      {/* Compact one-line-per-role list — icon, label, description and a
-          check indicator on the active row. No tall boxes. */}
-      <div className="space-y-1.5 p-4">
-        {(Object.keys(ROLE_META) as UserRole[]).map((r) => {
-          const meta = ROLE_META[r];
-          const Icon = meta.icon;
-          const active = role === r;
-          return (
-            <button
-              key={r}
-              type="button"
-              aria-pressed={active}
-              title={meta.desc}
-              onClick={() => onChoose(r)}
-              className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left transition-all ${
-                active
-                  ? "border-primary/60 bg-primary/5 shadow-sm"
-                  : "border-border hover:border-primary/40"
-              }`}
-            >
-              <Icon className={`h-4 w-4 shrink-0 ${active ? "text-primary" : "text-muted-foreground"}`} />
-              <span className="shrink-0 text-xs font-bold">{meta.label}</span>
-              <span className="min-w-0 flex-1 truncate text-[10px] leading-4 text-muted-foreground">{meta.desc}</span>
-              {active && <CheckCheck className="h-3.5 w-3.5 shrink-0 text-primary" />}
-            </button>
-          );
-        })}
-      </div>
-      <div className="border-t border-border bg-muted/20 px-5 py-3">
-        <p className="text-[10px] leading-4 text-muted-foreground">
-          Current role: <strong className="text-foreground">{ROLE_META[role].label}</strong>. Switching changes the greeting and how DAK AI answers — it never locks a tool away.
-        </p>
-      </div>
-    </section>
+    
 
     {/* Admin Quick Access — visible when role is ADMIN */}
-    {role === "ADMIN" && onNavigate && (
+    {onNavigate && (
       <section className="overflow-hidden rounded-[1.75rem] border border-amber-500/30 bg-gradient-to-br from-amber-50/50 to-orange-50/30 dark:from-amber-950/20 dark:to-orange-950/10 shadow-sm">
         <div className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="min-w-0 flex-1">

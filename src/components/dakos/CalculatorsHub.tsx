@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import BackBar from "./BackBar";
+import DobInput from "./DobInput";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,8 @@ import {
   estimateIndicativePremium,
 } from "@/lib/insuranceIntelligence";
 
-type CalcType = "RD" | "TD" | "MIS" | "SCSS" | "NSC" | "KVP" | "PPF" | "SSY" | "SB" | "MSSC" | "PLI" | "RPLI";
+type CalcType = "SB" | "RD" | "TD" | "MIS" | "SCSS" | "PPF" | "NSC" | "KVP" | "SSY" | "MSSC" | "PLI" | "RPLI";
+type BeneficiaryType = "all" | "female" | "senior";
 
 interface CalcMeta {
   code: CalcType;
@@ -44,25 +46,184 @@ interface CalcMeta {
   icon: string;
   description: string;
   color: string;
+  category: "regular" | "income" | "growth" | "women" | "insurance";
+  categoryLabel: string;
+  beneficiary: BeneficiaryType;
+  beneficiaryLabel: string;
+  rateLabel: string;
 }
 
 const CALCULATORS: CalcMeta[] = [
-  { code: "RD", name: "RD Calculator", short: "RD", icon: "📅", description: "Recurring Deposit maturity", color: "from-red-500 to-orange-500" },
-  { code: "TD", name: "TD Calculator", short: "TD", icon: "📆", description: "Time Deposit maturity", color: "from-orange-500 to-amber-500" },
-  { code: "MIS", name: "MIS Calculator", short: "MIS", icon: "💰", description: "Monthly Income Scheme payout", color: "from-amber-500 to-yellow-500" },
-  { code: "SCSS", name: "SCSS Calculator", short: "SCSS", icon: "👴", description: "Senior Citizen Scheme", color: "from-yellow-500 to-amber-500" },
-  { code: "NSC", name: "NSC Calculator", short: "NSC", icon: "📜", description: "National Savings Certificate", color: "from-rose-500 to-red-500" },
-  { code: "KVP", name: "KVP Calculator", short: "KVP", icon: "🌾", description: "Kisan Vikas Patra", color: "from-red-500 to-rose-500" },
-  { code: "PPF", name: "PPF Calculator", short: "PPF", icon: "🏦", description: "Public Provident Fund", color: "from-orange-500 to-red-500" },
-  { code: "SSY", name: "SSY Calculator", short: "SSY", icon: "👧", description: "Sukanya Samriddhi Yojana", color: "from-amber-500 to-orange-500" },
-  { code: "MSSC", name: "MSSC Calculator", short: "MSSC", icon: "👩", description: "Mahila Samman Savings Certificate", color: "from-fuchsia-500 to-purple-600" },
-  { code: "SB", name: "SB Calculator", short: "SB", icon: "🏦", description: "Savings Bank interest", color: "from-yellow-500 to-red-500" },
-  { code: "PLI", name: "PLI Calculator", short: "PLI", icon: "🛡️", description: "Eligibility & official quote", color: "from-red-600 to-red-800" },
-  { code: "RPLI", name: "RPLI Calculator", short: "RPLI", icon: "🛡️", description: "Rural eligibility & official quote", color: "from-rose-500 to-orange-500" },
+  // 1. Regular & Liquid Savings
+  {
+    code: "SB",
+    name: "Savings Account (SB)",
+    short: "SB",
+    icon: "🏦",
+    description: "Post office savings bank interest",
+    color: "from-emerald-500 to-teal-600",
+    category: "regular",
+    categoryLabel: "Daily & Regular Savings",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 All Citizens",
+    rateLabel: "4.0% p.a.",
+  },
+  {
+    code: "RD",
+    name: "Recurring Deposit (RD)",
+    short: "RD",
+    icon: "📅",
+    description: "5-year cumulative monthly savings",
+    color: "from-blue-500 to-indigo-600",
+    category: "regular",
+    categoryLabel: "Daily & Regular Savings",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 All Citizens",
+    rateLabel: "6.7% p.a.",
+  },
+  {
+    code: "TD",
+    name: "Time Deposit (TD)",
+    short: "TD",
+    icon: "📆",
+    description: "Fixed term deposit (1, 2, 3, 5 years)",
+    color: "from-indigo-500 to-violet-600",
+    category: "regular",
+    categoryLabel: "Daily & Regular Savings",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 All Citizens",
+    rateLabel: "6.9% – 7.5%",
+  },
+
+  // 2. Regular Income & Senior Citizens
+  {
+    code: "MIS",
+    name: "Monthly Income Scheme (MIS)",
+    short: "MIS",
+    icon: "💰",
+    description: "Guaranteed monthly income payout",
+    color: "from-amber-500 to-orange-600",
+    category: "income",
+    categoryLabel: "Income & Senior Citizen",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 All Citizens",
+    rateLabel: "7.4% p.a.",
+  },
+  {
+    code: "SCSS",
+    name: "Senior Citizen Savings Scheme",
+    short: "SCSS",
+    icon: "👴",
+    description: "High-yield quarterly payout for age 60+",
+    color: "from-orange-500 to-red-600",
+    category: "income",
+    categoryLabel: "Income & Senior Citizen",
+    beneficiary: "senior",
+    beneficiaryLabel: "👴 Senior (60+)",
+    rateLabel: "8.2% p.a.",
+  },
+
+  // 3. Long-Term Growth & Tax Savings
+  {
+    code: "PPF",
+    name: "Public Provident Fund (PPF)",
+    short: "PPF",
+    icon: "🏛️",
+    description: "15-year EEE tax-exempt wealth builder",
+    color: "from-teal-600 to-emerald-700",
+    category: "growth",
+    categoryLabel: "Long-term Wealth & Tax Savings",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 All Citizens",
+    rateLabel: "7.1% p.a.",
+  },
+  {
+    code: "NSC",
+    name: "National Savings Certificate (NSC)",
+    short: "NSC",
+    icon: "📜",
+    description: "5-year certificate with 80C tax rebate",
+    color: "from-sky-500 to-blue-600",
+    category: "growth",
+    categoryLabel: "Long-term Wealth & Tax Savings",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 All Citizens",
+    rateLabel: "7.7% p.a.",
+  },
+  {
+    code: "KVP",
+    name: "Kisan Vikas Patra (KVP)",
+    short: "KVP",
+    icon: "🌾",
+    description: "Guaranteed money doubler (115 months)",
+    color: "from-lime-600 to-emerald-600",
+    category: "growth",
+    categoryLabel: "Long-term Wealth & Tax Savings",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 All Citizens",
+    rateLabel: "7.5% p.a.",
+  },
+
+  // 4. Special Schemes for Women & Girl Child
+  {
+    code: "SSY",
+    name: "Sukanya Samriddhi Yojana (SSY)",
+    short: "SSY",
+    icon: "👧",
+    description: "Girl child future fund (up to age 10)",
+    color: "from-pink-500 to-rose-600",
+    category: "women",
+    categoryLabel: "Women & Girl Child (Special)",
+    beneficiary: "female",
+    beneficiaryLabel: "♀ Girl Child (≤10y)",
+    rateLabel: "8.2% p.a.",
+  },
+  {
+    code: "MSSC",
+    name: "Mahila Samman Certificate (MSSC)",
+    short: "MSSC",
+    icon: "👩",
+    description: "2-year deposit exclusively for women & girls",
+    color: "from-fuchsia-500 to-purple-600",
+    category: "women",
+    categoryLabel: "Women & Girl Child (Special)",
+    beneficiary: "female",
+    beneficiaryLabel: "♀ Women Only",
+    rateLabel: "7.5% p.a.",
+  },
+
+  // 5. Postal Life Insurance
+  {
+    code: "PLI",
+    name: "Postal Life Insurance (PLI)",
+    short: "PLI",
+    icon: "🛡️",
+    description: "Highest bonus, lowest premium life cover",
+    color: "from-rose-600 to-red-800",
+    category: "insurance",
+    categoryLabel: "Postal Life Insurance",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 Eligible Occupations",
+    rateLabel: "Top Bonus Rates",
+  },
+  {
+    code: "RPLI",
+    name: "Rural Postal Life Insurance (RPLI)",
+    short: "RPLI",
+    icon: "🌾",
+    description: "Life insurance for all rural residents",
+    color: "from-amber-600 to-orange-700",
+    category: "insurance",
+    categoryLabel: "Postal Life Insurance",
+    beneficiary: "all",
+    beneficiaryLabel: "👥 Rural Citizens",
+    rateLabel: "Subsidized Cover",
+  },
 ];
 
 export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string) => void }) {
   const [active, setActive] = useState<CalcType | null>(null);
+  const [beneficiaryFilter, setBeneficiaryFilter] = useState<"all" | "male" | "female">("all");
   const panelRef = useRef<HTMLDivElement>(null);
 
   /* Pick a calculator — the grid collapses to the chip rail and the panel
@@ -113,6 +274,16 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
            The calculator panel below therefore starts under a single
            ~44px bar, and the scheme selector never scrolls away. */
         <BackBar onBack={() => { setActive(null); if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" }); }} label="All calculators">
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate("dashboard")}
+              className="mr-1.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60"
+              title="Return directly to home dashboard"
+            >
+              ⌂ Dashboard
+            </button>
+          )}
           <div ref={railRef} className="flex min-w-0 flex-1 gap-1 overflow-x-auto dak-scroll py-0.5" aria-label="Calculator selector">
             {CALCULATORS.map((c) => {
               const isActive = active === c.code;
@@ -131,7 +302,7 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
                   }`}
                 >
                   <span className="text-[11px] leading-none">{c.icon}</span>
-                  {c.short}
+                  {c.beneficiary === "female" ? "♀ " : ""}{c.short}
                 </button>
               );
             })}
@@ -140,25 +311,120 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
       )}
 
       {!active && (
-        <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-6">
-          {CALCULATORS.map((c) => (
-            <button
-              key={c.code}
-              type="button"
-              onClick={() => pick(c.code)}
-              title={c.description}
-              aria-label={c.name}
-              className="text-left"
-            >
-              <Card className="dak-card-hover h-full p-2">
-                <div className={`mb-1 grid h-7 w-7 place-items-center rounded-md bg-gradient-to-br text-sm ${c.color}`}>
-                  {c.icon}
-                </div>
-                <div className="text-[11px] font-black leading-tight">{c.short}</div>
-                <div className="hidden truncate text-[9px] leading-3 text-muted-foreground sm:block">{c.description}</div>
-              </Card>
-            </button>
-          ))}
+        <div className="space-y-3">
+          {/* Beneficiary Filter Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 bg-card/60 p-2.5 shadow-sm">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-bold text-foreground">Beneficiary / Gender:</span>
+              <span className="text-[10px] text-muted-foreground">Select to check eligibility symbols</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setBeneficiaryFilter("all")}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                  beneficiaryFilter === "all"
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "border border-border bg-background text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                👥 All Schemes (12)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBeneficiaryFilter("male")}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                  beneficiaryFilter === "male"
+                    ? "bg-sky-600 text-white shadow-sm"
+                    : "border border-border bg-background text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                ♂ Male / General
+              </button>
+              <button
+                type="button"
+                onClick={() => setBeneficiaryFilter("female")}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                  beneficiaryFilter === "female"
+                    ? "bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-sm"
+                    : "border border-pink-200 bg-pink-50/50 text-pink-700 hover:bg-pink-100 dark:border-pink-900 dark:bg-pink-950/30 dark:text-pink-300"
+                }`}
+              >
+                ♀ Women &amp; Girl Child Only
+              </button>
+            </div>
+          </div>
+
+          {beneficiaryFilter === "male" && (
+            <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-2.5 text-xs text-sky-900 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-200">
+              ℹ️ <strong>Male / General view:</strong> SSY (Sukanya Samriddhi) &amp; MSSC (Mahila Samman) are highlighted with the <strong>♀ Female Only</strong> restriction badge as they cannot be registered for male beneficiaries.
+            </div>
+          )}
+
+          {beneficiaryFilter === "female" && (
+            <div className="rounded-xl border border-pink-200 bg-pink-50/60 p-2.5 text-xs text-pink-900 dark:border-pink-900 dark:bg-pink-950/30 dark:text-pink-200">
+              ✨ <strong>Women &amp; Girl Child view:</strong> Showing exclusive high-interest schemes (SSY: 8.2% for girl child up to 10y, MSSC: 7.5% for women) along with all universal post office savings accounts.
+            </div>
+          )}
+
+          {/* Clean, ordered scheme cards */}
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {CALCULATORS.map((c) => {
+              const isFemaleOnly = c.beneficiary === "female";
+              const isDimmed = beneficiaryFilter === "male" && isFemaleOnly;
+              const isHighlighted = beneficiaryFilter === "female" && isFemaleOnly;
+
+              return (
+                <button
+                  key={c.code}
+                  type="button"
+                  onClick={() => pick(c.code)}
+                  title={c.description}
+                  aria-label={c.name}
+                  className={`text-left transition-all ${isDimmed ? "opacity-75" : ""}`}
+                >
+                  <Card
+                    className={`dak-card-hover h-full flex flex-col justify-between p-2.5 relative overflow-hidden transition-all ${
+                      isHighlighted
+                        ? "border-pink-400 bg-gradient-to-b from-pink-50/40 to-card dark:border-pink-800 dark:from-pink-950/20 shadow-sm"
+                        : ""
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1 mb-1.5">
+                        <div className={`grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br text-sm shadow-sm ${c.color}`}>
+                          {c.icon}
+                        </div>
+                        <span className="text-[10px] font-black text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                          {c.rateLabel}
+                        </span>
+                      </div>
+
+                      <div className="text-xs font-black tracking-tight">{c.beneficiary === "female" ? "♀ " : ""}{c.short}</div>
+                      <div className="text-[10px] font-semibold text-foreground/90 line-clamp-1">{c.name}</div>
+                      <div className="mt-1 text-[9px] leading-3.5 text-muted-foreground line-clamp-2">{c.description}</div>
+                    </div>
+
+                    <div className="mt-2 pt-1.5 border-t border-border/50 flex items-center justify-between">
+                      {isFemaleOnly ? (
+                        <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-pink-700 bg-pink-100 dark:bg-pink-950/70 dark:text-pink-300 px-1 rounded">
+                          {c.beneficiaryLabel}
+                        </span>
+                      ) : c.beneficiary === "senior" ? (
+                        <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/70 dark:text-amber-300 px-1 rounded">
+                          {c.beneficiaryLabel}
+                        </span>
+                      ) : (
+                        <span className="text-[8px] font-medium text-muted-foreground">
+                          {c.beneficiaryLabel}
+                        </span>
+                      )}
+                    </div>
+                  </Card>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -518,12 +784,14 @@ function PLICalculator({ type, onNavigate, accent }: { type: "PLI" | "RPLI"; onN
                   </button>
                 ))}
               </div>
-              <Input
-                type="date"
-                value={dateOfBirth}
-                onChange={(e) => setDateOfBirth(e.target.value)}
-                className="mt-1"
-              />
+              <div className="mt-1">
+                <DobInput
+                  label="Date of Birth"
+                  iso={dateOfBirth}
+                  onIsoChange={(val) => setDateOfBirth(val)}
+                  hintType="Type serial digits (e.g. 15071999 → 15-07-1999)"
+                />
+              </div>
               {dateOfBirth && calculatedAge !== null && (
                 <p className="text-[10px] text-muted-foreground mt-0.5">Current age: {calculatedAge} years</p>
               )}
