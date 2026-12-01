@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import {
   AlertCircle, ArrowRight, Bell, BookOpen, Bot, Calculator, Calendar,
   ChevronRight, ExternalLink, GraduationCap, HeartPulse, Mail,
-  MapPin, Moon, RotateCcw, ScanBarcode, Search, SearchX, Send, Settings,
+  MapPin, Moon, RotateCcw, ScanBarcode, Search, SearchX, Send,
   ShieldCheck, Sparkles, Sun, Sunrise, Sunset, TrendingUp, Users, Zap,
 } from "lucide-react";
 import { getStoredName } from "@/lib/nameGuard";
@@ -119,7 +119,6 @@ const QUICK_SHORTCUTS = [
   { id: "insurance", label: "PLI / RPLI", icon: ShieldCheck, feature: "insurance" as BusinessFeatureId },
   { id: "savings", label: "Savings Schemes", icon: TrendingUp, feature: "savings" as BusinessFeatureId },
   { id: "circulars", label: "PO Guide Rules", icon: BookOpen, section: "circulars" as SectionId },
-  { id: "settings", label: "Settings", icon: Settings, section: "settings" as SectionId },
 ];
 
 function FeatureCard({
@@ -285,15 +284,7 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
               >
                 <Bell className="h-4 w-4" />
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate("settings")}
-                aria-label="Settings"
-                className="grid h-8 w-8 place-items-center rounded-lg border border-border/80 bg-background text-muted-foreground hover:text-foreground transition-colors"
-                title="Settings"
-              >
-                <Settings className="h-4 w-4" />
-              </button>
+
             </div>
           </header>
 
