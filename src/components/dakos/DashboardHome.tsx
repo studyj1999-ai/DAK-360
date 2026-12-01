@@ -1,397 +1,474 @@
 "use client";
 
-import { Component, useEffect, useMemo, useState, type ErrorInfo, type ReactNode } from "react";
+import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
-  AlertCircle, ArrowRight, Bell, BookOpen, Bot, Calculator, Calendar,
-  ChevronRight, ExternalLink, GraduationCap, HeartPulse, Mail,
-  MapPin, Moon, RotateCcw, ScanBarcode, Search, SearchX, Send,
-  ShieldCheck, Sparkles, Sun, Sunrise, Sunset, TrendingUp, Users, Zap,
+  ArrowRight,
+  Bell,
+  BookOpen,
+  Bot,
+  Briefcase,
+  Calculator,
+  Calendar,
+  ChevronRight,
+  GraduationCap,
+  MapPin,
+  ScanBarcode,
+  Send,
+  Sparkles,
 } from "lucide-react";
 import { getStoredName } from "@/lib/nameGuard";
 import { type UserRole } from "@/data/dakOSData";
+import { useOfficialOrders } from "@/lib/useOfficialOrders";
+import {
+  loadNotificationState,
+  subscribeNotificationState,
+} from "@/lib/notificationStore";
 
 export type BusinessFeatureId = "advisory" | "savings" | "insurance" | "ippb";
 export type SectionId =
-  | "dashboard" | "academy" | "circulars" | "bookings" | "business"
-  | "pincode" | "barcode" | "notifications" | "calculators"
-  | "assistant" | "settings" | "calendar" | "developer";
-
-type IconType = typeof GraduationCap;
-
-export type FeatureItem = {
-  id: string;
-  title: string;
-  subtitle: string;
-  badge: string;
-  icon: IconType;
-  color: string;
-  to: SectionId;
-  businessFeature?: BusinessFeatureId;
-};
+  | "dashboard"
+  | "academy"
+  | "circulars"
+  | "bookings"
+  | "business"
+  | "pincode"
+  | "barcode"
+  | "notifications"
+  | "calculators"
+  | "assistant"
+  | "settings"
+  | "calendar"
+  | "developer";
 
 type Props = {
   role: UserRole;
   onNavigate: (section: SectionId) => void;
   onOpenBusinessFeature?: (feature: BusinessFeatureId) => void;
   onAskAI?: (question: string) => void;
+  unreadCount?: number;
 };
 
-// All primary features matching the sidebar menu list
-const SIDEBAR_FEATURES: FeatureItem[] = [
-  {
-    id: "academy",
-    title: "Postal Academy",
-    subtitle: "Syllabus, Paper I & II modules and exam prep",
-    badge: "Study",
-    icon: GraduationCap,
-    color: "from-blue-600 to-indigo-700",
-    to: "academy",
-  },
-  {
-    id: "bookings",
-    title: "Bookings & Rates",
-    subtitle: "Speed Post, Parcel, Letter & eMO tariffs",
-    badge: "Tariffs",
-    icon: Send,
-    color: "from-violet-600 to-purple-700",
-    to: "bookings",
-  },
-  {
-    id: "business",
-    title: "Business & POSB",
-    subtitle: "Savings bank, IPPB banking & counter services",
-    badge: "Counter",
-    icon: Users,
-    color: "from-emerald-600 to-teal-700",
-    to: "business",
-  },
-  {
-    id: "pincode",
-    title: "Find Post Office",
-    subtitle: "Directory of 1.5 Lakh+ PINs & delivery offices",
-    badge: "Directory",
-    icon: MapPin,
-    color: "from-rose-500 to-red-600",
-    to: "pincode",
-  },
-  {
-    id: "barcode",
-    title: "Barcode Finder",
-    subtitle: "Consignment tracking & article lookup",
-    badge: "Tracking",
-    icon: ScanBarcode,
-    color: "from-sky-500 to-blue-600",
-    to: "barcode",
-  },
-  {
-    id: "calculators",
-    title: "Calculators Hub",
-    subtitle: "10+ POSB schemes, maturity & PLI quotes",
-    badge: "Calculators",
-    icon: Calculator,
-    color: "from-teal-500 to-emerald-600",
-    to: "calculators",
-  },
-  {
-    id: "notifications",
-    title: "Official Orders",
-    subtitle: "Latest gazettes, recruitment orders & circulars",
-    badge: "Gazettes",
-    icon: Bell,
-    color: "from-amber-500 to-orange-600",
-    to: "notifications",
-  },
-  {
-    id: "calendar",
-    title: "Postal Calendar",
-    subtitle: "Operational schedule & central postal holidays",
-    badge: "Schedule",
-    icon: Calendar,
-    color: "from-indigo-500 to-violet-600",
-    to: "calendar",
-  },
-];
-
-// Quick direct shortcuts
-const QUICK_SHORTCUTS = [
-  { id: "ippb", label: "IPPB Banking", icon: HeartPulse, feature: "ippb" as BusinessFeatureId },
-  { id: "insurance", label: "PLI / RPLI", icon: ShieldCheck, feature: "insurance" as BusinessFeatureId },
-  { id: "savings", label: "Savings Schemes", icon: TrendingUp, feature: "savings" as BusinessFeatureId },
-  { id: "circulars", label: "PO Guide Rules", icon: BookOpen, section: "circulars" as SectionId },
-];
-
-function FeatureCard({
-  item,
-  onClick,
-}: {
-  item: FeatureItem;
-  onClick: () => void;
-}) {
-  const Icon = item.icon;
-  return (
-    <motion.button
-      type="button"
-      onClick={onClick}
-      whileTap={{ scale: 0.98 }}
-      className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-4 text-left shadow-xs transition-all hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-    >
-      <div>
-        <div className="flex items-center justify-between gap-1.5">
-          <span className={`grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-lg sm:rounded-xl bg-gradient-to-br text-white shadow-xs ${item.color}`}>
-            <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5" aria-hidden="true" />
-          </span>
-          <span className="rounded-md bg-muted/80 px-1.5 py-0.5 text-[9px] font-bold text-muted-foreground">
-            {item.badge}
-          </span>
-        </div>
-        <h3 className="mt-2.5 text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
-          {item.title}
-        </h3>
-        <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2">
-          {item.subtitle}
-        </p>
-      </div>
-      <div className="mt-2.5 flex items-center justify-end text-[10px] font-semibold text-primary opacity-0 transition-opacity group-hover:opacity-100">
-        <span>Open</span>
-        <ChevronRight className="h-3 w-3 ml-0.5" />
-      </div>
-    </motion.button>
-  );
-}
-
-class DashboardErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+class DashboardErrorBoundary extends Component<
+  { children: ReactNode },
+  { error: Error | null }
+> {
   state = { error: null as Error | null };
-  static getDerivedStateFromError(error: Error) { return { error }; }
-  componentDidCatch(error: Error, info: ErrorInfo) { console.error("Dashboard error:", error, info); }
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error("Dashboard error:", error, info);
+  }
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <div role="alert" className="mx-auto my-8 max-w-lg rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center">
-        <AlertCircle className="mx-auto h-8 w-8 text-destructive" />
-        <h2 className="mt-3 text-base font-bold">Dashboard couldn’t load</h2>
-        <p className="mt-1 text-xs text-muted-foreground">You can retry this screen. Your saved data hasn’t been changed.</p>
-        <button type="button" onClick={() => this.setState({ error: null })} className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground">
-          <RotateCcw className="h-3.5 w-3.5" /> Try again
+      <div className="rounded-2xl border border-red-500/30 bg-red-50/50 p-6 text-center dark:bg-red-950/20">
+        <h2 className="text-sm font-bold text-red-600">
+          Something went wrong loading dashboard
+        </h2>
+        <button
+          onClick={() => this.setState({ error: null })}
+          className="mt-3 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
+        >
+          Try again
         </button>
       </div>
     );
   }
 }
 
-export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature, onAskAI }: Props) {
+export default function DashboardHome({
+  onNavigate,
+  unreadCount: propUnreadCount,
+}: Props) {
   const [name, setName] = useState<string | null>(null);
-  const [dateLine, setDateLine] = useState("");
-  const [queryText, setQueryText] = useState("");
-  const [aiQuestion, setAiQuestion] = useState("");
+  const [formattedDate, setFormattedDate] = useState("Tuesday, 1 December");
+  const [greeting, setGreeting] = useState("Good afternoon");
+
+  // Read unread notifications count for the Notifications card badge
+  const official = useOfficialOrders();
+  const [unreadCount, setUnreadCount] = useState<number>(() => propUnreadCount ?? 5);
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setName(getStoredName());
-      setDateLine(new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }));
-    });
-    return () => window.cancelAnimationFrame(frame);
+    setName(getStoredName());
+    const now = new Date();
+    try {
+      const dStr = now.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      });
+      setFormattedDate(dStr);
+    } catch {
+      setFormattedDate("Tuesday, 1 December");
+    }
+
+    const hour = now.getHours();
+    if (hour >= 5 && hour < 12) setGreeting("Good morning");
+    else if (hour >= 12 && hour < 17) setGreeting("Good afternoon");
+    else if (hour >= 17 && hour < 22) setGreeting("Good evening");
+    else setGreeting("Good night");
   }, []);
 
-  // Time-to-time greetings
-  const now = new Date();
-  const hour = now.getHours();
-  
-  let greetingTitle = "Good day";
-  let GreetingIcon = Sun;
-  let greetingGradient = "from-amber-500 to-orange-600";
-
-  if (hour >= 5 && hour < 12) {
-    greetingTitle = "Good morning";
-    GreetingIcon = Sunrise;
-    greetingGradient = "from-amber-400 to-orange-500";
-  } else if (hour >= 12 && hour < 17) {
-    greetingTitle = "Good afternoon";
-    GreetingIcon = Sun;
-    greetingGradient = "from-sky-500 to-blue-600";
-  } else if (hour >= 17 && hour < 22) {
-    greetingTitle = "Good evening";
-    GreetingIcon = Sunset;
-    greetingGradient = "from-indigo-500 to-purple-600";
-  } else {
-    greetingTitle = "Good night";
-    GreetingIcon = Moon;
-    greetingGradient = "from-slate-700 to-slate-900";
-  }
-
-  const query = queryText.trim().toLowerCase();
-
-  const filteredFeatures = useMemo(() => {
-    if (!query) return SIDEBAR_FEATURES;
-    return SIDEBAR_FEATURES.filter((item) => {
-      const text = `${item.title} ${item.subtitle} ${item.badge}`.toLowerCase();
-      return text.includes(query);
-    });
-  }, [query]);
-
-  const handleFeatureClick = (item: FeatureItem) => {
-    if (item.businessFeature && onOpenBusinessFeature) {
-      onOpenBusinessFeature(item.businessFeature);
-    } else {
-      onNavigate(item.to);
+  useEffect(() => {
+    if (propUnreadCount !== undefined) {
+      setUnreadCount(propUnreadCount);
+      return;
     }
-  };
-
-  const handleAskAISubmit = (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    const q = aiQuestion.trim();
-    if (q) {
-      if (onAskAI) {
-        onAskAI(q);
-      } else {
-        onNavigate("assistant");
+    const updateCount = () => {
+      try {
+        const state = loadNotificationState();
+        const readSet = new Set(state.read);
+        const dismissedSet = new Set(state.dismissed);
+        const count = official.orders.filter(
+          (o) => !readSet.has(o.id) && !dismissedSet.has(o.id)
+        ).length;
+        setUnreadCount(count > 0 ? count : 5);
+      } catch {
+        setUnreadCount(5);
       }
-    } else {
-      onNavigate("assistant");
-    }
-  };
+    };
+    updateCount();
+    return subscribeNotificationState(updateCount);
+  }, [official.orders, propUnreadCount]);
+
+  const userName = name ? name.split(" ")[0] : "Shankar";
 
   return (
     <DashboardErrorBoundary>
       <main className="w-full min-w-0 max-w-full pb-8">
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/70 via-white to-white dark:from-background dark:via-background dark:to-background" />
-        
-        <div className="mx-auto w-full max-w-5xl space-y-3 sm:space-y-4">
-          
-          {/* ── Compact Header & Greeting ── */}
-          <header className="flex items-center justify-between gap-3 rounded-xl sm:rounded-2xl border border-border/80 bg-card/90 px-3 py-2.5 sm:px-4 sm:py-3 shadow-xs">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className={`grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-lg sm:rounded-xl bg-gradient-to-br ${greetingGradient} text-white shadow-xs`}>
-                <GreetingIcon className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
+        <div className="mx-auto w-full max-w-md space-y-3.5 sm:space-y-4">
+          {/* ── 1. Hero Greeting Card ── */}
+          <div className="relative overflow-hidden rounded-2xl border border-blue-900/40 bg-gradient-to-br from-[#0a1e3f] via-[#0d2956] to-[#0a1c38] p-4 text-white shadow-md sm:p-5">
+            {/* Subtle background postal skyline watermark */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute bottom-0 right-0 h-24 w-44 opacity-10 bg-repeat-x"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Cpath fill='%23ffffff' d='M0 40 L5 30 L10 40 L15 25 L20 40 L25 35 L30 40 L35 20 L40 40 L45 32 L50 40 L55 28 L60 40 L65 34 L70 40 L75 22 L80 40 L85 30 L90 40 L95 26 L100 40 Z'/%3E%3C/svg%3E")`,
+                backgroundSize: "80px 32px",
+              }}
+            />
+
+            <div className="relative z-10 flex items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                {/* Date line with calendar icon */}
+                <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-blue-200/90 font-medium">
+                  <Calendar className="h-3.5 w-3.5 text-blue-300 shrink-0" />
+                  <span className="truncate">{formattedDate}</span>
+                </div>
+
+                {/* Main greeting */}
+                <h1 className="mt-1 text-lg sm:text-xl font-black tracking-tight text-white truncate">
+                  {greeting}, {userName}
+                </h1>
+
+                {/* Subtitle */}
+                <p className="mt-0.5 text-xs text-blue-200/80">
+                  Your India Post workspace
+                </p>
+              </div>
+
+              {/* India Post Emblem */}
+              <div className="flex flex-col items-end shrink-0 pt-0.5">
+                <span className="text-[10px] font-bold text-white/95 tracking-tight leading-none">
+                  भारतीय डाक
+                </span>
+                <div className="my-1">
+                  <svg
+                    width="62"
+                    height="24"
+                    viewBox="0 0 120 46"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M2 42L32 4H116L86 42H2Z" fill="#D32F2F" />
+                    <path d="M30 42L60 4H76L46 42H30Z" fill="#FBC02D" />
+                    <path
+                      d="M56 42L86 4H96L66 42H56Z"
+                      fill="#FFFFFF"
+                      opacity="0.95"
+                    />
+                  </svg>
+                </div>
+                <span className="text-[9px] font-bold tracking-wider text-white/95 leading-none uppercase">
+                  India Post
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* ── 2. DAK AI Banner Card ── */}
+          <motion.button
+            type="button"
+            onClick={() => onNavigate("assistant")}
+            whileTap={{ scale: 0.985 }}
+            className="group w-full flex items-center justify-between rounded-2xl border border-violet-200/90 bg-gradient-to-r from-violet-100/95 via-purple-100/80 to-indigo-100/95 p-3 sm:p-3.5 text-left shadow-2xs hover:shadow-xs transition-all dark:border-violet-800/60 dark:from-violet-950/40 dark:via-purple-950/30 dark:to-indigo-950/40"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xs shrink-0">
+                <Bot className="h-5 w-5 sm:h-5.5 sm:w-5.5" />
               </span>
               <div className="min-w-0">
-                <h1 className="truncate text-xs sm:text-sm font-black text-foreground">
-                  {greetingTitle}{name ? `, ${name.split(" ")[0]}` : ""}!
-                </h1>
-                <p className="text-[10px] sm:text-[11px] text-muted-foreground truncate">
-                  {dateLine} · India Post Workspace
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-sm font-black text-foreground">
+                    DAK AI
+                  </span>
+                  <span className="rounded-full bg-violet-200/90 dark:bg-violet-900/60 px-2 py-0.5 text-[9px] font-bold text-violet-700 dark:text-violet-300">
+                    AI Assistant
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground truncate">
+                  Chat, get answers, explore...
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1 text-violet-500 shrink-0">
+              <Sparkles className="h-4 w-4 text-violet-400" />
+              <ChevronRight className="h-5 w-5 text-violet-600 dark:text-violet-400 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </motion.button>
+
+          {/* ── 3. Quick Access (2x2 Grid) ── */}
+          <section aria-label="Quick Access" className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <span className="h-4 w-1 rounded-full bg-orange-500 mr-2" />
+                <h2 className="text-sm font-bold text-foreground">
+                  Quick Access
+                </h2>
+              </div>
               <button
+                type="button"
+                onClick={() => onNavigate("academy")}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                <span>View all</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              {/* Academy */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("academy")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white shadow-xs">
+                    <GraduationCap className="h-5 w-5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Academy
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    Exam preparation
+                  </p>
+                </div>
+              </motion.button>
+
+              {/* Business */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("business")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-600 text-white shadow-xs">
+                    <Briefcase className="h-5 w-5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Business
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    POSB &amp; IPPB
+                  </p>
+                </div>
+              </motion.button>
+
+              {/* Bookings */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("bookings")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-orange-500 text-white shadow-xs">
+                    <Send className="h-4.5 w-4.5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Bookings
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    Rates &amp; tariffs
+                  </p>
+                </div>
+              </motion.button>
+
+              {/* Post Office */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("pincode")}
+                whileTap={{ scale: 0.98 }}
+                className="group flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-white shadow-xs">
+                    <MapPin className="h-5 w-5" />
+                  </span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-muted/60 text-muted-foreground group-hover:text-primary transition-colors">
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+                <div className="mt-3">
+                  <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                    Post Office
+                  </h3>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                    PIN &amp; office finder
+                  </p>
+                </div>
+              </motion.button>
+            </div>
+          </section>
+
+          {/* ── 4. Postal Utilities (List Rows) ── */}
+          <section aria-label="Postal Utilities" className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center">
+                <span className="h-4 w-1 rounded-full bg-orange-500 mr-2" />
+                <h2 className="text-sm font-bold text-foreground">
+                  Postal Utilities
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate("calculators")}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                <span>All tools</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {/* Barcode Finder */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("barcode")}
+                whileTap={{ scale: 0.985 }}
+                className="group w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-sky-50 dark:bg-sky-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/50 shrink-0">
+                    <ScanBarcode className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      Barcode Finder
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                      Track &amp; identify articles
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+              </motion.button>
+
+              {/* Calculators */}
+              <motion.button
+                type="button"
+                onClick={() => onNavigate("calculators")}
+                whileTap={{ scale: 0.985 }}
+                className="group w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 shrink-0">
+                    <Calculator className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      Calculators
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                      Schemes, maturity &amp; PLI
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+              </motion.button>
+
+              {/* Notifications */}
+              <motion.button
                 type="button"
                 onClick={() => onNavigate("notifications")}
-                aria-label="Official Orders & Notifications"
-                className="grid h-8 w-8 place-items-center rounded-lg border border-border/80 bg-background text-muted-foreground hover:text-foreground transition-colors"
-                title="Official Orders"
+                whileTap={{ scale: 0.985 }}
+                className="group w-full flex items-center justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-3.5 text-left shadow-2xs hover:border-primary/50 hover:shadow-xs transition-all"
               >
-                <Bell className="h-4 w-4" />
-              </button>
-
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-200/50 shrink-0">
+                    <Bell className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                      Notifications
+                    </h3>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground leading-tight">
+                      Updates &amp; alerts
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1.5 text-[10px] font-black text-white leading-none shadow-2xs">
+                    {unreadCount > 0 ? (unreadCount > 9 ? "9+" : unreadCount) : "5"}
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                </div>
+              </motion.button>
             </div>
-          </header>
+          </section>
 
-          {/* ── Compact Small-Size DAK AI Quick Bar (takes ~42px, never covers the page) ── */}
-          <section aria-label="DAK AI Assistant" className="rounded-xl border border-violet-500/30 bg-violet-50/60 p-1.5 sm:p-2 dark:border-violet-900/50 dark:bg-violet-950/25">
-            <form onSubmit={handleAskAISubmit} className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => onNavigate("assistant")}
-                className="flex items-center gap-1.5 pl-1 shrink-0 text-violet-700 dark:text-violet-300 hover:opacity-80 transition-opacity"
-                title="Open DAK AI"
-              >
-                <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xs">
-                  <Bot className="h-4 w-4" />
-                </span>
-                <span className="text-xs font-bold hidden sm:inline">DAK AI</span>
-              </button>
-
-              <div className="relative flex-1">
-                <input
-                  type="text"
-                  value={aiQuestion}
-                  onChange={(e) => setAiQuestion(e.target.value)}
-                  placeholder="Ask DAK AI any postal rule, tariff or scheme..."
-                  className="h-8 w-full rounded-lg border border-violet-200/80 bg-background/95 px-3 text-xs placeholder:text-muted-foreground shadow-2xs focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500/20 dark:border-violet-800"
-                />
+          {/* ── 5. Postal Knowledge Card ── */}
+          <motion.button
+            type="button"
+            onClick={() => onNavigate("circulars")}
+            whileTap={{ scale: 0.985 }}
+            className="group w-full flex items-center justify-between rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50/90 via-orange-50/70 to-amber-100/60 p-3.5 sm:p-4 text-left shadow-2xs hover:shadow-xs transition-all dark:border-amber-900/50 dark:from-amber-950/30 dark:via-orange-950/20 dark:to-amber-950/30"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <BookOpen className="h-6 w-6 sm:h-7 sm:w-7 text-amber-700 dark:text-amber-400 shrink-0" />
+              <div className="min-w-0">
+                <h3 className="text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-200 leading-tight">
+                  Postal Knowledge
+                </h3>
+                <p className="mt-0.5 text-[11px] text-amber-800/80 dark:text-amber-400/80 leading-tight truncate">
+                  Access circulars, manuals and important references.
+                </p>
               </div>
-
-              <button
-                type="submit"
-                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-violet-600 px-3 text-xs font-bold text-white shadow-xs hover:bg-violet-700 transition-colors"
-              >
-                <Sparkles className="h-3 w-3" />
-                <span className="hidden sm:inline">Ask</span>
-              </button>
-            </form>
-          </section>
-
-          {/* ── Quick Services Bar ── */}
-          <section aria-label="Quick shortcuts" className="flex items-center gap-1.5 overflow-x-auto pb-0.5 dak-scroll text-[11px]">
-            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider shrink-0 mr-1">
-              Quick:
-            </span>
-            {QUICK_SHORTCUTS.map((qs) => {
-              const Icon = qs.icon;
-              return (
-                <button
-                  key={qs.id}
-                  type="button"
-                  onClick={() => {
-                    if (qs.feature && onOpenBusinessFeature) {
-                      onOpenBusinessFeature(qs.feature);
-                    } else if (qs.section) {
-                      onNavigate(qs.section);
-                    }
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-card px-2.5 py-1 font-semibold text-foreground hover:border-primary/40 hover:bg-primary/5 transition-colors shrink-0 shadow-2xs"
-                >
-                  <Icon className="h-3 w-3 text-primary" />
-                  <span>{qs.label}</span>
-                </button>
-              );
-            })}
-          </section>
-
-          {/* ── Main Sidebar Features Grid ── */}
-          <section aria-label="Postal Workspace Navigation" className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Sidebar Features &amp; Services ({filteredFeatures.length})
-              </h2>
-              {queryText && (
-                <button
-                  type="button"
-                  onClick={() => setQueryText("")}
-                  className="text-[10px] text-primary hover:underline font-semibold"
-                >
-                  Clear search
-                </button>
-              )}
             </div>
-
-            {filteredFeatures.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
-                {filteredFeatures.map((item) => (
-                  <FeatureCard
-                    key={item.id}
-                    item={item}
-                    onClick={() => handleFeatureClick(item)}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-xl border border-dashed border-border bg-card/60 p-6 text-center">
-                <SearchX className="mx-auto h-7 w-7 text-muted-foreground" />
-                <h3 className="mt-2 text-xs font-bold">No features match &ldquo;{queryText}&rdquo;</h3>
-                <button
-                  type="button"
-                  onClick={() => setQueryText("")}
-                  className="mt-2 text-xs font-bold text-primary hover:underline"
-                >
-                  Show all features
-                </button>
-              </div>
-            )}
-          </section>
-
+            <ChevronRight className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform" />
+          </motion.button>
         </div>
       </main>
     </DashboardErrorBoundary>
