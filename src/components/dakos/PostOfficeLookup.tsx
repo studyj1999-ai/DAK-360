@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Search, ExternalLink, Loader2 } from "lucide-react";
+import {
+  MapPin, Search, ExternalLink, Loader2, Copy, Check, Bookmark, BookmarkCheck,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +15,16 @@ import { Badge } from "@/components/ui/badge";
  * /api/pincode + /api/geocode routes (native Next.js, always awake);
  * official verification stays one tap away. */
 
+
+const POPULAR_PINS = [
+  { pin: "110001", label: "New Delhi GPO" },
+  { pin: "400001", label: "Mumbai GPO" },
+  { pin: "560001", label: "Bengaluru GPO" },
+  { pin: "600001", label: "Chennai GPO" },
+  { pin: "700001", label: "Kolkata GPO" },
+  { pin: "500001", label: "Hyderabad GPO" },
+];
+
 export function PostOfficeLookup() {
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"pin" | "name">("pin");
@@ -22,10 +34,22 @@ export function PostOfficeLookup() {
   const [selected, setSelected] = useState<any | null>(null);
   const [geo, setGeo] = useState<any | null>(null);
   const [mapLoading, setMapLoading] = useState(false);
+  const [copiedPin, setCopiedPin] = useState(false);
+  const [copiedAddress, setCopiedAddress] = useState(false);
+  const [savedPoList, setSavedPoList] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem("dak360_saved_pos");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
-  const handleSearch = async () => {
-    const q = query.trim();
+  const runDirectSearch = async (targetQuery: string, mode: "pin" | "name") => {
+    const q = targetQuery.trim();
     if (!q) return;
+    setQuery(q);
+    setSearchMode(mode);
     setLoading(true);
     setErrorMsg("");
     setPostOffices([]);
@@ -45,6 +69,53 @@ export function PostOfficeLookup() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSearch = async () => {
+    await runDirectSearch(query, searchMode);
+  };
+
+  const copyToClipboard = (content: string, type: "pin" | "address") => {
+    try {
+      navigator.clipboard.writeText(content);
+      if (type === "pin") {
+        setCopiedPin(true);
+        setTimeout(() => setCopiedPin(false), 2000);
+      } else {
+        setCopiedAddress(true);
+        setTimeout(() => setCopiedAddress(false), 2000);
+      }
+    } catch (e) {
+      console.warn("Clipboard write failed", e);
+    }
+  };
+
+  const toggleSavePo = (po: any) => {
+    const key = `${po.name}_${po.pincode}`;
+    setSavedPoList((prev) => {
+      const exists = prev.includes(key);
+      const next = exists ? prev.filter((k) => k !== key) : [...prev, key];
+      try {
+        localStorage.setItem("dak360_saved_pos", JSON.stringify(next));
+      } catch {}
+
+      if (exists) {
+        fetch(`/api/bookmarks?itemType=post_office&itemId=${encodeURIComponent(key)}`, { method: "DELETE" }).catch(() => null);
+      } else {
+        fetch("/api/bookmarks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            itemType: "post_office",
+            itemId: key,
+            title: `${po.name} (${po.pincode})`,
+            metadata: { district: po.district, state: po.state, branchType: po.branchType },
+          }),
+        }).catch(() => null);
+      }
+
+      return next;
+    });
   };
 
   const handleSelectPostOffice = async (po: any) => {
@@ -102,7 +173,7 @@ export function PostOfficeLookup() {
       </div>
 
       {/* Search input */}
-      <div className="flex gap-2 mb-3">
+      <div className="flex gap-2 mb-2">
         <Input
           placeholder={searchMode === "pin" ? "Enter 6-digit PIN code (e.g., 110001)" : "Enter post office name (e.g., Connaught)"}
           value={query}
@@ -124,6 +195,21 @@ export function PostOfficeLookup() {
           {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : <Search className="h-3 w-3" />}
           <span className="ml-1">Search</span>
         </Button>
+      </div>
+
+      {/* Quick Metro PIN Chips */}
+      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[10px]">
+        <span className="text-muted-foreground font-semibold">⚡ Quick Metros:</span>
+        {POPULAR_PINS.map((mp) => (
+          <button
+            key={mp.pin}
+            type="button"
+            onClick={() => runDirectSearch(mp.pin, "pin")}
+            className="rounded bg-muted/60 px-2 py-0.5 font-medium hover:bg-primary/10 hover:text-primary transition-colors"
+          >
+            {mp.pin} <span className="text-muted-foreground">({mp.label.split(" ")[0]})</span>
+          </button>
+        ))}
       </div>
 
       {/* Error message */}
@@ -170,10 +256,66 @@ export function PostOfficeLookup() {
       {/* Selected post office details + map */}
       {selected && (
         <div className="space-y-3 border-t border-border pt-3">
-                  <div className="text-[10px] uppercase tracking-widest text-primary font-semibold">
-                    Selected: {selected.name} · PIN {selected.pincode}
-                  </div>
-                  <a href="https://www.indiapost.gov.in/locate-postoffice" target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center rounded-md border border-primary/30 bg-primary/5 px-2.5 text-[10px] font-semibold text-primary hover:bg-primary/10">More official details <ExternalLink className="ml-1 h-3 w-3" /></a>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="text-[10px] uppercase tracking-widest text-primary font-bold">
+                Selected: {selected.name} · PIN {selected.pincode}
+              </div>
+              <div className="text-xs text-muted-foreground">
+                {selected.branchType} · {selected.deliveryStatus} Office
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-[10px] px-2 gap-1 font-semibold"
+                onClick={() => copyToClipboard(selected.pincode, "pin")}
+              >
+                {copiedPin ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                {copiedPin ? "Copied PIN" : "Copy PIN"}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-[10px] px-2 gap-1 font-semibold"
+                onClick={() =>
+                  copyToClipboard(
+                    `${selected.name}, ${selected.district}, ${selected.state} - ${selected.pincode}`,
+                    "address"
+                  )
+                }
+              >
+                {copiedAddress ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+                {copiedAddress ? "Copied Address" : "Copy Address"}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-7 w-7 p-0"
+                onClick={() => toggleSavePo(selected)}
+                title={savedPoList.includes(`${selected.name}_${selected.pincode}`) ? "Saved to Bookmarks" : "Save to Bookmarks"}
+              >
+                {savedPoList.includes(`${selected.name}_${selected.pincode}`) ? (
+                  <BookmarkCheck className="h-4 w-4 text-primary" />
+                ) : (
+                  <Bookmark className="h-4 w-4 text-muted-foreground hover:text-primary" />
+                )}
+              </Button>
+              <a
+                href="https://www.indiapost.gov.in/locate-postoffice"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-7 items-center rounded-md border border-primary/30 bg-primary/5 px-2 text-[10px] font-semibold text-primary hover:bg-primary/10"
+              >
+                Official <ExternalLink className="ml-1 h-2.5 w-2.5" />
+              </a>
+            </div>
+          </div>
 
           {/* Details grid */}
           <div className="grid grid-cols-2 gap-2 text-xs">

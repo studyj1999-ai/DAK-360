@@ -4,7 +4,9 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import {
   Bell, ExternalLink, CheckCheck, FileText, WifiOff, Check, X,
+  Bookmark, BookmarkCheck, Search, Filter,
 } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
   INDIA_POST_ORDERS_URL,
@@ -33,10 +35,49 @@ import BackBar from "./BackBar";
  * persists on this device.
  * ───────────────────────────────────────────────────────────────────── */
 
-const PAGE_LIMIT = 40;
+const PAGE_LIMIT = 50;
+
+type NotifCategory = "all" | "ops" | "posb" | "personnel" | "it";
+
+function categorizeOrder(title: string): NotifCategory {
+  const t = title.toLowerCase();
+  if (t.includes("gds") || t.includes("transfer") || t.includes("promotion") || t.includes("recruitment") || t.includes("cadre") || t.includes("seniority") || t.includes("pay") || t.includes("allowance") || t.includes("leave") || t.includes("pension") || t.includes("dpc") || t.includes("staff")) {
+    return "personnel";
+  }
+  if (t.includes("posb") || t.includes("saving") || t.includes("interest") || t.includes("deposit") || t.includes("pli") || t.includes("rpli") || t.includes("insurance") || t.includes("ippb") || t.includes("sukanya") || t.includes("certificate") || t.includes("account")) {
+    return "posb";
+  }
+  if (t.includes("mail") || t.includes("parcel") || t.includes("speed post") || t.includes("transmission") || t.includes("sorting") || t.includes("delivery") || t.includes("rms") || t.includes("bag") || t.includes("article") || t.includes("post office")) {
+    return "ops";
+  }
+  if (t.includes("it ") || t.includes("cbs") || t.includes("csi") || t.includes("darpan") || t.includes("software") || t.includes("portal") || t.includes("online") || t.includes("digit") || t.includes("system") || t.includes("server")) {
+    return "it";
+  }
+  return "ops";
+}
+
+const CATEGORY_TABS: { id: NotifCategory; label: string }[] = [
+  { id: "all", label: "All Topics" },
+  { id: "ops", label: "✉️ Mails & Ops" },
+  { id: "posb", label: "🏦 POSB & FinTech" },
+  { id: "personnel", label: "👥 Personnel & GDS" },
+  { id: "it", label: "💻 IT & Systems" },
+];
+
 
 export default function OfficialNotificationsPage({ onBack }: { onBack?: () => void }) {
-  const [filter, setFilter] = useState<"all" | "new">("all");
+  const [filter, setFilter] = useState<"all" | "new" | "bookmarked">("all");
+  const [category, setCategory] = useState<NotifCategory>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [bookmarkedNids, setBookmarkedNids] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem("dak360_bookmarked_orders");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
   const official = useOfficialOrders();
   const notifState = useSyncExternalStore(
     subscribeNotificationState,
@@ -53,9 +94,43 @@ export default function OfficialNotificationsPage({ onBack }: { onBack?: () => v
     [official.orders]
   );
 
+  const toggleBookmark = (nid: string, title: string) => {
+    setBookmarkedNids((prev) => {
+      const isBookmarked = prev.includes(nid);
+      const next = isBookmarked ? prev.filter((id) => id !== nid) : [...prev, nid];
+      try {
+        localStorage.setItem("dak360_bookmarked_orders", JSON.stringify(next));
+      } catch {}
+
+      if (isBookmarked) {
+        fetch(`/api/bookmarks?itemType=official_order&itemId=${encodeURIComponent(nid)}`, { method: "DELETE" }).catch(() => null);
+      } else {
+        fetch("/api/bookmarks", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ itemType: "official_order", itemId: nid, title }),
+        }).catch(() => null);
+      }
+
+      return next;
+    });
+  };
+
   const visible = items.filter(({ nid }) => !notifState.dismissed.includes(nid));
   const unread = visible.filter(({ nid }) => !notifState.read.includes(nid));
-  const shown = filter === "new" ? unread : visible;
+  const bookmarked = visible.filter(({ nid }) => bookmarkedNids.includes(nid));
+
+  const shown = useMemo(() => {
+    let pool = filter === "new" ? unread : filter === "bookmarked" ? bookmarked : visible;
+    if (category !== "all") {
+      pool = pool.filter(({ order }) => categorizeOrder(order.title) === category);
+    }
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      pool = pool.filter(({ order }) => order.title.toLowerCase().includes(q) || order.displayDate.includes(q));
+    }
+    return pool;
+  }, [filter, category, searchQuery, unread, bookmarked, visible]);
 
   return (
     <div className="min-w-0 max-w-full space-y-3">
@@ -99,7 +174,7 @@ export default function OfficialNotificationsPage({ onBack }: { onBack?: () => v
             </span>
           </div>
           <div className="flex items-center gap-1.5">
-            {(["all", "new"] as const).map((f) => (
+            {(["all", "new", "bookmarked"] as const).map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
@@ -109,29 +184,77 @@ export default function OfficialNotificationsPage({ onBack }: { onBack?: () => v
                     : "border text-muted-foreground hover:border-primary/40 hover:text-foreground"
                 }`}
               >
-                {f === "all" ? `All · ${visible.length}` : `New · ${unread.length}`}
+                {f === "all"
+                  ? `All · ${visible.length}`
+                  : f === "new"
+                    ? `New · ${unread.length}`
+                    : `Saved · ${bookmarked.length}`}
               </button>
             ))}
           </div>
         </div>
 
-        {unread.length > 0 && (
-          <button
-            onClick={() => markAllNotificationsRead(visible.map(({ nid }) => nid))}
-            className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
-            title="Mark every notification as read"
-          >
-            <CheckCheck className="h-3 w-3" /> Mark all read
-          </button>
-        )}
-        {visible.length === 0 && official.status !== "loading" && (
-          <button
-            onClick={resetNotificationState}
-            className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition hover:bg-muted"
-          >
-            <Check className="h-3 w-3" /> Restore dismissed notifications
-          </button>
-        )}
+        {/* ── Search & Quick Categories ── */}
+        <div className="space-y-2 pt-1 border-t border-border/60">
+          <div className="relative">
+            <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+            <Input
+              type="text"
+              placeholder="Search by keywords (e.g. GDS, Transfer, PLI, SB, Gazette, Exam)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="h-8 pl-8 pr-7 text-xs bg-muted/20"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2 top-2 text-xs text-muted-foreground hover:text-foreground"
+              >
+                ✕
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 dak-scroll">
+            {CATEGORY_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setCategory(tab.id)}
+                className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold transition ${
+                  category === tab.id
+                    ? "bg-primary text-primary-foreground shadow-xs"
+                    : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 pt-1 text-[10px] text-muted-foreground">
+          <div className="flex items-center gap-2">
+            {unread.length > 0 && (
+              <button
+                onClick={() => markAllNotificationsRead(visible.map(({ nid }) => nid))}
+                className="inline-flex items-center gap-1 rounded border px-2 py-0.5 font-bold hover:border-primary/40 hover:text-foreground"
+                title="Mark every notification as read"
+              >
+                <CheckCheck className="h-3 w-3" /> Mark all read
+              </button>
+            )}
+            {visible.length === 0 && official.status !== "loading" && (
+              <button
+                onClick={resetNotificationState}
+                className="inline-flex items-center gap-1 rounded border px-2 py-0.5 font-bold hover:bg-muted"
+              >
+                <Check className="h-3 w-3" /> Restore dismissed
+              </button>
+            )}
+          </div>
+          <span>Showing {shown.length} notices</span>
+        </div>
       </div>
 
       {/* ── the official documents ── */}
@@ -203,14 +326,38 @@ export default function OfficialNotificationsPage({ onBack }: { onBack?: () => v
                     </div>
                   </div>
                 </button>
-                <button
-                  onClick={() => dismissNotification(nid)}
-                  className="absolute right-1.5 top-1.5 rounded p-1 text-muted-foreground/60 opacity-0 transition hover:bg-muted hover:text-foreground focus-visible:opacity-100 group-hover/item:opacity-100"
-                  aria-label={`Dismiss: ${order.title}`}
-                  title="Dismiss this notification"
-                >
-                  <X className="h-3 w-3" />
-                </button>
+                <div className="absolute right-1.5 top-1.5 flex items-center gap-0.5">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleBookmark(nid, order.title);
+                    }}
+                    className={`rounded p-1 transition ${
+                      bookmarkedNids.includes(nid)
+                        ? "text-primary opacity-100 bg-primary/10"
+                        : "text-muted-foreground/60 opacity-0 group-hover/item:opacity-100 hover:text-primary hover:bg-muted"
+                    }`}
+                    aria-label={`Bookmark: ${order.title}`}
+                    title={bookmarkedNids.includes(nid) ? "Remove from bookmarks" : "Save / Bookmark notice"}
+                  >
+                    {bookmarkedNids.includes(nid) ? (
+                      <BookmarkCheck className="h-3 w-3" />
+                    ) : (
+                      <Bookmark className="h-3 w-3" />
+                    )}
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      dismissNotification(nid);
+                    }}
+                    className="rounded p-1 text-muted-foreground/60 opacity-0 transition hover:bg-muted hover:text-foreground focus-visible:opacity-100 group-hover/item:opacity-100"
+                    aria-label={`Dismiss: ${order.title}`}
+                    title="Dismiss this notification"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
               </motion.div>
             );
           })}

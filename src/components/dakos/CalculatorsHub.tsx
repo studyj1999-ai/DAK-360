@@ -13,6 +13,12 @@ import {
   IndianRupee,
   Info,
   Sparkles,
+  Bookmark,
+  BookmarkCheck,
+  Trash2,
+  Clock,
+  ArrowRight,
+  Check,
 } from "lucide-react";
 import BackBar from "./BackBar";
 import DobInput from "./DobInput";
@@ -38,6 +44,23 @@ import {
 
 type CalcType = "SB" | "RD" | "TD" | "MIS" | "SCSS" | "PPF" | "NSC" | "KVP" | "SSY" | "MSSC" | "PLI" | "RPLI";
 type BeneficiaryType = "all" | "female" | "senior";
+interface SavedQuoteItem {
+  id: string;
+  calcType: string;
+  title: string;
+  summary: string;
+  date: string;
+  details: {
+    principal?: number;
+    tenure?: string;
+    rate?: number;
+    maturity?: number;
+    interest?: number;
+    payout?: number;
+    premium?: number;
+  };
+}
+
 
 interface CalcMeta {
   code: CalcType;
@@ -224,7 +247,88 @@ const CALCULATORS: CalcMeta[] = [
 export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string) => void }) {
   const [active, setActive] = useState<CalcType | null>(null);
   const [beneficiaryFilter, setBeneficiaryFilter] = useState<"all" | "male" | "female">("all");
+  const [savedQuotes, setSavedQuotes] = useState<SavedQuoteItem[]>([]);
+  const [showSavedModal, setShowSavedModal] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  // Load saved quotes from local storage and sync with Supabase
+  useEffect(() => {
+    try {
+      const local = localStorage.getItem("dak360_saved_quotes");
+      if (local) {
+        setSavedQuotes(JSON.parse(local));
+      }
+    } catch (e) {
+      console.warn("Could not read local quotes:", e);
+    }
+
+    // Try fetching from database if available
+    fetch("/api/quotes")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status === "success" && Array.isArray(data.quotes) && data.quotes.length > 0) {
+          const dbItems: SavedQuoteItem[] = data.quotes.map((q: any) => ({
+            id: q.id,
+            calcType: q.calcType,
+            title: q.title,
+            summary: q.summary,
+            date: new Date(q.createdAt).toLocaleDateString("en-IN"),
+            details: typeof q.outputData === "string" ? JSON.parse(q.outputData) : q.outputData,
+          }));
+          setSavedQuotes((prev) => {
+            const merged = [...dbItems];
+            for (const p of prev) {
+              if (!merged.some((m) => m.id === p.id)) merged.push(p);
+            }
+            return merged;
+          });
+        }
+      })
+      .catch(() => null);
+  }, []);
+
+  const handleSaveQuote = useCallback((quote: Omit<SavedQuoteItem, "id" | "date">) => {
+    const newItem: SavedQuoteItem = {
+      ...quote,
+      id: "quote_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      date: new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    };
+
+    setSavedQuotes((prev) => {
+      const next = [newItem, ...prev.filter((p) => p.title !== quote.title || p.calcType !== quote.calcType)].slice(0, 30);
+      try {
+        localStorage.setItem("dak360_saved_quotes", JSON.stringify(next));
+      } catch (e) {
+        // quota ignore
+      }
+      return next;
+    });
+
+    // Send to Supabase DB in background
+    fetch("/api/quotes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        calcType: quote.calcType,
+        title: quote.title,
+        summary: quote.summary,
+        inputData: quote.details,
+        outputData: quote.details,
+      }),
+    }).catch(() => null);
+  }, []);
+
+  const handleDeleteQuote = useCallback((id: string) => {
+    setSavedQuotes((prev) => {
+      const next = prev.filter((q) => q.id !== id);
+      try {
+        localStorage.setItem("dak360_saved_quotes", JSON.stringify(next));
+      } catch (e) {}
+      return next;
+    });
+    fetch(`/api/quotes?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => null);
+  }, []);
+
 
   /* Pick a calculator — the grid collapses to the chip rail and the panel
    * scrolls smoothly into view, so the selector and the calculation share
@@ -314,9 +418,18 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
         <div className="space-y-3">
           {/* Beneficiary Filter Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/80 bg-card/60 p-2.5 shadow-sm">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-foreground">Beneficiary / Gender:</span>
-              <span className="text-[10px] text-muted-foreground">Select to check eligibility symbols</span>
+              <span className="text-[10px] text-muted-foreground hidden sm:inline">Select to check eligibility symbols</span>
+              {savedQuotes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowSavedModal(true)}
+                  className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary hover:bg-primary/20 transition-colors"
+                >
+                  <BookmarkCheck className="h-3 w-3" /> Saved Quotes ({savedQuotes.length})
+                </button>
+              )}
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <button
@@ -440,12 +553,18 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
               exit={{ opacity: 0, y: -8 }}
             >
               {active === "PLI" || active === "RPLI" ? (
-                <PLICalculator type={active} onNavigate={onNavigate} accent={CALCULATORS.find((c) => c.code === active)!.color} />
+                <PLICalculator
+                  type={active}
+                  onNavigate={onNavigate}
+                  accent={CALCULATORS.find((c) => c.code === active)!.color}
+                  onSaveQuote={handleSaveQuote}
+                />
               ) : (
                 <SchemeCalculator
                   schemeCode={active as Exclude<CalcType, "PLI" | "RPLI">}
                   accent={CALCULATORS.find((c) => c.code === active)!.color}
                   icon={CALCULATORS.find((c) => c.code === active)!.icon}
+                  onSaveQuote={handleSaveQuote}
                 />
               )}
             </motion.div>
@@ -464,7 +583,18 @@ const HUB_DEFAULT_AMOUNT: Partial<Record<CalcType, number>> = {
   NSC: 100000, KVP: 50000, PPF: 150000, SSY: 150000, MSSC: 100000,
 };
 
-function SchemeCalculator({ schemeCode, accent, icon }: { schemeCode: Exclude<CalcType, "PLI" | "RPLI">; accent: string; icon: string }) {
+function SchemeCalculator({
+  schemeCode,
+  accent,
+  icon,
+  onSaveQuote,
+}: {
+  schemeCode: Exclude<CalcType, "PLI" | "RPLI">;
+  accent: string;
+  icon: string;
+  onSaveQuote?: (q: Omit<SavedQuoteItem, "id" | "date">) => void;
+}) {
+  const [justSaved, setJustSaved] = useState(false);
   const scheme = schemes.find((s) => s.code === schemeCode) as SchemeConfig;
   // Use empty string state to avoid forced 0 prefix bug
   const [principalStr, setPrincipalStr] = useState<string>(String(HUB_DEFAULT_AMOUNT[schemeCode] ?? (scheme?.minAmount > 0 ? scheme.minAmount : 1000)));
@@ -633,6 +763,46 @@ function SchemeCalculator({ schemeCode, accent, icon }: { schemeCode: Exclude<Ca
                     <span className="flex items-center gap-1"><span className="h-2 w-2 rounded bg-green-500" /> Interest</span>
                   </div>
                 </div>
+
+                {onSaveQuote && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      onSaveQuote({
+                        calcType: scheme.code,
+                        title: `${scheme.name} (₹${(scheme.code === "RD" ? monthlyDeposit : principal).toLocaleString("en-IN")})`,
+                        summary: `Maturity: ₹${result.maturityValue.toLocaleString("en-IN")} · Interest: ₹${result.interestEarned.toLocaleString("en-IN")} at ${scheme.interestRate}% p.a. (${formatTenure(months)})`,
+                        details: {
+                          principal: scheme.code === "RD" ? monthlyDeposit : principal,
+                          tenure: formatTenure(months),
+                          rate: scheme.interestRate,
+                          maturity: result.maturityValue,
+                          interest: result.interestEarned,
+                          payout: result.periodicPayout,
+                        },
+                      });
+                      setJustSaved(true);
+                      setTimeout(() => setJustSaved(false), 3000);
+                    }}
+                    className={`w-full text-xs font-bold transition-all ${
+                      justSaved
+                        ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                        : "border-border hover:border-primary/50"
+                    }`}
+                  >
+                    {justSaved ? (
+                      <span className="flex items-center gap-1.5">
+                        <Check className="h-3.5 w-3.5" /> Calculation Saved to My Quotes
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1.5">
+                        <Bookmark className="h-3.5 w-3.5" /> Save this Calculation to My Quotes
+                      </span>
+                    )}
+                  </Button>
+                )}
               </>
             )}
           </div>
@@ -704,7 +874,18 @@ function TenureControl({ scheme, months, onChange }: { scheme: SchemeConfig; mon
   );
 }
 
-function PLICalculator({ type, onNavigate, accent }: { type: "PLI" | "RPLI"; onNavigate?: (s: string) => void; accent: string }) {
+function PLICalculator({
+  type,
+  onNavigate,
+  accent,
+  onSaveQuote,
+}: {
+  type: "PLI" | "RPLI";
+  onNavigate?: (s: string) => void;
+  accent: string;
+  onSaveQuote?: (q: Omit<SavedQuoteItem, "id" | "date">) => void;
+}) {
+  const [justSavedPli, setJustSavedPli] = useState(false);
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [saStr, setSaStr] = useState("500000");
   const calculatedAge = calculateAgeFromDob(dateOfBirth);
@@ -857,6 +1038,43 @@ function PLICalculator({ type, onNavigate, accent }: { type: "PLI" | "RPLI"; onN
                 <p className="mt-2 text-[10px] text-white/60 leading-relaxed">
                   Indicative estimate from the DOB-driven engine (same numbers as the Business workspace). Not an official premium — confirm at the counter.
                 </p>
+                {onSaveQuote && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      onSaveQuote({
+                        calcType: type,
+                        title: `${type}: ${cheapest.label} (Age ${calculatedAge}y)`,
+                        summary: `Sum Assured: ₹${sa.toLocaleString("en-IN")} · Premium: ₹${cheapest.monthly.toLocaleString("en-IN")}/mo (±${cheapest.tolerance}%)`,
+                        details: {
+                          principal: sa,
+                          tenure: "Monthly",
+                          maturity: sa,
+                          premium: cheapest.monthly,
+                        },
+                      });
+                      setJustSavedPli(true);
+                      setTimeout(() => setJustSavedPli(false), 3000);
+                    }}
+                    className={`w-full mt-2 text-xs font-bold transition-all ${
+                      justSavedPli
+                        ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                        : "border-white/30 bg-white/10 text-white hover:bg-white/20"
+                    }`}
+                  >
+                    {justSavedPli ? (
+                      <span className="flex items-center gap-1.5">
+                        <Check className="h-3.5 w-3.5" /> PLI Quote Saved to My Quotes
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1.5">
+                        <Bookmark className="h-3.5 w-3.5" /> Save this PLI Quote to My Quotes
+                      </span>
+                    )}
+                  </Button>
+                )}
               </div>
             ) : (
               <div className="p-3 rounded-md bg-muted/40 border border-dashed border-border">
