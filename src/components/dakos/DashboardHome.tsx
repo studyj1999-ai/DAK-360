@@ -24,6 +24,7 @@ import {
   loadNotificationState,
   subscribeNotificationState,
 } from "@/lib/notificationStore";
+import IndiaPostOfficialLogo from "./IndiaPostOfficialLogo";
 
 export type BusinessFeatureId = "advisory" | "savings" | "insurance" | "ippb";
 export type SectionId =
@@ -175,22 +176,8 @@ export default function DashboardHome({
                 <span className="text-[10px] font-bold text-white/95 tracking-tight leading-none">
                   भारतीय डाक
                 </span>
-                <div className="my-1">
-                  <svg
-                    width="62"
-                    height="24"
-                    viewBox="0 0 120 46"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M2 42L32 4H116L86 42H2Z" fill="#D32F2F" />
-                    <path d="M30 42L60 4H76L46 42H30Z" fill="#FBC02D" />
-                    <path
-                      d="M56 42L86 4H96L66 42H56Z"
-                      fill="#FFFFFF"
-                      opacity="0.95"
-                    />
-                  </svg>
+                <div className="my-1 drop-shadow-sm">
+                  <IndiaPostOfficialLogo className="h-6 w-14 sm:h-7 sm:w-16" />
                 </div>
                 <span className="text-[9px] font-bold tracking-wider text-white/95 leading-none uppercase">
                   India Post

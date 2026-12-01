@@ -199,6 +199,30 @@ export default function DakAssistant({
 
   return (
     <div className="flex h-[calc(100vh-4rem)] sm:h-[calc(100vh-4.5rem)] max-w-md mx-auto flex-col justify-between overflow-hidden">
+      {/* ── Sub-header Navigation (Back button below header) ── */}
+      {onClose && (
+        <div className="mb-2 flex shrink-0 items-center justify-between border-b border-border/60 pb-2 pt-1 px-1">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-card/90 border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted hover:text-foreground transition-all shadow-xs"
+            aria-label="Back to Dashboard"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-muted-foreground" />
+            <span>Back to Dashboard</span>
+          </button>
+          <button
+            type="button"
+            onClick={resetChat}
+            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+            title="Clear chat messages"
+          >
+            <RotateCcw className="h-3 w-3" />
+            <span>Clear chat</span>
+          </button>
+        </div>
+      )}
+
       {/* ── Scrollable Chat Messages Area ── */}
       <div
         ref={scrollRef}

@@ -402,16 +402,6 @@ export default function Home() {
               </div>
             ) : activeSection === "assistant" ? (
               <div className="flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 -ml-1 text-slate-200 hover:bg-white/10 hover:text-white"
-                  onClick={() => navigateTo("dashboard")}
-                  title="Back to Dashboard"
-                  aria-label="Back to Dashboard"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </Button>
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xs">
                   <Bot className="h-4 w-4" />
                 </div>
@@ -460,6 +450,19 @@ export default function Home() {
                 )}
               </Button>
             </div>
+            {/* Close chat (X symbol) for DAK AI assistant */}
+            {activeSection === "assistant" && (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white ml-0.5"
+                onClick={() => navigateTo("dashboard")}
+                title="Close chat"
+                aria-label="Close chat"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            )}
           </div>
         </header>
 
