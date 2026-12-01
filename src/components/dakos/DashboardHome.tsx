@@ -4,12 +4,12 @@ import { Component, useEffect, useMemo, useState, type ErrorInfo, type ReactNode
 import { motion } from "framer-motion";
 import {
   AlertCircle, ArrowRight, Bell, BookOpen, Bot, Calculator, Calendar,
-  ChevronDown, ExternalLink, GraduationCap, HeartPulse, Mail,
+  ChevronRight, ExternalLink, GraduationCap, HeartPulse, Mail,
   MapPin, Moon, RotateCcw, ScanBarcode, Search, SearchX, Send, Settings,
-  ShieldCheck, Sparkles, Sun, Sunrise, Sunset, TrendingUp, Users, Wrench, Zap,
+  ShieldCheck, Sparkles, Sun, Sunrise, Sunset, TrendingUp, Users, Zap,
 } from "lucide-react";
 import { getStoredName } from "@/lib/nameGuard";
-import { roleProfiles, type UserRole } from "@/data/dakOSData";
+import { type UserRole } from "@/data/dakOSData";
 
 export type BusinessFeatureId = "advisory" | "savings" | "insurance" | "ippb";
 export type SectionId =
@@ -17,15 +17,13 @@ export type SectionId =
   | "pincode" | "barcode" | "notifications" | "calculators"
   | "assistant" | "settings" | "calendar" | "developer";
 
-type Category = "all" | "study" | "tools" | "counter";
 type IconType = typeof GraduationCap;
 
-export type Shortcut = {
+export type FeatureItem = {
   id: string;
   title: string;
-  description: string;
-  tag: string;
-  category: "study" | "tools" | "counter";
+  subtitle: string;
+  badge: string;
   icon: IconType;
   color: string;
   to: SectionId;
@@ -39,153 +37,96 @@ type Props = {
   onAskAI?: (question: string) => void;
 };
 
-// All 12 sidebar items & core services directly available on the homepage
-const ALL_MENU_SHORTCUTS: Shortcut[] = [
+// All primary features matching the sidebar menu list
+const SIDEBAR_FEATURES: FeatureItem[] = [
   {
     id: "academy",
     title: "Postal Academy",
-    description: "Syllabus-aligned lessons, Paper I & II exam modules, and statutory guides.",
-    tag: "Study & Exam",
-    category: "study",
+    subtitle: "Syllabus, Paper I & II modules and exam prep",
+    badge: "Study",
     icon: GraduationCap,
     color: "from-blue-600 to-indigo-700",
     to: "academy",
   },
   {
     id: "bookings",
-    title: "Postage & Booking Rates",
-    description: "Calculate domestic tariffs for Letters, Speed Post, Parcels and eMO transfers.",
-    tag: "Counter Tariff",
-    category: "tools",
+    title: "Bookings & Rates",
+    subtitle: "Speed Post, Parcel, Letter & eMO tariffs",
+    badge: "Tariffs",
     icon: Send,
     color: "from-violet-600 to-purple-700",
     to: "bookings",
   },
   {
-    id: "calculators",
-    title: "Postal Calculators Hub",
-    description: "10 savings scheme maturity calculators, gender filters + PLI & RPLI quote tools.",
-    tag: "Calculators",
-    category: "tools",
-    icon: Calculator,
-    color: "from-teal-500 to-emerald-600",
-    to: "calculators",
+    id: "business",
+    title: "Business & POSB",
+    subtitle: "Savings bank, IPPB banking & counter services",
+    badge: "Counter",
+    icon: Users,
+    color: "from-emerald-600 to-teal-700",
+    to: "business",
   },
   {
     id: "pincode",
     title: "Find Post Office",
-    description: "Directory lookup for 1.5 lakh+ PIN codes, delivery status and circle offices.",
-    tag: "Directory",
-    category: "tools",
+    subtitle: "Directory of 1.5 Lakh+ PINs & delivery offices",
+    badge: "Directory",
     icon: MapPin,
     color: "from-rose-500 to-red-600",
     to: "pincode",
   },
   {
     id: "barcode",
-    title: "Track & Barcode Finder",
-    description: "Enter consignment barcode to verify article movement and tracking details.",
-    tag: "Tracking",
-    category: "tools",
+    title: "Barcode Finder",
+    subtitle: "Consignment tracking & article lookup",
+    badge: "Tracking",
     icon: ScanBarcode,
     color: "from-sky-500 to-blue-600",
     to: "barcode",
   },
   {
-    id: "circulars",
-    title: "Rules & Official Circulars",
-    description: "Department orders, PO Guide clauses, postal manuals and statutory references.",
-    tag: "References",
-    category: "study",
-    icon: BookOpen,
-    color: "from-amber-500 to-orange-600",
-    to: "circulars",
+    id: "calculators",
+    title: "Calculators Hub",
+    subtitle: "10+ POSB schemes, maturity & PLI quotes",
+    badge: "Calculators",
+    icon: Calculator,
+    color: "from-teal-500 to-emerald-600",
+    to: "calculators",
   },
   {
     id: "notifications",
-    title: "Official Notifications",
-    description: "Latest recruitment orders, policy gazettes and official circular releases.",
-    tag: "Gazette & Orders",
-    category: "study",
+    title: "Official Orders",
+    subtitle: "Latest gazettes, recruitment orders & circulars",
+    badge: "Gazettes",
     icon: Bell,
-    color: "from-orange-500 to-red-600",
+    color: "from-amber-500 to-orange-600",
     to: "notifications",
   },
   {
-    id: "savings",
-    title: "Savings Bank Schemes",
-    description: "POSB accounts, deposit rules, interest rates, SSY, MSSC & claim procedures.",
-    tag: "POSB Services",
-    category: "counter",
-    icon: TrendingUp,
-    color: "from-emerald-500 to-teal-600",
-    to: "business",
-    businessFeature: "savings",
-  },
-  {
-    id: "ippb",
-    title: "IPPB Complete Guide",
-    description: "India Post Payments Bank accounts, Doorstep Banking (DSB), AePS & Two-Way Sweep.",
-    tag: "IPPB Banking",
-    category: "counter",
-    icon: HeartPulse,
-    color: "from-rose-500 to-emerald-600",
-    to: "business",
-    businessFeature: "ippb",
-  },
-  {
-    id: "insurance",
-    title: "PLI / RPLI Insurance",
-    description: "Policy plans, surrender values, bonus rates, eligibility and claims guide.",
-    tag: "Life Insurance",
-    category: "counter",
-    icon: ShieldCheck,
-    color: "from-red-600 to-rose-700",
-    to: "business",
-    businessFeature: "insurance",
-  },
-  {
     id: "calendar",
-    title: "Postal Calendar & Holidays",
-    description: "Annual operational calendar and central government postal closed holidays.",
-    tag: "Calendar",
-    category: "tools",
+    title: "Postal Calendar",
+    subtitle: "Operational schedule & central postal holidays",
+    badge: "Schedule",
     icon: Calendar,
     color: "from-indigo-500 to-violet-600",
     to: "calendar",
   },
-  {
-    id: "settings",
-    title: "System Settings",
-    description: "Workspace preferences, high-contrast, theme, alerts & developer details.",
-    tag: "Settings",
-    category: "tools",
-    icon: Settings,
-    color: "from-slate-600 to-slate-800",
-    to: "settings",
-  },
 ];
 
-const FILTERS: Array<{ id: Category; label: string }> = [
-  { id: "all", label: "All Features (12)" },
-  { id: "study", label: "Study & Academy" },
-  { id: "tools", label: "Calculators & Rates" },
-  { id: "counter", label: "Counter & IPPB" },
+// Quick direct shortcuts
+const QUICK_SHORTCUTS = [
+  { id: "ippb", label: "IPPB Banking", icon: HeartPulse, feature: "ippb" as BusinessFeatureId },
+  { id: "insurance", label: "PLI / RPLI", icon: ShieldCheck, feature: "insurance" as BusinessFeatureId },
+  { id: "savings", label: "Savings Schemes", icon: TrendingUp, feature: "savings" as BusinessFeatureId },
+  { id: "circulars", label: "PO Guide Rules", icon: BookOpen, section: "circulars" as SectionId },
+  { id: "settings", label: "Settings", icon: Settings, section: "settings" as SectionId },
 ];
 
-const QUICK_AI_PROMPTS = [
-  "Explain permitted services of a Night Post Office",
-  "What is the compensation for loss of registered article?",
-  "Calculate Speed Post charges for 250g across states",
-  "What are the rules for premature closure of SCSS?",
-  "How does the POSB to IPPB Two-Way Sweep work?",
-];
-
-function DashboardCard({
+function FeatureCard({
   item,
   onClick,
 }: {
-  item: Shortcut;
+  item: FeatureItem;
   onClick: () => void;
 }) {
   const Icon = item.icon;
@@ -193,20 +134,29 @@ function DashboardCard({
     <motion.button
       type="button"
       onClick={onClick}
-      whileTap={{ scale: 0.985 }}
-      className="group flex h-full min-w-0 w-full items-start gap-3 rounded-2xl border border-border/80 bg-card p-3.5 text-left shadow-sm transition-all hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:p-4"
+      whileTap={{ scale: 0.98 }}
+      className="group flex flex-col justify-between rounded-xl sm:rounded-2xl border border-border/80 bg-card p-3 sm:p-4 text-left shadow-xs transition-all hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-white shadow-sm ${item.color}`}>
-        <Icon className="h-5 w-5" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-          <span className="break-words text-sm font-bold leading-5 text-foreground group-hover:text-primary">{item.title}</span>
-          <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-bold text-muted-foreground">{item.tag}</span>
-        </span>
-        <span className="mt-1 block break-words text-xs leading-5 text-muted-foreground">{item.description}</span>
-      </span>
-      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+      <div>
+        <div className="flex items-center justify-between gap-1.5">
+          <span className={`grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-lg sm:rounded-xl bg-gradient-to-br text-white shadow-xs ${item.color}`}>
+            <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5" aria-hidden="true" />
+          </span>
+          <span className="rounded-md bg-muted/80 px-1.5 py-0.5 text-[9px] font-bold text-muted-foreground">
+            {item.badge}
+          </span>
+        </div>
+        <h3 className="mt-2.5 text-xs sm:text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+          {item.title}
+        </h3>
+        <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground leading-relaxed line-clamp-2">
+          {item.subtitle}
+        </p>
+      </div>
+      <div className="mt-2.5 flex items-center justify-end text-[10px] font-semibold text-primary opacity-0 transition-opacity group-hover:opacity-100">
+        <span>Open</span>
+        <ChevronRight className="h-3 w-3 ml-0.5" />
+      </div>
     </motion.button>
   );
 }
@@ -214,7 +164,7 @@ function DashboardCard({
 class DashboardErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
   static getDerivedStateFromError(error: Error) { return { error }; }
-  componentDidCatch(error: Error, info: ErrorInfo) { console.error("Dashboard rendering error:", error, info); }
+  componentDidCatch(error: Error, info: ErrorInfo) { console.error("Dashboard error:", error, info); }
   render() {
     if (!this.state.error) return this.props.children;
     return (
@@ -234,60 +184,53 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
   const [name, setName] = useState<string | null>(null);
   const [dateLine, setDateLine] = useState("");
   const [queryText, setQueryText] = useState("");
-  const [filter, setFilter] = useState<Category>("all");
   const [aiQuestion, setAiQuestion] = useState("");
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       setName(getStoredName());
-      setDateLine(new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }));
+      setDateLine(new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }));
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  // Time-to-time dynamic greetings with contextual postal message
+  // Time-to-time greetings
   const now = new Date();
   const hour = now.getHours();
   
   let greetingTitle = "Good day";
-  let greetingSubtitle = "Welcome to your India Post workspace.";
   let GreetingIcon = Sun;
   let greetingGradient = "from-amber-500 to-orange-600";
 
   if (hour >= 5 && hour < 12) {
     greetingTitle = "Good morning";
-    greetingSubtitle = "A fresh start for your postal operations, rate calculations, and exam preparation.";
     GreetingIcon = Sunrise;
     greetingGradient = "from-amber-400 to-orange-500";
   } else if (hour >= 12 && hour < 17) {
     greetingTitle = "Good afternoon";
-    greetingSubtitle = "Stay on top of bookings, customer advisories, counter tariffs, and statutory rules.";
     GreetingIcon = Sun;
     greetingGradient = "from-sky-500 to-blue-600";
   } else if (hour >= 17 && hour < 22) {
     greetingTitle = "Good evening";
-    greetingSubtitle = "Review today's dispatches, check latest circulars, or continue study modules.";
     GreetingIcon = Sunset;
     greetingGradient = "from-indigo-500 to-purple-600";
   } else {
     greetingTitle = "Good night";
-    greetingSubtitle = "Quiet hours for focused study, rulebook reading, and knowledge revision.";
     GreetingIcon = Moon;
     greetingGradient = "from-slate-700 to-slate-900";
   }
 
   const query = queryText.trim().toLowerCase();
 
-  const filteredShortcuts = useMemo(() => {
-    return ALL_MENU_SHORTCUTS.filter((item) => {
-      const categoryMatch = filter === "all" || item.category === filter;
-      const text = `${item.title} ${item.description} ${item.tag}`.toLowerCase();
-      const queryMatch = !query || text.includes(query);
-      return categoryMatch && queryMatch;
+  const filteredFeatures = useMemo(() => {
+    if (!query) return SIDEBAR_FEATURES;
+    return SIDEBAR_FEATURES.filter((item) => {
+      const text = `${item.title} ${item.subtitle} ${item.badge}`.toLowerCase();
+      return text.includes(query);
     });
-  }, [filter, query]);
+  }, [query]);
 
-  const handleShortcutClick = (item: Shortcut) => {
+  const handleFeatureClick = (item: FeatureItem) => {
     if (item.businessFeature && onOpenBusinessFeature) {
       onOpenBusinessFeature(item.businessFeature);
     } else {
@@ -309,190 +252,155 @@ export default function DashboardHome({ role, onNavigate, onOpenBusinessFeature,
     }
   };
 
-  const handlePromptClick = (prompt: string) => {
-    if (onAskAI) {
-      onAskAI(prompt);
-    } else {
-      onNavigate("assistant");
-    }
-  };
-
   return (
     <DashboardErrorBoundary>
-      <main className="w-full min-w-0 max-w-full">
+      <main className="w-full min-w-0 max-w-full pb-8">
         <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-sky-50/70 via-white to-white dark:from-background dark:via-background dark:to-background" />
-        <div className="mx-auto w-full max-w-5xl space-y-4 sm:space-y-5">
-          {/* Greeting bar with time-to-time context */}
-          <header className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border/70 bg-card/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${greetingGradient} text-white shadow-md`}>
-                <GreetingIcon className="h-5 w-5" />
+        
+        <div className="mx-auto w-full max-w-5xl space-y-3 sm:space-y-4">
+          
+          {/* ── Compact Header & Greeting ── */}
+          <header className="flex items-center justify-between gap-3 rounded-xl sm:rounded-2xl border border-border/80 bg-card/90 px-3 py-2.5 sm:px-4 sm:py-3 shadow-xs">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className={`grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-lg sm:rounded-xl bg-gradient-to-br ${greetingGradient} text-white shadow-xs`}>
+                <GreetingIcon className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
               </span>
               <div className="min-w-0">
-                <h1 className="break-words text-lg font-black tracking-tight">
+                <h1 className="truncate text-xs sm:text-sm font-black text-foreground">
                   {greetingTitle}{name ? `, ${name.split(" ")[0]}` : ""}!
                 </h1>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {dateLine ? `${dateLine} · ` : ""}{greetingSubtitle}
+                <p className="text-[10px] sm:text-[11px] text-muted-foreground truncate">
+                  {dateLine} · India Post Workspace
                 </p>
               </div>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
+
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => onNavigate("assistant")}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3.5 text-xs font-bold text-violet-700 transition-colors hover:bg-violet-100 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-300"
+                onClick={() => onNavigate("notifications")}
+                aria-label="Official Orders & Notifications"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-border/80 bg-background text-muted-foreground hover:text-foreground transition-colors"
+                title="Official Orders"
               >
-                <Bot className="h-4 w-4" /> Ask DAK AI
+                <Bell className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate("settings")}
                 aria-label="Settings"
-                className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background text-muted-foreground hover:text-foreground"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-border/80 bg-background text-muted-foreground hover:text-foreground transition-colors"
+                title="Settings"
               >
                 <Settings className="h-4 w-4" />
               </button>
             </div>
           </header>
 
-          {/* Prominent DAK AI Launcher Area on Homepage */}
-          <section aria-label="DAK AI Assistant space" className="overflow-hidden rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/10 via-purple-500/5 to-indigo-500/10 p-4 shadow-sm sm:p-5 dark:border-violet-800/40">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-md">
-                  <Bot className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="text-sm font-black text-foreground">DAK AI · Postal Knowledge Engine</h2>
-                    <span className="rounded-full bg-violet-600/15 px-2 py-0.5 text-[9px] font-bold text-violet-700 dark:text-violet-300 border border-violet-500/20">
-                      OFFICIAL CITATIONS
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    Ask questions on PO Guide Part I, Postal Manuals, Tariffs, Savings Schemes or Act 2023.
-                  </p>
-                </div>
-              </div>
+          {/* ── Compact Small-Size DAK AI Quick Bar (takes ~42px, never covers the page) ── */}
+          <section aria-label="DAK AI Assistant" className="rounded-xl border border-violet-500/30 bg-violet-50/60 p-1.5 sm:p-2 dark:border-violet-900/50 dark:bg-violet-950/25">
+            <form onSubmit={handleAskAISubmit} className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => onNavigate("assistant")}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:opacity-95 transition"
+                className="flex items-center gap-1.5 pl-1 shrink-0 text-violet-700 dark:text-violet-300 hover:opacity-80 transition-opacity"
+                title="Open DAK AI"
               >
-                <Sparkles className="h-3.5 w-3.5" /> Full AI Assistant
+                <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-xs">
+                  <Bot className="h-4 w-4" />
+                </span>
+                <span className="text-xs font-bold hidden sm:inline">DAK AI</span>
               </button>
-            </div>
 
-            {/* Instant question field */}
-            <form onSubmit={handleAskAISubmit} className="mt-3.5 flex gap-2">
-              <input
-                type="text"
-                value={aiQuestion}
-                onChange={(e) => setAiQuestion(e.target.value)}
-                placeholder="Ask any postal rule or calculation (e.g. What is the fee for SCSS premature closure?)"
-                className="h-10 flex-1 rounded-xl border border-violet-200 bg-background/90 px-3.5 text-xs text-foreground placeholder:text-muted-foreground shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 dark:border-violet-800"
-              />
+              <div className="relative flex-1">
+                <input
+                  type="text"
+                  value={aiQuestion}
+                  onChange={(e) => setAiQuestion(e.target.value)}
+                  placeholder="Ask DAK AI any postal rule, tariff or scheme..."
+                  className="h-8 w-full rounded-lg border border-violet-200/80 bg-background/95 px-3 text-xs placeholder:text-muted-foreground shadow-2xs focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500/20 dark:border-violet-800"
+                />
+              </div>
+
               <button
                 type="submit"
-                className="h-10 rounded-xl bg-violet-600 px-4 text-xs font-bold text-white shadow-sm hover:bg-violet-700 transition"
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-violet-600 px-3 text-xs font-bold text-white shadow-xs hover:bg-violet-700 transition-colors"
               >
-                Ask
+                <Sparkles className="h-3 w-3" />
+                <span className="hidden sm:inline">Ask</span>
               </button>
             </form>
-
-            {/* Quick interactive prompts */}
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {QUICK_AI_PROMPTS.map((prompt) => (
-                <button
-                  key={prompt}
-                  type="button"
-                  onClick={() => handlePromptClick(prompt)}
-                  className="rounded-full border border-violet-200/80 bg-background/70 px-2.5 py-1 text-[10px] font-medium text-foreground/90 transition hover:border-violet-400 hover:bg-violet-50 dark:border-violet-800 dark:bg-card/70 dark:hover:bg-violet-950/40"
-                >
-                  💡 {prompt}
-                </button>
-              ))}
-            </div>
           </section>
 
-          {/* Search & Category Filter */}
-          <section aria-label="Find dashboard tools" className="space-y-2.5">
-            <label className="relative block">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <input
-                type="search"
-                value={queryText}
-                onChange={(event) => setQueryText(event.target.value)}
-                placeholder="Search any postal service, calculation, PIN directory or exam topic..."
-                className="min-h-11 w-full rounded-xl border border-border bg-card pl-10 pr-10 text-sm shadow-sm outline-none placeholder:text-muted-foreground/75 focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
+          {/* ── Quick Services Bar ── */}
+          <section aria-label="Quick shortcuts" className="flex items-center gap-1.5 overflow-x-auto pb-0.5 dak-scroll text-[11px]">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider shrink-0 mr-1">
+              Quick:
+            </span>
+            {QUICK_SHORTCUTS.map((qs) => {
+              const Icon = qs.icon;
+              return (
+                <button
+                  key={qs.id}
+                  type="button"
+                  onClick={() => {
+                    if (qs.feature && onOpenBusinessFeature) {
+                      onOpenBusinessFeature(qs.feature);
+                    } else if (qs.section) {
+                      onNavigate(qs.section);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full border border-border/80 bg-card px-2.5 py-1 font-semibold text-foreground hover:border-primary/40 hover:bg-primary/5 transition-colors shrink-0 shadow-2xs"
+                >
+                  <Icon className="h-3 w-3 text-primary" />
+                  <span>{qs.label}</span>
+                </button>
+              );
+            })}
+          </section>
+
+          {/* ── Main Sidebar Features Grid ── */}
+          <section aria-label="Postal Workspace Navigation" className="space-y-2">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Sidebar Features &amp; Services ({filteredFeatures.length})
+              </h2>
               {queryText && (
                 <button
                   type="button"
                   onClick={() => setQueryText("")}
-                  aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground hover:text-foreground"
+                  className="text-[10px] text-primary hover:underline font-semibold"
                 >
-                  Clear
+                  Clear search
                 </button>
               )}
-            </label>
-            <div role="group" aria-label="Filter dashboard shortcuts" className="flex gap-2 overflow-x-auto pb-1">
-              {FILTERS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setFilter(item.id)}
-                  aria-pressed={filter === item.id}
-                  className={`min-h-9 shrink-0 rounded-full px-3.5 text-xs font-semibold transition-colors ${
-                    filter === item.id
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "border border-border bg-card text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </section>
-
-          {/* ALL Menu Shortcuts Grid */}
-          <section aria-label="Postal Workspace Navigation">
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                All Postal Tools &amp; Services ({filteredShortcuts.length})
-              </h2>
-              <span className="text-[10px] text-muted-foreground">Tap any feature to launch</span>
             </div>
 
-            {filteredShortcuts.length > 0 ? (
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredShortcuts.map((item) => (
-                  <DashboardCard
+            {filteredFeatures.length > 0 ? (
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
+                {filteredFeatures.map((item) => (
+                  <FeatureCard
                     key={item.id}
                     item={item}
-                    onClick={() => handleShortcutClick(item)}
+                    onClick={() => handleFeatureClick(item)}
                   />
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-dashed border-border bg-card/60 p-8 text-center">
-                <SearchX className="mx-auto h-8 w-8 text-muted-foreground" />
-                <h3 className="mt-2 text-sm font-bold">No matching features found</h3>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Try searching for another term or clear the filter.
-                </p>
+              <div className="rounded-xl border border-dashed border-border bg-card/60 p-6 text-center">
+                <SearchX className="mx-auto h-7 w-7 text-muted-foreground" />
+                <h3 className="mt-2 text-xs font-bold">No features match &ldquo;{queryText}&rdquo;</h3>
                 <button
                   type="button"
-                  onClick={() => { setQueryText(""); setFilter("all"); }}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground"
+                  onClick={() => setQueryText("")}
+                  className="mt-2 text-xs font-bold text-primary hover:underline"
                 >
-                  Reset filters
+                  Show all features
                 </button>
               </div>
             )}
           </section>
+
         </div>
       </main>
     </DashboardErrorBoundary>
