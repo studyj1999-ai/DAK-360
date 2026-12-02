@@ -1032,6 +1032,22 @@ export default function AcademyChapterReader({
         </div>
       </div>
 
+      {/* ── Direct Chapter Navigation Bar ── */}
+      <div className="flex items-center justify-between gap-2 px-1">
+        <button
+          type="button"
+          onClick={onBackToMaterials}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-xs font-bold text-foreground transition hover:border-primary/50 hover:bg-muted shadow-2xs"
+          aria-label={`Back to ${paperTag} materials`}
+        >
+          <ArrowLeft className="h-4 w-4 text-primary" />
+          <span>Back to {paperTag} materials</span>
+        </button>
+        <span className="text-xs font-bold text-muted-foreground">
+          Chapter {indexInBook + 1} of {totalInBook}
+        </span>
+      </div>
+
       {/* ── Chapter hero + glance stats (the flow's opening) ───────────── */}
       <header className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${book.palette.gradient} p-6 text-white shadow-xl sm:p-9`}>
         <div className="absolute -right-8 -top-10 select-none text-[11rem] font-black leading-none text-white/15 sm:text-[15rem]" aria-hidden>

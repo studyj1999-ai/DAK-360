@@ -58,6 +58,9 @@ export async function GET(req: NextRequest) {
     provider: "postgresql (Supabase)",
     doorSignatures: 0,
     authEvents: 0,
+    savedQuotes: 0,
+    userBookmarks: 0,
+    appCounters: 0,
     latencyMs: -1,
     error: null as string | null,
   };
@@ -65,13 +68,19 @@ export async function GET(req: NextRequest) {
   if (isDatabaseConfigured()) {
     try {
       const t0 = Date.now();
-      const [doorCount, authCount] = await Promise.all([
+      const [doorCount, authCount, quoteCount, bookmarkCount, counterCount] = await Promise.all([
         db.doorSignature.count().catch(() => 0),
         db.adminAuthEvent.count().catch(() => 0),
+        db.savedQuote.count().catch(() => 0),
+        db.userBookmark.count().catch(() => 0),
+        db.appCounter.count().catch(() => 0),
       ]);
       dbStatus.connected = true;
       dbStatus.doorSignatures = doorCount;
       dbStatus.authEvents = authCount;
+      dbStatus.savedQuotes = quoteCount;
+      dbStatus.userBookmarks = bookmarkCount;
+      dbStatus.appCounters = counterCount;
       dbStatus.latencyMs = Date.now() - t0;
     } catch (err: unknown) {
       dbStatus.error = err instanceof Error ? err.message.slice(0, 150) : "Connection failed";

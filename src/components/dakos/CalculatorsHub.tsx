@@ -497,41 +497,44 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
                   className={`text-left transition-all ${isDimmed ? "opacity-75" : ""}`}
                 >
                   <Card
-                    className={`dak-card-hover h-full flex flex-col justify-between p-2.5 relative overflow-hidden transition-all ${
+                    className={`dak-card-hover h-full flex flex-col justify-between p-2 relative overflow-hidden transition-all ${
                       isHighlighted
-                        ? "border-pink-400 bg-gradient-to-b from-pink-50/40 to-card dark:border-pink-800 dark:from-pink-950/20 shadow-sm"
+                        ? "border-pink-400 bg-gradient-to-b from-pink-50/40 to-card dark:border-pink-800 dark:from-pink-950/20 shadow-xs"
                         : ""
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-1 mb-1.5">
-                        <div className={`grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br text-sm shadow-sm ${c.color}`}>
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <div className={`grid h-6 w-6 place-items-center rounded-md bg-gradient-to-br text-xs shadow-2xs ${c.color}`}>
                           {c.icon}
                         </div>
-                        <span className="text-[10px] font-black text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                          {c.rateLabel}
+                        <span className="text-[9px] font-black text-primary bg-primary/10 px-1.5 py-0.5 rounded">
+                          {getCurrentSchemeRate(c.code)?.rate ? `${getCurrentSchemeRate(c.code)!.rate}%` : c.rateLabel}
                         </span>
                       </div>
 
-                      <div className="text-xs font-black tracking-tight">{c.beneficiary === "female" ? "♀ " : ""}{c.short}</div>
-                      <div className="text-[10px] font-semibold text-foreground/90 line-clamp-1">{c.name}</div>
-                      <div className="mt-1 text-[9px] leading-3.5 text-muted-foreground line-clamp-2">{c.description}</div>
+                      <div className="text-xs font-black tracking-tight flex items-center gap-1">
+                        {c.beneficiary === "female" ? <span className="text-pink-600 dark:text-pink-400">♀</span> : null}
+                        <span>{c.short}</span>
+                      </div>
+                      <div className="text-[9.5px] font-medium text-muted-foreground truncate">{c.name}</div>
                     </div>
 
-                    <div className="mt-2 pt-1.5 border-t border-border/50 flex items-center justify-between">
+                    <div className="mt-1.5 pt-1 border-t border-border/40 flex items-center justify-between">
                       {isFemaleOnly ? (
-                        <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-pink-700 bg-pink-100 dark:bg-pink-950/70 dark:text-pink-300 px-1 rounded">
-                          {c.beneficiaryLabel}
+                        <span className="inline-flex items-center text-[8px] font-bold text-pink-700 bg-pink-100 dark:bg-pink-950/70 dark:text-pink-300 px-1 py-0.2 rounded">
+                          ♀ Women
                         </span>
                       ) : c.beneficiary === "senior" ? (
-                        <span className="inline-flex items-center gap-0.5 text-[9px] font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/70 dark:text-amber-300 px-1 rounded">
-                          {c.beneficiaryLabel}
+                        <span className="inline-flex items-center text-[8px] font-bold text-amber-700 bg-amber-100 dark:bg-amber-950/70 dark:text-amber-300 px-1 py-0.2 rounded">
+                          👴 60y+
                         </span>
                       ) : (
-                        <span className="text-[8px] font-medium text-muted-foreground">
-                          {c.beneficiaryLabel}
+                        <span className="text-[8px] text-muted-foreground truncate">
+                          {c.beneficiaryLabel.replace("👥 ", "")}
                         </span>
                       )}
+                      <span className="text-[8px] font-bold text-primary">Open →</span>
                     </div>
                   </Card>
                 </button>

@@ -171,17 +171,17 @@ export default function DashboardHome({
                 </p>
               </div>
 
-              {/* India Post Emblem */}
-              <div className="flex flex-col items-end shrink-0 pt-0.5">
-                <span className="text-[10px] font-bold text-white/95 tracking-tight leading-none">
-                  भारतीय डाक
-                </span>
-                <div className="my-1 drop-shadow-sm">
-                  <IndiaPostOfficialLogo className="h-6 w-14 sm:h-7 sm:w-16" />
+              {/* Official India Post Lockup: Emblem with unified bilingual typography */}
+              <div className="flex items-center gap-2 shrink-0 pt-0.5">
+                <IndiaPostOfficialLogo className="h-6 w-13 sm:h-7 sm:w-15 drop-shadow-sm shrink-0" />
+                <div className="flex flex-col justify-center text-left leading-none">
+                  <span className="text-[10px] sm:text-[11px] font-bold text-white tracking-tight leading-tight">
+                    भारतीय डाक
+                  </span>
+                  <span className="text-[8px] sm:text-[9px] font-black tracking-wider text-white/90 uppercase leading-tight mt-0.5">
+                    India Post
+                  </span>
                 </div>
-                <span className="text-[9px] font-bold tracking-wider text-white/95 leading-none uppercase">
-                  India Post
-                </span>
               </div>
             </div>
           </div>

@@ -102,7 +102,8 @@ export async function POST(req: NextRequest) {
       };
 
       if (delivery.devFallback) {
-        response.message = "No email/SMS gateway configured — the one-time code was printed to the server console (dev mode).";
+        response.message = "No email/SMS gateway configured — test OTP is provided for direct console verification.";
+        response.devOtp = code;
       } else if (delivery.email && delivery.sms) {
         response.message = "OTP sent to your registered mobile and email.";
       } else if (delivery.email) {

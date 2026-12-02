@@ -205,11 +205,11 @@ export default function DakAssistant({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-card/90 border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted hover:text-foreground transition-all shadow-xs"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-card border border-border text-foreground hover:bg-muted transition-all shadow-2xs"
             aria-label="Back to Dashboard"
+            title="Back to Dashboard"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-muted-foreground" />
-            <span>Back to Dashboard</span>
+            <ArrowLeft className="h-4 w-4" />
           </button>
           <button
             type="button"
