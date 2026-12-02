@@ -173,6 +173,12 @@ export default function AcademyWorkspace({
           selectedTrackId={examTrackId}
           lastStudiedTrackId={examTrackId}
           onSelectExam={selectExam}
+          onOpenSyllabus={(id) => {
+            setExamTrackId(id);
+            saveExamTrackId(id);
+            setView("syllabus");
+            window.scrollTo({ top: 0 });
+          }}
         />
       )}
 
