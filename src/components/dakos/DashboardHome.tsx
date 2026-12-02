@@ -152,7 +152,7 @@ export default function DashboardHome({
               }}
             />
 
-            <div className="relative z-10 flex items-start justify-between gap-2">
+            <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 {/* Date line with calendar icon */}
                 <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-blue-200/90 font-medium">
@@ -160,8 +160,8 @@ export default function DashboardHome({
                   <span className="truncate">{formattedDate}</span>
                 </div>
 
-                {/* Main greeting */}
-                <h1 className="mt-1 text-lg sm:text-xl font-black tracking-tight text-white truncate">
+                {/* Main greeting — fully visible name with smooth wrap, avoiding ellipsis truncation */}
+                <h1 className="mt-1 text-base sm:text-lg md:text-xl font-black tracking-tight text-white leading-tight break-words">
                   {greeting}, {userName}
                 </h1>
 
@@ -171,17 +171,17 @@ export default function DashboardHome({
                 </p>
               </div>
 
-              {/* Official India Post Lockup: Emblem with unified bilingual typography */}
-              <div className="flex items-center gap-2 shrink-0 pt-0.5">
-                <IndiaPostOfficialLogo className="h-6 w-13 sm:h-7 sm:w-15 drop-shadow-sm shrink-0" />
-                <div className="flex flex-col justify-center text-left leading-none">
-                  <span className="text-[10px] sm:text-[11px] font-bold text-white tracking-tight leading-tight">
-                    भारतीय डाक
-                  </span>
-                  <span className="text-[8px] sm:text-[9px] font-black tracking-wider text-white/90 uppercase leading-tight mt-0.5">
-                    India Post
-                  </span>
+              {/* Official India Post Vertical Lockup: Hindi word above logo, English below logo at the corner */}
+              <div className="flex flex-col items-center shrink-0 pt-0.5 pl-2">
+                <span className="text-[10px] sm:text-[11px] font-bold text-white tracking-tight leading-none text-center drop-shadow-xs select-none">
+                  भारतीय डाक
+                </span>
+                <div className="my-1 drop-shadow-sm">
+                  <IndiaPostOfficialLogo className="h-5.5 w-13 sm:h-6.5 sm:w-15 shrink-0" />
                 </div>
+                <span className="text-[8.5px] sm:text-[9.5px] font-black tracking-wider text-white uppercase leading-none text-center drop-shadow-xs select-none">
+                  INDIA POST
+                </span>
               </div>
             </div>
           </div>
