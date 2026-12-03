@@ -336,7 +336,7 @@ export default function DeveloperConsole({ onClose }: Props) {
                   )}
                 </Button>
                 <div className="p-2 rounded bg-muted/40 border border-border text-[10px] text-muted-foreground text-center">
-                  <strong>Tip:</strong> Default workspace password is <code className="font-mono font-bold text-foreground">dak360admin</code> (or your custom DAKOS_ADMIN_PASSWORD).
+                  Protected system console. Authenticate with your administrator password and two-factor code.
                 </div>
               </>
             )}

@@ -48,7 +48,7 @@ async function isAdminRequest(req: NextRequest): Promise<boolean> {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ status: "error", error: "Unauthorized" }, { status: 401 });
   }
   try {
@@ -216,7 +216,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  if (!isAdminRequest(req)) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ status: "error", error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(req.url);
