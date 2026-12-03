@@ -920,10 +920,19 @@ export default function AcademyChapterReader({
   const chapterEndBar = (
     <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        {/* Left: Mark as completed status toggle */}
-        <button
-          type="button"
-          onClick={onToggleRead}
+        {/* Left: Back to materials + Mark as completed status toggle */}
+        <div className="flex items-center gap-2 flex-wrap">
+          <button
+            type="button"
+            onClick={onBackToMaterials}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-muted/40 px-3.5 py-2 text-xs font-bold text-foreground transition hover:bg-muted"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>All {paperTag} chapters</span>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleRead}
           className={`inline-flex items-center gap-2 self-start rounded-xl border px-3.5 py-2 text-xs font-bold transition sm:self-auto ${
             read
               ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300"
@@ -933,6 +942,7 @@ export default function AcademyChapterReader({
           <CheckCircle2 className={`h-4 w-4 ${read ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`} />
           <span>{read ? "Chapter completed" : "Mark as completed"}</span>
         </button>
+        </div>
 
         {/* Right: Chapter navigation */}
         <div className="flex items-center gap-2 self-end sm:self-auto">
@@ -977,11 +987,9 @@ export default function AcademyChapterReader({
 
   return (
     <div className="w-full min-w-0 max-w-full space-y-6 overflow-x-clip pb-8 sm:space-y-8">
-      {/* ── Sticky reading bar ─────────────────────────────────────────── */}
+      {/* ── Sticky reading bar — permanently anchored so back navigation is always 1 tap away ── */}
       <div
-        className={`sticky z-30 -top-4 -mx-1 border-b border-border bg-background transition-all duration-300 lg:-top-6 ${
-          showControls ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
-        }`}
+        className="sticky z-30 -top-4 -mx-1 border-b border-border bg-background/95 backdrop-blur-md px-1 py-1.5 shadow-2xs lg:-top-6"
       >
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-1 py-2.5 sm:gap-3">
           <button
