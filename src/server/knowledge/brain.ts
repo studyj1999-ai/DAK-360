@@ -1,3 +1,4 @@
+import { manualsSection } from "./manuals"
 /* ═══════════════════════════════════════════════════════════════════
  * DAK 360 — KNOWLEDGE BRAIN · DAK AI grounding builder (backend)
  *
@@ -168,6 +169,8 @@ ${ippbSection()}
 ${pliSection()}
 
 ${rulesSection()}
+
+${manualsSection()}
 
 ${studySection()}`
 }

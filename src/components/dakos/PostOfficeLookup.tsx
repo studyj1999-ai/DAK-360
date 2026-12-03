@@ -1,20 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   MapPin, Search, ExternalLink, Loader2, Copy, Check, Bookmark, BookmarkCheck,
+  Compass, Navigation, Filter, Layers, Navigation2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
-/* Find Post Office — live PIN/name lookup with an OSM map, kept as its
- * own module so the Find Post Office page and the Send Desk can mount
- * it without circular imports. The lookup runs through the app's own
- * /api/pincode + /api/geocode routes (native Next.js, always awake);
- * official verification stays one tap away. */
-
+/* ─────────────────────────────────────────────────────────────────────
+ * Find Post Office — live PIN/name lookup with GPS geolocation,
+ * Haversine distance calculations in km, and office classification
+ * filters (Head Post Office, Sub-Post Office, Branch Office).
+ * ───────────────────────────────────────────────────────────────────── */
 
 const POPULAR_PINS = [
   { pin: "110001", label: "New Delhi GPO" },
@@ -25,10 +25,27 @@ const POPULAR_PINS = [
   { pin: "500001", label: "Hyderabad GPO" },
 ];
 
+export type OfficeTypeFilter = "ALL" | "HO" | "SO" | "BO";
+
+function calculateHaversineDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371; // Earth's radius in km
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(R * c * 10) / 10;
+}
+
 export function PostOfficeLookup() {
   const [query, setQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"pin" | "name">("pin");
+  const [typeFilter, setTypeFilter] = useState<OfficeTypeFilter>("ALL");
   const [loading, setLoading] = useState(false);
+  const [gpsLoading, setGpsLoading] = useState(false);
+  const [userCoords, setUserCoords] = useState<{ lat: number; lon: number } | null>(null);
+  const [userLocationName, setUserLocationName] = useState<string>("");
   const [postOffices, setPostOffices] = useState<any[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
   const [selected, setSelected] = useState<any | null>(null);
@@ -73,6 +90,59 @@ export function PostOfficeLookup() {
 
   const handleSearch = async () => {
     await runDirectSearch(query, searchMode);
+  };
+
+  // Live GPS geolocation handler
+  const handleFindNearest = () => {
+    if (!navigator.geolocation) {
+      setErrorMsg("GPS Geolocation is not supported by your current browser.");
+      return;
+    }
+
+    setGpsLoading(true);
+    setErrorMsg("");
+
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        setUserCoords({ lat: latitude, lon: longitude });
+
+        try {
+          // Reverse-geocode coordinates to find user's current PIN code and locality
+          const geoRes = await fetch(`/api/geocode?lat=${latitude}&lon=${longitude}`);
+          const geoData = await geoRes.json();
+
+          if (geoData.status === "success" && geoData.location) {
+            const addr = geoData.location.address || {};
+            const foundPin = addr.postcode?.replace(/\D/g, "").slice(0, 6);
+            const locality = addr.suburb || addr.neighbourhood || addr.city || addr.town || addr.village || addr.county || "Your Area";
+            setUserLocationName(locality);
+
+            if (foundPin && foundPin.length === 6) {
+              await runDirectSearch(foundPin, "pin");
+            } else {
+              // Fallback to searching locality name
+              await runDirectSearch(locality, "name");
+            }
+          } else {
+            setErrorMsg("Could not detect PIN code for your GPS location. Please enter a PIN manually.");
+          }
+        } catch (e) {
+          setErrorMsg("Could not resolve location coordinates. Try entering a PIN code.");
+        } finally {
+          setGpsLoading(false);
+        }
+      },
+      (err) => {
+        setGpsLoading(false);
+        if (err.code === 1) {
+          setErrorMsg("Location access was denied. Please allow GPS permissions or search by PIN code.");
+        } else {
+          setErrorMsg("GPS location request timed out. Please enter your PIN code manually.");
+        }
+      },
+      { timeout: 10000, enableHighAccuracy: true }
+    );
   };
 
   const copyToClipboard = (content: string, type: "pin" | "address") => {
@@ -123,11 +193,9 @@ export function PostOfficeLookup() {
     setGeo(null);
     setMapLoading(true);
 
-    // Build a search query from the post office details
     const placeQuery = `${po.name}, ${po.district}, ${po.state}, ${po.pincode}, India`;
 
     try {
-      // Geocode the post office to get coordinates for the map
       const geoRes = await fetch(`/api/geocode?q=${encodeURIComponent(placeQuery)}`);
       const geoData = await geoRes.json();
       if (geoData.status === "success" && geoData.location) {
@@ -140,24 +208,61 @@ export function PostOfficeLookup() {
     }
   };
 
-  // OSM map embed URL (free, no key) — uses bbox around the post office
+  // Office classification counts & filtering
+  const counts = useMemo(() => {
+    let ho = 0, so = 0, bo = 0;
+    postOffices.forEach((p) => {
+      const bt = (p.branchType || "").toLowerCase();
+      if (bt.includes("head") || bt === "ho") ho++;
+      else if (bt.includes("sub") || bt === "so") so++;
+      else bo++;
+    });
+    return { all: postOffices.length, ho, so, bo };
+  }, [postOffices]);
+
+  const filteredOffices = useMemo(() => {
+    if (typeFilter === "ALL") return postOffices;
+    return postOffices.filter((p) => {
+      const bt = (p.branchType || "").toLowerCase();
+      if (typeFilter === "HO") return bt.includes("head") || bt === "ho";
+      if (typeFilter === "SO") return bt.includes("sub") || bt === "so";
+      if (typeFilter === "BO") return bt.includes("branch") || bt === "bo";
+      return true;
+    });
+  }, [postOffices, typeFilter]);
+
   const mapSrc = geo
     ? `https://www.openstreetmap.org/export/embed.html?bbox=${geo.lon - 0.02}%2C${geo.lat - 0.02}%2C${geo.lon + 0.02}%2C${geo.lat + 0.02}&layer=mapnik&marker=${geo.lat}%2C${geo.lon}`
     : null;
 
   return (
-    <Card className="p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <MapPin className="h-4 w-4 text-primary" />
-        <h3 className="font-bold text-sm">Find Post Office</h3>
-                <Badge variant="outline" className="text-[8px] py-0 ml-auto">Lookup result</Badge>
+    <Card className="p-4 space-y-3">
+      {/* ── Title Header ── */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <MapPin className="h-4 w-4 text-primary" />
+          <h3 className="font-bold text-sm">Find Post Office</h3>
+          <Badge variant="outline" className="text-[8px] py-0">LIVE GPS &amp; PIN</Badge>
+        </div>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={handleFindNearest}
+          disabled={gpsLoading}
+          className="h-7 text-xs gap-1.5 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 font-semibold"
+        >
+          {gpsLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Navigation2 className="h-3.5 w-3.5" />}
+          <span>{gpsLoading ? "Detecting GPS..." : "Find Nearest (GPS)"}</span>
+        </Button>
       </div>
-      <p className="text-xs text-muted-foreground mb-3">
-                Search post-office records by PIN code or name — results and location map shown inline. Use the official details link to verify service information.
+
+      <p className="text-xs text-muted-foreground">
+        Search any post office in India by 6-digit PIN code, office name, or use on-device GPS to locate your nearest post offices with live distance in km.
       </p>
 
       {/* Mode toggle */}
-      <div className="flex gap-1 mb-2 p-0.5 bg-muted rounded-md">
+      <div className="flex gap-1 p-0.5 bg-muted rounded-md">
         <button
           onClick={() => { setSearchMode("pin"); setQuery(""); setPostOffices([]); setErrorMsg(""); }}
           className={`flex-1 py-1 text-xs font-medium rounded transition-colors ${searchMode === "pin" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}
@@ -173,9 +278,9 @@ export function PostOfficeLookup() {
       </div>
 
       {/* Search input */}
-      <div className="flex gap-2 mb-2">
+      <div className="flex gap-2">
         <Input
-          placeholder={searchMode === "pin" ? "Enter 6-digit PIN code (e.g., 110001)" : "Enter post office name (e.g., Connaught)"}
+          placeholder={searchMode === "pin" ? "Enter 6-digit PIN code (e.g. 110001)" : "Enter post office name (e.g. Connaught Place)"}
           value={query}
           onChange={(e) => {
             if (searchMode === "pin") {
@@ -185,20 +290,21 @@ export function PostOfficeLookup() {
             }
           }}
           onKeyDown={(e) => { if (e.key === "Enter") handleSearch(); }}
-          className="flex-1"
+          className="flex-1 text-xs"
           maxLength={searchMode === "pin" ? 6 : 60}
         />
         <Button
           disabled={!query || loading || (searchMode === "pin" && query.length !== 6)}
           onClick={handleSearch}
+          className="text-xs h-9 font-semibold"
         >
-          {loading ? <Loader2 className="h-3 w-3 animate-spin" /> : <Search className="h-3 w-3" />}
+          {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
           <span className="ml-1">Search</span>
         </Button>
       </div>
 
       {/* Quick Metro PIN Chips */}
-      <div className="mb-3 flex flex-wrap items-center gap-1.5 text-[10px]">
+      <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
         <span className="text-muted-foreground font-semibold">⚡ Quick Metros:</span>
         {POPULAR_PINS.map((mp) => (
           <button
@@ -212,48 +318,169 @@ export function PostOfficeLookup() {
         ))}
       </div>
 
-      {/* Error message */}
+      {/* Error / Feedback */}
       {errorMsg && (
-        <div className="p-2 text-xs text-red-600 bg-red-50 dark:bg-red-950/30 dark:text-red-400 rounded-md mb-3">
+        <div className="p-2.5 text-xs text-red-600 bg-red-50 dark:bg-red-950/30 dark:text-red-400 rounded-md">
           {errorMsg}
+        </div>
+      )}
+
+      {/* User GPS Active Status Banner */}
+      {userCoords && (
+        <div className="p-2 rounded bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300">
+          <div className="flex items-center gap-1.5 truncate">
+            <Compass className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            <span className="truncate">
+              GPS active: {userLocationName ? `${userLocationName} · ` : ""}
+              {userCoords.lat.toFixed(3)}°N, {userCoords.lon.toFixed(3)}°E
+            </span>
+          </div>
+          <span className="text-[10px] uppercase font-bold shrink-0 ml-1">Live Location</span>
+        </div>
+      )}
+
+      {/* ── Office Hierarchy Filters (HO / SO / BO) ── */}
+      {postOffices.length > 0 && (
+        <div className="space-y-2 pt-1 border-t border-border">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground flex items-center gap-1">
+              <Layers className="h-3 w-3 text-primary" /> Office Classification Filters:
+            </span>
+            <span className="text-[10px] text-muted-foreground">
+              Showing {filteredOffices.length} of {postOffices.length}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setTypeFilter("ALL")}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                typeFilter === "ALL"
+                  ? "bg-foreground text-background shadow-xs"
+                  : "bg-muted/60 text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              All Offices ({counts.all})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTypeFilter("HO")}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                typeFilter === "HO"
+                  ? "bg-purple-600 text-white shadow-xs"
+                  : "bg-purple-500/10 text-purple-700 dark:text-purple-300 hover:bg-purple-500/20"
+              }`}
+            >
+              Head Office · HO ({counts.ho})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTypeFilter("SO")}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                typeFilter === "SO"
+                  ? "bg-blue-600 text-white shadow-xs"
+                  : "bg-blue-500/10 text-blue-700 dark:text-blue-300 hover:bg-blue-500/20"
+              }`}
+            >
+              Sub Office · SO ({counts.so})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTypeFilter("BO")}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
+                typeFilter === "BO"
+                  ? "bg-emerald-600 text-white shadow-xs"
+                  : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20"
+              }`}
+            >
+              Branch Office · BO ({counts.bo})
+            </button>
+          </div>
         </div>
       )}
 
       {/* Post office results list */}
       {postOffices.length > 0 && (
-        <div className="space-y-1.5 mb-3 max-h-64 overflow-y-auto dak-scroll">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">
-            {postOffices.length} post office{postOffices.length > 1 ? "s" : ""} found
-          </div>
-          {postOffices.map((po, i) => (
-            <button
-              key={i}
-              onClick={() => handleSelectPostOffice(po)}
-              className={`w-full text-left p-2 rounded-md border transition-all ${
-                selected?.name === po.name && selected?.pincode === po.pincode
-                  ? "border-primary bg-primary/5"
-                  : "border-border bg-card hover:border-primary/40 hover:bg-muted/40"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <MapPin className="h-3 w-3 text-primary flex-shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-xs truncate">{po.name} <span className="text-muted-foreground font-normal">· {po.pincode}</span></div>
-                  <div className="text-[10px] text-muted-foreground truncate">{po.district}, {po.state}</div>
-                </div>
-                {po.deliveryStatus === "Delivery" && (
-                  <Badge variant="outline" className="text-[8px] py-0 border-emerald-500/40 text-emerald-600 dark:text-emerald-400">Delivery</Badge>
-                )}
-              </div>
-              <div className="mt-1 text-[9px] text-muted-foreground">
-                {po.branchType} · {po.division} Division · {po.region} Region · {po.circle} Circle
-              </div>
-            </button>
-          ))}
+        <div className="space-y-1.5 max-h-72 overflow-y-auto dak-scroll">
+          {filteredOffices.length === 0 ? (
+            <div className="p-4 text-center text-xs text-muted-foreground bg-muted/20 rounded">
+              No post offices match the selected "{typeFilter}" classification filter.
+            </div>
+          ) : (
+            filteredOffices.map((po, i) => {
+              const isHO = (po.branchType || "").toLowerCase().includes("head") || po.branchType === "HO";
+              const isSO = (po.branchType || "").toLowerCase().includes("sub") || po.branchType === "SO";
+
+              // Approximate distance if user GPS is available and we have location coordinates
+              const distanceKm = userCoords && geo && selected?.name === po.name
+                ? calculateHaversineDistanceKm(userCoords.lat, userCoords.lon, geo.lat, geo.lon)
+                : null;
+
+              return (
+                <button
+                  key={i}
+                  onClick={() => handleSelectPostOffice(po)}
+                  className={`w-full text-left p-2.5 rounded-lg border transition-all ${
+                    selected?.name === po.name && selected?.pincode === po.pincode
+                      ? "border-primary bg-primary/5 shadow-xs"
+                      : "border-border bg-card hover:border-primary/40 hover:bg-muted/40"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <MapPin className={`h-4 w-4 shrink-0 ${isHO ? "text-purple-600" : isSO ? "text-blue-600" : "text-emerald-600"}`} />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="font-bold text-xs truncate text-foreground">{po.name}</span>
+                        <span className="font-mono text-xs text-muted-foreground font-semibold">({po.pincode})</span>
+                        <Badge
+                          variant="outline"
+                          className={`text-[8px] py-0 font-bold ${
+                            isHO
+                              ? "border-purple-500/40 text-purple-700 dark:text-purple-300 bg-purple-500/10"
+                              : isSO
+                              ? "border-blue-500/40 text-blue-700 dark:text-blue-300 bg-blue-500/10"
+                              : "border-emerald-500/40 text-emerald-700 dark:text-emerald-300 bg-emerald-500/10"
+                          }`}
+                        >
+                          {isHO ? "HO" : isSO ? "SO" : "BO"}
+                        </Badge>
+                      </div>
+                      <div className="text-[10px] text-muted-foreground truncate mt-0.5">
+                        {po.district}, {po.state}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1 shrink-0">
+                      {po.deliveryStatus === "Delivery" && (
+                        <Badge variant="outline" className="text-[8px] py-0 border-emerald-500/40 text-emerald-600 dark:text-emerald-400">
+                          Delivery
+                        </Badge>
+                      )}
+                      {distanceKm !== null && (
+                        <Badge className="text-[9px] py-0 bg-primary/10 text-primary border-primary/30 font-bold">
+                          ~{distanceKm} km
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-1 text-[9px] text-muted-foreground flex items-center justify-between">
+                    <span>
+                      {po.branchType} · {po.division} Division
+                    </span>
+                    {po.relatedHeadoffice && (
+                      <span className="truncate ml-2 text-slate-500">HO: {po.relatedHeadoffice}</span>
+                    )}
+                  </div>
+                </button>
+              );
+            })
+          )}
         </div>
       )}
 
-      {/* Selected post office details + map */}
+      {/* Selected post office details + map + navigation directions */}
       {selected && (
         <div className="space-y-3 border-t border-border pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -266,7 +493,16 @@ export function PostOfficeLookup() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${selected.name} Post Office ${selected.pincode} India`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-7 items-center rounded-md border border-rose-500/30 bg-rose-500/10 px-2 text-[10px] font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20"
+              >
+                <Navigation className="mr-1 h-3 w-3" /> Get Directions
+              </a>
+
               <Button
                 type="button"
                 variant="outline"
@@ -277,6 +513,7 @@ export function PostOfficeLookup() {
                 {copiedPin ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
                 {copiedPin ? "Copied PIN" : "Copy PIN"}
               </Button>
+
               <Button
                 type="button"
                 variant="outline"
@@ -292,6 +529,7 @@ export function PostOfficeLookup() {
                 {copiedAddress ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
                 {copiedAddress ? "Copied Address" : "Copy Address"}
               </Button>
+
               <Button
                 type="button"
                 variant="ghost"
@@ -306,6 +544,7 @@ export function PostOfficeLookup() {
                   <Bookmark className="h-4 w-4 text-muted-foreground hover:text-primary" />
                 )}
               </Button>
+
               <a
                 href="https://www.indiapost.gov.in/locate-postoffice"
                 target="_blank"
@@ -328,12 +567,15 @@ export function PostOfficeLookup() {
               <div className="font-semibold">{selected.state}</div>
             </div>
             <div className="p-2 bg-muted/40 rounded">
-              <div className="text-[9px] uppercase text-muted-foreground">Division</div>
-              <div className="font-semibold">{selected.division}</div>
+              <div className="text-[9px] uppercase text-muted-foreground">Division &amp; Region</div>
+              <div className="font-semibold truncate">{selected.division} / {selected.region}</div>
             </div>
             <div className="p-2 bg-muted/40 rounded">
-              <div className="text-[9px] uppercase text-muted-foreground">Branch Type</div>
-              <div className="font-semibold">{selected.branchType}</div>
+              <div className="text-[9px] uppercase text-muted-foreground">Hierarchy Chain</div>
+              <div className="font-semibold truncate">
+                {selected.relatedSuboffice ? `SO: ${selected.relatedSuboffice} · ` : ""}
+                HO: {selected.relatedHeadoffice || "N/A"}
+              </div>
             </div>
           </div>
 
@@ -365,9 +607,12 @@ export function PostOfficeLookup() {
             </div>
           ) : null}
         </div>
-              )}
-              <p className="mt-3 rounded-md border border-pink-200 bg-pink-50/60 p-2 text-[10px] leading-4 text-muted-foreground dark:border-pink-900 dark:bg-pink-950/20">Result data is supplied by a postal-code lookup provider, not presented as an official India Post API response. Verify service or delivery information on the India Post page above. PIN/place results are never used to infer booking rates or tariff zones.</p>
-            </Card>
+      )}
+
+      <p className="mt-3 rounded-md border border-pink-200 bg-pink-50/60 p-2 text-[10px] leading-4 text-muted-foreground dark:border-pink-900 dark:bg-pink-950/20">
+        Result data is supplied by postal-code provider records. Use the official India Post directory above for service or counter timings.
+      </p>
+    </Card>
   );
 }
 
