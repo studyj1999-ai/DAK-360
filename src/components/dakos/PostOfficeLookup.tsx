@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   MapPin, Search, ExternalLink, Loader2, Copy, Check, Bookmark, BookmarkCheck,
-  Compass, Navigation, Filter, Layers, Navigation2,
+  Compass, Navigation, Filter, Layers, Navigation2, AlertCircle, AlertTriangle,
+  RotateCcw, ShieldAlert, MapPinOff, ArrowRight, CornerDownRight, CheckCircle2,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,9 +12,12 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
 /* ─────────────────────────────────────────────────────────────────────
- * Find Post Office — live PIN/name lookup with GPS geolocation,
- * Haversine distance calculations in km, and office classification
- * filters (Head Post Office, Sub-Post Office, Branch Office).
+ * Find Post Office — Live PIN/name lookup with robust GPS handling:
+ * - Clear location permission states (prompt, granted, denied)
+ * - Actionable browser permission guidance
+ * - Instant manual district/city fallback
+ * - Granular error recovery states (Timeout, Signal, Reverse-geocode)
+ * - Haversine distance in km + Office classification filters (HO/SO/BO)
  * ───────────────────────────────────────────────────────────────────── */
 
 const POPULAR_PINS = [
@@ -25,10 +29,17 @@ const POPULAR_PINS = [
   { pin: "500001", label: "Hyderabad GPO" },
 ];
 
+const POPULAR_CITIES = [
+  "New Delhi", "Mumbai", "Bengaluru", "Hyderabad", "Pune",
+  "Chennai", "Kolkata", "Ahmedabad", "Jaipur", "Lucknow", "Patna",
+];
+
 export type OfficeTypeFilter = "ALL" | "HO" | "SO" | "BO";
 
+type GpsErrorType = "PERMISSION_DENIED" | "POSITION_UNAVAILABLE" | "TIMEOUT" | "REVERSE_GEOCODE_FAILED" | "NOT_SUPPORTED" | null;
+
 function calculateHaversineDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const R = 6371; // Earth's radius in km
+  const R = 6371; // Earth radius in km
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
   const a =
@@ -44,6 +55,8 @@ export function PostOfficeLookup() {
   const [typeFilter, setTypeFilter] = useState<OfficeTypeFilter>("ALL");
   const [loading, setLoading] = useState(false);
   const [gpsLoading, setGpsLoading] = useState(false);
+  const [gpsError, setGpsError] = useState<GpsErrorType>(null);
+  const [permissionStatus, setPermissionStatus] = useState<"prompt" | "granted" | "denied" | "unknown">("unknown");
   const [userCoords, setUserCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [userLocationName, setUserLocationName] = useState<string>("");
   const [postOffices, setPostOffices] = useState<any[]>([]);
@@ -53,14 +66,35 @@ export function PostOfficeLookup() {
   const [mapLoading, setMapLoading] = useState(false);
   const [copiedPin, setCopiedPin] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
-  const [savedPoList, setSavedPoList] = useState<string[]>(() => {
+  const [savedPoList, setSavedPoList] = useState<string[]>([]);
+
+  // Safe SSR hydration check for saved bookmarks
+  useEffect(() => {
     try {
       const saved = localStorage.getItem("dak360_saved_pos");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
+      if (saved) setSavedPoList(JSON.parse(saved));
+    } catch {}
+  }, []);
+
+  // Monitor browser geolocation permission state where supported
+  useEffect(() => {
+    if (typeof navigator !== "undefined" && "permissions" in navigator && navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: "geolocation" as PermissionName })
+        .then((permission) => {
+          setPermissionStatus(permission.state);
+          permission.onchange = () => {
+            setPermissionStatus(permission.state);
+            if (permission.state === "granted") {
+              setGpsError(null);
+            }
+          };
+        })
+        .catch(() => {
+          setPermissionStatus("unknown");
+        });
     }
-  });
+  }, []);
 
   const runDirectSearch = async (targetQuery: string, mode: "pin" | "name") => {
     const q = targetQuery.trim();
@@ -69,6 +103,7 @@ export function PostOfficeLookup() {
     setSearchMode(mode);
     setLoading(true);
     setErrorMsg("");
+    setGpsError(null);
     setPostOffices([]);
     setSelected(null);
     setGeo(null);
@@ -79,10 +114,10 @@ export function PostOfficeLookup() {
       if (data.status === "success" && data.postOffices?.length > 0) {
         setPostOffices(data.postOffices);
       } else {
-        setErrorMsg(data.message || "No post offices found. Try a different PIN code or name.");
+        setErrorMsg(data.message || `No post offices found for "${q}". Try checking the PIN code or search by city name.`);
       }
     } catch (e) {
-      setErrorMsg("The lookup could not be reached just now — check your connection and tap Search again.");
+      setErrorMsg("Network error: Could not reach the postal directory. Please check your internet connection.");
     } finally {
       setLoading(false);
     }
@@ -92,23 +127,25 @@ export function PostOfficeLookup() {
     await runDirectSearch(query, searchMode);
   };
 
-  // Live GPS geolocation handler
+  // Live GPS Geolocation with clear error code handling
   const handleFindNearest = () => {
-    if (!navigator.geolocation) {
-      setErrorMsg("GPS Geolocation is not supported by your current browser.");
+    if (typeof window === "undefined" || !navigator.geolocation) {
+      setGpsError("NOT_SUPPORTED");
       return;
     }
 
     setGpsLoading(true);
+    setGpsError(null);
     setErrorMsg("");
 
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords;
         setUserCoords({ lat: latitude, lon: longitude });
+        setPermissionStatus("granted");
 
         try {
-          // Reverse-geocode coordinates to find user's current PIN code and locality
+          // Reverse-geocode coordinates to identify locality and PIN code
           const geoRes = await fetch(`/api/geocode?lat=${latitude}&lon=${longitude}`);
           const geoData = await geoRes.json();
 
@@ -120,28 +157,35 @@ export function PostOfficeLookup() {
 
             if (foundPin && foundPin.length === 6) {
               await runDirectSearch(foundPin, "pin");
-            } else {
+            } else if (locality) {
               // Fallback to searching locality name
               await runDirectSearch(locality, "name");
+            } else {
+              setGpsError("REVERSE_GEOCODE_FAILED");
             }
           } else {
-            setErrorMsg("Could not detect PIN code for your GPS location. Please enter a PIN manually.");
+            setGpsError("REVERSE_GEOCODE_FAILED");
           }
         } catch (e) {
-          setErrorMsg("Could not resolve location coordinates. Try entering a PIN code.");
+          setGpsError("REVERSE_GEOCODE_FAILED");
         } finally {
           setGpsLoading(false);
         }
       },
       (err) => {
         setGpsLoading(false);
-        if (err.code === 1) {
-          setErrorMsg("Location access was denied. Please allow GPS permissions or search by PIN code.");
+        if (err.code === 1) { // GeolocationPositionError.PERMISSION_DENIED
+          setPermissionStatus("denied");
+          setGpsError("PERMISSION_DENIED");
+        } else if (err.code === 2) { // GeolocationPositionError.POSITION_UNAVAILABLE
+          setGpsError("POSITION_UNAVAILABLE");
+        } else if (err.code === 3) { // GeolocationPositionError.TIMEOUT
+          setGpsError("TIMEOUT");
         } else {
-          setErrorMsg("GPS location request timed out. Please enter your PIN code manually.");
+          setGpsError("POSITION_UNAVAILABLE");
         }
       },
-      { timeout: 10000, enableHighAccuracy: true }
+      { timeout: 12000, enableHighAccuracy: true, maximumAge: 60000 }
     );
   };
 
@@ -238,7 +282,7 @@ export function PostOfficeLookup() {
   return (
     <Card className="p-4 space-y-3">
       {/* ── Title Header ── */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <MapPin className="h-4 w-4 text-primary" />
           <h3 className="font-bold text-sm">Find Post Office</h3>
@@ -250,9 +294,17 @@ export function PostOfficeLookup() {
           variant="outline"
           onClick={handleFindNearest}
           disabled={gpsLoading}
-          className="h-7 text-xs gap-1.5 border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 font-semibold"
+          className={`h-7 text-xs gap-1.5 font-semibold ${
+            permissionStatus === "denied"
+              ? "border-amber-500/30 text-amber-700 dark:text-amber-400 bg-amber-50/50 dark:bg-amber-950/20"
+              : "border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+          }`}
         >
-          {gpsLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Navigation2 className="h-3.5 w-3.5" />}
+          {gpsLoading ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <Navigation2 className="h-3.5 w-3.5" />
+          )}
           <span>{gpsLoading ? "Detecting GPS..." : "Find Nearest (GPS)"}</span>
         </Button>
       </div>
@@ -261,26 +313,95 @@ export function PostOfficeLookup() {
         Search any post office in India by 6-digit PIN code, office name, or use on-device GPS to locate your nearest post offices with live distance in km.
       </p>
 
+      {/* ── Granular Location Permission & GPS Error Banner ── */}
+      {gpsError && (
+        <div className="p-3 rounded-lg border text-xs space-y-2 bg-amber-50/70 border-amber-500/30 dark:bg-amber-950/30 dark:border-amber-900/50">
+          <div className="flex items-start gap-2">
+            {gpsError === "PERMISSION_DENIED" ? (
+              <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            ) : (
+              <MapPinOff className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            )}
+            <div className="flex-1 min-w-0">
+              <div className="font-bold text-amber-900 dark:text-amber-200">
+                {gpsError === "PERMISSION_DENIED" && "Location Access Denied"}
+                {gpsError === "POSITION_UNAVAILABLE" && "GPS Signal Unavailable"}
+                {gpsError === "TIMEOUT" && "GPS Location Request Timed Out"}
+                {gpsError === "REVERSE_GEOCODE_FAILED" && "Coordinates Found, PIN Not Detected"}
+                {gpsError === "NOT_SUPPORTED" && "Geolocation Not Supported"}
+              </div>
+
+              <div className="text-[11px] text-amber-800 dark:text-amber-300 mt-0.5 leading-relaxed">
+                {gpsError === "PERMISSION_DENIED" && (
+                  <span>
+                    Your browser or device has blocked location access. Tap the lock/tune icon in your address bar, enable <strong>Location</strong>, and try again — or pick a city below.
+                  </span>
+                )}
+                {gpsError === "POSITION_UNAVAILABLE" && (
+                  <span>
+                    Your device could not get a GPS fix. Please ensure location services are turned on in your device settings or use the manual search below.
+                  </span>
+                )}
+                {gpsError === "TIMEOUT" && (
+                  <span>
+                    Location lookup took longer than 12 seconds. Tap <strong>Retry GPS</strong> or use the manual city/PIN search below.
+                  </span>
+                )}
+                {gpsError === "REVERSE_GEOCODE_FAILED" && (
+                  <span>
+                    We detected coordinates ({userCoords ? `${userCoords.lat.toFixed(2)}°N, ${userCoords.lon.toFixed(2)}°E` : "your area"}), but could not match an official PIN. Please enter your PIN or city name manually.
+                  </span>
+                )}
+                {gpsError === "NOT_SUPPORTED" && (
+                  <span>This browser does not support HTML5 geolocation. Please search manually by PIN code or city.</span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Action buttons inside error banner */}
+          <div className="flex items-center gap-2 pt-1 border-t border-amber-200 dark:border-amber-900/50 flex-wrap">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={handleFindNearest}
+              disabled={gpsLoading}
+              className="h-6 text-[10px] px-2 font-semibold bg-white dark:bg-card border-amber-400 text-amber-900 dark:text-amber-200"
+            >
+              <RotateCcw className="h-3 w-3 mr-1" /> Retry GPS
+            </Button>
+            <button
+              type="button"
+              onClick={() => { setSearchMode("name"); setGpsError(null); }}
+              className="text-[10px] font-bold text-amber-900 dark:text-amber-200 hover:underline flex items-center gap-0.5"
+            >
+              Switch to Manual Search <ArrowRight className="h-2.5 w-2.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Mode toggle */}
       <div className="flex gap-1 p-0.5 bg-muted rounded-md">
         <button
-          onClick={() => { setSearchMode("pin"); setQuery(""); setPostOffices([]); setErrorMsg(""); }}
+          onClick={() => { setSearchMode("pin"); setQuery(""); setPostOffices([]); setErrorMsg(""); setGpsError(null); }}
           className={`flex-1 py-1 text-xs font-medium rounded transition-colors ${searchMode === "pin" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}
         >
           Search by PIN
         </button>
         <button
-          onClick={() => { setSearchMode("name"); setQuery(""); setPostOffices([]); setErrorMsg(""); }}
+          onClick={() => { setSearchMode("name"); setQuery(""); setPostOffices([]); setErrorMsg(""); setGpsError(null); }}
           className={`flex-1 py-1 text-xs font-medium rounded transition-colors ${searchMode === "name" ? "bg-card text-primary shadow-sm" : "text-muted-foreground"}`}
         >
-          Search by Name
+          Search by Name / City
         </button>
       </div>
 
       {/* Search input */}
       <div className="flex gap-2">
         <Input
-          placeholder={searchMode === "pin" ? "Enter 6-digit PIN code (e.g. 110001)" : "Enter post office name (e.g. Connaught Place)"}
+          placeholder={searchMode === "pin" ? "Enter 6-digit PIN code (e.g. 110001)" : "Enter office, district, or city (e.g. Connaught Place)"}
           value={query}
           onChange={(e) => {
             if (searchMode === "pin") {
@@ -303,31 +424,69 @@ export function PostOfficeLookup() {
         </Button>
       </div>
 
-      {/* Quick Metro PIN Chips */}
-      <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-        <span className="text-muted-foreground font-semibold">⚡ Quick Metros:</span>
-        {POPULAR_PINS.map((mp) => (
-          <button
-            key={mp.pin}
-            type="button"
-            onClick={() => runDirectSearch(mp.pin, "pin")}
-            className="rounded bg-muted/60 px-2 py-0.5 font-medium hover:bg-primary/10 hover:text-primary transition-colors"
-          >
-            {mp.pin} <span className="text-muted-foreground">({mp.label.split(" ")[0]})</span>
-          </button>
-        ))}
+      {/* ── Manual Location Fallback: Popular Metros & Cities ── */}
+      <div className="space-y-1.5 pt-0.5">
+        <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+          <span className="text-muted-foreground font-semibold">⚡ Quick Metros:</span>
+          {POPULAR_PINS.map((mp) => (
+            <button
+              key={mp.pin}
+              type="button"
+              onClick={() => runDirectSearch(mp.pin, "pin")}
+              className="rounded bg-muted/60 px-2 py-0.5 font-medium hover:bg-primary/10 hover:text-primary transition-colors"
+            >
+              {mp.pin} <span className="text-muted-foreground">({mp.label.split(" ")[0]})</span>
+            </button>
+          ))}
+        </div>
+
+        {/* City fallback chips */}
+        <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+          <span className="text-muted-foreground font-semibold">📍 Major Districts:</span>
+          {POPULAR_CITIES.slice(0, 7).map((city) => (
+            <button
+              key={city}
+              type="button"
+              onClick={() => runDirectSearch(city, "name")}
+              className="rounded bg-muted/50 px-2 py-0.5 font-medium hover:bg-primary/10 hover:text-primary transition-colors text-slate-600 dark:text-slate-400"
+            >
+              {city}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Error / Feedback */}
+      {/* Search Error / Feedback */}
       {errorMsg && (
-        <div className="p-2.5 text-xs text-red-600 bg-red-50 dark:bg-red-950/30 dark:text-red-400 rounded-md">
-          {errorMsg}
+        <div className="p-3 text-xs text-red-600 bg-red-50 dark:bg-red-950/30 dark:text-red-400 rounded-md flex items-start gap-2">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          <div className="flex-1 min-w-0">
+            <div className="font-semibold">{errorMsg}</div>
+            <div className="text-[10px] text-muted-foreground mt-1 flex items-center gap-2">
+              <span>Try checking:</span>
+              <button
+                type="button"
+                onClick={() => { setSearchMode("name"); setQuery("GPO"); }}
+                className="underline hover:text-foreground font-medium"
+              >
+                Search "GPO"
+              </button>
+              <span>·</span>
+              <button
+                type="button"
+                onClick={() => runDirectSearch("110001", "pin")}
+                className="underline hover:text-foreground font-medium"
+              >
+                Reset to 110001
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
       {/* User GPS Active Status Banner */}
-      {userCoords && (
-        <div className="p-2 rounded bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300">
+      {userCoords && !gpsError && (
+        <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300">
           <div className="flex items-center gap-1.5 truncate">
             <Compass className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
             <span className="truncate">
@@ -404,7 +563,7 @@ export function PostOfficeLookup() {
       {postOffices.length > 0 && (
         <div className="space-y-1.5 max-h-72 overflow-y-auto dak-scroll">
           {filteredOffices.length === 0 ? (
-            <div className="p-4 text-center text-xs text-muted-foreground bg-muted/20 rounded">
+            <div className="p-4 text-center text-xs text-muted-foreground bg-muted/20 rounded-lg">
               No post offices match the selected "{typeFilter}" classification filter.
             </div>
           ) : (
