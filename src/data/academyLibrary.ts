@@ -169,35 +169,6 @@ export const academyBooks: AcademyBook[] = [
       byId("ch-27-letterbox-beat-village-postman"),
     ],
   },
-  {
-    id: "book-official-website-products",
-    title: "India Post Website — Products & Services",
-    shortTitle: "Official Website",
-    tagline: "The syllabus's named reference — word for word",
-    description:
-      "The Products and Services portfolio exactly as the exam syllabus names it — 'Reference: India Post website'. Every product page transcribed word by word, line by line from indiapost.gov.in: the domestic mail family (Letter, Letter Card, Post Card, Book Post, Literature for the Blind, Periodical Post, Registered Newspaper, Gyan Post), India Post Parcel (Retail, Last Mile, Contractual), the Speed Post family with every tariff table, discount structure and transit norm, the guaranteed 24/48 Speed Post, the complete Domestic Tariff table with the Money Order provisions, and International Mail with Retail Post — all as published on the official website (pages last updated 30.10.2026).",
-    edition: "indiapost.gov.in · retrieved 12 Nov 2026",
-    icon: "postman",
-    palette: {
-      gradient: "from-cyan-600 via-sky-500 to-blue-400",
-      softBanner: "from-cyan-50 via-sky-50 to-blue-50 dark:from-cyan-950/40 dark:via-sky-950/30 dark:to-blue-950/20",
-      chip: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-      edge: "border-l-cyan-500",
-      badge: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-300",
-    },
-    examPapers: ["Paper I · Part A — Products & Services (India Post website reference)"],
-    chapters: [
-      byId("ch-35-letter-official-website"),
-      byId("ch-36-lettercard-postcard-bookpost-official"),
-      byId("ch-37-printed-matter-official-website"),
-      byId("ch-38-india-post-parcel-official"),
-      byId("ch-39-speed-post-official"),
-      byId("ch-40-contractual-logistics-official"),
-      byId("ch-41-speed-post-24-48-official"),
-      byId("ch-42-domestic-tariff-money-order-official"),
-      byId("ch-43-international-retail-post-official"),
-    ],
-  },
 ];
 
 // ============================================================================

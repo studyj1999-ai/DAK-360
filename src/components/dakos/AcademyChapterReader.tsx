@@ -272,7 +272,7 @@ function SectionBlockView({
   pack: ChapterVisualPack | null;
 }) {
   if (block.kind === "para") {
-    return <p className="text-[15px] leading-8 text-foreground/90">{block.text}</p>;
+    return <p className="text-sm sm:text-[15px] leading-relaxed text-foreground/90">{block.text}</p>;
   }
 
   if (block.kind === "card") {
@@ -283,7 +283,7 @@ function SectionBlockView({
           <p className={`break-words text-[12px] font-black uppercase tracking-[0.1em] ${tint.label}`}>{block.title}</p>
         </div>
         <div className="min-w-0 p-4 sm:p-5">
-          <p className="break-words text-[15px] leading-8 text-foreground/90 [overflow-wrap:anywhere]">{block.text}</p>
+          <p className="break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">{block.text}</p>
           {block.source && (
             <p className="mt-3 font-mono text-[10px] text-muted-foreground">{block.source}</p>
           )}
@@ -449,7 +449,7 @@ function SectionBlockView({
           </div>
           <div className="mt-4 space-y-3.5 border-t border-border/60 pt-4">
             {block.body.map((para, pi) => (
-              <p key={pi} className="break-words text-[15px] leading-8 text-foreground/90 [overflow-wrap:anywhere]">
+              <p key={pi} className="break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">
                 {para}
               </p>
             ))}
@@ -502,7 +502,7 @@ function SectionBlockView({
           {block.term}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="break-words text-[15px] leading-8 text-foreground/90 [overflow-wrap:anywhere]">{block.text}</p>
+          <p className="break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">{block.text}</p>
           {block.source && <p className="mt-2.5 break-words font-mono text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{block.source}</p>}
         </div>
       </div>
@@ -585,7 +585,7 @@ function SectionBlockView({
           <span className={`break-words text-[10px] font-black uppercase tracking-[0.16em] [overflow-wrap:anywhere] ${tone.label}`}>{tone.name}</span>
         </p>
         <p className="mt-2.5 break-words text-[15px] font-black leading-6 [overflow-wrap:anywhere]">{block.title}</p>
-        <p className="mt-1.5 break-words text-[15px] leading-8 text-foreground/90 [overflow-wrap:anywhere] whitespace-pre-line">{block.text}</p>
+        <p className="mt-1.5 break-words text-sm sm:text-[15px] leading-relaxed text-foreground/90 [overflow-wrap:anywhere] whitespace-pre-line">{block.text}</p>
       </aside>
     );
   }
@@ -1057,51 +1057,74 @@ export default function AcademyChapterReader({
       </div>
 
       {/* ── Chapter hero + glance stats (the flow's opening) ───────────── */}
-      <header className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${book.palette.gradient} p-6 text-white shadow-xl sm:p-9`}>
-        <div className="absolute -right-8 -top-10 select-none text-[11rem] font-black leading-none text-white/15 sm:text-[15rem]" aria-hidden>
+      <header className={`relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${book.palette.gradient} p-5 text-white shadow-lg sm:p-7`}>
+        <div className="absolute -right-8 -top-10 select-none text-[8rem] font-black leading-none text-white/10 sm:text-[12rem]" aria-hidden>
           {indexInBook + 1}
         </div>
         <div className="relative max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
-              <BookOpen className="h-3.5 w-3.5" /> {book.shortTitle} · Chapter {indexInBook + 1}
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+              <BookOpen className="h-3 w-3" /> {book.shortTitle} · Ch {indexInBook + 1}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
-              <GraduationCap className="h-3.5 w-3.5" /> {paperTag} · {examTrack.shortLabel}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+              <GraduationCap className="h-3 w-3" /> {paperTag}
             </span>
             {alsoIn && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-amber-50 backdrop-blur-sm">
-                <Compass className="h-3.5 w-3.5" /> Also asked in {alsoIn}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/40 bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-100 backdrop-blur-sm">
+                <Compass className="h-3 w-3" /> Also in {alsoIn}
               </span>
             )}
           </div>
-          <h1 className="mt-4 break-words text-2xl font-black leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-4xl">{chapter.syllabusTopic}</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/85">{chapter.subject} · one continuous read, presented in the syllabus&apos;s own order.</p>
-          <div className="mt-4 flex flex-wrap items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em]">
-            <span className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">
-              <GraduationCap className="h-3 w-3" /> {examTrack.shortLabel}
-            </span>
-            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
-            <span className="inline-flex items-center rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">{paperTag}</span>
-            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
-            <span className="inline-flex items-center rounded-lg border border-white/25 bg-white/10 px-2 py-1 backdrop-blur-sm">{book.shortTitle}</span>
-            <ChevronRight className="h-3 w-3 text-white/50" aria-hidden />
-            <span className="inline-flex items-center gap-1 rounded-lg border border-white/40 bg-white/25 px-2 py-1 text-white backdrop-blur-sm">
-              <ListChecks className="h-3 w-3" /> Syllabus topic
-            </span>
-          </div>
+          <h1 className="mt-2.5 break-words text-xl font-black leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-2xl md:text-3xl">{chapter.syllabusTopic}</h1>
+          <p className="mt-1.5 max-w-2xl text-xs sm:text-sm leading-relaxed text-white/90">{chapter.subject} · syllabus-aligned continuous study.</p>
         </div>
       </header>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Chapter at a glance">
-        <StatTile icon={<Clock3 className="h-5 w-5" />} value={minutes} suffix=" min" label="Reading time" />
-        <StatTile icon={<ListOrdered className="h-5 w-5" />} value={chapter.examFocus.length} label="Exam pointers" />
-        <StatTile
-          icon={<Scale className="h-5 w-5" />}
-          value={hasDictionary ? dictionary.length : sectionsMode ? studyCards : rules.length}
-          label={hasDictionary ? "Definitions" : sectionsMode ? "Study cards" : "Key rules"}
-        />
-        <StatTile icon={<NotebookPen className="h-5 w-5" />} value={pyqs.length} label="PYQ practice" />
+      {/* ── Streamlined, compact glance stats bar ── */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Chapter at a glance">
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <Clock3 className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{minutes} min</p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">Reading time</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <ListOrdered className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{chapter.examFocus.length}</p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">Exam pointers</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400">
+            <Scale className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">
+              {hasDictionary ? dictionary.length : sectionsMode ? studyCards : rules.length}
+            </p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
+              {hasDictionary ? "Definitions" : sectionsMode ? "Study cards" : "Key rules"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 sm:p-3 shadow-2xs">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <NotebookPen className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{pyqs.length}</p>
+            <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">PYQ practice</p>
+          </div>
+        </div>
       </div>
 
       {/* ── Reading body: page rail + the continuous flow ──────────────── */}
@@ -1137,7 +1160,7 @@ export default function AcademyChapterReader({
         {/* The continuous chapter — every page in one flow, the page
             number following the scroll. */}
         <article
-          className="mx-auto w-full min-w-0 max-w-3xl space-y-14 sm:space-y-16"
+          className="mx-auto w-full min-w-0 max-w-3xl space-y-8 sm:space-y-10"
           aria-label={`Chapter content — ${totalPages} pages`}
           onClick={(event) => {
             // Kindle-style: a tap on the reading area toggles the HUD;
@@ -1162,7 +1185,7 @@ export default function AcademyChapterReader({
                   <SectionHeading index={i + 1} label="Introduction" icon={Sparkles} tag={chapter.subject} />
                   {/* The lead — what this chapter is, with a drop cap */}
                   <div className="rounded-2xl border border-border border-l-4 border-l-amber-400/90 bg-card p-5 shadow-sm dark:border-l-amber-600/80 sm:p-7">
-                    <p className="text-base leading-8 text-foreground/90 first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground sm:text-lg sm:leading-9">
+                    <p className="text-sm sm:text-base leading-relaxed text-foreground/90 first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground sm:text-base sm:leading-relaxed">
                       {chapter.brief?.lead ?? chapter.beginnerExplanation}
                     </p>
                   </div>
@@ -1191,7 +1214,7 @@ export default function AcademyChapterReader({
                       <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
                         <Compass className="h-3.5 w-3.5" aria-hidden /> Why this topic is examined
                       </p>
-                      <p className="mt-2.5 text-[15px] leading-8 text-foreground/85">
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/85">
                         {chapter.brief?.why ?? chapter.whyThisTopicExists}
                       </p>
                     </div>
@@ -1199,7 +1222,7 @@ export default function AcademyChapterReader({
                       <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-rose-700 dark:text-rose-300">
                         <Mail className="h-3.5 w-3.5" aria-hidden /> Seen at the counter
                       </p>
-                      <p className="mt-2.5 text-[15px] leading-8 text-foreground/85">
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/85">
                         {chapter.brief?.example ?? chapter.realPostalExample}
                       </p>
                     </div>
@@ -1267,7 +1290,7 @@ export default function AcademyChapterReader({
                   <div className={`rounded-2xl border bg-card p-5 shadow-sm sm:p-7 ${book.palette.edge} border-l-4`}>
                     <div className="space-y-5">
                       {paragraphs.map((paragraph, pi) => (
-                        <p key={pi} className={`text-[15px] leading-8 text-foreground/90 ${pi === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground" : ""}`}>
+                        <p key={pi} className={`text-sm sm:text-[15px] leading-relaxed text-foreground/90 ${pi === 0 ? "first-letter:float-left first-letter:mr-2 first-letter:text-4xl first-letter:font-black first-letter:leading-[0.9] first-letter:text-foreground" : ""}`}>
                           {paragraph}
                         </p>
                       ))}
@@ -1276,7 +1299,7 @@ export default function AcademyChapterReader({
                           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">
                             Study deeper — {block.heading}
                           </p>
-                          <p className="mt-2 text-[15px] leading-8 text-foreground/90">{block.text}</p>
+                          <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-foreground/90">{block.text}</p>
                         </div>
                       ))}
                     </div>
