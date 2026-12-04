@@ -19,7 +19,7 @@ import { CHAPTERS } from './study'
 const zoneRow = (rates: Record<string, number>) =>
   [rates.local, rates.withinState, rates.zoneMetro, rates.otherStates].map((n) => `₹${n}`).join('/')
 
-function mailSection(): string {
+export function mailSection(): string {
   const lines: string[] = []
   lines.push(`DOMESTIC MAIL (Schedule I, Post Office Regulations 2024; verified ${RATES_UPDATED}):`)
   for (const t of DOMESTIC_TARIFF) {
@@ -41,7 +41,7 @@ function mailSection(): string {
   return lines.join('\n')
 }
 
-function parcelSection(): string {
+export function parcelSection(): string {
   const lines: string[] = []
   lines.push(
     `PARCELS (effective 01.08.2026, S.O. 4241(E); GST extra; columns ${Object.values(PARCEL_ZONE_LABELS).join('/')}; ${PARCEL_RULES.join(' ')})`,
@@ -68,7 +68,7 @@ function parcelSection(): string {
   return lines.join('\n')
 }
 
-function savingsSection(): string {
+export function savingsSection(): string {
   const lines: string[] = []
   lines.push(`SMALL SAVINGS (${POSB_RATES_QUARTER}; rates unchanged since 1 April 2021):`)
   for (const r of POSB_RATE_TABLE) lines.push(`- ${r.scheme}: ${r.rate} (${r.freq})`)
@@ -81,7 +81,7 @@ function savingsSection(): string {
   return lines.join('\n')
 }
 
-function ippbSection(): string {
+export function ippbSection(): string {
   const lines: string[] = []
   lines.push(
     `IPPB (verified from ippbonline.bank.in): ${IPPB_ABOUT.setup} Model: ${IPPB_ABOUT.model} MD&CEO: ${IPPB_ABOUT.ceo}. Contact: ${IPPB_ABOUT.contact.phone}, email ${IPPB_ABOUT.contact.email}.`,
@@ -101,7 +101,7 @@ function ippbSection(): string {
   return lines.join('\n')
 }
 
-function pliSection(): string {
+export function pliSection(): string {
   const lines: string[] = []
   lines.push('PLI/RPLI (bonus FY 2026-27, effective 1 April 2026):')
   for (const p of [...PLI_POLICIES, ...RPLI_POLICIES]) {
@@ -118,7 +118,7 @@ function pliSection(): string {
   return lines.join('\n')
 }
 
-function rulesSection(): string {
+export function rulesSection(): string {
   const lines: string[] = []
   lines.push('OFFICIAL RULES:')
   for (const t of RULE_TOPICS) {
@@ -139,7 +139,7 @@ function studySection(): string {
 }
 
 /** Compact grounding for the international module. */
-function internationalSection(): string {
+export function internationalSection(): string {
   const i = INTERNATIONAL
   return `INTERNATIONAL: ${i.destinations} destinations. Weight limits: ${i.weightLimits.join('; ')}. Fees: ${i.fees
     .map((f) => `${f.product} = ${f.fee}`)

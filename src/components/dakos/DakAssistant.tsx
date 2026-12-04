@@ -32,6 +32,32 @@ interface Message {
   knowledgeBankHits?: { notes: number; pyqs: number };
   liveWebHits?: number;
   externalApiHits?: number;
+  sources?: SourceRef[];
+}
+
+interface SourceRef {
+  n: number;
+  title: string;
+  url: string | null;
+  authority: string | null;
+  sourceType: string;
+  issuedOn: string | null;
+  retrievedAt: string | null;
+}
+
+const SOURCE_TYPE_LABEL: Record<string, string> = {
+  "official-page": "indiapost.gov.in",
+  "official-circular": "Official order",
+  "verified-data": "Verified rate book",
+  "academy-notes": "Academy notes",
+  uploaded: "Official document",
+};
+
+function formatSourceDate(s: SourceRef): string | null {
+  const d = s.issuedOn ?? s.retrievedAt;
+  if (!d) return null;
+  const label = s.issuedOn ? "Issued" : "Checked";
+  return `${label} ${new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`;
 }
 
 const QUICK_PROMPTS = [
@@ -129,6 +155,7 @@ export default function DakAssistant({
           knowledgeBankHits: data.knowledgeBankHits,
           liveWebHits: data.liveWebHits,
           externalApiHits: data.externalApiHits,
+          sources: Array.isArray(data.sources) ? data.sources : undefined,
         },
       ]);
     } catch (error) {
@@ -356,6 +383,36 @@ export default function DakAssistant({
                 {message.role === "assistant" ? (
                   <div className="space-y-1">
                     {renderContent(message.content)}
+                    {message.sources && message.sources.length > 0 && (
+                      <div className="mt-3 border-t border-border pt-2">
+                        <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">Sources</p>
+                        <ol className="space-y-1">
+                          {message.sources.map((src) => {
+                            const meta = [SOURCE_TYPE_LABEL[src.sourceType] ?? src.sourceType, formatSourceDate(src)]
+                              .filter(Boolean)
+                              .join(" · ");
+                            const body = (
+                              <>
+                                <span className="font-bold text-violet-700 dark:text-violet-300">[S{src.n}]</span>{" "}
+                                <span className="break-words [overflow-wrap:anywhere]">{src.title}</span>
+                                <span className="block text-[10px] text-muted-foreground">{meta}</span>
+                              </>
+                            );
+                            return (
+                              <li key={src.n} className="text-[11px] leading-snug">
+                                {src.url ? (
+                                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                                    {body}
+                                  </a>
+                                ) : (
+                                  body
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <p className="whitespace-pre-wrap">{message.content}</p>

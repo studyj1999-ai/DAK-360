@@ -21,7 +21,8 @@ import {
   type PYQItem,
   type StudyNote,
 } from "@/data/examKnowledgeBank";
-import { searchKnowledge } from "@/lib/knowledgeSearch";
+import { searchKnowledgeBase as searchPostalKnowledge } from "@/server/rag/search";
+import { formatPassages, type Citation } from "@/server/rag/answer";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -53,6 +54,7 @@ Use short headings and compact bullets only when they improve readability. Keep 
 export async function POST(req: NextRequest) {
   try {
     const { message, history = [], role = "ASPIRANT", style = "balanced" } = await req.json();
+    const roleKeyEarly = String(role).toUpperCase();
 
     if (!message || typeof message !== "string") {
       return NextResponse.json(
@@ -61,26 +63,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // ─── RAG Layer 0: Search Knowledge Layer (uploaded PDF text files) ───
-    // In-process call to the shared search library. The old self-HTTP round
-    // trip (`${origin}/api/knowledge/query`) was slow and fragile on
-    // serverless — double the cold starts and breaks under host rewrites.
+    // ─── RAG Layer 0: Postal Knowledge Base (Supabase, versioned) ───
+    // Official India Post pages, verified rate book, official order titles
+    // and manual-cited Academy notes. Only current versions are searched.
+    // Follow-up questions borrow the previous user turn for context.
     let knowledgeLayerContext = "";
     const knowledgeLayerSources: string[] = [];
+    let citations: Citation[] = [];
     try {
-      const klResults = await searchKnowledge(message, 5);
-      if (klResults.length > 0) {
-        knowledgeLayerContext = "\n\n=== KNOWLEDGE LAYER — EXTRACTED FROM UPLOADED PDFs ===\n";
-        klResults.forEach((result, i) => {
-          knowledgeLayerContext += `\n[Source ${i + 1}: ${result.category}/${result.filename} (chunk ${result.chunkId}, relevance: ${(result.score * 100).toFixed(1)}%)]\n`;
-          knowledgeLayerContext += `${result.text}\n`;
-          knowledgeLayerSources.push(`${result.category}/${result.filename}`);
-        });
-        knowledgeLayerContext += "\n=== END KNOWLEDGE LAYER ===\n";
-        knowledgeLayerContext += "\nIMPORTANT: The above text was extracted from official India Post PDFs uploaded to DAK 360. Use this as primary source material. Cite the category and filename when answering.";
+      const prevUser = [...(history as { role: string; content: string }[])].reverse().find((h) => h.role === "user");
+      const query = prevUser && message.length < 80 ? `${prevUser.content} ${message}` : message;
+      const passages = await searchPostalKnowledge(query, { limit: 8, corpus: roleKeyEarly === "ASPIRANT" ? "academy" : "operations" });
+      const built = formatPassages(passages);
+      citations = built.citations;
+      if (built.text) {
+        knowledgeLayerContext = `\n\n=== POSTAL KNOWLEDGE BASE — NUMBERED SOURCES ===\n${built.text}\n=== END SOURCES ===\n`;
+        knowledgeLayerSources.push(...citations.map((c) => `[S${c.n}] ${c.title}`));
       }
-    } catch (e) {
-      // Knowledge layer unavailable — continue without it
+    } catch {
+      // Knowledge base unavailable — continue with the remaining layers
     }
 
     // ─── RAG Layer 1: Search Exam Knowledge Bank (PYQs + Study Notes) ───
@@ -319,7 +320,7 @@ export async function POST(req: NextRequest) {
     const styleContext = STYLE_GUIDANCE[styleKey] ? `\n\n${STYLE_GUIDANCE[styleKey]}` : "";
 
     const systemContent = SYSTEM_PROMPT + "\n\n" + roleContext + styleContext +
-      (knowledgeLayerContext ? `\n\nYou have access to the following retrieved context from the DAK 360 Knowledge Layer (text extracted from official uploaded India Post PDFs — manuals, guides, circulars, exam papers). THIS IS YOUR HIGHEST PRIORITY SOURCE — cite the category and filename:${knowledgeLayerContext}` : "") +
+      (knowledgeLayerContext ? `\n\nPOSTAL KNOWLEDGE BASE — YOUR HIGHEST-PRIORITY EVIDENCE. Take rates, limits, fees, eligibility, documents, procedures and rule numbers from these numbered sources and cite them inline as [S1], [S2]. Prefer official pages and the verified rate book over Academy notes when they differ. A source marked 'title only' proves an order exists, not what it says. If these sources and the other context do not cover a point, say you have no official source for it instead of guessing:${knowledgeLayerContext}` : "\n\nNo Postal Knowledge Base source matched this question. Do not state rates, limits or rule numbers from memory; say what should be verified and where.") +
       (knowledgeBankContext ? `\n\nYou also have context from the DAK 360 Exam Knowledge Bank (PYQs + Study Notes verified against PO Guide, Postal Manuals). Cite PYQ IDs and Study Note IDs when relevant:${knowledgeBankContext}` : "") +
       (externalApiContext ? `\n\nYou also have LIVE EXTERNAL API RESULTS — real-time data fetched from free public APIs. Use this for: pincode/post office lookups (India Post API), weather (Open-Meteo), Indian public holidays (Nager.Date), and IFSC bank code lookup (Razorpay). Present this data directly to the user in a clean format:${externalApiContext}` : "") +
           (liveWebContext ? `\n\nYou also have LIVE WEB SEARCH RESULTS — real-time data from the internet about India Post. Use this only as a current-information lead and cite URLs. When the user asks for an official update, use a first-party India Post / Government URL; otherwise state that a result is live-web information, not officially verified:${liveWebContext}` : "") +
@@ -349,13 +350,10 @@ export async function POST(req: NextRequest) {
       aiProvider = "none";
 
       if (knowledgeLayerContext) {
-        const chunks = knowledgeLayerContext.split("[Source");
-        reply = "Based on the DAK 360 Knowledge Layer (extracted from official India Post documents):\n\n";
-        if (chunks.length > 1) {
-          reply += chunks[1].split("]")[1]?.trim().substring(0, 1000) || "";
-        }
-        reply += "\n\nSource: India Post official manuals/guides (uploaded to DAK 360 knowledge layer)\n\n";
-        reply += "Note: The AI processing backend is temporarily unavailable. This response is based on knowledge layer retrieval only. For more detailed analysis, please try again shortly.";
+        const first = knowledgeLayerContext.split("[S1]")[1]?.split("\n---\n")[0]?.trim() ?? "";
+        reply = "DAK AI's writing engine is unavailable right now, so here is the closest official passage I found [S1]:\n\n";
+        reply += first.substring(0, 1200);
+        reply += "\n\nPlease try again shortly for a full explanation.";
       } else if (knowledgeBankContext) {
         reply = "Based on the DAK 360 Exam Knowledge Bank:\n\n";
         if (kbResults.notes.length > 0) {
@@ -405,6 +403,10 @@ export async function POST(req: NextRequest) {
       },
       liveWebHits: liveWebSources.length,
       externalApiHits: externalApiSources.length,
+      sources: (() => {
+        const cited = new Set([...String(reply).matchAll(/\[S(\d+)\]/g)].map((m) => Number(m[1])));
+        return citations.filter((c) => cited.has(c.n));
+      })(),
     });
   } catch (error) {
     console.error("[DAK Tutor API] Error:", error);

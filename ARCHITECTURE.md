@@ -118,7 +118,28 @@ All postal data in DAK 360 is grounded in official public manuals and gazette no
 
 ---
 
-## 6. Development & Build Commands
+## 6. DAK AI Postal Knowledge Base (`src/server/rag/`)
+
+DAK AI answers from a versioned knowledge base in Supabase Postgres instead of from memory.
+
+| What is indexed | Source type | Refreshed |
+|---|---|---|
+| ~49 official indiapost.gov.in pages (tariffs, savings, PLI/RPLI, international, grievance, Aadhaar…) | `official-page` | Daily |
+| DAK 360 verified rate book (`src/server/knowledge/brain.ts`) | `verified-data` | Daily (on deploy changes) |
+| Official order / notice titles (title only, never contents) | `official-circular` | Daily |
+| Academy chapters (manual-cited study notes) | `academy-notes` | Daily (on deploy changes) |
+
+- **Versioning:** each refresh hashes every document. Unchanged → only `retrieved_at` moves; changed → a new version becomes `current` and the old one is kept as `superseded`. A page that fails to load keeps its last good version and its original check date.
+- **Retrieval:** Postgres full-text with term-coverage ranking and postal synonyms (SCSS, MIS, RPAD…), plus pgvector similarity when `GEMINI_API_KEY` is set; official/verified sources outrank Academy notes for operational questions. Without a database it falls back to an in-memory index of the built-in corpus.
+- **Answers:** `/api/study-assistant` (the DAK AI chat) injects numbered sources and returns the ones the answer cites; the chat shows them under each reply.
+
+**Setup**
+1. Run `prisma/sql/002_knowledge_base.sql` once in the Supabase SQL Editor.
+2. In Vercel set `CRON_SECRET` (any long random value, generated in Vercel/your password manager). Vercel Cron calls `/api/knowledge/refresh` daily at 00:30 UTC (`vercel.json`).
+3. Optional: `GEMINI_API_KEY` enables meaning-based (vector) search.
+4. First fill / manual refresh: `POST /api/knowledge/refresh` with an admin token, body `{"scope":"all"}`. Status: `GET /api/knowledge/refresh?action=status` (admin token).
+
+## 7. Development & Build Commands
 
 ```bash
 # Frontend Development (Bun)
