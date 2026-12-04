@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ShieldCheck, FileText, Clock, ClipboardList, CheckCircle2, ChevronRight, ChevronDown, Info,
-  Calculator as CalcIcon, CalendarDays, TrendingUp,
+  Calculator as CalcIcon, TrendingUp, Route, ExternalLink, Lock, Unlock, AlertTriangle,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +27,14 @@ import {
   type ClaimProductCode,
   type ClaimType,
 } from "@/data/claimIntelligenceData";
+import {
+  CLAIM_TIMELINE,
+  RULE_SOURCES,
+  deceasedClaimRoute,
+  earlyExitVerdict,
+  type ClaimRouteInput,
+  type RulePoint,
+} from "@/data/posbRuleBook";
 
 interface Props { onOpenInsurance?: () => void; }
 
@@ -55,24 +63,27 @@ const ESTIMATOR_PRODUCTS: Array<{ code: EstimatorCode; icon: string; label: stri
   { code: "SB", icon: "🏦", label: "SB balance" },
 ];
 
-const PREMATURE_RULES: Record<EstimatorCode, string> = {
-  SB: "Closes any banking day — passbook and closure form; interest paid up to the last month on the rules.",
-  RD: "Completed 3 years: closure at a reduced rate. Before that: each deposit earns the SB rate instead, minus the default fee for missed instalments.",
-  TD: "Breakage is allowed after 6 months — the system quote applies the penalty; before 6 months the deposit stays locked.",
-  MIS: "Locked for 1 year; after that, premature closure pays the deposit back minus a discount — the system quote governs.",
-  NSC: "Premature encashment only in fixed cases — death of the holder, court order or forfeiture. Otherwise the certificate can be pledged for a loan.",
-  KVP: "Encashment opens after 2.5 years (30 months); earlier only in the fixed exceptional cases.",
-};
+const TD_TERMS = [1, 2, 3, 5] as const;
+
+function SourceLink({ rule }: { rule: RulePoint }) {
+  const src = RULE_SOURCES[rule.src];
+  return (
+    <a href={src.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-[9px] text-muted-foreground hover:text-primary hover:underline">
+      {src.label.split(" — ")[0]}{rule.ref ? ` · ${rule.ref}` : ""} <ExternalLink className="h-2.5 w-2.5" />
+    </a>
+  );
+}
 
 function ClaimEstimator() {
   const [code, setCode] = useState<EstimatorCode>("NSC");
+  const [tdYears, setTdYears] = useState<(typeof TD_TERMS)[number]>(5);
   const [amountStr, setAmountStr] = useState("100000");
   const [openedOn, setOpenedOn] = useState("");
   const [dob, setDob] = useState("");
 
   const isRD = code === "RD";
   const scheme = SCHEME_CFG.find((s) => s.code === code);
-  const termMonths = scheme?.minTenureMonths ?? 60;
+  const termMonths = code === "TD" ? tdYears * 12 : scheme?.minTenureMonths ?? 60;
   const amount = parseInt(amountStr) || 0;
   const rateInfo = getCurrentSchemeRate(code, termMonths);
   const appliedRate = rateInfo?.rate ?? scheme?.interestRate ?? 7.5;
@@ -103,6 +114,7 @@ function ClaimEstimator() {
   }, [scheme, code, appliedRate, amount, isRD, termMonths]);
 
   const matured = monthsHeld !== null && monthsHeld >= termMonths;
+  const verdict = monthsHeld === null ? null : earlyExitVerdict(code, monthsHeld, { tdYears });
   const progress = monthsHeld === null ? 0 : Math.min(100, (monthsHeld / termMonths) * 100);
 
   return (
@@ -144,15 +156,26 @@ function ClaimEstimator() {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          {code === "TD" && (
             <div>
-              <Label className="text-[10px]">
-                <CalendarDays className="mr-1 inline h-3 w-3" />
-                Account opened on
-              </Label>
-              <Input type="date" value={openedOn} onChange={(e) => setOpenedOn(e.target.value)} className="mt-1 h-9 text-xs" />
+              <Label className="text-[10px]">TD tenure</Label>
+              <div className="mt-1 flex gap-1">
+                {TD_TERMS.map((y) => (
+                  <button key={y} type="button" onClick={() => setTdYears(y)}
+                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${tdYears === y ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40"}`}>
+                    {y}-year
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
+
+          <DobInput
+            label="Account opened on"
+            iso={openedOn}
+            onIsoChange={setOpenedOn}
+            hintType="Type 01042022 → 01-04-2022"
+          />
 
           {/* Depositor DOB — the shared field: type 15071999, pick from the calendar, or reset */}
           <DobInput
@@ -219,11 +242,20 @@ function ClaimEstimator() {
                 </div>
               )}
 
-              <div className="rounded-lg border border-amber-300/60 bg-amber-50/50 p-2 dark:border-amber-900 dark:bg-amber-950/20">
+              <div className={`rounded-lg border p-2 ${verdict?.status === "locked" ? "border-rose-300/60 bg-rose-50/50 dark:border-rose-900 dark:bg-rose-950/20" : "border-amber-300/60 bg-amber-50/50 dark:border-amber-900 dark:bg-amber-950/20"}`}>
                 <p className="mb-0.5 flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">
-                  <TrendingUp className="h-3 w-3" /> The premature door — {code}
+                  {verdict?.status === "locked" ? <Lock className="h-3 w-3" /> : verdict ? <Unlock className="h-3 w-3" /> : <TrendingUp className="h-3 w-3" />}
+                  Early exit — {code}{code === "TD" ? ` ${tdYears}-year` : ""}
                 </p>
-                <p className="text-[10px] leading-4">{PREMATURE_RULES[code]}</p>
+                {verdict ? (
+                  <>
+                    <p className="text-[11px] font-bold leading-4">{verdict.headline}</p>
+                    <p className="mt-0.5 text-[10px] leading-4">{verdict.payout}</p>
+                    <div className="mt-1"><SourceLink rule={verdict.ref} /></div>
+                  </>
+                ) : (
+                  <p className="text-[10px] leading-4 text-muted-foreground">Enter the opening date to see whether premature closure is allowed today and on what terms.</p>
+                )}
               </div>
 
               <p className="text-[9px] leading-3.5 text-muted-foreground">
@@ -286,6 +318,96 @@ function ClaimEstimatorWrapper() {
   );
 }
 
+/* Deceased-claim route finder — four answers in, the exact route, document
+ * set and prescribed timeline out (GSPR Rule 15 as substituted by SB Order
+ * 16/2023; SB Order 01/2023 norm). */
+function DeceasedClaimFinder() {
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState<ClaimRouteInput>({ jointSurvivor: false, nomination: true, legalDocument: false, upTo5Lakh: true, dispute: false });
+  const route = useMemo(() => deceasedClaimRoute(input), [input]);
+  const set = (k: keyof ClaimRouteInput, v: boolean) => setInput((x) => ({ ...x, [k]: v }));
+
+  const Q = ({ k, q, show = true }: { k: keyof ClaimRouteInput; q: string; show?: boolean }) =>
+    !show ? null : (
+      <div className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card p-2">
+        <span className="min-w-0 text-[11px] font-semibold leading-4">{q}</span>
+        <div className="flex shrink-0 gap-1">
+          {[true, false].map((v) => (
+            <button key={String(v)} type="button" onClick={() => set(k, v)} aria-pressed={input[k] === v}
+              className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${input[k] === v ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-primary/40"}`}>
+              {v ? "Yes" : "No"}
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+
+  return (
+    <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-primary/40 shadow-md" : "border-border bg-card hover:border-primary/30"}`}>
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
+        className="flex w-full items-center gap-2.5 p-2.5 text-left transition-colors hover:bg-muted/40">
+        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-sm">
+          <Route className="h-4 w-4" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-bold leading-tight">Death claim — find the route</p>
+          <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">nomination · ₹5 lakh · legal document · dispute → exact documents</p>
+        </div>
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
+            <div className="grid gap-2.5 border-t border-border/70 p-2.5 md:grid-cols-2">
+              <div className="space-y-1.5">
+                {Q({ k: "jointSurvivor", q: "Is a joint holder still alive?" })}
+                {Q({ k: "nomination", q: "Is a nomination registered?", show: !input.jointSurvivor })}
+                {Q({ k: "dispute", q: "Has anyone raised a dispute?", show: !input.jointSurvivor && !input.nomination })}
+                {Q({ k: "legalDocument", q: input.dispute ? "Court succession certificate in hand?" : "Probate / succession / Tahsildar legal-heir certificate in hand?", show: !input.jointSurvivor && !input.nomination })}
+                {Q({ k: "upTo5Lakh", q: "Eligible balance ₹5 lakh or less?", show: !input.jointSurvivor && !input.nomination && !input.dispute && !input.legalDocument })}
+              </div>
+              <div className="space-y-2">
+                <div className={`rounded-xl p-2.5 ${route.ready ? "bg-emerald-50 dark:bg-emerald-950/25" : "bg-amber-50 dark:bg-amber-950/25"}`}>
+                  <p className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">
+                    {route.ready ? <CheckCircle2 className="h-3 w-3 text-emerald-600" /> : <AlertTriangle className="h-3 w-3 text-amber-600" />}
+                    {route.ready ? "Route" : "Get this first"}
+                  </p>
+                  <p className="text-sm font-black leading-5">{route.title}</p>
+                  <p className="mt-0.5 text-[11px] leading-4">{route.summary}</p>
+                  {route.timeline && (
+                    <Badge variant="outline" className="mt-1.5 text-[9px]"><Clock className="mr-1 h-2.5 w-2.5" />{route.timeline}</Badge>
+                  )}
+                </div>
+                <div className="rounded-lg border border-border bg-card p-2">
+                  <p className="mb-1 text-[9px] font-bold uppercase tracking-wide text-muted-foreground">Documents</p>
+                  <ul className="space-y-1">
+                    {route.documents.map((d) => (
+                      <li key={d} className="flex items-start gap-1.5 text-[11px] leading-4">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{d}
+                      </li>
+                    ))}
+                  </ul>
+                  {route.forms.length > 0 && (
+                    <a href={RULE_SOURCES.formsPage.url} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-primary hover:underline">
+                      Download the forms (India Post) <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-x-2 gap-y-0.5">
+                  {route.refs.map((r, i) => <SourceLink key={i} rule={r} />)}
+                </div>
+              </div>
+              <p className="text-[9px] leading-3.5 text-muted-foreground md:col-span-2">
+                {CLAIM_TIMELINE.text} The accounts office decides the claim on the record; this guide does not validate an account.
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function ClaimIntelligence({ onOpenInsurance }: Props) {
   const [selectedProduct, setSelectedProduct] = useState<ClaimProductCode>("SB");
   const [selectedClaimType, setSelectedClaimType] = useState<ClaimType | null>(null);
@@ -331,7 +453,7 @@ export default function ClaimIntelligence({ onOpenInsurance }: Props) {
             <Badge variant="outline" className="text-[10px] py-0">PREPARATION ONLY</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            Savings-account and certificate document preparation with documents, steps and forms for every claim route — plus the amount-and-dates claim-value estimator.
+            Savings and certificate claims — documents, forms and steps from the scheme rules and SB Orders, a deceased-claim route finder, and the early-exit check.
           </p>
         </div>
       </header>
@@ -348,6 +470,9 @@ export default function ClaimIntelligence({ onOpenInsurance }: Props) {
 
       {/* claim-value estimator — amount + dates, expandable */}
       <ClaimEstimatorWrapper />
+
+      {/* deceased-claim route finder — GSPR Rule 15 as amended */}
+      <DeceasedClaimFinder />
 
       {/* product picker */}
       <Card className="p-3">
@@ -492,7 +617,7 @@ export default function ClaimIntelligence({ onOpenInsurance }: Props) {
                           <div className="text-xs font-semibold">{step.title}</div>
                           <div className="text-[11px] text-muted-foreground mt-0.5">{step.description}</div>
                           <div className="mt-1 flex items-center gap-2 flex-wrap">
-                            <Badge variant="outline" className="text-[9px] py-0"><Clock className="h-2.5 w-2.5 mr-0.5" /> {step.duration}</Badge>
+                            {step.duration && <Badge variant="outline" className="text-[9px] py-0"><Clock className="h-2.5 w-2.5 mr-0.5" /> {step.duration}</Badge>}
                             <Badge variant="outline" className="text-[9px] py-0">{step.responsible}</Badge>
                           </div>
                         </div>
@@ -529,19 +654,20 @@ export default function ClaimIntelligence({ onOpenInsurance }: Props) {
 
                   <Card className="p-3">
                     <p className="mb-2 flex items-center gap-1.5 text-xs font-bold">
-                      <Info className="h-4 w-4 text-primary" /> Related circulars
+                      <Info className="h-4 w-4 text-primary" /> Official sources
                     </p>
                     {currentClaim.relatedCirculars.length > 0 ? (
                       <div className="space-y-1.5">
                         {currentClaim.relatedCirculars.map((c, i) => (
-                          <div key={i} className="flex items-center gap-2 p-2 rounded-md border border-border bg-card">
-                            <Badge variant="outline" className="text-[9px] py-0 font-mono">{c.circularNo}</Badge>
-                            <span className="text-[11px]">{c.title}</span>
-                          </div>
+                          <a key={i} href={c.url} target="_blank" rel="noreferrer" className="flex min-w-0 items-center gap-2 p-2 rounded-md border border-border bg-card hover:border-primary/40">
+                            <Badge variant="outline" className="shrink-0 text-[9px] py-0 font-mono">{c.circularNo}</Badge>
+                            <span className="min-w-0 flex-1 text-[11px]">{c.title}</span>
+                            {c.url && <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />}
+                          </a>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-muted-foreground italic">No specific circulars for this claim type.</p>
+                      <p className="text-xs text-muted-foreground italic">No specific order for this claim type.</p>
                     )}
                   </Card>
 

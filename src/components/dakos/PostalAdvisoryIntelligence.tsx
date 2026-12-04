@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from "react";
 import {
-  Calendar, IndianRupee, Sparkles, ArrowRight, RotateCcw, Calculator,
-  MessageCircle, CheckCircle2, TrendingUp, Wallet, Baby, Bot, Loader2,
+  IndianRupee, Sparkles, ArrowRight, RotateCcw, Calculator,
+  MessageCircle, CheckCircle2, TrendingUp, Wallet, Baby, Bot, Loader2, Lock, AlertTriangle,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,20 +12,27 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { buildAdvisorSchemeComparisons, type AdvisorComparisonRow } from "@/lib/advisorSchemeComparison";
 import { CurrentRateStatus } from "./CurrentRateStatus";
+import DobInput from "./DobInput";
+import { calculateAgeFromDob } from "@/lib/postalCalculator";
 
 interface Props { onOpenCalculators?: () => void; }
 
 const AMOUNT_CHIPS = [1000, 5000, 10000, 25000, 50000, 100000];
 
-function calculateAge(dob: string): number {
-  if (!dob) return 0;
-  const birth = new Date(dob);
-  if (Number.isNaN(birth.getTime())) return 0;
-  const today = new Date();
-  let age = today.getFullYear() - birth.getFullYear();
-  const monthDifference = today.getMonth() - birth.getMonth();
-  if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birth.getDate())) age--;
-  return Math.max(0, age);
+/* When might the customer need the money back? Drives the lock-in screen. */
+const NEED_BACK = [
+  { id: "any", label: "Any time", months: 0 },
+  { id: "1y", label: "Within 1 yr", months: 12 },
+  { id: "3y", label: "Within 3 yrs", months: 36 },
+  { id: "5y", label: "5+ yrs", months: 60 },
+] as const;
+type NeedBack = (typeof NEED_BACK)[number]["id"];
+
+/** A voluntary exit is possible inside the customer's horizon. */
+function fitsHorizon(row: AdvisorComparisonRow, horizonMonths: number): boolean {
+  if (horizonMonths >= 60) return true;
+  if (row.firstExitMonth === null) return false;
+  return row.firstExitMonth <= horizonMonths;
 }
 
 /* One clear headline number per scheme — the thing the counter actually needs. */
@@ -43,9 +50,10 @@ function headline(row: AdvisorComparisonRow): { value: string; label: string } {
 }
 
 /* Rank the matches so the three most useful cards come first. */
-function rankRows(rows: AdvisorComparisonRow[], input: { age: number; mode: "monthly" | "lumpsum"; hasGirlChild: boolean; girlChildAge: number }): AdvisorComparisonRow[] {
+function rankRows(rows: AdvisorComparisonRow[], input: { age: number; mode: "monthly" | "lumpsum"; hasGirlChild: boolean; girlChildAge: number; horizonMonths: number }): AdvisorComparisonRow[] {
   const score = (row: AdvisorComparisonRow): number => {
     let s = 0;
+    if (!fitsHorizon(row, input.horizonMonths)) s -= 200; // money would be locked when needed
     if (row.code === "SSY" && input.hasGirlChild) s += 100; // girl-child route comes first
     if (row.code === "SCSS") s += 90; // senior income route
     if (row.code === "MIS") s += 60; // monthly income
@@ -77,20 +85,26 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
   const [mode, setMode] = useState<"monthly" | "lumpsum">("monthly");
   const [hasGirlChild, setHasGirlChild] = useState(false);
   const [girlChildAge, setGirlChildAge] = useState("");
+  const [needBack, setNeedBack] = useState<NeedBack>("5y");
+  const [retiredEarly, setRetiredEarly] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [aiExplanation, setAiExplanation] = useState("");
   const [aiLoading, setAiLoading] = useState(false);
 
-  const age = useMemo(() => calculateAge(dob), [dob]);
+  const age = useMemo(() => (dob ? calculateAgeFromDob(dob) ?? 0 : 0), [dob]);
+  const horizonMonths = NEED_BACK.find((n) => n.id === needBack)?.months ?? 60;
   const amount = Number.parseInt(amountInput, 10) || 0;
   const childAge = Number.parseInt(girlChildAge, 10) || 0;
   const canAdvise = age >= 18 && amount >= 100;
 
   const rows = useMemo(
-    () => buildAdvisorSchemeComparisons({ age, amount, mode, hasGirlChild, girlChildAge: childAge }),
-    [age, amount, mode, hasGirlChild, childAge],
+    () => buildAdvisorSchemeComparisons({ age, amount, mode, hasGirlChild, girlChildAge: childAge, retiredEarly }),
+    [age, amount, mode, hasGirlChild, childAge, retiredEarly],
   );
-  const ranked = useMemo(() => rankRows(rows, { age, mode, hasGirlChild, girlChildAge: childAge }), [rows, age, mode, hasGirlChild, childAge]);
+  const ranked = useMemo(
+    () => rankRows(rows, { age, mode, hasGirlChild, girlChildAge: childAge, horizonMonths }),
+    [rows, age, mode, hasGirlChild, childAge, horizonMonths],
+  );
   const best = ranked.slice(0, 3);
   const rest = ranked.slice(3);
 
@@ -100,6 +114,8 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
     setMode("monthly");
     setHasGirlChild(false);
     setGirlChildAge("");
+    setNeedBack("5y");
+    setRetiredEarly(false);
     setShowAll(false);
     setAiExplanation("");
   };
@@ -113,7 +129,7 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
     setAiExplanation("");
     try {
       const bestRow = ranked[0];
-      const durationYears = Number.parseInt(bestRow.term, 10) || 5;
+      const durationYears = Math.max(1, Math.round(bestRow.months / 12));
       const principal = mode === "monthly" ? amount * 12 * durationYears : amount;
       const profile = {
         age,
@@ -125,6 +141,7 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
         hasGirlChild,
         girlChildAge: childAge,
         isSeniorCitizen: age >= 60,
+        needMoneyBack: NEED_BACK.find((n) => n.id === needBack)?.label ?? "5+ yrs",
       };
       const recommendations = ranked.slice(0, 3).map((row, i) => ({
         schemeName: row.name,
@@ -133,7 +150,7 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
         projectedValue: Math.round(row.resultValue),
         projectedInterest: Math.max(0, Math.round(row.resultValue - principal)),
         monthlyIncome: row.periodicPayout > 0 ? Math.round(row.periodicPayout) : undefined,
-        reasons: [row.eligibilityNote, `Current rate ${row.currentRate}`],
+        reasons: [row.eligibilityNote, `Current rate ${row.currentRate}`, `Lock-in: ${row.lockIn}`, ...(row.limitNote ? [row.limitNote] : [])],
       }));
       const res = await fetch("/api/advisory/recommend", {
         method: "POST",
@@ -177,20 +194,17 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
       <Card className="p-3 sm:p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <Label className="flex items-center gap-1 text-xs">
-              <Calendar className="h-3 w-3" /> Date of birth
-            </Label>
-            <Input
-              type="date"
-              value={dob}
-              max={new Date().toISOString().slice(0, 10)}
-              onChange={(e) => setDob(e.target.value)}
-              className="mt-1"
-            />
+            <DobInput label="Customer's date of birth" iso={dob} onIsoChange={setDob} />
             {dob && age > 0 && (
               <p className="mt-0.5 text-[10px] font-semibold text-primary">
-                Age {age} years{age >= 60 ? " · senior schemes available" : ""}
+                Age {age} years{age >= 60 ? " · SCSS available" : ""}
               </p>
+            )}
+            {age >= 50 && age < 60 && (
+              <label className="mt-1.5 flex items-start gap-2 text-[11px] leading-4">
+                <input type="checkbox" checked={retiredEarly} onChange={(e) => setRetiredEarly(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0" />
+                Retired (55–60, or Defence 50+) and investing retirement benefits within 3 months
+              </label>
             )}
           </div>
           <div>
@@ -240,13 +254,13 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
                 onChange={(e) => setHasGirlChild(e.target.checked)}
                 className="h-4 w-4"
               />
-              Girl child under 10
+              Girl child (not yet 10)
               {hasGirlChild && (
                 <Input
                   type="number"
                   inputMode="numeric"
                   min="0"
-                  max="10"
+                  max="9"
                   value={girlChildAge}
                   onChange={(e) => setGirlChildAge(e.target.value.replace(/[^0-9]/g, ""))}
                   className="h-7 w-16 text-xs"
@@ -255,6 +269,19 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
               )}
             </label>
           </div>
+        </div>
+
+        <div className="mt-3 border-t border-border pt-3">
+          <Label className="flex items-center gap-1 text-xs"><Lock className="h-3 w-3" /> May need the money back</Label>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {NEED_BACK.map((n) => (
+              <button key={n.id} type="button" onClick={() => setNeedBack(n.id)} aria-pressed={needBack === n.id}
+                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${needBack === n.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40"}`}>
+                {n.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-1 text-[10px] leading-4 text-muted-foreground">Schemes that would still be locked when the money is needed drop to the bottom and are flagged.</p>
         </div>
 
         {!canAdvise && (
@@ -304,7 +331,16 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
                     <p className="text-lg font-black tracking-tight">{head.value}</p>
                     <p className="text-[10px] text-muted-foreground">{head.label}</p>
                   </div>
-                  <p className="mt-2 text-[10px] leading-4 text-muted-foreground">{row.eligibilityNote}</p>
+                  <p className="mt-2 flex items-start gap-1 text-[10px] font-semibold leading-4">
+                    <Lock className="mt-0.5 h-3 w-3 shrink-0 text-muted-foreground" /> {row.lockIn}
+                  </p>
+                  {!fitsHorizon(row, horizonMonths) && (
+                    <p className="mt-1 flex items-start gap-1 rounded-md bg-rose-50 p-1.5 text-[10px] font-semibold leading-4 text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">
+                      <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> Locked beyond the customer&apos;s horizon
+                    </p>
+                  )}
+                  {row.limitNote && <p className="mt-1 text-[10px] font-semibold leading-4 text-amber-700 dark:text-amber-300">{row.limitNote}</p>}
+                  <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{row.eligibilityNote}</p>
                 </Card>
               );
             })}
@@ -338,7 +374,7 @@ export default function PostalAdvisoryIntelligence({ onOpenCalculators }: Props)
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[11px] font-bold">{row.name}</p>
-                      <p className="text-[9px] text-muted-foreground">{row.currentRate} · {row.term}</p>
+                      <p className="text-[9px] text-muted-foreground">{row.currentRate} · {row.term}{!fitsHorizon(row, horizonMonths) ? " · locked beyond horizon" : ""}</p>
                     </div>
                     <div className="shrink-0 text-right">
                       <p className="text-[11px] font-black">{head.value}</p>

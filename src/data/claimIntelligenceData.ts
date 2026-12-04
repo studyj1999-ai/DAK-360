@@ -1,8 +1,25 @@
 /**
  * DAK 360 — Claim Intelligence Data Store
- * Claim procedures for 8 product types: PLI, RPLI, NSC, KVP, SB, RD, TD, MIS
- * Each product has 4 claim types: Maturity, Death, Premature Closure, Surrender (insurance only)
+ *
+ * POSB claims (SB, RD, TD, MIS, NSC, KVP) are generated from the cited
+ * POSB rule book (src/data/posbRuleBook.ts): closure, premature closure and
+ * deceased-claim procedures quote the scheme rules, GSPR Rule 15 as amended
+ * by SB Order 16/2023 and the SB Order 01/2023 settlement norm — no invented
+ * timelines, cash limits or circular numbers.
+ *
+ * PLI/RPLI entries below are kept for the insurance journey; the savings
+ * Claim screen filters them out.
  */
+
+import {
+  CLAIM_TIMELINE,
+  NOMINATION_RULES,
+  POSB_RULE_BOOK,
+  RULE_SOURCES,
+  deceasedClaimRoute,
+  type PosbCode,
+  type RulePoint,
+} from "./posbRuleBook";
 
 export type ClaimProductCode = "PLI" | "RPLI" | "NSC" | "KVP" | "SB" | "RD" | "TD" | "MIS";
 export type ClaimType = "maturity" | "death" | "premature" | "surrender";
@@ -17,7 +34,8 @@ export interface ClaimStep {
   step: number;
   title: string;
   description: string;
-  duration: string;
+  /** Only set where an official norm exists. */
+  duration?: string;
   responsible: string;
 }
 
@@ -48,528 +66,145 @@ export interface ClaimProcedure {
   process: ClaimStep[];
   timeline: string;
   forms: ClaimForm[];
-  relatedCirculars: { circularNo: string; title: string }[];
+  relatedCirculars: { circularNo: string; title: string; url?: string }[];
   eligibilityRules: EligibilityRule[];
   fees?: string;
   notes?: string[];
 }
 
 // ============================================================================
-// CLAIM PROCEDURES (8 products × 3-4 claim types = 28 procedures)
+// POSB CLAIM PROCEDURES — generated from the rule book
 // ============================================================================
 
+type PosbClaimCode = "SB" | "RD" | "TD" | "MIS" | "NSC" | "KVP";
+
+const POSB_CLAIM_PRODUCTS: { code: PosbClaimCode; name: string; icon: string; record: string }[] = [
+  { code: "SB", name: "Savings Account", icon: "🏦", record: "SB passbook" },
+  { code: "RD", name: "Recurring Deposit", icon: "📅", record: "RD passbook" },
+  { code: "TD", name: "Time Deposit", icon: "📆", record: "TD passbook / account statement" },
+  { code: "MIS", name: "Monthly Income Scheme", icon: "💰", record: "MIS passbook / account statement" },
+  { code: "NSC", name: "National Savings Certificate", icon: "📜", record: "NSC certificate / passbook / statement" },
+  { code: "KVP", name: "Kisan Vikas Patra", icon: "🌾", record: "KVP certificate / passbook / statement" },
+];
+
+const cite = (r: RulePoint) => `${r.text} — ${RULE_SOURCES[r.src].label}${r.ref ? `, ${r.ref}` : ""}`;
+const order = (id: keyof typeof RULE_SOURCES, title: string) => ({ circularNo: RULE_SOURCES[id].label.split(" — ")[0], title, url: RULE_SOURCES[id].url });
+const FORMS_WHERE = "Post office counter · India Post Forms page";
+
+function posbClosure(prod: (typeof POSB_CLAIM_PRODUCTS)[number]): ClaimProcedure {
+  const book = POSB_RULE_BOOK[prod.code as PosbCode];
+  const isSB = prod.code === "SB";
+  return {
+    productCode: prod.code,
+    productName: prod.name,
+    productIcon: prod.icon,
+    claimType: "maturity",
+    claimTypeLabel: isSB ? "Account closure" : "Maturity closure",
+    description: isSB
+      ? "Close the savings account and take the balance with interest up to the previous month."
+      : `Close the ${prod.code} on maturity and receive the deposit with interest.`,
+    documents: [
+      { name: `${prod.record} — original`, required: true },
+      { name: "Closure application (GSPR-9 — Final withdrawal & closure)", required: true },
+      { name: "Identity proof of the holder (KYC)", required: true, notes: "Original shown for verification" },
+      { name: "SB / bank account details for credit", required: false, notes: "Avoids a second visit for a cheque" },
+    ],
+    process: [
+      { step: 1, title: "Submit at the accounts office", description: "Hand in the closure form with the original passbook/certificate.", responsible: "Holder" },
+      { step: 2, title: "Record verified", description: "Counter checks the account record, KYC and signature.", responsible: "Counter / SPM" },
+      { step: 3, title: "Payment", description: "Proceeds credited to the SB/bank account, or paid as per permissible mode.", responsible: "Accounts office" },
+    ],
+    timeline: "Settled on verification at the counter",
+    forms: [
+      { formNumber: "GSPR-9", formName: "Application Form For Closure Of Account On Maturity", purpose: "Final withdrawal and closure", where: FORMS_WHERE },
+      ...(isSB ? [{ formNumber: "SB-7", formName: "Withdrawal form", purpose: "Withdrawals from the SB account", where: FORMS_WHERE }] : []),
+    ],
+    relatedCirculars: [{ circularNo: "Scheme rules", title: RULE_SOURCES[book.sources[1] ?? "savingsPage"].label, url: RULE_SOURCES[book.sources[1] ?? "savingsPage"].url }],
+    eligibilityRules: [],
+    notes: [...(book.topics.maturity ?? book.topics["early-exit"] ?? []), ...(book.topics.interest ?? []).slice(0, 1)].map(cite),
+  };
+}
+
+function posbPremature(prod: (typeof POSB_CLAIM_PRODUCTS)[number]): ClaimProcedure | null {
+  if (prod.code === "SB") return null;
+  const book = POSB_RULE_BOOK[prod.code as PosbCode];
+  const restricted = prod.code === "NSC" || prod.code === "KVP";
+  return {
+    productCode: prod.code,
+    productName: prod.name,
+    productIcon: prod.icon,
+    claimType: "premature",
+    claimTypeLabel: "Premature closure",
+    description: restricted
+      ? `${prod.code} can close early only on death of a holder, forfeiture by a Gazetted-officer pledgee, or a court order.`
+      : `Close the ${prod.code} before maturity — allowed only after the lock-in, with the reduced interest or deduction set by the scheme rules.`,
+    documents: [
+      { name: `${prod.record} — original`, required: true },
+      { name: "Premature closure application (GSPR-8)", required: true },
+      { name: "Identity proof of the holder (KYC)", required: true },
+      ...(restricted ? [{ name: "Supporting order — death certificate / pledgee forfeiture letter / court order", required: true }] : []),
+      { name: "SB / bank account details for credit", required: false },
+    ],
+    process: [
+      { step: 1, title: "Check the door is open", description: "Use the early-exit check in the estimator above with the opening date.", responsible: "Counter" },
+      { step: 2, title: "Submit the application", description: "GSPR-8 with the original passbook/certificate.", responsible: "Holder" },
+      { step: 3, title: "Amount computed by the system", description: "Reduced interest / deduction applied as per the rules; interest already paid is adjusted where the rule says so.", responsible: "Accounts office" },
+    ],
+    timeline: "Settled on verification at the counter",
+    forms: [{ formNumber: "GSPR-8", formName: "Application Form For Pre-Mature Closure Of Account", purpose: "Premature closure", where: FORMS_WHERE }],
+    relatedCirculars: prod.code === "TD"
+      ? [order("sb22_2023", "TD premature closure rules (Fourth Amendment) 2023")]
+      : [{ circularNo: "Scheme rules", title: RULE_SOURCES[book.sources[1]].label, url: RULE_SOURCES[book.sources[1]].url }],
+    eligibilityRules: [],
+    notes: (book.topics["early-exit"] ?? []).map(cite),
+  };
+}
+
+function posbDeath(prod: (typeof POSB_CLAIM_PRODUCTS)[number]): ClaimProcedure {
+  const book = POSB_RULE_BOOK[prod.code as PosbCode];
+  const nominee = deceasedClaimRoute({ jointSurvivor: false, nomination: true, legalDocument: false, upTo5Lakh: true, dispute: false });
+  return {
+    productCode: prod.code,
+    productName: prod.name,
+    productIcon: prod.icon,
+    claimType: "death",
+    claimTypeLabel: "Death claim",
+    description: "Claim by the nominee, surviving joint holder or legal heirs. Open the route finder above to get the exact document set for nomination, amount and dispute status.",
+    documents: [
+      ...nominee.documents.map((name) => ({ name, required: !name.startsWith("Death certificate of any nominee") })),
+      { name: "Without nomination: Forms 13, 14, 15 (≤ ₹5 lakh) or probate / succession / Tahsildar legal-heir certificate (above ₹5 lakh)", required: false, notes: "GSPR Rule 15(6) as substituted by SB Order 16/2023" },
+    ],
+    process: [
+      { step: 1, title: "Submit the claim", description: "Claim form (GSPR-11) with death certificate, original record and claimant KYC; give SB/bank details for credit.", responsible: "Claimant" },
+      { step: 2, title: "Documents verified", description: "KYC checked against originals; witnesses need not attend if their signatures are on the KYC copies.", responsible: "Counter" },
+      { step: 3, title: "Sanction on Form-11", description: "SPM/PM sanctions on the office-use part of Form-11 — no separate sanction memo.", duration: "1 working day with nomination · 7 working days otherwise", responsible: "SPM / PM" },
+    ],
+    timeline: "1 working day (nomination) · 7 working days (others) — SB Order 01/2023 norm",
+    forms: [
+      { formNumber: "GSPR-11", formName: "Application for settlement of deceased claim case", purpose: "Claim form (deceased)", where: FORMS_WHERE },
+      { formNumber: "GSPR-13", formName: "Form 13 (Affidavit)", purpose: "No-nomination claim up to ₹5 lakh", where: FORMS_WHERE },
+      { formNumber: "GSPR-14", formName: "Form 14 (Letter of disclaimer)", purpose: "No-nomination claim up to ₹5 lakh", where: FORMS_WHERE },
+      { formNumber: "GSPR-15", formName: "Form 15 (Letter of indemnity)", purpose: "No-nomination claim up to ₹5 lakh", where: FORMS_WHERE },
+      ...(prod.code === "RD" ? [{ formNumber: "PSS", formName: "Claim Under Protected Savings", purpose: "Full maturity value in eligible RD cases", where: FORMS_WHERE }] : []),
+    ],
+    relatedCirculars: [
+      order("sb16_2023", "Rule 15(6) substituted — legal-heir certificate, ₹5 lakh routes"),
+      order("sb01_2023", "Deceased claim settlement timeline and procedure"),
+      order("sb05_2025", "Nomination change fee removed"),
+    ],
+    eligibilityRules: [],
+    notes: [...(book.topics.death ?? []), CLAIM_TIMELINE, ...NOMINATION_RULES.slice(2)].map(cite),
+  };
+}
+
+function buildPosbProcedures(): ClaimProcedure[] {
+  return POSB_CLAIM_PRODUCTS.flatMap((prod) =>
+    [posbClosure(prod), posbPremature(prod), posbDeath(prod)].filter((x): x is ClaimProcedure => x !== null),
+  );
+}
+
 export const claimProcedures: ClaimProcedure[] = [
-  // ─── SAVINGS BANK (SB) ─────────────────────────────────────────────
-  {
-    productCode: "SB",
-    productName: "Savings Account",
-    productIcon: "🏦",
-    claimType: "maturity",
-    claimTypeLabel: "Account Closure",
-    description: "Close a Post Office Savings Bank account and withdraw the full balance.",
-    documents: [
-      { name: "SB Passbook", required: true, notes: "Original passbook" },
-      { name: "Account Closure Form (SB-7A)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "Withdrawal slip (SB-7)", required: true },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Account holder visits the post office where the account is held with passbook and KYC documents.", duration: "Same day", responsible: "Account holder" },
-      { step: 2, title: "Submit closure form", description: "Submit SB-7A closure form along with passbook and withdrawal slip.", duration: "15 minutes", responsible: "Account holder + Counter PA" },
-      { step: 3, title: "Verification", description: "Counter official verifies account details, balance, and KYC in CBS system.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 4, title: "Payment", description: "Balance paid in cash (up to ₹20,000) or cheque/NEFT (above ₹20,000). Passbook retained and cancelled.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Same day (immediate closure and payment)",
-    forms: [
-      { formNumber: "SB-7A", formName: "Account Closure Form", purpose: "Request closure of SB account", where: "Available at all post offices" },
-      { formNumber: "SB-7", formName: "Withdrawal Slip", purpose: "Withdraw balance amount", where: "Available at all post offices" },
-    ],
-    relatedCirculars: [
-      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
-    ],
-    eligibilityRules: [
-      { field: "accountOpenDate", label: "Account Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "Account can be closed anytime" } : { valid: false, message: "Please enter account opening date" } },
-      { field: "balance", label: "Current Balance (₹)", type: "number", placeholder: "5000", validation: (v) => v >= 0 ? { valid: true, message: "Balance is valid" } : { valid: false, message: "Invalid balance" } },
-    ],
-    notes: [
-      "If balance is above ₹20,000, payment is made by cheque or NEFT only",
-      "Dormant accounts (3+ years inactive) require revival before closure",
-      "Nominee can claim with death certificate if account holder is deceased",
-    ],
-  },
-  {
-    productCode: "SB",
-    productName: "Savings Account",
-    productIcon: "🏦",
-    claimType: "death",
-    claimTypeLabel: "Death Claim",
-    description: "Claim the balance of a deceased account holder's SB account by the nominee or legal heir.",
-    documents: [
-      { name: "Death certificate of account holder", required: true, notes: "Original or certified copy" },
-      { name: "SB Passbook", required: true },
-      { name: "Claim Form (Form B - Nominee Claim)", required: true },
-      { name: "Nominee's Aadhaar Card", required: true },
-      { name: "Nominee's PAN Card", required: true },
-      { name: "Nominee's photograph", required: true },
-      { name: "Succession certificate (if no nominee)", required: false, notes: "Required if no nomination registered" },
-      { name: "Legal heir certificate (if no nominee)", required: false, notes: "Alternative to succession certificate" },
-    ],
-    process: [
-      { step: 1, title: "Obtain death certificate", description: "Nominee obtains death certificate from local municipal authority.", duration: "1-7 days", responsible: "Nominee" },
-      { step: 2, title: "Visit post office", description: "Nominee visits the post office where the account is held with death certificate, passbook, and KYC.", duration: "Same day", responsible: "Nominee" },
-      { step: 3, title: "Submit Form B", description: "Submit nominee claim form (Form B) with death certificate and KYC documents.", duration: "30 minutes", responsible: "Nominee + Counter PA" },
-      { step: 4, title: "Verification", description: "Post office verifies nomination details, death certificate, and account status in CBS.", duration: "1-2 hours", responsible: "Counter PA + SPM" },
-      { step: 5, title: "Payment", description: "Balance paid to nominee via cheque/NEFT. If no nominee, legal heir succession certificate required.", duration: "Same day (if nominee) / 30+ days (if no nominee)", responsible: "SPM" },
-    ],
-    timeline: "Same day (with nominee) · 30-90 days (without nominee, via succession certificate)",
-    forms: [
-      { formNumber: "Form B", formName: "Nominee Claim Form", purpose: "Claim balance by nominee on death of account holder", where: "Available at all post offices" },
-      { formNumber: "SB-7A", formName: "Closure Form", purpose: "Close the deceased's account", where: "Available at all post offices" },
-    ],
-    relatedCirculars: [
-      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
-    ],
-    eligibilityRules: [
-      { field: "hasNominee", label: "Is there a registered nominee?", type: "checkbox", validation: (v) => v ? { valid: true, message: "Nominee claim — fast track (same day)" } : { valid: true, message: "No nominee — succession certificate required (30-90 days)" } },
-      { field: "deathCertificate", label: "Death certificate available?", type: "checkbox", validation: (v) => v ? { valid: true, message: "Death certificate is mandatory" } : { valid: false, message: "Death certificate is required to proceed" } },
-    ],
-    notes: [
-      "If nomination is registered, claim is settled same day",
-      "If no nomination, legal heir must produce succession certificate from court",
-      "Interest up to date of death is paid at SB rate",
-      "If multiple nominees, each must submit separate claim or joint claim",
-    ],
-  },
-
-  // ─── RD ────────────────────────────────────────────────────────────
-  {
-    productCode: "RD",
-    productName: "Recurring Deposit",
-    productIcon: "📅",
-    claimType: "maturity",
-    claimTypeLabel: "Maturity Claim",
-    description: "Claim the maturity amount of a 5-year Recurring Deposit on completion of tenure.",
-    documents: [
-      { name: "RD Passbook", required: true, notes: "Original passbook" },
-      { name: "SB Passbook (linked account)", required: true, notes: "For credit of maturity amount" },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "RD maturity discharge form", required: true },
-    ],
-    process: [
-      { step: 1, title: "Visit post office on/after maturity", description: "Account holder visits the post office where RD was opened, on or after the maturity date.", duration: "Same day", responsible: "Account holder" },
-      { step: 2, title: "Submit passbook + discharge", description: "Submit RD passbook and signed discharge form. No separate claim form needed if SB-linked.", duration: "15 minutes", responsible: "Account holder + Counter PA" },
-      { step: 3, title: "Verification", description: "Counter PA verifies RD maturity date, total deposits, and interest in CBS.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 4, title: "Auto-credit to SB", description: "Maturity amount (deposits + compounded interest) auto-credited to linked SB account.", duration: "Immediate", responsible: "CBS system" },
-    ],
-    timeline: "Same day (auto-credit to linked SB account)",
-    forms: [
-      { formNumber: "RD Discharge", formName: "RD Maturity Discharge Form", purpose: "Discharge the RD on maturity", where: "Available at post office" },
-    ],
-    relatedCirculars: [
-      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
-    ],
-    eligibilityRules: [
-      { field: "accountOpenDate", label: "RD Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "Maturity date = opening date + 5 years" } : { valid: false, message: "Please enter RD opening date" } },
-      { field: "maturityDate", label: "Maturity Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v, all) => {
-        if (!v) return { valid: false, message: "Please enter maturity date" };
-        const today = new Date();
-        const maturity = new Date(v);
-        if (maturity > today) return { valid: false, message: "RD has not matured yet — premature closure required" };
-        return { valid: true, message: "RD has matured — eligible for maturity claim" };
-      } },
-    ],
-    notes: [
-      "Maturity amount auto-credits to linked SB — no need to claim separately if SB active",
-      "If SB is dormant, revive SB first before RD maturity credit",
-      "Interest compounds quarterly for the full 5-year period",
-    ],
-  },
-  {
-    productCode: "RD",
-    productName: "Recurring Deposit",
-    productIcon: "📅",
-    claimType: "premature",
-    claimTypeLabel: "Premature Closure",
-    description: "Close an RD before the 5-year maturity period.",
-    documents: [
-      { name: "RD Passbook", required: true },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "Premature closure request form", required: true },
-      { name: "Reason for premature closure", required: true, notes: "Written statement of reason" },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Account holder visits with RD passbook, SB passbook, and KYC.", duration: "Same day", responsible: "Account holder" },
-      { step: 2, title: "Submit closure request", description: "Submit premature closure form with reason for early closure.", duration: "15 minutes", responsible: "Account holder" },
-      { step: 3, title: "Eligibility check", description: "PA checks: RD must be at least 3 years old. If < 3 years, closure not allowed (except death).", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 4, title: "Interest recalculation", description: "Interest recalculated at SB rate (4%) for the entire period — not RD rate.", duration: "CBS automatic", responsible: "CBS system" },
-      { step: 5, title: "Payment", description: "Principal + SB-rate interest credited to linked SB account.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Same day (if RD > 3 years old)",
-    forms: [
-      { formNumber: "RD Premature", formName: "RD Premature Closure Form", purpose: "Request early closure of RD", where: "Available at post office" },
-    ],
-    relatedCirculars: [],
-    eligibilityRules: [
-      { field: "accountOpenDate", label: "RD Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
-        if (!v) return { valid: false, message: "Please enter RD opening date" };
-        const open = new Date(v);
-        const threeYearsAgo = new Date();
-        threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
-        if (open > threeYearsAgo) return { valid: false, message: "RD must be at least 3 years old for premature closure" };
-        return { valid: true, message: "RD is 3+ years old — eligible for premature closure (interest at SB rate)" };
-      } },
-    ],
-    notes: [
-      "RD must be at least 3 years old for premature closure",
-      "Interest is paid at SB rate (4%) for the ENTIRE period, not RD rate",
-      "No penalty fee, but significant interest loss compared to maturity",
-      "Exception: premature closure allowed before 3 years only on death of account holder",
-    ],
-  },
-
-  // ─── TD ────────────────────────────────────────────────────────────
-  {
-    productCode: "TD",
-    productName: "Time Deposit",
-    productIcon: "📆",
-    claimType: "maturity",
-    claimTypeLabel: "Maturity Claim",
-    description: "Claim the maturity amount of a Time Deposit (1/2/3/5 year) on completion of tenure.",
-    documents: [
-      { name: "TD Certificate", required: true, notes: "Original certificate" },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "TD discharge on certificate back", required: true },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Account holder visits the post office where TD was purchased, on/after maturity.", duration: "Same day", responsible: "Account holder" },
-      { step: 2, title: "Submit TD certificate", description: "Submit original TD certificate with signed discharge on the reverse.", duration: "15 minutes", responsible: "Account holder + Counter PA" },
-      { step: 3, title: "Verification", description: "PA verifies TD certificate number, maturity date, and amount in CBS.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 4, title: "Credit to SB", description: "Maturity amount (principal + compounded quarterly interest) credited to linked SB.", duration: "Immediate", responsible: "CBS system" },
-    ],
-    timeline: "Same day",
-    forms: [
-      { formNumber: "TD Discharge", formName: "Discharge on TD Certificate", purpose: "Discharge the TD on maturity (signed on reverse of certificate)", where: "On the certificate itself" },
-    ],
-    relatedCirculars: [
-      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
-    ],
-    eligibilityRules: [
-      { field: "tdTenure", label: "TD Tenure", type: "select", options: ["1 year", "2 years", "3 years", "5 years"], validation: (v) => v ? { valid: true, message: `TD tenure: ${v}` } : { valid: false, message: "Please select TD tenure" } },
-      { field: "maturityDate", label: "Maturity Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
-        if (!v) return { valid: false, message: "Please enter maturity date" };
-        const today = new Date();
-        const maturity = new Date(v);
-        if (maturity > today) return { valid: false, message: "TD has not matured yet — premature closure required" };
-        return { valid: true, message: "TD has matured — eligible for maturity claim" };
-      } },
-    ],
-    notes: [
-      "Interest compounds quarterly — higher effective yield than bank FDs",
-      "5-year TD qualifies for 80C deduction — mention in ITR",
-      "TD certificate must be presented in original",
-    ],
-  },
-  {
-    productCode: "TD",
-    productName: "Time Deposit",
-    productIcon: "📆",
-    claimType: "premature",
-    claimTypeLabel: "Premature Closure",
-    description: "Close a TD before its maturity date.",
-    documents: [
-      { name: "TD Certificate", required: true },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "Premature closure request letter", required: true },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Account holder visits with TD certificate and KYC.", duration: "Same day", responsible: "Account holder" },
-      { step: 2, title: "Eligibility check", description: "PA checks: TD must be at least 6 months old from opening date.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 3, title: "Interest recalculation", description: "If TD < 6 months: no interest paid. If TD > 6 months: interest at SB rate (4%) for entire period.", duration: "CBS automatic", responsible: "CBS system" },
-      { step: 4, title: "Payment", description: "Principal + applicable interest credited to linked SB.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Same day (if TD > 6 months old)",
-    forms: [
-      { formNumber: "TD Premature", formName: "TD Premature Closure Request", purpose: "Request early closure of TD", where: "Available at post office" },
-    ],
-    relatedCirculars: [],
-    eligibilityRules: [
-      { field: "accountOpenDate", label: "TD Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
-        if (!v) return { valid: false, message: "Please enter TD opening date" };
-        const open = new Date(v);
-        const sixMonthsAgo = new Date();
-        sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
-        if (open > sixMonthsAgo) return { valid: false, message: "TD must be at least 6 months old for premature closure. Before 6 months: NO interest paid." };
-        return { valid: true, message: "TD is 6+ months old — eligible (interest at SB rate for entire period)" };
-      } },
-    ],
-    notes: [
-      "TD must be at least 6 months old — before 6 months, NO interest is paid",
-      "After 6 months, interest is paid at SB rate (4%) for the entire period",
-      "Significant interest loss compared to maturity — avoid if possible",
-      "Exception: premature closure before 6 months allowed on death (interest at TD rate up to death date)",
-    ],
-  },
-
-  // ─── MIS ───────────────────────────────────────────────────────────
-  {
-    productCode: "MIS",
-    productName: "Monthly Income Scheme",
-    productIcon: "💰",
-    claimType: "maturity",
-    claimTypeLabel: "Maturity (Principal Return)",
-    description: "Claim the principal amount of MIS on completion of 5 years.",
-    documents: [
-      { name: "MIS Passbook/Certificate", required: true },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-    ],
-    process: [
-      { step: 1, title: "Auto-return of principal", description: "On maturity (5 years from opening), principal is auto-credited to linked SB account.", duration: "Automatic on maturity date", responsible: "CBS system" },
-      { step: 2, title: "Visit post office (if needed)", description: "If auto-credit fails, visit post office with MIS passbook and SB passbook.", duration: "Same day", responsible: "Account holder" },
-      { step: 3, title: "Verification", description: "PA verifies MIS maturity and SB credit status in CBS.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 4, title: "Manual credit (if needed)", description: "If auto-credit failed, PA processes manual credit to SB.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Automatic on maturity date (principal auto-returns to SB)",
-    forms: [],
-    relatedCirculars: [
-      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
-    ],
-    eligibilityRules: [
-      { field: "accountOpenDate", label: "MIS Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "MIS maturity = opening date + 5 years (principal auto-returns)" } : { valid: false, message: "Please enter MIS opening date" } },
-    ],
-    notes: [
-      "Principal auto-returns to linked SB on maturity — no need to submit claim",
-      "Monthly interest stops on maturity date",
-      "If SB is dormant, revive SB first to receive principal",
-      "No TDS on MIS — but interest is taxable",
-    ],
-  },
-  {
-    productCode: "MIS",
-    productName: "Monthly Income Scheme",
-    productIcon: "💰",
-    claimType: "premature",
-    claimTypeLabel: "Premature Closure",
-    description: "Close an MIS before the 5-year maturity period.",
-    documents: [
-      { name: "MIS Passbook/Certificate", required: true },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "Premature closure request form", required: true },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Account holder visits with MIS passbook and KYC.", duration: "Same day", responsible: "Account holder" },
-      { step: 2, title: "Eligibility check", description: "PA checks: MIS must be at least 1 year old. If < 1 year, premature closure NOT allowed.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 3, title: "Penalty calculation", description: "If 1-3 years: 2% of deposit deducted. If 3-5 years: 1% of deposit deducted.", duration: "CBS automatic", responsible: "CBS system" },
-      { step: 4, title: "Payment", description: "Principal (minus penalty) + interest up to closure date credited to SB.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Same day (if MIS > 1 year old)",
-    forms: [
-      { formNumber: "MIS Premature", formName: "MIS Premature Closure Form", purpose: "Request early closure of MIS", where: "Available at post office" },
-    ],
-    relatedCirculars: [],
-    eligibilityRules: [
-      { field: "accountOpenDate", label: "MIS Opening Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
-        if (!v) return { valid: false, message: "Please enter MIS opening date" };
-        const open = new Date(v);
-        const oneYearAgo = new Date();
-        oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-        if (open > oneYearAgo) return { valid: false, message: "MIS must be at least 1 year old for premature closure" };
-        const threeYearsAgo = new Date();
-        threeYearsAgo.setFullYear(threeYearsAgo.getFullYear() - 3);
-        if (open > threeYearsAgo) return { valid: true, message: "Eligible — 2% penalty on deposit (1-3 years)" };
-        return { valid: true, message: "Eligible — 1% penalty on deposit (3-5 years)" };
-      } },
-    ],
-    notes: [
-      "MIS must be at least 1 year old — before 1 year, NO premature closure allowed",
-      "Penalty: 2% of deposit (1-3 years), 1% of deposit (3-5 years)",
-      "Interest paid at contracted MIS rate up to closure date (minus penalty)",
-      "Exception: premature closure before 1 year allowed on death",
-    ],
-  },
-
-  // ─── NSC ───────────────────────────────────────────────────────────
-  {
-    productCode: "NSC",
-    productName: "National Savings Certificate",
-    productIcon: "📜",
-    claimType: "maturity",
-    claimTypeLabel: "Maturity Claim",
-    description: "Encash an NSC on maturity (5 years from purchase).",
-    documents: [
-      { name: "NSC Certificate (original)", required: true, notes: "Original certificate must be presented" },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "Discharge on reverse of certificate", required: true, notes: "Signed by certificate holder" },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Certificate holder visits the post office where NSC was purchased, on/after maturity.", duration: "Same day", responsible: "Certificate holder" },
-      { step: 2, title: "Submit NSC certificate", description: "Present original NSC certificate with signed discharge on the reverse.", duration: "15 minutes", responsible: "Certificate holder + Counter PA" },
-      { step: 3, title: "Verification", description: "PA verifies certificate number, purchase date, maturity date, and amount in CBS.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 4, title: "Payment", description: "Maturity amount (principal + compounded semi-annual interest) credited to linked SB.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Same day",
-    forms: [
-      { formNumber: "NC-Discharge", formName: "Discharge on NSC Certificate", purpose: "Discharge the NSC on maturity (signed on reverse)", where: "On the certificate itself" },
-    ],
-    relatedCirculars: [
-      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
-    ],
-    eligibilityRules: [
-      { field: "purchaseDate", label: "NSC Purchase Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => v ? { valid: true, message: "NSC maturity = purchase date + 5 years" } : { valid: false, message: "Please enter NSC purchase date" } },
-      { field: "maturityDate", label: "Maturity Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
-        if (!v) return { valid: false, message: "Please enter maturity date" };
-        const today = new Date();
-        const maturity = new Date(v);
-        if (maturity > today) return { valid: false, message: "NSC has not matured yet" };
-        return { valid: true, message: "NSC has matured — eligible for encashment" };
-      } },
-    ],
-    notes: [
-      "Interest compounds semi-annually — effective yield ~7.9%",
-      "80C double benefit: investment + accrued interest (years 2-4) both deductible",
-      "Lost certificate: file FIR, apply for duplicate via Form NC-29",
-      "NSC can be pledged as loan collateral — release pledge before encashment",
-    ],
-  },
-  {
-    productCode: "NSC",
-    productName: "National Savings Certificate",
-    productIcon: "📜",
-    claimType: "death",
-    claimTypeLabel: "Death Claim",
-    description: "Encash an NSC on the death of the certificate holder before maturity.",
-    documents: [
-      { name: "NSC Certificate (original)", required: true },
-      { name: "Death certificate", required: true, notes: "Original or certified copy" },
-      { name: "Nominee claim form", required: true },
-      { name: "Nominee's Aadhaar Card", required: true },
-      { name: "Nominee's PAN Card", required: true },
-      { name: "Succession certificate (if no nominee)", required: false },
-    ],
-    process: [
-      { step: 1, title: "Obtain death certificate", description: "Nominee obtains death certificate from municipal authority.", duration: "1-7 days", responsible: "Nominee" },
-      { step: 2, title: "Visit post office", description: "Nominee visits the post office with NSC certificate, death certificate, and KYC.", duration: "Same day", responsible: "Nominee" },
-      { step: 3, title: "Submit claim", description: "Submit nominee claim form with death certificate and NSC certificate.", duration: "30 minutes", responsible: "Nominee + Counter PA" },
-      { step: 4, title: "Verification", description: "PA verifies nomination, death certificate, and certificate status.", duration: "1-2 hours", responsible: "Counter PA + SPM" },
-      { step: 5, title: "Payment", description: "Principal + interest at NSC rate up to date of death. Paid to nominee via SB credit.", duration: "Same day (with nominee)", responsible: "SPM" },
-    ],
-    timeline: "Same day (with nominee) · 30-90 days (without nominee)",
-    forms: [
-      { formNumber: "NC-Claim", formName: "NSC Nominee Claim Form", purpose: "Claim NSC on death of holder", where: "Available at post office" },
-    ],
-    relatedCirculars: [],
-    eligibilityRules: [
-      { field: "hasNominee", label: "Is there a registered nominee?", type: "checkbox", validation: (v) => v ? { valid: true, message: "Nominee claim — fast track" } : { valid: true, message: "No nominee — succession certificate required" } },
-      { field: "deathCertificate", label: "Death certificate available?", type: "checkbox", validation: (v) => v ? { valid: true, message: "Death certificate available" } : { valid: false, message: "Death certificate is mandatory" } },
-    ],
-    notes: [
-      "Interest paid at NSC rate up to date of death (not maturity date)",
-      "If no nominee: succession certificate from court required (30-90 days)",
-      "Original NSC certificate must be surrendered",
-    ],
-  },
-
-  // ─── KVP ───────────────────────────────────────────────────────────
-  {
-    productCode: "KVP",
-    productName: "Kisan Vikas Patra",
-    productIcon: "🌾",
-    claimType: "maturity",
-    claimTypeLabel: "Maturity (Money Doubled)",
-    description: "Encash a KVP on maturity (115 months — money doubles).",
-    documents: [
-      { name: "KVP Certificate (original)", required: true },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "Discharge on reverse of certificate", required: true },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Certificate holder visits the post office where KVP was purchased, on/after maturity (115 months).", duration: "Same day", responsible: "Certificate holder" },
-      { step: 2, title: "Submit KVP certificate", description: "Present original KVP certificate with signed discharge on reverse.", duration: "15 minutes", responsible: "Certificate holder + Counter PA" },
-      { step: 3, title: "Verification", description: "PA verifies certificate number, purchase date, and maturity (115 months) in CBS.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 4, title: "Payment", description: "Maturity amount (2× investment) credited to linked SB account.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Same day",
-    forms: [
-      { formNumber: "KVP Discharge", formName: "Discharge on KVP Certificate", purpose: "Discharge the KVP on maturity", where: "On the certificate itself" },
-    ],
-    relatedCirculars: [
-      { circularNo: "SB Order 09/2026", title: "Interest rate revision Q1 FY27" },
-    ],
-    eligibilityRules: [
-      { field: "purchaseDate", label: "KVP Purchase Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
-        if (!v) return { valid: false, message: "Please enter KVP purchase date" };
-        const purchase = new Date(v);
-        const maturity = new Date(purchase);
-        maturity.setMonth(maturity.getMonth() + 115);
-        const today = new Date();
-        if (maturity > today) return { valid: false, message: `KVP matures on ${maturity.toLocaleDateString("en-IN")} — not yet matured` };
-        return { valid: true, message: "KVP has matured (115 months) — money has doubled. Eligible for encashment." };
-      } },
-    ],
-    notes: [
-      "KVP doubles your money in 115 months (9 years 7 months) at 7.5% p.a.",
-      "No 80C tax benefit on KVP",
-      "Interest is fully taxable",
-      "Lost certificate: file FIR, apply for duplicate",
-    ],
-  },
-  {
-    productCode: "KVP",
-    productName: "Kisan Vikas Patra",
-    productIcon: "🌾",
-    claimType: "premature",
-    claimTypeLabel: "Premature Encashment",
-    description: "Encash a KVP before the 115-month maturity period.",
-    documents: [
-      { name: "KVP Certificate (original)", required: true },
-      { name: "SB Passbook (linked account)", required: true },
-      { name: "Aadhaar Card", required: true },
-      { name: "PAN Card", required: true },
-      { name: "Premature encashment request", required: true },
-    ],
-    process: [
-      { step: 1, title: "Visit post office", description: "Certificate holder visits with KVP certificate and KYC.", duration: "Same day", responsible: "Certificate holder" },
-      { step: 2, title: "Eligibility check", description: "PA checks: KVP must be at least 2 years 6 months old for premature encashment.", duration: "10 minutes", responsible: "Counter PA" },
-      { step: 3, title: "Interest calculation", description: "Interest calculated at KVP rate for the period held — not full doubling. Rate adjusted for early exit.", duration: "CBS automatic", responsible: "CBS system" },
-      { step: 4, title: "Payment", description: "Principal + adjusted interest credited to linked SB.", duration: "Immediate", responsible: "Counter PA" },
-    ],
-    timeline: "Same day (if KVP > 2.5 years old)",
-    forms: [
-      { formNumber: "KVP Premature", formName: "KVP Premature Encashment Form", purpose: "Request early encashment of KVP", where: "Available at post office" },
-    ],
-    relatedCirculars: [],
-    eligibilityRules: [
-      { field: "purchaseDate", label: "KVP Purchase Date", type: "date", placeholder: "DD/MM/YYYY", validation: (v) => {
-        if (!v) return { valid: false, message: "Please enter KVP purchase date" };
-        const purchase = new Date(v);
-        const twoHalfYearsAgo = new Date();
-        twoHalfYearsAgo.setMonth(twoHalfYearsAgo.getMonth() - 30);
-        if (purchase > twoHalfYearsAgo) return { valid: false, message: "KVP must be at least 2 years 6 months old for premature encashment" };
-        return { valid: true, message: "KVP is 2.5+ years old — eligible for premature encashment (rate adjusted)" };
-      } },
-    ],
-    notes: [
-      "KVP must be at least 2 years 6 months old for premature encashment",
-      "Interest rate is adjusted — you will NOT get the full doubling benefit",
-      "Before 2.5 years: premature encashment NOT allowed (except death)",
-    ],
-  },
-
+  ...buildPosbProcedures(),
   // ─── PLI ───────────────────────────────────────────────────────────
   {
     productCode: "PLI",

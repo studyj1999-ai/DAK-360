@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Package, ChevronDown, CheckCircle2, ExternalLink, User, FileText, Info,
   Calculator as CalcIcon, CalendarDays, Smartphone, HandCoins, UserCheck, ArrowRight,
-  Sparkles, HeartHandshake,
+  Sparkles, HeartHandshake, BookOpen, AlertTriangle,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -15,6 +15,7 @@ import { products, type Product } from "@/data/productsData";
 import { schemes as SCHEME_CFG, type SchemeConfig } from "@/data/dakOSData";
 import { CURRENT_SCHEME_RATES, CURRENT_SMALL_SAVINGS_SOURCE, getCurrentSchemeRate, type CurrentSchemeRate } from "@/data/currentSchemeRates";
 import { CurrentRateStatus } from "./CurrentRateStatus";
+import { POSB_RULE_BOOK, RULE_SOURCES, RULE_TOPIC_LABELS, NOMINATION_RULES, type PosbCode, type RulePoint, type RuleTopic } from "@/data/posbRuleBook";
 import ClaimIntelligence from "./ClaimIntelligence";
 import DobInput from "./DobInput";
 import { CountUp, HBarList } from "./infographics/InfographicKit";
@@ -522,6 +523,48 @@ function DetailsFold({ icon, title, children }: { icon: typeof User; title: stri
   );
 }
 
+// ─── the cited rule book inside each row ─────────────────────────────────────
+
+function RuleLine({ rule }: { rule: RulePoint }) {
+  const src = RULE_SOURCES[rule.src];
+  return (
+    <li className="text-[11px] leading-[1.6]">
+      <span className="flex items-start gap-1.5">
+        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary/70" />
+        <span className="min-w-0">
+          {rule.text}{" "}
+          <a href={src.url} target="_blank" rel="noreferrer" className="whitespace-nowrap text-[9px] text-muted-foreground hover:text-primary hover:underline">
+            [{src.label.split(" — ")[0]}{rule.ref ? ` · ${rule.ref}` : ""}]
+          </a>
+        </span>
+      </span>
+    </li>
+  );
+}
+
+const RULE_TOPICS_SHOWN: RuleTopic[] = ["deposits", "interest", "withdrawal", "early-exit", "maturity", "death", "tax"];
+
+function SchemeRules({ code }: { code: PosbCode }) {
+  const book = POSB_RULE_BOOK[code];
+  return (
+    <div>
+      <p className="mb-1.5 flex items-center gap-1 text-[9px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        <BookOpen className="h-3 w-3" /> Rule book — from the scheme rules & SB Orders
+      </p>
+      <div className="grid gap-1.5 md:grid-cols-2">
+        {RULE_TOPICS_SHOWN.filter((t) => book.topics[t]?.length).map((t) => (
+          <DetailsFold key={t} icon={t === "early-exit" ? AlertTriangle : FileText} title={RULE_TOPIC_LABELS[t]}>
+            <ul className="space-y-1">{book.topics[t]!.map((r, i) => <RuleLine key={i} rule={r} />)}</ul>
+          </DetailsFold>
+        ))}
+        <DetailsFold icon={UserCheck} title="Nomination">
+          <ul className="space-y-1">{NOMINATION_RULES.map((r, i) => <RuleLine key={i} rule={r} />)}</ul>
+        </DetailsFold>
+      </div>
+    </div>
+  );
+}
+
 // ─── the expandable scheme row — name and rate out front, everything inside ──
 
 function SchemeRow({ product }: { product: Product }) {
@@ -529,6 +572,7 @@ function SchemeRow({ product }: { product: Product }) {
   const calcCode = (product.code === "SSA" ? "SSY" : product.code) as PostalCalculatorCode;
   const tone = CARD_TONES[product.code] ?? { tone: "from-teal-500 to-cyan-500", icon: "📦" };
   const rate = rateFor(product);
+  const book = POSB_RULE_BOOK[product.code as PosbCode] as (typeof POSB_RULE_BOOK)[PosbCode] | undefined;
 
   return (
     <div className={`min-w-0 overflow-hidden rounded-xl border transition-colors ${open ? "border-primary/40 shadow-md" : "border-border bg-card hover:border-primary/30"}`}>
@@ -547,6 +591,9 @@ function SchemeRow({ product }: { product: Product }) {
             <span className="truncate text-[10px] font-semibold text-muted-foreground">· {product.shortName}</span>
             {product.taxBenefit && (
               <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-violet-400/50 dark:border-violet-700/50 text-violet-700 dark:text-violet-300">80C</Badge>
+            )}
+            {book?.status === "closed-new" && (
+              <Badge variant="outline" className="h-3.5 px-1 py-0 text-[7px] border-rose-400/60 text-rose-700 dark:text-rose-300">CLOSED TO NEW</Badge>
             )}
           </div>
           <p className="mt-0.5 truncate text-[9px] leading-3.5 text-muted-foreground">{product.tagline}</p>
@@ -567,6 +614,12 @@ function SchemeRow({ product }: { product: Product }) {
             transition={{ duration: 0.22 }}
           >
             <div className="space-y-2.5 border-t border-border/70 p-2.5">
+              {book?.statusNote && (
+                <p className="rounded-lg border border-rose-300/60 bg-rose-50/60 p-2 text-[11px] font-semibold leading-4 text-rose-900 dark:border-rose-900 dark:bg-rose-950/20 dark:text-rose-100">
+                  {book.statusNote}
+                </p>
+              )}
+
               {/* what it is */}
               <p className="text-[11px] leading-[1.65] text-foreground/85">{product.overview.split(". ").slice(0, 2).join(". ")}.</p>
 
@@ -584,6 +637,9 @@ function SchemeRow({ product }: { product: Product }) {
               {/* folds — the rulebook */}
               <div className="grid gap-1.5 md:grid-cols-2">
                 <DetailsFold icon={User} title="Who can open">
+                  {book?.topics.eligibility ? (
+                    <ul className="space-y-1">{book.topics.eligibility.map((r, i) => <RuleLine key={i} rule={r} />)}</ul>
+                  ) : (
                   <ul className="space-y-1">
                     {product.eligibility.map((line) => (
                       <li key={line} className="flex items-start gap-1.5 text-[11px] leading-[1.6]">
@@ -592,6 +648,7 @@ function SchemeRow({ product }: { product: Product }) {
                       </li>
                     ))}
                   </ul>
+                  )}
                 </DetailsFold>
                 <DetailsFold icon={FileText} title="What to bring">
                   <ul className="space-y-1">
@@ -605,6 +662,8 @@ function SchemeRow({ product }: { product: Product }) {
                   </ul>
                 </DetailsFold>
               </div>
+
+              {book && <SchemeRules code={book.code} />}
 
               {/* related schemes — select one and its digital benefits unfold */}
               {(RELATED[product.code] ?? []).length > 0 && (

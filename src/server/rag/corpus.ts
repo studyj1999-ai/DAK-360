@@ -26,6 +26,7 @@ import {
 } from "@/server/knowledge/brain";
 import { RATES_UPDATED } from "@/server/knowledge/international";
 import { POSB_RATES_QUARTER } from "@/server/knowledge/savings";
+import { ruleBookAsSections } from "@/data/posbRuleBook";
 import { academyChapters, type ChapterSectionBlock, type AcademyChapter } from "@/data/academyChapters";
 import type { OfficialOrder } from "@/lib/officialOrders";
 import type { KnowledgeCategory, KnowledgeDoc, KnowledgeSection } from "./types";
@@ -55,6 +56,18 @@ export function verifiedDataDocs(): KnowledgeDoc[] {
     mk("pli", "PLI / RPLI policies, bonus & claims", "insurance", "PLI bonus FY 2026-27", pliSection()),
     mk("rules", "Official rules digest", "rules", "As cited per topic", rulesSection()),
     mk("international", "International mail", "international", `DAK 360 rate book, verified ${RATES_UPDATED}`, internationalSection()),
+    {
+      // Scheme-by-scheme rules, nomination and deceased-claim routes — each
+      // line cites the scheme rules / SB Order it was read from.
+      slug: "verified:posb-rule-book",
+      title: "POSB rule book — scheme rules, nomination & deceased claims",
+      category: "savings",
+      sourceType: "verified-data",
+      corpus: "operations",
+      url: "https://www.indiapost.gov.in/banking-services/savings",
+      authority: "Scheme Rules 2019, GSPR 2018 & SB Orders (cited per line)",
+      sections: ruleBookAsSections(),
+    },
   ];
 }
 

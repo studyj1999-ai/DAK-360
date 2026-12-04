@@ -128,7 +128,7 @@ export const products: Product[] = [
       { q: "Can I get ATM card with POSB?", a: "Yes, CBS-enabled post offices issue RuPay ATM-cum-debit cards. Usable at all bank ATMs and for online transactions." },
     ],
     references: [
-      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
+      { title: "SB Order 12/2026 — Q3 FY 2026-27 rates unchanged", source: "Directorate of Posts", date: "2026-09-30" },
       { title: "POSB Manual — Account Opening & Operations", source: "Department of Posts", date: "2024" },
       { title: "Government Savings Promotion Act, 1873", source: "Ministry of Finance" },
     ],
@@ -184,7 +184,7 @@ export const products: Product[] = [
       { q: "Can I extend my RD beyond 5 years?", a: "No, 5-year RD cannot be extended. Open a new RD on maturity for continued savings." },
     ],
     references: [
-      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
+      { title: "SB Order 12/2026 — Q3 FY 2026-27 rates unchanged", source: "Directorate of Posts", date: "2026-09-30" },
       { title: "Government Savings Promotion Act, 1873 (RD Rules)", source: "Ministry of Finance" },
       { title: "POSB Manual — RD Operations", source: "Department of Posts", date: "2024" },
     ],
@@ -229,7 +229,7 @@ export const products: Product[] = [
       "On maturity, visit post office with TD certificate and SB passbook",
       "Submit TD closure form (or auto-credit if SB-linked)",
       "Maturity amount (principal + compounded interest) credited to linked SB",
-      "Premature closure after 6 months: interest = SB rate for the period actually elapsed",
+      "Premature closure (SB Order 22/2023): none before 6 months; 1/2/3-yr TD between 6–12 months earns the POSA rate; 2/3-yr TD after 1 year earns 2% below the 1-yr/2-yr TD rate; 5-yr TD only after 4 years, at the POSA rate",
       "In case of death: nominee claims with death certificate; interest paid at contracted rate up to death",
     ],
     faqs: [
@@ -239,7 +239,7 @@ export const products: Product[] = [
       { q: "Is TD interest taxable?", a: "Yes, fully taxable. TDS of 10% is deducted if interest exceeds ₹40,000/year (₹50,000 for senior citizens). 80C deduction applies only to 5-year TD." },
     ],
     references: [
-      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
+      { title: "SB Order 12/2026 — Q3 FY 2026-27 rates unchanged", source: "Directorate of Posts", date: "2026-09-30" },
       { title: "Government Savings Promotion Act, 1873 (TD Rules)", source: "Ministry of Finance" },
       { title: "Income Tax Section 80C — TD Deduction", source: "Income Tax Department" },
     ],
@@ -293,7 +293,7 @@ export const products: Product[] = [
       { q: "Is MIS interest taxable?", a: "Yes, fully taxable. No TDS deducted by post office. You must declare in ITR as 'Income from Other Sources'." },
     ],
     references: [
-      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
+      { title: "SB Order 12/2026 — Q3 FY 2026-27 rates unchanged", source: "Directorate of Posts", date: "2026-09-30" },
       { title: "Government Savings Promotion Act, 1873 (MIS Rules)", source: "Ministry of Finance" },
     ],
     lastUpdated: "2026-10-31",
@@ -348,7 +348,7 @@ export const products: Product[] = [
       { q: "What if I retire at 58 — am I eligible?", a: "Only if you're a retired civilian (55+) or defence personnel (50+), applying within 1 month of retirement. Otherwise, wait until you turn 60." },
     ],
     references: [
-      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
+      { title: "SB Order 12/2026 — Q3 FY 2026-27 rates unchanged", source: "Directorate of Posts", date: "2026-09-30" },
       { title: "Budget 2023 — SCSS limit raised to ₹30 lakh", source: "Ministry of Finance", date: "2023-02-01" },
       { title: "Government Savings Promotion Act, 1873 (SCSS Rules)", source: "Ministry of Finance" },
     ],
@@ -366,7 +366,7 @@ export const products: Product[] = [
     color: "#7c2d12",
     tagline: "5-year compounding investment with 80C benefit",
     overview:
-      "The National Savings Certificate (NSC) is a 5-year investment instrument where interest is compounded semi-annually and paid on maturity. NSC offers Section 80C tax deduction on the investment (up to ₹1.5 lakh/year). Additionally, the interest accrued each year (except the final year) is deemed reinvested and also qualifies for 80C — making NSC doubly tax-efficient. The current interest rate is 7.7% p.a. compounded semi-annually, giving an effective yield of ~7.9% at maturity. NSC can be pledged as collateral for loans. Premature closure is allowed only in cases of death of the holder, on court order, or in extreme hardship. NSC VIII (older series) matured; NSC IX is the current scheme.",
+      "The National Savings Certificate (NSC) is a 5-year investment instrument where interest is compounded annually and paid on maturity. NSC offers Section 80C tax deduction on the investment (up to ₹1.5 lakh/year). Additionally, the interest accrued each year (except the final year) is deemed reinvested and also qualifies for 80C — making NSC doubly tax-efficient. The current interest rate is 7.7% p.a. compounded semi-annually, giving an effective yield of ~7.9% at maturity. NSC can be pledged as collateral for loans. Premature closure is allowed only in cases of death of the holder, on court order, or in extreme hardship. NSC VIII (older series) matured; NSC IX is the current scheme.",
     eligibility: [
       "Single adult or joint 'A' type (payable to either)",
       "Joint 'B' type (payable to either or survivor)",
@@ -382,7 +382,7 @@ export const products: Product[] = [
       { name: "NSC Purchase Form (NC-71)", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.7% p.a. (Q3 FY27, compounded semi-annually)",
+    interestRate: "7.7% p.a. (Q3 FY27, compounded annually)",
     interestRateValue: 7.7,
     compounding: "Semi-annually",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -396,7 +396,7 @@ export const products: Product[] = [
       "Maturity amount credited to linked SB account",
       "Lost certificate: file FIR, apply for duplicate via Form NC-29",
       "Death before maturity: nominee encashes at contracted rate up to death date",
-      "Premature closure: only on death/court order/extreme hardship",
+      "Premature closure: only on death of a holder, forfeiture by a Gazetted-officer pledgee, or court order (Para 7)",
     ],
     faqs: [
       { q: "How does the 80C double benefit work?", a: "Year 1: Investment up to ₹1.5L qualifies for 80C. Years 2-4: Interest accrued each year is deemed reinvested and also qualifies for 80C (within the ₹1.5L limit). Year 5: Interest is paid out, not eligible for 80C." },
@@ -405,7 +405,7 @@ export const products: Product[] = [
       { q: "Is NSC interest taxable?", a: "Yes, but with the 80C reinvestment benefit (years 2-4), the effective tax is low. Year 5 interest is fully taxable." },
     ],
     references: [
-      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
+      { title: "SB Order 12/2026 — Q3 FY 2026-27 rates unchanged", source: "Directorate of Posts", date: "2026-09-30" },
       { title: "Income Tax Section 80C — NSC Deduction", source: "Income Tax Department" },
       { title: "Government Savings Promotion Act, 1873 (NSC Rules)", source: "Ministry of Finance" },
     ],
@@ -451,18 +451,18 @@ export const products: Product[] = [
       "On maturity (115 months), present KVP certificate at post office",
       "Submit discharge on the back of the certificate",
       "Maturity amount (2× investment) credited to SB account",
-      "Premature encashment: allowed after 2 years 6 months",
+      "Premature closure: only on death, pledgee forfeiture or court order (Para 6(1)); after 2½ years the amount follows the official Para 6(3) table",
       "Lost certificate: file FIR, apply for duplicate",
       "Death before maturity: nominee encashes at contracted rate",
     ],
     faqs: [
       { q: "Does KVP qualify for 80C?", a: "No. KVP investment does not qualify for any tax deduction. Interest is also fully taxable." },
-      { q: "Can I encash KVP before 115 months?", a: "Yes, prematurely after 2 years and 6 months. However, the interest rate will be adjusted — you won't get the full doubling benefit." },
+      { q: "Can I encash KVP before 115 months?", a: "KVP Scheme 2019 Para 6(1) allows premature closure only on the death of a holder, forfeiture by a Gazetted-officer pledgee, or a court order. The amount is principal plus POSA simple interest, or the official Para 6(3) table if closed after 2½ years." },
       { q: "Is KVP only for farmers?", a: "No. Despite the name 'Kisan', KVP is open to all Indian citizens. The name is historical." },
       { q: "Can I transfer KVP to another person?", a: "Yes, KVP can be transferred from one person to another once, with proper endorsement at the post office." },
     ],
     references: [
-      { title: "SB Order 09/2026 — Interest rate revision Q1 FY27", source: "Directorate of Posts", date: "2026-03-31" },
+      { title: "SB Order 12/2026 — Q3 FY 2026-27 rates unchanged", source: "Directorate of Posts", date: "2026-09-30" },
       { title: "Government Savings Promotion Act, 1873 (KVP Rules)", source: "Ministry of Finance" },
     ],
     lastUpdated: "2026-10-31",
@@ -505,7 +505,7 @@ export const products: Product[] = [
     riskLevel: "Sovereign Guaranteed",
     claimProcess: [
       "Account matures 21 years from opening — no claim needed, auto-closed",
-      "Premature closure for marriage: allowed after girl turns 18 (with marriage proof)",
+      "Closure for marriage: when she will be 18+ on the marriage date — not earlier than 1 month before or later than 3 months after marriage (Para 9)",
       "Premature withdrawal for higher education: up to 50% of balance, after girl turns 18",
       "Normal closure at 21: full balance + interest paid to the girl child",
       "Death of girl child: account closed, balance paid to guardian",
@@ -623,7 +623,7 @@ export const products: Product[] = [
     riskLevel: "Sovereign Guaranteed",
     claimProcess: [
       "On maturity (2 years): encash the certificate at any post office — the full maturity value is paid at the counter",
-      "Premature closure (after 6 months): deposit returned with interest at the SB rate for the period elapsed",
+      "Premature closure: scheme rate on death / life-threatening disease / guardian's death; for any other reason after 6 months, interest 2% below the scheme rate",
       "Death before maturity: nominee claims with the certificate and death certificate; payable within 7 working days",
       "Transfer between post offices follows the same CBS transfer route as other certificates",
     ],
@@ -1453,11 +1453,11 @@ export function getComparisonTable(schemeCodes: SchemeCode[]): ComparisonRow[] {
       values: Object.fromEntries(selectedProducts.map((p) => {
         if (p.code === "SB" || p.code === "IPPB") return [p.code, "Anytime"];
         if (p.code === "MIS") return [p.code, "After 1 yr (penalty)"];
-        if (p.code === "SCSS") return [p.code, "After 1 yr (penalty)"];
+        if (p.code === "SCSS") return [p.code, "Anytime (no interest <1 yr; 1.5%/1% deduction after)"];
         if (p.code === "NSC" || p.code === "KVP") return [p.code, "Only on death/court"];
         if (p.code === "SSA") return [p.code, "After 18 yrs (50%)"];
         if (p.code === "RD") return [p.code, "After 3 yrs"];
-        if (p.code === "TD") return [p.code, "After 6 months"];
+        if (p.code === "TD") return [p.code, "After 6 months (5-yr TD: after 4 yrs)"];
         return [p.code, "Varies"];
       })),
     },

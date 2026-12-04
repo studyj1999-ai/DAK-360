@@ -46,6 +46,7 @@ CUSTOMER PROFILE:
 - Tax bracket: ${profile.taxBracket}
 ${profile.hasGirlChild ? `- Has girl child (age: ${profile.girlChildAge})` : ""}
 ${profile.isSeniorCitizen ? "- Senior citizen (60+)" : ""}
+${profile.needMoneyBack ? `- May need the money back: ${profile.needMoneyBack}` : ""}
 
 TOP RECOMMENDATIONS (with projected values):
 ${top3.map((r: any, i: number) => `
@@ -62,7 +63,10 @@ Generate a customer-friendly explanation with this structure:
 2. Top recommendation with projected value in simple terms
 3. Why this scheme suits them (2-3 reasons in plain language)
 4. Brief mention of alternatives
-5. Next steps (visit post office, documents needed)
+5. Lock-in: say plainly when the money can come out, using the "Lock-in" reason given
+6. Next steps (visit the post office with KYC documents — identity and address proof)
+
+Use ONLY the facts, rates, limits and lock-in lines given above. Do not add rules, document lists, tax claims or guarantees that are not listed.
 
 Keep it conversational, warm, and easy to understand. Use "Sir/Madam" respectfully. Avoid jargon. Maximum 250 words. Do not use markdown headers — plain text only.`;
 
@@ -70,7 +74,7 @@ Keep it conversational, warm, and easy to understand. Use "Sir/Madam" respectful
       {
         role: "system",
         content:
-          "You are a friendly, knowledgeable India Post employee who explains savings schemes to customers in simple language. Always be respectful, warm, and clear.",
+          "You are a friendly India Post employee who explains savings schemes to customers in simple language. Be respectful, warm and clear, and never state a rule, limit or document requirement that is not in the facts you are given.",
       },
       { role: "user", content: prompt },
     ];
@@ -105,5 +109,5 @@ function generateFallbackExplanation(profile: any, recommendations: any[]): stri
     `If you invest ₹${profile.monthlyInvestment.toLocaleString("en-IN")} per month for ${profile.duration} years, ` +
     `you will get approximately ₹${top.projectedValue.toLocaleString("en-IN")} at maturity. ` +
     `The interest earned will be ₹${top.projectedInterest.toLocaleString("en-IN")}. ` +
-    `Please visit your nearest post office with Aadhaar, PAN, and a passport photo to open the account.`;
+    `Please visit your nearest post office with your KYC documents (identity and address proof); the counter will confirm the exact list.`;
 }
