@@ -50,6 +50,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { academyLibraryStats } from "@/data/academyLibrary";
 import BackBar from "./BackBar";
+import { APP_VERSION_LABEL } from "@/lib/appVersion";
 import GetAppCard from "./GetAppCard";
 import { type UserRole } from "@/data/dakOSData";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
@@ -584,7 +585,7 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: "v1.13", date: "23 Nov 2026", current: true,
+    version: APP_VERSION_LABEL, date: "23 Nov 2026", current: true,
     title: "The Academy reads like the book — syllabus order, nothing repeated",
     changes: [
       { kind: "content", text: "Chapters re-authored as syllabus-ordered sections — every heading now comes from the syllabus topic, the guide or manual's own printed title, or the official website's page title; invented headings and every visible “Clause” label are gone" },
@@ -1081,6 +1082,21 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
 // ─── About — the app, the store roadmap, official links, the developer ────────
 
 function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
+  // Live runtime versions reported by the deployed services (never hardcoded).
+  const [pythonVersion, setPythonVersion] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.runtime?.python) setPythonVersion(String(d.runtime.python));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const pythonLabel = pythonVersion ? `Python ${pythonVersion}` : "Python";
   const activeTrack = { title: "MTS / Postman / Mail Guard" };
 
   return (
@@ -1321,7 +1337,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
         <div className="grid divide-y divide-border border-b border-border sm:grid-cols-2 sm:divide-y-0 sm:divide-x">
           {[
             { icon: Compass, title: "Architecture", body: "The exam-first structure — books mapped paper by paper to the official syllabus." },
-            { icon: Code2, title: "Engineering", body: "The whole app — Next.js 16 and TypeScript on Vercel, a Python 3.12 FastAPI microservices backend in Docker on Render, the offline PWA shell and the DAK AI pipeline — versioned on GitHub." },
+            { icon: Code2, title: "Engineering", body: "The whole app — Next.js 16 and TypeScript on Vercel, a Python FastAPI backend in Docker on Render, the offline PWA shell and the DAK AI pipeline — versioned on GitHub." },
             { icon: PenTool, title: "Design", body: "Every screen and component — light and dark, from the landing page to the reader." },
             { icon: BookOpen, title: "Content", body: `Manuals turned into lessons — ${academyLibraryStats.chapters} chapters, ${academyLibraryStats.rules} key rules, ${academyLibraryStats.pyqs} PYQs.` },
           ].map((d) => {
@@ -1358,7 +1374,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
             <span className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Built with</span>
-            {["Python 3.12", "FastAPI", "Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline", "Docker", "Render", "Vercel", "GitHub"].map((t) => (
+            {[pythonLabel, "FastAPI", "Next.js 16", "TypeScript", "Tailwind CSS", "Prisma", "Framer Motion", "shadcn/ui", "Radix UI", "Lucide icons", "Recharts", "Zustand", "GLM AI engine", "PWA offline", "Docker", "Render", "Vercel", "GitHub"].map((t) => (
               <span key={t} className="rounded-full border border-border bg-muted/30 px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                 {t}
               </span>

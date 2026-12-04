@@ -48,6 +48,15 @@ import { brief as ch31Brief, sections as ch31Sections } from "./ch-31-official-p
 import { brief as ch32Brief, sections as ch32Sections } from "./ch-32-prohibited-articles-complete-list";
 import { brief as ch33Brief, sections as ch33Sections } from "./ch-33-products-services-india-post";
 import { brief as ch34Brief, sections as ch34Sections } from "./ch-34-definitions-dictionary-vol5";
+import { brief as ch35Brief, sections as ch35Sections } from "./ch-35-letter-official-website";
+import { brief as ch36Brief, sections as ch36Sections } from "./ch-36-lettercard-postcard-bookpost-official";
+import { brief as ch37Brief, sections as ch37Sections } from "./ch-37-printed-matter-official-website";
+import { brief as ch38Brief, sections as ch38Sections } from "./ch-38-india-post-parcel-official";
+import { brief as ch39Brief, sections as ch39Sections } from "./ch-39-speed-post-official";
+import { brief as ch40Brief, sections as ch40Sections } from "./ch-40-contractual-logistics-official";
+import { brief as ch41Brief, sections as ch41Sections } from "./ch-41-speed-post-24-48-official";
+import { brief as ch42Brief, sections as ch42Sections } from "./ch-42-domestic-tariff-money-order-official";
+import { brief as ch43Brief, sections as ch43Sections } from "./ch-43-international-retail-post-official";
 
 /** chapterId → its premium rewrite. */
 const REGISTRY: Record<string, { brief?: ChapterBrief; sections: ChapterSection[] }> = {
@@ -85,6 +94,15 @@ const REGISTRY: Record<string, { brief?: ChapterBrief; sections: ChapterSection[
   "ch-32-prohibited-articles-complete-list": { brief: ch32Brief, sections: ch32Sections },
   "ch-33-products-services-india-post": { brief: ch33Brief, sections: ch33Sections },
   "ch-34-definitions-dictionary-vol5": { brief: ch34Brief, sections: ch34Sections },
+  "ch-35-letter-official-website": { brief: ch35Brief, sections: ch35Sections },
+  "ch-36-lettercard-postcard-bookpost-official": { brief: ch36Brief, sections: ch36Sections },
+  "ch-37-printed-matter-official-website": { brief: ch37Brief, sections: ch37Sections },
+  "ch-38-india-post-parcel-official": { brief: ch38Brief, sections: ch38Sections },
+  "ch-39-speed-post-official": { brief: ch39Brief, sections: ch39Sections },
+  "ch-40-contractual-logistics-official": { brief: ch40Brief, sections: ch40Sections },
+  "ch-41-speed-post-24-48-official": { brief: ch41Brief, sections: ch41Sections },
+  "ch-42-domestic-tariff-money-order-official": { brief: ch42Brief, sections: ch42Sections },
+  "ch-43-international-retail-post-official": { brief: ch43Brief, sections: ch43Sections },
 };
 
 /** Attach every registered rewrite onto its chapter object (in place). */

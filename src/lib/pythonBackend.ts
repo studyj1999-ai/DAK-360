@@ -15,6 +15,7 @@ export async function checkPythonBackendHealth(): Promise<{
   connected: boolean;
   url: string | null;
   status?: string;
+  pythonVersion?: string;
   error?: string;
 }> {
   const backendUrl = getPythonBackendUrl();
@@ -29,7 +30,12 @@ export async function checkPythonBackendHealth(): Promise<{
     });
     if (res.ok) {
       const data = await res.json();
-      return { connected: true, url: backendUrl, status: data.status || "ok" };
+      return {
+        connected: true,
+        url: backendUrl,
+        status: data.status || "ok",
+        pythonVersion: typeof data.python_version === "string" ? data.python_version : undefined,
+      };
     }
     return { connected: false, url: backendUrl, error: `HTTP ${res.status}` };
   } catch (err: unknown) {

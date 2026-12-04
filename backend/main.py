@@ -7,11 +7,17 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
+import os
+import platform
+
+# Single source for the app release. Overridable via APP_VERSION env on deploy.
+APP_VERSION = os.environ.get("APP_VERSION", "1.13.0")
+PYTHON_VERSION = platform.python_version()
 
 app = FastAPI(
     title="DAK 360 Python API",
     description="Backend services for DAK 360 India Post Knowledge Platform",
-    version="2.0.0",
+    version=APP_VERSION,
 )
 
 app.add_middleware(
@@ -28,13 +34,13 @@ def read_root():
         "app": "DAK 360 Knowledge Platform",
         "service": "Python FastAPI Backend",
         "tagline": "डाक सेवा · जन सेवा",
-        "version": "2.0.0",
+        "version": APP_VERSION,
         "status": "healthy",
     }
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "runtime": "python-fastapi"}
+    return {"status": "ok", "runtime": "python-fastapi", "python_version": PYTHON_VERSION, "version": APP_VERSION}
 
 import os
 
@@ -361,11 +367,12 @@ def get_system_info():
         "tagline": "डाक सेवा · जन सेवा",
         "developer": "Shankar Jadhav",
         "role": "Sole Developer, Architect & Designer",
-        "version": "2.0.0",
+        "version": APP_VERSION,
         "release_date": "2026-11-28",
         "architecture": {
             "frontend": "Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS",
-            "backend": "Python 3.12 (FastAPI), Pydantic v2, Uvicorn ASGI",
+            "backend": f"Python {PYTHON_VERSION} (FastAPI), Pydantic v2, Uvicorn ASGI",
+            "python_version": PYTHON_VERSION,
             "deployment": "Docker on Render + Vercel PWA",
             "knowledge_base": "Post Office Guide Part I, PM Vol V, VI Pt III, VII, POSB CBS Manual"
         },
