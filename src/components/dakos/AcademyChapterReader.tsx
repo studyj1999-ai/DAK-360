@@ -731,6 +731,14 @@ export default function AcademyChapterReader({
   // Dictionary chapters (ch-34): the verbatim rule cards ARE the chapter.
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
+  const [defQuery, setDefQuery] = useState("");
+  const shownDefs = useMemo(() => {
+    const q = defQuery.trim().toLowerCase();
+    if (!q) return dictionary;
+    return dictionary.filter(
+      (d) => !d.deleted && (`${d.term} ${d.number}`.toLowerCase().includes(q) || d.text.toLowerCase().includes(q)),
+    );
+  }, [defQuery, dictionary]);
   const showVolumes =
     !sectionsMode && !hasDictionary && !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
 
@@ -759,13 +767,12 @@ export default function AcademyChapterReader({
   const pages = useMemo<ReaderPage[]>(() => {
     const list: ReaderPage[] = [{ kind: "opening", label: "Introduction" }];
     if (sectionsMode) {
-      sections.forEach((section) => list.push({ kind: "section", label: section.heading, section }));
-      // Dictionary chapters (ch-34): the verbatim rule cards remain the
-      // chapter's heart — they follow the written sections as their own
-      // page instead of being replaced by them.
+      // Dictionary chapters (ch-34): the definitions come first — straight
+      // after the short introduction — and the exam sections follow them.
       if (hasDictionary) {
-        list.push({ kind: "dictionary", label: `The dictionary (${dictionary.length})` });
+        list.push({ kind: "dictionary", label: `Definitions (${dictionary.length})` });
       }
+      sections.forEach((section) => list.push({ kind: "section", label: section.heading, section }));
     } else {
       if (hasDictionary) list.push({ kind: "bookmap", label: "How the book is organised" });
       if (!hasDictionary)
@@ -1363,12 +1370,34 @@ export default function AcademyChapterReader({
               {/* ── PAGE: The dictionary — the whole book, one page ─────── */}
               {p.kind === "dictionary" && (
                 <>
-                  <SectionHeading index={i + 1} label={`The dictionary (${dictionary.length})`} icon={BookMarked} tag={VOL5_SOURCE} />
+                  <SectionHeading index={i + 1} label={`Definitions (${dictionary.length})`} icon={BookMarked} tag={VOL5_SOURCE} />
                   <p className="-mt-1 text-xs font-semibold leading-5 text-muted-foreground">
-                    Extracted exactly as printed in {VOL5_SOURCE} — no paraphrasing, no additions. Every rule is its own card in the book&apos;s own order; the book&apos;s sub-clauses, NOTEs and examples appear as separate blocks inside each card, each with proper space. Nothing here is repeated anywhere else.
+                    Word for word from {VOL5_SOURCE}, in the book&apos;s order.
                   </p>
-                  <div className="space-y-5">
-                    {dictionary.map((def, di) => {
+                  <div className="sticky top-10 z-10 -mx-1 rounded-xl bg-background/95 px-1 py-2 backdrop-blur">
+                    <input
+                      type="search"
+                      value={defQuery}
+                      onChange={(e) => setDefQuery(e.target.value)}
+                      placeholder="Find a term or rule number — e.g. due bag, beat, 25"
+                      aria-label="Search the definitions"
+                      className="h-10 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary"
+                    />
+                    {!defQuery && (
+                      <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
+                        {dictionary.filter((d) => !d.deleted).map((d) => (
+                          <a key={d.number} href={`#def-${d.number}`} className="shrink-0 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary hover:text-primary">
+                            {d.term}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {shownDefs.length === 0 && (
+                    <p className="rounded-xl border border-dashed border-border p-4 text-center text-sm text-muted-foreground">No definition matches &ldquo;{defQuery}&rdquo;.</p>
+                  )}
+                  <div className="space-y-4">
+                    {shownDefs.map((def, di) => {
                       const t = DEF_TINTS[di % DEF_TINTS.length];
                       if (def.deleted) {
                         return (
@@ -1384,7 +1413,7 @@ export default function AcademyChapterReader({
                         );
                       }
                       return (
-                        <article key={def.number} className={`overflow-hidden rounded-2xl border shadow-sm ${t.edge} ${t.card}`}>
+                        <article key={def.number} id={`def-${def.number}`} className={`scroll-mt-32 overflow-hidden rounded-2xl border shadow-sm ${t.edge} ${t.card}`}>
                           <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-black/5 bg-white/60 px-4 py-3 dark:border-white/10 dark:bg-black/25 sm:px-5">
                             <span className={`grid h-9 min-w-9 shrink-0 place-items-center rounded-xl px-2 text-[10px] font-black text-white shadow-md ${t.chip}`} aria-hidden>
                               {def.number}
@@ -1396,8 +1425,8 @@ export default function AcademyChapterReader({
                               </span>
                             </h3>
                           </header>
-                          <div className="space-y-3.5 p-4 sm:p-5">
-                            <p className="text-[15px] font-medium leading-8 text-foreground/95">{def.text}</p>
+                          <div className="space-y-3 p-4 sm:p-5">
+                            <p className="text-[15px] font-medium leading-7 text-foreground/95">{def.text}</p>
                             {def.subs?.map((s, sj) => (
                               <div key={sj} className={`rounded-xl border-l-[3px] px-3.5 py-3 ${t.line} ${t.sub}`}>
                                 {s.label ? (
