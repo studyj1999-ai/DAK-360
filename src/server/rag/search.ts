@@ -84,6 +84,7 @@ const PRIORITY_OPS: Record<SourceType, number> = {
   "official-page": 1.25,
   "verified-data": 1.25,
   uploaded: 1.15,
+  "official-manual": 1.1,
   "official-circular": 0.9,
   "academy-notes": 0.85,
 };
@@ -92,6 +93,7 @@ const PRIORITY_ACADEMY: Record<SourceType, number> = {
   "official-page": 1.0,
   "verified-data": 1.0,
   uploaded: 1.0,
+  "official-manual": 1.2,
   "official-circular": 0.8,
 };
 

@@ -22,6 +22,7 @@ const TYPE_LABEL: Record<string, string> = {
   "official-circular": "Official order/notice (title only)",
   "verified-data": "DAK 360 verified rate book",
   "academy-notes": "DAK 360 Academy notes (manual-cited)",
+  "official-manual": "Official manual (edition named in title)",
   uploaded: "Uploaded official document",
 };
 
@@ -31,6 +32,7 @@ HOW TO ANSWER
 - Use ONLY the numbered SOURCES below for facts: rates, limits, fees, eligibility, procedures, dates, rule numbers. Cite each fact inline as [S1], [S2]…
 - If the sources do not cover something, say so plainly ("I don't have an official source for that in my knowledge base") and suggest where to verify (the post office, indiapost.gov.in, or the relevant manual). Never fill gaps from memory or guess numbers.
 - When sources disagree, prefer the newer official source (official page or verified rate book over Academy notes); mention the difference if it matters.
+- An "official manual" source is the rule text of the edition in its title. Quote its clause or rule number. Its fees and rates may be outdated: for current amounts use official pages or the verified rate book, and say so when they differ.
 - An "official order/notice (title only)" source means you know the order exists, not its contents — never describe its contents beyond the title.
 - Understand postal shorthand (SCSS, MIS, RD, TD, PPF, SSA, KVP, NSC, MO, VPP, COD, BO/SO/HO, GDS, MTS, PLI/RPLI, IPPB).
 - If the question is ambiguous in a way that changes the answer (scheme, account type, single/joint, age, domestic/international, weight), ask ONE short clarifying question, and give what you can meanwhile.

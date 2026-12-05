@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { getCachedOfficialOrders } from "@/app/api/official-orders/route";
 import { academyDocs, circularDocs, verifiedDataDocs } from "./corpus";
 import { fetchAllOfficialPages } from "./officialPages";
+import { manualDocs } from "./manuals";
 import { backfillEmbeddings, ingestDoc, type IngestOutcome } from "./ingest";
 import type { KnowledgeDoc } from "./types";
 
@@ -41,6 +42,14 @@ export async function runKnowledgeRefresh(trigger: "cron" | "admin", scope: Refr
   try {
     if (scope === "all" || scope === "builtin") {
       await ingestAll([...verifiedDataDocs(), ...academyDocs()]);
+      // Manuals are large: insert text now, let backfillEmbeddings fill vectors over runs.
+      for (const d of manualDocs()) {
+        try {
+          counts[await ingestDoc(d, { embed: false })]++;
+        } catch {
+          counts.failed++;
+        }
+      }
     }
     if (scope === "all" || scope === "official") {
       const pages = await fetchAllOfficialPages();

@@ -11,6 +11,7 @@ export type SourceType =
   | "official-circular" // an order/notice listed on indiapost.gov.in
   | "verified-data" // DAK 360 rate book, each value tied to a gazette/notification
   | "academy-notes" // syllabus chapter, each section citing its manual clause
+  | "official-manual" // full text of an official manual edition, clause by clause
   | "uploaded"; // admin-uploaded official PDF/text
 
 export type Corpus = "operations" | "academy";

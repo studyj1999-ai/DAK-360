@@ -59,6 +59,8 @@ export function PostOfficeLookup() {
   const [permissionStatus, setPermissionStatus] = useState<"prompt" | "granted" | "denied" | "unknown">("unknown");
   const [userCoords, setUserCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [userLocationName, setUserLocationName] = useState<string>("");
+  const [gpsAccuracy, setGpsAccuracy] = useState<number | null>(null);
+  const [nearby, setNearby] = useState<{ name: string; lat: number; lon: number; km: number; pincode: string | null; area: string }[]>([]);
   const [postOffices, setPostOffices] = useState<any[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
   const [selected, setSelected] = useState<any | null>(null);
@@ -138,55 +140,84 @@ export function PostOfficeLookup() {
     setGpsError(null);
     setErrorMsg("");
 
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const { latitude, longitude } = pos.coords;
-        setUserCoords({ lat: latitude, lon: longitude });
-        setPermissionStatus("granted");
+    setNearby([]);
+    setGpsAccuracy(null);
 
-        try {
-          // Reverse-geocode coordinates to identify locality and PIN code
-          const geoRes = await fetch(`/api/geocode?lat=${latitude}&lon=${longitude}`);
-          const geoData = await geoRes.json();
-
-          if (geoData.status === "success" && geoData.location) {
-            const addr = geoData.location.address || {};
-            const foundPin = addr.postcode?.replace(/\D/g, "").slice(0, 6);
-            const locality = addr.suburb || addr.neighbourhood || addr.city || addr.town || addr.village || addr.county || "Your Area";
-            setUserLocationName(locality);
-
-            if (foundPin && foundPin.length === 6) {
-              await runDirectSearch(foundPin, "pin");
-            } else if (locality) {
-              // Fallback to searching locality name
-              await runDirectSearch(locality, "name");
-            } else {
-              setGpsError("REVERSE_GEOCODE_FAILED");
-            }
-          } else {
-            setGpsError("REVERSE_GEOCODE_FAILED");
-          }
-        } catch (e) {
-          setGpsError("REVERSE_GEOCODE_FAILED");
-        } finally {
-          setGpsLoading(false);
-        }
+    // The first fix is often a coarse Wi-Fi/cell estimate (hundreds of
+    // metres off). Watch for up to 15 s and keep the most accurate fix,
+    // stopping early once it is within 30 m.
+    let best: GeolocationPosition | null = null;
+    let done = false;
+    const finish = (watchId: number) => {
+      if (done) return;
+      done = true;
+      navigator.geolocation.clearWatch(watchId);
+      clearTimeout(timer);
+      if (best) void applyFix(best);
+    };
+    const watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        if (!best || pos.coords.accuracy < best.coords.accuracy) best = pos;
+        setGpsAccuracy(Math.round(best.coords.accuracy));
+        if (pos.coords.accuracy <= 30) finish(watchId);
       },
       (err) => {
+        if (best) return finish(watchId); // keep the fix we already have
+        done = true;
+        navigator.geolocation.clearWatch(watchId);
+        clearTimeout(timer);
         setGpsLoading(false);
-        if (err.code === 1) { // GeolocationPositionError.PERMISSION_DENIED
+        if (err.code === 1) {
           setPermissionStatus("denied");
           setGpsError("PERMISSION_DENIED");
-        } else if (err.code === 2) { // GeolocationPositionError.POSITION_UNAVAILABLE
-          setGpsError("POSITION_UNAVAILABLE");
-        } else if (err.code === 3) { // GeolocationPositionError.TIMEOUT
+        } else if (err.code === 3) {
           setGpsError("TIMEOUT");
         } else {
           setGpsError("POSITION_UNAVAILABLE");
         }
       },
-      { timeout: 12000, enableHighAccuracy: true, maximumAge: 60000 }
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 }
     );
+    const timer = setTimeout(() => {
+      if (best) finish(watchId);
+      else {
+        done = true;
+        navigator.geolocation.clearWatch(watchId);
+        setGpsLoading(false);
+        setGpsError("TIMEOUT");
+      }
+    }, 15000);
+  };
+
+  const applyFix = async (pos: GeolocationPosition) => {
+    const { latitude, longitude, accuracy } = pos.coords;
+    setUserCoords({ lat: latitude, lon: longitude });
+    setGpsAccuracy(Math.round(accuracy));
+    setPermissionStatus("granted");
+    try {
+      // Mapped offices give real distances; the reverse-geocoded address
+      // names the locality. Both in parallel.
+      const [nearRes, geoRes] = await Promise.all([
+        fetch(`/api/nearby?lat=${latitude}&lon=${longitude}`).then((r) => r.json()).catch(() => null),
+        fetch(`/api/geocode?lat=${latitude}&lon=${longitude}`).then((r) => r.json()).catch(() => null),
+      ]);
+      const offices = nearRes?.status === "success" ? nearRes.offices : [];
+      setNearby(offices);
+      const addr = geoRes?.status === "success" ? geoRes.location?.address || {} : {};
+      const locality = addr.suburb || addr.neighbourhood || addr.city || addr.town || addr.village || addr.county || "";
+      setUserLocationName(locality);
+      // Directory lookup: prefer the PIN of the nearest mapped office (OSM
+      // address postcodes are often a neighbouring PIN), then the address PIN.
+      const pin = offices.find((o: { pincode: string | null }) => o.pincode)?.pincode
+        || addr.postcode?.replace(/\D/g, "").slice(0, 6);
+      if (pin && pin.length === 6) await runDirectSearch(pin, "pin");
+      else if (locality) await runDirectSearch(locality, "name");
+      else if (!offices.length) setGpsError("REVERSE_GEOCODE_FAILED");
+    } catch {
+      setGpsError("REVERSE_GEOCODE_FAILED");
+    } finally {
+      setGpsLoading(false);
+    }
   };
 
   const copyToClipboard = (content: string, type: "pin" | "address") => {
@@ -491,10 +522,49 @@ export function PostOfficeLookup() {
             <Compass className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
             <span className="truncate">
               GPS active: {userLocationName ? `${userLocationName} · ` : ""}
-              {userCoords.lat.toFixed(3)}°N, {userCoords.lon.toFixed(3)}°E
+              {userCoords.lat.toFixed(4)}°N, {userCoords.lon.toFixed(4)}°E
             </span>
           </div>
-          <span className="text-[10px] uppercase font-bold shrink-0 ml-1">Live Location</span>
+          <span className="text-[10px] font-bold shrink-0 ml-1">
+            {gpsAccuracy !== null ? `±${gpsAccuracy < 1000 ? `${gpsAccuracy} m` : `${(gpsAccuracy / 1000).toFixed(1)} km`}` : "Live"}
+          </span>
+        </div>
+      )}
+      {userCoords && gpsAccuracy !== null && gpsAccuracy > 500 && (
+        <p className="text-[10px] text-amber-700 dark:text-amber-400">
+          Location is approximate (±{(gpsAccuracy / 1000).toFixed(1)} km). Turn on precise location / GPS and try again outdoors for exact distances.
+        </p>
+      )}
+
+      {nearby.length > 0 && (
+        <div className="space-y-1.5">
+          <span className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground flex items-center gap-1">
+            <Navigation className="h-3 w-3" /> Nearest on the map
+          </span>
+          {nearby.slice(0, 5).map((o) => (
+            <div key={`${o.lat},${o.lon}`} className="flex items-center gap-2 p-2 rounded-lg border border-border bg-card text-xs">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lon}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-0"
+              >
+                <div className="font-semibold break-words">{o.name}{o.pincode ? ` (${o.pincode})` : ""}</div>
+                {o.area && <div className="text-[10px] text-muted-foreground truncate">{o.area}</div>}
+              </a>
+              <Badge className="text-[9px] py-0 bg-primary/10 text-primary border-primary/30 font-bold shrink-0">{o.km} km</Badge>
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lon}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 text-primary"
+                aria-label={`Directions to ${o.name}`}
+              >
+                <Navigation2 className="h-4 w-4" />
+              </a>
+            </div>
+          ))}
+          <p className="text-[9px] text-muted-foreground">Straight-line distance · map data © OpenStreetMap contributors</p>
         </div>
       )}
 

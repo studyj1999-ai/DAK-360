@@ -21,7 +21,7 @@ function hashDoc(doc: KnowledgeDoc): string {
     .digest("hex");
 }
 
-export async function ingestDoc(doc: KnowledgeDoc): Promise<IngestOutcome> {
+export async function ingestDoc(doc: KnowledgeDoc, opts: { embed?: boolean } = {}): Promise<IngestOutcome> {
   const hash = hashDoc(doc);
   const current = await db.knowledgeSource.findFirst({
     where: { slug: doc.slug, status: "current" },
@@ -70,7 +70,8 @@ export async function ingestDoc(doc: KnowledgeDoc): Promise<IngestOutcome> {
   ]);
 
   // Optional meaning-based layer. Failure here never loses the text index.
-  if (embeddingsEnabled()) {
+  // Large uploads skip this and let backfillEmbeddings fill vectors in batches.
+  if (opts.embed !== false && embeddingsEnabled()) {
     const vectors = await embedBatch(
       chunkRows.map((c) => `${c.heading ?? ""}\n${c.content}`),
       "RETRIEVAL_DOCUMENT",

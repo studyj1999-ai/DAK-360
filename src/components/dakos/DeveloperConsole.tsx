@@ -1003,7 +1003,7 @@ function DataManagerPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => void }
   const clearKnowledge = async () => {
     if (!window.confirm(
       "Delete EVERY uploaded manual?\n\n" +
-      "• Removed from the server disk AND the permanent mirror.\n" +
+      "• Removed from the DAK AI knowledge base.\n" +
       "• The built-in Exam Knowledge Bank (PYQs + notes) is untouched — DAK AI keeps working."
     )) return;
     setBusy("clear-knowledge"); setFlash(null);
@@ -1332,7 +1332,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
       // The worker must be pinned to the exact same version as the main
       // bundle — without it pdf.js falls back to a fragile fake worker.
       (pdfjs as any).GlobalWorkerOptions.workerSrc =
-        `https://cdn.jsdelivr.net/npm/pdfjs-dist@${(pdfjs as any).version}/build/pdf.worker.min.mjs`;
+        "/pdf.worker.min.mjs"; // copied from node_modules at build (scripts: prebuild)
       const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
       let text = "";
       let emptyPages = 0;
@@ -1391,7 +1391,12 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
     }
     setLoading(true);
     setIngested(null);
-    setStatus("Ingesting — chunking, embedding, indexing and mirroring…");
+    if (new Blob([extractedText]).size > 4_000_000) {
+      setStatus("This text is over 4 MB — the upload limit. Split the PDF into parts (e.g. by chapter) and add each part separately.");
+      setLoading(false);
+      return;
+    }
+    setStatus("Storing in the DAK AI knowledge base — splitting into passages and indexing…");
     try {
       const res = await fetch("/api/knowledge/ingest", {
         method: "POST",
@@ -1424,7 +1429,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
   };
 
   const deleteDoc = async (docId: string, docFilename: string) => {
-    if (!window.confirm(`Remove "${docFilename}" from the knowledge store? It is deleted from the server disk AND the permanent mirror.`)) return;
+    if (!window.confirm(`Remove "${docFilename}" from the knowledge store? DAK AI will stop using it.`)) return;
     setLoading(true);
     try {
       const res = await fetch("/api/knowledge/ingest", {
@@ -1433,7 +1438,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
         body: JSON.stringify({ action: "delete", docId }),
       });
       const data = await res.json();
-      setStatus(data.status === "success" ? `Removed ${docFilename} — index, server disk and mirror.` : `Error: ${data.error}`);
+      setStatus(data.status === "success" ? `Removed ${docFilename} from the DAK AI knowledge base.` : `Error: ${data.error}`);
       if (data.status === "success") loadDocs();
     } catch (err: unknown) {
       setStatus(`Error: ${err instanceof Error ? err.message : "delete failed"}`);
@@ -1610,7 +1615,7 @@ function KnowledgeUploadPanel({ onNavigate }: { onNavigate?: (tab: DevTab) => vo
                       className="h-6 w-6 p-0 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20"
                       onClick={() => deleteDoc(doc.id, doc.filename)}
                       disabled={loading}
-                      title="Remove from index, server disk and mirror"
+                      title="Remove from the DAK AI knowledge base"
                       aria-label={`Delete ${doc.filename}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />

@@ -50,6 +50,7 @@ const SOURCE_TYPE_LABEL: Record<string, string> = {
   "official-circular": "Official order",
   "verified-data": "Verified rate book",
   "academy-notes": "Academy notes",
+  "official-manual": "Official manual",
   uploaded: "Official document",
 };
 

@@ -65,12 +65,26 @@ async function increment(): Promise<number> {
   }
 }
 
+/** Which store is really answering — "database" only when the
+ *  Supabase door_signature table is reachable, so a missing table or a
+ *  bad DATABASE_URL shows up instead of silently using the fallback. */
+async function storeInUse(): Promise<'database' | 'fallback'> {
+  if (!isDatabaseConfigured()) return 'fallback'
+  try {
+    await db.doorSignature.count()
+    return 'database'
+  } catch (err) {
+    console.error('[doorbook] Supabase table unreachable:', err)
+    return 'fallback'
+  }
+}
+
 export async function GET() {
   try {
-    const count = await readCount()
-    return NextResponse.json({ count })
+    const [count, store] = await Promise.all([readCount(), storeInUse()])
+    return NextResponse.json({ count, store })
   } catch {
-    return NextResponse.json({ count: -1 })
+    return NextResponse.json({ count: -1, store: 'fallback' })
   }
 }
 
