@@ -38,7 +38,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the preparation rules, clauses 15-16
   // ==========================================================================
   {
-    heading: "Packing and sealing",
+    heading: "1. Packing and sealing",
     source: "Syllabus topic · PO Guide Part I, Section I — Clauses 15-16",
     blocks: [
       {
@@ -110,12 +110,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section I — Clause 16",
         origin: "book",
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the single-packed shampoo",
-        text: "A small-scale seller presents a parcel of shampoo bottles, each wrapped in a single thin polythene. The counter assistant refuses to book it as packed: liquids must travel in double containers with absorbent material between the two layers, so that a breakage inside cannot leak onto other mail in the bag. The seller returns with screw-capped bottles inside sealed polythene, cushioned with absorbent padding in a stout outer box — and the parcel is accepted. Lesson: for liquids, double packing is a booking condition, not a suggestion.",
-      },
     ],
   },
 
@@ -123,7 +117,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — the valuables rule, clause 17
   // ==========================================================================
   {
-    heading: "Posting of coins etc.",
+    heading: "2. Posting of coins etc.",
     source: "Syllabus topic · PO Guide Part I, Section I — Clause 17",
     blocks: [
       {
@@ -199,7 +193,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — the two lists that stand guard
   // ==========================================================================
   {
-    heading: "Prohibited vs restricted articles",
+    heading: "3. Prohibited vs restricted articles",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {
@@ -293,12 +287,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I — Conditions for Transmission",
         origin: "manual",
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the perfume that could not be cured by packing",
-        text: "A student wants to send his sister a bottle of perfume for her birthday. The counter assistant refuses it outright: perfume is inflammable, and inflammable substances are prohibited — no packing, fee or declaration can make them acceptable. The student then asks about the gold ring in his other pocket; that, the assistant explains, is merely restricted: it can travel, but only by insured post with declared value. Two articles, two different doors. Lesson: prohibited means no conditions can help; restricted means conditions must be met.",
-      },
       { kind: "diagram", diagramId: "ch05-counter-gates" },
       {
         kind: "callout",
@@ -313,7 +301,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — the weight and size ladder, and the priority of letters
   // ==========================================================================
   {
-    heading: "The weight and size ladder",
+    heading: "4. The weight and size ladder",
     source: "Syllabus topic · PO Guide Part I — weight and size limits by class",
     blocks: [
       {
@@ -335,21 +323,11 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I (conditions of transmission)",
       },
       {
-        kind: "concept",
-        title: "Reading the ladder",
-        lead: "From a 2-kilogram letter to a 35-kilogram parcel",
-        body: [
-          "The ladder climbs from the letter at 2 kilograms to the inland parcel at 35 kilograms, and two entries stand out for the examiner. Blind literature alone travels free of postage, up to its 7-kilogram limit; and the postcard is fixed by size rather than weight — its prescribed size is 14 by 9 centimetres.",
-          "Parcels carry a size limit as well as a weight limit: no single dimension beyond 1 metre, and the length plus girth together not beyond 1.5 metres. These ceilings protect the bag and the sorter — what exceeds its class must be split, or re-booked in the class built for its weight.",
-        ],
-        points: [
-          "Letter and pattern or sample packet — 2 kg each",
-          "Book packet — 5 kg; blind literature — 7 kg, and free of postage",
-          "Parcel — 35 kg; no dimension over 1 m, length plus girth not over 1.5 m",
-          "Postcard — prescribed size 14 x 9 cm",
-        ],
-        source: "PO Guide Part I — weight and size limits by class",
-        origin: "book",
+        kind: "compare",
+        title: "Maximum weight of a letter",
+        book: "PO Guide Part I: a letter may weigh up to 2 kg.",
+        today: "Domestic Tariff, Schedule I (Post Office Regulations 2024): a letter may weigh up to 500 g for domestic transmission.",
+        examAnswer: "Write 500 g unless the question quotes the Guide's printed rule.",
       },
       { kind: "diagram", diagramId: "ch05-weight-packing" },
       {
@@ -375,12 +353,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section I — Clause 90",
         origin: "book",
       },
-      {
-        kind: "callout",
-        tone: "exam",
-        title: "The numbers ladder — memorise it as one climb",
-        text: "Letter 2 kg, sample packet 2 kg, book packet 5 kg, blind literature 7 kg free, parcel 35 kg — and in size, 1 metre for any one parcel dimension, 1.5 metres for length plus girth. Examiner's phrasing: 'The maximum weight of an inland parcel?' — 35 kg. 'Blind literature travels?' — free of postage, up to 7 kg.",
-      },
     ],
   },
 
@@ -388,7 +360,7 @@ export const sections: ChapterSection[] = [
   // SECTION 5 — the address as a condition
   // ==========================================================================
   {
-    heading: "The address is a condition too",
+    heading: "5. The address is a condition too",
     source: "Syllabus topic · PO Guide Part I — methods of address",
     blocks: [
       {
@@ -441,7 +413,6 @@ export const sections: ChapterSection[] = [
         title: "The address traps",
         text: "A missing PIN makes the article 'incompletely addressed' — liable to delay or return, not to a fine. A registered cover addressed to 'The Postmaster, Pune' is refused: registered, insured, value-payable and money order business all demand a definite addressee. And an address written in pencil fails the superscription rule — ink or typescript only.",
       },
-      { kind: "stats" },
     ],
   },
 ];

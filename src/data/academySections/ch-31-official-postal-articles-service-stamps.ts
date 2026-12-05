@@ -31,7 +31,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the conditions and the charges (clauses 198-199)
   // ==========================================================================
   {
-    heading: "Conditions — the official postal article",
+    heading: "1. Conditions — the official postal article",
     source: "Syllabus topic · PO Guide Part I, Section III, Clauses 198-199",
     blocks: [
       {
@@ -116,12 +116,6 @@ export const sections: ChapterSection[] = [
       },
       {
         kind: "callout",
-        tone: "insight",
-        title: "Case study — the unsigned service stamp",
-        text: "A tahsildar's clerk affixes service stamps on twenty covers but omits the designation under the signature. At the counter the articles are held: clause 198(c) says service stamps on an article lacking the prescribed superscription, signature and designation are not recognised as payment of postage. The clerk re-submits each cover with 'On India Government Service' at the top and the sending officer's signature and full official designation at the lower left — and the articles now pass free as official postal articles. Lesson: service stamps have no life of their own; the trio activates them.",
-      },
-      {
-        kind: "callout",
         tone: "exam",
         title: "The examiner's three picks from clauses 198-199",
         text: "One: service stamps without the trio are not recognised in payment of postage — the article is treated as unpaid, not rejected. Two: the files exception — an official parcel of office files may contain more than one written communication, provided no single file carries a personal communication added after receipt. Three: the charging ladder — unpaid official articles pay the prepaid rate, short-paid ones only the deficiency, and never double.",
@@ -133,7 +127,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — the service-stamp register (clauses 200-202)
   // ==========================================================================
   {
-    heading: "Officials entitled to use service stamps",
+    heading: "2. Officials entitled to use service stamps",
     source: "Syllabus topic · PO Guide Part I, Section III, Clauses 200-202",
     blocks: [
       {
@@ -237,7 +231,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — the Service Unpaid flows and postage due (clauses 203-204)
   // ==========================================================================
   {
-    heading: "Service Unpaid — Government officers and private persons",
+    heading: "3. Service Unpaid — Government officers and private persons",
     source: "Syllabus topic · PO Guide Part I, Section III, Clauses 203-204",
     blocks: [
       {
@@ -332,7 +326,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — the camp post (clauses 205-207)
   // ==========================================================================
   {
-    heading: "Camp articles, special bags and tour programmes",
+    heading: "4. Camp articles, special bags and tour programmes",
     source: "Syllabus topic · PO Guide Part I, Section III, Clauses 205-207",
     blocks: [
       {
@@ -346,7 +340,6 @@ export const sections: ChapterSection[] = [
         decode: "Camp eligibility is 'P-U-L-C': Prepaid, Uninsured, Letter mail, addressed 'Camp'. The special bag works every day of the year, the registered list inside is both the tally and the receipt, and the heavy articles — parcels, money orders, insured, value-payable, charge-due — stay out and must find a post town.",
         source: "PO Guide Part I, Section III, Clause 205",
       },
-      { kind: "stats" },
       {
         kind: "concept",
         title: "Inside the special bag",
@@ -451,12 +444,6 @@ export const sections: ChapterSection[] = [
         ],
         source: "PO Guide Part I, Section III — Clause 207",
         origin: "book",
-      },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the Governor's Sunday bag",
-        text: "The Governor of Maharashtra is on tour, halting at a district headquarters on a Sunday. Letters addressed 'Maharashtra Governor's Camp' — official and private, registered and unregistered — have collected in his special mail bag, and the bag is delivered that Sunday itself, because special bags work on all days including Sundays and holidays. The ADC tallies the registered articles against the registered list inside, signs it in token of receipt and returns it with the empty bag. A parcel addressed 'Camp' is absent — it had to be addressed to a post town, and was liable to be sent to the headquarters station instead.",
       },
       {
         kind: "callout",

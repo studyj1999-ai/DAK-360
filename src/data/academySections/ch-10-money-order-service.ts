@@ -33,7 +33,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the types of money orders (the Guide's opening division)
   // ==========================================================================
   {
-    heading: "Types of money orders",
+    heading: "1. Types of money orders",
     source: "Syllabus topic · PO Guide Part I, Section V, Clauses 216-242",
     blocks: [
       {
@@ -116,7 +116,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — the booking procedure
   // ==========================================================================
   {
-    heading: "Procedure for booking a money order",
+    heading: "2. Procedure for booking a money order",
     source: "Syllabus topic · PO Guide Part I, Section V, Clauses 216-218",
     blocks: [
       {
@@ -193,7 +193,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — payment, and Clause 47's rules at the door
   // ==========================================================================
   {
-    heading: "Payment of a money order",
+    heading: "3. Payment of a money order",
     source: "PO Guide Part I, Section I — Clause 47 · Section V — Clause 222",
     blocks: [
       {
@@ -260,7 +260,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — stoppage, redirection and the void order
   // ==========================================================================
   {
-    heading: "Stoppage of payment, redirection and void money orders",
+    heading: "4. Stoppage of payment, redirection and void money orders",
     source: "Syllabus topic · PO Guide Part I, Section V, Clauses 228-230",
     blocks: [
       {
@@ -324,12 +324,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section V — Clause 230",
         origin: "book",
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the stop-payment that won the race",
-        text: "Within an hour of booking Rs 3,000 to an online 'seller' who stops answering calls, the sender rushes a written stop-payment request to the booking office. The office flashes the instruction down the line; the destination office confirms the money order has not been paid, and payment is stopped for a small fee. Had the postman already knocked and paid, no order from any office could have retrieved the cash. Lesson: stop-payment works only before payment — and a paid money order cannot be reversed.",
-      },
     ],
   },
 
@@ -337,7 +331,7 @@ export const sections: ChapterSection[] = [
   // SECTION 5 — the Indian Postal Order, the records, and the wrap
   // ==========================================================================
   {
-    heading: "Indian Postal Order (IPO)",
+    heading: "5. Indian Postal Order (IPO)",
     source: "PO Guide Part I, Section V — Indian Postal Orders",
     blocks: [
       {
@@ -383,12 +377,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I — Indian Postal Orders",
         origin: "exam",
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the expired postal order",
-        text: "A candidate buys an Indian Postal Order in March to pay an examination fee, but the notification is delayed and he tries to encash it in the first week of October. The counter declines: an IPO is valid for six months from the LAST day of the month of issue — the end of September — and his order is time-expired. He must buy a fresh one for the new notification. Lesson: IPO validity runs from the last day of the month of issue — mark that date the day you buy it.",
-      },
       { kind: "diagram", diagramId: "ch10-emo-vs-ipo" },
       {
         kind: "concept",
@@ -406,7 +394,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I — Money Order",
         origin: "manual",
       },
-      { kind: "stats" },
       {
         kind: "callout",
         tone: "exam",

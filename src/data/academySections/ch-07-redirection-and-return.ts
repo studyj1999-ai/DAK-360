@@ -35,7 +35,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the forwarding rules (clauses 67-71)
   // ==========================================================================
   {
-    heading: "Redirection",
+    heading: "1. Redirection",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {
@@ -132,7 +132,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — the instruction that switches redirection on (clauses 72-73)
   // ==========================================================================
   {
-    heading: "Change of address",
+    heading: "2. Change of address",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {
@@ -204,12 +204,6 @@ export const sections: ChapterSection[] = [
       { kind: "diagram", diagramId: "ch07-instruction-clock" },
       {
         kind: "callout",
-        tone: "insight",
-        title: "Case study — the thirteenth month",
-        text: "A retired professor moves from Coimbatore to his native village and files a redirection request, paying Rs 200 for one year. For twelve months his journals and letters follow him faithfully. In the thirteenth month, having forgotten the expiry, he waits for an important pension letter — which arrives at Coimbatore, meets an expired redirection, and travels back to the sender as 'Addressee Left'. He must now renew the redirection and ask the sender to re-post. Lesson: a redirection lives only as long as its period — renew before it runs out, or incoming mail starts bouncing home.",
-      },
-      {
-        kind: "callout",
         tone: "exam",
         title: "The redirection traps",
         text: "Direction first: redirection is forward, to the new address; return is backward, to the sender — the examiner banks on the swap. The Rs 200 fee is per year for an individual — never per article, never per month. The fee-based request is filed at the old office, the one serving the address being left. And complicated, conditional or tour-programme instructions are simply not attended to.",
@@ -221,7 +215,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — the return ladder (clauses 74-76)
   // ==========================================================================
   {
-    heading: "Return to sender",
+    heading: "3. Return to sender",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {
@@ -311,12 +305,6 @@ export const sections: ChapterSection[] = [
         origin: "manual",
       },
       {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the parcel that could not find its father",
-        text: "An insured parcel arrives for a name nobody in the building recognises. The postman endorses 'Not Known', obtains a neighbour's signature, and sends it back through the Returned Letter Office. On the parcel's back, the sender's address is smudged beyond reading. The RLO — in the presence of a gazetted officer — opens the parcel, finds an invoice bearing the sender's name and address inside, and re-dispatches it to him. Lesson: the sender's address on the back is the article's ticket home, and when it fails, the RLO's opening before a gazetted officer is the last resort.",
-      },
-      {
         kind: "concept",
         title: "The sender pays — and may enquire",
         lead: "Every sum due on a returned article is owed by the sender; the enquiry form starts the search",
@@ -333,7 +321,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section I — Clause 76 · return and enquiry provisions",
         origin: "book",
       },
-      { kind: "stats" },
       {
         kind: "callout",
         tone: "exam",

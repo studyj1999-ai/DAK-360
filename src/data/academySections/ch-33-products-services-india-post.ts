@@ -37,7 +37,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the organisation behind the products
   // ==========================================================================
   {
-    heading: "The organisation behind the products",
+    heading: "1. The organisation behind the products",
     source: "Syllabus topic · India Post website — Our Organisation",
     blocks: [
       {
@@ -84,7 +84,6 @@ export const sections: ChapterSection[] = [
         source: "India Post website — legal backdrop, Nov 2026",
         origin: "current",
       },
-      { kind: "stats" },
       {
         kind: "callout",
         tone: "exam",
@@ -98,7 +97,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — Mails
   // ==========================================================================
   {
-    heading: "Mails",
+    heading: "2. Mails",
     source: "Syllabus topic · India Post website — Mails & Parcel Services",
     blocks: [
       {
@@ -244,7 +243,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — Banking & Remittances
   // ==========================================================================
   {
-    heading: "Banking & Remittances",
+    heading: "3. Banking & Remittances",
     source: "Syllabus topic · India Post website — Saving Schemes and Money Remittance",
     blocks: [
       {
@@ -315,7 +314,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — Insurance
   // ==========================================================================
   {
-    heading: "Insurance",
+    heading: "4. Insurance",
     source: "Syllabus topic · India Post website — Insurance Services",
     blocks: [
       {
@@ -379,7 +378,7 @@ export const sections: ChapterSection[] = [
   // SECTION 5 — Stamps, Business and the citizen counter
   // ==========================================================================
   {
-    heading: "Stamps, Business and the citizen counter",
+    heading: "5. Stamps, Business and the citizen counter",
     source: "Syllabus topic · India Post website — Philately, Business Services, Citizen Services",
     blocks: [
       {

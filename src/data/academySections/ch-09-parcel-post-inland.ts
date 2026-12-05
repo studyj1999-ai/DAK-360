@@ -33,7 +33,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the two classes of parcels (the Guide's opening division)
   // ==========================================================================
   {
-    heading: "Classes of parcels",
+    heading: "1. Classes of parcels",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-160",
     blocks: [
       {
@@ -87,7 +87,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — weight and size limits (the four governing numbers)
   // ==========================================================================
   {
-    heading: "Weight and size limits",
+    heading: "2. Weight and size limits",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-149",
     blocks: [
       {
@@ -140,12 +140,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section II — Clause 149",
         origin: "book",
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the thirty-six kilogram problem",
-        text: "A machinery dealer brings a 36 kg carton of spares to the parcel counter. The counter assistant weighs it and shakes his head: the inland maximum for an ordinary parcel is 35 kg. The dealer has two lawful routes — split the consignment into two parcels, or move to Logistics Post, which carries bulk parcels and pieces above 35 kg under contract. He splits the carton and books two parcels the same afternoon. Lesson: 35 kg is the ceiling for an ordinary inland parcel — above it, split the load or contract it as Logistics Post.",
-      },
     ],
   },
 
@@ -153,7 +147,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — packing, addressing and what a parcel may not carry
   // ==========================================================================
   {
-    heading: "Packing and addressing",
+    heading: "3. Packing and addressing",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-151",
     blocks: [
       {
@@ -215,12 +209,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section II — Parcel Post",
         origin: "book",
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — twelve jars of pickle",
-        text: "A home entrepreneur presents twelve glass jars of pickle, each wrapped only in newspaper. The parcel counter refuses them: glass and liquids need double containers with absorbent material, and the box must be strong enough to be stacked. She returns the next day with each jar sealed in polythene, nested in absorbent padding, inside a strapped corrugated box marked 'FRAGILE' on all sides. Booked as first-class parcels, they ride the passenger train and reach Chennai intact. Lesson: adequate packing is a condition of booking, not a courtesy — the counter's refusal today prevents a claim tomorrow.",
-      },
     ],
   },
 
@@ -228,7 +216,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — postage, booking and transmission
   // ==========================================================================
   {
-    heading: "Postage, booking and transmission",
+    heading: "4. Postage, booking and transmission",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 155-157",
     blocks: [
       {
@@ -331,7 +319,7 @@ export const sections: ChapterSection[] = [
   // SECTION 5 — delivery, retention and compensation (the closing rules)
   // ==========================================================================
   {
-    heading: "Delivery, retention and compensation",
+    heading: "5. Delivery, retention and compensation",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-160",
     blocks: [
       {
@@ -391,7 +379,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I — Parcel Post",
         origin: "book",
       },
-      { kind: "stats" },
       {
         kind: "callout",
         tone: "exam",

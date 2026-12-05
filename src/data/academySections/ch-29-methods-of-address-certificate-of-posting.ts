@@ -38,7 +38,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the master clause and the Defence formats (clauses 26-28)
   // ==========================================================================
   {
-    heading: "Methods of address",
+    heading: "1. Methods of address",
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 26",
     blocks: [
       {
@@ -88,7 +88,6 @@ export const sections: ChapterSection[] = [
         origin: "book",
       },
       { kind: "diagram", diagramId: "ch29-address-anatomy" },
-      { kind: "stats" },
       {
         kind: "table",
         title: "The order of particulars — as the book prints them",
@@ -166,7 +165,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — indefinite addresses and the sender's corner (clauses 29-31)
   // ==========================================================================
   {
-    heading: "Articles bearing indefinite addresses",
+    heading: "2. Articles bearing indefinite addresses",
     source: "Syllabus topic · PO Guide Part I, Section I, Clauses 29-31",
     blocks: [
       {
@@ -258,7 +257,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — the Certificate of Posting (clauses 32-33)
   // ==========================================================================
   {
-    heading: "Certificate of posting",
+    heading: "3. Certificate of posting",
     source: "Syllabus topic · PO Guide Part I, Section I, Clauses 32-33",
     blocks: [
       {
@@ -344,12 +343,6 @@ export const sections: ChapterSection[] = [
       { kind: "diagram", diagramId: "ch29-cop-vs-registration" },
       {
         kind: "callout",
-        tone: "insight",
-        title: "Case study — the servant, the firm and the certificate",
-        text: "A firm hands sixty unregistered letters to an office boy each evening and fears the boy may drop half of them on the way. The counter clerk explains the Certificate of Posting: the addresses are copied in ink, three articles per certificate (twenty certificates for sixty letters), a fee stamp is affixed on each, the number of articles is written in words at the foot, and each certificate is presented to the officer on duty together with its articles. The officer obliterates the stamps, impresses the date stamp against each entry and returns the certificates. The boy can no longer claim he posted what he did not. Lesson: the certificate proves only that posting happened — not that the articles were prepaid, not what they contained, and it carries no claim to compensation.",
-      },
-      {
-        kind: "callout",
         tone: "exam",
         title: "The certificate traps",
         text: "The Certificate of Posting is not a registration receipt: no compensation for loss, damage or delay, no proof of prepayment, no proof of contents. It is never granted for letters posted in train or steamer letter boxes, nor for redirected articles. The ceiling is three articles per certificate, with the actual number written in words at the foot — a form with an overwritten or corrected total is refused outright. Five words carry the conditions: ink, copy, stamp, words, three.",
@@ -361,7 +354,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — recall and alteration of address (clause 34)
   // ==========================================================================
   {
-    heading: "Recall and alteration of address of postal articles",
+    heading: "4. Recall and alteration of address of postal articles",
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 34",
     blocks: [
       {
@@ -445,12 +438,6 @@ export const sections: ChapterSection[] = [
         origin: "book",
       },
       { kind: "diagram", diagramId: "ch29-recall-procedure" },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the cheque posted without a signature",
-        text: "A merchant posts a cheque to a supplier, then realises he forgot to sign it. The letter is still in the post. Under clause 34 he applies at once — with a statement of reasons in a sealed cover — to the Superintendent of Post Offices of the area, one of the authorities empowered to order redelivery. The order reaches the mail before delivery, and the letter comes back. Had the letter already been delivered, no authority in the Department could recall it. Lesson: recall works only before delivery (and before confiscation, destruction or seizure), only on the order of the named authorities, and only on an application supported by written reasons.",
-      },
       {
         kind: "callout",
         tone: "exam",

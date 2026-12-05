@@ -30,7 +30,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the universal filter (clause 209)
   // ==========================================================================
   {
-    heading: "General prohibitions — the ten heads",
+    heading: "1. General prohibitions — the ten heads",
     source: "Syllabus topic · PO Guide Part I, Section IV, Clause 209",
     blocks: [
       {
@@ -130,7 +130,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section IV — Clause 209",
         note: "The list is memorised in printed order: Against-law, Obscene article, Obscene cover, Dangerous, Sharp, Alive, Lottery, Newspaper, Gold, Rotating address. Head (6) and the drug-adjacent heads carry cross-references to the exceptions in clauses 133 and 147 to 151, and 152 to 153.",
       },
-      { kind: "stats" },
       {
         kind: "callout",
         tone: "exam",
@@ -144,7 +143,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — the territorial filter (clause 210)
   // ==========================================================================
   {
-    heading: "Local prohibitions",
+    heading: "2. Local prohibitions",
     source: "Syllabus topic · PO Guide Part I, Section IV, Clause 210",
     blocks: [
       {
@@ -270,12 +269,6 @@ export const sections: ChapterSection[] = [
       },
       {
         kind: "callout",
-        tone: "insight",
-        title: "Case study — the chemist and the smuggler",
-        text: "Two parcels of the same narcotic preparation are posted in the same week. The first, from a licensed chemist holding a destination-State permit, moves lawfully by insured parcel post — each parcel accompanied by the declaration of consignee and consignor, detailed contents, permit number and date, and the consignee's licence number. The second, from an unlicensed individual, is a prohibited article between two places in India under clause 210: it is detained, and the treatment of clause 212 follows. Lesson: the same substance is lawful or prohibited purely by paperwork.",
-      },
-      {
-        kind: "callout",
         tone: "exam",
         title: "How the local list is asked",
         text: "The channel pair: 'Chemists insure, Governments declare' — the chemist route needs the State permit, the insured parcel and the declarations; the Government route needs the parcel post and the indent-bearing declaration. The geography pair: bird skins and feathers belong to Port Blair and Nancowry (ostrich excepted), coca and hemp to Punjab and Delhi. And the quarantine trio: San Jose scale from eight States, Icerya Purchasi from three, bananas from three because of Bunchy Top.",
@@ -287,7 +280,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — the treatment tier (clauses 211-212)
   // ==========================================================================
   {
-    heading: "Treatment of injurious, prohibited and dutiable articles",
+    heading: "3. Treatment of injurious, prohibited and dutiable articles",
     source: "Syllabus topic · PO Guide Part I, Section IV, Clauses 211-212",
     blocks: [
       {
@@ -357,12 +350,6 @@ export const sections: ChapterSection[] = [
       { kind: "diagram", diagramId: "ch32-caught-article-treatment" },
       {
         kind: "callout",
-        tone: "insight",
-        title: "Case study — the parcel that ground",
-        text: "At a sorting office the examiner hears a suspicious grinding from a watch-parts dealer's parcel. Opened in the prescribed manner, it reveals loose razor blades wrapped in newspaper — sharp instruments not properly protected, squarely prohibited by clause 209(5). The parcel is detained and the case is referred at once for the orders of the Head of the Circle under clause 211; the examiner does not return it, destroy it or tax it on his own authority. Lesson: injurious or prohibited contents are a detention-plus-reference matter — the examiner catches and holds, the Head of the Circle decides.",
-      },
-      {
-        kind: "callout",
         tone: "exam",
         title: "The two habitual swaps",
         text: "One: 'Doubtful' means the suspected article travels FORWARD to the destination office for opening in the addressee's presence — it is not returned; confirmed contraband is what returns to the sender. Remember it as 'Sure — sender; Shady — onward'. Two: the pin routes — caught at posting, straight back to the sender; caught later, back through the RLO with the pins removed. The two routes are habitually swapped in the options.",
@@ -374,7 +361,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — the cover rules (clauses 213-214)
   // ==========================================================================
   {
-    heading: "Prejudicial matter and the address side",
+    heading: "4. Prejudicial matter and the address side",
     source: "Syllabus topic · PO Guide Part I, Section IV, Clauses 213-214",
     blocks: [
       {

@@ -35,7 +35,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — Post Boxes: the eighteen conditions of clause 55
   // ==========================================================================
   {
-    heading: "Post Boxes",
+    heading: "1. Post Boxes",
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 55",
     blocks: [
       {
@@ -67,12 +67,6 @@ export const sections: ChapterSection[] = [
         ],
         source: "PO Guide Part I, Section I, Clause 55(1)(a)-(c)",
         origin: "book",
-      },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — one box, four guests",
-        text: "A Lucknow advocate rents a box for his practice. His assistant's mail arrives addressed to the assistant care of the box number — permitted, as legitimate personnel of the firm. A visiting client's letters also arrive c/o the box — permitted as casual visitor mail while staying with the renter. But a letter addressed to a total stranger with no connection to the renter is refused delivery through the box: the care-of privilege extends only to the four statutory exceptions. Lesson: the care-of window through a box is narrow — firm personnel, family and guests, institution inmates, and casual visitors or commercial representatives — nothing beyond the quartet.",
       },
       {
         kind: "concept",
@@ -126,12 +120,6 @@ export const sections: ChapterSection[] = [
         ],
         source: "PO Guide Part I, Section I, Clause 55(7) and (17)",
         origin: "book",
-      },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the lost key and the saved deposit",
-        text: "A firm's clerk loses the post box key on a Friday. The partner remembers condition 7 and informs the Postmaster the same day, crediting the cost of both lock and key — choosing to renew both as a security measure. Because the loss was notified at once and the cost credited, the deposit survives and a new lock and key are supplied. A neighbouring shop that stayed silent after the same mishap forfeited its deposit and lost the allotment altogether. Lesson: key or lock loss triggers two duties — immediate intimation to the Postmaster and crediting the cost of replacement. Silence converts a small loss into forfeiture of the deposit and cancellation of the allotment.",
       },
       { kind: "diagram", diagramId: "ch30-box-lifecycle" },
       {
@@ -192,7 +180,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — Post Bags (clause 56) and the messenger's bag (clauses 58-59)
   // ==========================================================================
   {
-    heading: "Post Bags",
+    heading: "2. Post Bags",
     source: "Syllabus topic · PO Guide Part I, Section I, Clauses 56 and 58-59",
     blocks: [
       {
@@ -255,7 +243,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — Window Delivery (clause 57) and the chapter in figures
   // ==========================================================================
   {
-    heading: "Window Delivery",
+    heading: "3. Window Delivery",
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 57",
     blocks: [
       {
@@ -288,7 +276,6 @@ export const sections: ChapterSection[] = [
         origin: "book",
       },
       { kind: "diagram", diagramId: "ch30-delivery-arrangements" },
-      { kind: "stats" },
       {
         kind: "callout",
         tone: "exam",

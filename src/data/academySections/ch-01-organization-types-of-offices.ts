@@ -6,7 +6,8 @@
  *
  * Study-book layout: each fact appears once, in the lesson where it belongs.
  * Useful extras sit beside the lesson as highlighted boxes (callouts), not in
- * a separate vault or recap. Practice questions cite the rule they test; no
+ * a separate vault or recap. Night and mobile post offices are taught
+ * once, in Ch 28 (Business hours), not here. Practice questions cite the rule they test; no
  * exam/year labels are attached unless the paper itself is on record.
  */
 
@@ -46,6 +47,12 @@ export const sections: ChapterSection[] = [
         ],
         source: "India Post — Our Organisation",
         origin: "current",
+      },
+      {
+        kind: "compare",
+        title: "Who chairs the Board — printed Guide vs today",
+        book: "PO Guide Part I, Clause 1 (1985): the Director General of Posts is administrative head of the Department and also functions as Chairman of the Postal Board and Secretary of the Department of Posts.",
+        today: "Today the Secretary (Posts) is Chairperson of the Postal Services Board, and the Director General Postal Services is a separate post.",
       },
       {
         kind: "callout",
@@ -234,49 +241,10 @@ export const sections: ChapterSection[] = [
   },
 
   // ==========================================================================
-  // 3. Night and mobile post offices
+  // 3. Practice
   // ==========================================================================
   {
-    heading: "3. Night post offices and mobile post offices",
-    source: "PO Guide Part I, Clauses 3 and 4",
-    blocks: [
-      {
-        kind: "concept",
-        title: "Night post offices (Clause 3)",
-        lead: "Fixed offices kept open into the evening",
-        body: [
-          "Working hours are fixed by the Head of the Circle; the Director General may extend them up to 8:30 PM on weekdays and 5:00 PM on Sundays and holidays.",
-          "In the extended hours the office books registered articles and parcels and sells stamps, but does no money-order or savings bank work.",
-        ],
-        points: [
-          "Hours: fixed by the Head of the Circle",
-          "Extension: up to 8:30 PM weekdays, 5:00 PM Sundays/holidays",
-          "No MO or SB work in extended hours",
-        ],
-        source: "PO Guide Part I, Clause 3",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "Mobile post offices (Clause 4)",
-        lead: "Post offices in a van",
-        body: [
-          "A mobile post office is a motor van that stops at fixed points on a fixed timetable in large cities. It books registered articles and sells stamps.",
-        ],
-        points: [
-          "No insured articles, VP articles, money orders or savings bank work",
-        ],
-        source: "PO Guide Part I, Clause 4",
-        origin: "book",
-      },
-    ],
-  },
-
-  // ==========================================================================
-  // 4. Practice
-  // ==========================================================================
-  {
-    heading: "4. Practice questions",
+    heading: "3. Practice questions",
     source: "PO Guide Part I, Clauses 1–4 · Postal Manual Vol V, Rules 1–8",
     blocks: [
       { kind: "qa", question: "Who is the Chairman of the Postal Services Board, and how many Members does it have?", answer: "The Secretary (Posts) is Chairman; the Board has seven Members. The AS&FA is a permanent invitee.", source: "India Post — Our Organisation" },
@@ -284,7 +252,6 @@ export const sections: ChapterSection[] = [
       { kind: "qa", question: "Which articles cannot be booked to an Army Post Office address?", answer: "Value Payable articles and Money Orders.", source: "PO Guide Part I, Clause 2, Note" },
       { kind: "qa", question: "Over whom does a first-class Head Postmaster exercise the powers of a Superintendent?", answer: "Over his own office and its staff only.", source: "Postal Manual Vol V, Rule 6" },
       { kind: "qa", question: "Which Circle covers Sikkim?", answer: "West Bengal Circle, which also covers the Andaman & Nicobar Islands.", source: "India Post — Our Organisation" },
-      { kind: "qa", question: "Up to what time can the Director General extend a night post office's hours on weekdays?", answer: "Up to 8:30 PM (5:00 PM on Sundays and holidays). No money-order or savings bank work is done in the extended hours.", source: "PO Guide Part I, Clause 3" },
       { kind: "qa", question: "What does a Postal Stores Depot supply, as opposed to a Circle Stamp Depot?", answer: "Forms, books and equipment such as scales and date stamps; the Circle Stamp Depot supplies postage stamps and stationery.", source: "India Post — Our Organisation" },
       { kind: "qa", question: "What is a Town Sub-Office?", answer: "A Sub-Office located in the same town as its Head Office.", source: "Postal Manual Vol V, Rule 8" },
     ],

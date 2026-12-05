@@ -33,7 +33,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — where mail enters the system (clauses 18-20 and the journey)
   // ==========================================================================
   {
-    heading: "Posting of postal articles",
+    heading: "1. Posting of postal articles",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {
@@ -104,12 +104,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I — Posting (Manual Vault extract)",
       },
       {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the 5:15 appeal",
-        text: "A trader finishes an appeal letter at 5 PM and drops it into the street letterbox at 5:15 — fifteen minutes after the last clearance. The letter lies in the box all night, receives the next morning's date stamp, and misses that day's mail van as well. When the appeal reaches the authority, the deadline has passed by exactly the day the letter spent sleeping in the box. Lesson: the official date of posting follows the clearance, not the drop — post before the last clearance.",
-      },
-      {
         kind: "steps",
         title: "From the box to the dispatch — how accepted mail travels",
         items: [
@@ -156,7 +150,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — when to post and how postage must be shown (clauses 21-25)
   // ==========================================================================
   {
-    heading: "Articles requiring special treatment",
+    heading: "2. Articles requiring special treatment",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {
@@ -234,7 +228,6 @@ export const sections: ChapterSection[] = [
         origin: "book",
       },
       { kind: "diagram", diagramId: "ch06-day-clock" },
-      { kind: "stats" },
     ],
   },
 
@@ -242,7 +235,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — what the law counts as delivery (clauses 35-37, 50, 89)
   // ==========================================================================
   {
-    heading: "Delivery of postal articles",
+    heading: "3. Delivery of postal articles",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {
@@ -270,12 +263,6 @@ export const sections: ChapterSection[] = [
         ],
         source: "PO Guide Part I — Delivery",
         origin: "manual",
-      },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the neighbour who could not sign",
-        text: "A postman reaches a house with a registered article; the elderly addressee is out and only a neighbour is present. The neighbour offers to take the article, but the postman declines: delivery is complete only at the addressee's house or office, to the addressee, or to a person the usual course treats as authorized. He drops an intimation slip instead, and the addressee collects the article at the office the next day, signing the delivery book there. Lesson: a neighbour may witness, but only the addressee or an authorized agent may receive a registered article.",
       },
       {
         kind: "concept",
@@ -359,7 +346,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — the Guide's own kinds of delivery (free, window, afternoon, special)
   // ==========================================================================
   {
-    heading: "Kinds of delivery recognised in the Guide",
+    heading: "4. Kinds of delivery recognised in the Guide",
     source: "Syllabus topic · PO Guide Part I, Section I",
     blocks: [
       {

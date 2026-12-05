@@ -33,7 +33,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — what may be insured (the Guide's opening insurance rules)
   // ==========================================================================
   {
-    heading: "What may be insured",
+    heading: "1. What may be insured",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 172-185",
     blocks: [
       {
@@ -118,7 +118,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — the procedure: declaration, fee, packing and sealing
   // ==========================================================================
   {
-    heading: "Procedure, packing and sealing",
+    heading: "2. Procedure, packing and sealing",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 175-178",
     blocks: [
       {
@@ -254,7 +254,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — transmission and delivery
   // ==========================================================================
   {
-    heading: "Transmission and delivery",
+    heading: "3. Transmission and delivery",
     source: "Syllabus topic · PO Guide Part I, Section II (Insurance)",
     blocks: [
       {
@@ -315,7 +315,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — compensation and the claim
   // ==========================================================================
   {
-    heading: "Compensation",
+    heading: "4. Compensation",
     source: "Syllabus topic · PO Guide Part I, Section II, Clauses 182-183",
     blocks: [
       {
@@ -355,7 +355,6 @@ export const sections: ChapterSection[] = [
           "For 'the maximum value for which an article can be insured' the exam's printed answer is Rs 5,00,000. Read the scrutiny rule as the operational caution that gathers around that figure.",
         source: "PO Guide Part I, Section II — Clause 183",
       },
-      { kind: "stats" },
       {
         kind: "list",
         title: "When compensation is refused",
@@ -366,12 +365,6 @@ export const sections: ChapterSection[] = [
           "The sender's own faulty packing — the loss traces to how the article was put up",
         ],
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the under-declared laptop",
-        text: "A seller in Indore ships a laptop worth Rs 65,000 but declares only Rs 40,000 to keep the insurance fee low. The article is lost in transit; the enquiry confirms the loss, and the Department pays exactly what the declaration said — Rs 40,000. The missing Rs 25,000 is not a dispute, it is the sender's own risk, taken knowingly at the counter. Lesson: insurance compensates the declared value only — under-declaring to save one per cent is betting against yourself.",
-      },
     ],
   },
 
@@ -379,7 +372,7 @@ export const sections: ChapterSection[] = [
   // SECTION 5 — the VPP deeming rule (the Guide's own closing sub-topic)
   // ==========================================================================
   {
-    heading: "Insurance of VPP articles",
+    heading: "5. Insurance of VPP articles",
     source: "Syllabus topic · PO Guide Part I, Section II (Value-Payable Post)",
     blocks: [
       {
@@ -408,12 +401,6 @@ export const sections: ChapterSection[] = [
         ],
         source: "PO Guide Part I — Insurance / Value-Payable Post",
         origin: "book",
-      },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the VPP parcel that insured itself",
-        text: "A bookseller sends a consignment worth Rs 3,000 by value-payable post — the buyer is to pay Rs 3,000 at the door. The buyer changes his mind and refuses delivery. Because VPP articles are automatically insured up to the value-payable amount, the bookseller's goods are covered on their way back to him without his having paid any separate insurance fee. Lesson: VPP carries built-in insurance for the return journey — it costs nothing extra.",
       },
       {
         kind: "callout",

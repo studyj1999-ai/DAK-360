@@ -34,7 +34,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1 — the graded counter timetable (Clause 5)
   // ==========================================================================
   {
-    heading: "Business hours",
+    heading: "1. Business hours",
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 5",
     blocks: [
       {
@@ -122,7 +122,7 @@ export const sections: ChapterSection[] = [
   // SECTION 2 — Night Post Offices (Clause 3)
   // ==========================================================================
   {
-    heading: "Night post offices",
+    heading: "2. Night post offices",
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 3",
     blocks: [
       {
@@ -185,12 +185,6 @@ export const sections: ChapterSection[] = [
       },
       {
         kind: "callout",
-        tone: "insight",
-        title: "Case study — the 8:10 PM court deadline",
-        text: "An advocate in Bangalore must get a typed appeal posted before tomorrow's mail. It is Saturday evening, 7:45 PM. His suburban sub office shut its registered counter at 3 PM. He drives to the city's night post office — created by the Director-General's extension — and books the registered article at 8:10 PM, inside the 8:30 PM limit. Had he also wanted to make a Savings Bank deposit, the counter would have refused him: SB deposits stop at 7 PM, and on weekdays only. Lesson: the night post office extension is not an all-services extension — the ladder '8:30 open, 7:00 save, 6:00 pay' decides what a late customer can actually transact.",
-      },
-      {
-        kind: "callout",
         tone: "exam",
         title: "The two night-post-office traps",
         text: "First, the authority swap: hours up to 8:30 PM are extended by the Director-General — the Head of the Circle only fixes the normal hours under clause 5. Options that credit the Head of the Circle with the 8:30 PM extension are wrong. Second, the Sunday shift: night post offices do work on Sundays, but in one shift (10:00 to 17:00) with delivery, money-order payment and Savings Bank work suspended — never full hours, never those three functions.",
@@ -202,7 +196,7 @@ export const sections: ChapterSection[] = [
   // SECTION 3 — Mobile Post Offices (Clause 4)
   // ==========================================================================
   {
-    heading: "Mobile post offices",
+    heading: "3. Mobile post offices",
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 4",
     blocks: [
       {
@@ -256,12 +250,6 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Section I, Clause 4",
         origin: "book",
       },
-      {
-        kind: "callout",
-        tone: "insight",
-        title: "Case study — the mobile van that could not take the insured parcel",
-        text: "A Madras merchant reaches the Mobile Post Office van on its evening round carrying two articles: a registered letter and an insured parcel. The counter assistant accepts the registered letter — surface and air registered letter mail is on the van's menu — but refuses the insured parcel, because insured and value-payable articles are expressly excluded from mobile offices. On the same visit the merchant could have booked a money order: Madras is one of the two vans, with Nagpur, permitted to do so. Lesson: the mobile menu equals stamps and stationery, certificates of posting, registered letter mail and air parcels — with money orders only at Madras and Nagpur, and insured and V.P. articles never.",
-      },
       { kind: "diagram", diagramId: "ch28-three-late-channels" },
       {
         kind: "callout",
@@ -276,7 +264,7 @@ export const sections: ChapterSection[] = [
   // SECTION 4 — Sundays and Post Office holidays (Clauses 7-8)
   // ==========================================================================
   {
-    heading: "Sundays and Post Office holidays",
+    heading: "4. Sundays and Post Office holidays",
     source: "Syllabus topic · PO Guide Part I, Section I, Clauses 7-8",
     blocks: [
       {
@@ -330,13 +318,6 @@ export const sections: ChapterSection[] = [
         ],
         source: "PO Guide Part I, Section I, Clause 8",
         origin: "book",
-      },
-      { kind: "stats" },
-      {
-        kind: "callout",
-        tone: "exam",
-        title: "The hours ladder — one rung-climb through the chapter",
-        text: "The examiner's drill, in the order the clauses print it: counter bands — stamps all day, registration 6-7 hours (Saturdays 5, stop 3 PM), money orders and Savings Bank 5 hours (Saturdays 3, stop 1 PM); E.D. offices — maximum 5 hours only; night post office — 8:30 open, 7:00 save, 6:00 pay, Sunday one shift 10:00 to 17:00; mobile post offices — 12 cities, closed Sundays; holidays — 11 fixed plus 5 circle-varying days. Every figure in that climb has been asked; none of them is optional knowledge.",
       },
     ],
   },

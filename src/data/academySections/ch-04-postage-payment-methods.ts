@@ -1,10 +1,9 @@
 /**
  * DAK 360 — Chapter 4 — Postage & Payment Methods
  * ─────────────────────────────────────────────────────────────────────────────
- * Streamlined 3-section format:
- *   1. Payment of Postage, Stamps & Postal Stationery (Clauses 9, 10, 13-15)
- *   2. Licensed Franking Machines & Prepayment in Cash (Clauses 11, 12)
- *   3. High-Yield Exam Traps & Multi-Circle Solved PYQs
+ * 1. Payment of postage, stamps and postal stationery (Clauses 9, 10, 13-15)
+ * 2. Franking machines and prepayment in cash (Clauses 11, 12)
+ * 3. Practice questions — each cites the clause it tests
  *
  * Source: PO Guide Part I, Section I, Clauses 9-15.
  */
@@ -22,7 +21,7 @@ export const sections: ChapterSection[] = [
   // SECTION 1: Payment of Postage, Stamps & Postal Stationery
   // ==========================================================================
   {
-    heading: "Payment of Postage, Stamps and Postal Stationery",
+    heading: "1. Payment of postage, stamps and postal stationery",
     source: "PO Guide Part I, Section I, Clauses 9, 10, 13-15",
     blocks: [
       {
@@ -49,6 +48,12 @@ export const sections: ChapterSection[] = [
         source: "PO Guide Part I, Clause 10",
       },
       {
+        kind: "callout",
+        tone: "insight",
+        title: "Current inland postage",
+        text: "Letter ₹5 for the first 20 g and ₹5 for each further 20 g · Letter card ₹2.50 · Postcard ₹0.50 (reply postcard ₹1) · Book post ₹4 for the first 50 g and ₹3 for each further 50 g · Blind literature free. Source: India Post Domestic Tariff (verified 3 Nov 2026).",
+      },
+      {
         kind: "table",
         title: "Rules on Stamp Validity & Revenue Protections",
         columns: ["Item / Condition", "Official Rule", "Consequence / Penalty"],
@@ -63,8 +68,8 @@ export const sections: ChapterSection[] = [
       {
         kind: "callout",
         tone: "caution",
-        title: "Cut-Out Embossed Stamps Trap",
-        text: "Candidates frequently assume that cutting out a valid embossed stamp from an unused envelope and pasting it onto another letter is legal. Under Clause 13, this is strictly prohibited—the article will be treated as unpaid and taxed double the deficiency on delivery.",
+        title: "Cut-out embossed stamps",
+        text: "A stamp cut out of an embossed envelope or card and pasted on another article is not valid postage (Clause 13); the article will be treated as unpaid and taxed double the deficiency on delivery.",
       },
     ],
   },
@@ -73,16 +78,12 @@ export const sections: ChapterSection[] = [
   // SECTION 2: Licensed Franking Machines & Prepayment in Cash
   // ==========================================================================
   {
-    heading: "Licensed Franking Machines & Prepayment in Cash",
+    heading: "2. Franking machines and prepayment in cash",
     source: "PO Guide Part I, Section I, Clauses 11 & 12",
     blocks: [
       {
         kind: "para",
         text: "Commercial firms with large correspondence volumes use licensed franking machines to print approved die impressions directly on articles or franking labels in lieu of adhesive stamps. For bulk mailers without machines, prepayment in cash is authorized at designated offices.",
-      },
-      {
-        kind: "diagram",
-        diagramId: "ch04-pay-toolbox",
       },
       {
         kind: "concept",
@@ -91,7 +92,7 @@ export const sections: ChapterSection[] = [
         body: [
           "Licensing Authority: A franking machine license is issued by the Head of the Postal Division (Senior Superintendent or Superintendent of Post Offices). A separate license is required for each individual machine.",
           "Two Essential Dies: A valid franked impression must carry both the Value Die (amount of postage) and the License/Date Die (license number, date, and office of posting). The color of the impression must always be Bright Red.",
-          "Rebate / Commission: A 3% rebate (historically 1.5% in early editions) is granted on the value of franks used beyond the prescribed threshold setting.",
+          "Rebate / Commission: A 3% rebate is granted on the value of franks used beyond the prescribed threshold setting.",
         ],
         points: [
           "Posting offices: Tended only at the counter of not more than TWO designated post offices specified in the license.",
@@ -103,8 +104,8 @@ export const sections: ChapterSection[] = [
       {
         kind: "callout",
         tone: "exam",
-        title: "Franked Articles in Letter Boxes = UNPAID",
-        text: "Rule 11(7): If an article bearing a franked impression is posted in a letter box instead of being tendered at the designated counter, it is treated as an UNPAID article and taxed accordingly on delivery. This is one of the most frequently asked questions in postal examinations.",
+        title: "Franked article in a letter box = unpaid",
+        text: "Rule 11(7): If an article bearing a franked impression is posted in a letter box instead of being tendered at the designated counter, it is treated as an UNPAID article and taxed accordingly on delivery.",
       },
       {
         kind: "concept",
@@ -118,7 +119,6 @@ export const sections: ChapterSection[] = [
         points: [
           "Minimum volume: 500 articles (large cities / HOs) or 250 articles (designated SOs).",
           "Applicability: Unregistered letters, packets, and circulars.",
-          "Clearance: Eliminates the labor of affixing and cancelling thousands of individual adhesive stamps.",
         ],
         source: "PO Guide Part I, Clause 12",
       },
@@ -129,15 +129,9 @@ export const sections: ChapterSection[] = [
   // SECTION 3: High-Yield Exam Traps & Solved Multi-Circle PYQs
   // ==========================================================================
   {
-    heading: "High-Yield Exam Traps & Multi-Circle Solved PYQs",
-    source: "PO Guide Part I · Multi-Circle Solved Question Bank",
+    heading: "3. Practice questions",
+    source: "PO Guide Part I, Section I, Clauses 9–15",
     blocks: [
-      {
-        kind: "callout",
-        tone: "exam",
-        title: "Five Essential Exam Traps for Chapter 4",
-        text: "1. Franked articles dropped in letter boxes are treated as UNPAID (taxed double on delivery).\n2. Maximum 2 post offices can be authorized in a franking license for posting.\n3. The ink color for franking impressions is strictly Bright Red.\n4. Section 263A of IPC deals with the prohibition and penalties for fictitious stamps.\n5. Cash prepayment minimum is 500 articles in big cities (250 in smaller authorized offices).",
-      },
       {
         kind: "qa",
         question: "If an article bearing a franking machine impression is posted in a letter box, how is it treated by the Post Office?",
