@@ -731,14 +731,6 @@ export default function AcademyChapterReader({
   // Dictionary chapters (ch-34): the verbatim rule cards ARE the chapter.
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
-  const [defQuery, setDefQuery] = useState("");
-  const shownDefs = useMemo(() => {
-    const q = defQuery.trim().toLowerCase();
-    if (!q) return dictionary;
-    return dictionary.filter(
-      (d) => !d.deleted && (`${d.term} ${d.number}`.toLowerCase().includes(q) || d.text.toLowerCase().includes(q)),
-    );
-  }, [defQuery, dictionary]);
   const showVolumes =
     !sectionsMode && !hasDictionary && !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
 
@@ -1374,30 +1366,8 @@ export default function AcademyChapterReader({
                   <p className="-mt-1 text-xs font-semibold leading-5 text-muted-foreground">
                     Word for word from {VOL5_SOURCE}, in the book&apos;s order.
                   </p>
-                  <div className="sticky top-10 z-10 -mx-1 rounded-xl bg-background/95 px-1 py-2 backdrop-blur">
-                    <input
-                      type="search"
-                      value={defQuery}
-                      onChange={(e) => setDefQuery(e.target.value)}
-                      placeholder="Find a term or rule number — e.g. due bag, beat, 25"
-                      aria-label="Search the definitions"
-                      className="h-10 w-full rounded-xl border border-border bg-card px-3 text-sm outline-none focus:border-primary"
-                    />
-                    {!defQuery && (
-                      <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
-                        {dictionary.filter((d) => !d.deleted).map((d) => (
-                          <a key={d.number} href={`#def-${d.number}`} className="shrink-0 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-muted-foreground hover:border-primary hover:text-primary">
-                            {d.term}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  {shownDefs.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-border p-4 text-center text-sm text-muted-foreground">No definition matches &ldquo;{defQuery}&rdquo;.</p>
-                  )}
                   <div className="space-y-4">
-                    {shownDefs.map((def, di) => {
+                    {dictionary.map((def, di) => {
                       const t = DEF_TINTS[di % DEF_TINTS.length];
                       if (def.deleted) {
                         return (
@@ -1413,7 +1383,7 @@ export default function AcademyChapterReader({
                         );
                       }
                       return (
-                        <article key={def.number} id={`def-${def.number}`} className={`scroll-mt-32 overflow-hidden rounded-2xl border shadow-sm ${t.edge} ${t.card}`}>
+                        <article key={def.number} className={`overflow-hidden rounded-2xl border shadow-sm ${t.edge} ${t.card}`}>
                           <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-black/5 bg-white/60 px-4 py-3 dark:border-white/10 dark:bg-black/25 sm:px-5">
                             <span className={`grid h-9 min-w-9 shrink-0 place-items-center rounded-xl px-2 text-[10px] font-black text-white shadow-md ${t.chip}`} aria-hidden>
                               {def.number}
