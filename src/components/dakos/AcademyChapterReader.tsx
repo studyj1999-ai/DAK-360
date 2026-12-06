@@ -747,7 +747,10 @@ export default function AcademyChapterReader({
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
   const showVolumes =
-    !sectionsMode && !hasDictionary && !!studyPack && (studyPack.officialExtracts.length > 0 || studyPack.officialTables.length > 0);
+    !!studyPack &&
+    (studyPack.officialExtracts.length > 0 ||
+      studyPack.officialTables.length > 0 ||
+      studyPack.deepDiveAddendum.length > 0);
 
   const rules = useMemo(
     () => [...(chapter.importantRules ?? []), ...(studyPack?.extraRules ?? [])],
@@ -780,6 +783,18 @@ export default function AcademyChapterReader({
         list.push({ kind: "dictionary", label: `Definitions (${dictionary.length})` });
       }
       sections.forEach((section) => list.push({ kind: "section", label: section.heading, section }));
+      // The classic study pages follow the sections: the woven sections
+      // lead with the story, then the chapter's own diagram board,
+      // official-volume extracts and rule cards close it out. A structured
+      // rewrite adds its sections to the chapter — it never replaces the
+      // study pages the chapter already carried.
+      if (visualPack) list.push({ kind: "diagrams", label: "Diagrams and official data" });
+      if (showVolumes && studyPack) {
+        list.push({ kind: "volumes", label: studyPack.sectionLabel ?? "From the official volumes" });
+      }
+      if (!hasDictionary && rules.length > 0) {
+        list.push({ kind: "rules", label: `Important rules (${rules.length})` });
+      }
     } else {
       if (hasDictionary) list.push({ kind: "bookmap", label: "How the book is organised" });
       if (!hasDictionary)
@@ -794,16 +809,14 @@ export default function AcademyChapterReader({
         list.push({ kind: "rules", label: `Important rules (${rules.length})` });
       }
     }
-    // The legacy tail pages — Points to remember, PYQ practice, Memory
-    // aids — belong to the legacy prose chapters only. Structured
-    // chapters weave their rules, matrices, solved PYQs and memory
-    // hooks into the sections themselves; repeating them as trailing
-    // pages would say everything twice.
-    if (!sectionsMode) {
-      list.push({ kind: "pointers", label: "Points to remember" });
-      if (pyqs.length > 0) list.push({ kind: "pyq", label: `Previous year questions (${pyqs.length})` });
-      list.push({ kind: "memory", label: "Memory aids" });
-    }
+    // Points to remember, PYQ practice and Memory aids close every
+    // chapter — structured chapters exactly like the legacy ones. The
+    // section practice sets carry their own solved MCQs; this page carries
+    // the chapter's year-tagged PYQ bank after them, so nothing that
+    // existed before a rewrite is lost.
+    list.push({ kind: "pointers", label: "Points to remember" });
+    if (pyqs.length > 0) list.push({ kind: "pyq", label: `Previous year questions (${pyqs.length})` });
+    list.push({ kind: "memory", label: "Memory aids" });
     return list;
   }, [chapter.syllabusTopic, dictionary.length, hasDictionary, pyqs.length, rules.length, sections, sectionsMode, showVolumes, studyPack, visualPack]);
 
@@ -1122,10 +1135,10 @@ export default function AcademyChapterReader({
           </span>
           <div className="min-w-0">
             <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">
-              {hasDictionary ? dictionary.length : sectionsMode ? studyCards : rules.length}
+              {hasDictionary ? dictionary.length : sectionsMode ? studyCards + rules.length : rules.length}
             </p>
             <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
-              {hasDictionary ? "Definitions" : sectionsMode ? "Study cards" : "Key rules"}
+              {hasDictionary ? "Definitions" : sectionsMode ? "Cards & rules" : "Key rules"}
             </p>
           </div>
         </div>
@@ -1329,11 +1342,23 @@ export default function AcademyChapterReader({
                 </>
               )}
 
-              {/* ── PAGE: Official extracts / official website (legacy) ─── */}
+              {/* ── PAGE: Official extracts / official website ─────────── */}
               {p.kind === "volumes" && showVolumes && studyPack && (
                 <>
                   <SectionHeading index={i + 1} label={studyPack.sectionLabel ?? "From the official volumes"} icon={BookMarked} />
                   <OfficialVolumesBlock pack={studyPack} />
+                  {studyPack.deepDiveAddendum.length > 0 && (
+                    <div className="mt-4 space-y-3">
+                      {studyPack.deepDiveAddendum.map((block) => (
+                        <div key={block.heading} className="rounded-xl border border-border/70 bg-muted/30 p-4 sm:p-5">
+                          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">
+                            Study deeper — {block.heading}
+                          </p>
+                          <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-foreground/90">{block.text}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </>
               )}
 

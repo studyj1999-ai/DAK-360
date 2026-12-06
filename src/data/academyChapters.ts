@@ -705,24 +705,6 @@ export const academyChapters: AcademyChapter[] = [
     ],
     pyqs: [
       {
-        year: 2023,
-        examCode: "PA",
-        question:
-          "Under PO Guide Part I, machine franked articles posted in letter boxes are:",
-        answer: "Treated as unpaid articles",
-        explanation:
-          "Franked mail must be presented over the counter at an office of posting named in the licence; dropping it in a letter box costs it the benefit of prepayment.",
-      },
-      {
-        year: 2024,
-        examCode: "SA",
-        question:
-          "Cash prepayment of postage on unregistered packets is allowed at authorized post offices subject to a minimum of:",
-        answer: "500 packets at a time in big cities and 250 in small towns",
-        explanation:
-          "The cash-prepayment rule prescribes separate minimum quantities for each channel — big-city and small-town packets, batch-booked registered articles, and firm mail at selected Gazetted and HSG offices; learn all of them.",
-      },
-      {
         year: 2022,
         examCode: "MTS",
         question:
@@ -1115,16 +1097,6 @@ export const academyChapters: AcademyChapter[] = [
     ],
     pyqs: [
       {
-        year: 2023,
-        examCode: "PA",
-        question:
-          "An addressee refuses to accept a registered article and applies in writing for its detention. How is the article dealt with?",
-        answer:
-          "It is detained at the post office for up to 7 days; if still not collected, the word 'Refused' goes on it and it is sent back to the office of posting, which delivers it to the sender",
-        explanation:
-          "The refusal-and-absence rule allows detention on the addressee's written application after refusal (or where he cannot be found at the given address). The 7 days run from the day of presentation or from the last delivery attempt; the office of posting is the delivery office serving the sender's address.",
-      },
-      {
         year: 2024,
         examCode: "MTS",
         question:
@@ -1350,24 +1322,6 @@ export const academyChapters: AcademyChapter[] = [
     ],
     pyqs: [
       {
-        year: 2024,
-        examCode: "PA",
-        question:
-          "Per the PO Guide Part I, a redirection instruction is ordinarily attended to for not longer than:",
-        answer: "Three months, unless renewed within that time",
-        explanation:
-          "The duration rule: separate written instructions for every change of address; only persons leaving India may specify a longer period.",
-      },
-      {
-        year: 2022,
-        examCode: "MTS",
-        question:
-          "A postal article can be intercepted and re-directed while in transit. True or false?",
-        answer: "False — it can only be re-directed at the post office to which it is addressed",
-        explanation:
-          "The transit rule fixes the place of redirection: the addressed office, never mid-journey.",
-      },
-      {
         year: 2023,
         examCode: "POSTMAN_MG",
         question:
@@ -1578,14 +1532,6 @@ export const academyChapters: AcademyChapter[] = [
       "Special services: Express Parcel Post, Logistics Post, COD",
     ],
     pyqs: [
-      {
-        year: 2023,
-        examCode: "PA",
-        question: "What is the maximum weight of an inland ordinary parcel?",
-        answer: "35 kg",
-        explanation:
-          "Per the parcel-post rules, the maximum weight is 35 kg, subject to train capacity and parcel class. Book packets as parcels are limited to 5 kg.",
-      },
       {
         year: 2024,
         examCode: "MTS",
