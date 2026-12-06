@@ -24,6 +24,7 @@ import {
   PiggyBank,
   PlayCircle,
   RotateCcw,
+  Route,
   Train,
 } from "lucide-react";
 import type { AcademyChapter } from "@/data/academyChapters";
@@ -51,6 +52,9 @@ export default function AcademyExamHome({
   onOpenVideoClasses,
   onOpenGkMaths,
   onOpenChapter,
+  onOpenPath,
+  pathDone,
+  pathTotal,
   onResetProgress,
 }: {
   examTrack: ExamTrack;
@@ -62,6 +66,11 @@ export default function AcademyExamHome({
   onOpenVideoClasses: () => void;
   onOpenGkMaths: () => void;
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
+  /** Open the syllabus study path — the ordered chapter-by-chapter plan. */
+  onOpenPath?: () => void;
+  /** Path progress for the banner (topics done / total). */
+  pathDone?: number;
+  pathTotal?: number;
   onResetProgress: () => void;
 }) {
   const comingSoon = examTrack.status === "coming-soon";
@@ -138,6 +147,59 @@ export default function AcademyExamHome({
             ))}
         </div>
       </div>
+
+      {/* ── Syllabus study path — the official syllabus as one ordered,
+           tickable study plan (addition) ─────────────────────────── */}
+      {!comingSoon && onOpenPath ? (
+        <button
+          type="button"
+          onClick={onOpenPath}
+          className="group relative block w-full overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-violet-600 via-fuchsia-500 to-rose-500 p-4 text-left text-white shadow-lg transition hover:shadow-xl sm:p-5"
+        >
+          <span
+            className="absolute -right-10 -top-12 h-36 w-36 rounded-full bg-white/15 blur-2xl"
+            aria-hidden="true"
+          />
+          <span className="relative flex items-center gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/15 backdrop-blur-sm transition group-hover:scale-105">
+              <Route className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[10px] font-black uppercase tracking-[0.14em] text-white/80">
+                Study chapter by chapter
+              </span>
+              <span className="mt-0.5 block text-base font-black leading-snug sm:text-lg">
+                Syllabus Study Path
+              </span>
+              <span className="mt-0.5 block text-xs font-semibold text-white/85">
+                Every topic of Papers I &amp; II in official order — each linked to its lesson.
+              </span>
+              {typeof pathDone === "number" && typeof pathTotal === "number" && pathTotal > 0 ? (
+                <span className="mt-2 block max-w-xs">
+                  <span className="flex items-center justify-between text-[10px] font-black uppercase tracking-[0.12em] text-white/80">
+                    <span>Path progress</span>
+                    <span>
+                      {pathDone}/{pathTotal} topics
+                    </span>
+                  </span>
+                  <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-white/25">
+                    <span
+                      className="block h-full rounded-full bg-white transition-all"
+                      style={{ width: `${Math.round((pathDone / pathTotal) * 100)}%` }}
+                    />
+                  </span>
+                </span>
+              ) : null}
+            </span>
+            <span
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/15 backdrop-blur-sm transition group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </span>
+          </span>
+        </button>
+      ) : null}
 
       {/* ── Continue reading — hidden on a track without its own materials ── */}
       {!comingSoon && (lastBook && lastChapter ? (

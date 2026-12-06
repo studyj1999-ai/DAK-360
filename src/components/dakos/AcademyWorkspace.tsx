@@ -34,14 +34,21 @@ import {
   setLastOpened,
   subscribeAcademyProgress,
 } from "@/lib/academyProgress";
+import { studyPathStats } from "@/data/academyStudyPath";
+import {
+  getServerGkMathsProgress,
+  loadGkMathsProgress,
+  subscribeGkMathsProgress,
+} from "@/lib/gkMathsProgress";
 import AcademyChapterReader from "@/components/dakos/AcademyChapterReader";
 import AcademyExamHome from "@/components/dakos/AcademyExamHome";
 import AcademyExamPicker from "@/components/dakos/AcademyExamPicker";
 import AcademyGkMathsNotes from "@/components/dakos/AcademyGkMathsNotes";
+import AcademyStudyPath from "@/components/dakos/AcademyStudyPath";
 import AcademySyllabusSheet from "@/components/dakos/AcademySyllabusSheet";
 import AcademyVideoClasses from "@/components/dakos/AcademyVideoClasses";
 
-type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank" | "videoclasses" | "gkmaths";
+type View = "exams" | "exam" | "chapter" | "syllabus" | "pyqbank" | "videoclasses" | "gkmaths" | "path";
 
 const EXAM_TRACK_STORAGE_KEY = "dak360.academy.examTrack.v1";
 
@@ -89,6 +96,9 @@ export default function AcademyWorkspace({
   const [view, setView] = useState<View>(initialView ?? (deepChapter ? "chapter" : "exams"));
   const [viewHistory, setViewHistory] = useState<View[]>([]);
   const [chapter, setChapter] = useState<AcademyChapter | null>(deepChapter);
+  // Deep-linked GK & Maths topic from the syllabus study path — rendered
+  // through a keyed remount so the notes open exactly on that topic.
+  const [gkMathsTopicId, setGkMathsTopicId] = useState<string | null>(null);
 
   function pushView(nextView: View) {
     setViewHistory((prev) => [...prev, view]);
@@ -110,6 +120,17 @@ export default function AcademyWorkspace({
     return loaded;
   });
   const progress = useSyncExternalStore(subscribeAcademyProgress, loadProgress, getServerProgress);
+  // Part B quick-note progress — feeds the syllabus study path.
+  const gkMathsProgress = useSyncExternalStore(
+    subscribeGkMathsProgress,
+    loadGkMathsProgress,
+    getServerGkMathsProgress
+  );
+  // Whole-path progress (chapters + quick notes) for the exam-home banner.
+  const pathStats = useMemo(
+    () => studyPathStats(progress.read, gkMathsProgress.read),
+    [progress.read, gkMathsProgress.read]
+  );
 
   // A deep-linked chapter becomes "Continue reading" on the exam home — pure
   // external-store update, no React state is set here. Mount-only by design:
@@ -140,6 +161,12 @@ export default function AcademyWorkspace({
     setLastOpened(book.id, nextChapter.id);
   }
 
+  /** Open the GK & Maths notes straight on one topic (study-path deep link). */
+  function openGkMathsTopic(topicId: string) {
+    setGkMathsTopicId(topicId);
+    pushView("gkmaths");
+  }
+
   function toggleRead() {
     const book = chapter ? findBookOfChapter(chapter.id) : null;
     if (!book || !chapter) return;
@@ -153,7 +180,7 @@ export default function AcademyWorkspace({
       setViewHistory((h) => h.slice(0, -1));
       setView(prev);
     } else {
-      if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses" || view === "gkmaths") {
+      if (view === "chapter" || view === "syllabus" || view === "pyqbank" || view === "videoclasses" || view === "gkmaths" || view === "path") {
         setView("exam");
       } else if (view === "exam") {
         setView("exams");
@@ -216,6 +243,9 @@ export default function AcademyWorkspace({
           onOpenPyqBank={() => pushView("pyqbank")}
           onOpenVideoClasses={() => pushView("videoclasses")}
           onOpenGkMaths={() => pushView("gkmaths")}
+          onOpenPath={() => pushView("path")}
+          pathDone={pathStats.done}
+          pathTotal={pathStats.total}
           onOpenChapter={openChapter}
           onResetProgress={resetProgress}
         />
@@ -240,7 +270,21 @@ export default function AcademyWorkspace({
       {view === "syllabus" && <AcademySyllabusSheet examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "pyqbank" && <PyqBank examTrack={examTrack} onOpenChapter={openChapter} />}
       {view === "videoclasses" && <AcademyVideoClasses examTrack={examTrack} onOpenChapter={openChapter} />}
-      {view === "gkmaths" && <AcademyGkMathsNotes />}
+      {view === "gkmaths" && (
+        <AcademyGkMathsNotes
+          key={gkMathsTopicId ?? "gkmaths"}
+          initialTopicId={gkMathsTopicId ?? undefined}
+        />
+      )}
+      {view === "path" && (
+        <AcademyStudyPath
+          examTrack={examTrack}
+          readChapterIds={progress.read}
+          readGkMathsTopicIds={gkMathsProgress.read}
+          onOpenChapter={openChapter}
+          onOpenGkMathsTopic={openGkMathsTopic}
+        />
+      )}
       </section>
     </div>
   );

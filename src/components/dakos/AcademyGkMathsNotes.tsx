@@ -11,7 +11,7 @@
  * and reveal-answer practice questions.
  */
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import {
   Banknote,
   BookOpen,
@@ -35,6 +35,13 @@ import {
 } from "lucide-react";
 import { CountUp } from "@/components/dakos/infographics/InfographicKit";
 import { gkMathsTopics, type GkMathsTopic } from "@/data/academyGkMathsNotes";
+import {
+  getServerGkMathsProgress,
+  loadGkMathsProgress,
+  markGkMathsStudied,
+  markGkMathsUnstudied,
+  subscribeGkMathsProgress,
+} from "@/lib/gkMathsProgress";
 
 /* Icon string → lucide component */
 const TOPIC_ICONS: Record<GkMathsTopic["icon"], LucideIcon> = {
@@ -98,9 +105,17 @@ const SUBJECT_TABS: { id: GkMathsTopic["subject"]; label: string; count: number 
   { id: "maths", label: "Basic Arithmetic", count: MATHS_COUNT },
 ];
 
-export default function AcademyGkMathsNotes() {
-  const [subject, setSubject] = useState<GkMathsTopic["subject"]>("gk");
-  const [openTopicId, setOpenTopicId] = useState<string | null>(null);
+export default function AcademyGkMathsNotes({
+  /** Deep link from the syllabus study path — open this topic expanded. */
+  initialTopicId,
+}: {
+  initialTopicId?: string;
+} = {}) {
+  const [subject, setSubject] = useState<GkMathsTopic["subject"]>(() => {
+    const topic = initialTopicId ? gkMathsTopics.find((t) => t.id === initialTopicId) : undefined;
+    return topic?.subject ?? "gk";
+  });
+  const [openTopicId, setOpenTopicId] = useState<string | null>(() => initialTopicId ?? null);
   const [revealedKeys, setRevealedKeys] = useState<string[]>([]);
 
   const visibleTopics = useMemo(
@@ -121,6 +136,17 @@ export default function AcademyGkMathsNotes() {
     setRevealedKeys((current) =>
       current.includes(key) ? current.filter((item) => item !== key) : [...current, key]
     );
+
+  // Studied state lives in an external store so the syllabus study path
+  // sees every tick without any prop drilling.
+  const studiedTopics = useSyncExternalStore(
+    subscribeGkMathsProgress,
+    loadGkMathsProgress,
+    getServerGkMathsProgress
+  );
+  const isStudied = (id: string) => studiedTopics.read.includes(id);
+  const toggleStudied = (id: string) =>
+    isStudied(id) ? markGkMathsUnstudied(id) : markGkMathsStudied(id);
 
   return (
     <div className="mx-auto max-w-5xl space-y-5 px-1 pb-4">
@@ -252,6 +278,12 @@ export default function AcademyGkMathsNotes() {
                       <span className="rounded-full border bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">
                         {topic.subject === "gk" ? "GK" : "Arithmetic"}
                       </span>
+                      {isStudied(topic.id) ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300">
+                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                          Studied
+                        </span>
+                      ) : null}
                     </span>
                     <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground sm:text-sm">
                       {topic.tagline}
@@ -372,6 +404,32 @@ export default function AcademyGkMathsNotes() {
                         );
                       })}
                     </ul>
+                  </div>
+                  {/* Mark studied — ticks this topic off the syllabus study path */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-3.5">
+                    <p className="min-w-0 flex-1 text-xs font-semibold leading-relaxed text-muted-foreground">
+                      Mark this topic studied when you can recall its facts and formulas without looking —
+                      it ticks the matching syllabus topic off the study path.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => toggleStudied(topic.id)}
+                      aria-pressed={isStudied(topic.id)}
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-[11px] font-black uppercase tracking-[0.08em] transition ${
+                        isStudied(topic.id)
+                          ? "bg-emerald-600 text-white shadow-md hover:bg-emerald-700"
+                          : "bg-foreground text-background hover:opacity-90"
+                      }`}
+                    >
+                      {isStudied(topic.id) ? (
+                        <>
+                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          Studied — tap to undo
+                        </>
+                      ) : (
+                        "Mark as studied"
+                      )}
+                    </button>
                   </div>
                 </div>
               ) : null}
