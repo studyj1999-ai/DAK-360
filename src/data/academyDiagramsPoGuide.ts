@@ -581,97 +581,34 @@ const ch06: ChapterVisualPack = {
   chapterId: "ch-06-posting-and-delivery",
   diagrams: [
     {
-      kind: "flow",
-      id: "ch06-letter-day",
-      title: "One day in the life of a letter",
-      caption:
-        "The full journey of an ordinary letter from a street letter box to the addressee's door, in a single day.",
-      tone: "emerald",
-      steps: [
-        { label: "Dropped in a letter box", sub: "Before the last clearance" },
-        { label: "Cleared at fixed times", sub: "By the BDA or the postman" },
-        { label: "Date-stamped at the parent office", sub: "The official date of posting" },
-        { label: "Sorted and bagged", sub: "Bundles tied, bag sealed with its label" },
-        { label: "Carried onward", sub: "Mail van, train or air" },
-        { label: "Received and verified", sub: "Counted against the dispatch list" },
-        { label: "Sorted to the beat", sub: "The postman's fixed round" },
-        { label: "Delivered", sub: "Registered articles against signature" },
-      ],
-    },
-    {
-      kind: "timeline",
-      id: "ch06-day-clock",
-      title: "The clock behind the mail",
-      caption:
-        "The timetable that keeps a nationwide network synchronised, from the 6 AM arrival of the morning mail to the late-fee cut-off.",
-      tone: "rose",
-      events: [
-        { when: "6:00 AM", label: "Morning mail arrives", sub: "At the delivery office" },
-        { when: "8:00 AM", label: "Beat sorting done", sub: "The postman arranges his articles" },
-        { when: "9:00 AM", label: "The beat begins", sub: "Delivery rounds start" },
-        { when: "7 AM to 5 PM", label: "Letter box clearances", sub: "Three to four rounds a day in cities" },
-        { when: "30 min before closing", label: "Late-fee cut-off", sub: "Later bookings attract the late fee" },
+      kind: "hierarchy",
+      id: "ch06-who-receives",
+      title: "Who may receive the article",
+      caption: "PO Guide Part I, Clauses 35–39 and Post Office Regulations, 2024, regulation 41.",
+      tone: "teal",
+      root: { label: "Legal delivery", sub: "Clause 35" },
+      branches: [
+        { label: "Addressee", sub: "At house or office", children: [{ label: "Signs receipt for registered" }] },
+        { label: "Servant or agent", sub: "Usually authorised", children: [{ label: "Written authority for registered" }] },
+        { label: "Special cases", sub: "Clauses 38–39", children: [{ label: "Firms: special list" }, { label: "Pardanashin woman: via witness" }] },
       ],
     },
     {
       kind: "compare",
-      id: "ch06-registered-vs-unregistered",
-      title: "Two ways in, two ways out",
-      caption:
-        "How unregistered and registered mail differ at both ends of the journey — at posting and at delivery.",
-      tone: "violet",
+      id: "ch06-window-or-door",
+      title: "Door delivery or window delivery?",
+      caption: "Clauses 41, 42 and 44 (Guide) with regulations 42 and 61.",
+      tone: "amber",
       columns: [
-        {
-          label: "Unregistered mail",
-          sub: "The ordinary stream",
-          rows: [
-            "Letter box or counter",
-            "Date stamp is the only record",
-            "Dropped in the addressee's letter box",
-            "No claim if lost",
-          ],
-        },
-        {
-          label: "Registered mail",
-          sub: "The accountable stream",
-          rows: [
-            "Counter only — never a letter box",
-            "Receipt with a unique number",
-            "Personal delivery against signature",
-            "Absent: intimation slip and 7 days' retention",
-          ],
-        },
+        { label: "At the door", sub: "Ordinary manner", rows: ["Insured up to ₹500", "Parcel up to 10 kg (one attempt, Guide)", "Accountable items: two attempts (today)"] },
+        { label: "At the window", sub: "After an intimation", rows: ["Insured above ₹500", "Parcel above 10 kg (Guide)", "Customs duty above the set limit", "After two failed attempts (today)"] },
       ],
     },
   ],
   officialData: [
-    {
-      label: "Letter box clearances",
-      value: "3 to 4 a day",
-      sub: "Cities; once or twice in rural areas",
-      source: "PO Guide Part I, Section I — letter boxes (as practised)",
-    },
-    {
-      label: "Retention of a registered article",
-      value: "7 days",
-      numeric: 7,
-      sub: "After the intimation slip is dropped",
-      source: "PO Guide Part I, Section I (delivery procedure)",
-    },
-    {
-      label: "Daily mail traffic",
-      value: "About 17 crore",
-      numeric: 170000000,
-      sub: "Articles handled every day",
-      source: "Department of Posts — daily traffic estimate",
-    },
-    {
-      label: "Late-fee cut-off",
-      value: "30 minutes",
-      numeric: 30,
-      sub: "Typically before the closing hour",
-      source: "Departmental counter practice",
-    },
+    { label: "Detention after refusal", value: "7 days", sub: "Registered article", source: "PO Guide Part I, Clause 37" },
+    { label: "Delivery attempts today", value: "2", numeric: 2, sub: "Accountable items", source: "Post Office Regulations, 2024, reg. 42" },
+    { label: "Insured at window above", value: "₹500", sub: "Clause 42", source: "PO Guide Part I, Clause 42" },
   ],
 };
 
