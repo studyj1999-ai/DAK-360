@@ -698,115 +698,23 @@ const ch09: ChapterVisualPack = {
   chapterId: "ch-09-parcel-post-inland",
   diagrams: [
     {
-      kind: "matrix",
-      id: "ch09-parcel-gates",
-      title: "The parcel gates",
-      caption:
-        "Every limit an inland parcel must clear: weight, dimensions, girth and the weight slabs of the two classes.",
-      tone: "orange",
-      columns: ["Limit", "Figure", "Note"],
-      rows: [
-        {
-          label: "Maximum weight",
-          sub: "Ordinary inland parcel",
-          cells: ["35 kg", "Subject to parcel class and train capacity"],
-        },
-        {
-          label: "Book packets as parcels",
-          sub: "Printed matter above packet weight",
-          cells: ["5 kg", "Sent at the second class rate"],
-        },
-        {
-          label: "Any one dimension",
-          sub: "Length, breadth or depth",
-          cells: ["1 m", "Oversized parcels are refused"],
-        },
-        {
-          label: "Length and girth",
-          sub: "Taken together",
-          cells: ["1.5 m", "The sum of the two"],
-        },
-        {
-          label: "First class weight slab",
-          sub: "Postage steps by",
-          cells: ["500 g", "Second class works on 1 kg slabs"],
-        },
-      ],
-    },
-    {
-      kind: "compare",
-      id: "ch09-two-classes",
-      title: "First class vs second class parcels",
-      caption:
-        "The two classes of inland parcels compared on contents, carriage, priority and the slab on which postage is counted.",
-      tone: "teal",
-      columns: [
-        {
-          label: "First class",
-          sub: "Priority stream",
-          rows: [
-            "Ordinary goods parcels",
-            "Passenger train guard or mail van",
-            "Priority handling at every stage",
-            "500 g weight slabs",
-          ],
-        },
-        {
-          label: "Second class",
-          sub: "Economy stream",
-          rows: [
-            "Book packets and printed papers above packet weight",
-            "Goods train or surface mail",
-            "Cheaper rate, slower carriage",
-            "1 kg weight slabs",
-          ],
-        },
-      ],
-    },
-    {
       kind: "flow",
-      id: "ch09-parcel-journey",
-      title: "Parcel counter to doorstep",
-      caption:
-        "The route of an inland parcel from the packing stage, through the parcel bag, to the addressee or back to the sender.",
-      tone: "lime",
+      id: "ch09-limits",
+      title: "Parcel limits: Guide → today",
+      caption: "PO Guide Part I, Clause 146 · Post Office Regulations, 2024, regulation 96.",
+      tone: "teal",
       steps: [
-        { label: "Packed stout for transit", sub: "Wood, hardboard or strong canvas" },
-        { label: "Weighed at the parcel counter", sub: "Contents, size and packing checked" },
-        { label: "Postage fixed", sub: "Weight slab multiplied by distance slab" },
-        { label: "Entered in the Parcel Register", sub: "CP-3 receipt issued" },
-        { label: "Travels in a parcel bag", sub: "Separate from the letter mail" },
-        { label: "Delivered", sub: "At the counter or by the parcel postman" },
-        { label: "Unclaimed?", sub: "Intimation at 7 days, return at 15" },
+        { label: "Unregistered: 4 kg", sub: "Guide" },
+        { label: "Registered via BO: 10 kg", sub: "Guide" },
+        { label: "Registered other: 20 kg", sub: "Guide · 1 m / 1.8 m" },
+        { label: "India Post Parcel: 35 kg", sub: "Today · 1.5 m / 3 m" },
       ],
     },
   ],
   officialData: [
-    {
-      label: "Maximum parcel weight",
-      value: "35 kg",
-      numeric: 35,
-      sub: "Ordinary inland parcels",
-      source: "PO Guide Part I, Section II, Clause 142",
-    },
-    {
-      label: "Any one dimension",
-      value: "1 m",
-      sub: "Length, breadth or depth",
-      source: "PO Guide Part I, Section II, Clauses 142-146",
-    },
-    {
-      label: "Length and girth",
-      value: "1.5 m",
-      sub: "The two taken together",
-      source: "PO Guide Part I, Section II, Clauses 142-146",
-    },
-    {
-      label: "Retention then return",
-      value: "7 / 15 days",
-      sub: "Second intimation at 7, return at 15",
-      source: "PO Guide Part I, Section II, Clause 160",
-    },
+    { label: "Max weight today", value: "35 kg", sub: "Or volumetric weight", source: "Post Office Regulations, 2024, reg. 96" },
+    { label: "Max length today", value: "1.5 m", sub: "Length + girth 3 m", source: "Regulations, 2024, reg. 96" },
+    { label: "Letters inside", value: "1", sub: "To the parcel's addressee", source: "PO Guide Part I, Clause 145" },
   ],
 };
 

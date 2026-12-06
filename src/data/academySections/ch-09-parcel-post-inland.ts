@@ -1,390 +1,205 @@
 /**
  * DAK 360 — Chapter 9 — Parcel Post (Inland)
  * ─────────────────────────────────────────────────────────────────────────────
- * Premium v2 chapter, written to the PLAYBOOK.md standard.
- *
- * Authoring rules obeyed here (see ./PLAYBOOK.md):
- *   1. Ordered by the Guide's own clause order (142-160): the two classes
- *      of parcels, then weight and size limits, packing and addressing,
- *      postage, booking and transmission, and finally delivery, retention
- *      and compensation — with the special services closing the story.
- *   2. Study-pack extracts and Manual Vault entries are woven in as quote
- *      blocks at their exact places; the fact tables' rows live inside the
- *      concepts, steps and official-figures strip that carry them best —
- *      nothing homeless, nothing repeated.
- *   3. The chapter's four governing numbers (35, 5, 1, 1.5) are taught
- *      once as rules, then anchored by the official-data strip — the
- *      examiner's own favourites.
- *
- * Facts policy: every figure below is printed in PO Guide Part I, the
- * chapter's study pack or its enrichment. No emoji, English only.
+ * Sources
+ *  • PO Guide Part I, Clauses 145–154 (contents, weight, size, packing,
+ *    special articles), with 41, 71 and 172 cross-referred.
+ *  • Post Office Regulations, 2024: regulations 96 and 100.
+ * Current India Post Parcel tariff is taught once in Ch 38; it is not
+ * repeated here.
  */
 
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Parcel post is the merchandise-carrying arm of the Department — the stream that carries goods too heavy or too bulky for the letter mail, from a few hundred grams up to 35 kg, packed in stout boxes and charged by weight and distance. This chapter walks the inland parcel from the two classes of carriage and the two tape tests at the counter, through the packing code and the booking ritual, to delivery, retention and compensation.",
-  why: "A 20 kg parcel cannot be sorted by machine or ride in a canvas letter bag, so the Department runs a separate parcel stream with its own limits, rates and handling — the original goods-logistics network of India, and a steady source of exam questions.",
-  example: "A mango farmer in Ratnagiri books ten ventilated wooden crates of Alphonso mangoes, straw-padded, at the parcel counter of the Head Post Office. Each 3 kg parcel is weighed, charged on the weight-and-distance slabs, entered in the Parcel Register and receipted on Form CP-3; the crates ride the passenger train's parcel van and are collected against the receipts at the Mumbai parcel office the next morning.",
+  lead: "A parcel carries goods. The Guide sets limits on what may go inside, how heavy and how big it may be, and how it must be packed. Special articles such as liquids, viscera and perfumes have their own packing rules.",
+  why: "Asked often: the one letter allowed inside a parcel, the 4/10/20 kg weight limits and 1 m / 1.8 m size limits in the Guide, today's 35 kg and 1.5 m / 3 m limits, and the double receptacle for liquids.",
+  example: "A mother sends sweets and a short note to her son. The note is fine: one letter addressed to the parcel's addressee is allowed. A second letter for his roommate would be charged double letter postage on delivery.",
 };
 
 export const sections: ChapterSection[] = [
-  // ==========================================================================
-  // SECTION 1 — the two classes of parcels (the Guide's opening division)
-  // ==========================================================================
+  /* ───────────────────────────── 9.1 ───────────────────────────── */
   {
-    heading: "1. Classes of parcels",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-160",
+    heading: "1. What a parcel may contain",
+    source: "PO Guide Part I, Clause 145 · Regulations, 2024, regulation 96(2)",
     blocks: [
       {
-        kind: "para",
-        text: "A parcel is a package of merchandise or goods — bigger and heavier than anything the letter mail can carry — and the parcel stream runs on its own rules of weight, size, packing, rate and handling. The Guide first divides parcels into two classes by how they travel, and the class decides both the speed and the price.",
-      },
-      {
-        kind: "quote",
-        label: "First and second class parcels",
-        text: "First class parcels travel by passenger train (guard's van) or mail van and are charged in 500-gram weight slabs; second class parcels travel by goods train or surface at lower rates in 1-kilogram slabs.",
-        decode: "Speed costs money. First class rides the passenger train and gets priority; second class rides the goods train and gets economy. The slab difference — 500 grams against 1 kilogram — is a favourite one-mark question.",
-        source: "PO Guide Part I — Parcel Post",
-      },
-      {
         kind: "concept",
-        title: "The two classes side by side",
-        lead: "First class — priority by passenger train; second class — economy by goods train",
+        title: "Anything that isn't prohibited, plus one letter",
+        lead: "Clause 145",
         body: [
-          "First class parcels are the ordinary goods parcels of commerce, booked for priority carriage in the guard's van of a passenger train or by mail van. Second class parcels are book packets and printed papers above packet weight, moving by goods train or surface at the lower rate.",
-          "Learn the two as locked pairs — passenger train with 500-gram slabs, goods train with 1-kilogram slabs. The examiner splits the pairs to build his wrong options: 'first class, 1 kg slabs' is the trap, not the rule.",
+          "Anything may be sent in a parcel except prohibited articles (Section IV of the Guide, Chapter 32 here).",
+          "A parcel may contain one written communication of the nature of a letter, addressed to the addressee of the parcel. No other written communication is allowed.",
+          "If more is suspected, the parcel goes 'For open delivery'. It is opened before the addressee, and each extra communication is charged double the letter postage; postage already paid is not counted. If the addressee doesn't attend or refuses to pay, the parcel goes back to the sender, who is not charged.",
         ],
-        points: [
-          "First class — passenger train or mail van, priority, 500 g slabs",
-          "Second class — goods train or surface, cheaper, 1 kg slabs",
-          "First gets priority; second gets economy",
-        ],
-        source: "PO Guide Part I — Parcel Post",
-        origin: "book",
+        source: "PO Guide Part I, Clause 145",
       },
-      { kind: "diagram", diagramId: "ch09-two-classes" },
       {
-        kind: "concept",
-        title: "Book packets — the concessional lane and its ceiling",
-        lead: "Printed matter at concessional rates up to 5 kg; above that, the parcel stream",
-        body: [
-          "Printed books, periodicals and other printed papers have their own concessional lane: the book packet, at printed-matter rates, up to a maximum weight of 5 kg per packet.",
-          "Once the weight crosses 5 kg the consignment leaves the book-packet lane and enters the parcel stream as a second-class parcel, on the cheaper goods-train carriage. Two ceilings therefore sit side by side — 5 kg for the concessional book packet, 35 kg for the ordinary parcel — and printed matter between the two travels as second-class parcels.",
-        ],
-        points: [
-          "Book packet — concessional printed-matter rate, up to 5 kg",
-          "Above 5 kg — transmissible only as a second-class parcel",
-          "Two ceilings side by side: 5 kg and 35 kg",
-        ],
-        source: "PO Guide Part I, Section II — Clause 150",
-        origin: "book",
+        kind: "callout",
+        tone: "insight",
+        title: "Today: letter or parcel?",
+        text: "An item is an India Post Parcel if it weighs more than 500 g, or is at least 140 × 90 mm (100 mm in roll form, with length plus twice the diameter 170 mm). A non-letter item must be declared as 'merchandise' (regulation 96(2)).",
       },
     ],
   },
 
-  // ==========================================================================
-  // SECTION 2 — weight and size limits (the four governing numbers)
-  // ==========================================================================
+  /* ───────────────────────────── 9.2 ───────────────────────────── */
   {
-    heading: "2. Weight and size limits",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-149",
+    heading: "2. Weight and size",
+    source: "PO Guide Part I, Clause 146 · Regulations, 2024, regulation 96(2)",
     blocks: [
+      { kind: "diagram", diagramId: "ch09-limits" },
       {
-        kind: "para",
-        text: "Four numbers rule the parcel counter — 35, 5, 1 and 1.5 — and every parcel is weighed and measured against them before it is accepted. The weight limits and the size limits are separate tests, and a parcel must pass all of them.",
-      },
-      {
-        kind: "quote",
-        label: "Clauses 142-146 — Weight and size limits",
-        text: "No inland parcel shall exceed a weight of 35 kg, nor shall its dimensions exceed one metre in any one direction, nor shall the sum of its length and girth exceed one and a half metres. Parcels exceeding these limits cannot be accepted for transmission by parcel post.",
-        decode: "Four numbers rule the parcel counter: 35, 5, 1 and 1.5. Weigh it, measure its longest side, then measure length plus girth — break any limit and the parcel goes back home.",
-        source: "PO Guide Part I, Section II, Clauses 142-146",
-      },
-      {
-        kind: "concept",
-        title: "The weight ceilings",
-        lead: "35 kg for the ordinary parcel, 5 kg for the book packet",
-        body: [
-          "The maximum weight of an inland parcel is 35 kg, subject to the parcel class rules and train capacity. For book packets and printed papers sent as parcels the limit is 5 kg — the concessional lane's own ceiling.",
-          "Special services carry their own limits: the premium parcel products publish their own terms, and the counter reads them from the current instructions rather than from the 35 kg rule.",
-        ],
-        points: [
-          "Ordinary inland parcel — up to 35 kg",
-          "Book packet — up to 5 kg",
-          "Special services — their own prescribed limits",
-        ],
-        source: "PO Guide Part I, Section II — Clauses 142-146",
-        origin: "book",
-      },
-      {
-        kind: "definition",
-        term: "Girth",
-        text: "The measurement round a parcel at its thickest part, taken at right angles to its length. The size rule adds the girth to the length: the two together may not exceed 1.5 metres.",
-        source: "PO Guide Part I, Section II — Clause 149",
-      },
-      {
-        kind: "concept",
-        title: "The two tape tests",
-        lead: "No single side over 1 metre, and length plus girth within 1.5 metres",
-        body: [
-          "The size rule hides two separate tape tests, and a parcel must pass both. First, no one dimension — length, breadth or depth — may exceed 1 metre. Second, the length added to the girth must not exceed 1.5 metres.",
-          "A long, thin box can fail the second test while passing the first, and a squat box the reverse. A parcel 0.8 m on its longest side and 0.6 m round at its thickest passes both — 0.8 m under the metre bar, 1.4 m under the length-plus-girth bar. An oversize parcel is refused, or travels only under the special arrangements the Department makes for bulk and outsized consignments.",
-        ],
-        points: [
-          "Test one — no dimension over 1 metre",
-          "Test two — length + girth not over 1.5 metres",
-          "Girth — round the thickest part, at right angles to the length",
-          "Oversize — refused, or special arrangements",
-        ],
-        source: "PO Guide Part I, Section II — Clause 149",
-        origin: "book",
+        kind: "compare",
+        title: "Limits",
+        book: "Unregistered parcel: up to 4 kg. Registered parcel: up to 10 kg if posted at or addressed to a branch office, 20 kg otherwise. Length up to 1 m; length + girth up to 1.80 m. Nothing that can't be carried without serious inconvenience or risk (Clause 146).",
+        today: "Every India Post Parcel is accountable. Gross weight up to 35 kg (or volumetric weight). Length up to 1.5 m; length + girth up to 3 m (regulation 96(1)–(2)).",
+        examAnswer: "Guide: 4 / 10 / 20 kg and 1 m / 1.8 m. Today: 35 kg and 1.5 m / 3 m.",
+        source: "Clause 146 · Regulation 96",
       },
     ],
   },
 
-  // ==========================================================================
-  // SECTION 3 — packing, addressing and what a parcel may not carry
-  // ==========================================================================
+  /* ───────────────────────────── 9.3 ───────────────────────────── */
   {
-    heading: "3. Packing and addressing",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-151",
+    heading: "3. Packing",
+    source: "PO Guide Part I, Clause 147 · Regulations, 2024, regulation 96(7)",
     blocks: [
       {
-        kind: "para",
-        text: "Parcels are thrown, stacked and slid from counter to van to counter again, and the packing must survive all of it. The Guide prescribes the materials, adds a three-way code for fragile, liquid and perishable contents, and reserves the right to refuse whatever it cannot carry safely.",
+        kind: "figure",
+        src: "/academy/images/parcel-packing-post-office.webp",
+        alt: "A cloth-stitched parcel hanging outside a shop with 'Parcel Packing Here' written on it",
+        caption: "Cloth-stitched parcel at a packing stall near a post office. Clause 147 asks for an outer covering of stout cardboard or cloth for parcels of cloth or woollens.",
+        credit: "Photo: John Hill · CC BY-SA 4.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Parcel_packing_-_Dharamsala_2010.jpg",
       },
       {
-        kind: "quote",
-        label: "Packing of parcels",
-        text: "Parcels must be packed in wood, hardboard, strong corrugated cardboard or stout canvas, strong enough to bear handling and stacking; liquids in double containers with absorbent material; fragile articles marked on all sides; perishables in ventilated packing; the Department may refuse inadequately packed parcels.",
-        decode: "The counter is the last chance to catch a bad pack — once accepted, it is too late. The Department does not carry what it cannot carry safely.",
-        source: "PO Guide Part I, Section II, Clauses 142-146",
-      },
-      {
-        kind: "concept",
-        title: "The standard packing rule and the address",
-        lead: "Wood, hardboard, corrugated cardboard or stout canvas — and a complete address with PIN",
-        body: [
-          "Every parcel goes out in packing strong enough to bear handling and stacking — wood, hardboard, strong corrugated cardboard or stout canvas. The address must be legible and complete with the PIN code, and the sender's name and address must appear on the back of the parcel or on a separate slip inside it.",
-          "Inadequate packing is itself ground for refusal. The counter that refuses a badly packed parcel today is preventing a damage claim next week.",
+        kind: "table",
+        title: "Packing by contents (Clause 147)",
+        columns: ["Contents", "Packing"],
+        rows: [
+          ["Any parcel", "Reasonably strong case, wrapper or cover; protects the contents, prevents tampering and doesn't damage other mail"],
+          ["Cloth or woollens", "Strong wrapper with an outer cover of stout cardboard or cloth"],
+          ["Gold, bullion, jewellery", "Metal container, or wooden or stout cardboard case"],
+          ["Liquids or substances that liquefy", "Double receptacle: bottle inside a metal or strong wooden box, with sawdust or bran to absorb everything if it breaks"],
+          ["Live bees", "Suitable cases that can't injure other mail or postal staff"],
         ],
-        points: [
-          "Materials — wood, hardboard, strong corrugated cardboard, stout canvas",
-          "Address — legible, complete, with PIN code",
-          "Sender's name and address — on the back or on a slip inside",
-          "Inadequate packing — ground for refusal",
-        ],
-        source: "PO Guide Part I, Section II",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "Fragile, liquid and perishable — the packing code",
-        lead: "Rigid and marked; double and absorbent; ventilated and short-distance",
-        body: [
-          "Fragile articles — glass, china, electronics — travel in rigid outer packing with cushioning inside, and 'FRAGILE' written boldly on every face, so that no handler can later claim he did not see the warning. Liquids travel only in double containers with absorbent material packed between the two, so that a break soaks the packing and not the mail around it.",
-          "Perishables such as fruit and plants are accepted in ventilated packing and only for short-distance transmission; meat and fish are restricted to short-distance parcel post. The mail bag has no refrigerator — the faster the goods spoil, the shorter the journey allowed.",
-        ],
-        points: [
-          "Fragile — rigid outside, cushioned inside, 'FRAGILE' on all faces",
-          "Liquids — double containers with absorbent material between",
-          "Perishables — ventilated packing, short distances only",
-        ],
-        source: "PO Guide Part I, Section II — Clause 151",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "What a parcel may not carry",
-        lead: "The prohibited list applies in full — and the counter checks before booking",
-        body: [
-          "The general list of prohibited articles applies to parcels exactly as to the letter mail: explosives, acids, narcotics and live animals cannot travel. The counter assistant verifies the contents before accepting a parcel — the first check of the booking ritual, and one more reason a parcel can never simply be dropped into a letterbox.",
-          "The list is short but absolute, and it is examined as a straight question: name the articles prohibited in parcel post.",
-        ],
-        points: [
-          "Prohibited — explosives, acids, narcotics, live animals",
-          "Contents verified at the counter before booking",
-        ],
-        source: "PO Guide Part I, Section II — Parcel Post",
-        origin: "book",
-      },
-    ],
-  },
-
-  // ==========================================================================
-  // SECTION 4 — postage, booking and transmission
-  // ==========================================================================
-  {
-    heading: "4. Postage, booking and transmission",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 155-157",
-    blocks: [
-      {
-        kind: "para",
-        text: "From the counter the parcel enters a separate stream — its own register, its own stouter bags, its own carriage on the passenger train's guard's van or the road mail van. The postage is fixed before anything moves, by weight and by distance together.",
-      },
-      {
-        kind: "concept",
-        title: "Postage — weight slab by distance slab",
-        lead: "The fare is fixed the way a train ticket is: heavier and farther costs more",
-        body: [
-          "Parcel postage is chargeable by weight slabs and distance slabs as prescribed in the rate pamphlet the Directorate publishes — 500-gram slabs for first class parcels and 1-kilogram slabs for second class. The distance slabs run from local up through the wider circles, and the pamphlet is revised periodically.",
-          "Postage, and any registration or insurance fee, must be prepaid: there is no postage-due option for parcels except in the special value-payable cases. Distance and weight together fix the fare, exactly like a train ticket.",
-        ],
-        points: [
-          "Postage = weight slab x distance slab",
-          "First class — 500 g slabs; second class — 1 kg slabs",
-          "Rates — the Directorate's parcel rate pamphlet, revised periodically",
-          "Postage always prepaid",
-        ],
-        source: "PO Guide Part I, Section II — Clause 157",
-        origin: "book",
-      },
-      {
-        kind: "quote",
-        label: "Clause 156 — Booking of parcels",
-        text: "Every parcel must be presented at the counter of a post office; it shall not be posted in a letterbox. The parcel is weighed on the parcel scale, entered in the Parcel Register, and a receipt (Form CP-3) bearing a unique parcel number is issued to the sender.",
-        decode: "No letterbox on earth fits a parcel, and none may legally receive one. The counter ritual — weigh, enter, receipt — is what makes a parcel accountable from the first minute.",
-        source: "PO Guide Part I, Section II — Clause 156",
-      },
-      {
-        kind: "steps",
-        title: "The counter ritual",
-        items: [
-          {
-            title: "Presented at the parcel counter",
-            text: "Packed, addressed and open to verification — never posted in a letterbox, and never booked unseen.",
-          },
-          {
-            title: "Contents, size and weight checked",
-            text: "No prohibited articles; the two tape tests on the size; the parcel scale for the weight.",
-          },
-          {
-            title: "Postage calculated",
-            text: "The weight slab is read against the distance slab in the rate pamphlet.",
-          },
-          {
-            title: "Postage paid and affixed",
-            text: "Stamps or a franked impression — the payment is complete before the parcel moves.",
-          },
-          {
-            title: "Entered in the Parcel Register",
-            text: "The parcel takes a unique parcel number and the sender receives the CP-3 receipt.",
-          },
-          {
-            title: "Labelled and bagged",
-            text: "A destination label is fixed and the parcel is dispatched in a parcel bag, separate from the letter mail.",
-          },
-        ],
-        source: "PO Guide Part I, Section II — Clauses 156-157",
-      },
-      {
-        kind: "concept",
-        title: "Transmission — the stouter bags",
-        lead: "Parcel bags, never letter bags; the guard's van or the road mail van",
-        body: [
-          "Parcels travel in separate parcel bags, stouter than the letter mail's, made of canvas with steel-strapped edges, each bag labelled for its destination parcel office. At transit offices the parcels are sorted by destination and re-bagged for the next leg.",
-          "Parcels generally travel by passenger train, in the guard's van, or by road in the mail van. They are never mixed with the letter mail — the weight and the handling are different worlds.",
-        ],
-        points: [
-          "Separate, stouter canvas parcel bags with steel-strapped edges",
-          "Bag label — the destination parcel office",
-          "Sorted and re-bagged at transit offices",
-          "Passenger train guard's van, or road mail van",
-        ],
-        source: "PO Guide Part I, Section II — Parcel Post",
-        origin: "book",
-      },
-      { kind: "diagram", diagramId: "ch09-parcel-journey" },
-      {
-        kind: "concept",
-        title: "Special parcel services — speed, scale and commerce",
-        lead: "Express Parcel Post, Logistics Post and Cash-on-Delivery",
-        body: [
-          "Beyond the ordinary parcel stand three premium doors, each answering a different business need. Express Parcel Post offers time-bound delivery — typically one to two days between metros — at a higher rate: speed. Logistics Post carries bulk parcels — pieces above 35 kg, or bulk quantities — under contract: scale.",
-          "Cash-on-Delivery (COD) answers commerce: the postman collects the price of the goods before handing the parcel over, so the seller's money and the buyer's goods cross at the same door.",
-        ],
-        points: [
-          "Express Parcel Post — time-bound delivery at higher rates",
-          "Logistics Post — bulk parcels and pieces above 35 kg, under contract",
-          "COD — the postman collects the price before handing over",
-        ],
-        source: "PO Guide Part I — Parcel Post / Business services",
-        origin: "book",
-      },
-    ],
-  },
-
-  // ==========================================================================
-  // SECTION 5 — delivery, retention and compensation (the closing rules)
-  // ==========================================================================
-  {
-    heading: "5. Delivery, retention and compensation",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 142-160",
-    blocks: [
-      {
-        kind: "para",
-        text: "A parcel may travel ordinary, registered, insured or value-payable, and the cover bought at booking decides what its sender collects if it is lost. At the destination the parcel leaves the system one of two ways — across the counter, or at the addressee's door — and if nobody claims it, the clock of the retention rule starts running.",
-      },
-      {
-        kind: "concept",
-        title: "Delivery — the counter or the door",
-        lead: "Present the receipt at the parcel counter, or pay the fee and the postman brings it",
-        body: [
-          "Parcels are delivered either at the parcel counter of the destination office — the addressee or his agent presents the parcel receipt and collects the parcel — or at the addressee's address by the parcel postman, for which an additional delivery fee is charged.",
-          "Two ways out of the system, and both are accounted: the counter against the receipt, the doorstep against the postman's book.",
-        ],
-        points: [
-          "At the parcel counter — against the CP-3 receipt",
-          "At the door — by the parcel postman, for an additional delivery fee",
-        ],
-        source: "PO Guide Part I — Parcel Post",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "Retention — the 7-and-15 clock",
-        lead: "Second intimation after 7 days; return to sender after 15",
-        body: [
-          "If a parcel is not collected, a second intimation is sent after 7 days. If it is still unclaimed after 15 days from arrival, the parcel is returned to the sender as 'Unclaimed'.",
-          "The clock keeps parcel offices from being choked with goods nobody comes for — and its two figures are examined relentlessly. A parcel arriving on the 1st of June goes back around the 16th if nobody claims it.",
-        ],
-        points: [
-          "Second intimation — after 7 days",
-          "Return to sender — after 15 days from arrival, as 'Unclaimed'",
-        ],
-        source: "PO Guide Part I, Section II — Clause 160",
-        origin: "book",
-      },
-      {
-        kind: "quote",
-        label: "Parcel compensation",
-        text: "For ordinary parcels the compensation for loss is limited (up to Rs 1,000 on production of the receipt); insured parcels are compensated to their declared value; value-payable parcels are automatically insured up to the value-payable amount.",
-        decode: "One loss, three levels of recovery — the cover you bought at booking decides what you collect. An ordinary parcel ticket is not an insurance policy.",
-        source: "PO Guide Part I — Parcel Post",
-      },
-      {
-        kind: "concept",
-        title: "One loss, three levels of recovery",
-        lead: "Ordinary up to Rs 1,000; insured to the declared value; value-payable deemed insured",
-        body: [
-          "An ordinary parcel is not insured: compensation for its loss is limited to Rs 1,000, and only on production of the receipt. An insured parcel is compensated to its full declared value. A value-payable parcel is deemed insured up to the value-payable amount, automatically.",
-          "Full cover, in short, is never the default — it is bought, at the counter, by declaring the value and paying the insurance fee of one per cent on it.",
-        ],
-        points: [
-          "Ordinary parcel — up to Rs 1,000 on the receipt",
-          "Insured parcel — the declared value",
-          "Value-payable parcel — auto-insured up to the value-payable amount",
-        ],
-        source: "PO Guide Part I — Parcel Post",
-        origin: "book",
+        source: "PO Guide Part I, Clause 147",
       },
       {
         kind: "callout",
         tone: "exam",
-        title: "The examiner's parcel paper — the traps that repeat",
-        text: "Three weights, never confused: 35 kg (parcel), 5 kg (book packet as parcel), 2 kg (letter). Two sizes, never swapped: 1 metre for any ONE dimension, 1.5 metres for LENGTH + GIRTH. Parcels are never posted in a letterbox. The pairs stay locked: first class = passenger train + 500 g slabs; second class = goods train + 1 kg slabs. Retention: second intimation at 7 days, but 15 — not 7 — ends the story. And the parcel receipt is CP-3, never FR-1 and never V-1.",
+        title: "Today",
+        text: "Parcels are packed by the sender or by the post office as per administrative instructions. A parcel not packed to specification is not accepted for booking (regulation 96(7)).",
       },
+    ],
+  },
+
+  /* ───────────────────────────── 9.4 ───────────────────────────── */
+  {
+    heading: "4. Special articles",
+    source: "PO Guide Part I, Clauses 148–154",
+    blocks: [
+      {
+        kind: "table",
+        title: "Who may send them and how",
+        columns: ["Article", "Key condition", "Clause"],
+        rows: [
+          ["Human and other viscera", "To Chemical Examiners; tightly stoppered glass jar in a wooden or tin box with cotton. Brains of rabid animals to authorised labs, by medical or veterinary senders", "148"],
+          ["Plague cultures, anthrax spore vaccine", "Only by qualified medical officers or permitted persons, to a Government laboratory or permitted person; hermetically closed tin in a strong box", "149"],
+          ["Tuberculosis sputum", "To a permitted lab; spill-proof containers in a sealed box with ¾–1 inch of cotton, inside a sealed, labelled cloth bag", "150"],
+          ["Strong-smelling articles (asafoetida)", "Hermetically sealed tin or metal case", "151"],
+          ["Celluloid and films", "Double receptacle; outer wooden box of planks at least 10 mm thick", "152"],
+          ["Osmic acid", "Max 2 g in one glass capsule, in sand (≥ 4.3 cm) in a tin, in a wooden box; red label 'OSMIC ACID'", "153"],
+          ["Perfumes", "Plugged, capsuled bottle in a cushioned box inside a wooden box; red label 'Perfumes – keep away from fire'", "154"],
+        ],
+        source: "PO Guide Part I, Clauses 148–154",
+      },
+    ],
+  },
+
+  /* ───────────────────────────── 9.5 ───────────────────────────── */
+  {
+    heading: "5. Booking, transmission and delivery today",
+    source: "Regulations, 2024, regulations 96, 100 · PO Guide Part I, Clauses 41, 71, 172",
+    blocks: [
+      {
+        kind: "steps",
+        title: "An India Post Parcel at the counter",
+        items: [
+          { title: "Inscription", text: "Marked 'India Post Parcel', with any value-added services paid for (regulation 96(3))." },
+          { title: "Prepaid", text: "Fully prepaid by any mode under Rule 9; approved franking impressions count (regulation 96(4))." },
+          { title: "Declaration", text: "A declaration in the prescribed form goes with every inland parcel (regulation 96(9))." },
+          { title: "Surface", text: "Carried by surface. Speed Post parcels go by air and get priority over India Post Parcels when on surface (regulations 96(5), 100)." },
+          { title: "Add-ons", text: "Addressee-specific delivery, COD, insurance and proof of delivery (regulation 96(6))." },
+        ],
+      },
+      {
+        kind: "list",
+        title: "Cross-references from other chapters",
+        items: [
+          "Delivery and detention of parcels: Chapter 6 (Clause 41).",
+          "Redirection fee on parcels, half the prepaid rate: Chapter 7 (Clause 71).",
+          "Insurance and COD: Chapter 8.",
+          "Current India Post Parcel and Speed Post tariffs: Chapters 38–39.",
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Vault ───────────────────────── */
+  {
+    heading: "6. Memorize — quick-recall vault",
+    source: "PO Guide Part I · Regulations, 2024",
+    blocks: [
+      {
+        kind: "table",
+        title: "Figures that are asked",
+        columns: ["Point", "Answer", "Source"],
+        rows: [
+          ["Letters allowed inside", "One, to the parcel's addressee", "Clause 145"],
+          ["Extra communication found", "Double letter postage each", "Clause 145(3)"],
+          ["Unregistered parcel (Guide)", "4 kg", "Clause 146"],
+          ["Registered parcel (Guide)", "10 kg via BO · 20 kg otherwise", "Clause 146"],
+          ["Size (Guide)", "1 m · L + girth 1.80 m", "Clause 146"],
+          ["India Post Parcel today", "35 kg · 1.5 m · L + girth 3 m", "Reg 96"],
+          ["Parcel threshold today", "> 500 g", "Reg 96(2)"],
+          ["Osmic acid", "≤ 2 g, one capsule", "Clause 153"],
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Traps ───────────────────────── */
+  {
+    heading: "7. Exam traps & common mistakes",
+    source: "PO Guide Part I, Clauses 145–154",
+    blocks: [
+      {
+        kind: "list",
+        ordered: true,
+        items: [
+          "One letter is allowed in a parcel only if it is addressed to the parcel's own addressee.",
+          "Postage already paid on the parcel is not set off against the double charge.",
+          "The 10 kg limit applies to registered parcels posted at or addressed to a branch office; 20 kg is the general limit.",
+          "Length + girth is 1.80 m in the Guide, not 1.5 m. Today's 1.5 m is length alone.",
+          "Liquids need a double receptacle with absorbent material, not just a strong box.",
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Practice ───────────────────────── */
+  {
+    heading: "8. Practice set with solutions",
+    source: "PO Guide Part I · Regulations, 2024",
+    blocks: [
+      { kind: "qa", question: "How many written communications may a parcel contain? (a) None (b) One, to the addressee of the parcel (c) Two (d) Any number if prepaid", answer: "(b) One, addressed to the addressee of the parcel.", source: "Clause 145(1)" },
+      { kind: "qa", question: "Under the Guide, a registered parcel addressed to a branch post office may weigh up to: (a) 4 kg (b) 10 kg (c) 20 kg (d) 35 kg", answer: "(b) 10 kg.", source: "Clause 146(1)" },
+      { kind: "qa", question: "The maximum gross weight of an India Post Parcel today is: (a) 20 kg (b) 30 kg (c) 35 kg (d) 50 kg", answer: "(c) 35 kg.", source: "Regulation 96(2)(d)" },
+      { kind: "qa", question: "Liquids sent by parcel must be packed in: (a) a plastic bag (b) a double receptacle with absorbent material (c) a sealed envelope (d) a cloth bag", answer: "(b) A double receptacle with sawdust, bran or other absorbent material.", source: "Clause 147(2)" },
+      { kind: "qa", question: "Asafoetida must be sent in: (a) a cardboard box (b) a cloth bag (c) a hermetically sealed metal case (d) a glass jar", answer: "(c) A hermetically sealed case of tin or other metal.", source: "Clause 151" },
+      { kind: "qa", question: "An India Post Parcel is ordinarily carried by: (a) air (b) surface (c) rail only (d) sea", answer: "(b) Surface.", source: "Regulation 96(5)" },
     ],
   },
 ];
