@@ -1,418 +1,308 @@
 /**
  * DAK 360 — Chapter 5 — Conditions for Transmission by Post
  * ─────────────────────────────────────────────────────────────────────────────
- * Premium v2 chapter — the conditions an article must satisfy before the
- * post accepts it: packing and sealing (PO Guide Part I, Section I,
- * Clauses 15-16), valuables insured (Clause 17), the prohibited and
- * restricted lists, the weight and size ladder, the priority of letters
- * (Clause 90) and the address rules (Clause 26).
+ * Study-book pattern: opener → numbered teaching sections → vault →
+ * worked cases → traps → recap → solved practice.
  *
- * Authoring rules obeyed here (see ./PLAYBOOK.md):
- *   1. Ordered by the Guide's own logic — the preparation trilogy first
- *      (pack strong, seal safe, insure if valuable), then the two lists
- *      that stand guard at the counter, then the limits, the priority rule
- *      and the address.
- *   2. Study-pack and enrichment material (Manual Vault extracts, official
- *      tables, case studies, exam traps, rapid-fire lines, extended rules)
- *      is woven into the exact concepts it belongs to — nothing homeless,
- *      nothing repeated.
- *   3. Sub-headings are concept cards; the booking of a valuable is a steps
- *      block; the Guide's clauses are quoted verbatim with plain-English
- *      decodes; the two lists and the limits land as tables and diagrams.
- *
- * Facts policy: every figure below is printed in PO Guide Part I or carried
- * in the chapter's study pack, enrichment or visual pack. No emoji, English
- * only.
+ * Sources
+ *  • PO Guide Part I, Clauses 15–25 (checked against
+ *    src/data/manuals/po-guide-part-1.json).
+ *  • Post Office Regulations, 2024 (S.O. 5440(E), 16.12.2024):
+ *    regulations 16, 22, 23, 24, 25(1)(h) and (n), 28.
+ * The full prohibited list is taught in Ch 32; addressing in Ch 29.
  */
 
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Not everything can go in the post, and not everything that can go in may travel as it pleases. PO Guide Part I, Section I sets the conditions an article must satisfy before the post accepts it: pack it strong, seal it safe, insure it if valuable — then two lists stand guard (what can never be posted, and what can be posted only under stated conditions), followed by the weight and size ladder, the priority of letters and the rules for the address itself.",
-  why: "Mail travels in closed bags, in trains and aircraft, often for days: a leaky bottle can destroy a bag, an explosive can kill, and a poorly packed fragile item should never be accepted. The conditions protect postal staff, the laws of the land and the customer's own property — and the examiner asks them year after year.",
-  example: "A Pune jeweller wants to send a gold chain to Mumbai. He cannot drop it in a letterbox: gold travels only when insured — packed in a strong envelope, its value declared, the article registered and insured for the actual value, and sealed with the Department's insurance seal at the counter in his presence. A student next in line wants to post a bottle of perfume to his sister and is refused outright — perfume is inflammable, and inflammables are prohibited. Two articles, two different doors.",
+  lead: "Before an item can travel, it has to be fit to travel. It must be packed to survive the mail bag, sealed so it doesn't damage other mail, posted through the right channel, and stamped so the address and the stamps can both be read.",
+  why: "These clauses produce easy marks: which items can go in a letter box, what must be insured, how early special articles must reach the counter, and where stamps and labels may go.",
+  example: "A customer drops a franked letter and a gold chain in a plain envelope into the letter box. Both are wrong. Franked items may not be posted in letter boxes and are treated as unpaid (Regulation 22, Note 1). Gold can travel only as an insured item (Clause 17; Regulation 28).",
 };
 
 export const sections: ChapterSection[] = [
-  // ==========================================================================
-  // SECTION 1 — the preparation rules, clauses 15-16
-  // ==========================================================================
+  /* ───────────────────────────── 5.1 ───────────────────────────── */
   {
-    heading: "1. Packing and sealing",
-    source: "Syllabus topic · PO Guide Part I, Section I — Clauses 15-16",
+    heading: "1. Packing",
+    source: "PO Guide Part I, Clause 15",
     blocks: [
       {
-        kind: "para",
-        text: "Before an article is posted anywhere, three preparation rules apply — pack it strong, seal it safe, insure it if valuable. The first two are this section's business, in the Guide's own order; the third belongs to the valuables rule that follows. One plain fact of postal life drives them all: once accepted, an article is stamped, squeezed and rubbed inside mail bags for days, and it must be packed to survive that treatment.",
-      },
-      {
         kind: "quote",
-        label: "Clause 15 — Packing (as printed in the Guide)",
-        text: "(1) Every letter, packet or parcel has to be stamped with the date stamps of at least two post offices and is liable to a great deal of pressure and friction in the mail bags during transit. All articles, therefore, which are likely to suffer from stamping or pressure should be packed in strong covers. The post office cannot take any special precautions to secure the safety of fragile articles. When wax-cloth is used for the protection of a parcel, packet or letter, it should be used as an inside cover, or there should at least be sufficient strong paper securely fastened outside the wax-cloth to receive the impression of the post office date-stamps, and any postage stamps which have to be affixed to the article. (2) Special rules regarding the packing of particular classes of articles are given in the clauses relating to those articles. These rules are absolute rules, for the breach of which a penalty is prescribed in each case. However, every letter, packet or parcel should be closed in such a manner that it does not give rise to sharp edges which may expose officials to injury, damage correspondence or hinder postal operations.",
-        decode: "Packing is the sender's job. Strong covers for anything crushable; wax-cloth inside — or under strong outer paper — so date-stamps and postage stamps have a surface to bite on; no sharp edges that could injure a handler or damage other mail. And the Post Office gives fragile articles no special care: the inscription FRAGILE is a handling instruction, not a promise.",
-        source: "PO Guide Part I, Section I — Clause 15",
-      },
-      {
-        kind: "concept",
-        title: "Built for the mail bag",
-        lead: "Why packing standards exist at all",
-        body: [
-          "Every letter, packet or parcel is stamped with the date stamps of at least two post offices and then suffers pressure and friction inside the mail bags in transit. Whatever is likely to suffer from that treatment must be packed in strong covers — and the Post Office cannot take any special precautions to secure the safety of fragile articles, which should bear the inscription FRAGILE on all sides.",
-          "Packing is a booking condition, not advice: the Department may refuse an article not packed consistently with its safe transmission through the post. The special packing rules for particular classes of articles are absolute rules, each with a prescribed penalty for breach.",
-        ],
-        points: [
-          "At least two post offices' date stamps — plus pressure and friction in the bags",
-          "Fragile articles — marked FRAGILE on all sides; no special precautions from the Post Office",
-          "Class-specific packing rules — absolute, penalty-backed",
-          "The Department may refuse unsafely packed articles",
-        ],
-        source: "PO Guide Part I, Section I — Clause 15 + Post Office Rules — packing conditions",
-        origin: "book",
-      },
-      {
-        kind: "concept",
-        title: "Packing by contents — liquids, perishables, parcels",
-        lead: "Each fragile class of contents has its own rule",
-        body: [
-          "Liquids and substances which easily liquefy must be sent in double containers with absorbent material between the two walls, so a leak is contained before it touches a neighbour's mail. Perishable articles travel in ventilated packing and are marked PERISHABLE.",
-          "Parcels are packed in wood, hardboard, cardboard or stout canvas and bound with rope or steel strap to bear stacking. Where wax-cloth is used for protection it belongs inside, or strong paper must be securely fastened outside it, so the date-stamps and postage stamps have a surface that will take them.",
-        ],
-        points: [
-          "Liquids — double containers, absorbent material between",
-          "Perishables — ventilated packing, marked PERISHABLE",
-          "Parcels — wood, hardboard, cardboard or stout canvas; rope or steel strap",
-          "Wax-cloth — an inside cover, or under securely fastened strong paper",
-        ],
-        source: "PO Guide Part I, Section I — Clause 15",
-        origin: "book",
-      },
-      {
-        kind: "quote",
-        label: "Clause 16 — Sealing (as printed in the Guide)",
-        text: "The public are advised not to use sealing wax for seals outside unregistered letters and packets, except when such seals are necessary for the protection of the articles to which they are applied. When sealing wax is used for seals outside unregistered letters and packets, a piece of tissue or other thin paper should be laid on the wax before the seal is applied, as otherwise both the articles themselves and those with which they come in contact in transit are liable to injury from the sealing wax adhering to other articles. The precaution recommended is specially necessary in the case of articles for foreign countries, which have for several days to pass through very hot climates.",
-        decode: "Advice, not prohibition: wax on the outside of unregistered mail is discouraged unless the seal genuinely protects the article. Where wax is used, lay tissue or thin paper over it before sealing — melted wax otherwise glues itself to neighbouring articles, a risk the Guide stresses for foreign-bound mail crossing hot climates for days.",
-        source: "PO Guide Part I, Section I — Clause 16",
-      },
-      {
-        kind: "concept",
-        title: "Sealing — wax for the public, the Department's seal for the accountable services",
-        lead: "Tissue over wax; and the insured cover is never sealed at home",
-        body: [
-          "For the ordinary sender the rule is a caution: sealing wax on the outside of unregistered letters and packets is discouraged except where the seal is genuinely necessary to protect the article, and when wax is used, a slip of tissue or similar thin paper goes on the wax before the seal. The precaution matters most for articles for foreign countries, which pass for several days through very hot climates.",
-          "The discipline is stricter for the accountable services. A registered cover is sealed at booking, and an insured cover is sealed with the Department's seal at the counter in the sender's presence — a sender who seals an insured cover beforehand has booked nothing.",
-        ],
-        points: [
-          "Wax on unregistered mail — only where genuinely necessary",
-          "Tissue or thin paper over the wax — specially for foreign-bound articles",
-          "Registered cover — sealed at booking",
-          "Insured cover — the Department's seal, at the counter, in the sender's presence",
-        ],
-        source: "PO Guide Part I, Section I — Clause 16",
-        origin: "book",
-      },
-    ],
-  },
-
-  // ==========================================================================
-  // SECTION 2 — the valuables rule, clause 17
-  // ==========================================================================
-  {
-    heading: "2. Posting of coins etc.",
-    source: "Syllabus topic · PO Guide Part I, Section I — Clause 17",
-    blocks: [
-      {
-        kind: "para",
-        text: "The third preparation rule protects the sender's own property. Clause 17 names the classes of valuables that can travel by the inland post only when insured — and its appended Explanation, sorting out what counts as gold, coin, notes and jewellery, is a favourite with examiners.",
-      },
-      {
-        kind: "quote",
-        label: "Clause 17 — Posting of coins etc. (as printed in the Guide)",
-        text: "Coin, bullion, precious stones, jewellery, articles of gold or silver and currency or Bank Notes, can be sent by the Inland Post, only insured. By sending articles of value in unregistered letters or unregistered parcels, the senders not only ran the risk of losing their property but also expose to temptation every person through whose hands the articles pass. EXPLANATION: In this rule, the expression \"articles of gold or silver\" includes articles made wholly or partly of gold or silver, but not coins and electro or other plated goods. The expression \"Coin\" does not include cut counterfeit coins remitted on behalf of the Currency Departments and Mints. The expression \"Currency Notes\" does not include defaced notes (i.e. notes from which the signature has been cut off after cancellation), remitted on behalf of the Currency Department. The expression \"jewellery\" includes watches the cases of which are entirely or mainly composed of gold, silver or platinum.",
-        decode: "Everything of value — money metals, gems, ornaments, notes — travels by inland post only when insured. A sender who entrusts valuables to unregistered mail gambles with his own property and lays temptation in the path of every handler. Learn the Explanation's boundaries: plated goods are never gold or silver articles; cut counterfeit coins going back to the Mints are not coin; defaced notes going back to the Currency Department are not currency notes; and a watch is jewellery when its case is all or mostly gold, silver or platinum.",
-        source: "PO Guide Part I, Section I — Clause 17",
-      },
-      {
-        kind: "concept",
-        title: "Valuables travel only when insured",
-        lead: "The named classes, and why registration alone is not enough",
-        body: [
-          "Coin, bullion, precious stones, jewellery, articles of gold or silver, and currency or bank notes can be sent by the inland post only when insured. A sender who entrusts such articles to unregistered mail not only risks his own property but exposes to temptation every person through whose hands the article passes.",
-          "Registration alone does not satisfy the rule — insurance, with the value declared, is what the law demands for the named valuables.",
-        ],
-        points: [
-          "The named classes — coin, bullion, precious stones, jewellery, gold or silver articles, currency and bank notes",
-          "Only insured — registration alone is not enough",
-          "Unregistered valuables — the sender's risk, and temptation for every handler",
-        ],
-        source: "PO Guide Part I, Section I — Clause 17",
-        origin: "book",
-      },
-      {
-        kind: "steps",
-        title: "Booking a valuable — the counter sequence",
-        items: [
-          {
-            title: "Pack it strong",
-            text: "The article goes into a strong envelope or cover built to survive the mail bag.",
-          },
-          {
-            title: "Declare the value",
-            text: "The sender declares the article's value at the counter — insurance follows the declared value.",
-          },
-          {
-            title: "Register and insure",
-            text: "The article is registered and insured for the actual value; for the named valuables, insurance is compulsory, not optional.",
-          },
-          {
-            title: "Seal it with the Department's seal",
-            text: "The insured cover is sealed with the Department's insurance seal at the counter itself, in the sender's presence — never sealed beforehand at home.",
-          },
-        ],
-        source: "PO Guide Part I, Section I — Clause 17 + the booking of insured articles",
+        label: "Clause 15(1) — Why packing matters",
+        text: "Every letter, packet or parcel has to be stamped with the date stamps of at least two post offices and is liable to a great deal of pressure and friction in the mail bags during transit.",
+        decode: "Every item is date-stamped at least twice (posting and delivery) and squeezed in bags along the way. Anything that can be crushed needs a strong cover. The Post Office takes no special precautions for fragile articles.",
+        source: "PO Guide Part I, Clause 15(1)",
       },
       {
         kind: "list",
-        title: "The Explanation, decoded",
+        title: "Packing rules (Clause 15)",
         items: [
-          "Articles of gold or silver — made wholly or partly of those metals; never coins, never electro or other plated goods",
-          "Coin — cut counterfeit coins remitted on behalf of the Currency Departments and Mints are outside the term",
-          "Currency notes — defaced notes (signature cut off after cancellation) remitted for the Currency Department are outside the term",
-          "Jewellery — includes watches whose cases are entirely or mainly composed of gold, silver or platinum",
+          "Articles likely to suffer from stamping or pressure go in strong covers.",
+          "Wax-cloth is used as an inside cover, or strong paper is fastened over it to take the date-stamps and postage stamps.",
+          "Special packing rules for each class (letters, packets, parcels) are absolute; breaking them carries the penalty given for that class.",
+          "No item may be closed so that it has sharp edges that could injure staff, damage other mail or hinder handling.",
         ],
       },
       {
         kind: "callout",
         tone: "exam",
-        title: "The Explanation as the examiner sees it",
-        text: "Three boundary questions recur. Are plated goods articles of gold or silver? No — only articles made wholly or partly of the metals count. Is a gold-cased watch jewellery? Yes, when the case is entirely or mainly gold, silver or platinum. Can gold jewellery go by plain registered post? No — insured post is compulsory for valuables; registration alone is not enough.",
+        title: "'At least two post offices'",
+        text: "The Guide's reason for strong packing: every article is stamped with the date stamps of at least two post offices. A favourite fill-in-the-blank.",
       },
     ],
   },
 
-  // ==========================================================================
-  // SECTION 3 — the two lists that stand guard
-  // ==========================================================================
+  /* ───────────────────────────── 5.2 ───────────────────────────── */
   {
-    heading: "3. Prohibited vs restricted articles",
-    source: "Syllabus topic · PO Guide Part I, Section I",
+    heading: "2. Sealing",
+    source: "PO Guide Part I, Clause 16",
     blocks: [
       {
         kind: "para",
-        text: "Beyond packing, two lists stand guard before anything enters the post: the prohibited articles, which can never be posted at all, and the restricted articles, which travel only under stated conditions — insurance for valuables, a prescription for medicines, a permit for the permitted live creatures. The counter assistant works through both lists, then the size and weight limits and the address, before an article is accepted; the gates close on everything that fails.",
+        text: "The public are advised not to use sealing wax outside unregistered letters and packets unless the seal is needed to protect the article. If wax is used, tissue or thin paper is laid on it before the seal is pressed, so that the wax does not stick to other mail. The Guide says this matters most for articles to foreign countries, which pass for days through very hot climates (Clause 16).",
       },
+    ],
+  },
+
+  /* ───────────────────────────── 5.3 ───────────────────────────── */
+  {
+    heading: "3. Coins, jewellery and other valuables",
+    source: "PO Guide Part I, Clause 17 · Regulations, 2024, regulations 25(1)(n), 28",
+    blocks: [
+      { kind: "diagram", diagramId: "ch05-valuables" },
       {
         kind: "quote",
-        label: "Manual Vault — prohibited articles",
-        text: "No person shall send by post any explosive, inflammable or dangerous substance, any obscene article, print or photograph, any lottery ticket or advertisement of a lottery, any article whose transmission is prohibited by law, or any live animal (except as permitted); posting a prohibited article is an offence.",
-        decode: "Prohibited means never — no fee, no packing, no permit can make it postable. The list protects three things: postal staff, the other mail in the bag, and the law of the land.",
-        source: "PO Guide Part I — Conditions for Transmission",
+        label: "Clause 17 — Posting of coins etc.",
+        text: "Coin, bullion, precious stones, jewellery, articles of gold or silver and currency or Bank Notes, can be sent by the Inland Post, only insured.",
+        decode: "Valuables go insured or not at all. Sending them in unregistered letters or parcels risks the sender's property and tempts everyone who handles the article.",
+        source: "PO Guide Part I, Clause 17",
       },
       {
         kind: "table",
-        title: "Prohibited vs restricted articles",
-        columns: ["Article", "Status", "Condition for sending"],
+        title: "What the Explanation to Clause 17 includes and excludes",
+        columns: ["Expression", "Includes", "Does not include"],
         rows: [
-          ["Explosives, inflammables, acids", "Prohibited", "Cannot be posted at all — offence"],
-          ["Obscene articles, lottery tickets", "Prohibited", "Cannot be posted at all — offence"],
-          ["Counterfeit currency, stamps, narcotics", "Prohibited", "Illegal under law; detention and prosecution"],
-          ["Live animals", "Prohibited", "Never — except the permitted live creatures below"],
-          ["Live bees, leeches, silkworms, scientific parasites", "Restricted", "Permit from the Head of the Circle + prescribed packing"],
-          ["Gold coin, bullion, jewellery, precious stones", "Restricted", "Only by insured post, with declared value"],
-          ["Medicines", "Restricted", "Valid prescription and proper packing"],
-          ["Perishable articles", "Restricted", "Ventilated packing and PERISHABLE marking"],
+          ["Articles of gold or silver", "Articles made wholly or partly of gold or silver", "Coins; electro-plated or other plated goods"],
+          ["Coin", "Coins in circulation", "Cut counterfeit coins sent for the Currency Departments and Mints"],
+          ["Currency notes", "Notes in circulation", "Defaced notes (signature cut off after cancellation) sent for the Currency Department"],
+          ["Jewellery", "Watches whose cases are wholly or mainly gold, silver or platinum", "—"],
         ],
-        note: "Prohibited = never, under any condition. Restricted = yes, if the stated condition is met.",
-        source: "PO Guide Part I, Clause 17 and related conditions",
-      },
-      { kind: "diagram", diagramId: "ch05-prohibited-restricted" },
-      {
-        kind: "concept",
-        title: "The live-creatures exception",
-        lead: "The only livestock the post carries, and its double gate",
-        body: [
-          "Live animals are prohibited — but the rule carries one narrow opening. Live bees, leeches and silkworms, and parasites and destroyers of noxious insects for scientific purposes, may be transmitted by post, under permit from the Head of the Circle and in the prescribed packing.",
-          "Note the double gate: the creature must be on the permitted list AND travel under a proper permit with prescribed packing. Bees without a permit are as unacceptable as puppies — and the examiner asks exactly this pair.",
-        ],
-        points: [
-          "Permitted creatures — bees, leeches, silkworms, parasites and destroyers of noxious insects for science",
-          "Permit — from the Head of the Circle",
-          "Packing — as prescribed",
-          "Everything else alive — prohibited",
-        ],
-        source: "PO Guide Part I — Conditions for Transmission",
-        origin: "manual",
+        source: "PO Guide Part I, Clause 17, Explanation",
       },
       {
         kind: "concept",
-        title: "Consequences of violation — two different fates",
-        lead: "Detention and prosecution, or a return with the reason endorsed",
+        title: "The rule today",
+        lead: "Regulations 25(1)(n) and 28",
         body: [
-          "A prohibited article detected in transit is detained — it goes to the Returned Letter Office — the sender is informed, and may face prosecution. A restricted article sent without complying with its conditions is simply returned to the sender with the reason noted.",
-          "Two different fates, and the examiner pairs them deliberately: prohibited articles bring detention and possible prosecution; non-compliant restricted articles come home.",
+          "Coins, banknotes and other valuables may not be posted except through a special process, in line with RBI guidelines and FEMA rules; currency notes, coins and bank notes must always be sent as insured items (regulation 25(1)(n)).",
+          "Precious metals, precious stones, jewellery, coins, bank notes, currency notes, bearer securities and travellers' cheques may in no case go in an uninsured letter-post item (regulation 28(1)).",
         ],
-        points: [
-          "Prohibited, detected in transit — detained, sender informed, prosecution possible",
-          "Restricted, sent non-compliantly — returned to the sender with the reason endorsed",
-        ],
-        source: "PO Guide Part I — Conditions for Transmission",
-        origin: "manual",
-      },
-      {
-        kind: "concept",
-        title: "The right of inspection",
-        lead: "The counter question is the law",
-        body: [
-          "The Department reserves the right to open and inspect any article to verify its contents, in the presence of the sender where possible. Refusal to permit inspection results in refusal of booking.",
-          "The counter question 'What is inside?' is not curiosity — it is the law. If the sender will not say or show, the article does not enter the system.",
-        ],
-        points: [
-          "The right — to open and inspect any article, the sender present where possible",
-          "Refusal to permit inspection — refusal of booking",
-        ],
-        source: "PO Guide Part I — Conditions for Transmission",
-        origin: "manual",
-      },
-      {
-        kind: "concept",
-        title: "Infected articles and service mail",
-        lead: "Disease barred without disinfection; the Government's own lanes",
-        body: [
-          "No article infected with a communicable disease shall be transmitted by post unless properly disinfected and certified — a letter from a sickroom can carry disease to a postman's hands. Disinfection first, transmission after.",
-          "Government departments may send certain restricted articles — arms and ammunition for the police, medical samples for health departments — under special service stamps and special packaging, subject to separate rules. The rules for the public and for service mail are not identical.",
-        ],
-        points: [
-          "Infected articles — barred unless properly disinfected and certified",
-          "Service mail — restricted articles for official purposes, under special service stamps and separate rules",
-        ],
-        source: "PO Guide Part I — Conditions for Transmission",
-        origin: "manual",
-      },
-      { kind: "diagram", diagramId: "ch05-counter-gates" },
-      {
-        kind: "callout",
-        tone: "exam",
-        title: "The gates, and one letter-box exception",
-        text: "Prohibited articles can never be posted — no cure; restricted articles can, on stated conditions — insured post, permit, prescription. Live animals are prohibited, but bees, leeches, silkworms and scientific parasites are the permitted exception, and even they need a permit from the Head of the Circle. And remember where the gates apply: train and steamer letter boxes accept only prepaid unregistered articles, subject to late fee — never registered, insured or parcel articles.",
+        source: "Post Office Regulations, 2024",
+        origin: "current",
       },
     ],
   },
 
-  // ==========================================================================
-  // SECTION 4 — the weight and size ladder, and the priority of letters
-  // ==========================================================================
+  /* ───────────────────────────── 5.4 ───────────────────────────── */
   {
-    heading: "4. The weight and size ladder",
-    source: "Syllabus topic · PO Guide Part I — weight and size limits by class",
+    heading: "4. Where items are posted",
+    source: "PO Guide Part I, Clauses 18–20 · Regulations, 2024, regulations 22–23",
     blocks: [
+      { kind: "diagram", diagramId: "ch05-posting-modes" },
       {
-        kind: "para",
-        text: "What the bag can carry is fixed by a ladder of ceilings, one rung per class of article. The limits are worth learning rung by rung — they protect the bag and the sorter, and what exceeds its class must be split, or re-booked in the class built for its weight.",
+        kind: "figure",
+        src: "/academy/images/india-post-letter-box.webp",
+        alt: "Red India Post pillar letter box with clearance timings, beside a smaller green local letter box",
+        caption: "A red India Post letter box with its clearance timings painted on the front, and a green box for local letters beside it. Only fully prepaid, non-accountable letter mail goes in.",
+        credit: "Photo: Niraj Hitesh Chauhan · CC BY-SA 4.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:India_Post_Letter_Box.jpg",
       },
       {
-        kind: "table",
-        title: "Weight and size limits by article (inland)",
-        columns: ["Article", "Weight limit", "Other limit or condition"],
-        rows: [
-          ["Letter", "2 kg", "Communication in a closed cover"],
-          ["Postcard", "Prescribed size 14 x 9 cm", "Pre-paid card"],
-          ["Pattern and sample packet", "2 kg", "Trade samples"],
-          ["Book packet", "5 kg", "Printed matter only, no written communication"],
-          ["Blind literature", "7 kg", "Transmitted free of postage"],
-          ["Parcel", "35 kg", "No dimension over 1 m; length plus girth not over 1.5 m"],
+        kind: "concept",
+        title: "Letter boxes",
+        lead: "Fully prepaid, non-accountable letter mail only",
+        body: [
+          "Letters, letter cards, aerogrammes, postcards, airmail postcards, Book Post, small packets, printed papers and literature for the blind may be posted in letter boxes if the postage is fully prepaid (regulation 22(a)).",
+          "Registered newspapers, Periodical Post and franked items may not be posted in letter boxes; if they are, they are treated as unpaid (Note 1). Accountable items may not be posted in letter boxes at all (Note 2).",
+          "Large items that do not fit a letter box may be handed in at the window, but they do not become accountable items (Note 3).",
         ],
-        source: "PO Guide Part I (conditions of transmission)",
+        source: "Regulations, 2024, regulation 22(a)",
+        origin: "current",
       },
       {
         kind: "compare",
-        title: "Maximum weight of a letter",
-        book: "PO Guide Part I: a letter may weigh up to 2 kg.",
-        today: "Domestic Tariff, Schedule I (Post Office Regulations 2024): a letter may weigh up to 500 g for domestic transmission.",
-        examAnswer: "Write 500 g unless the question quotes the Guide's printed rule.",
-      },
-      { kind: "diagram", diagramId: "ch05-weight-packing" },
-      {
-        kind: "quote",
-        label: "Clause 90 — the priority of letters (as printed in the Guide)",
-        text: "In cases where the transmission or delivery of letters would be delayed by the dispatch or delivery at the same time of books pattern or sample packets (other than registered newspapers) or parcels, such articles may be held back in the office of posting for a period not exceeding one day. These articles, excepting parcels, may also be held over till the next delivery in the office of delivery.",
-        decode: "Letters ride first. When the mail is heavy, books, pattern and sample packets and parcels may wait — up to one day at the office of posting, and (except parcels) till the next delivery at the office of delivery — so that letters are never delayed by them.",
-        source: "PO Guide Part I, Section I — Clause 90",
+        title: "Letter boxes in the Guide and today",
+        book: "Letter boxes at post offices, mail offices, public places, mobile post offices and steamers take letters, postcards, inland letter cards and packets, fully prepaid with any late fee. Machine-franked articles should not be posted in them (Clause 18). Boxes marked 'For letters only' take letters and postcards only; special Air Mail and QMS boxes take only those articles, and other articles posted in them are liable to detention (Clause 19).",
+        today: "Five posting modes: letter boxes, the post office counter, franchisee outlets, self-booking kiosks at post offices designated by the Regional Head, and authorised web or mobile applications (regulation 22). A receipt is given for every accountable item (regulation 23).",
+        examAnswer: "Machine-franked articles never go in a letter box, under both the Guide and the Regulations.",
+        source: "Clauses 18–19 · Regulation 22",
       },
       {
-        kind: "concept",
-        title: "Letters first",
-        lead: "When the load is heavy, letters ride first",
-        body: [
-          "Where the transmission or delivery of letters would be delayed by the dispatch or delivery at the same time of books, pattern or sample packets (other than registered newspapers) or parcels, those articles may be held back in the office of posting for a period not exceeding one day.",
-          "The same articles — excepting parcels — may also be held over till the next delivery in the office of delivery. Registered newspapers stand outside the hold-back: letters first, everything else can wait a day.",
-        ],
-        points: [
-          "Hold-back at the office of posting — not exceeding one day",
-          "Hold-over at the office of delivery — till the next delivery, except parcels",
-          "Registered newspapers — outside the hold-back",
-        ],
-        source: "PO Guide Part I, Section I — Clause 90",
-        origin: "book",
+        kind: "callout",
+        tone: "insight",
+        title: "Bulk and oversized letters (Clause 20)",
+        text: "Large official or other letters that cannot fit a letter box may be received by hand at the window of the van or post office, and so may letters or packets posted in bulk, if postage and any late fee are fully prepaid.",
+      },
+      {
+        kind: "definition",
+        term: "Ownership of an item",
+        text: "A domestic item remains the property of the sender until it is delivered to the rightful addressee, except when it is seized under law.",
+        source: "Regulations, 2024, regulation 24(1)",
       },
     ],
   },
 
-  // ==========================================================================
-  // SECTION 5 — the address as a condition
-  // ==========================================================================
+  /* ───────────────────────────── 5.5 ───────────────────────────── */
   {
-    heading: "5. The address is a condition too",
-    source: "Syllabus topic · PO Guide Part I — methods of address",
+    heading: "5. Articles requiring special treatment",
+    source: "PO Guide Part I, Clauses 21–22",
     blocks: [
       {
-        kind: "para",
-        text: "Transmission conditions do not stop at contents and packing — the address is policed as strictly. It must be written legibly, in ink, with the PIN code, leaving a clear margin at the top of the cover for stamps and postmarks; and beyond legibility, the law demands a definite address.",
-      },
-      {
-        kind: "quote",
-        label: "Clause 26 — Superscription and addressing",
-        text: "The address shall be written in a complete and legible manner, in ink or typed, with the PIN code; the sender's name and address shall be written on the back or the flap; no code, cipher or indecipherable marks are permitted.",
-        decode: "Six-digit PIN at the bottom, sender on the back, and a human-readable address — this is what lets a machine or a sorter send the article to the right town the first time. Miss the PIN and the article is 'incompletely addressed'.",
-        source: "PO Guide Part I, Clause 26 (Addressing)",
-      },
-      {
-        kind: "concept",
-        title: "Legible, in ink, with the PIN",
-        lead: "What a deliverable address carries",
-        body: [
-          "The address must be written legibly, in ink or typed — never in pencil — with the PIN code, and the sender's name and address goes on the article, on the back or the flap, so that undelivered mail can come home. A clear margin of at least 3 centimetres is left at the top of the cover for stamps and postmarks.",
-          "The PIN code is six digits and was introduced in 1972; its first digit marks one of nine zones, with 9 the functional Army zone. The cover must bear no code, cipher or indecipherable marks, nor any defamatory, obscene or political slogan — anything that misleads a sorter or offends a reader disqualifies the article.",
+        kind: "steps",
+        title: "Registered, insured, value-payable and certificate-of-posting articles (Clause 21)",
+        items: [
+          { title: "Half an hour", text: "Present them at the post office at least half an hour before the closing time of the mail they are meant to catch." },
+          { title: "Mark the cover", text: "Write 'Registered', 'Insured for Rs ___' or 'Value-payable for Rs ___' at the top of the address side." },
+          { title: "High-value air mail stamps", text: "Air mail articles with high-value adhesive stamps may be presented at the counter so the stamps are defaced in the sender's presence before onward transmission." },
         ],
-        points: [
-          "In ink or typed — never pencil; legible and complete, with the PIN",
-          "Sender's name and address — on the back or the flap",
-          "Top margin — at least 3 cm for stamps and postmarks",
-          "PIN — six digits, introduced 1972; the first digit one of nine zones",
-          "No code, cipher, indecipherable marks or offensive slogans",
-        ],
-        source: "PO Guide Part I, Clause 26 + methods of address",
-        origin: "manual",
-      },
-      {
-        kind: "concept",
-        title: "The definite-address rule",
-        lead: "An indefinite address is an undeliverable article",
-        body: [
-          "An article addressed merely to a post office, to 'Poste Restante', or to a class of persons is indefinite and will not be delivered. More than that, nothing tendered for registration, insurance, value-payable post or money orders is accepted without a definite address to a particular person or firm.",
-          "A cover addressed only to 'The Postmaster, Pune' and tendered for registration is refused at the counter — the accountable services demand a definite addressee.",
-        ],
-        points: [
-          "Indefinite — addressed to a post office, 'Poste Restante', or a class of persons; will not be delivered",
-          "Registration, insurance, value-payable post, money orders — a definite address to a particular person or firm, always",
-        ],
-        source: "PO Guide Part I — methods of address",
-        origin: "book",
+        source: "PO Guide Part I, Clause 21",
       },
       {
         kind: "callout",
-        tone: "exam",
-        title: "The address traps",
-        text: "A missing PIN makes the article 'incompletely addressed' — liable to delay or return, not to a fine. A registered cover addressed to 'The Postmaster, Pune' is refused: registered, insured, value-payable and money order business all demand a definite addressee. And an address written in pencil fails the superscription rule — ink or typescript only.",
+        tone: "insight",
+        title: "Post early (Clause 22)",
+        text: "Posting just before dispatch causes congestion in post offices and RMS offices and risks delay. The public are advised to post as soon as mail is ready and as early in the day as possible.",
       },
+    ],
+  },
+
+  /* ───────────────────────────── 5.6 ───────────────────────────── */
+  {
+    heading: "6. Stamps, labels and markings on the address side",
+    source: "PO Guide Part I, Clauses 23–25 · Regulations, 2024, regulations 16, 25(1)(h)",
+    blocks: [
+      { kind: "diagram", diagramId: "ch05-address-side" },
+      {
+        kind: "list",
+        items: [
+          "Stamps must stick to the article itself, not to its contents or a separate tied label, in the right-hand top corner of the address side (Clause 23; regulation 16).",
+          "Labels, charity stamps, seals or marks that could be mistaken for postage stamps or franking impressions must not be put on the address side, nor anything that makes the address hard to read (Clause 24).",
+          "Today such an item is prohibited outright: anything on the address side likely to be mistaken for postage stamps, too close to them, or blocking quick reading of the address (regulation 25(1)(h)).",
+          "Use the fewest stamps possible, in higher denominations. Many low-value stamps crowd out the address, add work and waste stamp paper (Clause 25).",
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Vault ───────────────────────── */
+  {
+    heading: "7. Memorize — quick-recall vault",
+    source: "PO Guide Part I, Clauses 15–25 · Regulations, 2024",
+    blocks: [
+      {
+        kind: "table",
+        title: "Key points",
+        columns: ["Point", "Answer", "Source"],
+        rows: [
+          ["Date stamps on every article", "At least two post offices", "Clause 15(1)"],
+          ["Fragile articles", "No special precautions by the Post Office", "Clause 15(1)"],
+          ["Wax-cloth", "Inside cover, or strong paper outside it", "Clause 15(1)"],
+          ["Sealing wax on unregistered mail", "Avoid; if used, tissue paper over the wax", "Clause 16"],
+          ["Valuables", "Only insured", "Clause 17 · Reg 28"],
+          ["Franked items in a letter box", "Treated as unpaid", "Clause 18 · Reg 22 Note 1"],
+          ["Accountable items", "Counter only, against a receipt", "Reg 22(b), 23"],
+          ["Special articles before mail closes", "At least half an hour", "Clause 21(1)"],
+          ["Stamp position", "Right-hand top corner, address side", "Clause 23 · Reg 16"],
+          ["Self-booking kiosks designated by", "Regional Head", "Reg 22(d)"],
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Cases ───────────────────────── */
+  {
+    heading: "8. Worked counter cases",
+    source: "Applied from Clauses 15–25 and Regulations, 2024",
+    blocks: [
+      {
+        kind: "steps",
+        title: "Case 1 · A periodical is dropped in a letter box with stamps",
+        items: [
+          { title: "Rule", text: "Periodical Post items may not be posted in letter boxes (regulation 22(a), Note 1)." },
+          { title: "Result", text: "Treated as unpaid and dealt with under regulation 71." },
+        ],
+      },
+      {
+        kind: "steps",
+        title: "Case 2 · A gold-plated pen sent in an ordinary parcel",
+        items: [
+          { title: "Explanation", text: "Plated goods are not 'articles of gold or silver' under Clause 17." },
+          { title: "Result", text: "It need not be insured under Clause 17." },
+        ],
+      },
+      {
+        kind: "steps",
+        title: "Case 3 · A charity sticker pasted beside the stamp on the address side",
+        items: [
+          { title: "Rule", text: "Labels likely to be mistaken for stamps must not be on the address side (Clause 24; regulation 25(1)(h))." },
+          { title: "Advice", text: "Move it to the back of the cover." },
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Traps ───────────────────────── */
+  {
+    heading: "9. Exam traps & common mistakes",
+    source: "PO Guide Part I, Clauses 15–25",
+    blocks: [
+      {
+        kind: "list",
+        ordered: true,
+        items: [
+          "Watches count as jewellery only when the case is wholly or mainly gold, silver or platinum.",
+          "Plated goods and coins are excluded from 'articles of gold or silver'; coins are covered separately as 'coin'.",
+          "Half an hour before mail closing is for registered, insured, V.P. and certificate-of-posting articles, not ordinary mail.",
+          "A large item handed in at the window is still not an accountable item.",
+          "Special Air Mail and QMS boxes: other articles posted in them are liable to detention, not refused or destroyed.",
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Recap ───────────────────────── */
+  {
+    heading: "10. Chapter recap",
+    source: "PO Guide Part I · Regulations, 2024",
+    blocks: [
+      {
+        kind: "list",
+        items: [
+          "Strong covers, no sharp edges; class-specific packing rules are absolute.",
+          "Avoid sealing wax on unregistered mail; cover it with tissue if used.",
+          "Valuables travel only insured.",
+          "Letter boxes take prepaid, non-accountable letter mail; never franked items, periodicals or registered newspapers.",
+          "Five posting modes: letter box, counter, franchisee outlet, kiosk, web or mobile app.",
+          "Special articles reach the counter half an hour before mail closes.",
+          "Stamps go in the right top corner; nothing that looks like a stamp goes on the address side.",
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Practice ───────────────────────── */
+  {
+    heading: "11. Practice set with solutions",
+    source: "PO Guide Part I, Clauses 15–25 · Regulations, 2024",
+    blocks: [
+      { kind: "qa", question: "Every postal article is stamped with the date stamps of at least: (a) one (b) two (c) three (d) four post offices", answer: "(b) Two post offices.", source: "Clause 15(1)" },
+      { kind: "qa", question: "Currency notes can be sent by inland post only as: (a) Registered (b) Speed Post (c) Insured (d) V.P.", answer: "(c) Insured.", source: "Clause 17 · Regulation 25(1)(n)" },
+      { kind: "qa", question: "Which of these is NOT an 'article of gold or silver' under Clause 17? (a) Silver tumbler (b) Gold ring (c) Electro-plated spoon (d) Partly gold bangle", answer: "(c) Plated goods are excluded.", source: "Clause 17, Explanation" },
+      { kind: "qa", question: "Which item may be posted in a letter box? (a) Speed Post (b) Periodical Post (c) Book Post, fully prepaid (d) Franked letter", answer: "(c) Book Post with full prepayment.", source: "Regulation 22(a)" },
+      { kind: "qa", question: "Registered and insured articles must reach the counter before mail closing by at least: (a) 15 minutes (b) half an hour (c) one hour (d) two hours", answer: "(b) Half an hour.", source: "Clause 21(1)" },
+      { kind: "qa", question: "Who designates post offices for self-booking kiosks? (a) Circle Head (b) Regional Head (c) Divisional Head (d) Postmaster", answer: "(b) The Regional Head.", source: "Regulation 22(d), Note" },
+      { kind: "qa", question: "Until delivery, a domestic item is the property of: (a) The Post Office (b) The addressee (c) The sender (d) The Government", answer: "(c) The sender, unless seized under law.", source: "Regulation 24(1)" },
+      { kind: "qa", question: "Why should the minimum number of stamps be used? (a) Stamps are costly (b) Many stamps leave less room for the address and add work (c) It is a legal offence (d) To avoid weight", answer: "(b) They crowd the address, add work and waste stamp paper.", source: "Clause 25" },
     ],
   },
 ];

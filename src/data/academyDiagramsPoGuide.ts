@@ -528,120 +528,47 @@ const ch05: ChapterVisualPack = {
   diagrams: [
     {
       kind: "compare",
-      id: "ch05-prohibited-restricted",
-      title: "Prohibited vs restricted",
-      caption:
-        "The two lists every counter works from: what can never be posted, and what can be posted only under stated conditions.",
-      tone: "rose",
+      id: "ch05-valuables",
+      title: "Valuables: insured or not at all",
+      caption: "Clause 17 and regulations 25(1)(n) and 28 of the Post Office Regulations, 2024.",
+      tone: "amber",
       columns: [
-        {
-          label: "Prohibited",
-          sub: "Cannot be posted at all",
-          rows: [
-            "Explosives, inflammables and dangerous substances",
-            "Obscene articles, prints and photographs",
-            "Lottery tickets and lottery advertisements",
-            "Live animals",
-            "Detained at the RLO; sender may face prosecution",
-          ],
-        },
-        {
-          label: "Restricted",
-          sub: "Allowed only under conditions",
-          rows: [
-            "Gold, silver and jewellery — by insured post only",
-            "Medicines — with a valid prescription",
-            "Live bees, leeches and silkworms — under a Circle permit",
-            "Perishables — ventilated packing, clearly marked",
-            "Refused at the counter or returned with the reason endorsed",
-          ],
-        },
+        { label: "Must be insured", sub: "Never in an uninsured item", rows: ["Coin and bullion", "Currency and bank notes", "Precious stones and jewellery", "Articles wholly or partly of gold or silver", "Bearer securities, travellers' cheques (today)"] },
+        { label: "Not covered by Clause 17", sub: "Explanation to Clause 17", rows: ["Electro-plated or other plated goods", "Cut counterfeit coins for Currency Departments and Mints", "Defaced notes for the Currency Department"] },
+      ],
+    },
+    {
+      kind: "hierarchy",
+      id: "ch05-posting-modes",
+      title: "Five ways to post an item today",
+      caption: "Post Office Regulations, 2024, regulation 22. Accountable items always get a receipt (regulation 23).",
+      tone: "teal",
+      root: { label: "Posting of items", sub: "Regulation 22" },
+      branches: [
+        { label: "(a) Letter box", sub: "Fully prepaid letter mail", children: [{ label: "Not franked items" }, { label: "Not periodicals or registered newspapers" }, { label: "Not accountable items" }] },
+        { label: "(b) Counter", sub: "All accountable items", children: [{ label: "Receipt given" }] },
+        { label: "(c)–(e) Other channels", sub: "As per administrative instructions", children: [{ label: "Franchisee outlet" }, { label: "Self-booking kiosk", sub: "Designated by Regional Head" }, { label: "Web or mobile app" }] },
       ],
     },
     {
       kind: "flow",
-      id: "ch05-counter-gates",
-      title: "The gates at the counter",
-      caption:
-        "The sequence of checks a counter assistant runs before an article is accepted into the post.",
-      tone: "teal",
+      id: "ch05-address-side",
+      title: "Getting the address side right",
+      caption: "Clauses 23–25 and regulations 16 and 25(1)(h).",
+      tone: "violet",
       steps: [
-        { label: "Ask the contents", sub: "And inspect the packing" },
-        { label: "Prohibited list", sub: "Explosives, obscene matter, live animals" },
-        { label: "Restricted list", sub: "Insurance, prescription, permit or packing" },
-        { label: "Size and weight limits", sub: "For the class of article" },
-        { label: "Address and PIN", sub: "Legible, complete, with PIN code" },
-        { label: "Refuse and explain, or book", sub: "Under the correct category" },
-      ],
-    },
-    {
-      kind: "matrix",
-      id: "ch05-weight-packing",
-      title: "Weight, size and packing gates",
-      caption:
-        "The limit and the packing rule for each class of article, from a 2 kg letter to a 35 kg parcel.",
-      tone: "amber",
-      columns: ["Category", "Limit", "Packing rule"],
-      rows: [
-        {
-          label: "Letter",
-          sub: "Closed communication",
-          cells: ["2 kg", "Strong cover, sealed"],
-        },
-        {
-          label: "Book packet",
-          sub: "Printed books and periodicals",
-          cells: ["5 kg", "Stout cover for printed matter"],
-        },
-        {
-          label: "Pattern and sample packet",
-          sub: "Trade samples",
-          cells: ["2 kg", "Samples packed flat and safe"],
-        },
-        {
-          label: "Parcel",
-          sub: "Goods and merchandise",
-          cells: ["Up to 35 kg", "Wood, hardboard or canvas, strapped; no side over 1 m, length + girth not over 1.5 m"],
-        },
-        {
-          label: "Blind literature",
-          sub: "Free transmission",
-          cells: ["7 kg", "Sent free of postage"],
-        },
-        {
-          label: "Postcard",
-          sub: "Single card",
-          cells: ["14 x 9 cm", "No cover — address on the card"],
-        },
+        { label: "Stamp at right top corner", sub: "Stuck to the item, not a tied label" },
+        { label: "Fewest stamps possible", sub: "Higher denominations" },
+        { label: "No look-alike labels", sub: "Charity stamps, seals, mock franks" },
+        { label: "Address clearly readable", sub: "Nothing blocking it" },
+        { label: "Special marking at top", sub: "'Registered', 'Insured for Rs ___'" },
       ],
     },
   ],
   officialData: [
-    {
-      label: "Pattern and sample packet limit",
-      value: "2 kg",
-      source: "PO Guide Part I, Section II (weight limits)",
-    },
-    {
-      label: "PIN code introduced",
-      value: "1972",
-      numeric: 1972,
-      sub: "Six digits; mandatory on every address",
-      source: "India Post — PIN code history",
-    },
-    {
-      label: "Zones in the PIN",
-      value: "9",
-      numeric: 9,
-      sub: "First digit; 9 is the functional Army zone",
-      source: "India Post — PIN code structure",
-    },
-    {
-      label: "Live creatures permitted",
-      value: "Bees, leeches, silkworms",
-      sub: "Under a Circle permit; parasites for science too",
-      source: "PO Guide Part I, Section I, Clause 17 context",
-    },
+    { label: "Date stamps per article", value: "At least 2", sub: "Posting and delivery offices", source: "PO Guide Part I, Clause 15" },
+    { label: "Posting modes today", value: "5", numeric: 5, sub: "Box, counter, outlet, kiosk, app", source: "Post Office Regulations, 2024, reg. 22" },
+    { label: "Special articles at counter", value: "30 min", sub: "Before mail closes", source: "PO Guide Part I, Clause 21" },
   ],
 };
 

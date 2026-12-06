@@ -406,6 +406,21 @@ function SectionBlockView({
     );
   }
 
+  if (block.kind === "figure") {
+    return (
+      <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-border bg-card shadow-2xs">
+        {/* eslint-disable-next-line @next/next/no-img-element -- local static study photo */}
+        <img src={block.src} alt={block.alt} loading="lazy" decoding="async" className="block h-auto max-h-[22rem] w-full bg-muted object-contain" />
+        <figcaption className="space-y-0.5 border-t border-border px-3 py-2">
+          <p className="break-words text-[13px] font-semibold leading-snug text-foreground [overflow-wrap:anywhere]">{block.caption}</p>
+          <a href={block.creditUrl} target="_blank" rel="noopener noreferrer" className="block break-words text-[10px] text-muted-foreground underline-offset-2 hover:underline [overflow-wrap:anywhere]">
+            {block.credit}
+          </a>
+        </figcaption>
+      </figure>
+    );
+  }
+
   if (block.kind === "diagram") {
     const diagram = pack?.diagrams.find((d) => d.id === block.diagramId);
     if (!diagram) return null;

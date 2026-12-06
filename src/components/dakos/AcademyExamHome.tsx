@@ -17,7 +17,6 @@ import {
   ChevronRight,
   ClipboardList,
   Clock,
-  FileText,
   Footprints,
   HardHat,
   ListVideo,
@@ -102,91 +101,41 @@ export default function AcademyExamHome({
         </span>
       </div>
 
-      <div
-        className={`relative overflow-hidden rounded-[1.75rem] p-5 text-white shadow-lg sm:p-7 ${
-          comingSoon
-            ? "bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500"
-            : "bg-gradient-to-br from-red-800 via-rose-600 to-amber-500"
-        }`}
-      >
-        <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-orange-400/25 blur-3xl" aria-hidden />
-        <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] backdrop-blur-sm">
-              {comingSoon ? (
-                <>
-                  <HardHat className="h-3 w-3" /> Coming soon
-                </>
-              ) : (
-                <>
-                  <CheckCircle2 className="h-3 w-3" /> Complete study track
-                </>
-              )}
-            </div>
-            <h1 className="mt-2 text-xl font-black tracking-tight leading-snug sm:text-2xl md:text-3xl">{examTrack.title}</h1>
-            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-white/90">
-              {comingSoon
-                ? "The official exam pattern and the DEST pass-zone are ready in the Syllabus door — every postal topic with a study note and a YouTube class to watch. The dedicated chapter series and PYQ sets are being added gradually. Until then, study the complete MTS · Postman · Mail Guard track beside this one; nothing is borrowed between tracks."
-                : examTrack.description}
-            </p>
-          </div>
-          {/* Streamlined, compact feature door cards */}
-          <div className={`grid gap-1.5 sm:gap-2 ${comingSoon ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"} lg:w-[22rem] lg:shrink-0`}>
-            <button
-              type="button"
-              onClick={onOpenVideoClasses}
-              className="flex items-center gap-2 rounded-xl border border-white/25 bg-white/15 p-2 text-left backdrop-blur-sm transition hover:bg-white/25"
-            >
-              <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/20">
-                <ListVideo className="h-3.5 w-3.5 text-white" aria-hidden />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[9px] font-bold uppercase tracking-wider text-white/75 truncate">Video classes</p>
-                <p className="text-xs font-black truncate leading-tight">Watch + notes</p>
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={onOpenSyllabus}
-              className="flex items-center gap-2 rounded-xl border border-white/25 bg-white/15 p-2 text-left backdrop-blur-sm transition hover:bg-white/25"
-            >
-              <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/20">
-                <ClipboardList className="h-3.5 w-3.5 text-white" aria-hidden />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[9px] font-bold uppercase tracking-wider text-white/75 truncate">Syllabus</p>
-                <p className="text-xs font-black truncate leading-tight">{examTrack.papers.length === 1 ? "1 paper" : `${examTrack.papers.length} papers`}</p>
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={onOpenPyqBank}
-              className="flex items-center gap-2 rounded-xl border border-white/25 bg-white/15 p-2 text-left backdrop-blur-sm transition hover:bg-white/25"
-            >
-              <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/20">
-                <NotebookPen className="h-3.5 w-3.5 text-white" aria-hidden />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[9px] font-bold uppercase tracking-wider text-white/75 truncate">PYQ practice</p>
-                <p className="text-xs font-black truncate leading-tight">{comingSoon ? "Not added" : `${academyLibraryStats.pyqs} Qs`}</p>
-              </div>
-            </button>
-            {!comingSoon && (
+      {/* Compact exam header: title plus the four doors in one row, so the
+          chapter list (the study material) starts on the first screen. */}
+      <div className="rounded-2xl border bg-card p-3 shadow-2xs sm:p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${
+              comingSoon ? "bg-amber-500/15 text-amber-700 dark:text-amber-300" : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+            }`}
+          >
+            {comingSoon ? <HardHat className="h-2.5 w-2.5" /> : <CheckCircle2 className="h-2.5 w-2.5" />}
+            {comingSoon ? "Coming soon" : "Study track"}
+          </span>
+          <h1 className="min-w-0 break-words text-base font-black leading-snug tracking-tight sm:text-lg [overflow-wrap:anywhere]">
+            {examTrack.title}
+          </h1>
+        </div>
+        <div className={`mt-2.5 grid gap-1.5 ${comingSoon ? "grid-cols-3" : "grid-cols-4"}`}>
+          {[
+            { label: "Videos", icon: ListVideo, onClick: onOpenVideoClasses, show: true },
+            { label: "Syllabus", icon: ClipboardList, onClick: onOpenSyllabus, show: true },
+            { label: "PYQs", icon: NotebookPen, onClick: onOpenPyqBank, show: true },
+            { label: "GK & Maths", icon: Calculator, onClick: onOpenGkMaths, show: !comingSoon },
+          ]
+            .filter((door) => door.show)
+            .map(({ label, icon: Icon, onClick }) => (
               <button
+                key={label}
                 type="button"
-                onClick={onOpenGkMaths}
-                className="flex items-center gap-2 rounded-xl border border-white/25 bg-white/15 p-2 text-left backdrop-blur-sm transition hover:bg-white/25"
+                onClick={onClick}
+                className="flex flex-col items-center gap-1 rounded-xl border bg-muted/40 px-1 py-2 text-center transition hover:border-primary/40 hover:bg-muted"
               >
-                <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/20">
-                  <Calculator className="h-3.5 w-3.5 text-white" aria-hidden />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[9px] font-bold uppercase tracking-wider text-white/75 truncate">GK &amp; Maths</p>
-                  <p className="text-xs font-black truncate leading-tight">Simple notes</p>
-                </div>
+                <Icon className="h-4 w-4 text-primary" aria-hidden />
+                <span className="text-[10px] font-bold leading-tight">{label}</span>
               </button>
-            )}
-          </div>
+            ))}
         </div>
       </div>
 

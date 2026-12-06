@@ -97,6 +97,8 @@ function blockText(b: ChapterSectionBlock): string {
       return `${b.label} — "${b.text}"\nMeaning: ${b.decode}`;
     case "qa":
       return `Q: ${b.question}\nA: ${b.answer}`;
+    case "figure":
+      return `Figure: ${b.caption}`;
     default:
       return "";
   }

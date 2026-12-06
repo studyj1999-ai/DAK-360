@@ -88,6 +88,14 @@ export const sections: ChapterSection[] = [
       },
       { kind: "diagram", diagramId: "ch04-stamp-types" },
       {
+        kind: "figure",
+        src: "/academy/images/stamp-2010-stamps-on-stamps.webp",
+        alt: "India Post 2010 commemorative stamps showing earlier Indian stamps",
+        caption: "Commemorative stamps: a 2010 India Post issue that reproduces earlier Indian stamps.",
+        credit: "Image: India Post, Government of India · GODL-India · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Stamp_of_India_-_2010_-_Colnect_218765_-_Stamps_On_Stamps.jpeg",
+      },
+      {
         kind: "list",
         title: "Rules on issuing stamps (regulations 14–15)",
         items: [
@@ -145,6 +153,14 @@ export const sections: ChapterSection[] = [
         source: "Regulations, 2024, regulation 176(1), Explanation",
       },
       { kind: "diagram", diagramId: "ch04-franking-compare" },
+      {
+        kind: "figure",
+        src: "/academy/images/franking-meter-india.webp",
+        alt: "Indian franking machine impression showing Bharat India Postage Rs 25.00, PIN 400004, date and a 2D barcode",
+        caption: "A real franking impression: machine details, PIN code, date, the postage value beside the Ashoka emblem, and a 2D barcode, printed in place of stamps.",
+        credit: "Photo: Rsrikanth05 · CC BY-SA 3.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Indian-Postage-Meter-2011.JPG",
+      },
       {
         kind: "steps",
         title: "Franking under the Guide (Clause 11)",

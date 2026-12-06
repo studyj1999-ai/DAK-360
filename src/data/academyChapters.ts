@@ -169,6 +169,18 @@ export type ChapterSectionBlock =
       question: string;
       answer: string;
       source?: string;
+    }
+  /** A real photograph or official stamp image, stored under
+   *  /public/academy/images, with its licence credit (Wikimedia Commons
+   *  CC BY-SA / GODL-India or other openly licensed sources only). */
+  | {
+      kind: "figure";
+      src: string;
+      alt: string;
+      caption: string;
+      credit: string;
+      /** Licence page or file page the credit links to. */
+      creditUrl: string;
     };
 
 /** A structured section of a chapter. `heading` MUST come from the
