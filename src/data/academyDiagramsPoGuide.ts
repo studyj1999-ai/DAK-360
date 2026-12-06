@@ -202,95 +202,45 @@ const ch01: ChapterVisualPack = {
 
 // ============================================================================
 // CHAPTER 2 — Postal Articles: Definition & Types
-// (PO Guide Part I, Section II)
+// (PO Guide Part I, Clauses 97–144 · Post Office Regulations, 2024)
 // ============================================================================
 
 const ch02: ChapterVisualPack = {
   chapterId: "ch-02-postal-articles-definition-types",
   diagrams: [
     {
-      kind: "matrix",
-      id: "ch02-class-limits",
-      title: "The classes of postal articles",
-      caption:
-        "Every counter class with its weight or size limit, its enclosure rule and how its postage is fixed.",
+      kind: "hierarchy",
+      id: "ch02-class-tree",
+      title: "The ten inland classes in three streams",
+      caption: "Clause 97 names ten classes; Clause 98 sorts the letter mail into first and second class. Parcels form their own stream.",
       tone: "violet",
-      columns: ["Article", "Limit", "Enclosures", "Postage"],
-      rows: [
+      root: { label: "Postal articles (inland)", sub: "PO Guide Part I, Clause 97" },
+      branches: [
         {
-          label: "Letter",
-          sub: "Closed cover",
-          cells: ["2 kg", "Yes, in a sealed cover", "Full letter rate"],
-        },
-        {
-          label: "Letter card",
-          sub: "Folded once, gummed",
-          cells: ["Single sheet", "No enclosures", "Pre-paid in the price"],
-        },
-        {
-          label: "Postcard",
-          sub: "Single card",
-          cells: ["14 x 9 cm", "Message on the reverse", "Fixed pre-paid"],
-        },
-        {
-          label: "Book packet",
-          sub: "Printed books and periodicals",
-          cells: ["5 kg", "Printed matter only", "Concessional rate"],
-        },
-        {
-          label: "Pattern and sample packet",
-          sub: "Trade samples",
-          cells: ["2 kg", "Samples of merchandise", "Below the letter rate"],
-        },
-        {
-          label: "Parcel",
-          sub: "Goods and merchandise",
-          cells: ["Up to 35 kg", "Contents declared at booking", "Weight and distance"],
-        },
-        {
-          label: "Registered newspaper",
-          sub: "Posted by the publisher",
-          cells: ["Bulk issues", "Whole issues in bulk", "Concessional on registration"],
-        },
-      ],
-    },
-    {
-      kind: "compare",
-      id: "ch02-three-letter-forms",
-      title: "Letter vs letter card vs postcard",
-      caption:
-        "The three everyday forms of written communication compared on cover, enclosures, payment and priority.",
-      tone: "amber",
-      columns: [
-        {
-          label: "Letter",
-          sub: "The classic form",
-          rows: [
-            "Sealed envelope or cover",
-            "Enclosures allowed",
-            "Postage by stamps or franking",
-            "Highest priority among paper mail",
+          label: "First-class mail",
+          sub: "Air-lifted under All-up, no surcharge",
+          children: [
+            { label: "Letters", sub: "Clauses 99–105" },
+            { label: "Letter cards", sub: "Clauses 106–108" },
+            { label: "Post cards", sub: "Clauses 109–112" },
           ],
         },
         {
-          label: "Letter card",
-          sub: "Letter without an envelope",
-          rows: [
-            "Sheet folded once, gummed flaps",
-            "No enclosures",
-            "Postage printed on the card",
-            "Pre-paid — nothing to affix",
+          label: "Second-class mail",
+          sub: "Air only if marked and surcharge paid",
+          children: [
+            { label: "Book and pattern packets", sub: "Clauses 119–127" },
+            { label: "Book packets — printed books", sub: "Clause 128" },
+            { label: "Book packets — periodicals", sub: "Clause 129" },
+            { label: "Sample packets", sub: "Clauses 130–135" },
+            { label: "Blind literature packets", sub: "Clauses 136–138 · free" },
+            { label: "Registered newspapers", sub: "Clauses 139–144" },
           ],
         },
         {
-          label: "Postcard",
-          sub: "Card without an envelope",
-          rows: [
-            "Single card, no cover",
-            "Message on one half, address on the other",
-            "Fixed pre-paid postage",
-            "Cheapest open communication",
-          ],
+          label: "Parcel post",
+          sub: "Goods — taught in Chapter 9",
+          children: [{ label: "Parcels", sub: "Clauses 145–156" }],
         },
       ],
     },
@@ -298,181 +248,200 @@ const ch02: ChapterVisualPack = {
       kind: "flow",
       id: "ch02-counter-classify",
       title: "How the counter fixes the class",
-      caption:
-        "The steps by which a counter assistant turns a customer's article into a correctly classed, correctly priced postal article.",
+      caption: "The contents decide the class; the class then fixes every other rule.",
       tone: "teal",
       steps: [
-        { label: "Ask the contents", sub: "The class depends on what is inside" },
-        { label: "Check weight and size", sub: "Against the limits for that class" },
-        { label: "Fix the category", sub: "Letter, card, packet, parcel or periodical" },
-        { label: "Calculate the postage", sub: "Type plus weight slab plus distance" },
-        { label: "Affix payment", sub: "Stamps or a franked impression" },
-        { label: "Join the right stream", sub: "Letter, parcel or periodical mail bag" },
+        { label: "Ask the contents", sub: "Personal message, print, goods or Braille?" },
+        { label: "Check the cover", sub: "Closed (letter) or open for examination (packet)" },
+        { label: "Weigh and measure", sub: "Against that class's limits" },
+        { label: "Apply the tariff", sub: "Schedule I rate for the class and weight" },
+        { label: "Check prepayment", sub: "Unpaid → double; underpaid → double the deficiency" },
+        { label: "Send to its stream", sub: "First class, second class or parcel" },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch02-three-letter-forms",
+      title: "Letter vs letter card vs post card (today)",
+      caption: "The three first-class forms under the Post Office Regulations, 2024 and Schedule I.",
+      tone: "amber",
+      columns: [
+        {
+          label: "Letter",
+          sub: "Sealed correspondence",
+          rows: ["Securely closed cover", "Enclosures allowed", "Up to 500 g", "₹5 per 20 g", "May be posted unpaid (double charge)"],
+        },
+        {
+          label: "Letter card",
+          sub: "Sheet that is its own envelope",
+          rows: ["Folded and gummed", "Nothing enclosed or attached", "Up to 5 g", "₹2.50", "Breach → taxed as a letter"],
+        },
+        {
+          label: "Post card",
+          sub: "Open card",
+          rows: ["No cover, never folded", "Only listed attachments", "140 × 90 mm, up to 5 g", "50 paise", "Breach → taxed as a letter"],
+        },
+      ],
+    },
+    {
+      kind: "matrix",
+      id: "ch02-class-limits",
+      title: "Limits by class — PO Guide against today",
+      caption: "Weights and key rules. Answer with the Guide's figure for PO Guide questions and today's for current questions.",
+      tone: "orange",
+      columns: ["Class", "PO Guide", "Today", "Cover"],
+      rows: [
+        { label: "Letter", sub: "Clause 100", cells: ["2 kg", "500 g", "Securely closed"] },
+        { label: "Letter card", sub: "Clause 107", cells: ["3 g", "5 g", "Gummed, no enclosure"] },
+        { label: "Post card", sub: "Clause 110", cells: ["15 × 10.5 cm max", "140 × 90 mm, 5 g", "None"] },
+        { label: "Book packet / Book Post", sub: "Clause 125", cells: ["5 kg", "5 kg", "Open for examination"] },
+        { label: "Pattern and sample packet", sub: "Clause 132", cells: ["2 kg", "No separate Schedule I tariff", "Open for examination"] },
+        { label: "Blind literature", sub: "Clause 137", cells: ["7 kg", "Free of postage", "Open at both ends"] },
+      ],
+    },
+    {
+      kind: "matrix",
+      id: "ch02-penalty-map",
+      title: "Penalty map",
+      caption: "What happens when each class breaks a rule.",
+      tone: "rose",
+      columns: ["Class", "Breach", "Result"],
+      rows: [
+        { label: "Letter, card, book or sample packet", sub: "Clauses 101, 108, 112, 119, 130", cells: ["Unpaid / underpaid", "Double postage / double the deficiency"] },
+        { label: "Letter card or post card", sub: "Clauses 108, 112", cells: ["Any condition broken", "Taxed as a letter"] },
+        { label: "Book, sample or blind packet", sub: "Clauses 127, 134, 138", cells: ["Forbidden contents or packing", "Letter or parcel postage, whichever is less"] },
+        { label: "Book packet", sub: "Clause 127(2)", cells: ["Over size or weight", "Returned; postage not refunded"] },
+        { label: "Fragile, liquid or powder samples", sub: "Clause 134(2)", cells: ["Wrongly packed", "Not forwarded"] },
+        { label: "Business Reply card or envelope", sub: "Clause 118", cells: ["Permit conditions broken", "Unpaid letter"] },
+        { label: "Newspaper", sub: "Clause 141, Note 2", cells: ["Registration conditions not met", "Book-packet or periodical rates"] },
+      ],
+    },
+    {
+      kind: "timeline",
+      id: "ch02-law-timeline",
+      title: "From the 1898 Act to the 2024 Regulations",
+      caption: "Why some PO Guide figures differ from today's: the law behind them changed.",
+      tone: "fuchsia",
+      events: [
+        { when: "1867", label: "Press and Registration of Books Act", sub: "Basis of newspaper and periodical registration in the Guide" },
+        { when: "1898", label: "Indian Post Office Act", sub: "The Act behind PO Guide Part I" },
+        { when: "1985", label: "PO Guide Part I corrected to 1 July", sub: "The edition the syllabus refers to" },
+        { when: "18 Jun 2024", label: "Post Office Act, 2023 in force", sub: "Repeals the 1898 Act (S.O. 2352(E))" },
+        { when: "16 Dec 2024", label: "Post Office Regulations, 2024", sub: "Today's article rules and Schedule I tariff" },
+        { when: "1 Oct 2025", label: "Fourth Amendment Regulations", sub: "New Speed Post tariff; registration as a value-added service" },
       ],
     },
   ],
   officialData: [
-    {
-      label: "Letter weight limit",
-      value: "2 kg",
-      sub: "Per inland letter",
-      source: "PO Guide Part I, Section II (weight limits)",
-    },
-    {
-      label: "Book packet limit",
-      value: "5 kg",
-      sub: "Printed books and periodicals",
-      source: "PO Guide Part I, Section II (weight limits)",
-    },
-    {
-      label: "Postcard size",
-      value: "14 x 9 cm",
-      sub: "The prescribed single-card size",
-      source: "PO Guide Part I, Section II (postcards)",
-    },
-    {
-      label: "Blind literature",
-      value: "Postage free",
-      sub: "Books and papers embossed for the blind",
-      source: "PO Guide Part I, Section II (blind literature packets)",
-    },
+    { label: "Letter limit today", value: "500 g", sub: "Guide: 2 kg", source: "Post Office Regulations, 2024 · Clause 100" },
+    { label: "Book Post limit", value: "5 kg", sub: "Same in the Guide", source: "Post Office Regulations, 2024 · Clause 125" },
+    { label: "Post card size", value: "140 × 90 mm", sub: "Up to 5 g", source: "Post Office Regulations, 2024" },
+    { label: "Blind literature", value: "Free", sub: "Exempt from postage", source: "Post Office Regulations, 2024, Schedule I" },
   ],
 };
 
 // ============================================================================
 // CHAPTER 3 — Registration of Postal Articles
-// (PO Guide Part I, Section II, Clauses 162-171)
+// (PO Guide Part I, Clauses 162–171 · Post Office Regulations, 2024)
 // ============================================================================
 
 const ch03: ChapterVisualPack = {
   chapterId: "ch-03-registration-of-articles",
   diagrams: [
     {
-      kind: "flow",
-      id: "ch03-registered-journey",
-      title: "The registered journey — booking to signature",
-      caption:
-        "How one registered article travels from the counter, through sealed bundles and signed exchanges, into the addressee's hands.",
-      tone: "rose",
-      steps: [
-        { label: "Presented at the counter", sub: "Never dropped in a letter box" },
-        { label: "Postage plus Rs 19 fee prepaid", sub: "Both, at the time of booking" },
-        { label: "'R' label affixed", sub: "With a unique registration number" },
-        { label: "Register entry and RP-51 receipt", sub: "The receipt is the proof of posting" },
-        { label: "Sealed bundle with the AR-1 list", sub: "Registered mail travels on its own list" },
-        { label: "Signed count at every exchange", sub: "The chain of custody" },
-        { label: "Personal delivery", sub: "Against the addressee's signature" },
-        { label: "Absent? Seven days' grace", sub: "Then back to the sender via the RLO" },
+      kind: "compare",
+      id: "ch03-three-levels",
+      title: "Ordinary, registered, insured",
+      caption: "Three levels of protection. Insurance always includes registration (Clause 171(1)(b)).",
+      tone: "emerald",
+      columns: [
+        { label: "Ordinary", sub: "Letter box", rows: ["No receipt", "No record in transit", "No signature at delivery", "No compensation"] },
+        { label: "Registered", sub: "Clauses 162–171", rows: ["Receipt at the window", "Handled under special precautions", "Addressee signs", "Up to Rs 100, act of grace"] },
+        { label: "Insured", sub: "Chapter 8", rows: ["Registered as well", "Declared value", "Extra insurance fee", "Covered up to the insured value"] },
       ],
     },
     {
       kind: "matrix",
-      id: "ch03-fee-card",
-      title: "The fee card of registered post",
-      caption:
-        "Fees, caps and time limits for registered articles, from the ordinary registration fee to the three-month claim window.",
-      tone: "teal",
-      columns: ["Item", "Present figure", "Notes"],
+      id: "ch03-registrable",
+      title: "What may be registered (Clause 163)",
+      caption: "Registrable at any post office for any other post office; postage and fee always prepaid (Clause 164).",
+      tone: "violet",
+      columns: ["Article", "Registrable?", "Note"],
       rows: [
-        {
-          label: "Ordinary registration fee",
-          sub: "Inland",
-          cells: ["Rs 19", "Prepaid with the postage"],
-        },
-        {
-          label: "Speed Post registration",
-          sub: "Express stream",
-          cells: ["Rs 32", "Late fee after the cut-off"],
-        },
-        {
-          label: "Acknowledgement (A/D)",
-          sub: "Optional facility",
-          cells: ["Rs 5", "Green card signed by the addressee, posted back"],
-        },
-        {
-          label: "Compensation cap",
-          sub: "Ordinary registered article",
-          cells: ["Rs 100", "Or the actual value, whichever is less"],
-        },
-        {
-          label: "Claim window",
-          sub: "For loss of the article",
-          cells: ["3 months", "From the date of posting, with the original receipt"],
-        },
-        {
-          label: "Retention at the delivery office",
-          sub: "Addressee absent",
-          cells: ["7 days", "Then return via the RLO"],
-        },
+        { label: "Letters, letter cards, post cards", cells: ["Yes", "Reply half: not by the original sender (Clause 111(4))"] },
+        { label: "Book and pattern packets", cells: ["Yes", "Must stay open for examination"] },
+        { label: "Blind literature packets", cells: ["Yes", "Registration fee exempt (Clause 136)"] },
+        { label: "Parcels", cells: ["Yes", "Compulsory above 4 kg (Clause 171)"] },
+        { label: "Newspapers", cells: ["Yes", "Only if prepaid at newspaper rates"] },
       ],
     },
     {
-      kind: "compare",
-      id: "ch03-ordinary-vs-registered",
-      title: "Ordinary post vs registered post",
-      caption:
-        "What the extra fee actually buys: proof, tracking, personal delivery and a claim route if the worst happens.",
+      kind: "flow",
+      id: "ch03-booking-flow",
+      title: "Journey of a registered article",
+      caption: "From the window to the addressee's signature, with the optional AD form coming back.",
+      tone: "teal",
+      steps: [
+        { label: "Present at window", sub: "Never via a letter box (Clause 165)" },
+        { label: "Counter checks", sub: "Label space; no value words unless insured" },
+        { label: "Prepay", sub: "Postage + registration fee (+ AD fee)" },
+        { label: "Receipt issued", sub: "'A.D.' written across it if AD paid (Clause 166, 168)" },
+        { label: "Transit", sub: "Under special precautions, hand to hand" },
+        { label: "Delivery", sub: "Addressee signs; AD form returns to sender" },
+      ],
+    },
+    {
+      kind: "matrix",
+      id: "ch03-compulsory",
+      title: "Registration is compulsory for (Clause 171(1))",
+      caption: "Posted without the fee → twice the fee charged on delivery (Clause 171(2)).",
+      tone: "rose",
+      columns: ["Clause", "Article", "Why"],
+      rows: [
+        { label: "(a)", cells: ["Any parcel over 4 kg", "Weight"] },
+        { label: "(b)", cells: ["Any insured article", "Insurance needs registration"] },
+        { label: "(c)", cells: ["Parcel needing a customs declaration", "Crosses a customs border"] },
+        { label: "(d)", cells: ["Stamps, cheque, hundi, bank note, bill of exchange — known or visible", "Value"] },
+        { label: "(e)", cells: ["Article marked 'registered' or similar", "Sender's own marking"] },
+        { label: "(f)", cells: ["Registered article re-posted after delivery", "Already registered"] },
+        { label: "(g)", cells: ["Any value-payable article", "Money to be collected"] },
+      ],
+    },
+    {
+      kind: "statgrid",
+      id: "ch03-claim-clock",
+      title: "The compensation clock (Clause 170)",
+      caption: "Ceiling, deadlines and the authorities who decide.",
       tone: "amber",
-      columns: [
-        {
-          label: "Ordinary article",
-          sub: "Posted as usual",
-          rows: [
-            "Letter box or counter",
-            "No proof of posting",
-            "Dropped in the addressee's letter box",
-            "No claim if lost",
-          ],
-        },
-        {
-          label: "Registered article",
-          sub: "Booked on payment of the fee",
-          rows: [
-            "Counter booking only",
-            "RP-51 receipt with a unique number",
-            "Personal delivery against signature",
-            "Compensation up to Rs 100",
-          ],
-        },
+      stats: [
+        { label: "Ceiling", value: "Rs 100", sub: "Act of grace, not liability" },
+        { label: "Loss of article", value: "3 months", sub: "From the date of posting" },
+        { label: "Contents or damage", value: "1 month", sub: "From the date of delivery" },
+        { label: "V.P. articles", value: "1 year", sub: "Note 3" },
+        { label: "Armed Forces", value: "6 months", sub: "Note 3" },
+        { label: "Final word", value: "DG", sub: "Head of the Circle grants" },
+      ],
+    },
+    {
+      kind: "timeline",
+      id: "ch03-timeline",
+      title: "Registration under the new law",
+      caption: "How Registered Post became a value-added service.",
+      tone: "fuchsia",
+      events: [
+        { when: "1985", label: "PO Guide Part I", sub: "Registration Clauses 162–171" },
+        { when: "18 Jun 2024", label: "Post Office Act, 2023 in force", sub: "1898 Act repealed" },
+        { when: "16 Dec 2024", label: "Post Office Regulations, 2024", sub: "Regulation 132: registration fee ₹17" },
+        { when: "1 Sep 2025", label: "Registered Post merged into Speed Post", sub: "Registration becomes an add-on" },
+        { when: "1 Oct 2025", label: "Fourth Amendment Regulations", sub: "Registration VAS ₹5 + GST; new Speed Post tariff" },
       ],
     },
   ],
   officialData: [
-    {
-      label: "Registration fee",
-      value: "Rs 19",
-      numeric: 19,
-      sub: "Ordinary inland registration",
-      source: "PO Guide Part I, Section II — fees as notified",
-    },
-    {
-      label: "Speed Post registration",
-      value: "Rs 32",
-      numeric: 32,
-      sub: "Plus late fee after the cut-off",
-      source: "PO Guide Part I, Section II — fees as notified",
-    },
-    {
-      label: "Acknowledgement due fee",
-      value: "Rs 5",
-      numeric: 5,
-      sub: "The A/D card signed by the addressee",
-      source: "PO Guide Part I, Section II — fees as notified",
-    },
-    {
-      label: "Compensation cap",
-      value: "Rs 100",
-      numeric: 100,
-      sub: "Or the actual value, whichever is less",
-      source: "PO Guide Part I, Section II, Clause 170",
-    },
-    {
-      label: "Claim window",
-      value: "3 months",
-      numeric: 3,
-      sub: "From the date of posting, with the receipt",
-      source: "PO Guide Part I, Section II, Clause 170",
-    },
+    { label: "Compulsory above", value: "4 kg", sub: "Parcels", source: "PO Guide Part I, Clause 171" },
+    { label: "Compensation ceiling", value: "Rs 100", sub: "Act of grace", source: "PO Guide Part I, Clause 170" },
+    { label: "Registration VAS", value: "₹5 + GST", sub: "Speed Post, from 1 Oct 2025", source: "S.O. 4375(E), 25.09.2025" },
+    { label: "Attested copy fee", value: "₹2", sub: "Within 6 months", source: "Regulations, 2024, Schedule IV" },
   ],
 };
 
