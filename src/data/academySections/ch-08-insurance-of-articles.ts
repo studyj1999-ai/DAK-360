@@ -1,413 +1,276 @@
 /**
- * DAK 360 — Chapter 8 — Insurance of Postal Articles
+ * DAK 360 — Chapter 8 — Insurance & Value Payable / COD
  * ─────────────────────────────────────────────────────────────────────────────
- * Premium v2 chapter, written to the PLAYBOOK.md standard.
- *
- * Authoring rules obeyed here (see ./PLAYBOOK.md):
- *   1. Ordered by the Guide's own clause order (172-185): what may be
- *      insured, the booking procedure with packing and sealing, then
- *      transmission and delivery, compensation, and the VPP deeming rule.
- *   2. The fee conflict (the Guide's printed Rs 55 first slab vs the
- *      working 1 per cent rate) and the ceiling conflict (the printed
- *      Rs 5,00,000 maximum vs the scrutiny narrative) are shown honestly
- *      in compare blocks, with the exam's answer spelled out in each.
- *   3. Study-pack extracts and Manual Vault entries are woven in as quote
- *      blocks at their exact places; fact tables, case studies and exam
- *      traps live inside the concepts they belong to — nothing homeless,
- *      nothing repeated.
- *
- * Facts policy: every figure below is printed in PO Guide Part I, the
- * chapter's study pack or its enrichment. No emoji, English only.
+ * Sources
+ *  • PO Guide Part I, Clauses 172–197 (src/data/manuals/po-guide-part-1.json).
+ *  • Post Office Regulations, 2024: regulations 74, 75, 77, 133, 135 and
+ *    Schedule IV, Tables II–III.
  */
 
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Registration proves that an article was posted; insurance makes the Department answerable for what it was worth. This chapter covers the insurance rules of the PO Guide Part I — what may be insured and what must be insured, how the value is declared and the fee charged, how insured articles are packed, sealed, carried and delivered, and what compensation is paid when one is lost.",
-  why: "The Department's liability for an ordinary registered article stops at Rs 1,000 — a cap far too small for jewellery, currency or costly goods. Insurance exists for exactly those sendings, and the syllabus examines its rules clause by clause, year after year.",
-  example: "Mr. Verma brings a diamond ring worth Rs 80,000 to the Jaipur GPO counter — brought open, never sealed at home. He declares the value in writing on Form F-1, pays the postage, the Rs 19 registration fee and the 1 per cent insurance fee of Rs 800, and watches the counter assistant seal the cover with the Department's insurance seal. In Chennai his daughter signs for the ring in the Insurance Delivery Book, a witness beside her.",
+  lead: "Insurance makes the Post Office answerable for the declared value of what's inside an article. Value Payable (V.P.) post, now Cash on Delivery (COD), lets the Post Office collect money from the addressee and pay it to the sender.",
+  why: "Questions usually ask for limits (₹600/₹10,000 in the Guide, up to ₹1 lakh today), compulsory insurance for valuables, the sealing rules, the conditions under which no compensation is paid, and the V.P. time limits.",
+  example: "A jeweller sends a gold chain worth ₹40,000. It must be insured, and for its actual value. Under today's Regulations that's allowed because it's under ₹1 lakh. If the jeweller insures it for less, no compensation is paid on loss.",
 };
 
 export const sections: ChapterSection[] = [
-  // ==========================================================================
-  // SECTION 1 — what may be insured (the Guide's opening insurance rules)
-  // ==========================================================================
+  /* ───────────────────────────── 8.1 ───────────────────────────── */
   {
-    heading: "1. What may be insured",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 172-185",
+    heading: "1. What may be insured, and for how much",
+    source: "PO Guide Part I, Clauses 172–175, 184–185 · Regulations, 2024, regulation 133",
     blocks: [
       {
-        kind: "para",
-        text: "Registration gives a sender proof of posting and a traceable route, but the Department's liability for an ordinary registered article stops at Rs 1,000. Insurance exists for everything above that line: the sender declares a value, pays a fee on it, and the Department becomes answerable for the full declared value of the article. The rules live in clauses 172 to 185 of the PO Guide Part I, and this chapter walks them in the Guide's own order.",
+        kind: "definition",
+        term: "Insurance",
+        text: "Covers all risks in the course of transmission by post (Clause 173). Today it covers all risks except acts of God, war, riots, civil commotion, and seizure or restraint under legal process or Government order (regulation 133(7)).",
+        source: "Clause 173 · Regulation 133(7)",
       },
       {
-        kind: "quote",
-        label: "Clauses 172-185 — What may be insured",
-        text: "Any letter, packet or parcel may be insured except such articles as are prohibited; postcards and letter cards cannot be insured; gold, silver, jewellery, precious stones, currency notes and high-value goods shall be sent only by insured post.",
-        decode: "Two lists, examined in both directions. An open postcard cannot be sealed or valued, so it is out; a gold ring must not travel any other way. Remember the pairing — one service excluded, one class of goods compelled.",
-        source: "PO Guide Part I, Clauses 172-185 (Insurance)",
-      },
-      {
-        kind: "concept",
-        title: "The articles that qualify for insurance",
-        lead: "Letters, packets and parcels — never the open cards",
-        body: [
-          "Any letter, packet or parcel may be insured, provided its contents are insurable and not prohibited. The test is physical as much as legal: an insured article must be capable of being enclosed in a cover or box, sealed, and given a declared value.",
-          "Postcards and letter cards fail that test — they travel open, so nothing can be sealed or valued — and prohibited articles cannot be insured at all. Examiners quote the exclusion as a one-mark question.",
-        ],
-        points: [
-          "May be insured — letters, packets, parcels",
-          "Cannot be insured — postcards and letter cards",
-          "Never insurable — prohibited articles",
-        ],
-        source: "PO Guide Part I, Section II — Clauses 172-185",
-        origin: "book",
+        kind: "compare",
+        title: "Limits",
+        book: "Registered letters, registered parcels and their V.P. versions may be insured up to ₹600 at authorised branch offices and ₹10,000 at other authorised offices, never above the real value. Army Post Office articles: up to ₹500 (Clauses 172, 174).",
+        today: "Any accountable item may be insured up to ₹1 lakh at identified offices. Currency or bank notes: up to ₹20,000. Never above the real value; precious metals, stones and jewellery must be insured for their actual value (regulation 133(1)–(2)).",
+        examAnswer: "Guide: ₹600 at a BO, ₹10,000 elsewhere. Today: up to ₹1,00,000, and ₹20,000 for currency notes.",
+        source: "Clauses 172, 174 · Regulation 133",
       },
       {
         kind: "concept",
-        title: "Insurance is compulsory for valuables",
-        lead: "Gold, silver, jewellery, precious stones, currency notes and high-value goods go insured — or not at all",
+        title: "When insurance is compulsory",
+        lead: "Clause 184 · Regulation 133(2)",
         body: [
-          "The Guide compels insurance for a defined class of valuables: gold, silver, jewellery, precious stones, currency notes and high-value goods shall be sent only by insured post. Registration alone does not satisfy the rule for these articles — the sender who books a gold chain by ordinary registered post breaks it, even though registration is itself required for valuables.",
-          "Documents of high consequence — share certificates, property papers, court decrees — are commonly insured, and the counter invites the sender of any valuable to declare and insure it.",
+          "Coin, bullion, platinum, precious stones, jewellery, currency or bank notes, and articles of gold or silver may go only in insured letters or insured parcels.",
+          "If such an article is presented uninsured at the window, it is refused unless insured. If found in transit, it is either returned to the sender or delivered on payment of a ₹2 fee, which is recovered from the sender if the addressee refuses (Clause 184).",
+          "The sender must declare the value of gold, bullion, ornaments or notes on the article at the time of posting (Clause 185; regulation 133(4)).",
         ],
-        points: [
-          "Compulsory — gold, silver, jewellery, precious stones, currency notes, high-value goods",
-          "Registration alone does not satisfy the rule for these articles",
-        ],
-        source: "PO Guide Part I, Section II — Clause 184",
-        origin: "book",
+        source: "PO Guide Part I · Regulations, 2024",
       },
       {
-        kind: "concept",
-        title: "What insurance buys over registration",
-        lead: "Registration buys proof; insurance buys the value",
-        body: [
-          "Registration and insurance are not rivals but storeys. Registration gives proof of posting, a traceable route and a compensation ceiling of Rs 1,000; insurance, paid on top, raises the Department's liability to the full declared value of the article.",
-          "Insurance therefore rides on registration — an insured article pays the registration fee too, and travels with every registered safeguard plus its own insured bundle, its own list and its own two-signature delivery.",
-        ],
-        points: [
-          "Registered — proof and tracking, compensation up to Rs 1,000",
-          "Insured — the full declared value, on top of registration",
-          "The Rs 19 registration fee is payable for insured articles too",
-        ],
-        source: "PO Guide Part I, Section II — Clauses 162-185",
-        origin: "book",
-      },
-      {
-        kind: "table",
-        title: "Registration vs insurance — the examiner's eight rows",
-        columns: ["Feature", "Registered (ordinary)", "Insured"],
-        rows: [
-          ["What it protects against", "Loss without record", "Loss of value"],
-          ["Fee", "Rs 19 per article", "1% of declared value (minimum Rs 25)"],
-          ["Compensation on loss", "Up to Rs 1,000", "Full declared value"],
-          ["Sealing", "Sender may seal", "Department's insurance seal, at the counter"],
-          ["Transmission", "Registered bundle", "Separate insured bag with Insurance List (AR-3)"],
-          ["Delivery record", "Addressee's signature", "Addressee + witness in Insurance Delivery Book (MS-7)"],
-          ["Receipt to sender", "Form FR-1", "Form V-1"],
-          ["Claim window", "6 months", "6 months"],
-        ],
-        source: "PO Guide Part I, Clauses 162-185",
-        note: "Insurance is always ON TOP of registration — the Rs 19 registration fee is payable for insured articles too.",
+        kind: "callout",
+        tone: "insight",
+        title: "Documents count too",
+        text: "Securities and legal documents may be regarded as having a real value (Clause 172). Today, deeds, plans, contracts and rare manuscripts may be insured up to the cost of replacing them (regulation 133(6)).",
       },
     ],
   },
 
-  // ==========================================================================
-  // SECTION 2 — the procedure: declaration, fee, packing and sealing
-  // ==========================================================================
+  /* ───────────────────────────── 8.2 ───────────────────────────── */
   {
-    heading: "2. Procedure, packing and sealing",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 175-178",
+    heading: "2. Packing, sealing and booking",
+    source: "PO Guide Part I, Clauses 175–181",
     blocks: [
-      {
-        kind: "para",
-        text: "The insurance contract is made at the counter, in the sender's presence, in one continuous ritual: the value is declared in writing, the fees are prepaid, the label is affixed and the Department's own seal is set on the cover. Nothing may be sealed at home beforehand — the whole security of the service hangs on that rule.",
-      },
-      {
-        kind: "quote",
-        label: "Declaration of value — Form F-1",
-        text: "The sender must declare the value of the insured article in writing on the prescribed form and pay, in addition to postage and registration fee, an insurance fee of 1 per cent of the declared value, subject to a minimum (Rs 25).",
-        decode: "The declaration is the contract. Write the value, pay the fee on it, and the Department owes you exactly that amount if the article is lost — never a rupee more, whatever the article was worth.",
-        source: "PO Guide Part I — Insurance (Form F-1)",
-      },
-      {
-        kind: "concept",
-        title: "The declaration of value",
-        lead: "Form F-1 — the figure that becomes the Department's liability",
-        body: [
-          "The sender declares the value in writing on Form F-1 before anything else is paid. That figure does two jobs at once: it fixes the insurance fee, and it caps the compensation — the Department's liability is in no case greater than the value declared at the time of booking.",
-          "Under-declaration to save fee is therefore the sender's own risk, taken knowingly at the counter. The Department pays what was declared, never a rupee more.",
-        ],
-        points: [
-          "Declared on Form F-1, in writing, before payment",
-          "The declaration fixes both the fee and the ceiling of compensation",
-          "Under-declaration is the sender's risk",
-        ],
-        source: "PO Guide Part I — Insurance",
-        origin: "book",
-      },
-      {
-        kind: "quote",
-        label: "Clause 175 — Insurance fee (as printed in the Guide)",
-        text: "The postage, the registration fee and the insurance fee on an insured article must all be prepaid at the time of booking. The insurance fee is prescribed in slabs of the value declared: for a value not exceeding Rs 500 the fee is Rs 55, and each higher slab carries the fee laid down for it in the Guide.",
-        decode: "Everything is paid upfront — postage, the Rs 19 registration fee and the insurance fee together. And the Guide fixes the fee by slabs of declared value, not by loose arithmetic: the first slab, any value up to Rs 500, costs Rs 55.",
-        source: "PO Guide Part I, Section II — Clause 175",
-      },
-      {
-        kind: "compare",
-        title: "The insurance fee — the printed slab or the working rate?",
-        book: "The Guide's own schedule fixes the fee by slabs of insured value: Rs 55 for any value up to Rs 500 (Clause 177), with each higher slab carrying the fee laid down for it — at higher values the schedule runs close to one per cent of the value, which is why an Rs 80,000 ring pays about Rs 800.",
-        today: "The working figure quoted across the current material is simpler: 1 per cent of the declared value, subject to a minimum fee of Rs 25 — the rate the worked examples below are calculated on.",
-        examAnswer:
-          "Match the question's wording: a declared value within the first slab (up to Rs 500) expects the printed answer Rs 55; a higher declared value expects 1 per cent of it, minimum Rs 25.",
-        source: "PO Guide Part I, Section II — Clauses 175 & 177",
-      },
-      {
-        kind: "table",
-        title: "Insurance fee worked examples (1% of declared value)",
-        columns: ["Declared value", "Insurance fee (1%)", "Registration fee (also payable)"],
-        rows: [
-          ["Rs 2,000", "Rs 25 (minimum applies, since 1% is Rs 20)", "Rs 19"],
-          ["Rs 5,000", "Rs 50", "Rs 19"],
-          ["Rs 10,000", "Rs 100", "Rs 19"],
-          ["Rs 20,000", "Rs 200", "Rs 19"],
-          ["Rs 50,000", "Rs 500", "Rs 19"],
-          ["Rs 80,000", "Rs 800", "Rs 19"],
-          ["Rs 1,00,000", "Rs 1,000", "Rs 19"],
-        ],
-        source: "PO Guide Part I — Insurance (rate as prescribed in the chapter)",
-        note: "Postage is additional, per the article's weight and type. Fee = 1% of declared value, minimum Rs 25.",
-      },
+      { kind: "diagram", diagramId: "ch08-sealing" },
       {
         kind: "steps",
-        title: "The booking ritual at the counter",
+        title: "How an insured letter is prepared",
         items: [
-          {
-            title: "Brought open to the counter",
-            text: "The article is presented open — a cover already sealed by the sender is liable to be refused, because the contents cannot then be verified.",
-          },
-          {
-            title: "Value declared in writing",
-            text: "The sender declares the value on Form F-1; the counter satisfies itself that the article is one that may be insured.",
-          },
-          {
-            title: "Fees prepaid",
-            text: "Postage, the Rs 19 registration fee and the insurance fee are paid together at booking — nothing may be paid later.",
-          },
-          {
-            title: "'INSURED' label affixed",
-            text: "The label bears a unique insurance number, printed in red, which follows the article through every register and list.",
-          },
-          {
-            title: "Sealed at the counter",
-            text: "The cover is fastened and sealed with the Department's insurance seal, in the sender's presence, at the time of booking.",
-          },
-          {
-            title: "Entered and receipted",
-            text: "The article is entered in the Insurance Register and the sender receives the Form V-1 receipt — the paper every future claim stands on.",
-          },
+          { title: "Strong cover", text: "Securely fastened. No black-bordered, coloured-bordered or window envelopes (Clause 176(1))." },
+          { title: "Identical wax seals", text: "Seals in fine wax with a private mark over every flap and seam, so it can't be opened without visible damage. If tied with string or tape, a seal goes over the knot." },
+          { title: "Stamps apart", text: "Stamps are spaced apart so they can't hide damage to the cover (Clause 175)." },
+          { title: "Insured value on top", text: "Written in words and figures, without erasure, at the top of the address side. Sender's name and address in the lower left-hand corner (Clause 178)." },
+          { title: "At the window", text: "Fully prepaid (postage, registration and insurance fee). A receipt is given; mistakes must be pointed out at once (Clauses 175, 180)." },
         ],
-        source: "PO Guide Part I, Section II — Clauses 175-176",
-      },
-      {
-        kind: "quote",
-        label: "Clause 176 — Packing and sealing (as printed in the Guide)",
-        text: "An insured article must be enclosed in a strong cover or box, and the cover must be fastened and sealed at the post office counter, in the presence of the sender, at the time of booking. A cover presented at the counter already sealed is liable to be refused, as the contents cannot then be verified.",
-        decode: "Bring it open. The seal is the Department's, set before the sender's eyes, so that nobody — including the sender — can later dispute what was inside when the seal was set.",
-        source: "PO Guide Part I, Section II — Clause 176",
-      },
-      {
-        kind: "concept",
-        title: "Packing and sealing — the rule and the parcel extension",
-        lead: "Strong cover inside, stout cloth outside for parcels, and the seal goes on at the counter",
-        body: [
-          "An insured article must be put up in a strong cover or box, strong enough for the journey. Insured parcels go further: a stout cloth wrapping with the seams stitched or otherwise secured, and the seals affixed so that the cover cannot be opened without breaking them.",
-          "Every later handler examines the seals. A broken or disturbed seal is treated as tampering and triggers an immediate enquiry — the seal is not decoration, it is the evidence the whole service travels on.",
-        ],
-        points: [
-          "Strong cover or box for every insured article",
-          "Insured parcels — stout cloth, seams stitched or secured",
-          "Seals set so the cover cannot be opened without breaking them",
-          "A disturbed seal is tampering — enquiry follows at once",
-        ],
-        source: "PO Guide Part I, Section II — Clauses 176 & 178",
-        origin: "book",
-      },
-      {
-        kind: "factgrid",
-        title: "The four forms of insured post",
-        facts: [
-          { label: "Declaration of value", value: "Form F-1" },
-          { label: "Insurance receipt to the sender", value: "Form V-1" },
-          { label: "Insurance List accompanying the insured bundle", value: "Form AR-3" },
-          { label: "Insurance Delivery Book at the door", value: "Form MS-7" },
-        ],
-        source: "PO Guide Part I, Section II — Insurance forms",
-      },
-      { kind: "diagram", diagramId: "ch08-insured-route" },
-    ],
-  },
-
-  // ==========================================================================
-  // SECTION 3 — transmission and delivery
-  // ==========================================================================
-  {
-    heading: "3. Transmission and delivery",
-    source: "Syllabus topic · PO Guide Part I, Section II (Insurance)",
-    blocks: [
-      {
-        kind: "para",
-        text: "Once sealed, an insured article leaves the ordinary stream of mail. It travels in its own convoy, under its own manifest, and is counted and signed for at every handover until it reaches the addressee's door.",
-      },
-      {
-        kind: "quote",
-        label: "The insured bag and the Insurance List",
-        text: "Insured articles travel in a separate insured bundle inside the mail bag, accompanied by an Insurance List showing each article by number; at every interchange the receiving officer counts the insured articles against the list and signs, and any discrepancy triggers an immediate inquiry.",
-        decode: "Insured mail moves like a consignment of cash — its own bundle, its own list (Form AR-3), and a count at every exchange. A mismatch is not tomorrow's job; it is a now job.",
-        source: "PO Guide Part I — Insurance (transmission)",
-      },
-      {
-        kind: "concept",
-        title: "Transmission — the convoy and the count",
-        lead: "A separate bundle, a numbered list, and a signature at every interchange",
-        body: [
-          "Insured articles are entered in separate registers and travel in a separate insured bundle inside the mail bag, never loose with the ordinary mail. The bundle is accompanied by the Insurance List, Form AR-3, showing every insured article by its number.",
-          "At every interchange the receiving officer counts the articles against the list and signs for them. Any discrepancy — one article short, one number unmatched — triggers an immediate enquiry; there is no 'will check tomorrow' for insured mail.",
-        ],
-        points: [
-          "Separate insured bundle inside the mail bag",
-          "Insurance List (AR-3) carries every article by number",
-          "Counted and signed at every interchange",
-          "Discrepancy — immediate enquiry",
-        ],
-        source: "PO Guide Part I — Insurance",
-        origin: "manual",
-      },
-      {
-        kind: "quote",
-        label: "Delivery of insured articles",
-        text: "Insured articles are delivered personally to the addressee against his signature in the Insurance Delivery Book, attested by a witness; the article is opened at the delivering office only if the addressee requests verification of the contents.",
-        decode: "Two signatures at the door — the addressee and a witness — because money-value is changing hands. And the right to open belongs to the addressee, not to the office.",
-        source: "PO Guide Part I — Insurance (delivery)",
-      },
-      {
-        kind: "concept",
-        title: "Delivery — two signatures and the addressee's right to open",
-        lead: "Personal delivery, the Insurance Delivery Book, and a sealed handover unless the receiver asks otherwise",
-        body: [
-          "Delivery is personal: the article is handed to the addressee himself, who signs the Insurance Delivery Book (Form MS-7) with a witness attesting beside him. The witness gives the signature legal sanctity, exactly as a witness attests an illiterate payee's thumb impression elsewhere in the book.",
-          "The article is opened at the delivering office only where the addressee asks for the contents to be verified; otherwise it is handed over sealed, and the choice belongs entirely to the receiver.",
-        ],
-        points: [
-          "Personal delivery to the addressee",
-          "Addressee + witness sign the Insurance Delivery Book (MS-7)",
-          "Opened only on the addressee's request — otherwise handed over sealed",
-        ],
-        source: "PO Guide Part I — Insurance",
-        origin: "book",
-      },
-    ],
-  },
-
-  // ==========================================================================
-  // SECTION 4 — compensation and the claim
-  // ==========================================================================
-  {
-    heading: "4. Compensation",
-    source: "Syllabus topic · PO Guide Part I, Section II, Clauses 182-183",
-    blocks: [
-      {
-        kind: "para",
-        text: "Insurance is a contract of indemnity: if the article is lost or damaged in transit, the Department pays the insured value. The claim discipline never changes — within six months, with the original receipt, for the declared value and no more.",
-      },
-      {
-        kind: "quote",
-        label: "Clause 182 — Insurance compensation",
-        text: "The Post Office is responsible for the insured value of an insured article lost or damaged in transit; the claim must be preferred within six months with the original insurance receipt, and compensation is refused for force majeure, fraudulent declaration, prohibited contents or the sender's faulty packing.",
-        decode: "Full and final up to the declared value — but it is an honest contract. Cheat on the declaration, pack it badly, send what is prohibited, or claim late, and the cover evaporates.",
-        source: "PO Guide Part I, Section II — Clause 182",
-      },
-      {
-        kind: "concept",
-        title: "The claim — full declared value, within six months",
-        lead: "The V-1 receipt is the ticket; six months is the window",
-        body: [
-          "A claim for a lost or damaged insured article is preferred within six months, supported by the original Form V-1 receipt. Once the loss is confirmed on inquiry, the Department pays the full declared value — to the sender, or to the addressee where the loss is detected at the delivering office.",
-          "The window and the receipt are examined together more often than the arithmetic is: the exam asks 'within how many months' and 'with which form' far more often than it asks for a sum.",
-        ],
-        points: [
-          "Compensation — the full declared value",
-          "Window — 6 months from booking",
-          "Evidence — the original V-1 receipt",
-          "Paid to the sender, or the addressee if the loss is found at the delivering office",
-        ],
-        source: "PO Guide Part I, Section II — Clause 182",
-        origin: "book",
-      },
-      {
-        kind: "compare",
-        title: "Is there a maximum insurable value?",
-        book: "The Guide's insurance rules print a hard ceiling: no inland article may be insured for a value exceeding Rs 5,00,000, and the Department's liability is in no case greater than the value declared at booking (Clause 183). A consignment worth more must be split, or sent under the special arrangements the Department permits for high-value mail.",
-        today: "The chapter's working narrative carries no statutory maximum for inland insurance; instead, very high declared values — about Rs 5 lakh and above — attract additional scrutiny and may require the special permission of the Head of the Circle. Foreign insured articles follow the lower caps of the Universal Postal Union.",
-        examAnswer:
-          "For 'the maximum value for which an article can be insured' the exam's printed answer is Rs 5,00,000. Read the scrutiny rule as the operational caution that gathers around that figure.",
-        source: "PO Guide Part I, Section II — Clause 183",
       },
       {
         kind: "list",
-        title: "When compensation is refused",
+        title: "Not accepted for insurance",
         items: [
-          "Force majeure — the article was lost by flood, fire, riot or a similar cause beyond the Department's control",
-          "Fraudulent declaration — the value was under-declared to save fee, or the declaration was false",
-          "Prohibited contents — the article contained what the post may not carry",
-          "The sender's own faulty packing — the loss traces to how the article was put up",
+          "Not properly packed, not fully prepaid, or not meeting Clauses 176–178 (Clause 179).",
+          "So small or so covered with writing or wax that the official labels can't be affixed (Clause 177).",
         ],
-      },
-    ],
-  },
-
-  // ==========================================================================
-  // SECTION 5 — the VPP deeming rule (the Guide's own closing sub-topic)
-  // ==========================================================================
-  {
-    heading: "5. Insurance of VPP articles",
-    source: "Syllabus topic · PO Guide Part I, Section II (Value-Payable Post)",
-    blocks: [
-      {
-        kind: "para",
-        text: "Value-payable post — where the post office collects the price of goods from the buyer at the door — meets insurance halfway. The Guide deems every value-payable article insured up to the amount it is to collect, and charges nothing extra for it.",
-      },
-      {
-        kind: "quote",
-        label: "Value-payable articles deemed insured",
-        text: "Value-payable (VPP) articles are automatically insured up to the value-payable amount, without payment of a separate insurance fee.",
-        decode: "VPP is a two-in-one product: the post office is already collecting the goods' price from the buyer, so it quietly insures that amount for the return journey too — no extra fee, no extra form.",
-        source: "PO Guide Part I — Insurance / Value-Payable Post",
-      },
-      {
-        kind: "concept",
-        title: "VPP — insurance built into the price",
-        lead: "Cover up to the value-payable amount, at no separate fee",
-        body: [
-          "A value-payable parcel travels with insurance up to the value-payable amount already attached. The sender pays no separate insurance fee and fills no separate form; the protection is deemed, not bought.",
-          "The deeming protects the sender in the very transaction VPP exists for — the buyer who refuses the goods. Whatever happens to the article on its way back, the value-payable amount is covered.",
-        ],
-        points: [
-          "Automatic insurance up to the value-payable amount",
-          "No separate insurance fee, no separate form",
-          "Protection runs on the return journey too",
-        ],
-        source: "PO Guide Part I — Insurance / Value-Payable Post",
-        origin: "book",
       },
       {
         kind: "callout",
         tone: "exam",
-        title: "The examiner's insurance paper — the questions that repeat",
-        text: "Fee: 1 per cent of the DECLARED value, minimum Rs 25 — and for a value up to Rs 500 of cover, the Guide's printed slab is Rs 55. Compensation: the declared value, never the actual value. Sealing: at the counter with the Department's seal, never at home — a pre-sealed cover is refused. Eligibility: letters, packets and parcels yes; postcards and letter cards never. The Rs 19 registration fee rides on every insured article. And the four forms in their four jobs: F-1 declared, V-1 receipted, AR-3 listed, MS-7 delivered.",
+        title: "Free acknowledgement",
+        text: "The sender of an insured article gets an acknowledgement of delivery free of charge (Clause 181). Today the sender gets a free proof of delivery, and if it doesn't arrive the delivery postmaster issues a certificate of delivery electronically (regulation 133(8)).",
       },
+    ],
+  },
+
+  /* ───────────────────────────── 8.3 ───────────────────────────── */
+  {
+    heading: "3. Insurance fee today",
+    source: "Post Office Regulations, 2024, Schedule IV, Table II",
+    blocks: [
+      {
+        kind: "table",
+        title: "Insurance fee (domestic), in addition to postage",
+        columns: ["Item", "Fee"],
+        rows: [
+          ["Speed Post parcels, insured value up to ₹200", "₹4"],
+          ["Speed Post parcels, above ₹200", "₹4 + 1.5% of the value above ₹200"],
+          ["Other items, up to ₹200", "₹10"],
+          ["Other items, each extra ₹100 or part", "₹6"],
+        ],
+        source: "Post Office Regulations, 2024, Schedule IV, Table II",
+      },
+      {
+        kind: "callout",
+        tone: "insight",
+        title: "Loss-only insurance",
+        text: "Liquids, perishables and fragile items such as glassware may be insured against loss only, not damage, at the same fee (regulation 133(9)). The sender may also waive the claim in favour of the addressee (regulation 133(10)).",
+      },
+    ],
+  },
+
+  /* ───────────────────────────── 8.4 ───────────────────────────── */
+  {
+    heading: "4. Compensation",
+    source: "PO Guide Part I, Clauses 182–183 · Regulations, 2024, regulations 74, 75, 77",
+    blocks: [
+      {
+        kind: "para",
+        text: "Compensation is paid for loss or damage in transit, up to the insured amount, but never more than the real value lost or the actual damage. In a loss case, the sender must give full particulars of the contents and their value (Clause 182; regulation 74).",
+      },
+      {
+        kind: "table",
+        title: "No compensation is paid when (Clause 182)",
+        columns: ["#", "Situation"],
+        rows: [
+          ["a", "Misdelivery caused by the sender's wrong or incomplete address"],
+          ["b", "Fraud by the sender or addressee"],
+          ["c", "The addressee took delivery and signed the receipt"],
+          ["d", "Loss not reported within three months of posting"],
+          ["e", "Improper or insecure packing"],
+          ["f", "No visible damage to the cover or seals"],
+          ["g", "Notes, gold coin or bullion not insured for their actual value"],
+          ["h", "Loss of halves of currency notes"],
+          ["i", "Damage arising from the nature of the article"],
+          ["j", "The article contained something prohibited"],
+        ],
+        source: "PO Guide Part I, Clause 182",
+      },
+      {
+        kind: "compare",
+        title: "Time limits",
+        book: "Loss to be reported within three months of posting. Compensation paid one month after the loss is reported, unless the Head of the Circle withholds it pending enquiry (Clauses 182(d), 183(1)).",
+        today: "Complain for non-receipt after 15 days and within 60 days of booking; for damage or loss of contents within 2 days of receipt. No claim after 60 days. An item is treated as lost 60 days after booking or 30 days after the complaint, whichever is later, and compensation is paid within 10 days (regulations 75, 77).",
+        examAnswer: "Guide: 3 months to report, paid after 1 month. Today: 60-day claim limit, payment within 10 days of being declared lost.",
+        source: "Clauses 182–183 · Regulations 75, 77",
+      },
+      {
+        kind: "callout",
+        tone: "exam",
+        title: "Recovered after payment",
+        text: "If the contents turn up after compensation is paid: when the recovered value plus compensation doesn't exceed the loss, the contents go back to the sender. If it exceeds the loss, the sender repays the excess or the Post Office keeps that part (Clause 183(2)).",
+      },
+    ],
+  },
+
+  /* ───────────────────────────── 8.5 ───────────────────────────── */
+  {
+    heading: "5. Value Payable post and COD",
+    source: "PO Guide Part I, Clauses 186–197 · Regulations, 2024, regulation 135",
+    blocks: [
+      {
+        kind: "definition",
+        term: "Value Payable (V.P.) post",
+        text: "A system for people who want to pay for goods when they receive them, and for traders who want the Post Office to recover the value of what they supply (Clause 186).",
+        source: "Clause 186",
+      },
+      {
+        kind: "table",
+        title: "V.P. rules to learn",
+        columns: ["Point", "Rule", "Clause"],
+        rows: [
+          ["Eligible articles", "Registered parcels, letters, book packets and newspapers; recovery up to ₹1,000", "187"],
+          ["Declaration", "Sent against a bona fide order; documents with no intrinsic value (bills, railway receipts) may also go V.P.", "188"],
+          ["Marking", "'VP' and the amount in words and figures at upper left; sender's address at lower left", "190"],
+          ["Bulk booking", "Firms posting at least 10 uninsured V.P. articles daily, at no extra charge", "191"],
+          ["Insurance", "Compulsory if the amount to be recovered exceeds ₹100", "192(2)"],
+          ["Payment", "Remitted to the sender by money order", "193"],
+          ["Detention", "Returned on the 8th day if not taken within 7 days; the addressee may pay for 7 more days", "194"],
+          ["Complaints", "Within six months of posting; fee refunded if well-grounded", "196"],
+        ],
+        source: "PO Guide Part I, Clauses 186–196",
+      },
+      {
+        kind: "compare",
+        title: "V.P. then, COD now",
+        book: "V.P. registered articles with a V.P. money order form; the Post Office pays the sender by money order (Clauses 187–193).",
+        today: "Cash on Delivery for customers who sign an agreement with the Post Office. Fee: 1.6% of the amount recovered up to ₹6,500; above that, ₹100 + 1% of the amount over ₹6,500. COD items may also be insured (regulation 135; Schedule IV, Table III).",
+        examAnswer: "Guide: V.P. limit ₹1,000, insurance compulsory above ₹100. Today: COD, by agreement, 1.6% fee up to ₹6,500.",
+        source: "Clauses 187–193 · Regulation 135",
+      },
+    ],
+  },
+
+  /* ───────────────────────── Vault ───────────────────────── */
+  {
+    heading: "6. Memorize — quick-recall vault",
+    source: "PO Guide Part I · Regulations, 2024",
+    blocks: [
+      {
+        kind: "table",
+        title: "Figures that are asked",
+        columns: ["Point", "Answer", "Source"],
+        rows: [
+          ["Guide limit (BO / other office)", "₹600 / ₹10,000", "Clause 172"],
+          ["APO insured articles", "₹500", "Clause 174 note"],
+          ["Limit today", "₹1 lakh; notes ₹20,000", "Reg 133"],
+          ["Uninsured valuable found in transit", "Delivered on ₹2 fee or returned", "Clause 184"],
+          ["Report loss (Guide)", "3 months from posting", "Clause 182(d)"],
+          ["Compensation paid (Guide)", "1 month after report", "Clause 183"],
+          ["Claim limit today", "60 days from booking", "Reg 75"],
+          ["V.P. limit", "₹1,000; insure above ₹100", "Clauses 187, 192"],
+          ["V.P. kept", "7 days, +7 on request", "Clause 194"],
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Traps ───────────────────────── */
+  {
+    heading: "7. Exam traps & common mistakes",
+    source: "PO Guide Part I, Clauses 172–197",
+    blocks: [
+      {
+        kind: "list",
+        ordered: true,
+        items: [
+          "Insurance can never exceed the real value, but valuables must be insured for their full actual value.",
+          "No visible damage to the cover or seals means no compensation, even if contents are missing.",
+          "Insurance requires full prepayment: postage, registration and insurance fee.",
+          "Window envelopes and black-bordered envelopes are not allowed for insured letters.",
+          "The acknowledgement for an insured article is free; for a plain registered article it is paid.",
+          "V.P. insurance is compulsory only above ₹100 of recovery, not for every V.P. article.",
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Recap ───────────────────────── */
+  {
+    heading: "8. Chapter recap",
+    source: "PO Guide Part I · Regulations, 2024",
+    blocks: [
+      {
+        kind: "list",
+        items: [
+          "Insurance covers all transit risks up to the insured value.",
+          "Valuables must be insured, for their actual value.",
+          "Strong cover, identical wax seals, stamps apart, value written at the top.",
+          "Ten situations bar compensation; know them by letter.",
+          "V.P. (now COD) collects the price from the addressee for the sender.",
+        ],
+      },
+    ],
+  },
+
+  /* ───────────────────────── Practice ───────────────────────── */
+  {
+    heading: "9. Practice set with solutions",
+    source: "PO Guide Part I · Regulations, 2024",
+    blocks: [
+      { kind: "qa", question: "Under the PO Guide, the maximum insurance at an authorised branch post office is: (a) ₹500 (b) ₹600 (c) ₹1,000 (d) ₹10,000", answer: "(b) ₹600.", source: "Clause 172" },
+      { kind: "qa", question: "Under the Regulations, 2024, currency notes may be sent insured up to: (a) ₹10,000 (b) ₹20,000 (c) ₹50,000 (d) ₹1,00,000", answer: "(b) ₹20,000.", source: "Regulation 133(2)" },
+      { kind: "qa", question: "An uninsured letter clearly containing jewellery is found in transit. It is: (a) destroyed (b) sent to the RLO (c) returned to the sender or delivered on a ₹2 fee (d) confiscated", answer: "(c) Returned to the sender, or delivered to the addressee on payment of ₹2.", source: "Clause 184" },
+      { kind: "qa", question: "Which of these bars compensation on an insured article? (a) Loss reported in two months (b) No visible damage to the seals (c) Insured for actual value (d) Delivered after delay", answer: "(b) No visible damage to the cover or seals.", source: "Clause 182(f)" },
+      { kind: "qa", question: "A V.P. article must be insured when the amount to be recovered exceeds: (a) ₹50 (b) ₹100 (c) ₹500 (d) ₹1,000", answer: "(b) ₹100.", source: "Clause 192(2)" },
+      { kind: "qa", question: "If the addressee doesn't take a V.P. article within 7 days, it is returned on the: (a) 7th day (b) 8th day (c) 15th day (d) 30th day", answer: "(b) 8th day, unless detention for 7 more days is requested and paid for.", source: "Clause 194" },
+      { kind: "qa", question: "Today a non-receipt complaint can be made: (a) within 7 days (b) after 15 and within 60 days of booking (c) within 6 months (d) any time", answer: "(b) After 15 days and within 60 days of booking.", source: "Regulation 75" },
     ],
   },
 ];

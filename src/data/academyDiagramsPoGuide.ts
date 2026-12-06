@@ -669,121 +669,23 @@ const ch08: ChapterVisualPack = {
   diagrams: [
     {
       kind: "flow",
-      id: "ch08-insured-route",
-      title: "The insured route — declared value to sealed delivery",
-      caption:
-        "How an insured article is booked, sealed with the Department's seal, carried in its own bundle and delivered against two signatures.",
-      tone: "rose",
+      id: "ch08-sealing",
+      title: "Preparing an insured letter",
+      caption: "PO Guide Part I, Clauses 175–180.",
+      tone: "teal",
       steps: [
-        { label: "Brought open to the counter", sub: "Never sealed at home" },
-        { label: "Value declared in writing", sub: "On Form F-1" },
-        { label: "Fees prepaid", sub: "Postage, Rs 19 registration, 1% insurance" },
-        { label: "'INSURED' label affixed", sub: "With a unique insurance number" },
-        { label: "Sealed at the counter", sub: "With the Department's insurance seal" },
-        { label: "Separate insured bundle", sub: "Travels with the AR-3 list" },
-        { label: "Counted at every exchange", sub: "Any gap triggers immediate inquiry" },
-        { label: "Delivered personally", sub: "Addressee and a witness sign" },
-      ],
-    },
-    {
-      kind: "compare",
-      id: "ch08-registered-vs-insured",
-      title: "Registered vs insured",
-      caption:
-        "Registration buys proof and tracking; insurance buys the full declared value — the two compared on cover, fee and delivery.",
-      tone: "emerald",
-      columns: [
-        {
-          label: "Registered",
-          sub: "Proof and tracking",
-          rows: [
-            "Compensation capped at Rs 100",
-            "Fee Rs 19",
-            "Signature of the addressee at delivery",
-            "Optional for most articles",
-          ],
-        },
-        {
-          label: "Insured",
-          sub: "Cover for the full value",
-          rows: [
-            "Compensation up to the declared value",
-            "Fee 1% of value, minimum Rs 25",
-            "Addressee plus a witness sign the book",
-            "Compulsory for gold, silver, jewellery, precious stones",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "matrix",
-      id: "ch08-fee-safeguards",
-      title: "Fees and safeguards",
-      caption:
-        "The fee card and the protective rules that make insured post the safest mode for valuables.",
-      tone: "violet",
-      columns: ["Item", "Present rule", "Why it matters"],
-      rows: [
-        {
-          label: "Insurance fee",
-          sub: "Charged on declared value",
-          cells: ["1% of declared value", "Minimum Rs 25 at present"],
-        },
-        {
-          label: "Registration fee",
-          sub: "Paid with the insurance fee",
-          cells: ["Rs 19", "Prepaid with the postage"],
-        },
-        {
-          label: "Compensation",
-          sub: "If lost in transit",
-          cells: ["The declared value", "Under-declaration caps the claim"],
-        },
-        {
-          label: "Claim window",
-          sub: "For loss or damage",
-          cells: ["6 months", "With the original V-1 receipt"],
-        },
-        {
-          label: "Delivery signatures",
-          sub: "Insurance Delivery Book",
-          cells: ["Addressee and witness", "Both sign Form MS-7"],
-        },
+        { label: "Strong cover", sub: "No window or bordered envelope" },
+        { label: "Identical wax seals", sub: "Every flap, seam and knot" },
+        { label: "Stamps spaced apart", sub: "Can't hide damage" },
+        { label: "Value at top", sub: "Words + figures, no erasure" },
+        { label: "Window + receipt", sub: "Fully prepaid" },
       ],
     },
   ],
   officialData: [
-    {
-      label: "Insurance fee",
-      value: "1% of value",
-      sub: "Of the declared value, at present",
-      source: "PO Guide Part I, Section II — fees as notified",
-    },
-    {
-      label: "Compensation basis",
-      value: "Declared value",
-      sub: "Under-declaration is the sender's risk",
-      source: "PO Guide Part I, Section II, Clause 182",
-    },
-    {
-      label: "VPP parcels",
-      value: "Auto-insured",
-      sub: "Up to the value-payable amount, no separate fee",
-      source: "PO Guide Part I, Section II (value payable post)",
-    },
-    {
-      label: "Claim window",
-      value: "6 months",
-      numeric: 6,
-      sub: "With the original V-1 receipt",
-      source: "PO Guide Part I, Section II, Clause 182 context",
-    },
-    {
-      label: "Signatures at insured delivery",
-      value: "Addressee + witness",
-      sub: "In the Insurance Delivery Book (MS-7)",
-      source: "PO Guide Part I, Section II (insured delivery)",
-    },
+    { label: "Insurance limit", value: "₹1 lakh", sub: "Currency notes ₹20,000", source: "Post Office Regulations, 2024, reg. 133" },
+    { label: "COD fee", value: "1.6%", sub: "Up to ₹6,500 recovered", source: "Regulations, 2024, Schedule IV, Table III" },
+    { label: "Claim limit", value: "60 days", sub: "From booking", source: "Regulations, 2024, reg. 75" },
   ],
 };
 
