@@ -625,94 +625,37 @@ const ch07: ChapterVisualPack = {
   diagrams: [
     {
       kind: "flow",
-      id: "ch07-detention-ladder",
-      title: "The undeliverable ladder",
-      caption:
-        "The book's own rules for undeliverable articles — how long each kind waits, and where it goes next.",
+      id: "ch07-redirection-rules",
+      title: "Can this article be redirected?",
+      caption: "PO Guide Part I, Clauses 67–71.",
       tone: "teal",
       steps: [
-        { label: "Illegible or wrapper lost", sub: "At once to the RLO — unless fully prepaid with the sender outside" },
-        { label: "Addressee not known or left", sub: "Seven days in deposit after all enquiries fail" },
-        { label: "Sender named on the outside", sub: "Returned direct to the sender after seven days" },
-        { label: "Sender not named", sub: "Forwarded to the Returned Letter Office" },
-        { label: "Refused, gone from India, or deceased", sub: "At once to the RLO — not detained" },
-        { label: "Telegrams in transmission by post", sub: "Kept three days, then back to the posting telegraph office" },
-        { label: "Newspaper packets", sub: "Returned direct to the sender after 7 days" },
+        { label: "Addressee is elsewhere", sub: "Clause 67(1)" },
+        { label: "Not yet tendered", sub: "Article or notice not offered" },
+        { label: "At office of address", sub: "No interception in transit" },
+        { label: "Unopened if by agent", sub: "Receipt unsigned if registered" },
+        { label: "Letters free · parcels half rate", sub: "Clause 71" },
       ],
     },
     {
-      kind: "compare",
-      id: "ch07-redirection-return",
-      title: "Redirection vs return (as the book prints them)",
-      caption:
-        "The forwarding rules send mail onward; the return rules send it back. Every figure below is the book's own.",
+      kind: "flow",
+      id: "ch07-undelivered-path",
+      title: "Path of an undeliverable item",
+      caption: "Clauses 74–75 and regulations 62, 64, 67 and 68.",
       tone: "amber",
-      columns: [
-        {
-          label: "Redirection",
-          sub: "Forward, free while elsewhere",
-          rows: [
-            "Free to another post office when the addressee is elsewhere",
-            "Never after tender; never in transit — only at the addressed office",
-            "Parcels: half the prepaid rate each redirection, on written instruction",
-            "Instructions at BOTH offices, valid three months, renewable",
-          ],
-        },
-        {
-          label: "Return",
-          sub: "Back to the sender",
-          rows: [
-            "Seven days' deposit for unknown addressees",
-            "Sender-named articles return direct; the rest to the RLO",
-            "The RLO opens sender-less covers to find the sender",
-            "The sender pays every sum due on returned articles",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "timeline",
-      id: "ch07-instruction-clock",
-      title: "Life of a redirection instruction",
-      caption:
-        "From the day the instructions are lodged at both offices to the day they lapse.",
-      tone: "fuchsia",
-      events: [
-        { when: "Day 1", label: "Instructions lodged", sub: "At both offices — leaving and going" },
-        { when: "Weeks 1-12", label: "Mail follows", sub: "Articles redirected free; parcels pay half the prepaid rate" },
-        { when: "Month 3", label: "Lapse", sub: "Not attended to beyond three months unless renewed" },
-        { when: "After lapse", label: "Undeliverable again", sub: "Seven days' deposit, then the RLO route" },
+      steps: [
+        { label: "Enquiries fail", sub: "Office of address" },
+        { label: "Held 7 days", sub: "Clause 74(b) · Reg 64" },
+        { label: "Back to sender", sub: "If sender's address shown" },
+        { label: "Else to RLO", sub: "15 days / 30 days today" },
+        { label: "Disposal", sub: "Waste, public use, auction, destroy" },
       ],
     },
   ],
   officialData: [
-    {
-      label: "Parcel redirection fee",
-      value: "Half the prepaid rate",
-      sub: "Each redirection, on written instruction — excepted: same office or post town, troop parcels",
-      source: "PO Guide Part I, Section I — Clause 71",
-    },
-    {
-      label: "Redirection instruction validity",
-      value: "3 months",
-      numeric: 3,
-      sub: "Renewable within that time; longer only for persons leaving India",
-      source: "PO Guide Part I, Section I — Clause 73",
-    },
-    {
-      label: "Deposit for unknown addressees",
-      value: "7 days",
-      numeric: 7,
-      sub: "After all enquiries have proved unsuccessful",
-      source: "PO Guide Part I, Section I — Clause 74(b)",
-    },
-    {
-      label: "Undelivered telegrams",
-      value: "3 days",
-      numeric: 3,
-      sub: "Then returned to the telegraph office by which they were posted",
-      source: "PO Guide Part I, Section I — Clause 74(c)",
-    },
+    { label: "Poste Restante", value: "1 month", sub: "V.P.: 7 days", source: "PO Guide Part I, Clause 65" },
+    { label: "Address change valid", value: "3 months", sub: "Unless renewed", source: "Clause 73 · Regulations, 2024, reg. 69" },
+    { label: "RLO detention", value: "15 / 30 days", sub: "Unaccountable / accountable", source: "Post Office Regulations, 2024, reg. 67" },
   ],
 };
 
