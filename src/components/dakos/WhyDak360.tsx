@@ -83,7 +83,7 @@ const COMPARISON_ROWS: Array<{
     dak360Note: "In-app math — slab, GST, POD, eMO",
   },
   {
-    capability: "Exam prep — Postman, MTS, Mail Guard, GDS",
+    capability: "Exam prep — MTS, Postman, Mail Guard, GDS",
     official: "no",
     officialNote: "Nothing for aspirants",
     dak360: "yes",

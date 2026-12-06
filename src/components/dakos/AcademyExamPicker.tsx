@@ -4,7 +4,7 @@
  * Academy Exam Picker — Clean, syllabus-grounded exam selection.
  *
  * Two focused cards:
- * 1. MTS & MG / Postman: Syllabus + Study Materials
+ * 1. MTS, Postman & MG: Syllabus + Study Materials
  * 2. PA / SA: Syllabus + Coming Soon (No study materials until series is released)
  *
  * YouTube video classes are kept inside the exam workspace where they align topic-by-topic.
@@ -69,14 +69,14 @@ export default function AcademyExamPicker({
         </span>
       </div>
 
-      {/* Two Exam Cards: MTS & MG / Postman and PA / SA */}
+      {/* Two Exam Cards: MTS, Postman & MG and PA / SA */}
       <div className="grid gap-3">
         {examTracks.map((track) => {
           const isMts = track.id === "mts-pm-mg";
           const isPaSa = track.id === "pa-sa";
           const available = isMts;
           const displayTitle = isMts
-            ? "MTS & MG / Postman"
+            ? "MTS, Postman & MG"
             : isPaSa
             ? "PA / SA"
             : track.title;
@@ -164,7 +164,7 @@ export default function AcademyExamPicker({
                     {isSyllabusOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                   </button>
 
-                  {/* Study Materials Button (ONLY on MTS & MG / Postman; completely removed for PA/SA) */}
+                  {/* Study Materials Button (ONLY on MTS, Postman & MG; completely removed for PA/SA) */}
                   {available ? (
                     <button
                       type="button"
