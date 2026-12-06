@@ -431,7 +431,7 @@ const ch03: ChapterVisualPack = {
       events: [
         { when: "1985", label: "PO Guide Part I", sub: "Registration Clauses 162–171" },
         { when: "18 Jun 2024", label: "Post Office Act, 2023 in force", sub: "1898 Act repealed" },
-        { when: "16 Dec 2024", label: "Post Office Regulations, 2024", sub: "Regulation 132: registration fee ₹17" },
+        { when: "16 Dec 2024", label: "Post Office Regulations, 2024", sub: "Regulation 132: registration of domestic items" },
         { when: "1 Sep 2025", label: "Registered Post merged into Speed Post", sub: "Registration becomes an add-on" },
         { when: "1 Oct 2025", label: "Fourth Amendment Regulations", sub: "Registration VAS ₹5 + GST; new Speed Post tariff" },
       ],
