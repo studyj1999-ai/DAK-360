@@ -11,7 +11,7 @@ import os
 import platform
 
 # Single source for the app release. Overridable via APP_VERSION env on deploy.
-APP_VERSION = os.environ.get("APP_VERSION", "1.13.0")
+APP_VERSION = os.environ.get("APP_VERSION", "1.15.0")
 PYTHON_VERSION = platform.python_version()
 
 app = FastAPI(
