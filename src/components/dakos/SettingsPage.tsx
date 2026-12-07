@@ -1,4 +1,4 @@
-/* 🔒 DESIGN LOCK (4 Nov 2026, owner instruction): this UI is FROZEN — additions only, never restyle/reorder/rewrite existing elements. Landing page included. Read agent-ctx/DESIGN-LOCK.md before touching anything. */
+/* 🔓 DESIGN LOCK LIFTED (7 Dec 2026, owner instruction): the UI freeze is over — content may be merged, de-duplicated and arranged per syllabus for the single-layer study material. Keep the established visual language; restyle nothing for its own sake. */
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -585,7 +585,25 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "23 Nov 2026", current: true,
+    version: APP_VERSION_LABEL, date: "7 Dec 2026", current: true,
+    title: "One study material — the layers woven into the lesson",
+    changes: [
+      { kind: "content", text: "The chapter reader no longer appends separate study layers after the lesson — the diagram board, official-volume extracts, reference tables, deep-dive notes and rule cards are all woven into the section that teaches their topic (owner request: merge the many layers into one study material)" },
+      { kind: "new", text: "A deterministic matcher settles where each study item lives — clause and rule numbers first, word overlap second — so every classic item lands in exactly one section" },
+      { kind: "content", text: "All 505 tail items across 43 chapters now sit inside their teaching sections — nothing lost, nothing duplicated — one continuous, single-layered chapter from top to bottom" },
+    ],
+  },
+  {
+    version: "v1.14", date: "7 Dec 2026",
+    title: "Chapter 1 from the master manuscript — and the syllabus as the way in",
+    changes: [
+      { kind: "content", text: "Chapter 1 rebuilt from the master manuscript — PO Guide Part I Clauses 1-4 with PM Vol V Rules 1-8: the organisation command tree, the three office classes, the 23-circle table, the accounts relationship with its flow diagram, six credited photos" },
+      { kind: "content", text: "Night Post Offices and Mobile Post Offices migrated in from Chapter 28 — every office type now taught in the office chapter itself; Chapter 28 keeps the business hours and the Sunday/holiday rules" },
+      { kind: "new", text: "The Syllabus Study Path — the roadmap's units linked straight to chapter lessons and GK & Maths notes, so the official syllabus itself becomes the way through the material" },
+    ],
+  },
+  {
+    version: "v1.13", date: "23 Nov 2026",
     title: "The Academy reads like the book — syllabus order, nothing repeated",
     changes: [
       { kind: "content", text: "Chapters re-authored as syllabus-ordered sections — every heading now comes from the syllabus topic, the guide or manual's own printed title, or the official website's page title; invented headings and every visible “Clause” label are gone" },
