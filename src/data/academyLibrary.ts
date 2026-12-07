@@ -9,7 +9,8 @@
  * Everything here is local, static and instant: no backend fetches.
  */
 
-import { academyChapters, type AcademyChapter, type ChapterSectionBlock } from "./academyChapters";
+import type { AcademyChapter, ChapterSectionBlock } from "./academyChapters";
+import { mtsSyllabusShelves, resolveChapterId } from "./academySyllabusMts";
 
 // ============================================================================
 // BOOK (MANUAL) TYPES
@@ -48,21 +49,16 @@ export interface AcademyBook {
 // BOOKS — built manual by manual
 // ============================================================================
 
-const byId = (id: string): AcademyChapter => {
-  const chapter = academyChapters.find((c) => c.id === id);
-  if (!chapter) throw new Error(`Academy chapter missing: ${id}`);
-  return chapter;
-};
 
 export const academyBooks: AcademyBook[] = [
   {
-    id: "book-po-guide-part-i",
-    title: "Post Office Guide Part I",
-    shortTitle: "PO Guide I",
-    tagline: "The Mail Manual — how a letter lives its life",
+    id: "book-p1-po-guide",
+    title: "Paper I · Post Office Guide Part I",
+    shortTitle: "PO Guide Part I",
+    tagline: "Syllabus topics (a) to (k)",
     description:
-      "The complete inland mail story: how the Department is organised, business hours and night post offices, addressing, post boxes and bags, postage, prohibited articles, official mail, and how registration, insurance, parcels and money orders protect what you send — closing with the current Products & Services portfolio from the official website. Sixteen chapters from the first posting to the last delivery.",
-    edition: "Classic clauses 1-273 · current website data",
+      "The eleven Post Office Guide topics of Paper I, Part A, in the exact order and wording of the official syllabus — from the organisation of the Department to Products and Services.",
+    edition: "Syllabus (a)–(k) · PO Guide Part I with current Regulations",
     icon: "guide",
     palette: {
       gradient: "from-rose-600 via-red-500 to-orange-400",
@@ -71,34 +67,17 @@ export const academyBooks: AcademyBook[] = [
       edge: "border-l-rose-500",
       badge: "bg-rose-500/10 text-rose-600 dark:text-rose-300",
     },
-    examPapers: ["Paper I · Part A — POG topics", "Paper II — delivery & refusal topics"],
-    chapters: [
-      byId("ch-01-organization-types-of-offices"),
-      byId("ch-02-postal-articles-definition-types"),
-      byId("ch-03-registration-of-articles"),
-      byId("ch-04-postage-payment-methods"),
-      byId("ch-05-conditions-for-transmission"),
-      byId("ch-06-posting-and-delivery"),
-      byId("ch-07-redirection-and-return"),
-      byId("ch-08-insurance-of-articles"),
-      byId("ch-09-parcel-post-inland"),
-      byId("ch-10-money-order-service"),
-      byId("ch-28-business-hours-night-mobile-offices"),
-      byId("ch-29-methods-of-address-certificate-of-posting"),
-      byId("ch-30-post-boxes-post-bags-window-delivery"),
-      byId("ch-31-official-postal-articles-service-stamps"),
-      byId("ch-32-prohibited-articles-complete-list"),
-      byId("ch-33-products-services-india-post"),
-    ],
+    examPapers: ["Paper I · Part A — Post Office Guide Part I"],
+    chapters: mtsSyllabusShelves.p1Guide,
   },
   {
-    id: "book-posb-savings",
-    title: "POSB Manual — Savings Bank & Schemes",
-    shortTitle: "POSB Schemes",
-    tagline: "The Green Book — every rupee's journey",
+    id: "book-p1-products-services",
+    title: "Paper I · Topic (k) in detail — Products and Services",
+    shortTitle: "Topic (k) parts",
+    tagline: "Mails · Banking & Remittances · Insurance",
     description:
-      "All ten Small Savings instruments in one book: Savings Bank, Recurring and Time Deposits, MIS, SCSS, NSC, KVP, Sukanya Samriddhi and PPF — eligibility, limits, interest logic, closure and the rules that decide exam questions.",
-    edition: "Current scheme rules · 10 instruments",
+      "Syllabus topic (k) taught product by product from the India Post website and the scheme rules: every mail product with its current tariff, the money order, all the small savings schemes and insured / V.P. articles.",
+    edition: "India Post website · current scheme rules and tariff",
     icon: "savings",
     palette: {
       gradient: "from-emerald-600 via-teal-500 to-green-400",
@@ -107,28 +86,17 @@ export const academyBooks: AcademyBook[] = [
       edge: "border-l-emerald-500",
       badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
     },
-    examPapers: ["Paper I · Products & Services — Banking & Remittances"],
-    chapters: [
-      byId("ch-11-sb-account-opening"),
-      byId("ch-12-sb-operations-closure"),
-      byId("ch-13-recurring-deposit-rd"),
-      byId("ch-14-time-deposit-td"),
-      byId("ch-15-monthly-income-scheme-mis"),
-      byId("ch-16-senior-citizen-scss"),
-      byId("ch-17-national-savings-certificate-nsc"),
-      byId("ch-18-kisan-vikas-patra-kvp"),
-      byId("ch-19-sukanya-samriddhi-ssy"),
-      byId("ch-20-public-provident-fund-ppf"),
-    ],
+    examPapers: ["Paper I · Part A — topic (k) Products and Services"],
+    chapters: mtsSyllabusShelves.p1TopicK,
   },
   {
-    id: "book-rms-mail-network",
-    title: "Postal Manual Vol V & VII — RMS & the Mail Network",
-    shortTitle: "RMS Network",
-    tagline: "The Violet Book — the night train of bags",
+    id: "book-p1-vol-v",
+    title: "Paper I · Postal Manual Volume V",
+    shortTitle: "Vol V",
+    tagline: "Syllabus topic (a) Definitions",
     description:
-      "The Railway Mail Service explained: the complete Volume V definitions dictionary, how sorting really works, the bag family from labelled bundles to transit bags, the offices that forward or open them, and the Mail Guard who rides the night train as custodian of the mail.",
-    edition: "Vol V Ch. I rules 1-57 · Vol VII Ch. 1-8",
+      "Postal Manual Volume V, Chapter I — the complete definitions, word for word, as asked in Paper I.",
+    edition: "Vol V Ch. I rules 1–57-A",
     icon: "rail",
     palette: {
       gradient: "from-violet-600 via-purple-500 to-fuchsia-500",
@@ -137,66 +105,65 @@ export const academyBooks: AcademyBook[] = [
       edge: "border-l-violet-500",
       badge: "bg-violet-500/10 text-violet-600 dark:text-violet-300",
     },
-    examPapers: ["Paper II — Mail Abstract, exchange of mails, bags, Mail Guard duties"],
-    chapters: [
-      byId("ch-34-definitions-dictionary-vol5"),
-      byId("ch-21-rms-operations-mail-transmission"),
-      byId("ch-22-sorting-and-dispatch"),
-      byId("ch-24-mail-guard-responsibilities"),
-      byId("ch-25-mail-bags-transit-network"),
-    ],
+    examPapers: ["Paper I · Part A — Postal Manual Volume V"],
+    chapters: mtsSyllabusShelves.p1Vol5,
   },
   {
-    id: "book-postmen-delivery",
-    title: "Postal Manual Vol VI Part III — Postmen & Delivery",
-    shortTitle: "Postmen & Delivery",
-    tagline: "The Golden Book — the last mile",
+    id: "book-p2-po-guide",
+    title: "Paper II · Post Office Guide Part I",
+    shortTitle: "PO Guide (Paper II)",
+    tagline: "Syllabus topics (a) to (h)",
     description:
-      "The last mile in three acts: the postman's duties and his Book, the Head Postman's supervision, letter boxes and beats, and the village postman who is often the only government a village sees all day.",
-    edition: "Vol VI Part III rules 86-118",
+      "The eight Post Office Guide topics of Paper II for Postman and Mail Guard, in syllabus order: delivery, refusal, e-money orders, redirection, change of address, deceased addressees, detention and rural facilities.",
+    edition: "Syllabus (a)–(h) · PO Guide Part I with current Regulations",
+    icon: "guide",
+    palette: {
+      gradient: "from-sky-600 via-blue-500 to-indigo-500",
+      softBanner: "from-sky-50 via-blue-50 to-indigo-50 dark:from-sky-950/40 dark:via-blue-950/30 dark:to-indigo-950/20",
+      chip: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
+      edge: "border-l-sky-500",
+      badge: "bg-sky-500/10 text-sky-600 dark:text-sky-300",
+    },
+    examPapers: ["Paper II — Post Office Guide Part I"],
+    chapters: mtsSyllabusShelves.p2Guide,
+  },
+  {
+    id: "book-p2-vol-vi",
+    title: "Paper II · Postal Manual Volume VI Part III",
+    shortTitle: "Vol VI Part III",
+    tagline: "Syllabus topics (a) to (r)",
+    description:
+      "The eighteen Volume VI Part III topics of Paper II, one chapter each, in syllabus order — from the Head Postman to the Village Postman.",
+    edition: "Vol VI Part III (2021 revision)",
     icon: "postman",
     palette: {
-      gradient: "from-amber-500 via-orange-400 to-yellow-300",
-      softBanner: "from-amber-50 via-orange-50 to-yellow-50 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-yellow-950/20",
+      gradient: "from-amber-500 via-orange-500 to-red-500",
+      softBanner: "from-amber-50 via-orange-50 to-red-50 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-red-950/20",
       chip: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
       edge: "border-l-amber-500",
       badge: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
     },
-    examPapers: ["Paper II — Head Postman, Postman's Book, village postman duties"],
-    chapters: [
-      byId("ch-23-postman-duties-delivery"),
-      byId("ch-26-head-postman-postman-book"),
-      byId("ch-27-letterbox-beat-village-postman"),
-    ],
+    examPapers: ["Paper II — Postal Manual Volume VI Part III"],
+    chapters: mtsSyllabusShelves.p2Vol6,
   },
   {
-    id: "book-official-website-products",
-    title: "India Post Website — Products & Services",
-    shortTitle: "Official Website",
-    tagline: "The syllabus's named reference — word for word",
+    id: "book-p2-vol-vii",
+    title: "Paper II · Postal Manual Volume VII",
+    shortTitle: "Vol VII",
+    tagline: "Syllabus topics (a) to (l)",
     description:
-      "The Products and Services portfolio exactly as the exam syllabus names it — 'Reference: India Post website'. Every product page transcribed word by word, line by line from indiapost.gov.in: the domestic mail family (Letter, Letter Card, Post Card, Book Post, Literature for the Blind, Periodical Post, Registered Newspaper, Gyan Post), India Post Parcel (Retail, Last Mile, Contractual), the Speed Post family with every tariff table, discount structure and transit norm, the guaranteed 24/48 Speed Post, the complete Domestic Tariff table with the Money Order provisions, and International Mail with Retail Post — all as published on the official website (pages last updated 30.10.2026).",
-    edition: "indiapost.gov.in · retrieved 12 Nov 2026",
-    icon: "postman",
+      "The twelve Volume VII topics of Paper II, one chapter each, in syllabus order — from stamps and seals to the 'A' and 'B' orders.",
+    edition: "Vol VII Ch. II, IV and V",
+    icon: "rail",
     palette: {
-      gradient: "from-cyan-600 via-sky-500 to-blue-400",
-      softBanner: "from-cyan-50 via-sky-50 to-blue-50 dark:from-cyan-950/40 dark:via-sky-950/30 dark:to-blue-950/20",
+      gradient: "from-cyan-600 via-teal-500 to-emerald-500",
+      softBanner: "from-cyan-50 via-teal-50 to-emerald-50 dark:from-cyan-950/40 dark:via-teal-950/30 dark:to-emerald-950/20",
       chip: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
       edge: "border-l-cyan-500",
       badge: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-300",
     },
-    examPapers: ["Paper I · Part A — Products & Services (India Post website reference)"],
-    chapters: [
-      byId("ch-35-letter-official-website"),
-      byId("ch-36-lettercard-postcard-bookpost-official"),
-      byId("ch-37-printed-matter-official-website"),
-      byId("ch-38-india-post-parcel-official"),
-      byId("ch-39-speed-post-official"),
-      byId("ch-40-contractual-logistics-official"),
-      byId("ch-41-speed-post-24-48-official"),
-      byId("ch-42-domestic-tariff-money-order-official"),
-      byId("ch-43-international-retail-post-official"),
-    ],
+    examPapers: ["Paper II — Postal Manual Volume VII"],
+    chapters: mtsSyllabusShelves.p2Vol7,
   },
 ];
 
@@ -297,18 +264,30 @@ export const academyLibraryStats = {
     return academyBooks.length;
   },
   get chapters() {
-    return academyChapters.length;
+    return academyBooks.reduce((n, b) => n + b.chapters.length, 0);
   },
   get rules() {
-    return academyChapters.reduce((sum, c) => sum + chapterRuleCount(c), 0);
+    return academyBooks.flatMap((b) => b.chapters).reduce((sum, c) => sum + chapterRuleCount(c), 0);
   },
   get pyqs() {
-    return academyChapters.reduce((sum, c) => sum + c.pyqs.length, 0);
+    return academyBooks.flatMap((b) => b.chapters).reduce((sum, c) => sum + c.pyqs.length, 0);
   },
 };
 
 export function findBookOfChapter(chapterId: string): AcademyBook | null {
-  return academyBooks.find((b) => b.chapters.some((c) => c.id === chapterId)) ?? null;
+  const id = resolveChapterId(chapterId);
+  return academyBooks.find((b) => b.chapters.some((c) => c.id === id)) ?? null;
+}
+
+/** Find a shelf chapter by id — old (pre-syllabus) ids resolve to the
+ *  topic chapter that now carries their content. */
+export function findShelfChapter(chapterId: string): AcademyChapter | null {
+  const id = resolveChapterId(chapterId);
+  for (const book of academyBooks) {
+    const chapter = book.chapters.find((c) => c.id === id);
+    if (chapter) return chapter;
+  }
+  return null;
 }
 
 export function nextChapter(
@@ -497,58 +476,58 @@ export const examPapers: SyllabusPaper[] = [
           {
             label: "Organization of the Department",
             note: "How India Post is run: the Directorate in New Delhi, the Circles, Regions and Divisions — and who commands each level.",
-            chapterIds: ["ch-01-organization-types-of-offices"],
+            chapterIds: ["mts-p1-a-organization"],
           },
           {
             label: "Type of Post Offices",
             note: "Head Office, Sub-Office and Branch Office — the three tiers of a post office family and how money and mail flow between them.",
-            chapterIds: ["ch-01-organization-types-of-offices", "ch-34-definitions-dictionary-vol5"],
+            chapterIds: ["mts-p1-b-types-of-post-offices"],
           },
           {
             label: "Business Hours",
             note: "When counters open and close, Sunday and holiday rules, night post offices and mobile post offices.",
-            chapterIds: ["ch-28-business-hours-night-mobile-offices"],
+            chapterIds: ["mts-p1-c-business-hours"],
           },
           {
             label: "Payment of postage, stamps and stationery",
             note: "Postage stamps, postal stationery, franking and impressed stamps — every legal way to pay for a postal article.",
-            chapterIds: ["ch-04-postage-payment-methods"],
+            chapterIds: ["mts-p1-d-postage-stamps-stationery"],
           },
           {
             label: "General rules as to packing, sealing and posting, manner of affixing postage stamps",
             note: "How an article must be packed, sealed and posted, and how postage stamps must be affixed — the general rules of posting.",
-            chapterIds: ["ch-05-conditions-for-transmission", "ch-06-posting-and-delivery"],
+            chapterIds: ["mts-p1-e-packing-sealing-posting"],
           },
           {
             label: "Methods of address",
             note: "Writing addresses correctly, certificates of posting, window delivery and recall of posted articles.",
-            chapterIds: ["ch-29-methods-of-address-certificate-of-posting"],
+            chapterIds: ["mts-p1-f-methods-of-address"],
           },
           {
             label: "Post boxes and Post bags",
             note: "Rented post boxes and post bags at the office, and window delivery of mail to the box holders.",
-            chapterIds: ["ch-30-post-boxes-post-bags-window-delivery"],
+            chapterIds: ["mts-p1-g-post-boxes-post-bags"],
           },
           {
             label: "Duties of Letter Box peon",
             note: "The official who clears letter boxes on a fixed schedule and brings the mail inside — his duties and timings.",
-            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+            chapterIds: ["mts-p1-h-letter-box-peon"],
           },
           {
             label: "Official postal articles",
             note: "On-India-Post service: service stamps, official postal articles and how government mail moves.",
-            chapterIds: ["ch-31-official-postal-articles-service-stamps"],
+            chapterIds: ["mts-p1-i-official-postal-articles"],
           },
           {
             label: "Prohibited postal articles",
             note: "What may never be posted, what is injurious, and what happens when a prohibited article is detected.",
-            chapterIds: ["ch-32-prohibited-articles-complete-list"],
+            chapterIds: ["mts-p1-j-prohibited-postal-articles"],
           },
           {
             label: "Products and Services: Mails, Banking & Remittances, Insurance, Stamps and Business",
             note: "The full current India Post portfolio, exactly as published on the official India Post website.",
             reference: "India Post website",
-            chapterIds: ["ch-33-products-services-india-post"],
+            chapterIds: ["mts-p1-k-products-and-services", ...mtsSyllabusShelves.p1TopicK.map((c) => c.id)],
           },
         ],
       },
@@ -560,9 +539,9 @@ export const examPapers: SyllabusPaper[] = [
         partLabel: "A",
         items: [
           {
-            label: "Definitions (Rules 1-57)",
+            label: "Definitions",
             note: "The Volume V dictionary — every office, bag, bundle, slip and order of the mail machine, from Head Office to trial card.",
-            chapterIds: ["ch-34-definitions-dictionary-vol5"],
+            chapterIds: ["mts-p1-vol5-a-definitions"],
           },
         ],
       },
@@ -662,42 +641,42 @@ export const examPapers: SyllabusPaper[] = [
           {
             label: "Delivery of mails",
             note: "When and how articles are delivered — ordinary, registered and special delivery.",
-            chapterIds: ["ch-06-posting-and-delivery"],
+            chapterIds: ["mts-p2-guide-a-delivery-of-mails"],
           },
           {
             label: "Refusal of article",
             note: "What the postman does when the addressee refuses the article or the charges due on it.",
-            chapterIds: ["ch-06-posting-and-delivery"],
+            chapterIds: ["mts-p2-guide-b-refusal"],
           },
           {
             label: "Payment of eMoney Order",
             note: "How an e-Money Order is paid to the payee — identity check, witness and receipt.",
-            chapterIds: ["ch-10-money-order-service", "ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-guide-c-emoney-order-payment"],
           },
           {
             label: "Redirection",
             note: "Forwarding mail to a new address and the redirection fee rules.",
-            chapterIds: ["ch-07-redirection-and-return"],
+            chapterIds: ["mts-p2-guide-d-redirection"],
           },
           {
             label: "Instruction regarding address change",
             note: "What a customer must do when they change their address, and what the office then does.",
-            chapterIds: ["ch-07-redirection-and-return", "ch-29-methods-of-address-certificate-of-posting"],
+            chapterIds: ["mts-p2-guide-e-change-of-address"],
           },
           {
             label: "Articles addressed to a deceased person",
             note: "Delivery rules when the addressee has died — the nearest-relative rule and the return flow.",
-            chapterIds: ["ch-06-posting-and-delivery", "ch-07-redirection-and-return"],
+            chapterIds: ["mts-p2-guide-f-deceased"],
           },
           {
             label: "Liability to detention to certain mails",
             note: "Which mails may be legally detained — unpaid postage, prohibited and suspected articles.",
-            chapterIds: ["ch-05-conditions-for-transmission", "ch-32-prohibited-articles-complete-list"],
+            chapterIds: ["mts-p2-guide-g-detention"],
           },
           {
             label: "Facilities provided by Postmen in rural areas",
             note: "What the village postman carries to the doorstep: mail, stamps, forms, small savings and more.",
-            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+            chapterIds: ["mts-p2-guide-h-rural-facilities"],
           },
         ],
       },
@@ -710,92 +689,92 @@ export const examPapers: SyllabusPaper[] = [
           {
             label: "Head Postman",
             note: "The senior postman who leads the delivery staff, allots the beats and checks their work.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-a-head-postman"],
           },
           {
             label: "Knowledge of Postal Business",
             note: "The postal knowledge a postman must carry to serve the public correctly on his beat.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-b-knowledge-of-postal-business"],
           },
           {
             label: "Supply of forms to be carried out",
             note: "The forms a postman carries with him on the beat so the public does not have to visit the office.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-c-supply-of-forms"],
           },
           {
             label: "Sale of stamps",
             note: "Selling postage stamps and postal stationery while on the beat.",
-            chapterIds: ["ch-23-postman-duties-delivery"],
+            chapterIds: ["mts-p2-vol6-d-sale-of-stamps"],
           },
           {
             label: "Postman's Book",
             note: "The postman's daily record of every article issued to him for delivery and how each was disposed of.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-e-postmans-book"],
           },
           {
             label: "Address to be noted on Postal Articles",
             note: "How the address is noted on articles taken out for delivery.",
-            chapterIds: ["ch-23-postman-duties-delivery", "ch-29-methods-of-address-certificate-of-posting"],
+            chapterIds: ["mts-p2-vol6-f-address-to-be-noted"],
           },
           {
             label: "Damaged articles to be noticed",
             note: "Noticing and reporting damaged articles before and after delivery, so blame is fixed correctly.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-g-damaged-articles"],
           },
           {
             label: "Receipts for articles issued for delivery",
             note: "Signed receipts for every registered and insured article issued to the postman.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-h-receipts-for-articles"],
           },
           {
             label: "Book of receipts for intimations and notices delivery",
             note: "The record book of receipts for intimations and notices delivered to addressees.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-i-book-of-receipts-intimations"],
           },
           {
             label: "Instruction for delivery",
             note: "The official delivery instructions — signatures, timing, route and proof of delivery.",
-            chapterIds: ["ch-23-postman-duties-delivery"],
+            chapterIds: ["mts-p2-vol6-j-instructions-for-delivery"],
           },
           {
             label: "Realization of postage before delivery",
             note: "Collecting unpaid or short-paid postage before the article is handed over.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-k-realisation-of-postage"],
           },
           {
             label: "Receipts of addresses for registered",
             note: "The addressee's signature that proves a registered article was delivered.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-l-receipts-for-registered"],
           },
           {
             label: "Delivery to illiterate addressees, Pardanashin women",
             note: "Delivery through a witness who signs for an illiterate addressee, and the special care due to Pardanashin women.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-m-illiterate-pardanashin"],
           },
           {
             label: "Delivery of insured articles addressed to minors",
             note: "Insured articles for minors are delivered to the guardian, never to the child.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-n-insured-to-minors"],
           },
           {
             label: "Payment of e-Money Orders",
             note: "Paying e-Money Orders on the beat — identity checks, witnesses and receipts.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-o-payment-of-emo"],
           },
           {
             label: "e-Money Orders addressed to minors",
             note: "Money orders addressed to minors are paid to the guardian.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-p-emo-to-minors"],
           },
           {
             label: "Payment of e-MO and delivery of registered letters to lunatics",
             note: "Payment and registered-delivery rules for addressees of unsound mind — handled with the same special-addressee care.",
-            chapterIds: ["ch-26-head-postman-postman-book"],
+            chapterIds: ["mts-p2-vol6-q-lunatics"],
           },
           {
             label: "Duties of Village Postman",
             note: "The village postman's full day — mail, stamps, forms, savings and government services at the village door.",
-            chapterIds: ["ch-27-letterbox-beat-village-postman"],
+            chapterIds: ["mts-p2-vol6-r-village-postman"],
           },
         ],
       },
@@ -808,62 +787,62 @@ export const examPapers: SyllabusPaper[] = [
           {
             label: "Stamps and Seals",
             note: "The date stamps and seals a mail office uses — their custody, use and care.",
-            chapterIds: ["ch-24-mail-guard-responsibilities"],
+            chapterIds: ["mts-p2-vol7-a-stamps-and-seals"],
           },
           {
             label: "Portfolio and its contents",
             note: "The mail guard's portfolio — the wallet of forms, the journal and the documents he carries on the train.",
-            chapterIds: ["ch-24-mail-guard-responsibilities"],
+            chapterIds: ["mts-p2-vol7-b-portfolio"],
           },
           {
             label: "Stationery",
             note: "The forms and stationery supplied to a mail office and its sections for daily work.",
-            chapterIds: ["ch-24-mail-guard-responsibilities"],
+            chapterIds: ["mts-p2-vol7-c-stationery"],
           },
           {
             label: "Preparation of daily report",
             note: "The report a mail office or section prepares at the close of the day's work.",
-            chapterIds: ["ch-24-mail-guard-responsibilities"],
+            chapterIds: ["mts-p2-vol7-d-daily-report"],
           },
           {
             label: "Mail Abstract",
             note: "The daily summary of bags received and dispatched by a mail office, built from the due-mail and dispatch lists.",
-            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+            chapterIds: ["mts-p2-vol7-e-mail-abstract"],
           },
           {
             label: "Exchange of Mails",
             note: "How bags are handed over and taken over between offices and sections — always against signatures.",
-            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+            chapterIds: ["mts-p2-vol7-f-exchange-of-mails"],
           },
           {
             label: "Cage TB",
             note: "The locked van compartment that carries many bags past every intermediate section, untouched, to the destination.",
-            chapterIds: ["ch-34-definitions-dictionary-vol5", "ch-25-mail-bags-transit-network"],
+            chapterIds: ["mts-p2-vol7-g-cage-tb"],
           },
           {
             label: "Disposal of Mails addressed to a section or a mail office",
             note: "How mails addressed to a section or a mail office are disposed of on arrival.",
-            chapterIds: ["ch-21-rms-operations-mail-transmission"],
+            chapterIds: ["mts-p2-vol7-h-disposal-of-mails"],
           },
           {
             label: "Closing of transit bags",
             note: "Sealing and closing the transit bags that carry several bags together for one destination.",
-            chapterIds: ["ch-25-mail-bags-transit-network"],
+            chapterIds: ["mts-p2-vol7-i-closing-transit-bags"],
           },
           {
             label: "Duties and responsibilities of Mail Guard/Agent",
             note: "The custodian of the mail in transit — his journal, his custody and his legal responsibility.",
-            chapterIds: ["ch-24-mail-guard-responsibilities"],
+            chapterIds: ["mts-p2-vol7-j-mail-guard-duties"],
           },
           {
             label: "Final duties before quitting Van or office",
             note: "The final checks before quitting the van or office — bags, seals, journal and handover.",
-            chapterIds: ["ch-24-mail-guard-responsibilities"],
+            chapterIds: ["mts-p2-vol7-k-final-duties"],
           },
           {
-            label: "'A' order and 'B' order",
+            label: "‘A’ order and ‘B’ order",
             note: "A orders alter sorting lists; B orders guide duties on every other subject — both issued by the Superintendent RMS.",
-            chapterIds: ["ch-34-definitions-dictionary-vol5"],
+            chapterIds: ["mts-p2-vol7-l-a-and-b-orders"],
           },
         ],
       },
@@ -1252,11 +1231,7 @@ export function getExamTrack(id: string | null | undefined): ExamTrack {
  * below teach under Paper I. They are cross-referenced so each paper's
  * study list matches the official syllabus exactly.
  */
-export const CHAPTER_CROSS_REFERENCES: Record<string, string> = {
-  "ch-06-posting-and-delivery": "Paper II",
-  "ch-07-redirection-and-return": "Paper II",
-  "ch-10-money-order-service": "Paper II",
-};
+export const CHAPTER_CROSS_REFERENCES: Record<string, string> = {};
 
 /** "PAPER_II" → "Paper II" (matches the chapter.paper tagging). */
 export function paperLabel(code: string): string {

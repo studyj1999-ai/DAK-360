@@ -17,6 +17,7 @@ import BackBar from "./BackBar";
 import type { AcademyChapter } from "@/data/academyChapters";
 import {
   academyBooks,
+  findShelfChapter,
   examTracks,
   findBookOfChapter,
   getExamTrack,
@@ -92,7 +93,7 @@ export default function AcademyWorkspace({
   // key per deep-link nonce), so the chapter is resolved once at mount —
   // no setState-in-effect, and no stale view when the link changes.
   const deepBook = initialChapterId ? findBookOfChapter(initialChapterId) : null;
-  const deepChapter = deepBook?.chapters.find((candidate) => candidate.id === initialChapterId) ?? null;
+  const deepChapter = initialChapterId && deepBook ? findShelfChapter(initialChapterId) : null;
   const [view, setView] = useState<View>(initialView ?? (deepChapter ? "chapter" : "exams"));
   const [viewHistory, setViewHistory] = useState<View[]>([]);
   const [chapter, setChapter] = useState<AcademyChapter | null>(deepChapter);

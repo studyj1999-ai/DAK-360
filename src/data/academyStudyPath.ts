@@ -14,6 +14,8 @@
  * the Academy library (academyChapters + academyGkMathsNotes).
  */
 
+import { resolveChapterId } from "./academySyllabusMts";
+
 export type StudyPathLessonKind = "chapter" | "gkmaths";
 
 export interface StudyPathUnit {
@@ -612,7 +614,24 @@ const paper2Manual7Section: StudyPathSection = {
    THE PATH — one ordered list, then helpers
    ════════════════════════════════════════════════════════════════════ */
 
-export const studyPathSections: StudyPathSection[] = [
+/** Chapter ids saved before the syllabus re-arrangement resolve to the
+ *  topic chapters that now carry their content (academySyllabusMts):
+ *  normalised once here so every read-check, stat and deep link speaks
+ *  the same chapter ids the shelf and the progress store use. */
+const withResolvedChapters = (sections: StudyPathSection[]): StudyPathSection[] =>
+  sections.map((section) => ({
+    ...section,
+    units: section.units.map((unit) =>
+      unit.lesson.kind === "chapter" && unit.lesson.chapterIds
+        ? {
+            ...unit,
+            lesson: { ...unit.lesson, chapterIds: unit.lesson.chapterIds.map(resolveChapterId) },
+          }
+        : unit
+    ),
+  }));
+
+export const studyPathSections: StudyPathSection[] = withResolvedChapters([
   paper1GuideSection,
   paper1Manual5Section,
   paper1GkSection,
@@ -620,7 +639,7 @@ export const studyPathSections: StudyPathSection[] = [
   paper2GuideSection,
   paper2Manual6Section,
   paper2Manual7Section,
-];
+]);
 
 /** Total syllabus topics on the path. */
 export const studyPathUnitTotal = studyPathSections.reduce(
