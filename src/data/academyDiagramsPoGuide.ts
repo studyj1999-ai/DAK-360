@@ -16,7 +16,10 @@ import type { ChapterVisualPack } from "./academyDiagrams";
 
 // ============================================================================
 // CHAPTER 1 — Organization of the Department & Types of Post Offices
-// (PO Guide Part I, Section I, Clauses 1-2; Postal Manual Vol V Ch. I)
+// (PO Guide Part I, Section I, Clauses 1-4; Postal Manual Vol V Ch. I)
+// Includes the night post office (Clause 3) and mobile post office
+// (Clause 4) diagrams, moved here from Chapter 28 when those lessons
+// merged into this chapter.
 // ============================================================================
 
 const ch01: ChapterVisualPack = {
@@ -147,6 +150,107 @@ const ch01: ChapterVisualPack = {
       ],
     },
     {
+      kind: "flow",
+      id: "ch01-accounting-flow",
+      title: "The account chain — where each office's money goes",
+      caption:
+        "A Branch Office's daily account travels to its account office (a Sub-Office or Head Office); the Head Office answers to the Postal Accounts Office.",
+      tone: "emerald",
+      steps: [
+        {
+          label: "Branch Office",
+          sub: "Daily account to its account office — an SO or an HO",
+        },
+        {
+          label: "Sub-Office",
+          sub: "Accounts to its Head Office only",
+        },
+        {
+          label: "Head Office",
+          sub: "Principal office for its group of offices",
+        },
+        {
+          label: "Postal Accounts Office",
+          sub: "Receives and audits the Head Office accounts",
+        },
+      ],
+    },
+    {
+      kind: "timeline",
+      id: "ch01-night-office-evening",
+      title: "One evening at a night post office",
+      caption:
+        "The DG-approved extended hours, and the inner clocks that close earlier than the counter itself.",
+      tone: "amber",
+      events: [
+        {
+          when: "6:00 PM",
+          label: "Last TMO payment",
+          sub: "Telegraphic money orders are paid up to 6 PM",
+        },
+        {
+          when: "7:00 PM",
+          label: "Last Savings Bank deposit",
+          sub: "SB deposits and cash certificate sales, weekdays only",
+        },
+        {
+          when: "8:30 PM",
+          label: "Counter closes",
+          sub: "The ceiling up to which the Director-General may extend hours",
+        },
+        {
+          when: "Sundays",
+          label: "One shift, 10:00 to 17:00",
+          sub: "No delivery, no money-order payment, no Savings Bank work",
+        },
+        {
+          when: "All days",
+          label: "Mobile PO evening rounds",
+          sub: "Late posting per the published route schedule",
+        },
+      ],
+    },
+    {
+      kind: "compare",
+      id: "ch01-three-late-channels",
+      title: "Three ways to post after hours",
+      caption:
+        "The ordinary office, the night post office and the mobile post office compared on closing time, Sundays and business.",
+      tone: "violet",
+      columns: [
+        {
+          label: "Ordinary post office",
+          sub: "Hours fixed by the Head of the Circle",
+          rows: [
+            "Closes at the notified counter hours",
+            "Closed on Sundays and post office holidays",
+            "Registered, insured, VP and TMO booked 6 to 7 hours",
+            "Late-fee posting window at important offices",
+          ],
+        },
+        {
+          label: "Night Post Office",
+          sub: "Extended by the Director-General",
+          rows: [
+            "Open up to 8:30 PM",
+            "Sundays: one shift, 10:00 to 17:00",
+            "Registered, VP, TMO, IPO and stamps in extended hours",
+            "SB deposits to 7 PM, TMO payment to 6 PM",
+          ],
+        },
+        {
+          label: "Mobile Post Office",
+          sub: "A van on a published route",
+          rows: [
+            "Evening rounds at different timings",
+            "Closed on Sundays and postal holidays",
+            "Registered letter mail and air parcels; never insured or VP",
+            "Madras and Nagpur vans also booked money orders",
+          ],
+        },
+      ],
+    },
+    {
       kind: "statgrid",
       id: "ch01-network-figures",
       title: "The network in figures",
@@ -168,7 +272,7 @@ const ch01: ChapterVisualPack = {
       value: "1,64,999",
       numeric: 164999,
       sub: "The largest postal network in the world",
-      source: "India Post — official network figures (indiapost.gov.in)",
+      source: "India Post — official network figures (indiapost.gov.in, as on 31 March 2025)",
     },
     {
       label: "Rural post offices",
@@ -196,6 +300,25 @@ const ch01: ChapterVisualPack = {
       numeric: 54,
       sub: "Each headed by a Postmaster General",
       source: "India Post — Organisation (official website)",
+    },
+    {
+      label: "Night post office ceiling",
+      value: "8:30 PM",
+      sub: "Extension sanctioned by the Director-General",
+      source: "PO Guide Part I, Section I, Clause 3",
+    },
+    {
+      label: "Sunday shift at night post offices",
+      value: "10:00 to 17:00",
+      sub: "One shift; delivery, MO and SB suspended",
+      source: "PO Guide Part I, Section I, Clause 3(iii)",
+    },
+    {
+      label: "Cities served by Mobile Post Offices",
+      value: "12",
+      numeric: 12,
+      sub: "From Bombay to Bhilai Industrial Township",
+      source: "PO Guide Part I, Section I, Clause 4",
     },
   ],
 };
