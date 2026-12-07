@@ -74,13 +74,48 @@ function numbered(sections: ChapterSection[]): ChapterSection[] {
   return sections.map((s, i) => ({ ...s, heading: `${i + 1}. ${s.heading}` }));
 }
 
+/**
+ * Keep the syllabus composer deterministic when several source chapters
+ * contribute the same classic study item.  Manual chapters often repeat a
+ * rule or PYQ as context; the single-layer reader should show that item once
+ * while retaining its first syllabus placement.
+ */
+function uniqueBy<T>(items: T[], keyOf: (item: T) => string): T[] {
+  const seen = new Set<string>();
+  return items.filter((item) => {
+    const key = keyOf(item);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function studyItemKey(item: unknown): string {
+  if (item && typeof item === "object") {
+    const record = item as Record<string, unknown>;
+    if (typeof record.id === "string" && record.id) return `id:${record.id}`;
+    if (typeof record.question === "string" && record.question) return `question:${record.question}`;
+    if (typeof record.ruleNumber === "string" && record.ruleNumber) {
+      return `rule:${record.ruleNumber}|${record.source ?? ""}|${record.ruleText ?? record.text ?? ""}`;
+    }
+    if (typeof record.title === "string" && record.title) {
+      return `title:${record.title}|${record.source ?? ""}|${record.text ?? record.body ?? ""}`;
+    }
+    if (typeof record.text === "string" && record.text) return `text:${record.text}`;
+  }
+  return JSON.stringify(item);
+}
+
 function build(spec: TopicSpec, index: number): AcademyChapter {
   const base = SRC[short(spec.source)];
   const sections = numbered(spec.picks.map(resolvePick));
-  const tails = [...(spec.classicTail ? [base.id] : []), ...(spec.extraTails ?? []).map(short)];
+  const tails = [...(spec.classicTail ? [base.id] : []), ...(spec.extraTails ?? []).map(short)].filter(
+    (id, tailIndex, all) => all.indexOf(id) === tailIndex,
+  );
   const tailChapters = tails.map((id) => SRC[id]);
   const brief = spec.brief ?? base.brief;
-  const fromTails = <T,>(get: (c: AcademyChapter) => T[] | undefined): T[] => tailChapters.flatMap((c) => get(c) ?? []);
+  const fromTails = <T,>(get: (c: AcademyChapter) => T[] | undefined): T[] =>
+    uniqueBy(tailChapters.flatMap((c) => get(c) ?? []), studyItemKey);
   return {
     ...base,
     id: spec.id,
@@ -109,7 +144,10 @@ function build(spec: TopicSpec, index: number): AcademyChapter {
     examFocus: fromTails((c) => c.examFocus),
     pyqs: fromTails((c) => c.pyqs),
     memoryTricks: fromTails((c) => c.memoryTricks),
-    oneMinuteRevision: tailChapters.map((c) => c.oneMinuteRevision).filter(Boolean).join(" "),
+    oneMinuteRevision: uniqueBy(
+      tailChapters.map((c) => c.oneMinuteRevision).filter(Boolean),
+      (text) => text,
+    ).join(" "),
   };
 }
 
