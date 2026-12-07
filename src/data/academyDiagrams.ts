@@ -164,6 +164,7 @@ import { visualPacksPoGuide } from "./academyDiagramsPoGuide";
 import { visualPacksPoGuideLate } from "./academyDiagramsPoGuideLate";
 import { visualPacksPosb } from "./academyDiagramsPosb";
 import { visualPacksRms } from "./academyDiagramsRms";
+import { visualPacksOfficial } from "./academyDiagramsOfficial";
 
 /** Every chapter that has a visual pack, in book order. */
 export const chapterVisualPacks: ChapterVisualPack[] = [
@@ -171,6 +172,7 @@ export const chapterVisualPacks: ChapterVisualPack[] = [
   ...visualPacksPoGuideLate,
   ...visualPacksPosb,
   ...visualPacksRms,
+  ...visualPacksOfficial,
 ];
 
 const packIndex = new Map(chapterVisualPacks.map((pack) => [pack.chapterId, pack]));

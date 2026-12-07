@@ -47,6 +47,14 @@ export const sections: ChapterSection[] = [
         text: "A letter box is the Post Office's front door to the public, and the Department treats its clearance with the same seriousness as cash handling: named attendants, a printed timetable, keys in strict custody — and, since the 2021 revision, an electronic witness for every clearance. Rules 116 to 118 build that system, rule by rule.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/india-post-letter-box-anand.jpg",
+        alt: "India Post letter box at Anand Head Office in Gujarat",
+        caption: "A real India Post letter box anchors the collection lesson. Collection times, clearance records and attendant duties come from the cited manual rules, not from the photograph.",
+        credit: "India Post Letter Box at Anand Head Office — Niraj Hitesh Chauhan / Wikimedia Commons — CC BY-SA 4.0",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:India_Post_Letter_Box.jpg",
+      },
+      {
         kind: "quote",
         label: "Rule 116 — duties of letter-box attendants (as printed)",
         text: "Letter-box attendants are required to know the hours at which the letter-boxes in their beats are cleared and at which mails are despatched from, and delivered at, the post office. It is their duty punctually to clear the letter-boxes in their beats, and also to bring to the postmaster's notice any damage to, or defect in, any letter-box that may be observed by them.",

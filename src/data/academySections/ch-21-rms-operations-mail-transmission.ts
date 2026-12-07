@@ -40,6 +40,14 @@ export const sections: ChapterSection[] = [
         text: "Post offices accept mail from the public; the Railway Mail Service moves it. The RMS network works round the clock, in shifts, over the whole country — carrying sealed bags between offices, sorting their contents en route, and handing them on at every interchange. Two books govern it: Postal Manual Volume V for the general regulations and Volume VII for the RMS-specific rules. Everything in this chapter stands on one definition.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/nasik-road-rms.jpg",
+        alt: "Railway Mail Service setting at Nasik Road railway station",
+        caption: "Context image: an India-specific Railway Mail Service setting. Use the original flow diagrams for current sorting, bag and dispatch rules; the photograph is not a procedural manual.",
+        credit: "Nasik Road railway station — Railway Mail Service — Wikimedia Commons — licence on file page",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Nasik_Road_railway_station_-_Railway_Mail_Service.jpg",
+      },
+      {
         kind: "quote",
         label: "Vol V Rule 2 — what 'RMS' actually means",
         text: "RMS means the service responsible for the carriage of mails by rail, road, river and air and for the collection and distribution of mails received from Post Offices by Mail Offices and sections.",

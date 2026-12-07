@@ -40,6 +40,14 @@ export const sections: ChapterSection[] = [
         text: "The international shelf keeps four product families apart: the letter-post family — letters, postcards, printed papers and literature for the blind; the parcel family organised by speed of conveyance; EMS, the fastest documented service; and the International Tracked Packet Service, sitting between letter post and parcel for lightweight goods. This section takes the letter-post family first, as the official page does, then the limits and the export channel built on top of it.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/international-cn22-example.jpg",
+        alt: "International parcel label with a customs declaration example",
+        caption: "International customs example from outside India: use it to recognise declaration fields, not as an India Post CN22/CN23 specimen. India-specific forms and current rules remain linked below.",
+        credit: "USPS First Class Package International with Customs Declaration CN 22 — Wikimedia Commons — public domain",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:USPS_First_Class_Pkg_Intl_USA-D_with_Customs_Declaration_CN_22.jpg",
+      },
+      {
         kind: "concept",
         title: "The letter-post family",
         lead: "What the counter books for abroad",

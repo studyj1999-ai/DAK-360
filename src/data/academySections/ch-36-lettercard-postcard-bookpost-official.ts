@@ -43,6 +43,14 @@ export const sections: ChapterSection[] = [
         text: "The Letter Card page begins with what the thing is — a sheet of letter paper, folded and gummed — then fixes its sizes both unfolded and folded, its flaps, the conditions of its use, and the price of breaking any of them. This section follows that order.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/1980-indian-army-postcard.jpg",
+        alt: "Historical Indian Army postcard showing an open postcard format",
+        caption: "Historical postcard example: useful for recognising an open postcard format, but not evidence of current dimensions, rates or product conditions.",
+        credit: "1980 Indian Army postcard — Wikimedia Commons — CC0 1.0",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:1980_indian_army_post_card.jpg",
+      },
+      {
         kind: "definition",
         term: "Letter card",
         text: "A sheet of paper of the kind ordinarily used for letter writing, suitably folded and gummed.",

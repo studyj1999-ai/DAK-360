@@ -46,6 +46,14 @@ export const sections: ChapterSection[] = [
         text: "The page opens with the product's identity and its test. The Post Office offers India Post Parcel-Retail to individual and bulk customers, every parcel is treated as an accountable item, and the Registered Parcel Service which was earlier in operation has now been reintroduced as India Post Parcel (Retail). Then comes the rule that decides what enters the parcel stream.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/speedpost-ems-label.jpg",
+        alt: "India EMS and Speed Post postal label example",
+        caption: "Context image: a real India EMS/Speed Post label. The current parcel thresholds, tariffs and service promises remain governed by the cited official pages.",
+        credit: "SpeedPostEMS.JPG — Kristoferb / Wikimedia Commons — CC BY-SA 3.0",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:SpeedPostEMS.JPG",
+      },
+      {
         kind: "definition",
         term: "India Post parcel",
         text: "An item shall be treated as an India Post parcel if it complies with at least one of the following: it weighs more than 500 grams; or it has the minimum dimensions — 100 mm in roll form, with the sum of length and twice diameter 170 mm, or 140 × 90 mm in other than roll form, with a tolerance of ±2 mm.",

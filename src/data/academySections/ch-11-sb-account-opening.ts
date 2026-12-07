@@ -46,6 +46,14 @@ export const sections: ChapterSection[] = [
         text: "Every postal savings relationship begins with one account. The Post Office Savings Bank account — POSB in every rule book — is opened with Rs 500 at any of the 1.55 lakh post offices that now run on the Core Banking System, and every other scheme, from RD to PPF, is held and paid through it. This section sets out what the account is and the law it stands on; the sections that follow take up who may open it, how it is opened, and the balance and interest rules that govern it once it exists.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/indian-post-office-context.jpg",
+        alt: "Indian post office building used as contextual study imagery",
+        caption: "Context image: the post-office setting where POSB and small-savings services are delivered. This photograph is illustrative, not evidence of a particular counter procedure.",
+        credit: "An indian post office — Pratheep P S / Wikimedia Commons — CC BY-SA 3.0",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:An_indian_post_office.JPG",
+      },
+      {
         kind: "quote",
         label: "The parent law — Government Savings Promotion Act, 1873",
         text: "All post office small savings schemes operate under the Government Savings Promotion Act 1873 and their respective 2019 scheme rules; deposits carry the sovereign guarantee of the Government of India.",

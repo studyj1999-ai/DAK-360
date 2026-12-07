@@ -90,6 +90,36 @@ function uniqueBy<T>(items: T[], keyOf: (item: T) => string): T[] {
   });
 }
 
+/** Remove only exact repeated teaching blocks inside one composed chapter. */
+function blockIdentity(block: ChapterSectionBlock): string {
+  const clean = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(clean);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(
+        Object.entries(value as Record<string, unknown>)
+          .filter(([key]) => !["source", "origin", "credit", "creditUrl"].includes(key))
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([key, nested]) => [key, clean(nested)]),
+      );
+    }
+    return value;
+  };
+  return JSON.stringify(clean(block));
+}
+
+function deduplicateSectionBlocks(sections: ChapterSection[]): ChapterSection[] {
+  const seen = new Set<string>();
+  return sections.map((section) => ({
+    ...section,
+    blocks: section.blocks.filter((block) => {
+      const key = blockIdentity(block);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }),
+  }));
+}
+
 function studyItemKey(item: unknown): string {
   if (item && typeof item === "object") {
     const record = item as Record<string, unknown>;
@@ -108,7 +138,7 @@ function studyItemKey(item: unknown): string {
 
 function build(spec: TopicSpec, index: number): AcademyChapter {
   const base = SRC[short(spec.source)];
-  const sections = numbered(spec.picks.map(resolvePick));
+  const sections = deduplicateSectionBlocks(numbered(spec.picks.map(resolvePick)));
   const tails = [...(spec.classicTail ? [base.id] : []), ...(spec.extraTails ?? []).map(short)].filter(
     (id, tailIndex, all) => all.indexOf(id) === tailIndex,
   );
