@@ -13,6 +13,13 @@
  * they belong, and material from the India Post website is woven in
  * beside the book's text instead of living on a separate page.
  *
+ * Single-layer chapters (owner request): the classic study material —
+ * the diagram board, the official-volume extracts, the reference
+ * tables, the deep-dive notes and the rule cards — is woven into the
+ * section that teaches its topic (see academyChapterTail), so a
+ * structured chapter is one continuous layer of study material with no
+ * separate study pages appended after the lesson.
+ *
  * Chapters still on the legacy prose fields get the same discipline with
  * standard textbook headings: Introduction, the complete lesson, the
  * official extracts, the important rules, Points to remember, Previous
@@ -82,6 +89,7 @@ import {
 } from "@/data/academyLibrary";
 import { getChapterVisualPack, type ChapterVisualPack } from "@/data/academyDiagrams";
 import { getStudyPack } from "@/data/academyStudyPacks";
+import { weaveChapterTail, type WovenTailItem } from "@/components/dakos/academyChapterTail";
 import {
   ChapterDiagramBoard,
   ChapterOfficialDataStrip,
@@ -671,6 +679,97 @@ function SectionBlockView({
   );
 }
 
+/* ── The rule card — the verbatim manual rule with its plain-words decode.
+   Rendered in the legacy rules page and, in single-layer chapters, woven
+   into the section that teaches the rule's topic. */
+
+function RuleCardView({ rule, tone, number }: { rule: ImportantRule; tone: number; number?: number }) {
+  const tint = RULE_TINTS[tone % RULE_TINTS.length];
+  const blocks = rule.ruleText.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+  return (
+    <div className={`overflow-hidden rounded-2xl border bg-card shadow-sm ${tint.edge}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${tint.head}`}>
+        <span className={`inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] ${tint.label}`}>
+          {number != null ? (
+            <>
+              <span className={`grid h-6 w-6 place-items-center rounded-full ${tint.chip} text-[10px] font-black text-white shadow-sm`} aria-hidden>
+                {number}
+              </span>
+              <Scale className="h-3.5 w-3.5 shrink-0" />
+            </>
+          ) : (
+            <span className={`grid h-6 w-6 place-items-center rounded-full ${tint.chip} text-white shadow-sm`} aria-hidden>
+              <Scale className="h-3 w-3" />
+            </span>
+          )}
+          <span className="break-words [overflow-wrap:anywhere]">{ruleCardTitle(rule)}</span>
+        </span>
+        <span className="font-mono text-[10px] text-muted-foreground">{displayRuleNumber(rule.source)}</span>
+      </div>
+      <div className="space-y-3.5 p-4 sm:p-5">
+        {blocks.map((block, bi) => (
+          <p key={bi} className={`border-l-2 ${tint.quote} pl-3 text-sm font-semibold leading-7 italic`}>
+            {block}
+          </p>
+        ))}
+        <p className="pl-3 text-[13px] leading-6 text-muted-foreground">
+          <span className="font-black uppercase tracking-[0.12em] text-[10px]">In plain words — </span>
+          {rule.plainExplanation}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ── The woven tail — one classic study item rendered inside the section
+   that teaches its topic: an unreferenced diagram, an official-volume
+   extract, a reference table, a deep-dive note or a rule card. */
+
+function WovenTailItemView({ item, toneIndex }: { item: WovenTailItem; toneIndex: number }) {
+  if (item.kind === "rule") {
+    return <RuleCardView rule={item.rule} tone={toneIndex} />;
+  }
+  if (item.kind === "diagram") {
+    return (
+      <SectionBlockView
+        block={{ kind: "diagram", diagramId: item.diagramId }}
+        toneIndex={toneIndex}
+        pack={getChapterVisualPack(item.packId)}
+      />
+    );
+  }
+  if (item.kind === "extract") {
+    return (
+      <SectionBlockView
+        block={{
+          kind: "card",
+          title: item.heading,
+          text: item.text,
+          source: item.origin ? `${item.origin} — ${item.source}` : item.source,
+        }}
+        toneIndex={toneIndex}
+        pack={null}
+      />
+    );
+  }
+  if (item.kind === "addendum") {
+    return (
+      <SectionBlockView
+        block={{ kind: "card", title: `Study deeper — ${item.heading}`, text: item.text }}
+        toneIndex={toneIndex}
+        pack={null}
+      />
+    );
+  }
+  return (
+    <SectionBlockView
+      block={{ kind: "table", title: item.title, columns: item.columns, rows: item.rows, source: item.source }}
+      toneIndex={toneIndex}
+      pack={null}
+    />
+  );
+}
+
 export default function AcademyChapterReader({
   book,
   chapter,
@@ -764,6 +863,15 @@ export default function AcademyChapterReader({
   const sections = chapter.sections ?? [];
   const sectionsMode = sections.length > 0;
 
+  // Single-layer chapters: the classic study material — diagrams without
+  // a home in the sections, official-volume extracts, reference tables,
+  // deep-dive notes and rule cards — is woven into the section that
+  // teaches its topic. Deterministic: the same weave on every load.
+  const wovenTail = useMemo(
+    () => (sectionsMode ? weaveChapterTail(chapter, sections) : []),
+    [chapter, sections, sectionsMode]
+  );
+
   // Dictionary chapters (ch-34): the verbatim rule cards ARE the chapter.
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
@@ -799,18 +907,12 @@ export default function AcademyChapterReader({
         list.push({ kind: "dictionary", label: `Definitions (${dictionary.length})` });
       }
       sections.forEach((section) => list.push({ kind: "section", label: section.heading, section }));
-      // The classic study pages follow the sections: the woven sections
-      // lead with the story, then the chapter's own diagram board,
-      // official-volume extracts and rule cards close it out. A structured
-      // rewrite adds its sections to the chapter — it never replaces the
-      // study pages the chapter already carried.
-      tailVisualPacks.forEach((t) => list.push({ kind: "diagrams", label: "Diagrams and official data", packId: t.id }));
-      tailStudyPacks.forEach((t) =>
-        list.push({ kind: "volumes", label: t.pack.sectionLabel ?? "From the official volumes", packId: t.id })
-      );
-      if (!hasDictionary && rules.length > 0) {
-        list.push({ kind: "rules", label: `Important rules (${rules.length})` });
-      }
+      // The sections are the chapter's single layer: the classic study
+      // material — diagram board, official-volume extracts, reference
+      // tables, deep-dive notes and rule cards — is woven into the
+      // section that teaches its topic (weaveChapterTail) instead of
+      // following the lesson as separate pages. Owner request: merge the
+      // many layers into one single-layered study material.
     } else {
       if (hasDictionary) list.push({ kind: "bookmap", label: "How the book is organised" });
       if (!hasDictionary)
@@ -1287,6 +1389,16 @@ export default function AcademyChapterReader({
                         pack={p.section?.packChapterId ? getChapterVisualPack(p.section.packChapterId) : visualPack}
                       />
                     ))}
+                    {/* The chapter's classic study material, woven into the
+                        section that teaches its topic — one continuous
+                        layer, nothing appended after the lesson. */}
+                    {wovenTail[p.section ? sections.indexOf(p.section) : -1]?.map((item, wi) => (
+                      <WovenTailItemView
+                        key={`woven-${wi}`}
+                        item={item}
+                        toneIndex={(p.section?.blocks.length ?? 0) + wi}
+                      />
+                    ))}
                   </div>
                 </>
               )}
@@ -1392,34 +1504,9 @@ export default function AcademyChapterReader({
                 <>
                   <SectionHeading index={i + 1} label={`Important rules (${rules.length})`} icon={Scale} tag={chapter.subject} />
                   <div className="space-y-3">
-                    {rules.map((rule, gi) => {
-                      const tint = RULE_TINTS[gi % RULE_TINTS.length];
-                      const blocks = rule.ruleText.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
-                      return (
-                        <div key={rule.ruleNumber} className={`overflow-hidden rounded-2xl border bg-card shadow-sm ${tint.edge}`}>
-                          <div className={`flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 ${tint.head}`}>
-                            <span className={`inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.12em] ${tint.label}`}>
-                              <span className={`grid h-6 w-6 place-items-center rounded-full ${tint.chip} text-[10px] font-black text-white shadow-sm`} aria-hidden>
-                                {gi + 1}
-                              </span>
-                              <Scale className="h-3.5 w-3.5 shrink-0" /> <span className="break-words [overflow-wrap:anywhere]">{ruleCardTitle(rule)}</span>
-                            </span>
-                            <span className="font-mono text-[10px] text-muted-foreground">{displayRuleNumber(rule.source)}</span>
-                          </div>
-                          <div className="space-y-3.5 p-4 sm:p-5">
-                            {blocks.map((block, bi) => (
-                              <p key={bi} className={`border-l-2 ${tint.quote} pl-3 text-sm font-semibold leading-7 italic`}>
-                                {block}
-                              </p>
-                            ))}
-                            <p className="pl-3 text-[13px] leading-6 text-muted-foreground">
-                              <span className="font-black uppercase tracking-[0.12em] text-[10px]">In plain words — </span>
-                              {rule.plainExplanation}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
+                    {rules.map((rule, gi) => (
+                      <RuleCardView key={rule.ruleNumber} rule={rule} tone={gi} number={gi + 1} />
+                    ))}
                   </div>
                 </>
               )}
