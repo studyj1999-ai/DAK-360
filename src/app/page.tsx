@@ -34,6 +34,7 @@ import {
   relativeTimeLabel,
 } from "@/lib/officialOrders";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
+import { APP_VERSION_LABEL } from "@/lib/appVersion";
 import { type UserRole } from "@/data/dakOSData";
 import {
   dismissNotification,
@@ -284,7 +285,7 @@ export default function Home() {
                 DAK <span className="text-[#F5C542]">360</span>
               </div>
               <div className="text-[8px] uppercase tracking-widest text-slate-400">
-                Postal Knowledge & Learning
+                Postal Knowledge &amp; Learning
               </div>
             </div>
           </button>
@@ -369,7 +370,7 @@ export default function Home() {
           })()}
           {/* Version watermark below Settings */}
           <div className="flex items-center justify-between gap-2 px-2 mt-1">
-            <div className="text-[9px] text-slate-400 uppercase tracking-widest">v1.13</div>
+            <div className="text-[9px] text-slate-400 uppercase tracking-widest">{APP_VERSION_LABEL}</div>
             <div className="text-[9px] text-slate-400">DAK 360</div>
           </div>
         </div>
@@ -431,7 +432,7 @@ export default function Home() {
               <span className="hidden sm:inline">Search</span>
               <Badge variant="outline" className="ml-1 hidden py-0 text-[8px] border-white/30 bg-white/5 text-slate-200 sm:inline-flex">⌘K</Badge>
             </Button>
-            {/* Notifications bell — official India Post orders & notices only.
+            {/* Notifications bell — official India Post orders &amp; notices only.
                 Read/dismiss state is persisted, so the badge is an honest unread count. */}
             <div className="relative">
               <Button
@@ -439,7 +440,7 @@ export default function Home() {
                 size="icon"
                 className="relative h-8 w-8 z-30 text-slate-200 hover:bg-white/10 hover:text-white"
                 onClick={() => setNotifOpen((v) => !v)}
-                title="Notifications — official India Post orders & notices"
+                title="Notifications — official India Post orders &amp; notices"
                 aria-label={`Notifications — ${unreadNotifications.length} unread`}
               >
                 <Bell className="h-4 w-4" />
