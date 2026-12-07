@@ -285,7 +285,7 @@ export default function Home() {
                 DAK <span className="text-[#F5C542]">360</span>
               </div>
               <div className="text-[8px] uppercase tracking-widest text-slate-400">
-                Postal Knowledge &amp; Learning
+                Postal Knowledge & Learning
               </div>
             </div>
           </button>
@@ -432,7 +432,7 @@ export default function Home() {
               <span className="hidden sm:inline">Search</span>
               <Badge variant="outline" className="ml-1 hidden py-0 text-[8px] border-white/30 bg-white/5 text-slate-200 sm:inline-flex">⌘K</Badge>
             </Button>
-            {/* Notifications bell — official India Post orders &amp; notices only.
+            {/* Notifications bell — official India Post orders & notices only.
                 Read/dismiss state is persisted, so the badge is an honest unread count. */}
             <div className="relative">
               <Button
@@ -440,7 +440,7 @@ export default function Home() {
                 size="icon"
                 className="relative h-8 w-8 z-30 text-slate-200 hover:bg-white/10 hover:text-white"
                 onClick={() => setNotifOpen((v) => !v)}
-                title="Notifications — official India Post orders &amp; notices"
+                title="Notifications — official India Post orders & notices"
                 aria-label={`Notifications — ${unreadNotifications.length} unread`}
               >
                 <Bell className="h-4 w-4" />
