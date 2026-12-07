@@ -10,6 +10,9 @@
  * always current. All access is guarded for server rendering.
  */
 
+import { findBookOfChapter } from "@/data/academyLibrary";
+import { resolveChapterId } from "@/data/academySyllabusMts";
+
 export interface AcademyProgress {
   read: string[];
   last: { bookId: string; chapterId: string } | null;
@@ -39,10 +42,18 @@ export function loadProgress(): AcademyProgress {
     if (raw) {
       const parsed: unknown = JSON.parse(raw);
       if (isProgress(parsed)) {
-        cached = {
-          read: parsed.read.filter((id): id is string => typeof id === "string"),
-          last: parsed.last ?? null,
-        };
+        // Chapters saved before the syllabus re-arrangement carry old ids:
+        // move them onto the topic chapter that now holds their content.
+        const read = Array.from(
+          new Set(parsed.read.filter((id): id is string => typeof id === "string").map(resolveChapterId))
+        );
+        let last = parsed.last ?? null;
+        if (last && typeof last.chapterId === "string") {
+          const chapterId = resolveChapterId(last.chapterId);
+          const book = findBookOfChapter(chapterId);
+          last = book ? { bookId: book.id, chapterId } : null;
+        }
+        cached = { read, last };
         return cached;
       }
     }

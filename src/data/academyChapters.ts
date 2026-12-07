@@ -192,6 +192,10 @@ export interface ChapterSection {
  *  Guide Part I, Section I"). */
   source?: string;
   blocks: ChapterSectionBlock[];
+  /** Chapter whose visual pack resolves this section's diagram / stats
+   *  blocks (set when a syllabus topic borrows a section from another
+   *  source chapter). Defaults to the reading chapter. */
+  packChapterId?: string;
 }
 
 /** The chapter brief — the tight, woven opening of a premium chapter.
@@ -213,6 +217,13 @@ export interface AcademyChapter {
   subject: string;
   syllabusTopic: string;
   chapterNumber: number;
+  /** Syllabus item letter, e.g. "a" or "k.3" (syllabus-arranged shelves). */
+  syllabusLetter?: string;
+  /** Source chapter this syllabus topic was assembled from. */
+  contentSourceId?: string;
+  /** Source chapters whose classic study pages (diagram board, official
+   *  extracts, rule cards) close this chapter. Defaults to [id]. */
+  tailSources?: string[];
 
   beginnerExplanation: string;
   whyThisTopicExists: string;

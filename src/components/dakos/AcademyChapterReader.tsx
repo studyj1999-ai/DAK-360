@@ -177,6 +177,8 @@ interface ReaderPage {
   label: string;
   /** For "section" pages: the section data itself. */
   section?: ChapterSection;
+  /** For "diagrams" / "volumes" pages: the source chapter whose pack it shows. */
+  packId?: string;
 }
 
 /** The vertical line (px from the viewport top) a section must cross
@@ -735,8 +737,27 @@ export default function AcademyChapterReader({
   // Upgrade layers: the visual pack (infographic diagrams + official
   // data) and the study pack (official-volume extracts, tables, extra
   // rules and extra questions) enrich this chapter's lesson.
-  const visualPack = getChapterVisualPack(chapter.id);
-  const studyPack = getStudyPack(chapter.id);
+  // A syllabus topic chapter borrows its content (and so its packs) from
+  // one or more source chapters; its classic study pages come from the
+  // source chapters listed in tailSources, each attached to one topic only.
+  const visualPack = getChapterVisualPack(chapter.contentSourceId ?? chapter.id);
+  const tailIds = useMemo(() => chapter.tailSources ?? [chapter.id], [chapter]);
+  const tailVisualPacks = useMemo(
+    () => tailIds.map((id) => ({ id, pack: getChapterVisualPack(id) })).filter((t) => t.pack),
+    [tailIds]
+  );
+  const tailStudyPacks = useMemo(
+    () =>
+      tailIds
+        .map((id) => ({ id, pack: getStudyPack(id) }))
+        .filter(
+          (t): t is { id: string; pack: NonNullable<ReturnType<typeof getStudyPack>> } =>
+            !!t.pack &&
+            (t.pack.officialExtracts.length > 0 || t.pack.officialTables.length > 0 || t.pack.deepDiveAddendum.length > 0)
+        ),
+    [tailIds]
+  );
+  const studyPack = tailIds.length > 0 ? getStudyPack(tailIds[0]) : null;
 
   // Structured chapters render their own syllabus-ordered sections; the
   // legacy prose fields stay in the data as the AI assistant's source.
@@ -746,19 +767,13 @@ export default function AcademyChapterReader({
   // Dictionary chapters (ch-34): the verbatim rule cards ARE the chapter.
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
-  const showVolumes =
-    !!studyPack &&
-    (studyPack.officialExtracts.length > 0 ||
-      studyPack.officialTables.length > 0 ||
-      studyPack.deepDiveAddendum.length > 0);
-
   const rules = useMemo(
-    () => [...(chapter.importantRules ?? []), ...(studyPack?.extraRules ?? [])],
-    [chapter, studyPack]
+    () => [...(chapter.importantRules ?? []), ...tailIds.flatMap((id) => getStudyPack(id)?.extraRules ?? [])],
+    [chapter, tailIds]
   );
   const pyqs = useMemo(
-    () => [...chapter.pyqs, ...(studyPack?.extraPyqs ?? [])],
-    [chapter, studyPack]
+    () => [...chapter.pyqs, ...tailIds.flatMap((id) => getStudyPack(id)?.extraPyqs ?? [])],
+    [chapter, tailIds]
   );
   const studyCards = useMemo(
     () =>
@@ -788,10 +803,10 @@ export default function AcademyChapterReader({
       // official-volume extracts and rule cards close it out. A structured
       // rewrite adds its sections to the chapter — it never replaces the
       // study pages the chapter already carried.
-      if (visualPack) list.push({ kind: "diagrams", label: "Diagrams and official data" });
-      if (showVolumes && studyPack) {
-        list.push({ kind: "volumes", label: studyPack.sectionLabel ?? "From the official volumes" });
-      }
+      tailVisualPacks.forEach((t) => list.push({ kind: "diagrams", label: "Diagrams and official data", packId: t.id }));
+      tailStudyPacks.forEach((t) =>
+        list.push({ kind: "volumes", label: t.pack.sectionLabel ?? "From the official volumes", packId: t.id })
+      );
       if (!hasDictionary && rules.length > 0) {
         list.push({ kind: "rules", label: `Important rules (${rules.length})` });
       }
@@ -799,10 +814,10 @@ export default function AcademyChapterReader({
       if (hasDictionary) list.push({ kind: "bookmap", label: "How the book is organised" });
       if (!hasDictionary)
         list.push({ kind: "lesson", label: chapter.syllabusTopic });
-      if (visualPack) list.push({ kind: "diagrams", label: "Diagrams and official data" });
-      if (showVolumes && studyPack) {
-        list.push({ kind: "volumes", label: studyPack.sectionLabel ?? "From the official volumes" });
-      }
+      tailVisualPacks.forEach((t) => list.push({ kind: "diagrams", label: "Diagrams and official data", packId: t.id }));
+      tailStudyPacks.forEach((t) =>
+        list.push({ kind: "volumes", label: t.pack.sectionLabel ?? "From the official volumes", packId: t.id })
+      );
       if (hasDictionary) {
         list.push({ kind: "dictionary", label: `The dictionary (${dictionary.length})` });
       } else if (rules.length > 0) {
@@ -814,11 +829,12 @@ export default function AcademyChapterReader({
     // section practice sets carry their own solved MCQs; this page carries
     // the chapter's year-tagged PYQ bank after them, so nothing that
     // existed before a rewrite is lost.
-    list.push({ kind: "pointers", label: "Points to remember" });
+    if (chapter.examFocus.length > 0) list.push({ kind: "pointers", label: "Points to remember" });
     if (pyqs.length > 0) list.push({ kind: "pyq", label: `Previous year questions (${pyqs.length})` });
-    list.push({ kind: "memory", label: "Memory aids" });
+    if (chapter.memoryTricks.length > 0 || chapter.oneMinuteRevision)
+      list.push({ kind: "memory", label: "Memory aids" });
     return list;
-  }, [chapter.syllabusTopic, dictionary.length, hasDictionary, pyqs.length, rules.length, sections, sectionsMode, showVolumes, studyPack, visualPack]);
+  }, [chapter.syllabusTopic, chapter.examFocus.length, chapter.memoryTricks.length, chapter.oneMinuteRevision, dictionary.length, hasDictionary, pyqs.length, rules.length, sections, sectionsMode, tailStudyPacks, tailVisualPacks]);
 
   const totalPages = pages.length;
   const currentPage = Math.min(page, totalPages - 1);
@@ -1267,7 +1283,7 @@ export default function AcademyChapterReader({
                         key={bi}
                         block={block}
                         toneIndex={bi}
-                        pack={visualPack}
+                        pack={p.section?.packChapterId ? getChapterVisualPack(p.section.packChapterId) : visualPack}
                       />
                     ))}
                   </div>
@@ -1335,21 +1351,28 @@ export default function AcademyChapterReader({
               )}
 
               {/* ── PAGE: Diagrams and official data (legacy chapters) ──── */}
-              {p.kind === "diagrams" && visualPack && (
-                <>
-                  <SectionHeading index={i + 1} label={`Diagrams and official data (${visualPack.diagrams.length})`} icon={BarChart3} />
-                  <ChapterDiagramBoard pack={visualPack} />
-                </>
-              )}
+              {p.kind === "diagrams" && (() => {
+                const pagePack = getChapterVisualPack(p.packId ?? chapter.id);
+                if (!pagePack) return null;
+                return (
+                  <>
+                    <SectionHeading index={i + 1} label={`Diagrams and official data (${pagePack.diagrams.length})`} icon={BarChart3} />
+                    <ChapterDiagramBoard pack={pagePack} />
+                  </>
+                );
+              })()}
 
               {/* ── PAGE: Official extracts / official website ─────────── */}
-              {p.kind === "volumes" && showVolumes && studyPack && (
+              {p.kind === "volumes" && (() => {
+                const pageStudy = getStudyPack(p.packId ?? chapter.id);
+                if (!pageStudy) return null;
+                return (
                 <>
-                  <SectionHeading index={i + 1} label={studyPack.sectionLabel ?? "From the official volumes"} icon={BookMarked} />
-                  <OfficialVolumesBlock pack={studyPack} />
-                  {studyPack.deepDiveAddendum.length > 0 && (
+                  <SectionHeading index={i + 1} label={pageStudy.sectionLabel ?? "From the official volumes"} icon={BookMarked} />
+                  <OfficialVolumesBlock pack={pageStudy} />
+                  {pageStudy.deepDiveAddendum.length > 0 && (
                     <div className="mt-4 space-y-3">
-                      {studyPack.deepDiveAddendum.map((block) => (
+                      {pageStudy.deepDiveAddendum.map((block) => (
                         <div key={block.heading} className="rounded-xl border border-border/70 bg-muted/30 p-4 sm:p-5">
                           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-primary">
                             Study deeper — {block.heading}
@@ -1360,7 +1383,8 @@ export default function AcademyChapterReader({
                     </div>
                   )}
                 </>
-              )}
+                );
+              })()}
 
               {/* ── PAGE: Important rules — all on one page (legacy) ────── */}
               {p.kind === "rules" && (

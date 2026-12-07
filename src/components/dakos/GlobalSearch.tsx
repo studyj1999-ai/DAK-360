@@ -66,9 +66,8 @@ export default function GlobalSearch({ open, onClose, onNavigate, onOpenAcademyD
     // 1. Search academy chapters (client-side) — results deep-link straight
     //    into the chapter lesson inside the Academy reader.
     try {
-      const { academyChapters } = await import("@/data/academyChapters");
-      const { findBookOfChapter } = await import("@/data/academyLibrary");
-      academyChapters.forEach((c) => {
+      const { academyBooks, findBookOfChapter } = await import("@/data/academyLibrary");
+      academyBooks.flatMap((b) => b.chapters).forEach((c) => {
         if (
           c.syllabusTopic.toLowerCase().includes(q.toLowerCase()) ||
           c.beginnerExplanation.toLowerCase().includes(q.toLowerCase()) ||
