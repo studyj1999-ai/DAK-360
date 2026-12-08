@@ -636,6 +636,259 @@ const changeOfAddressDrillSection: ChapterSection = {
   ],
 };
 
+/* ═════════════════════════ Explanation sections — thin Vol VI topics ═════════════════════════
+ * Textbook editorial standard: each thin topic keeps its rule carrier and
+ * its recall drill, and gains the layer between them — why the rule exists,
+ * how it works, and one worked application at the door. Every fact below
+ * comes from the Postman's Book material in ch-26, the Guide clauses
+ * already quoted, and the 2021 Manual; where a figure or form number is
+ * absent from the sources, the passage is written without it. Shared
+ * foundations are cross-referenced to their primary topic, never retaught
+ * (standard D): the Postman's Book, the attestation table, the payment
+ * ritual and the rural counter each live in exactly one topic. */
+
+const knowledgeExplanationSection: ChapterSection = {
+  heading: "The doorstep is the counter — the reason for Rule 87",
+  source: "Postal Manual Vol VI Part III (2021), Rule 87",
+  blocks: [
+    {
+      kind: "para",
+      text: "Rule 87 exists because of where the postman stands. At the counter a doubtful answer has colleagues behind it; on the beat there is no counter behind him at all. The Manual therefore treats the postman's knowledge as part of the postal service itself and fixes a syllabus for the man in the uniform: the inland postage rates, the e-Money Order commission, the insurance charges and the registration fee are to be known by heart because those four are what the public actually asks on the round. The rule then widens from rates to competence — he must be able to fill up the forms with which the public ordinarily deals, especially the e-M.O. and V.P. forms, and describe the features and advantages of the savings bank certificate and the e-M.O. registration.",
+    },
+    {
+      kind: "para",
+      text: "The kit half of the rule is a discipline of custody. Every postman is supplied with a copy of the P.O. Pocket Guide and the chapter itself printed in the regional language — supplied for personal use, not ownership: he must be careful not to lose them, and on giving over charge must make them over to the official by whom he is relieved. The handover mirrors the Head Postman's tallies and the treasurer's stamp advances elsewhere in this volume: whatever the Department issues to one man it recovers from him or from his relieving official. A candidate reading Rule 87 should notice that the rule words its standards differently — know by heart, competent to fill, able to describe — because the question paper words its stems the same way.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Amendment note — the 2021 revision",
+      text: "The 2021 revision of Volume VI Part III carries two clauses that earlier printings of the rule did not have: the postman's services can be utilised in the field to render Mobile Banking services to members of the public, and the Postman Mobile Application is to be used after its integration with CSI. Answer from the 2021 text when the question asks what a postman may be asked to do today; the Pocket Guide and the regional-language chapter remain the standing part of the rule.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the commission question on the round",
+      text: "A customer stops the postman outside her gate: what will it cost to send Rs 1,000 by e-M.O.? The commission rates belong to the Money Order product topic (Paper I, product part k), but Rule 87 decides what happens here — the postman answers from his by-heart list, not from a guess. The reply at the door carries the Department's authority, not the postman's opinion; this is why the knowledge standard sits with the postman's duties and not with the products, and why every product chapter feeds it.",
+    },
+  ],
+};
+
+const supplyFormsExplanationSection: ChapterSection = {
+  heading: "Why the forms travel — the distance Rule 88 removes",
+  source: "Postal Manual Vol VI Part III (2021), Rule 88 · PO Guide Part I, Clause 91",
+  blocks: [
+    {
+      kind: "para",
+      text: "Rule 88 answers a problem of distance. A value-payable article begins with its form: the sender describes the article, the price to be recovered and the address it goes to. If the form exists only at the counter, a sender who lives along the beat must first walk to the post office before the transaction can even be prepared. Rule 88 removes that first journey — when a postman proceeds on his beat he carries a small stock of forms relating to the value-payable system in the postman bag and supplies them to the public when required. The Manual's own word is small: what travels is a working stock for the round, and the form is put into the sender's hand — the booking of the article itself remains the office's work.",
+    },
+    {
+      kind: "table",
+      title: "The two stocks that travel — Rule 88 beside Clause 91",
+      columns: ["Stock", "Carried by", "What it holds", "How it is accounted"],
+      rows: [
+        ["Value-payable forms (Rule 88)", "Any postman on his beat, in the postman bag", "A small stock of V.P. forms", "Supplied to the public when required"],
+        ["Stamps, stationery and forms (Guide Clause 91)", "The village postman", "Stamps and stationery of the commonly used denominations; common forms such as acknowledgement forms; M.O. forms at 10 paise each (Guide figure)", "Sold on the round — the cash answers to the stock"],
+      ],
+      note: "The stocks are easily confused because both travel, but they belong to different men and different rules. Rule 88's forms are supplied; Clause 91's stamps are sold — and Clause 91's village postman also books registered letters and collects letters for dispatch, duties the ordinary postman on a town beat does not carry.",
+      source: "Postal Manual Vol VI Part III (2021), Rule 88 · PO Guide Part I, Clause 91",
+    },
+    {
+      kind: "para",
+      text: "Read the two rules together and the system appears. On a town beat the postman is a supply point for the value-payable form; beyond a single town or village the postman becomes the counter itself — keeping the visit book (Form Ms. 86) and, when the Superintendent directs, a receipt book for booking registered letter articles on the road (Rule 89(5); see the Postman's Book topic and the Village Postman topic for that duty). A shopkeeper on a town beat who wants to send goods by V.P. receives the form from the bag and prepares his article; the booking is completed at the office. The same shopkeeper on a village beat may hand the article to the village postman himself, who can book it on the road under Clause 91.",
+    },
+  ],
+};
+
+const saleOfStampsExplanationSection: ChapterSection = {
+  heading: "The imprest principle — a stock that never changes size",
+  source: "Postal Manual Vol VI Part III, earlier edition, Rule 109",
+  blocks: [
+    {
+      kind: "para",
+      text: "The rule on stamp sales is an accounting rule wearing a shopkeeper's clothes. The stamps and money-order forms made over to the postman are Government property from the moment the treasurer hands them over, and the memo of stamp advances is the ledger that says so — the postman's receipt against the entry of his name is what moves the value from the office's books into his hands. The whole design rests on a fixed quantity: the postmaster fixes the amount in forms and stamps issued to each postman, and from then on the stock is worth the same whether it exists as stamps or as the cash of their sale.",
+    },
+    {
+      kind: "para",
+      text: "The cycle closes on return. The postman makes over the money realised by the sale to the treasurer, and receives a fresh supply of forms and stamps equal in value to the amount received — cash in, equal stock out, the figure in the memo unchanged between morning and evening. Because the quantity is fixed, the arithmetic polices itself: any gap between the cash and the missing stamps is visible the moment the bag is tallied, without an audit. The village postman's counter under PO Guide Clause 91 runs on the same principle — his stamps are sold on the round and his cash answers to the stock he drew (see the rural facilities topic).",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the evening that balances itself",
+      text: "A postman begins the day with Rs 200 of stamps, post cards and M.O. forms drawn against his name in the memo of stamp advances. By evening he has sold Rs 200 worth; he returns with the cash, the treasurer takes it and makes over Rs 200 of fresh stock, and the memo shows at close the same figure it showed at issue. Had he sold only Rs 150, the Rs 150 of cash and the Rs 50 of unsold stock in his bag together still make Rs 200 — the imprest is worth its sale value whether it was sold or not, and that is the postman's protection: an account that balances by design cannot be argued with afterwards.",
+    },
+  ],
+};
+
+const addressExplanationSection: ChapterSection = {
+  heading: "Notation, boundary and custody — Rule 90's three disciplines",
+  source: "Postal Manual Vol VI Part III (2021), Rule 90",
+  blocks: [
+    {
+      kind: "para",
+      text: "India addresses its letters in many scripts, and a postman may serve a beat whose addresses are written in a language he cannot read. Rule 90's first discipline turns that handicap into a record: whenever he cannot himself read the language of the address, the postman notes the name of the addressee on the article before it leaves the office with him. The notation does two jobs at once. It is his reading list for the round — a name he can match at the door even where he cannot sound out the script — and it is the baseline of the delivery: if a wrong delivery is later alleged, the name noted at issue is the evidence of what the postman was working from, not a memory of what he thought he read.",
+    },
+    {
+      kind: "para",
+      text: "The second and third disciplines draw the boundaries of the round itself. A postman does not receive articles addressed to persons residing in another postman's beat — the one exception is an article given to him from deposit for the purpose of enquiry, and even then the fact is separately noted in his book. And the transfer of articles from one postman to another, especially articles brought back undelivered, is strictly prohibited without the permission of the delivery Assistant. The reasoning is custody: every article that enters the delivery branch is followed by the Postman's Book (Rule 89 — see the Postman's Book topic), and the book can only follow what the office knows. A transfer in the street, between two bags, is invisible to the ledger — which is precisely why the rule forbids it.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the letter in a script he cannot read",
+      text: "A postman who reads Tamil and English is given a letter addressed in Telugu script for a locality he serves. At the issue counter he writes the addressee's name on the article — the notation is made where the entries can be checked, before the doubt travels. On the round he matches the noted name to the door; if no door answers to the name, the letter returns undelivered rather than being left on a guess. That is the whole discipline: what he cannot read, he does not deliver on speculation.",
+    },
+  ],
+};
+
+const damageExplanationSection: ChapterSection = {
+  heading: "The moment of proof — why the examination happens at the counter",
+  source: "Postal Manual Vol VI Part III (2021), Rule 91",
+  blocks: [
+    {
+      kind: "para",
+      text: "Rule 91 creates a moment at which the condition of every article is known, and it places that moment at the issue counter. The postman's examination covers every article made over to him, and what it looks for is the article that is open or damaged, or bears the appearance of having been tampered with — and the finding goes to the postmaster at once, not at the round's end. Timing is the whole of the rule. Damage reported at the counter belongs to the office's record: the remark enters the Postman's Book at issue (Rule 89's damaged-article remark — see the Postman's Book topic), and the round begins with the condition known to both sides. Damage noticed only afterwards belongs to the round's history, and the article's last recorded condition is then the postman's own signature for it.",
+    },
+    {
+      kind: "para",
+      text: "Insured articles are named for special care because they carry declared value: the insurance system works only if the article's condition is known at every handover, and the issue counter is the delivery branch's handover. What the sender declared and paid for at the counter of posting — the insurance product topic (Paper I, product part k) teaches what the fee promises — becomes, on the delivery side, the postman's examination. The rule and the product are two ends of one undertaking, and the postman stands at the second end.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the torn corner that stayed in the book",
+      text: "A registered packet with a torn corner is made over. The postman stops at the counter, shows the tear, the remark goes into his book against the article's entry, and the round begins with the damage recorded. The same packet, unremarked at issue and complained of at the door, becomes a dispute the book cannot settle — the addressee's word against the bag. Rule 91 exists so that the Department is never left with only that.",
+    },
+  ],
+};
+
+const realisationExplanationSection: ChapterSection = {
+  heading: "Money first — the discipline behind Rule 95",
+  source: "Postal Manual Vol VI Part III (2021), Rule 95 · PO Guide Part I, Clause 48",
+  blocks: [
+    {
+      kind: "para",
+      text: "The sums recoverable at the door are never the postman's to forgive. Short-paid postage belongs to the Department, customs duty is Government revenue, and the amount of a value-payable article is the seller's price for his goods — in every case the postman is the collecting hand, not the deciding one. Rule 95 therefore forbids delivery until the full amount has been paid, and the Guide's Clause 48 (printed in the section above) states the same prohibition for every delivery agent. The rule is absolute on purpose: if payment and delivery could be separated, every dispute over the money would end at the postman's door — the prohibition protects the honest postman as much as the revenue.",
+    },
+    {
+      kind: "para",
+      text: "The rule's second sentence answers a practical question: what if the addressee has the money but not the change? The postman is not obliged to give change — he is not a change-making counter, and the round cannot stand still while change is fetched. The third sentence answers the other one: if payment is unnecessarily delayed, the postman is authorised to take the article back to the post office. The article taken back is not refused — it returns to the office the same day, an intimation goes to the addressee, and the payment is completed at the counter (the case study below ends exactly there). What the postman collects on the round is made over to the treasurer on return and acknowledged in his book — the evening flow is taught with the receipts for registered articles in the next topic (Rule 96).",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the V.P. parcel and the request for a week",
+      text: "A value-payable parcel arrives at the door; the addressee wants the goods but asks to pay the following week, when his shop's sales come in. Rule 95 leaves no room for the arrangement: the amount is recoverable in full before the article is released, and the delay clause ends the conversation — the parcel goes back with the postman the same day, with an intimation, and the addressee collects it against payment at the counter. The seller's price travelled in the bag as the Department's charge, and the Department does not extend credit on the seller's behalf.",
+    },
+  ],
+};
+
+const receiptsExplanationSection: ChapterSection = {
+  heading: "Proof before the article — what the registration fee buys",
+  source: "Postal Manual Vol VI Part III (2021), Rule 96",
+  blocks: [
+    {
+      kind: "para",
+      text: "A registered article's fee buys two things: custody on the way and proof at the end. The receipt is that proof, and Rule 96's ordering — the signed receipt first, the article second — is what makes the proof worth anything. An article left before the signature is a delivery on trust, and trust is precisely what the registration fee was paid to replace. The postman is therefore made responsible that the receipt and acknowledgment, in every case, are signed by the addressee or a person authorised to receive on his behalf, and that the signed documents are back in his hands before the article leaves his.",
+    },
+    {
+      kind: "para",
+      text: "The two documents travel differently, and the syllabus asks the difference. The receipt stays with the delivery branch — it is the office's record that the article reached its addressee. The acknowledgment, when one is due, travels back to the sender: at issue the letter 'A' was written below the article's number in the Postman's Book (Rule 89 — see the Postman's Book topic), and that 'A' is the flag that a signed acknowledgment is still owed. Two boundary lines complete the rule: the receipts of insured articles are signed in ink or with ball pen, never in pencil; and unregistered parcels take no receipt at all, because no proof of delivery was ever sold for them — the Registration topic (Paper I, product part k) teaches exactly what the fee does and does not buy.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the 'care of' cover at the hostel",
+      text: "A registered letter addressed 'A.B., care of C.D.' reaches a hostel where the postman knows the warden but not the student. The care-of discipline (printed with the fine print below) sends him to A.B. himself whenever possible — the warden receives only in A.B.'s absence, and only if he is authorised to receive on A.B.'s behalf. Whichever hand signs, the signature comes first and the letter second; the postman's evening depends on the paper, not on his memory of the door.",
+    },
+  ],
+};
+
+const attestationExplanationSection: ChapterSection = {
+  heading: "When the addressee cannot sign — the attestation of Rules 97 and 98",
+  source: "Postal Manual Vol VI Part III (2021), Rules 97–98",
+  blocks: [
+    {
+      kind: "para",
+      text: "A signature proves a delivery because the law recognises the signer's hand. Where the addressee cannot sign, the proof does not disappear — it changes shape: the seal, the mark or the thumb-impression, each with an attestation supplying what the signature cannot. The Manual grades the proof by the article's value. For a registered article of the letter or parcel mail, the addressee's seal or other mark is taken on the receipt and acknowledgment and attested by the postman himself (Rule 97). For an insured article, the thumb-impression, seal or mark is obtained on the receipt and acknowledgment in the presence of a resident witness, who attests it with his signature (Rule 98).",
+    },
+    {
+      kind: "para",
+      text: "The resident witness is the rule's careful half. A witness who belongs to the place can be found again if the delivery is ever disputed — the insured receipt may one day have to answer a claim, and a witness who cannot be produced is no witness. The postman's own position is fixed by the same care: he attests the addressee's mark for the registered article, but he never signs on the addressee's behalf. The prescribed thumb technique — the cleaned and dried left thumb, lightly rolled, the experimental impressions on waste paper — belongs to the payment of e-Money Orders under Rule 100 and is taught in that topic; the principle there is the one learned here.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the insured parcel and the neighbour",
+      text: "An illiterate villager is to receive an insured parcel. At his door the postman takes his thumb-impression on the receipt and the acknowledgment; a neighbour who lives at the same place signs beside it as the resident witness. Had the article been registered only, the postman would have attested the mark himself and no witness would be needed — the value decides. The pattern, and the pardanashin case that follows it, are collected in the table at the end of this topic.",
+    },
+  ],
+};
+
+const minorInsuredExplanationSection: ChapterSection = {
+  heading: "The child receives, the caretaker vouches — Rule 99's design",
+  source: "Postal Manual Vol VI Part III (2021), Rule 99",
+  blocks: [
+    {
+      kind: "para",
+      text: "Insurance follows the person: the insured article belongs to the minor it is addressed to, and the rule keeps the delivery with him. But a minor's signature is not the proof an adult's is, so the rule builds the proof around the delivery — the article is made over to the minor himself, in the presence of the person in whose care he is living at the time, and that caretaker attests the minor's signature or thumb-impression on the receipt and the acknowledgment. Two hands, one proof: the child's receipt and the caretaker's vouching, taken together, are what the Department can stand on.",
+    },
+    {
+      kind: "para",
+      text: "Rule 99 completes a design that runs through Rules 97 to 99: the proof of delivery adapts to the receiver. For the addressee who cannot write, the postman attests (Rule 97); for the addressee of an article of value, a resident witness (Rule 98); for the minor, the caretaker (Rule 99). The comparison table for all the special addressees is printed in the pardanashin section of the previous topic — learn the ladder once, there, and answer every attestation question from it.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the insured packet for the twelve-year-old",
+      text: "An insured packet arrives for a twelve-year-old. The postman does not hand it to the mother who opens the door: the packet is made over to the boy himself, the mother standing by as the person in whose care he lives, and it is her hand that attests his signature on the receipt. If the boy is away at school, the packet is not delivered to the caretaker alone — it comes back with the reason entered, as any undelivered article does, because under this rule the delivery is to the minor or it is no delivery.",
+    },
+  ],
+};
+
+const emoMinorExplanationSection: ChapterSection = {
+  heading: "Whose receipt protects the Department — Rule 102's payee",
+  source: "Postal Manual Vol VI Part III (2021), Rule 102",
+  blocks: [
+    {
+      kind: "para",
+      text: "An article and a payment fail differently, and the Manual prices the difference. An insured article delivered to a minor under Rule 99 can at worst be lost; money paid against a minor's receipt can be claimed again — by a parent returning from another town, by a guardian whose existence nobody knew. A receipt that may not bind is not a discharge, and the Department pays once. Rule 102 therefore decides the payee by the minor's situation: the parent or lawful guardian he lives with; the caretaker, against an agreement of indemnity, where no guardian can be ascertained; or the minor himself, where he is old enough to understand the nature of the transaction.",
+    },
+    {
+      kind: "para",
+      text: "The indemnity is the rule's spine, and it is worth understanding rather than memorising. The person who takes the money undertakes to indemnify the Post Office against all adverse claims — if the lawful guardian surfaces after payment, the loss falls on the person who was paid, not on the Department that paid him. This is why a caretaker who refuses to sign sends the e-M.O. back to the office rather than receiving on lesser terms: the bond is not a formality but the substitute for the receipt the minor cannot give.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the six-year-old and the grandmother",
+      text: "An e-M.O. arrives for a six-year-old who lives with his grandmother, his parents untraceable. The postman does not count the money into her hands on trust: she is paid only against her agreement of indemnity, the prescribed form obtained from the postmaster. If she refuses to sign, the e-M.O. goes back to the office that day; if she signs, the payment is made and the bond stands behind it. The scene decides itself the moment the situation is named — guardian present, guardian untraceable, or minor of age to understand — and that is how the examiner writes the question too.",
+    },
+  ],
+};
+
+const lunaticsExplanationSection: ChapterSection = {
+  heading: "Valid discharge — the four classes of Rule 104",
+  source: "Postal Manual Vol VI Part III (2021), Rules 103–104",
+  blocks: [
+    {
+      kind: "para",
+      text: "A payment discharges the Department only if the payee can give a valid receipt — a person who cannot understand the transaction cannot give one. Rule 104 turns on the Lunacy Act. The person adjudged a lunatic in inquisition proceedings, for whom the court has appointed a Manager, is the one class whose receipt is safe to take — and it is the Manager who receives: the article is delivered to him and the e-M.O. paid to him. For the classes without a Manager — adjudged without one appointed, committed under the Act to an asylum or mental hospital established or licensed by Government, or with no steps taken under the Act at all — the post office cannot itself decide who may properly give the discharge, and the article or e-M.O. is returned to the sender or remitter under proper advice rather than risk a payment that does not discharge.",
+    },
+    {
+      kind: "para",
+      text: "Rule 103 handles the cases where the understanding is present and the signature is physically impossible. The leprosy patient who has lost his fingers and lives in an asylum is paid through the head of the Institution, who signs the e-M.O. on his behalf. The person without hands or fingers — whether on account of war, disease, accident or any other cause — who lives with parents, relatives or friends is paid through the responsible person with whom he resides, in the presence of an independent responsible witness who attests the signature or thumb-impression. The pattern is the one Rules 97 to 99 established: where the ordinary proof cannot be taken, the proof changes shape — and the attestation ladder of the previous topics (the postman, the resident witness, the caretaker) reaches here the head of the Institution, the responsible resident, and the independent witness.",
+    },
+    {
+      kind: "callout",
+      tone: "insight",
+      title: "Worked example — the family's word is not the Act",
+      text: "A registered letter arrives for a man whose neighbours say he has been of unsound mind since an illness. The postman does not deliver on the neighbourhood's word: the question is whether a Manager has been appointed under the Act, and the letter is delivered to the Manager alone if one exists. Where the officer tendering the article suspects that the addressee is not of sound mind enough to appreciate the consequences of his acts, the same rule of return applies. The Manual prefers a delivery it can prove to a delivery that binds nobody — and that preference is what Rules 103 and 104 have in common.",
+    },
+  ],
+};
+
 /* ═════════════════════════ Briefs for split topics ═════════════════════════ */
 
 const B = (lead: string, why: string, example: string): ChapterBrief => ({ lead, why, example });
@@ -917,17 +1170,17 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-b-knowledge-of-postal-business", letter: "b", title: "Knowledge of Postal Business", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [3], heading: "The knowledge standard — Rule 87" }, { section: knowledgeDrillSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [3], heading: "The knowledge standard — Rule 87" }, { section: knowledgeExplanationSection }, { section: knowledgeDrillSection }],
     brief: B("Rule 87 lists what every postman must know by heart — postage rates, e-M.O. commission, insurance and registration fees — and the forms he must be able to fill.", "At the doorstep the postman is the Department; a wrong answer from him is the Department's wrong answer.", "A customer asks the postman how much it costs to send ₹1,000 by e-M.O.; he must know the commission without going back to the office."),
   },
   {
     id: "mts-p2-vol6-c-supply-of-forms", letter: "c", title: "Supply of forms to be carried out", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [4], heading: "A counter in the bag — Rule 88" }, { section: supplyOfFormsDrillSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [4], heading: "A counter in the bag — Rule 88" }, { section: supplyFormsExplanationSection }, { section: supplyOfFormsDrillSection }],
     brief: B("Rule 88: a postman going out on his beat carries a small stock of value-payable forms in his bag and supplies them to the public when required.", "It is a one-rule topic and a one-line exam question: which forms, and where they are carried.", "A shopkeeper wants to send goods by V.P.; the postman hands him the form from his bag."),
   },
   {
     id: "mts-p2-vol6-d-sale-of-stamps", letter: "d", title: "Sale of stamps", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ section: saleOfStampsSection }],
+    source: "ch-26", picks: [{ section: saleOfStampsSection }, { section: saleOfStampsExplanationSection }],
     brief: B("A postman authorised to sell stamps draws a small stock from the treasurer, accounts for it in the memo of stamp advances and replaces sales with fresh stock each day.", "The stock is government money in the postman's hands, so the rule is about accounting as much as selling.", "The postman returns with ₹200 from stamp sales; the treasurer takes the cash and gives him ₹200 of fresh stamps."),
   },
   {
@@ -938,12 +1191,12 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-f-address-to-be-noted", letter: "f", title: "Address to be noted on Postal Articles", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [7], heading: "Addresses to be noted — Rule 90" }, { section: addressDrillSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [7], heading: "Addresses to be noted — Rule 90" }, { section: addressExplanationSection }, { section: addressDrillSection }],
     brief: B("Rule 90: the postman notes the addressee's name on any article whose address is in a language he cannot read, never takes articles for another postman's beat (except a deposit article for enquiry), and never passes articles to another postman without the delivery Assistant's permission.", "Small as it is, the rule is asked word for word in Paper II.", "A Tamil-speaking postman in Hyderabad gets a letter addressed in Telugu script; he writes the addressee's name on it before going out."),
   },
   {
     id: "mts-p2-vol6-g-damaged-articles", letter: "g", title: "Damaged articles to be noticed", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [8], heading: "Damaged articles — Rule 91" }, { section: damageDrillSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [8], heading: "Damaged articles — Rule 91" }, { section: damageExplanationSection }, { section: damageDrillSection }],
     brief: B("Rule 91: the postman must examine every article given to him and report at once any that is damaged or tampered with — before he signs for it.", "Once he accepts a damaged article without comment, the damage becomes his responsibility.", "A registered packet has a torn corner; the postman points it out before signing, and the office records the damage."),
   },
   {
@@ -964,22 +1217,33 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-k-realisation-of-postage", letter: "k", title: "Realization of postage before delivery", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [0, 1, 8, 10], heading: "Money before the article — Rule 95 and Clause 48" }],
+    source: "ch-26",
+    picks: [
+      { from: "ch-26", s: 3, b: [0, 1], heading: "Money before the article — Rule 95" },
+      { from: "ch-26", s: 3, b: [8], heading: "Pay, Sign, Stay — the Guide's three prohibitions (Clause 48)" },
+      { section: realisationExplanationSection },
+      { from: "ch-26", s: 3, b: [10], heading: "Worked case — the customs-due parcel at the last house" },
+    ],
     brief: B("Rule 95: no article on which postage, customs duty or any other sum is due may be handed over until the amount is paid in full.", "Money first, article second — the shortcut of delivering now and collecting later is forbidden.", "A customs-due parcel: the addressee offers to pay tomorrow; the postman brings the parcel back."),
   },
   {
     id: "mts-p2-vol6-l-receipts-for-registered", letter: "l", title: "Receipts of addresses for registered", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [2, 3, 4, 5, 9], heading: "The receipt before the article — Rule 96" }],
+    source: "ch-26",
+    picks: [
+      { from: "ch-26", s: 3, b: [2], heading: "The receipt before the article — Rule 96" },
+      { section: receiptsExplanationSection },
+      { from: "ch-26", s: 3, b: [3, 4, 5, 9], heading: "The fine print — ink, 'care of' covers and the list procedure" },
+    ],
     brief: B("Rule 96: the postman is responsible for getting a proper receipt and acknowledgement for every registered and insured article he delivers, including 'care of' covers and lists.", "The receipt is the Department's only proof of delivery.", "A registered letter 'care of' a hostel warden is signed for by the warden, and the postman records it exactly as the rule says."),
   },
   {
     id: "mts-p2-vol6-m-illiterate-pardanashin", letter: "m", title: "Delivery to illiterate addressees, Pardanashin women", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [6], heading: "Illiterate addressees — Rules 97 and 98" }, { section: pardanashinSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [6], heading: "Illiterate addressees — Rules 97 and 98" }, { section: attestationExplanationSection }, { section: pardanashinSection }],
     brief: B("For a registered article, an illiterate addressee's seal or mark is attested by the postman (Rule 97); for an insured article, the thumb-impression is taken before a resident witness who signs (Rule 98). A pardanashin woman without a written agent has her signature or mark attested by a respectable witness, to whom the article is delivered (PO Guide Clause 39).", "The rules protect people who cannot sign or come to the door — and the examiner always asks who attests.", "An illiterate villager receives an insured parcel; his thumb-impression is taken and a neighbour who lives there signs as witness."),
   },
   {
     id: "mts-p2-vol6-n-insured-to-minors", letter: "n", title: "Delivery of insured articles addressed to minors", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [7], heading: "The insured article for a minor — Rule 99" }, { section: minorInsuredDrillSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [7], heading: "The insured article for a minor — Rule 99" }, { section: minorInsuredExplanationSection }, { section: minorInsuredDrillSection }],
     brief: B("Rule 99: an insured article addressed to a minor is delivered to the minor himself, in the presence of the person in whose care he is living, who attests the minor's signature or thumb-impression.", "Insurance means value; the rule keeps the delivery with the child but makes the caretaker vouch for it.", "An insured packet for a 12-year-old is handed to the child while his mother watches and attests his signature."),
   },
   {
@@ -989,12 +1253,12 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-p-emo-to-minors", letter: "p", title: "e-Money Orders addressed to minors", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [5], heading: "e-M.O.s addressed to minors — Rule 102" }, { section: emoMinorDrillSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [5], heading: "e-M.O.s addressed to minors — Rule 102" }, { section: emoMinorExplanationSection }, { section: emoMinorDrillSection }],
     brief: B("Rule 102 has three cases: a young minor living with a parent or guardian — pay the parent or guardian; no guardian can be found — pay the caretaker against an indemnity agreement; a minor old enough to understand — pay the minor himself.", "A minor's receipt may not protect the Post Office, so the rule decides who signs and when an indemnity is needed.", "An e-M.O. for a 6-year-old living with his grandmother, his parents untraceable, is paid to her only after she signs the indemnity agreement."),
   },
   {
     id: "mts-p2-vol6-q-lunatics", letter: "q", title: "Payment of e-MO and delivery of registered letters to lunatics", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [6], heading: "Payees who cannot sign or understand — Rules 103-104" }, { section: lunaticsDrillSection }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [6], heading: "Payees who cannot sign or understand — Rules 103-104" }, { section: lunaticsExplanationSection }, { section: lunaticsDrillSection }],
     brief: B("Rule 104 sorts persons of unsound mind into four classes. Only where a court has appointed a Manager is the article delivered or the e-M.O. paid — to the Manager; in the other cases it is returned to the sender or remitter under proper advice. Rule 103 covers payees without hands or fingers.", "These are the cases where the normal signature rule cannot work, and the four classes are asked directly.", "A registered letter arrives for a person whose estate is run by a court-appointed Manager; it is delivered to the Manager."),
   },
   {
