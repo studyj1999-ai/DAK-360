@@ -96,6 +96,14 @@ export const sections: ChapterSection[] = [
         source: "Post Office Regulations, 2024 · indiapost.gov.in, Letter",
       },
       {
+        kind: "figure",
+        src: "/academy/images/india-post-inland-letter.jpg",
+        alt: "India Post inland letter form",
+        caption: "An India Post inland letter: a practical example of a postal article whose format, contents and closure determine how it is classified.",
+        credit: "Photo: Athulvis · CC BY-SA 4.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:India_Post_Inland_Letter.jpg",
+      },
+      {
         kind: "para",
         text: "A letter is the only class that may travel unpaid. The Guide allows it with or without prepayment, but makes the unpaid route costly: an unpaid letter is charged double postage on delivery, and an underpaid one double the deficiency (Clauses 99, 101). An unpaid letter must still be securely closed; if it is posted open, the Post Office closes it before sending it on.",
       },

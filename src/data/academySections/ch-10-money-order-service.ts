@@ -62,6 +62,14 @@ export const sections: ChapterSection[] = [
       },
       { kind: "diagram", diagramId: "ch10-mo-milestones" },
       {
+        kind: "figure",
+        src: "/academy/images/india-money-order-front.jpg",
+        alt: "Historical India Post and Telegraph Department money order acknowledgement",
+        caption: "A historical money-order acknowledgement from the India Post and Telegraph Department. The form shows how a remittance becomes a record that can be paid and acknowledged.",
+        credit: "Photo: Ebinv · CC BY-SA 3.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Money_Order-Front.jpg",
+      },
+      {
         kind: "concept",
         title: "The living and the dead",
         lead: "Alive — ordinary, eMO, IPO, IPPB; dead — the TMO",

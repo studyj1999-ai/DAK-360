@@ -39,6 +39,14 @@ export const sections: ChapterSection[] = [
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 55",
     blocks: [
       {
+        kind: "figure",
+        src: "/academy/images/india-post-letter-box-anand.jpg",
+        alt: "India Post letter box at Anand Head Office in Gujarat",
+        caption: "A real India Post letter box makes the collection and clearance rules easier to picture. The manual rules, not the photograph, supply the exam procedure.",
+        credit: "India Post Letter Box at Anand Head Office — Niraj Hitesh Chauhan / Wikimedia Commons — CC BY-SA 4.0",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:India_Post_Letter_Box.jpg",
+      },
+      {
         kind: "para",
         text: "A post box is a numbered locker inside the post office, held on rent, into which the sorting staff drop the renter's mail so that he collects it himself whenever he likes — no postman, no waiting at home. The Guide prints the whole system as clause 55: a single opening sentence — boxes are available on rent at offices determined by the Head of the Circle — followed by eighteen numbered conditions, best studied in five groups: what may enter the box, how a renter is admitted, the money terms, the day-to-day working, and the wind-up. The figures examiners love live here: 7 days, 15 days, half an hour, one week.",
       },

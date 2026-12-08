@@ -84,6 +84,14 @@ export const sections: ChapterSection[] = [
       },
       { kind: "diagram", diagramId: "ch03-booking-flow" },
       {
+        kind: "figure",
+        src: "/academy/images/registered-mail-label.jpg",
+        alt: "Postal label for domestic registered mail with a barcode",
+        caption: "A registered-mail label makes the abstract idea of recorded hand-to-hand handling visible. The barcode and postal marks identify the article through its journey.",
+        credit: "Photo: Leovdvxxx · Public domain · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Postal_label_domestic_registered_mail_in_Bhutan.jpg",
+      },
+      {
         kind: "steps",
         title: "What the counter checks before accepting (Clause 165)",
         items: [

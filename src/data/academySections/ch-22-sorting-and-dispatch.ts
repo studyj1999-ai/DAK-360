@@ -38,6 +38,14 @@ export const sections: ChapterSection[] = [
     source: "Syllabus topic · Postal Manual Vol V & VII — sorting procedure",
     blocks: [
       {
+        kind: "figure",
+        src: "/academy/images/nasik-road-rms.jpg",
+        alt: "Railway Mail Service setting at Nasik Road railway station",
+        caption: "A real RMS setting gives the sorting lesson a physical anchor. The chapter's diagrams carry the exact sorting levels, figures and dispatch rules.",
+        credit: "Nasik Road railway station — Railway Mail Service — Wikimedia Commons — licence on file page",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Nasik_Road_railway_station_-_Railway_Mail_Service.jpg",
+      },
+      {
         kind: "para",
         text: "Sorting is the process of grouping mail by destination; dispatch is the process of sending the grouped mail onward. Every mail office does both, multiple times a day, and the pairing is what makes the network affordable: it is cheaper to move one 30 kg bag of a thousand letters than to move a thousand individual letters loose. India Post handles about 17 crore articles a day — only consolidation keeps that volume moving.",
       },

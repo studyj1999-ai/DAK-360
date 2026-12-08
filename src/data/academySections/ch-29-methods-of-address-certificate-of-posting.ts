@@ -42,6 +42,14 @@ export const sections: ChapterSection[] = [
     source: "Syllabus topic · PO Guide Part I, Section I, Clause 26",
     blocks: [
       {
+        kind: "figure",
+        src: "/academy/images/india-post-inland-letter.jpg",
+        alt: "India Post inland letter showing the address-side format",
+        caption: "An inland letter provides a concrete address-side example before the chapter moves to indefinite addresses, certificates of posting and recall.",
+        credit: "Photo: Athulvis · CC BY-SA 4.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:India_Post_Inland_Letter.jpg",
+      },
+      {
         kind: "para",
         text: "The prompt delivery of a postal article is greatly facilitated if it is addressed in the correct manner — the Guide's own opening sentence, and the reason this chapter exists: delay to correspondence and mistakes in delivery most often result from an incorrect or incomplete postal address. Clause 26 is the master clause, built as eight lettered points from (a) to (h) plus four printed model addresses. Clauses 27 and 28 then give the Army, the Air Force and the Navy their own formats, and this section walks all of them in the Guide's order.",
       },

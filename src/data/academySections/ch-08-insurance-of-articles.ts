@@ -62,6 +62,14 @@ export const sections: ChapterSection[] = [
     blocks: [
       { kind: "diagram", diagramId: "ch08-sealing" },
       {
+        kind: "figure",
+        src: "/academy/images/india-post-office-seals.jpg",
+        alt: "Postal cancellation seals in an India Post office",
+        caption: "Postal seals in an India Post office. The chapter's rule is stricter for insured articles: identical wax seals must reveal any attempt to open the cover.",
+        credit: "Photo: Subhashish Panigrahi · CC BY-SA 4.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Seals_in_an_India_Post_office,_Marathahalli,_Bangalore,_India.jpg",
+      },
+      {
         kind: "steps",
         title: "How an insured letter is prepared",
         items: [

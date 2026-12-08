@@ -48,6 +48,14 @@ export const sections: ChapterSection[] = [
         text: "Retirement converts a salary into a lump sum. The provident fund and the gratuity arrive at once, the monthly pay cheque stops, and the retiree must live off capital for the first time. The Senior Citizen Savings Scheme, launched in 2004, is built for exactly that moment: one deposit, the highest interest rate in the small savings family, paid out every quarter like a pension, and the principal back at the end of five years. It runs under the Government Savings Promotion Act, 1873, and the Senior Citizen Savings Scheme Rules, 2019.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/senior-citizen-savings-scheme.jpg",
+        alt: "India Post Senior Citizen Savings Scheme display",
+        caption: "A real India Post Senior Citizen Savings Scheme display. Use the chapter's rules and current rate card for exam answers; this photograph is a visual anchor, not a rate source.",
+        credit: "Photo: Rajasekhar1961 · CC BY-SA 4.0 · via Wikimedia Commons",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Senior_Citizen_Savings_Scheme.jpg",
+      },
+      {
         kind: "concept",
         title: "The law the scheme stands on",
         lead: "One Act, one ruleset, one sovereign guarantee",
