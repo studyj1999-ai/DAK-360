@@ -2,8 +2,8 @@
  * DAK 360 — Chapter 3 — Registration of Postal Articles
  * ─────────────────────────────────────────────────────────────────────────────
  * Study-book pattern: intuition opener → numbered teaching sections →
- * quick-recall vault → worked counter cases → exam traps → recap →
- * solved practice set. Infographics come from this chapter's visual pack
+ * quick-recall vault → worked counter cases → exam traps → solved practice
+ * set. Infographics come from this chapter's visual pack
  * (academyDiagramsPoGuide.ts, ch03) and are placed inline.
  *
  * Sources
@@ -22,9 +22,9 @@
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "An ordinary letter disappears into a letter box with no record. A registered article is receipted at the window, numbered, and handed from one postal officer to the next under special precautions until the addressee signs for it. Registration buys a paper trail and secure handling, not a guarantee.",
-  why: "Clauses 162 to 171 are short, full of numbers, and asked almost word for word: what may be registered, what must be registered, the AD procedure, the time limits and the Rs 100 act-of-grace compensation. Today the same idea lives on as the Registration value-added service on Speed Post.",
-  example: "A firm posts a 5 kg parcel without registering it. Parcels over 4 kg must be registered (Clause 171(1)(a)), so the addressee is charged twice the registration fee on delivery (Clause 171(2)).",
+  lead: "Registration creates a receipt, a number and controlled delivery. It makes transmission safer, but it does not make the Post Office legally liable for loss.",
+  why: "Clauses 162–171 are short and number-heavy. The questions usually ask what may be registered, what must be registered, how Acknowledgement Due works, who may grant compensation and which deadline applies.",
+  example: "A parcel weighing more than 4 kg must be registered. If it is posted without the registration fee, twice the fee is recovered on delivery (Clause 171).",
 };
 
 export const sections: ChapterSection[] = [
@@ -37,7 +37,7 @@ export const sections: ChapterSection[] = [
         kind: "quote",
         label: "Clause 162 — Object",
         text: "Registration makes the transmission of an article more secure, as it passes through the hands of postal officers, under special precautions. But the Post Office is not responsible for the loss of a registered article, or for any injury which its contents may sustain during the transmission though the post.",
-        decode: "Registration gives safer handling and a record at every hand-over. It does not make the Post Office legally liable. Any payment for loss is an act of grace under Clause 170. The Guide adds that the special registration envelopes sold at post offices reduce the risk of damage.",
+        decode: "Registration gives safer handling and a record at each hand-over. It does not create legal liability. Any compensation is an act of grace under Clause 170.",
         source: "PO Guide Part I, Clause 162",
       },
       {
@@ -372,29 +372,9 @@ export const sections: ChapterSection[] = [
     ],
   },
 
-  /* ───────────────────────── Recap ───────────────────────── */
-  {
-    heading: "11. Chapter recap",
-    source: "PO Guide Part I · Regulations, 2024",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Registration gives secure handling and a record, not liability (Clause 162).",
-          "Almost every class may be registered; postage and fee must be prepaid (Clauses 163–164).",
-          "Booked only at the window, against a receipt; bulk senders of 10 or more a day write their own receipts (Clauses 165–167).",
-          "AD returns a signed form; attested copy within 6 months (Clauses 168–169).",
-          "Seven compulsory cases; unpaid fee charged twice on delivery (Clause 171).",
-          "Up to Rs 100 by the Head of the Circle, within 3 months or 1 month (Clause 170).",
-          "Since September 2025, registration is a ₹5 + GST value-added service on Speed Post.",
-        ],
-      },
-    ],
-  },
-
   /* ───────────────────────── Practice ───────────────────────── */
   {
-    heading: "12. Practice set with solutions",
+    heading: "11. Practice set with solutions",
     source: "PO Guide Part I, Clauses 162–171",
     blocks: [
       { kind: "qa", question: "Registration of an article: (a) makes the Post Office legally liable for loss (b) makes transmission more secure but creates no liability (c) is the same as insurance (d) is optional for all articles", answer: "(b) Clause 162: more secure transmission, but the Post Office is not responsible for loss.", source: "Clause 162" },

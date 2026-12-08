@@ -3,7 +3,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * Written in the study-book pattern used across the Academy:
  *   intuition opener → numbered teaching sections → quick-recall vault →
- *   worked counter cases → exam traps → recap → solved practice set.
+ *   worked counter cases → exam traps → solved practice set.
  *
  * Sources
  *  • PO Guide Part I (corrected to 1 July 1985), Clauses 97–144 — checked
@@ -21,9 +21,9 @@
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Every item handed to the Post Office is a postal article, and every postal article belongs to exactly one class. The class is decided by what is inside, not by the envelope. Once you know the class, you know its postage, its weight and size limits, how it must be closed, how it travels and what happens when a rule is broken.",
-  why: "The class is the first question at every counter, in every sorting case and in every MTS paper. Almost every one-mark question on mail products is a class rule in disguise: a limit, a permitted enclosure, or a penalty.",
-  example: "A customer brings an open envelope with a printed wedding invitation and writes 'With best wishes, Ravi' inside. Five complimentary words are allowed on a book packet (Clause 120), so it still goes at book rates. If Ravi adds a two-line personal message, it becomes a letter in disguise and is charged letter or parcel postage, whichever is less, on delivery (Clause 127).",
+  lead: "A postal article is identified by its contents. That classification decides the postage, weight and size limit, packing rule, route and penalty. The wrapper alone never decides the answer.",
+  why: "This is the counter's first decision and the examiner's first trap. Learn the class before learning the rate: a letter, card, book packet and newspaper may look similar from outside but follow different rules.",
+  example: "A printed wedding invitation with only five complimentary words can travel as a book packet. Add a personal message and it becomes a letter in disguise, charged at letter or parcel postage, whichever is less, on delivery (Clauses 120 and 127).",
 };
 
 export const sections: ChapterSection[] = [
@@ -34,7 +34,7 @@ export const sections: ChapterSection[] = [
     blocks: [
       {
         kind: "para",
-        text: "The Guide uses 'postal article' for anything carried by the inland post and divides it into ten classes, each with its own rate of postage (Clause 97). Think of the class as the article's passport. The counter assistant reads it once, and everything after that (stamps, bag, route, delivery) follows from it.",
+        text: "The Guide calls anything carried by inland post a postal article and places it in one of ten classes (Clause 97). The contents decide the class. The class then controls the postage, packing, sorting and delivery treatment.",
       },
       { kind: "diagram", diagramId: "ch02-class-tree" },
       { kind: "diagram", diagramId: "ch02-counter-classify" },
@@ -602,29 +602,9 @@ export const sections: ChapterSection[] = [
     ],
   },
 
-  /* ───────────────────────── Recap ───────────────────────── */
-  {
-    heading: "14. Chapter recap",
-    source: "PO Guide Part I · Regulations, 2024",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Ten inland classes in the Guide; the contents decide the class.",
-          "First class: letter, letter card, post card, flown under All-up with no surcharge. Everything else in the letter mail is second class.",
-          "Letters may go unpaid at double postage; today a letter may weigh up to 500 g.",
-          "Letter cards: nothing enclosed or attached. Post cards: nothing folded or cut; only the listed attachments.",
-          "Book packets stay open for examination and carry no personal letter; 5 kg limit.",
-          "Blind literature is free, by surface, up to 7 kg.",
-          "Registered newspapers: news, at most every 31 days, real subscribers, registered with the division; today under the 2023 Act and PRGI.",
-        ],
-      },
-    ],
-  },
-
   /* ───────────────────────── Practice ───────────────────────── */
   {
-    heading: "15. Practice set with solutions",
+    heading: "14. Practice set with solutions",
     source: "PO Guide Part I, Clauses 97–144",
     blocks: [
       { kind: "qa", question: "Which of these is first-class mail? (a) Book packet (b) Registered newspaper (c) Letter card (d) Blind literature packet", answer: "(c) Letter card. Letters, letter cards and post cards are first class; the rest are second class.", source: "Clause 98(1)" },

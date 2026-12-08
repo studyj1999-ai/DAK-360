@@ -270,29 +270,9 @@ export const sections: ChapterSection[] = [
     ],
   },
 
-  /* ───────────────────────── Recap ───────────────────────── */
-  {
-    heading: "10. Chapter recap",
-    source: "PO Guide Part I · Regulations, 2024",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Strong covers, no sharp edges; class-specific packing rules are absolute.",
-          "Avoid sealing wax on unregistered mail; cover it with tissue if used.",
-          "Valuables travel only insured.",
-          "Letter boxes take prepaid, non-accountable letter mail; never franked items, periodicals or registered newspapers.",
-          "Five posting modes: letter box, counter, franchisee outlet, kiosk, web or mobile app.",
-          "Special articles reach the counter half an hour before mail closes.",
-          "Stamps go in the right top corner; nothing that looks like a stamp goes on the address side.",
-        ],
-      },
-    ],
-  },
-
   /* ───────────────────────── Practice ───────────────────────── */
   {
-    heading: "11. Practice set with solutions",
+    heading: "10. Practice set with solutions",
     source: "PO Guide Part I, Clauses 15–25 · Regulations, 2024",
     blocks: [
       { kind: "qa", question: "Every postal article is stamped with the date stamps of at least: (a) one (b) two (c) three (d) four post offices", answer: "(b) Two post offices.", source: "Clause 15(1)" },

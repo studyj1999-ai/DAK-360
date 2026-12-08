@@ -2,7 +2,7 @@
  * DAK 360 — Chapter 4 — Postage & Payment Methods
  * ─────────────────────────────────────────────────────────────────────────────
  * Study-book pattern: opener → numbered teaching sections → quick-recall
- * vault → worked counter cases → exam traps → recap → solved practice.
+ * vault → worked counter cases → exam traps → solved practice.
  *
  * Sources
  *  • PO Guide Part I, Clauses 9–14 (checked against
@@ -18,9 +18,9 @@
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Postage is the price of a mail service, and the Post Office wants it paid before the item moves. The ways to pay are written into law: cash, digital payment, postage stamps, franking-machine impressions, and any other mode the Regulations allow.",
-  why: "Questions on this topic test the details: where a stamp goes, which stamps are not valid, who licenses a franking machine, what happens to franked mail dropped in a letter box, and which law punishes fictitious stamps.",
-  example: "A company franks 300 letters on Monday evening and drops them in the letter box outside the post office. Under the Guide, franked articles posted in a letter box are treated as unpaid (Clause 11(8)). Today franked mail must be presented at the designated post office, on the same day or the next working day (Regulation 176).",
+  lead: "Postage must normally be paid before an article moves. The law recognises five payment modes: cash, digital payment, postage stamps, franking impressions and any other mode allowed by the Regulations.",
+  why: "The marks on the article matter. Exams ask where a stamp belongs, why revenue stamps fail, who licenses a franking machine and how Guide rules differ from today's regulations.",
+  example: "Franked mail cannot simply be dropped into a letter box. Under the Guide it is treated as unpaid; today it must reach the designated post office on the same day, or on the next working day in the permitted case (Clause 11 and regulation 176).",
 };
 
 export const sections: ChapterSection[] = [
@@ -33,7 +33,7 @@ export const sections: ChapterSection[] = [
         kind: "quote",
         label: "Clause 9 — Desirability of prepayment",
         text: "Unpaid articles or articles on which the postage is not fully prepaid are not afforded any greater security in transmission over other unregistered mail. On the other hand, such articles are liable to detention for the purpose of taxing the postage due on them.",
-        decode: "Not paying gives no advantage. An unpaid article is held back so the postage due can be worked out, and it misses the special deliveries meant for unregistered mail; it waits for the general delivery.",
+        decode: "An unpaid article gains no service advantage. It may be detained so the postage due can be calculated and collected.",
         source: "PO Guide Part I, Clause 9",
       },
       {
@@ -316,28 +316,9 @@ export const sections: ChapterSection[] = [
     ],
   },
 
-  /* ───────────────────────── Recap ───────────────────────── */
-  {
-    heading: "11. Chapter recap",
-    source: "PO Guide Part I · Rules and Regulations, 2024",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Prepayment is mandatory; unpaid items are held to charge postage.",
-          "Five modes: cash, digital, stamp, franking, and others specified.",
-          "Stamps go in the right-hand top corner of the address side, on the item itself.",
-          "Cut-out, defaced or unauthorised-overprinted stamps are invalid; perforated initials are fine.",
-          "Five stamp types: definitive, commemorative, special, joint issue, My Stamp.",
-          "Franking today means remotely managed machines, licensed by the Divisional Head or an independent Gazetted Postmaster.",
-        ],
-      },
-    ],
-  },
-
   /* ───────────────────────── Practice ───────────────────────── */
   {
-    heading: "12. Practice set with solutions",
+    heading: "11. Practice set with solutions",
     source: "PO Guide Part I, Clauses 9–14 · Rules and Regulations, 2024",
     blocks: [
       { kind: "qa", question: "Which is NOT a mode of payment of postage under rule 9 of the Post Office Rules, 2024? (a) Cash (b) Digital payment (c) Revenue stamp (d) Franking impression", answer: "(c) Revenue stamps cannot pay postage.", source: "Rule 9 · Clause 10, Note" },

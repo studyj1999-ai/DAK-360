@@ -241,27 +241,9 @@ export const sections: ChapterSection[] = [
     ],
   },
 
-  /* ───────────────────────── Recap ───────────────────────── */
-  {
-    heading: "8. Chapter recap",
-    source: "PO Guide Part I · Regulations, 2024",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Insurance covers all transit risks up to the insured value.",
-          "Valuables must be insured, for their actual value.",
-          "Strong cover, identical wax seals, stamps apart, value written at the top.",
-          "Ten situations bar compensation; know them by letter.",
-          "V.P. (now COD) collects the price from the addressee for the sender.",
-        ],
-      },
-    ],
-  },
-
   /* ───────────────────────── Practice ───────────────────────── */
   {
-    heading: "9. Practice set with solutions",
+    heading: "8. Practice set with solutions",
     source: "PO Guide Part I · Regulations, 2024",
     blocks: [
       { kind: "qa", question: "Under the PO Guide, the maximum insurance at an authorised branch post office is: (a) ₹500 (b) ₹600 (c) ₹1,000 (d) ₹10,000", answer: "(b) ₹600.", source: "Clause 172" },

@@ -227,27 +227,9 @@ export const sections: ChapterSection[] = [
     ],
   },
 
-  /* ───────────────────────── Recap ───────────────────────── */
-  {
-    heading: "8. Chapter recap",
-    source: "PO Guide Part I · Regulations, 2024",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Poste Restante: real names only; kept one month (V.P. seven days).",
-          "Redirection happens only at the office of address; letters are redirected free, parcels pay half.",
-          "Change-of-address instructions: both offices, simple, valid three months.",
-          "Undeliverable: held seven days, then back to the sender or to the RLO.",
-          "RLO today: 15 or 30 days, then sold, used, auctioned or destroyed.",
-        ],
-      },
-    ],
-  },
-
   /* ───────────────────────── Practice ───────────────────────── */
   {
-    heading: "9. Practice set with solutions",
+    heading: "8. Practice set with solutions",
     source: "PO Guide Part I · Regulations, 2024",
     blocks: [
       { kind: "qa", question: "A Poste Restante article (not V.P.) is kept for at most: (a) 7 days (b) 15 days (c) one month (d) three months", answer: "(c) One month.", source: "Clause 65(1)" },

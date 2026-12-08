@@ -261,28 +261,9 @@ export const sections: ChapterSection[] = [
     ],
   },
 
-  /* ───────────────────────── Recap ───────────────────────── */
-  {
-    heading: "9. Chapter recap",
-    source: "PO Guide Part I · Regulations, 2024",
-    blocks: [
-      {
-        kind: "list",
-        items: [
-          "Delivery in the usual manner to the addressee, servant or agent is legal delivery.",
-          "Registered articles need a signed receipt; refused or not-found ones are held for up to 7 days.",
-          "Today every accountable item gets two attempts, then a notice to collect.",
-          "Insured above ₹500 and (in the Guide) parcels above 10 kg are delivered at the window.",
-          "Refusal is free; acceptance means paying what is marked.",
-          "Identity checks are compulsory for passports, PAN cards and driving licences.",
-        ],
-      },
-    ],
-  },
-
   /* ───────────────────────── Practice ───────────────────────── */
   {
-    heading: "10. Practice set with solutions",
+    heading: "9. Practice set with solutions",
     source: "PO Guide Part I · Regulations, 2024",
     blocks: [
       { kind: "qa", question: "A refused registered article whose addressee requested detention is kept for up to: (a) 3 days (b) 7 days (c) 10 days (d) 15 days", answer: "(b) 7 days.", source: "Clause 37" },
