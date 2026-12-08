@@ -40,14 +40,6 @@ export const sections: ChapterSection[] = [
         text: "Before 1984 a retiree with a lump sum had two poor choices: leave it in the savings bank at a modest 4%, or lock it in a fixed deposit that paid nothing until maturity. Neither produced a monthly cash flow. The Monthly Income Scheme, introduced that year, filled the gap — deposit once, receive interest every month, take the principal back at the end. It now runs under the Government Savings Promotion Act, 1873, and the Post Office Monthly Income Scheme Rules, 2019, and it remains the only small savings scheme designed specifically for monthly income.",
       },
       {
-        kind: "figure",
-        src: "/academy/images/india-post-savings-passbook.png",
-        alt: "Real photograph of an Indian postal savings passbook",
-        caption: "Real photograph of an Indian postal savings passbook, shown as the linked-savings record context for MIS interest credits. The MIS cap, monthly-credit mechanics and maturity rules remain those stated in the cited MIS Rules 2019 material.",
-        credit: "Kokkarani, Wikimedia Commons — CC BY-SA 3.0 and GFDL",
-        creditUrl: "https://commons.wikimedia.org/wiki/File:Anchal_savings_bank_passbook.jpg",
-      },
-      {
         kind: "quote",
         label: "MIS Rules 2019 — who may open, how much",
         text: "A single adult or jointly by up to three adults; a guardian may open for a minor above 10. Minimum Rs 1,000 in multiples of Rs 1,000; maximum Rs 9 lakh for a single account and Rs 15 lakh for a joint account. The cap is per depositor — a person's share across all MIS accounts, joint holdings counted proportionally, cannot exceed Rs 9 lakh.",

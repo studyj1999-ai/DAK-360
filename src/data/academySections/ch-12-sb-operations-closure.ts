@@ -45,14 +45,6 @@ export const sections: ChapterSection[] = [
         text: "Three things happen at every SB counter visit, in the same order: the signature is verified, the limits are applied, and the passbook is printed. The limits come from two different lawbooks — the POSB Manual governs withdrawals, the PMLA governs cash — and the examiner tests the difference between them.",
       },
       {
-        kind: "figure",
-        src: "/academy/images/india-post-savings-passbook.png",
-        alt: "Real photograph of a Travancore Anchal savings bank passbook",
-        caption: "Real photograph of an Indian postal savings passbook. It anchors the passbook record discussed here; the current CBS forms, limits and transaction rules come from the cited operating sources, not from this historical photograph.",
-        credit: "Kokkarani, Wikimedia Commons — CC BY-SA 3.0 and GFDL",
-        creditUrl: "https://commons.wikimedia.org/wiki/File:Anchal_savings_bank_passbook.jpg",
-      },
-      {
         kind: "quote",
         label: "Withdrawals — SB-7 and the Rs 20,000 cash cap",
         text: "Withdrawals are made on a withdrawal slip (SB-7) or cheque against the available balance; cash up to Rs 20,000 is paid on a slip, amounts above Rs 20,000 are paid by cheque or NEFT. The signature is verified against the CBS signature card.",
