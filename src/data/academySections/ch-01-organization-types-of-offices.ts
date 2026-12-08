@@ -36,6 +36,14 @@ export const sections: ChapterSection[] = [
       },
       {
         kind: "figure",
+        src: "/academy/images/dak-bhawan-headquarters.png",
+        alt: "Dak Bhawan, headquarters of the Department of Posts in New Delhi",
+        caption: "Dak Bhawan is the headquarters of the Postal Directorate. Keep this central headquarters image separate from the local HO, SO and BO service points below.",
+        credit: "Original educational visual generated for DAK 360 Academy",
+        creditUrl: "https://github.com/studyj1999-ai/DAK-360/tree/main/public/academy/images",
+      },
+      {
+        kind: "figure",
         src: "/academy/images/indian-post-office-commons.jpg",
         alt: "An Indian post office building photographed from outside",
         caption: "A post office is the public-facing unit of the wider Department: the lesson moves from this local counter upward through Divisions, Regions and Circles to the Directorate.",
@@ -72,6 +80,14 @@ export const sections: ChapterSection[] = [
         text: "Member portfolios are re-designated by office memorandum from time to time (the latest revision is the OM of November 2024), so learn the structure — Chairman + seven Members + AS&FA as invitee — rather than a list of portfolio names.",
       },
       { kind: "diagram", diagramId: "ch01-command-tree" },
+      {
+        kind: "figure",
+        src: "/academy/images/cept-postal-technology.png",
+        alt: "CEPT postal-technology centre with barcode and mail-sorting workstations",
+        caption: "CEPT represents the technology backbone of India Post: postal software, digital systems and the technology that supports modern sorting and service delivery.",
+        credit: "Original educational visual generated for DAK 360 Academy",
+        creditUrl: "https://github.com/studyj1999-ai/DAK-360/tree/main/public/academy/images",
+      },
       {
         kind: "concept",
         title: "Circle → Region → Division → Sub-Division",

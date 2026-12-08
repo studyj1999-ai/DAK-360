@@ -53,3 +53,11 @@ The Volume 5 Definitions chapter (`ch-34-definitions-dictionary-vol5.ts`) and it
 - Existing Chapter 1, 4, 5, 6, 9, 11, 21, 27, 36, 38 and 43 image attributions remain unchanged.
 
 All inserted figures retain the single-layer Academy rendering model and are paired with captions that distinguish contextual photographs from official procedural rules.
+
+
+## Original concept visuals added
+
+- `public/academy/images/dak-bhawan-headquarters.png` — original DAK 360 Academy educational visual, placed beside the Chapter 1 headquarters/Dak Bhawan explanation.
+- `public/academy/images/cept-postal-technology.png` — original DAK 360 Academy educational visual, placed beside the Chapter 1 command-tree/central technology institution coverage for CEPT.
+
+These visuals are contextual anchors. The official rules, names and organizational relationships remain carried by the cited prose and diagrams.
