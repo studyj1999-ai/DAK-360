@@ -381,6 +381,261 @@ const villagePostmanRuleSection: ChapterSection = {
   ],
 };
 
+/* ═════════════════════════ Drill sections for thin topics ═════════════════════════
+ * Each deepened topic keeps its rule-carrying pick and gains ONE drill
+ * section: a short framing para, the topic's own recall diagram (packs
+ * keyed by the topic id, so the illustration can never weave into
+ * another topic's tail), and an exam callout that compresses the flips
+ * the examiner tests. The drill never restates the rule carrier — it
+ * visualises it and drills it. */
+
+const headPostmanDrillSection: ChapterSection = {
+  heading: "Rule 86 at a glance — the examiner's five marks",
+  source: "Postal Manual Vol VI Part III (2021), Rule 86",
+  packChapterId: "mts-p2-vol6-a-head-postman",
+  blocks: [
+    {
+      kind: "para",
+      text: "Paper II asks Rule 86 as an enumeration: name the head postman's duties, one mark each. The tree carries the five the examiner scores — learn them as five one-line answers, not as one long sentence.",
+    },
+    { kind: "diagram", diagramId: "vol6a-head-postman-five-jobs" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The authority flips of Rule 86",
+      text: "The escort for a high-value round is ordered by the POSTMASTER — the head postman does not order it himself. Testing of postmen's work happens only when he can be spared for the purpose. And the modern clause: his services can be utilised in a Nodal Delivery Centre where NDCs are working in a Head Office.",
+    },
+  ],
+};
+
+const knowledgeDrillSection: ChapterSection = {
+  heading: "The standard at a glance — and how it is examined",
+  source: "Postal Manual Vol VI Part III (2021), Rule 87",
+  packChapterId: "mts-p2-vol6-b-knowledge-of-postal-business",
+  blocks: [
+    {
+      kind: "para",
+      text: "The rule reads as a list, and the examiner reads it as a list: what must be known by heart, what must be fillable, what must be describable, and what the postman carries to answer with. The tree collects the branches; the callout compresses the flips.",
+    },
+    { kind: "diagram", diagramId: "vol6b-knowledge-standard" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "Rule 87 as a list of answers",
+      text: "By heart: inland postage rates, e-M.O. commission, insurance charges, registration fee. Fillable: e-M.O. and V.P. forms. Describable: the features and advantages of the savings bank certificate and e-M.O. registration. Kit: the P.O. Pocket Guide and the regional-language chapter, made over to the relieving official on giving over charge. And the modern pair asked together — Mobile Banking rendered to the public in the field, and the Postman Mobile Application after its integration with CSI.",
+    },
+  ],
+};
+
+const supplyOfFormsDrillSection: ChapterSection = {
+  heading: "Rule 88 as a three-word story",
+  source: "Postal Manual Vol VI Part III (2021), Rule 88",
+  packChapterId: "mts-p2-vol6-c-supply-of-forms",
+  blocks: [
+    {
+      kind: "para",
+      text: "One sentence of rule, asked word for word: which forms, carried where, supplied when. The flow fixes the three words the answer turns on.",
+    },
+    { kind: "diagram", diagramId: "vol6c-vp-forms-bag" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The distractors write themselves",
+      text: "Stamps and stationery travel under the village postman's stock (PO Guide Clause 91) — Rule 88 carries only the VALUE-PAYABLE forms. The stock is SMALL, drawn for the bag, never a counter inventory. Where: the postman bag. When: when the public requires them on the round.",
+    },
+  ],
+};
+
+const addressDrillSection: ChapterSection = {
+  heading: "The three disciplines as one picture",
+  source: "Postal Manual Vol VI Part III (2021), Rule 90",
+  packChapterId: "mts-p2-vol6-f-address-to-be-noted",
+  blocks: [
+    {
+      kind: "para",
+      text: "Rule 90 is short enough to memorise whole, and it is asked whole: the notation the postman makes, the articles he must not receive, and the transfers he must not make. The three columns are the rule compressed for recall.",
+    },
+    { kind: "diagram", diagramId: "vol6f-address-disciplines" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The one exception the examiner hides",
+      text: "An article given from DEPOSIT for the purpose of enquiry may be received for another beat — and the fact is separately noted in his book. Nothing else crosses: articles of another postman's beat are not received, and transfers between postmen need the delivery Assistant's permission, always.",
+    },
+  ],
+};
+
+const damageDrillSection: ChapterSection = {
+  heading: "Timing decides — the two careers of one torn parcel",
+  source: "Postal Manual Vol VI Part III (2021), Rule 91",
+  packChapterId: "mts-p2-vol6-g-damaged-articles",
+  blocks: [
+    {
+      kind: "para",
+      text: "The rule is a duty to examine and to report; the examination question always has the same shape — a damaged parcel, and the moment it was noticed. The two columns are the whole answer.",
+    },
+    { kind: "diagram", diagramId: "vol6g-damage-timing" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The printed phrases that carry the marks",
+      text: "Three phrases of Rule 91 quote themselves in an answer: 'carefully examine every article made over to him', 'bring at once to the notice of the postmaster', and 'special care must be taken to observe the condition of insured articles'. An answer that says only that the postman 'should be careful' scores nothing.",
+    },
+  ],
+};
+
+const rp53DrillSection: ChapterSection = {
+  heading: "Form R.P. 53 at a glance — the second book's four beats",
+  source: "Postal Manual Vol VI Part III (2021), Rule 93",
+  packChapterId: "mts-p2-vol6-i-book-of-receipts-intimations",
+  blocks: [
+    {
+      kind: "para",
+      text: "The Postman's Book proves what left the office; the book of receipts proves what was delivered as intimation. Rule 93 runs in four beats, and the flow fixes them in order.",
+    },
+    { kind: "diagram", diagramId: "vol6i-rp53-cycle" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The two books the examiner swaps",
+      text: "Ms. 27 (Rule 89) — the articles and money entrusted for the round. R.P. 53 (Rule 93) — the intimations and notices delivered, the addressee's signature taken against each entry. Inside Rule 93, the one number worth a mark: an insured article above Rs. 500 delivered at the window is signed on R.P. 31 or R.P. 1 in the postman's presence, endorsed on the back.",
+    },
+  ],
+};
+
+const minorInsuredDrillSection: ChapterSection = {
+  heading: "Rule 99's three beats — to, in the presence of, attested by",
+  source: "Postal Manual Vol VI Part III (2021), Rule 99",
+  packChapterId: "mts-p2-vol6-n-insured-to-minors",
+  blocks: [
+    {
+      kind: "para",
+      text: "The rule is three prepositions long, and the examiner builds the paper by swapping them. The flow is the answer key.",
+    },
+    { kind: "diagram", diagramId: "vol6n-minor-three-beats" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The classic flip — Rule 99 against Rule 102",
+      text: "An insured article for a minor is delivered TO the minor — the caretaker only attests. An e-M.O. for a minor is paid to the parent or guardian, or to the caretaker against an indemnity, or to the minor himself when old enough. Insured: the child receives. e-M.O.: the adult is paid (see the e-M.O. addressed to minors topic for Rule 102's three situations).",
+    },
+  ],
+};
+
+const emoMinorDrillSection: ChapterSection = {
+  heading: "The three situations as one table",
+  source: "Postal Manual Vol VI Part III (2021), Rule 102",
+  packChapterId: "mts-p2-vol6-p-emo-to-minors",
+  blocks: [
+    {
+      kind: "para",
+      text: "Rule 102 decides the payee by the minor's situation, not by his name — living with a guardian, guardian untraceable, or old enough to understand. The table fixes the three payees; the callout fixes the traps.",
+    },
+    { kind: "diagram", diagramId: "vol6p-emo-minor-situations" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "No bond, no payment",
+      text: "The caretaker who refuses the agreement of indemnity sends the e-M.O. back to the post office — the prescribed form is obtained from the postmaster. Stamp duty follows the latest Stamp Act, the stamp provided by the person who executes the agreement. And one agreement may cover several e-M.O.s paid at one time by one office to the same person on behalf of a minor.",
+    },
+  ],
+};
+
+const lunaticsDrillSection: ChapterSection = {
+  heading: "Who may receive — the classes in one table",
+  source: "Postal Manual Vol VI Part III (2021), Rules 103-104",
+  packChapterId: "mts-p2-vol6-q-lunatics",
+  blocks: [
+    {
+      kind: "para",
+      text: "The rules answer one question for every payee who cannot receive in the ordinary way: WHO receives. The table collects the cases; the callout carries the one line the examiner wants.",
+    },
+    { kind: "diagram", diagramId: "vol6q-who-may-receive" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "Only the Manager receives",
+      text: "Of the four classes of unsound mind, only the court-appointed MANAGER under the Lunacy Act is ever delivered to or paid. Every other class — adjudged without a Manager, committed to a Government asylum or mental hospital, or no steps taken under the Act — returns to the sender or remitter under proper advice. Rule 103 keeps its own pair: the asylum's head signs for a leprosy patient who has lost his fingers; a person without hands or fingers living with family is paid through the responsible person he resides with, before an independent responsible witness.",
+    },
+  ],
+};
+
+const stationeryDrillSection: ChapterSection = {
+  heading: "Rule 23 as a cycle — rate list to sealed balance",
+  source: "Postal Manual Vol VII, Ch. II, Rule 23",
+  packChapterId: "mts-p2-vol7-c-stationery",
+  blocks: [
+    {
+      kind: "para",
+      text: "The rule is a stock-keeping cycle, and the examiner asks its stops in order. The flow is the cycle; the callout carries the printed details that turn an average answer into a complete one.",
+    },
+    { kind: "diagram", diagramId: "vol7c-stationery-cycle" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The cycle's printed details",
+      text: "The month's supply is drawn on the 1st, against a receipt in the stationery register — never 'as required'. Only a day's stock is given out for a trip; the balance travels in the spare bag, deposited with the Record Officer under lock and key in the box provided. At the month's end the unconsumed articles are detailed and deposited.",
+    },
+  ],
+};
+
+const cageTbDrillSection: ChapterSection = {
+  heading: "Rule 41's four beats — and the key that rides apart",
+  source: "Postal Manual Vol VII, Ch. II, Rule 41",
+  packChapterId: "mts-p2-vol7-g-cage-tb",
+  blocks: [
+    {
+      kind: "para",
+      text: "The Cage T.B. procedure is asked as a sequence, and the sequence has exactly four beats. The flow is the sequence; the trap lives in the addressing.",
+    },
+    { kind: "diagram", diagramId: "vol7g-cage-tb-beats" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The addressing trap",
+      text: "The Cage T.B. is addressed by the mail office of the ORIGINATING station to the mail office of the TERMINAL station — the examiner swaps the two. And the key never travels inside the cage: it is forwarded in a sealed cover, so the lock and its key never ride together.",
+    },
+  ],
+};
+
+const finalDutiesDrillSection: ChapterSection = {
+  heading: "Rule 115 in order — the drill before the door",
+  source: "Postal Manual Vol VII, Ch. II, Rule 115",
+  packChapterId: "mts-p2-vol7-k-final-duties",
+  blocks: [
+    {
+      kind: "para",
+      text: "A trip ends twice — in the van and in the office — and Rule 115 scripts both endings. The flow carries the sequence; the callout carries the two endings the examiner alternates.",
+    },
+    { kind: "diagram", diagramId: "vol7k-final-duties-drill" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "The two endings",
+      text: "Where the trip ends at a CHANGING STATION, the mails for the relieving set are made over to the official in charge, together with the SECTIONAL MAIL LIST. In the office, the Mail Agent checks the List of Articles, puts away the stationery, stamps, seals and books, labels and seals the empty-bag bag, secures the mail box, sweeps the room and locks it — and where there is no relieving Mail Agent, the KEY remains in his personal custody.",
+    },
+  ],
+};
+
+const changeOfAddressDrillSection: ChapterSection = {
+  heading: "Clauses 72–73 as a flow — the customer's side of the handshake",
+  source: "PO Guide Part I, Clauses 72–73 · Regulations, 2024, regulation 69",
+  packChapterId: "mts-p2-guide-e-change-of-address",
+  blocks: [
+    {
+      kind: "para",
+      text: "Redirection (the previous topic) is what the Department does; this topic is what the CUSTOMER does. The flow is the customer's side of the handshake, and the callout carries the lines the examiner quotes.",
+    },
+    { kind: "diagram", diagramId: "guidee-change-of-address-key" },
+    {
+      kind: "callout",
+      tone: "exam",
+      title: "Three ways the instructions fail",
+      text: "COMPLICATED, CONDITIONAL or TOUR-PROGRAMME instructions are ignored outright (Clause 72(1)). Each change needs its OWN separate instructions — one set never carries the next move. And the three-month clock still governs: regulation 69 keeps the Guide's limit today, and renewal is the customer's act — no renewal, no further redirection.",
+    },
+  ],
+};
+
 /* ═════════════════════════ Briefs for split topics ═════════════════════════ */
 
 const B = (lead: string, why: string, example: string): ChapterBrief => ({ lead, why, example });
@@ -418,8 +673,24 @@ const P1_GUIDE: TopicSpec[] = [
       "On a Saturday the registration counter and the MO/SB counter close at different times, so the same customer may be served for one and turned away for the other."
     ),
   },
-  { id: "mts-p1-d-postage-stamps-stationery", letter: "d", title: "Payment of postage, stamps and stationery", paper: "Paper I", subject: "PO Guide Part I", examCode: "MTS", source: "ch-04", classicTail: true, picks: Array.from({ length: 12 }, (_, s) => ({ from: "ch-04", s })) },
-  { id: "mts-p1-e-packing-sealing-posting", letter: "e", title: "General rules as to packing, sealing and posting, manner of affixing postage stamps", paper: "Paper I", subject: "PO Guide Part I", examCode: "MTS", source: "ch-05", classicTail: true, picks: Array.from({ length: 11 }, (_, s) => ({ from: "ch-05", s })) },
+  { id: "mts-p1-d-postage-stamps-stationery", letter: "d", title: "Payment of postage, stamps and stationery", paper: "Paper I", subject: "PO Guide Part I", examCode: "MTS", source: "ch-04", classicTail: true,
+    picks: [
+      ...Array.from({ length: 7 }, (_, s) => ({ from: "ch-04", s })),
+      { from: "ch-04", s: 7, heading: "Quick-recall vault — postage and stamps" },
+      { from: "ch-04", s: 8, heading: "Worked counter cases — postage and stamps" },
+      { from: "ch-04", s: 9, heading: "Exam traps — postage and stamps" },
+      { from: "ch-04", s: 10, heading: "Chapter recap — postage and stamps" },
+      { from: "ch-04", s: 11, heading: "Practice set — postage and stamps" },
+    ] },
+  { id: "mts-p1-e-packing-sealing-posting", letter: "e", title: "General rules as to packing, sealing and posting, manner of affixing postage stamps", paper: "Paper I", subject: "PO Guide Part I", examCode: "MTS", source: "ch-05", classicTail: true,
+    picks: [
+      ...Array.from({ length: 6 }, (_, s) => ({ from: "ch-05", s })),
+      { from: "ch-05", s: 6, heading: "Quick-recall vault — packing, sealing and posting" },
+      { from: "ch-05", s: 7, heading: "Worked counter cases — packing, sealing and posting" },
+      { from: "ch-05", s: 8, heading: "Exam traps — packing, sealing and posting" },
+      { from: "ch-05", s: 9, heading: "Chapter recap — packing, sealing and posting" },
+      { from: "ch-05", s: 10, heading: "Practice set — packing, sealing and posting" },
+    ] },
   { id: "mts-p1-f-methods-of-address", letter: "f", title: "Methods of address", paper: "Paper I", subject: "PO Guide Part I", examCode: "MTS", source: "ch-29", classicTail: true, picks: [0, 1, 2, 3].map((s) => ({ from: "ch-29", s })) },
   { id: "mts-p1-g-post-boxes-post-bags", letter: "g", title: "Post boxes and Post bags", paper: "Paper I", subject: "PO Guide Part I", examCode: "MTS", source: "ch-30", classicTail: true, picks: [0, 1, 2].map((s) => ({ from: "ch-30", s })) },
   {
@@ -471,14 +742,55 @@ const P1_TOPIC_K_PARTS: Array<[string, string]> = [
   ["ch-08", "Insurance — Insured articles, Value Payable and COD"],
 ];
 
-/** Sections of a source chapter, minus any moved to a Paper II topic. */
+/** Sections of a source chapter, minus any moved to a Paper II topic,
+ *  with topic-specific headings where a generic one ("Packing",
+ *  "Compensation", the revision families) would otherwise repeat across
+ *  product topics. */
 function sectionsOf(src: string, except: number[] = []): Pick[] {
   const chapter = SRC[short(src)];
-  return (chapter.sections ?? []).map((_, s) => s).filter((s) => !except.includes(s)).map((s) => ({ from: src, s }));
+  const headings = TOPIC_K_HEADINGS[src] ?? {};
+  return (chapter.sections ?? [])
+    .map((_, s) => s)
+    .filter((s) => !except.includes(s))
+    .map((s) => ({ from: src, s, ...(headings[s] ? { heading: headings[s] } : {}) }));
 }
 
 const TOPIC_K_EXCEPT: Record<string, number[]> = {
   "ch-10": [2], // Payment of a money order → Paper II, PO Guide (c)
+  "ch-02": [7], // Literature for the Blind — taught once, in the product topic (k.4, ch-37)
+};
+
+const TOPIC_K_HEADINGS: Record<string, Record<number, string>> = {
+  "ch-02": {
+    10: "Quick-recall vault — postal articles",
+    11: "Worked counter cases — postal articles",
+    12: "Exam traps — postal articles",
+    13: "Chapter recap — postal articles",
+    14: "Practice set — postal articles",
+  },
+  "ch-03": {
+    5: "Compensation — registered articles",
+    7: "Quick-recall vault — registration",
+    8: "Worked counter cases — registration",
+    9: "Exam traps — registration",
+    10: "Chapter recap — registration",
+    11: "Practice set — registration",
+  },
+  "ch-08": {
+    3: "Compensation — insured articles",
+    5: "Quick-recall vault — insurance, V.P. and COD",
+    6: "Exam traps — insurance, V.P. and COD",
+    7: "Chapter recap — insurance, V.P. and COD",
+    8: "Practice set — insurance, V.P. and COD",
+  },
+  "ch-09": {
+    2: "Packing — parcels",
+    5: "Quick-recall vault — parcel post",
+    6: "Exam traps — parcel post",
+    7: "Practice set — parcel post",
+  },
+  "ch-14": { 4: "Premature closure, maturity and death — Time Deposit" },
+  "ch-15": { 2: "Premature closure, maturity and death — Monthly Income Scheme" },
 };
 
 const P1_TOPIC_K: TopicSpec[] = P1_TOPIC_K_PARTS.map(([src, title], i) => ({
@@ -506,7 +818,11 @@ const P2_GUIDE: TopicSpec[] = [
     picks: [
       { from: "ch-06", s: 0 }, { from: "ch-06", s: 1 }, { from: "ch-06", s: 2 },
       { from: "ch-06", s: 4, b: [1, 2], heading: "Special addressees and identity checks" },
-      { from: "ch-06", s: 5 }, { from: "ch-06", s: 6 }, { from: "ch-06", s: 7 }, { from: "ch-06", s: 8 }, { from: "ch-06", s: 9 },
+      { from: "ch-06", s: 5, heading: "Quick-recall vault — delivery" },
+      { from: "ch-06", s: 6, heading: "Worked counter cases — delivery" },
+      { from: "ch-06", s: 7, heading: "Exam traps — delivery" },
+      { from: "ch-06", s: 8, heading: "Chapter recap — delivery" },
+      { from: "ch-06", s: 9, heading: "Practice set — delivery" },
     ],
     brief: B(
       "When does a delivery count as a delivery, and who may sign for an article? The Guide answers it article by article — ordinary, registered, parcel, insured — and the 2024 Regulations bring it up to date.",
@@ -537,7 +853,14 @@ const P2_GUIDE: TopicSpec[] = [
   {
     id: "mts-p2-guide-d-redirection", letter: "d", title: "Redirection", paper: "Paper II", subject: "PO Guide Part I", examCode: "POSTMAN_MG",
     source: "ch-07", classicTail: true,
-    picks: [0, 1, 3, 4, 5, 6, 7, 8].map((s) => ({ from: "ch-07", s })),
+    picks: [
+      { from: "ch-07", s: 0 }, { from: "ch-07", s: 1 }, { from: "ch-07", s: 3 },
+      { from: "ch-07", s: 4, heading: "Quick-recall vault — redirection" },
+      { from: "ch-07", s: 5, heading: "Worked counter cases — redirection" },
+      { from: "ch-07", s: 6, heading: "Exam traps — redirection" },
+      { from: "ch-07", s: 7, heading: "Chapter recap — redirection" },
+      { from: "ch-07", s: 8, heading: "Practice set — redirection" },
+    ],
     brief: B(
       "Redirection sends an article on to the addressee's new address. The Guide sets when it is free and when it is charged, and how Poste Restante and undeliverable articles are handled; the 2024 Regulations give today's rules.",
       "A postman redirects mail every day, and the 'free or charged' line is a favourite exam question.",
@@ -547,7 +870,7 @@ const P2_GUIDE: TopicSpec[] = [
   {
     id: "mts-p2-guide-e-change-of-address", letter: "e", title: "Instruction regarding address change", paper: "Paper II", subject: "PO Guide Part I", examCode: "POSTMAN_MG",
     source: "ch-07",
-    picks: [{ from: "ch-07", s: 2 }],
+    picks: [{ from: "ch-07", s: 2 }, { section: changeOfAddressDrillSection }],
     brief: B(
       "A person who moves gives written instructions to the post office, and the office redirects his mail for the period allowed. Clauses 72–73 and regulation 69 set the rules.",
       "Without these instructions the postman cannot redirect anything, so the syllabus asks for the procedure separately from redirection itself.",
@@ -589,17 +912,17 @@ const P2_GUIDE: TopicSpec[] = [
 const P2_VOL6: TopicSpec[] = [
   {
     id: "mts-p2-vol6-a-head-postman", letter: "a", title: "Head Postman", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [0, 1, 2] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [0, 1, 2] }, { section: headPostmanDrillSection }],
     brief: B("Rule 86 gives larger offices one or more head postmen: they carry cash to and from the treasury or bank, take out returned articles, cover absent postmen, escort high-value rounds and check postmen's work.", "The head postman is the first supervisor in the delivery branch — Paper II asks his duties one by one.", "With several insured articles of large value on one beat, the postmaster orders the head postman to accompany the postman."),
   },
   {
     id: "mts-p2-vol6-b-knowledge-of-postal-business", letter: "b", title: "Knowledge of Postal Business", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [3] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [3], heading: "The knowledge standard — Rule 87" }, { section: knowledgeDrillSection }],
     brief: B("Rule 87 lists what every postman must know by heart — postage rates, e-M.O. commission, insurance and registration fees — and the forms he must be able to fill.", "At the doorstep the postman is the Department; a wrong answer from him is the Department's wrong answer.", "A customer asks the postman how much it costs to send ₹1,000 by e-M.O.; he must know the commission without going back to the office."),
   },
   {
     id: "mts-p2-vol6-c-supply-of-forms", letter: "c", title: "Supply of forms to be carried out", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [4] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 0, b: [4], heading: "A counter in the bag — Rule 88" }, { section: supplyOfFormsDrillSection }],
     brief: B("Rule 88: a postman going out on his beat carries a small stock of value-payable forms in his bag and supplies them to the public when required.", "It is a one-rule topic and a one-line exam question: which forms, and where they are carried.", "A shopkeeper wants to send goods by V.P.; the postman hands him the form from his bag."),
   },
   {
@@ -615,12 +938,12 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-f-address-to-be-noted", letter: "f", title: "Address to be noted on Postal Articles", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [7] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [7], heading: "Addresses to be noted — Rule 90" }, { section: addressDrillSection }],
     brief: B("Rule 90: the postman notes the addressee's name on any article whose address is in a language he cannot read, never takes articles for another postman's beat (except a deposit article for enquiry), and never passes articles to another postman without the delivery Assistant's permission.", "Small as it is, the rule is asked word for word in Paper II.", "A Tamil-speaking postman in Hyderabad gets a letter addressed in Telugu script; he writes the addressee's name on it before going out."),
   },
   {
     id: "mts-p2-vol6-g-damaged-articles", letter: "g", title: "Damaged articles to be noticed", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [8] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 1, b: [8], heading: "Damaged articles — Rule 91" }, { section: damageDrillSection }],
     brief: B("Rule 91: the postman must examine every article given to him and report at once any that is damaged or tampered with — before he signs for it.", "Once he accepts a damaged article without comment, the damage becomes his responsibility.", "A registered packet has a torn corner; the postman points it out before signing, and the office records the damage."),
   },
   {
@@ -630,7 +953,7 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-i-book-of-receipts-intimations", letter: "i", title: "Book of receipts for intimations and notices delivery", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 2, b: [5, 6] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 2, b: [5, 6], heading: "Receipts for intimations and notices — Rule 93" }, { section: rp53DrillSection }],
     brief: B("Rule 93: intimations and notices that the postman delivers are signed for in a book of receipts, Form R.P. 53.", "A notice the addressee says he never received can only be proved by this receipt.", "The postman leaves a notice for an insured parcel and takes the addressee's signature in R.P. 53."),
   },
   {
@@ -641,12 +964,12 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-k-realisation-of-postage", letter: "k", title: "Realization of postage before delivery", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [0, 1, 8, 10] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [0, 1, 8, 10], heading: "Money before the article — Rule 95 and Clause 48" }],
     brief: B("Rule 95: no article on which postage, customs duty or any other sum is due may be handed over until the amount is paid in full.", "Money first, article second — the shortcut of delivering now and collecting later is forbidden.", "A customs-due parcel: the addressee offers to pay tomorrow; the postman brings the parcel back."),
   },
   {
     id: "mts-p2-vol6-l-receipts-for-registered", letter: "l", title: "Receipts of addresses for registered", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [2, 3, 4, 5, 9] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [2, 3, 4, 5, 9], heading: "The receipt before the article — Rule 96" }],
     brief: B("Rule 96: the postman is responsible for getting a proper receipt and acknowledgement for every registered and insured article he delivers, including 'care of' covers and lists.", "The receipt is the Department's only proof of delivery.", "A registered letter 'care of' a hostel warden is signed for by the warden, and the postman records it exactly as the rule says."),
   },
   {
@@ -656,7 +979,7 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-n-insured-to-minors", letter: "n", title: "Delivery of insured articles addressed to minors", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [7] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 3, b: [7], heading: "The insured article for a minor — Rule 99" }, { section: minorInsuredDrillSection }],
     brief: B("Rule 99: an insured article addressed to a minor is delivered to the minor himself, in the presence of the person in whose care he is living, who attests the minor's signature or thumb-impression.", "Insurance means value; the rule keeps the delivery with the child but makes the caretaker vouch for it.", "An insured packet for a 12-year-old is handed to the child while his mother watches and attests his signature."),
   },
   {
@@ -666,31 +989,31 @@ const P2_VOL6: TopicSpec[] = [
   },
   {
     id: "mts-p2-vol6-p-emo-to-minors", letter: "p", title: "e-Money Orders addressed to minors", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [5] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [5], heading: "e-M.O.s addressed to minors — Rule 102" }, { section: emoMinorDrillSection }],
     brief: B("Rule 102 has three cases: a young minor living with a parent or guardian — pay the parent or guardian; no guardian can be found — pay the caretaker against an indemnity agreement; a minor old enough to understand — pay the minor himself.", "A minor's receipt may not protect the Post Office, so the rule decides who signs and when an indemnity is needed.", "An e-M.O. for a 6-year-old living with his grandmother, his parents untraceable, is paid to her only after she signs the indemnity agreement."),
   },
   {
     id: "mts-p2-vol6-q-lunatics", letter: "q", title: "Payment of e-MO and delivery of registered letters to lunatics", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
-    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [6] }],
+    source: "ch-26", picks: [{ from: "ch-26", s: 4, b: [6], heading: "Payees who cannot sign or understand — Rules 103-104" }, { section: lunaticsDrillSection }],
     brief: B("Rule 104 sorts persons of unsound mind into four classes. Only where a court has appointed a Manager is the article delivered or the e-M.O. paid — to the Manager; in the other cases it is returned to the sender or remitter under proper advice. Rule 103 covers payees without hands or fingers.", "These are the cases where the normal signature rule cannot work, and the four classes are asked directly.", "A registered letter arrives for a person whose estate is run by a court-appointed Manager; it is delivered to the Manager."),
   },
   {
     id: "mts-p2-vol6-r-village-postman", letter: "r", title: "Duties of Village Postman", paper: "Paper II", subject: "Postal Manual Volume VI Part III", examCode: "POSTMAN_MG",
     source: "ch-27", classicTail: true,
-    picks: [{ section: villagePostmanRuleSection }, { from: "ch-26", s: 1, b: [5] }, { from: "ch-27", s: 4, b: [3, 4, 5, 6], heading: "The village beat" }],
+    picks: [{ section: villagePostmanRuleSection }, { from: "ch-27", s: 4, b: [3, 4, 5, 6], heading: "The village beat" }],
     brief: B("A postman whose beat runs beyond one town or village takes on the village postman's duties: the visit book Ms. 86, booking of registered letters on the road, and the rural counter.", "Most of India's delivery points are rural; Paper II asks what the village postman keeps and does.", "Each village on the beat signs the visit book, proving the postman actually went there that day."),
   },
 ];
 
 const P2_VOL7: TopicSpec[] = [
   { id: "mts-p2-vol7-a-stamps-and-seals", letter: "a", title: "Stamps and Seals", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24",
-    picks: [{ from: "ch-24", s: 0, b: [0, 1, 2, 3, 4, 12] }],
+    picks: [{ from: "ch-24", s: 0, b: [0, 1, 2, 3, 4, 12], heading: "Stamps and seals — the set's kit (Rule 20)" }],
     brief: B("Rule 20: every set of a sorting mail office draws its date stamps and seals, including the insurance seal kept in its locked box.", "Seals prove that a bag was not opened; who holds them is an exam favourite.", "Before the trip the Head Sorting Assistant signs for the set's stamps and the boxed insurance seal.") },
   { id: "mts-p2-vol7-b-portfolio", letter: "b", title: "Portfolio and its contents", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24",
-    picks: [{ from: "ch-24", s: 0, b: [5, 6, 7, 8] }],
+    picks: [{ from: "ch-24", s: 0, b: [5, 6, 7, 8], heading: "The portfolio and its books (Rules 21-22)" }],
     brief: B("Rules 21–22: the portfolio is the set's locked toolbox, always in the personal custody of the Head Sorting Assistant or Mail Guard, with the books each set must carry.", "If the portfolio is lost, the set loses its authority to work — hence the custody rule.", "The Mail Guard keeps the portfolio with him even during a halt at a station."), },
   { id: "mts-p2-vol7-c-stationery", letter: "c", title: "Stationery", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24",
-    picks: [{ from: "ch-24", s: 0, b: [9, 10, 11] }],
+    picks: [{ from: "ch-24", s: 0, b: [9, 10, 11], heading: "Stationery — a day's stock at a time (Rule 23)" }, { section: stationeryDrillSection }],
     brief: B("Rule 23: stationery is drawn a day's stock at a time and carried in the hand bag.", "A one-rule topic; the 'day's stock' and the hand bag are what is asked.", "The set draws exactly one trip's labels, forms and twine from the Record Office."), },
   { id: "mts-p2-vol7-d-daily-report", letter: "d", title: "Preparation of daily report", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24",
     picks: [{ from: "ch-24", s: 1 }],
@@ -699,25 +1022,25 @@ const P2_VOL7: TopicSpec[] = [
     picks: [{ from: "ch-24", s: 2 }],
     brief: B("Rules 39 and 46: the mail abstract is the trip's balance sheet — every mail and bag received and dispatched, in two parts.", "It proves the set handed over everything it received.", "At the end of the trip the abstract balances: bags received equal bags dispatched plus bags in hand.") },
   { id: "mts-p2-vol7-f-exchange-of-mails", letter: "f", title: "Exchange of Mails", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24", extraTails: ["ch-21"],
-    picks: [{ from: "ch-24", s: 3, b: [0, 1, 2, 3] }, { from: "ch-21", s: 0 }, { from: "ch-21", s: 3 }, { from: "ch-21", s: 4 }],
+    picks: [{ from: "ch-24", s: 3, b: [0, 1, 2, 3], heading: "Exchange of mails — Rule 40 and its custody details" }, { from: "ch-21", s: 0 }, { from: "ch-21", s: 3 }, { from: "ch-21", s: 4 }],
     brief: B("Rule 40: at every interchange the set takes first and gives first, against receipts. The RMS network, the kinds of mail bags and the rule for interruptions explain the setting.", "Exchange is where bags most often go missing, so the procedure is exact.", "At a station halt the Mail Guard receives the incoming bags and signs for them before handing over his own."), },
   { id: "mts-p2-vol7-g-cage-tb", letter: "g", title: "Cage TB", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24",
-    picks: [{ from: "ch-24", s: 3, b: [4, 5] }],
+    picks: [{ from: "ch-24", s: 3, b: [4, 5], heading: "The Cage T.B. — Rule 41" }, { section: cageTbDrillSection }],
     brief: B("Rule 41: the Cage T.B. is the transit bag kept in the cage of the van for articles that arrive too late to be sorted.", "A small rule with a well-known trap about where the Cage T.B. is addressed.", "Late letters handed in at the last station go into the Cage T.B. instead of being left unsorted."), },
   { id: "mts-p2-vol7-h-disposal-of-mails", letter: "h", title: "Disposal of Mails addressed to a section or a mail office", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24", extraTails: ["ch-22"],
-    picks: [{ from: "ch-24", s: 3, b: [6, 10] }, { from: "ch-21", s: 1 }, { from: "ch-25", s: 2 }, { from: "ch-22", s: 0 }, { from: "ch-22", s: 1 }, { from: "ch-22", s: 4 }],
+    picks: [{ from: "ch-24", s: 3, b: [6, 10], heading: "Disposal of mails addressed to the section or a mail office (Rules 42-43)" }, { from: "ch-21", s: 1 }, { from: "ch-25", s: 2 }, { from: "ch-22", s: 0 }, { from: "ch-22", s: 1 }, { from: "ch-22", s: 4 }],
     brief: B("Rules 42–43: bags addressed to the section itself are opened and worked; those for a mail office are handled as that office directs. The kinds of RMS units, the transit network and sorting explain where each bag goes.", "Knowing whether to open or forward a bag is the core skill of a set.", "A bag labelled to the section is opened and sorted on the train; one labelled to a Transit Mail Office travels on closed."), },
   { id: "mts-p2-vol7-i-closing-transit-bags", letter: "i", title: "Closing of transit bags", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24", extraTails: ["ch-25"],
-    picks: [{ from: "ch-24", s: 3, b: [7, 8, 11] }, { from: "ch-25", s: 0 }, { from: "ch-25", s: 1 }, { from: "ch-22", s: 2 }, { from: "ch-22", s: 3 }],
+    picks: [{ from: "ch-24", s: 3, b: [7, 8, 11], heading: "Closing of transit bags (Rule 45)" }, { from: "ch-25", s: 0 }, { from: "ch-25", s: 1 }, { from: "ch-22", s: 2 }, { from: "ch-22", s: 3 }],
     brief: B("Rule 45: transit bags are closed, labelled and sealed exactly as prescribed. Bundles, check-slips and the bag family show what goes inside.", "A wrongly closed bag goes to the wrong place or can be opened unnoticed.", "The set ties the labelled bundles, puts in the check-slips, closes the bag and seals it before the train stops."), },
   { id: "mts-p2-vol7-j-mail-guard-duties", letter: "j", title: "Duties and responsibilities of Mail Guard/Agent", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24", classicTail: true,
-    picks: [{ from: "ch-24", s: 4, b: [0, 1, 2] }, { from: "ch-24", s: 3, b: [9], heading: "Order in the van" }, { from: "ch-21", s: 2 }, { from: "ch-25", s: 3 }],
+    picks: [{ from: "ch-24", s: 4, b: [0, 1, 2], heading: "The Mail Guard's charge — Rule 105" }, { from: "ch-24", s: 3, b: [9], heading: "Order in the van" }, { from: "ch-21", s: 2 }, { from: "ch-25", s: 3 }],
     brief: B("Rule 105: the Mail Guard or Mail Agent answers for the receipt, custody and delivery of every mail in his charge. The set, its departments and its vocabulary follow.", "This is the Mail Guard's own job description — the core of the Mail Guard paper.", "From the moment he signs for the first bag until he hands over the last, every loss in the van is the Mail Guard's to explain."), },
   { id: "mts-p2-vol7-k-final-duties", letter: "k", title: "Final duties before quitting Van or office", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24",
-    picks: [{ from: "ch-24", s: 4, b: [3] }],
+    picks: [{ from: "ch-24", s: 4, b: [3], heading: "Final duties before quitting the van or office — Rule 115" }, { section: finalDutiesDrillSection }],
     brief: B("Rule 115 lists what the Mail Guard must finish before he leaves the van or office.", "A trip isn't over until these steps are done — the exam asks them in order.", "Before leaving the van the Mail Guard checks that no bag or article is left behind and hands over the portfolio."), },
   { id: "mts-p2-vol7-l-a-and-b-orders", letter: "l", title: "‘A’ order and ‘B’ order", paper: "Paper II", subject: "Postal Manual Volume VII", examCode: "POSTMAN_MG", source: "ch-24",
-    picks: [{ from: "ch-24", s: 4, b: [4, 5, 6, 7] }],
+    picks: [{ from: "ch-24", s: 4, b: [4, 5, 6, 7], heading: "The 'A' order and the 'B' order (Rules 137 and 142)" }],
     brief: B("Rules 137 and 142: 'A' and 'B' orders are the Superintendent's standing instructions to sets; the Record Officer copies, keeps and corrects them.", "The two order families are easily swapped — the classic exam trap.", "A new 'B' order arrives from the Superintendent; the Record Officer has it neatly copied for every set."), },
 ];
 
