@@ -55,9 +55,16 @@ The Volume 5 Definitions chapter (`ch-34-definitions-dictionary-vol5.ts`) and it
 All inserted figures retain the single-layer Academy rendering model and are paired with captions that distinguish contextual photographs from official procedural rules.
 
 
-## Original concept visuals added
+## Real building photographs added
 
-- `public/academy/images/dak-bhawan-headquarters.png` — original DAK 360 Academy educational visual, placed beside the Chapter 1 headquarters/Dak Bhawan explanation.
-- `public/academy/images/cept-postal-technology.png` — original DAK 360 Academy educational visual, placed beside the Chapter 1 command-tree/central technology institution coverage for CEPT.
+- **Dak Bhawan, Sansad Marg, New Delhi**
+  - Source page: https://www.justdial.com/Delhi/Dak-Bhawan-Sansad-Marg/011PXX11-XX11-220129170241-B9V2_BZDET/photos
+  - Repository file: `public/academy/images/dak-bhawan-headquarters.jpg`
+  - Used beside the Chapter 1 Postal Directorate/Dak Bhawan explanation.
 
-These visuals are contextual anchors. The official rules, names and organizational relationships remain carried by the cited prose and diagrams.
+- **CEPT Mysuru, PTC Campus**
+  - Source page: https://www.justdial.com/Mysore/Cept-Mysuru-PTC-Campus/0821PX821-X821-220415204714-C9K2_BZDET/photos
+  - Repository file: `public/academy/images/cept-postal-technology.jpg`
+  - Used beside the Chapter 1 CEPT technology-institution coverage.
+
+These are real photographs sourced from the listed internet photo pages. Captions identify them as photographs, while the official rules, names and organizational relationships remain carried by the cited prose and diagrams.

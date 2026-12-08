@@ -36,11 +36,11 @@ export const sections: ChapterSection[] = [
       },
       {
         kind: "figure",
-        src: "/academy/images/dak-bhawan-headquarters.png",
+        src: "/academy/images/dak-bhawan-headquarters.jpg",
         alt: "Dak Bhawan, headquarters of the Department of Posts in New Delhi",
-        caption: "Dak Bhawan is the headquarters of the Postal Directorate. Keep this central headquarters image separate from the local HO, SO and BO service points below.",
-        credit: "Original educational visual generated for DAK 360 Academy",
-        creditUrl: "https://github.com/studyj1999-ai/DAK-360/tree/main/public/academy/images",
+        caption: "Real photograph of Dak Bhawan, Sansad Marg, New Delhi. Keep this central headquarters image separate from the local HO, SO and BO service points below.",
+        credit: "Photograph via Justdial's Dak Bhawan photo listing",
+        creditUrl: "https://www.justdial.com/Delhi/Dak-Bhawan-Sansad-Marg/011PXX11-XX11-220129170241-B9V2_BZDET/photos",
       },
       {
         kind: "figure",
@@ -82,11 +82,11 @@ export const sections: ChapterSection[] = [
       { kind: "diagram", diagramId: "ch01-command-tree" },
       {
         kind: "figure",
-        src: "/academy/images/cept-postal-technology.png",
-        alt: "CEPT postal-technology centre with barcode and mail-sorting workstations",
-        caption: "CEPT represents the technology backbone of India Post: postal software, digital systems and the technology that supports modern sorting and service delivery.",
-        credit: "Original educational visual generated for DAK 360 Academy",
-        creditUrl: "https://github.com/studyj1999-ai/DAK-360/tree/main/public/academy/images",
+        src: "/academy/images/cept-postal-technology.jpg",
+        alt: "Real photograph of the CEPT Mysuru campus in the PTC Campus",
+        caption: "Real photograph of CEPT Mysuru in the PTC Campus. CEPT represents the technology backbone of India Post: postal software, digital systems and technology-supported service delivery.",
+        credit: "Photograph via Justdial's CEPT Mysuru photo listing",
+        creditUrl: "https://www.justdial.com/Mysore/Cept-Mysuru-PTC-Campus/0821PX821-X821-220415204714-C9K2_BZDET/photos",
       },
       {
         kind: "concept",
