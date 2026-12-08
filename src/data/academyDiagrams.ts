@@ -165,14 +165,18 @@ import { visualPacksPoGuideLate } from "./academyDiagramsPoGuideLate";
 import { visualPacksPosb } from "./academyDiagramsPosb";
 import { visualPacksRms } from "./academyDiagramsRms";
 import { visualPacksOfficial } from "./academyDiagramsOfficial";
+import { visualPacksSyllabusTopics } from "./academyDiagramsSyllabusTopics";
 
-/** Every chapter that has a visual pack, in book order. */
+/** Every chapter that has a visual pack, in book order — the source
+ *  chapters first, then the syllabus-topic packs keyed by topic ids
+ *  (each carrying the single recall diagram of a deepened topic). */
 export const chapterVisualPacks: ChapterVisualPack[] = [
   ...visualPacksPoGuide,
   ...visualPacksPoGuideLate,
   ...visualPacksPosb,
   ...visualPacksRms,
   ...visualPacksOfficial,
+  ...visualPacksSyllabusTopics,
 ];
 
 const packIndex = new Map(chapterVisualPacks.map((pack) => [pack.chapterId, pack]));
