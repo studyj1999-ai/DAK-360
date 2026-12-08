@@ -50,6 +50,14 @@ export const sections: ChapterSection[] = [
         text: "A fixed deposit asks for the whole sum today; the Recurring Deposit asks for a little of it every month. Created in 1984 to give small savers a disciplined instrument, the post office RD runs under the Government Savings Promotion Act, 1873, and the RD Rules 2019, on the CBS platform through the POSB network. This section sets out who may open one, the installment and the tenure, and how the interest works; the sections that follow take up defaults, the loan, the exits and the tax.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/india-post-savings-passbook.png",
+        alt: "Real photograph of an Indian postal savings passbook",
+        caption: "Real photograph of an Indian postal savings passbook, used here as the record-keeping context for a POSB account. The RD installment, tenure and interest rules are governed by the cited RD Rules 2019 text.",
+        credit: "Kokkarani, Wikimedia Commons — CC BY-SA 3.0 and GFDL",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Anchal_savings_bank_passbook.jpg",
+      },
+      {
         kind: "quote",
         label: "RD Rules 2019 — who may open, how much",
         text: "A single adult, jointly by up to three adults, or a guardian for a minor; a minor above 10 may open in his own name. Minimum monthly installment Rs 100 in multiples of Rs 10; no maximum. Tenure fixed at 5 years (60 installments). NRI not eligible.",

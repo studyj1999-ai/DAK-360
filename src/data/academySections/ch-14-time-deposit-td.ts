@@ -40,6 +40,14 @@ export const sections: ChapterSection[] = [
         text: "A Time Deposit is the Post Office's answer to the bank fixed deposit: the customer pays in a lump sum once, chooses a fixed period, and the money earns a notified rate until the deposit comes home. The scheme came into being in 1984, alongside the Recurring Deposit, and it now runs under the Government Savings Promotion Act, 1873, and the Post Office Time Deposit Rules, 2019. Where banks are sparse it is the safe fixed-deposit alternative, and like every POSB scheme it carries the sovereign guarantee — the Union of India stands behind the deposit, not a deposit-insurance fund.",
       },
       {
+        kind: "figure",
+        src: "/academy/images/india-post-savings-passbook.png",
+        alt: "Real photograph of an Indian postal savings passbook",
+        caption: "Real photograph of an Indian postal savings passbook. It provides a tangible POSB record context alongside the TD certificate and CBS record described in this chapter; it is not a substitute for the current TD rate card or rules.",
+        credit: "Kokkarani, Wikimedia Commons — CC BY-SA 3.0 and GFDL",
+        creditUrl: "https://commons.wikimedia.org/wiki/File:Anchal_savings_bank_passbook.jpg",
+      },
+      {
         kind: "quote",
         label: "TD Rules 2019 — tenures, limits and eligibility",
         text: "A TD may be opened for 1, 2, 3 or 5 years by a single adult, jointly by up to three adults, by a guardian for a minor, or by a minor above 10 in own name. Minimum Rs 1,000 in multiples of Rs 100; no maximum. NRI not eligible.",

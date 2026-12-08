@@ -46,6 +46,14 @@ The Volume 5 Definitions chapter (`ch-34-definitions-dictionary-vol5.ts`) and it
    - Repository file: `public/academy/images/senior-citizen-savings-scheme.jpg`
    - Used in: Chapter 16, clearly marked as contextual imagery rather than a rate source.
 
+6. **Travancore Anchal postal savings passbook**
+   - Source: https://commons.wikimedia.org/wiki/File:Anchal_savings_bank_passbook.jpg
+   - Direct original: https://upload.wikimedia.org/wikipedia/commons/0/05/Anchal_savings_bank_passbook.jpg
+   - Author: Kokkarani
+   - Licence: CC BY-SA 3.0 and GNU Free Documentation License
+   - Repository file: `public/academy/images/india-post-savings-passbook.png`
+   - Used in: Chapters 12–15 as a real historical passbook photograph and contextual anchor; it is not used as evidence for current scheme rates, forms or limits.
+
 ## Reused existing assets
 
 - `nasik-road-rms.jpg` is reused in Chapter 22 with its existing Commons attribution from Chapter 21.
