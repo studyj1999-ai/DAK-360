@@ -13,10 +13,12 @@ import type { ChapterVisualPack } from "./academyDiagrams";
  *
  * Facts policy: every label, sub-label and caption below restates only
  * what the source material already teaches — Postal Manual Vol VI Part
- * III (2021) Rules 86–104 for the delivery topics, Postal Manual Vol VII
- * Chapter II Rules 23, 41 and 115 for the set topics, and PO Guide Part
- * I Clauses 72–73 with regulation 69 (2024) for change of address. No
- * figures, form numbers or rule numbers are invented.
+ * III (2021) Rules 86–104 and 89(5), 92–93 and the earlier edition's
+ * Rule 109 for the delivery topics; Postal Manual Vol VII Rules 21–23,
+ * 39, 41, 46, 115, 137 and 142 for the set topics; PO Guide Part I
+ * Clauses 39, 50–53, 72–73 and 89–91 with the 2024 Regulations
+ * (regulations 51, 62–63, 65(2), 69) for the Guide topics. No figures,
+ * form numbers or rule numbers are invented.
  */
 export const visualPacksSyllabusTopics: ChapterVisualPack[] = [
   {
@@ -369,6 +371,285 @@ export const visualPacksSyllabusTopics: ChapterVisualPack[] = [
           { label: "Simple and direct", sub: "Complicated, conditional or tour-programme instructions are ignored" },
           { label: "Three months", sub: "Valid unless renewed — regulation 69 keeps the limit today" },
           { label: "Leaving India", sub: "A longer period may be specified — the one exception" },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-guide-b-refusal",
+    diagrams: [
+      {
+        kind: "compare",
+        id: "guideb-accept-or-refuse",
+        title: "Clause 50's two doors — accept or refuse",
+        caption: "At every door where money is due, the addressee stands at one of two doors. Each column is one complete answer.",
+        tone: "rose",
+        columns: [
+          {
+            label: "Accepts the article",
+            sub: "Clause 50 · regulation 63",
+            rows: [
+              "Pays the amount marked upon it",
+              "Overcharge complaint — to the delivery-office postmaster, before the article is opened (Clause 51)",
+              "Accepted, then unpaid — recovered like a fine; other articles may be withheld, except On India Government Service (Clause 52)",
+              "Malicious unpaid mail — Head of the Circle may remit; SPOs and First Class Postmasters up to Rs. 10 (Clause 53)",
+            ],
+          },
+          {
+            label: "Refuses the article",
+            sub: "Clause 50 · regulation 62",
+            rows: [
+              "Pays nothing at all",
+              "'Refused' written across the cover — by the postman himself",
+              "Returns at once, direct, to the office of posting for delivery to the sender",
+              "Sender not found there — then to the Returned Letter Office",
+              "International item — back to the foreign post office (regulation 62(3))",
+            ],
+          },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-guide-f-deceased",
+    diagrams: [
+      {
+        kind: "flow",
+        id: "guidef-deceased-decision",
+        title: "Clause 89 — the four gates to a near relative",
+        caption: "An article for a dead person starts as unclaimed; it reaches a relative only through the postmaster's four checks.",
+        tone: "violet",
+        steps: [
+          { label: "Deceased addressee", sub: "Treated as an unclaimed article — the default (regulation 51)" },
+          { label: "Gate 1 — Uninsured", sub: "An insured article never leaves on discretion" },
+          { label: "Gate 2 — Nothing valuable", sub: "Must not appear to contain valuable property" },
+          { label: "Gate 3 — Title clear", sub: "No doubt that the near relative is entitled" },
+          { label: "Gate 4 — No dispute", sub: "No counter-claimant, no likelihood of dispute" },
+          { label: "All four pass", sub: "Postmaster delivers to the near relative — any fails: Head of the Circle" },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-guide-g-detention",
+    diagrams: [
+      {
+        kind: "hierarchy",
+        id: "guideg-who-waits",
+        title: "Clause 90 — who waits, and where",
+        caption: "Letters are protected; the heavier mail waits — at the office of posting up to one day, at the office of delivery till the next delivery.",
+        tone: "teal",
+        root: { label: "Clause 90", sub: "When heavier mail would delay the letters" },
+        branches: [
+          {
+            label: "Never waits",
+            sub: "What the clause protects",
+            children: [
+              { label: "Letters", sub: "Never held back for heavier mail" },
+              { label: "Registered newspapers", sub: "Expressly excluded from detention" },
+            ],
+          },
+          {
+            label: "Waits at the office of posting",
+            sub: "Up to one day",
+            children: [
+              { label: "Book packets" },
+              { label: "Pattern and sample packets" },
+              { label: "Parcels" },
+            ],
+          },
+          {
+            label: "Waits at the office of delivery",
+            sub: "Till the next delivery — parcels excepted",
+            children: [
+              { label: "Book packets" },
+              { label: "Pattern and sample packets" },
+              { label: "Parcels — the exception: not held over at delivery" },
+            ],
+          },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-guide-h-rural-facilities",
+    diagrams: [
+      {
+        kind: "flow",
+        id: "guideh-registered-on-the-road",
+        title: "Clause 91 — a registered letter booked on the road",
+        caption: "The facility that needs every step in order: from the farmer's hand to the office's dispatch, all on the village beat.",
+        tone: "emerald",
+        steps: [
+          { label: "Tendered on the round", sub: "A registered letter or post card handed to the village postman" },
+          { label: "Booked in the field", sub: "The postman accepts it for dispatch — no journey to the office needed" },
+          { label: "Receipt issued", sub: "Every booking gets its receipt — the transaction's proof" },
+          { label: "Back to the office", sub: "The article rides in the bag; the counter has already moved" },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-vol6-d-sale-of-stamps",
+    diagrams: [
+      {
+        kind: "flow",
+        id: "vol6d-stamp-imprest-cycle",
+        title: "Rule 109 — the imprest that never grows",
+        caption: "The stamp stock's value stays constant: whatever goes out as stamps comes back as cash, and cash becomes stamps again.",
+        tone: "orange",
+        steps: [
+          { label: "Treasurer supplies", sub: "M.O. forms, low-denomination stamps, post cards, letter cards, embossed envelopes" },
+          { label: "Receipt in the memo", sub: "Of stamp advances, against the entry of the postman's name" },
+          { label: "Sold on the round", sub: "The amount per postman fixed by the postmaster" },
+          { label: "Cash made over", sub: "On return, the money realised goes back to the treasurer" },
+          { label: "Equal fresh stock", sub: "Forms and stamps equal in value to the cash received" },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-vol6-h-receipts-for-articles",
+    diagrams: [
+      {
+        kind: "flow",
+        id: "vol6h-rounds-proof",
+        title: "Rule 92 — the round's proof, taken before the round",
+        caption: "Sign, write in words, sign again: the office's proof is complete before the bag leaves.",
+        tone: "rose",
+        steps: [
+          { label: "Articles made over", sub: "Registered mail on R.P. 33, parcels on R.P. 8 — or the delivery slips in use" },
+          { label: "The postman signs", sub: "For what he takes out" },
+          { label: "Writes the totals in words", sub: "Number of articles, parcel postage, customs duty, V.P. amounts — his own hand" },
+          { label: "Postage account signed", sub: "The unpaid letter mail, total in words and figures" },
+          { label: "The round may begin", sub: "The caps on value — Rs. 500 per insured article, the aggregate ladder — already fixed" },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-vol6-r-village-postman",
+    diagrams: [
+      {
+        kind: "flow",
+        id: "vol6r-visit-book-round",
+        title: "Rule 89(5) — the beat crosses village limits",
+        caption: "Two books and a condition: the visit book that begins with the beat, the receipt book that waits for the Superintendent.",
+        tone: "amber",
+        steps: [
+          { label: "Beat extends beyond one town or village", sub: "The trigger of Rule 89(5)" },
+          { label: "Visit book Ms. 86 added", sub: "Kept besides the postman's book Ms. 27" },
+          { label: "Each village signs", sub: "The day's proof that the round happened" },
+          { label: "Superintendent so directs", sub: "The receipt book arrives — registered letters booked on the road" },
+          { label: "The walking counter opens", sub: "With the rural stock of Clause 91, the village has its post office" },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-vol7-b-portfolio",
+    diagrams: [
+      {
+        kind: "compare",
+        id: "vol7b-two-containers",
+        title: "Rules 21–22 — the two containers of a set",
+        caption: "The locked toolbox and the sweep-and-seal stock: different kits, one custody discipline.",
+        tone: "violet",
+        columns: [
+          {
+            label: "The portfolio",
+            sub: "Rule 22 — the working kit",
+            rows: [
+              "Locked, with the section's designation and the set's number painted on",
+              "Work papers, stamps and seals, writing materials, First Aid Box",
+              "The books of Rule 21 — sorting list, guidance book, Due Mail List, Order Book",
+              "Personal custody of the HSA or Mail Guard — always (Rule 22(3))",
+              "Locking means provided at headquarters and the outstation",
+            ],
+          },
+          {
+            label: "The sealed bag",
+            sub: "Rule 22(2), (4) — the sweep-and-seal kit",
+            rows: [
+              "Sweeping brush, labels for bags, jute and ball twine",
+              "Seal holders, wooden blocks, sealing wax, stamp brush",
+              "Late fee notice board, covers",
+              "Travels with the set beside the portfolio",
+              "Both containers move under a remark on the mail list — never in the total",
+            ],
+          },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-vol7-e-mail-abstract",
+    diagrams: [
+      {
+        kind: "flow",
+        id: "vol7e-balance-the-abstract",
+        title: "Rule 46 — completing the mail abstract",
+        caption: "Due figures first, the trip's actuals next, the unusual last — and both parts proved before the form leaves the set.",
+        tone: "teal",
+        steps: [
+          { label: "Due figures supplied", sub: "By the Record Officer, before the abstract is issued to the set" },
+          { label: "Write up on the trip", sub: "Reproduce the dues in 'Actually received' and 'Actually dispatched'" },
+          { label: "Enter the unusual", sub: "Mails from the lists; bags from the details on the reverse" },
+          { label: "Balance 'Mails'", sub: "Forward bags received and dispatched agree" },
+          { label: "Balance 'Bags'", sub: "Every bag from every source — after adding the bags in hand" },
+          { label: "Before the day closes", sub: "A section: before the terminal station; a mail office: before closing work" },
+        ],
+      },
+    ],
+    officialData: [],
+  },
+  {
+    chapterId: "mts-p2-vol7-l-a-and-b-orders",
+    diagrams: [
+      {
+        kind: "matrix",
+        id: "vol7l-order-family-addresses",
+        title: "Rules 137, 142 — the order family's fixed addresses",
+        caption: "A changes the sorting list, in red ink; B guides the set, through the guidance book; T.B. tours the guard file.",
+        tone: "fuchsia",
+        columns: ["Order", "Where it lives", "Who acts", "The flip"],
+        rows: [
+          {
+            label: "A order",
+            sub: "Rule 142",
+            cells: [
+              "Corrected sorting lists only — red ink, quoting the order's number and date",
+              "Record Officer submits on train-timing revision day, to the Superintendent and the Training Centre's Principal — personally responsible",
+              "Never travels as a document to the sets",
+            ],
+          },
+          {
+            label: "B order",
+            sub: "Rule 137(1)",
+            cells: [
+              "Copied into the guidance book of each set concerned — only those sets",
+              "Record Officer copies it neatly, explains it; the staff initial in evidence of understanding",
+              "Copied, never filed — the examiner's first swap",
+            ],
+          },
+          {
+            label: "T.B. / Tour order",
+            sub: "Rule 137(1)",
+            cells: [
+              "Filed separately in a guard file, indexed; year-wise guard book in consecutive order of numbers",
+              "Spare copies only to sets exempt from Record Office attendance — one guard file, rotating",
+              "Filed, never copied — the mirror image of the B order",
+            ],
+          },
         ],
       },
     ],
