@@ -586,6 +586,16 @@ interface ReleaseEntry {
 const RELEASES: ReleaseEntry[] = [
   {
     version: APP_VERSION_LABEL, date: "8 Dec 2026", current: true,
+    title: "The second textbook layer — the last thin topics, closed",
+    changes: [
+      { kind: "content", text: "The last fourteen thin Paper II topics gain the layers they were missing — the Guide's Refusal (Clauses 50–53), Change of address (Clauses 72–73), Deceased persons (Clause 89), Detention (Clause 90) and Rural facilities (Clause 91); Vol VI's Receipts for issued articles (Rule 92), the R.P. 53 book (Rule 93) and the Village postman (Rule 89(5)); and Vol VII's Portfolio (Rules 21–22), Mail Abstract (Rules 39, 46), Cage T.B. (Rule 41), Final duties (Rule 115) and the A and B orders (Rules 137, 142)" },
+      { kind: "new", text: "Thirteen explanation sections written to the textbook editorial standard — why the rule exists, how it works at the door, one worked case each: the economics of the open hand for refusal, the four gates of Clause 89, the priority Clause 90 protects, the counter that walks, the office's proof before the round, the notice nobody can deny, the key that rides apart, and the order family's fixed addresses" },
+      { kind: "new", text: "Ten new recall diagrams in ten topic-keyed visual packs — the accept-or-refuse compare, the four-gates flow, the who-waits tree, the registered-on-the-road flow, the imprest cycle, the round's proof, the visit-book round, the two containers, balancing the abstract, and the order-family matrix — so no illustration can repeat in another topic" },
+      { kind: "content", text: "Zero thin topics remain: every one of the 74 syllabus topics of the MTS / Postman / Mail Guard map now carries at least six teaching blocks — the single-layer Academy gap, first measured at 24 topics in the v1.16 audit, is closed" },
+    ],
+  },
+  {
+    version: "v1.17", date: "8 Dec 2026",
     title: "The textbook layer — why the rule exists, and the worked case at the door",
     changes: [
       { kind: "content", text: "Eleven Vol VI Part III topics gain the explanation layer between the rule and the drill: Knowledge of Postal Business (Rule 87), Supply of forms (Rule 88), Sale of stamps, Address to be noted (Rule 90), Damaged articles (Rule 91), Realisation of postage (Rule 95), Receipts for registered articles (Rule 96), Illiterate addressees and Pardanashin women (Rules 97-98), Insured articles to minors (Rule 99), e-M.O.s to minors (Rule 102) and Lunatics (Rules 103-104) — each now reads rule, then why it exists, then the worked case" },
