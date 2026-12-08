@@ -139,14 +139,14 @@ const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
 
-// ─── Google Play listing ──────────────────────────────────────────────────────
+// ─── Google Play listing ──────────────────────────────────────────
 // The day the store release goes live, paste the listing URL here and the
 // Google Play row in Settings → About flips from the Soon mark to a live link
 // on its own. Expected shape (package chosen when packaging the store build):
 // https://play.google.com/store/apps/details?id=com.dak360.app
 const PLAY_STORE_URL: string | null = null;
 
-// ─── theme helpers — one source of truth for the whole app ──────────────────
+// ─── theme helpers — one source of truth for the whole app ──────────
 
 function readTheme(): ThemeMode {
   if (typeof window === "undefined") return "system";
@@ -166,7 +166,7 @@ function applyTheme(mode: ThemeMode) {
   } catch { /* private mode */ }
 }
 
-// ─── the page ───────────────────────────────────────────────────────────────
+// ─── the page ───────────────────────────────────────────────
 
 interface SettingsProps {
   onNavigate?: (s: any) => void;
@@ -585,7 +585,17 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "7 Dec 2026", current: true,
+    version: APP_VERSION_LABEL, date: "8 Dec 2026", current: true,
+    title: "The thin topics, taught in full — with their own recall diagrams",
+    changes: [
+      { kind: "content", text: "The thirteen single-block Paper II topics (Head Postman and the Vol VI rules 87–91, 93, 99, 102–104; Vol VII Rules 23, 41 and 115; the Guide's change of address) each gain a drill section: a framing para, their own recall diagram, and an exam callout that compresses the flips the paper tests" },
+      { kind: "new", text: "Thirteen new infographic diagrams — trees, flows, compares and matrices — each keyed to its own topic's visual pack, so an illustration can never repeat in another topic and always renders immediately after the concept it explains" },
+      { kind: "content", text: "Every duplicated section heading is now topic-specific — the quick-recall vault, worked cases, exam traps, recap and practice-set families carry the topic's own name; Literature for the Blind is taught once, in its product chapter, with the Guide's infringement charge against the website's double-postage rule as a compare block" },
+      { kind: "new", text: "The Academy content audit (bun scripts/academy-content-audit.ts): a global registry of 1,250 concept units with exact-duplicate, near-duplicate, heading-duplication, concept-ID, diagram-integrity and weave-safety gates — the release ships only at zero critical issues" },
+    ],
+  },
+  {
+    version: "v1.15", date: "7 Dec 2026",
     title: "One study material — the layers woven into the lesson",
     changes: [
       { kind: "content", text: "The chapter reader no longer appends separate study layers after the lesson — the diagram board, official-volume extracts, reference tables, deep-dive notes and rule cards are all woven into the section that teaches their topic (owner request: merge the many layers into one study material)" },
@@ -1148,7 +1158,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
             DAK 360 is India's premier, independent postal intelligence and departmental examination learning platform. Built around the core principle: <strong className="text-foreground">Dak Sewa books the article; DAK 360 builds the postal expert.</strong>
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            The platform bridges the complete official India Post statutory publications — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, Post Office Regulations 2024, and POSB CBS rules — into structured, interactive study modules arranged strictly <strong className="text-foreground">paper by paper</strong>. Surrounding the Academy is a complete operational suite: domestic and speed post rate calculators, small savings intelligence across all 10 POSB schemes, PLI/RPLI quote engines, delivery office PIN locator, real-time article decoder, live official circulars, and the clause-grounded DAK AI assistant. Completely free, ad-free, and engineered to work offline on any mobile or desktop device.
+            The platform bridges the complete official India Post statutory publications — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, Post Office Regulations 2024, POSB CBS rules — into structured, interactive study modules arranged strictly <strong className="text-foreground">paper by paper</strong>. Surrounding the Academy is a complete operational suite: domestic and speed post rate calculators, small savings intelligence across all 10 POSB schemes, PLI/RPLI quote engines, delivery office PIN locator, real-time article decoder, live official circulars, and the clause-grounded DAK AI assistant. Completely free, ad-free, and engineered to work offline on any mobile or desktop device.
           </p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             {[
