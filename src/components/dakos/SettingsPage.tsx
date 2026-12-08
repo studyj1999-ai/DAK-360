@@ -586,6 +586,16 @@ interface ReleaseEntry {
 const RELEASES: ReleaseEntry[] = [
   {
     version: APP_VERSION_LABEL, date: "8 Dec 2026", current: true,
+    title: "The textbook layer — why the rule exists, and the worked case at the door",
+    changes: [
+      { kind: "content", text: "Eleven Vol VI Part III topics gain the explanation layer between the rule and the drill: Knowledge of Postal Business (Rule 87), Supply of forms (Rule 88), Sale of stamps, Address to be noted (Rule 90), Damaged articles (Rule 91), Realisation of postage (Rule 95), Receipts for registered articles (Rule 96), Illiterate addressees and Pardanashin women (Rules 97-98), Insured articles to minors (Rule 99), e-M.O.s to minors (Rule 102) and Lunatics (Rules 103-104) — each now reads rule, then why it exists, then the worked case" },
+      { kind: "new", text: "The professional textbook editorial standard applied across the batch: connected explanatory paragraphs instead of fragmented cards, one dated amendment note (the 2021 revision of Rule 87 — Mobile Banking and the PMA after CSI integration) set apart from the standing rule, and cross-references where a foundation is already taught in its own topic (the Postman's Book, the attestation ladder, the payment ritual, the rural counter)" },
+      { kind: "content", text: "The Rule 88 and Guide Clause 91 stocks now stand side by side in one comparison table — the classic confusion between the V.P. forms supplied by every postman and the village postman's stamps-and-stationery counter; the imprest principle of the stamp stock (cash in, equal stock out) is explained with a balanced-evening worked example" },
+      { kind: "content", text: "Realisation of postage and Receipts for registered articles were split into properly sequenced sections — Rule 95, then Clause 48's three prohibitions, then the discipline explained, then the customs-due worked case; Rule 96 with its fine print, 'care of' covers and the R.P. 57 list procedure" },
+    ],
+  },
+  {
+    version: "v1.16", date: "8 Dec 2026",
     title: "The thin topics, taught in full — with their own recall diagrams",
     changes: [
       { kind: "content", text: "The thirteen single-block Paper II topics (Head Postman and the Vol VI rules 87–91, 93, 99, 102–104; Vol VII Rules 23, 41 and 115; the Guide's change of address) each gain a drill section: a framing para, their own recall diagram, and an exam callout that compresses the flips the paper tests" },
