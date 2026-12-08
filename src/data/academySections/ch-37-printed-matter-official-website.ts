@@ -1,7 +1,7 @@
 /**
  * DAK 360 — Chapter 37 — Literature for Blind, Periodical Post, Registered
  *                Newspaper & Gyan Post (Official Website)
- * ─────────────────────────────────────────────────────────────────────────────
+ * ─────────────────────────────────────────────────────────────────────────
  * A WEBSITE CHAPTER. Built from the legacy chapter entry alone — no study
  * pack, no enrichment, no visual pack. Four official product pages are the
  * single source, carried here in the family's own order: the postage-free
@@ -62,6 +62,17 @@ export const sections: ChapterSection[] = [
         origin: "website",
       },
       {
+        kind: "list",
+        title: "The Guide's conditions of the concession (Clause 137)",
+        items: [
+          "Only specially impressed material — no ordinary writing or print except the title, table of contents and a key to the special type",
+          "No enclosure except a label for returning the packet",
+          "Marked 'Literature for the Blind' outside, with the sender's name and address",
+          "No cover, or a cover open at both ends that is easy to remove",
+          "Not over 7 kg, with the same size limits as book packets",
+        ],
+      },
+      {
         kind: "table",
         title: "Literature for the Blind — dimensions",
         columns: ["Limit", "Roll form", "Other than roll form"],
@@ -98,6 +109,14 @@ export const sections: ChapterSection[] = [
         decode:
           "Fail any condition — wrong contents, no recognised institution, wrong dimensions — and the concession collapses: the item pays double the postage of whatever postal item it actually is.",
         source: "India Post website — Mail Products › Domestic Services › Literature for Blind",
+      },
+      {
+        kind: "compare",
+        title: "The infringement charge — the Guide against today's website",
+        book: "Clause 138: on breach of a condition, the packet is charged letter or parcel postage, whichever is less, unless it qualifies as an ordinary packet.",
+        today: "The official Literature for Blind page: infringement is charged with double the postage payable on the relevant postal item, as applicable.",
+        examAnswer: "Answer today's position — double the postage of the relevant item; quote the Guide's lighter 'whichever is less' only when the question itself cites the Guide.",
+        source: "PO Guide Part I, Clause 138 · India Post website — Literature for Blind",
       },
     ],
   },
