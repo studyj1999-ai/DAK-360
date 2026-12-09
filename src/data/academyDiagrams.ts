@@ -41,6 +41,26 @@ export interface DiagramLabel {
   label: string;
   /** One-line supporting detail under the label. */
   sub?: string;
+  /** v3 — a structured expandable card for a hierarchy body: its leader,
+   *  its role and its key facts, verified from the official website. */
+  detail?: HierarchyBodyDetail;
+}
+
+/** The expandable body card of a hierarchy tree: who heads the body, what
+ *  it does, its quick facts and its provenance — the "leaders and all
+ *  relevant information" behind every body in the official structure. */
+export interface HierarchyBodyDetail {
+  /** The leader line — the head designation and, where official, the
+   *  current office-holder as listed on the official website. */
+  head?: string;
+  /** One line on what this body is and does. */
+  role?: string;
+  /** Quick label–value facts. */
+  facts?: { label: string; value: string }[];
+  /** Short explanatory points. */
+  points?: string[];
+  /** Provenance for the whole card. */
+  source?: string;
 }
 
 /** A tree: one root, branches, leaves — for org charts and office families. */
