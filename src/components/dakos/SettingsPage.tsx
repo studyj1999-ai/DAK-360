@@ -586,11 +586,13 @@ interface ReleaseEntry {
 const RELEASES: ReleaseEntry[] = [
   {
     version: APP_VERSION_LABEL, date: "9 Dec 2026", current: true,
-    title: "The study home rebuilt — one study material, rigid cards, the expandable organisation tree",
+    title: "The study home rebuilt — one study material, rigid cards, the official command tree",
     changes: [
       { kind: "new", text: "Each exam now opens on a clean five-door hub — Study Materials, Syllabus, Videos, PYQs and GK & Maths — and the two chapter lists are merged into one: the Study Materials view walks the official syllabus topic by topic in order, every topic linked straight to its lesson, shown exactly once" },
-      { kind: "new", text: "The organisation diagrams are now expandable trees — tap a wing such as Directorate & Special Wings to reveal its bodies, tap a body to unfold its detail, and command chains like Sub-Division → Head Office → Sub-Office → Branch Office render as connected steps; every hierarchy diagram in the Academy works the same way" },
+      { kind: "new", text: "The organisation diagram is now the full command tree, rebuilt from the official India Post website and verified December 2026: Ministry leadership, the Postal Services Board, directorates and national institutions, field command and the specialised units — every body expands into a proper card carrying its head (the PSB Chairperson, the Director General Postal Services, all seven Members with their portfolios and current office-holders), its role, its key facts and its source" },
+      { kind: "new", text: "Every hierarchy diagram in the Academy gains the same expandable body cards — leader line, role, fact grid, explanatory points and provenance — so any pack can carry official-website verified detail" },
       { kind: "fixed", text: "Cards sit still: the hover lift is gone from the syllabus sheet's stat tiles and topic rows, and the video class rows are smaller, calmer and rigid" },
+      { kind: "content", text: "Chapter 1 says everything once: the printed-Guide-vs-today comparisons are retired — today's official position stands alone (23 Circles, the Secretary (Posts) as PSB Chairperson, Head/Sub/Branch classes with Gramin Dak Sevaks), repeated same-meaning lines are merged into their single best home, and the ministry leadership, the Board and its training bodies each carry one clean card" },
       { kind: "content", text: "Papers III & IV are acknowledged inside Study Materials with a straight link to their official pattern in the Syllabus sheet — nothing about the syllabus is shown twice anywhere" },
     ],
   },
