@@ -1,3 +1,4 @@
+/* 🔓 DESIGN LOCK LIFTED (7 Dec 2026, owner instruction): the UI freeze is over — content may be merged, de-duplicated and arranged per syllabus for the single-layer study material. Keep the established visual language; restyle nothing for its own sake. */
 "use client";
 
 /**
@@ -181,9 +182,19 @@ export default function AcademyExamPicker({
                 {/* Status indicator on right of action bar */}
                 <div>
                   {isPaSa ? (
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-amber-700 dark:text-amber-400">
-                      <Clock className="h-3 w-3" />
-                      <span>Study materials coming soon</span>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="hidden sm:inline-flex items-center gap-1 text-[10.5px] font-semibold text-amber-700 dark:text-amber-400">
+                        <Clock className="h-3 w-3" />
+                        <span>Study materials coming soon</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onSelectExam(track.id)}
+                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-primary hover:underline"
+                      >
+                        <span>Open exam hub</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </button>
                     </span>
                   ) : (
                     <button
