@@ -28,82 +28,321 @@ const ch01: ChapterVisualPack = {
     {
       kind: "hierarchy",
       id: "ch01-command-tree",
-      title: "Department of Posts — Apex Governance & Functional Units",
+      title: "Ministry of Communications to the Branch Office — the full command tree",
       caption:
-        "Official Directorate structure: Apex PSB leadership, functional Directorates, training academies (RAKNPA, CEPT, PTCs), Circle field commands (Postal & RMS), and specialized support units (CSD, RLO, PSD, MMS, APS).",
+        "The official structure of the Ministry of Communications and the Department of Posts, verified from the India Post website (Our Organisation and Our Team, December 2026). Every body expands into its card — its head, its role and its key facts. Office-holders change with appointments; the designations are the stable exam facts.",
       tone: "teal",
       root: {
-        label: "Department of Posts — Ministry of Communications",
-        sub: "Secretary (Posts) / Chairman PSB · Director General Postal Services · Addl. DG Coordination",
+        label: "Ministry of Communications — Government of India",
+        sub: "Two departments — Posts (Dak Bhawan) and Telecommunications (Sanchar Bhawan); this tree follows the Department of Posts",
       },
       branches: [
         {
-          label: "Directorate & Special Wings",
-          sub: "Dak Bhawan & National Institutions",
+          label: "Ministry leadership",
+          sub: "The political heads of the Ministry",
           children: [
             {
-              label: "Postal Services Board (PSB)",
-              sub: "Chairman + 7 Functional Members + AS&FA Invitee",
+              label: "Minister of Communications",
+              detail: {
+                head: "Shri Jyotiraditya M. Scindia",
+                role: "The Cabinet Minister who heads the Ministry of Communications.",
+                facts: [
+                  { label: "Rank", value: "Cabinet Minister" },
+                  { label: "Also holds", value: "Minister of Development of North Eastern Region" },
+                ],
+                source: "India Post website — Our Team, verified December 2026",
+              },
             },
             {
-              label: "Functional Directorates",
-              sub: "PLI Directorate · Parcel Directorate · BDMD",
-            },
-            {
-              label: "RAKNPA Ghaziabad",
-              sub: "Rafi Ahmed Kidwai National Postal Academy (Officer Training)",
-            },
-            {
-              label: "CEPT Mysuru",
-              sub: "Centre for Excellence in Postal Technology (Software & IT)",
-            },
-            {
-              label: "6 Postal Training Centres (PTCs)",
-              sub: "Saharanpur, Vadodara, Mysuru, Madurai, Darbhanga, Guwahati",
+              label: "Minister of State for Communications",
+              detail: {
+                head: "Dr. Chandra Sekhar Pemmasani",
+                role: "The Deputy-rank minister of the Ministry.",
+                facts: [{ label: "Rank", value: "Minister of State" }],
+                source: "India Post website — Our Team, verified December 2026",
+              },
             },
           ],
         },
         {
-          label: "Field Command & Operations",
-          sub: "23 Circles (CPMG) & 54 Regions (PMG)",
+          label: "Department of Posts — the Postal Services Board",
+          sub: "The apex management body of the Department, at Dak Bhawan",
           children: [
             {
-              label: "Postal Division (SSPOs / SPO)",
-              sub: "Sub-Division (IP/ASPO) -> Head Office -> Sub-Office -> Branch Office",
+              label: "Secretary (Posts) & Chairperson, PSB",
+              detail: {
+                head: "Shri Subrat Das",
+                role: "Policy head of the Department of Posts and Chairperson of the Postal Services Board.",
+                facts: [
+                  { label: "Headquarters", value: "Dak Bhawan, Sansad Marg, New Delhi" },
+                  { label: "Chairs", value: "The Postal Services Board" },
+                ],
+                points: [
+                  "The Board is the apex management body of the Department — Chairperson plus seven Members.",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
             },
             {
-              label: "RMS Division (SSRM / SRM)",
-              sub: "Sub-Division -> Head Record Office (HRO) -> Sub Record Office (SRO) -> Mail Office",
+              label: "Director General Postal Services",
+              detail: {
+                head: "Ms. Manisha Sinha",
+                role: "Operations head of the Department.",
+                points: [
+                  "A separate post at the Directorate — distinct from the Secretary (Posts).",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "The Seven Members of the Board",
+              detail: {
+                head: "One Member per portfolio",
+                role: "Seven functional Members of the Postal Services Board, each supervising the directorates and units under a portfolio.",
+                facts: [
+                  { label: "Operations", value: "Shri Harpreet Singh" },
+                  { label: "HRD & Network", value: "Col. S. F. H. Rizvi" },
+                  { label: "Customer Satisfaction", value: "Ms. Smriti Sharan" },
+                  { label: "Estates & Personnel", value: "Ms. Pratibha Nath" },
+                  { label: "Philately, Media & Communication", value: "Ms. Mariamma Thomas" },
+                  { label: "Financial Services", value: "Dr. Alok Pande" },
+                  { label: "Technology", value: "Shri Tanweer Qamar Mohammad" },
+                ],
+                points: [
+                  "Portfolio names are re-designated from time to time — the count of seven is the stable fact.",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "Financial Advisor — permanent invitee",
+              detail: {
+                head: "Shri Shreeshail Malge, JS&FA",
+                role: "The Joint Secretary & Financial Advisor to the Department attends the Board as its permanent invitee.",
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "Secretary to the Board",
+              detail: {
+                head: "Shri Supriyo Ghosh",
+                role: "A senior staff officer of the Directorate serves as Secretary to the Postal Services Board.",
+                points: [
+                  "Deputy Directors General, Directors and Assistant Directors General give the Board its functional support at headquarters.",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "Sr. DDG (PAF) — accounts & finance wing",
+              detail: {
+                head: "Senior Deputy Director General, Postal Accounts & Finance",
+                role: "The accounts and finance wing of the Directorate.",
+                source: "India Post website — Organogram, as on 08.10.2026",
+              },
+            },
+            {
+              label: "Sr. DDG (Vigilance) & CVO",
+              detail: {
+                head: "Senior Deputy Director General (Vigilance) & Chief Vigilance Officer",
+                role: "The vigilance wing of the Department.",
+                source: "India Post website — Organogram, as on 08.10.2026",
+              },
+            },
+          ],
+        },
+        {
+          label: "Directorates & national institutions",
+          sub: "The specialised wings at and beyond the Directorate",
+          children: [
+            {
+              label: "Postal Life Insurance Directorate",
+              detail: {
+                head: "Chief General Manager (Postal Life Insurance)",
+                role: "Runs Postal Life Insurance and Rural Postal Life Insurance.",
+                points: [
+                  "General Managers for Operations and for Business & Investment support the CGM.",
+                ],
+                source: "India Post website — Organogram, as on 08.10.2026",
+              },
+            },
+            {
+              label: "Parcel & Citizen Centric Services Directorate",
+              detail: {
+                head: "Chief General Manager (Parcel & CCS)",
+                role: "Parcel operations and citizen-centric services.",
+                points: [
+                  "General Managers for Operations and for CCS & Rural Business work under the CGM.",
+                ],
+                source: "India Post website — Organogram, as on 08.10.2026",
+              },
+            },
+            {
+              label: "CEPT, Mysuru",
+              detail: {
+                head: "Centre of Excellence in Postal Technology",
+                role: "The technology backbone of India Post — postal software, digital systems and technology-supported service delivery.",
+                points: [
+                  "The India Post website itself is developed by CEPT.",
+                ],
+                source: "India Post website — Our Organisation and site footer, verified December 2026",
+              },
+            },
+            {
+              label: "RAKNPA, Ghaziabad",
+              detail: {
+                head: "Director of the Academy",
+                role: "Rafi Ahmed Kidwai National Postal Academy — the officers' training academy of the Department.",
+                points: [
+                  "Works under the Human Resource Development portfolio of the Board.",
+                ],
+                source: "India Post website — Organogram, as on 08.10.2026",
+              },
+            },
+            {
+              label: "Postal Training Centres (PTCs)",
+              detail: {
+                head: "Six PTCs across the country",
+                role: "The training institutions for postal staff.",
+                points: [
+                  "Saharanpur, Vadodara, Mysuru, Madurai, Darbhanga and Guwahati.",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "Chief Engineers (Civil & Electrical)",
+              detail: {
+                head: "Chief Engineer, Civil and Chief Engineer, Electrical",
+                role: "Departmental buildings and estate works.",
+                points: [
+                  "Work under the estates portfolio of the Board.",
+                ],
+                source: "India Post website — Organogram, as on 08.10.2026",
+              },
+            },
+          ],
+        },
+        {
+          label: "Field command — Circles, Regions & the GPO",
+          sub: "How the country is divided for postal administration",
+          children: [
+            {
+              label: "23 Postal Circles",
+              detail: {
+                head: "Chief Postmaster General (CPMG) in each Circle",
+                role: "A Circle is co-terminus with a State, with printed exceptions.",
+                points: [
+                  "Gujarat also covers Daman & Diu and Dadra & Nagar Haveli; Kerala also covers Lakshadweep; Maharashtra also covers Goa.",
+                  "Punjab also covers Chandigarh; Tamil Nadu also covers Puducherry; West Bengal also covers Sikkim and the Andaman & Nicobar Islands.",
+                  "The North East Circle comprises six north-eastern states — Assam is a Circle of its own.",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "Base Circle — Army Postal Service",
+              detail: {
+                head: "Additional Director General, APS — rank of Major General",
+                role: "Postal communication for the Armed Forces — a Circle that stands outside the 23 regular Circles.",
+                points: [
+                  "About 75% of its other ranks come from the Department of Posts; the rest are recruited by the Army.",
+                  "Forces' mail moves through the two Central Base Post Offices — 56 APO (New Delhi) and 99 APO (Kolkata) — to Field Post Offices and Section Base Post Offices.",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "Postal Regions",
+              detail: {
+                head: "Postmaster General (PMG) in each Region",
+                role: "Each Circle is divided into Regions comprising the field units — the Divisions.",
+                points: [
+                  "Regions contain Postal Divisions and RMS Divisions.",
+                ],
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
             },
             {
               label: "General Post Office (GPO)",
-              sub: "Apex First-Class Head Office at Circle HQ under Chief Postmaster",
+              detail: {
+                head: "Chief Postmaster",
+                role: "The apex first-class Head Office at a Circle headquarters.",
+                points: [
+                  "Every GPO is an HO, but not every HO is a GPO.",
+                ],
+                source: "India Post website — functional units chart",
+              },
             },
             {
               label: "Foreign Post Offices (FPO)",
-              sub: "Offices of exchange for customs and international mail",
+              detail: {
+                head: "Offices of exchange",
+                role: "Handle international mail and customs examination.",
+                source: "India Post website — functional units chart",
+              },
             },
           ],
         },
         {
-          label: "Specialized Field Units & APS",
-          sub: "Circle Infrastructure & Military Mail",
+          label: "Divisions & specialised units",
+          sub: "The field units that run the mail",
           children: [
             {
+              label: "Postal Division",
+              sub: "SSPOs / SPOs -> Sub-Division (IP / ASP) -> Head Office -> Sub-Office -> Branch Office",
+              detail: {
+                head: "Senior Superintendent / Superintendent of Post Offices",
+                role: "The postal field unit of a Region — every post office answers through it.",
+                points: [
+                  "Sub-Divisions are headed by an Inspector of Posts or Assistant Superintendent of Posts.",
+                ],
+                source: "PO Guide Part I, Clause 1 · India Post website — functional units chart",
+              },
+            },
+            {
+              label: "RMS Division",
+              sub: "SSRM / SRM -> Sub-Division -> Head Record Office -> Sub Record Office -> Mail Office / Section",
+              detail: {
+                head: "Senior Superintendent / Superintendent of RMS",
+                role: "The mail-processing field unit — the Railway Mail Service.",
+                points: [
+                  "Head Record Offices sit at divisional headquarters, Sub Record Offices at railway junctions, and Mail Offices / sections run the mail.",
+                ],
+                source: "PO Guide Part I, Clause 1 · India Post website — functional units chart",
+              },
+            },
+            {
               label: "Circle Stamp Depot (CSD)",
-              sub: "Distribution of postage stamps and postal stationery",
+              detail: {
+                head: "Run under the Circle",
+                role: "Stocks and supplies postage stamps and postal stationery to offices.",
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
+            },
+            {
+              label: "Postal Stores Depot (PSD) & Mail Motor Service (MMS)",
+              detail: {
+                head: "Run under the Circle / Region",
+                role: "The PSD supplies forms, books, scales and date stamps; the MMS carries mail bags by departmental vehicles on fixed schedules.",
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
             },
             {
               label: "Returned Letter Office (RLO)",
-              sub: "Treatment and return of unclaimed/undeliverable mail",
+              detail: {
+                head: "Run under the Circle",
+                role: "Treats articles that can be neither delivered nor returned by ordinary means.",
+                source: "India Post website — Our Organisation, verified December 2026",
+              },
             },
             {
-              label: "Postal Stores Depot (PSD) & MMS",
-              sub: "Equipment, seals, forms & Mail Motor Service vehicular fleet",
-            },
-            {
-              label: "Army Postal Service (Base Circle)",
-              sub: "1 CBPO (56 APO, Delhi) & 2 CBPO (99 APO, Kolkata) -> FPO / Section Base PO",
+              label: "Mail hubs — National Speed Hub & Parcel Hubs",
+              detail: {
+                head: "The consolidation centres of the mail network",
+                role: "The National Speed Hub and the Parcel Hubs — where Speed Post and parcel mail is sorted and consolidated on the official functional-units chart.",
+                source: "India Post website — functional units chart",
+              },
             },
           ],
         },
