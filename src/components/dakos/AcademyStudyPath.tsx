@@ -1,14 +1,15 @@
 "use client";
 
 /**
- * DAK 360 Academy — Syllabus Study Path
+ * DAK 360 Academy — Study Materials (the syllabus study path)
  * ─────────────────────────────────────────────────────────────
- * The whole official MTS / Postman / Mail Guard syllabus as ONE
- * ordered, tickable study plan: every topic letter and label exactly
- * as printed in the notification (Paper I Parts A & B, Paper II),
- * each linked to the lesson that teaches it — a premium chapter
- * lesson or a GK & Maths quick note. Topics tick themselves off as
- * their lessons are marked read, and the path always knows what to
+ * THE single content list of an exam: the whole official MTS /
+ * Postman / Mail Guard syllabus as ONE ordered, tickable list —
+ * every topic letter and label exactly as printed in the
+ * notification (Paper I Parts A & B, Paper II), each linked to the
+ * lesson that teaches it — a premium Academy chapter lesson or a
+ * GK & Maths quick note. Topics tick themselves off as their
+ * lessons are marked read, and the path always knows what to
  * study next.
  *
  * Data: src/data/academyStudyPath.ts (arrangement) +
@@ -80,12 +81,15 @@ export default function AcademyStudyPath({
   readGkMathsTopicIds,
   onOpenChapter,
   onOpenGkMathsTopic,
+  onOpenSyllabus,
 }: {
   examTrack: ExamTrack;
   readChapterIds: string[];
   readGkMathsTopicIds: string[];
   onOpenChapter: (book: AcademyBook, chapter: AcademyChapter) => void;
   onOpenGkMathsTopic: (topicId: string) => void;
+  /** Open the Syllabus sheet (from the Papers III & IV note). */
+  onOpenSyllabus?: () => void;
 }) {
   const [filter, setFilter] = useState<FilterId>("all");
 
@@ -169,15 +173,15 @@ export default function AcademyStudyPath({
         <div className="relative">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
             <Route className="h-3.5 w-3.5" aria-hidden="true" />
-            Study plan · DAK 360 Academy
+            Study materials · DAK 360 Academy
           </div>
           <h1 id="study-path-title" className="mt-4 text-2xl font-black tracking-tight sm:text-4xl">
-            Syllabus Study Path
+            Study Materials
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">
-            Every topic of Papers I and II in official notification order — each lettered a, b, c exactly
-            as printed — linked to the lesson that teaches it. Study top to bottom, tick the lessons as
-            read, and the syllabus is covered chapter by chapter.
+            Every topic of Papers I and II in official order — the complete syllabus in one list, each lettered a, b, c exactly
+            as printed and linked to the lesson that teaches it. Study top to bottom, tick the lessons as read, and the
+            syllabus is covered chapter by chapter.
           </p>
 
           {/* Progress + continue */}
@@ -460,7 +464,28 @@ export default function AcademyStudyPath({
         );
       })}
 
-      {/* ── Footnote ────────────────────────────────────────────── */}
+      {/* ── Papers III & IV — the language and skill tests have no
+           manual chapters; the Syllabus sheet carries their pattern ── */}
+      {onOpenSyllabus ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed bg-muted/40 p-4">
+          <div className="min-w-0">
+            <p className="text-sm font-bold">Papers III &amp; IV — the language and skill tests</p>
+            <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
+              Not taught by manual chapters: Paper III is the local-language test, Paper IV the typing test. See their official
+              pattern and pass marks in the Syllabus sheet.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenSyllabus}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-[11px] font-black transition hover:bg-muted"
+          >
+            <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" /> Open the Syllabus sheet
+          </button>
+        </div>
+      ) : null}
+
+      {/* ── Footnote ─────────────────────────────────────────── */}
       <p className="flex items-center justify-center gap-1.5 px-1 pb-2 text-center text-xs text-muted-foreground">
         <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
         {studyPathUnitTotal} topics in official order · every lesson opens as a complete study chapter.
