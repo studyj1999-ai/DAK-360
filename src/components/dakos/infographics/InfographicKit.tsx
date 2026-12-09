@@ -11,9 +11,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    CountUp — animated number counter
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export function CountUp({
   value,
@@ -54,9 +54,9 @@ export function CountUp({
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    StatRing — circular progress with count-up
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export function StatRing({
   value,
@@ -134,9 +134,9 @@ export function StatRing({
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    DonutChart — multi-segment donut infographic
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export type DonutSegment = { label: string; value: number; color: string };
 
@@ -232,9 +232,9 @@ export function DonutChart({
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    HBarList — horizontal bar infographic
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export type HBarItem = { label: string; value: number; note?: string; color?: string };
 
@@ -271,24 +271,20 @@ export function HBarList({ items, max, unit = "", barHeight = "h-2.5" }: { items
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    ProcessFlow — connected step flow infographic
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export function ProcessFlow({ steps, accent = "#dc2626" }: { steps: Array<{ title: string; note?: string }>; accent?: string }) {
   return (
     <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((step, i) => (
-        <motion.li
+        <li
           key={step.title}
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.1, duration: 0.4 }}
           className="relative flex items-start gap-3 rounded-2xl border border-border/80 bg-card p-3.5 shadow-sm"
         >
           <span
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-sm font-black text-white shadow-md"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl text-sm font-black text-white"
             style={{ background: `linear-gradient(135deg, ${accent}, #f59e0b)` }}
           >
             {i + 1}
@@ -297,15 +293,15 @@ export function ProcessFlow({ steps, accent = "#dc2626" }: { steps: Array<{ titl
             <p className="text-sm font-bold leading-tight">{step.title}</p>
             {step.note && <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{step.note}</p>}
           </div>
-        </motion.li>
+        </li>
       ))}
     </ol>
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    MetricBanner — hero stat strip
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export function MetricBanner({
   metrics,
@@ -352,9 +348,9 @@ export function MetricBanner({
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    PictogramBar — repeated-icon unit chart
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export function PictogramBar({
   filled,
@@ -392,9 +388,9 @@ export function PictogramBar({
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    Sparkline — mini trend line
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export function Sparkline({
   data,
@@ -441,9 +437,9 @@ export function Sparkline({
   );
 }
 
-/* ─────────────────────────────────────────────
+/* ─────────────────────────────────────────
    StatTile — compact infographic stat tile
-   ───────────────────────────────────────────── */
+   ───────────────────────────────────────── */
 
 export function StatTile({
   icon,
@@ -461,19 +457,19 @@ export function StatTile({
   suffix?: string;
 }) {
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-3.5">
       <span className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${from}, ${to})` }} />
       <div
-        className="grid h-10 w-10 place-items-center rounded-xl text-white shadow-md"
+        className="grid h-9 w-9 place-items-center rounded-xl text-white"
         style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
       >
         {icon}
       </div>
-      <div className="mt-3">
+      <div className="mt-2.5">
         {typeof value === "number" ? (
-          <CountUp value={value} suffix={suffix} className="text-2xl font-black tabular-nums tracking-tight" />
+          <CountUp value={value} suffix={suffix} className="text-xl font-black tabular-nums tracking-tight" />
         ) : (
-          <span className="text-2xl font-black tracking-tight">
+          <span className="text-xl font-black tracking-tight">
             {value}
             {suffix}
           </span>
