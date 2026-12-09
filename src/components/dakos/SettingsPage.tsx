@@ -139,14 +139,14 @@ const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
 
-// ─── Google Play listing ──────────────────────────────────────
+// ─── Google Play listing ──────────────────────────────────────────
 // The day the store release goes live, paste the listing URL here and the
 // Google Play row in Settings → About flips from the Soon mark to a live link
 // on its own. Expected shape (package chosen when packaging the store build):
 // https://play.google.com/store/apps/details?id=com.dak360.app
 const PLAY_STORE_URL: string | null = null;
 
-// ─── theme helpers — one source of truth for the whole app ──────
+// ─── theme helpers — one source of truth for the whole app ──────────
 
 function readTheme(): ThemeMode {
   if (typeof window === "undefined") return "system";
@@ -166,7 +166,7 @@ function applyTheme(mode: ThemeMode) {
   } catch { /* private mode */ }
 }
 
-// ─── the page ───────────────────────────────────────
+// ─── the page ───────────────────────────────────────────────
 
 interface SettingsProps {
   onNavigate?: (s: any) => void;
@@ -367,7 +367,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   );
 }
 
-// ─── Appearance — light · dark · system ─────────────────────────────
+// ─── Appearance — light · dark · system ─────────────────────────────────────
 
 function AppearanceTab({
   theme,
@@ -550,7 +550,7 @@ function AppearanceTab({
   );
 }
 
-// ─── Workspace — the role the app greets you by ─────────────────────────
+// ─── Workspace — the role the app greets you by ─────────────────────────────
 
 const AI_STYLE_META: { id: AiStyle; label: string; desc: string; icon: typeof Zap }[] = [
   { id: "brief", label: "Brief", desc: "The direct answer in a sentence or two — at most three bullets", icon: Zap },
@@ -881,7 +881,7 @@ function WorkspaceTab({
   );
 }
 
-// ─── Notifications — the official-orders bell ─────────────────────────
+// ─── Notifications — the official-orders bell ───────────────────────────────
 
 function NotificationsTab() {
   const orders = useOfficialOrders();
@@ -949,7 +949,7 @@ function NotificationsTab() {
   );
 }
 
-// ─── Data — storage, offline cache, reset ───────────────────────────
+// ─── Data — storage, offline cache, reset ───────────────────────────────────
 
 function DataTab({ storageBytes }: { storageBytes: number | null }) {
   const [cleared, setCleared] = useState(false);
