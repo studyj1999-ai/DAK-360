@@ -295,7 +295,7 @@ function MtsVideoRoute({
 
   return (
     <div className="space-y-5">
-      {/* ── Hero — the channel and the route ────────────────────────────── */}
+      {/* ── Hero — the channel and the route ────────────────────── */}
       <div className="overflow-hidden rounded-2xl bg-gradient-to-br from-rose-700 via-red-600 to-orange-500 p-5 text-white shadow-xl sm:p-6">
         <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-amber-400/25 blur-3xl" aria-hidden />
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -338,7 +338,7 @@ function MtsVideoRoute({
         </div>
       </div>
 
-      {/* ── The course at a glance — infographic strip ──────────────────── */}
+      {/* ── The course at a glance — infographic strip ──────────────── */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile icon={<GraduationCap className="h-5 w-5" aria-hidden />} value={stats.teachingClasses} suffix=" classes" label="Syllabus teaching" from="#e11d48" to="#f59e0b" />
         <StatTile icon={<Clock className="h-5 w-5" aria-hidden />} value={stats.teachingMinutes} suffix=" min" label="Watch time (teaching)" from="#6366f1" to="#8b5cf6" />
@@ -346,7 +346,7 @@ function MtsVideoRoute({
         <StatTile icon={<Layers className="h-5 w-5" aria-hidden />} value={stats.pyqVideos} suffix=" videos" label="PYQ discussions" from="#f59e0b" to="#eab308" />
       </div>
 
-      {/* ── The honest members-playlist note ────────────────────────────── */}
+      {/* ── The honest members-playlist note ────────────────────── */}
       <div className="flex flex-col gap-2.5 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-50/70 via-orange-50/40 to-transparent p-4 text-sm leading-6 dark:from-amber-950/20 dark:via-orange-950/10 dark:to-transparent sm:p-5">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md">
@@ -363,7 +363,7 @@ function MtsVideoRoute({
         </p>
       </div>
 
-      {/* ── The watch route — units expand into classes ─────────────────── */}
+      {/* ── The watch route — units expand into classes ─────────── */}
       <div className="flex items-center justify-between px-1">
         <h2 className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
           Watch the syllabus — {videoUnits.length} units, class by class
@@ -396,7 +396,7 @@ function MtsVideoRoute({
         ))}
       </div>
 
-      {/* ── PYQ discussions — grouped by exam year ──────────────────────── */}
+      {/* ── PYQ discussions — grouped by exam year ──────────────── */}
       <div className="space-y-3">
         <h2 className="px-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
           PYQ discussions — {stats.pyqVideos} videos, year by year
@@ -450,7 +450,7 @@ function MtsVideoRoute({
         })}
       </div>
 
-      {/* ── Demo classes ────────────────────────────────────────────────── */}
+      {/* ── Demo classes ────────────────────────────────────────── */}
       <div className="space-y-3">
         <h2 className="px-1 text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
           Free demo classes — {stats.demoVideos} videos
@@ -495,7 +495,7 @@ function MtsVideoRoute({
         })}
       </div>
 
-      {/* ── How to study with this route ────────────────────────────────── */}
+      {/* ── How to study with this route ────────────────────────── */}
       <div className="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-50/70 via-teal-50/40 to-transparent p-4 text-sm leading-6 dark:from-emerald-950/20 dark:via-teal-950/10 dark:to-transparent sm:p-5">
         <div className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md">
@@ -532,7 +532,7 @@ function MtsVideoRoute({
   );
 }
 
-/* ── One unit of the watch route ────────────────────────────────────────── */
+/* ── One unit of the watch route ────────────────────────────────────── */
 
 function UnitCard({
   unit,
@@ -616,7 +616,7 @@ function UnitCard({
   );
 }
 
-/* ── One video class row + its expandable notes ─────────────────────────── */
+/* ── One video class row + its expandable notes ─────────────────────── */
 
 function VideoRow({
   videoClass: vc,
@@ -638,24 +638,24 @@ function VideoRow({
   const hasNotes = Boolean(chapter);
 
   return (
-    <div className="rounded-2xl border border-transparent bg-card p-2.5 transition hover:border-border hover:shadow-sm">
+    <div className="rounded-xl border border-transparent bg-card p-2 transition-colors hover:bg-muted/30">
       <div className="flex items-start gap-2.5">
-        {/* Thumbnail with play overlay */}
+        {/* Thumbnail with play overlay — small and static, no float */}
         <a
           href={youtubeWatchUrl(vc.videoId)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative block h-[54px] w-[96px] shrink-0 overflow-hidden rounded-lg bg-muted shadow-sm"
+          className="relative block h-11 w-[78px] shrink-0 overflow-hidden rounded-lg bg-muted"
           aria-label={`Watch ${vc.title} on YouTube`}
         >
           <img
             src={`https://i.ytimg.com/vi/${vc.videoId}/hqdefault.jpg`}
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover transition group-hover:scale-105"
+            className="h-full w-full object-cover"
           />
-          <span className="absolute inset-0 grid place-items-center bg-black/25 transition group-hover:bg-black/10">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-red-600 text-white shadow-lg">
+          <span className="absolute inset-0 grid place-items-center bg-black/25">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-red-600 text-white">
               <Play className="h-3 w-3 translate-x-[1px]" fill="currentColor" aria-hidden />
             </span>
           </span>
@@ -677,9 +677,9 @@ function VideoRow({
               </span>
             )}
           </div>
-          <p className="mt-1 text-[13px] font-bold leading-5">{vc.title}</p>
+          <p className="mt-1 text-[12.5px] font-bold leading-4">{vc.title}</p>
           {!compact && (
-            <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{vc.topics.join(" · ")}</p>
+            <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">{vc.topics.join(" · ")}</p>
           )}
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -698,7 +698,7 @@ function VideoRow({
                     type="button"
                     onClick={() => onToggleNotes(notesKey)}
                     aria-expanded={notesOpen}
-                    className="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-black transition hover:bg-muted"
+                    className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-black transition-colors hover:bg-muted"
                   >
                     <BookOpen className="h-3 w-3" aria-hidden />
                     {notesOpen ? "Hide class notes" : "Class notes"}
@@ -707,7 +707,7 @@ function VideoRow({
                 <button
                   type="button"
                   onClick={() => onOpenChapter(chapter.book, chapter.chapter)}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-3 py-1 text-[10px] font-black transition hover:bg-muted"
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 px-2.5 py-0.5 text-[10px] font-black transition-colors hover:bg-muted"
                 >
                   <NotebookPen className="h-3 w-3" aria-hidden /> Open the full lesson
                 </button>
@@ -733,7 +733,7 @@ function VideoRow({
         </div>
       </div>
 
-      {/* ── The class notes panel — rich reading typography ─────────── */}
+      {/* ── The class notes panel — rich reading typography ─────── */}
       {hasNotes && chapter && notesOpen && (
         <ClassNotesPanel chapter={chapter.chapter} onOpenChapter={() => onOpenChapter(chapter.book, chapter.chapter)} />
       )}
@@ -741,7 +741,7 @@ function VideoRow({
   );
 }
 
-/* ── Class notes — clean, rich typography for real study ────────────────── */
+/* ── Class notes — clean, rich typography for real study ────────────── */
 
 function ClassNotesPanel({
   chapter,
@@ -833,7 +833,7 @@ function ClassNotesPanel({
   );
 }
 
-/* ── Small shared pieces ────────────────────────────────────────────────── */
+/* ── Small shared pieces ────────────────────────────────────────── */
 
 function HeroStat({ label, value }: { label: string; value: string }) {
   return (
