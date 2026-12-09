@@ -27,6 +27,7 @@ import {
   MousePointerClick,
   ShieldCheck,
   Table2,
+  UserRound,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
@@ -34,6 +35,7 @@ import type {
   ChapterDiagram,
   ChapterVisualPack,
   DiagramTone,
+  HierarchyBodyDetail,
 } from "@/data/academyDiagrams";
 import type { StudyPack } from "@/data/academyStudyPacks";
 
@@ -47,7 +49,7 @@ function declause(citation: string): string {
     .trim();
 }
 
-/* ── Tone palette — every tone gets a full outfit ─────────────────────── */
+/* ── Tone palette — every tone gets a full outfit ─────────────────── */
 
 interface ToneOutfit {
   /** Icon-chip / badge gradient. */
@@ -150,7 +152,7 @@ const KIND_ICON: Record<ChapterDiagram["kind"], LucideIcon> = {
   statgrid: LayoutGrid,
 };
 
-/* ── Animated number with Indian-locale grouping ──────────────────────── */
+/* ── Animated number with Indian-locale grouping ──────────────── */
 
 function AnimatedStat({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -170,7 +172,7 @@ function AnimatedStat({ value }: { value: number }) {
   );
 }
 
-/* ── Shell — one framed diagram card ──────────────────────────────────── */
+/* ── Shell — one framed diagram card ──────────────────────────── */
 
 function DiagramShell({
   diagram,
@@ -220,9 +222,30 @@ function DiagramShell({
 /* ── Hierarchy — an expandable command tree. The root is always
       visible; every branch opens one tap at a time to reveal its
       bodies (wings), and every body opens again to unfold its detail
-      — a "->" chain renders as connected steps, a "·" list as tags. */
+      — a "->" chain renders as connected steps, a "·" list as tags,
+      and a structured detail card shows the body's leader, role,
+      facts and provenance (the official-website verified version). */
 
-function WingDetail({ sub, tone }: { sub: string; tone: ToneOutfit }) {
+function WingDetail({
+  sub,
+  detail,
+  tone,
+}: {
+  sub?: string;
+  detail?: HierarchyBodyDetail;
+  tone: ToneOutfit;
+}) {
+  return (
+    <div className="space-y-2.5">
+      {sub ? <WingSubLine sub={sub} tone={tone} /> : null}
+      {detail ? <WingDetailCard detail={detail} tone={tone} /> : null}
+    </div>
+  );
+}
+
+/** The classic one-line detail: a "->" chain as connected steps, a "·"
+ *  list as tags, anything else as a plain sentence. */
+function WingSubLine({ sub, tone }: { sub: string; tone: ToneOutfit }) {
   const chain = sub.split(/\s*(?:->|→)\s*/).filter(Boolean);
   if (chain.length > 1) {
     return (
@@ -258,6 +281,70 @@ function WingDetail({ sub, tone }: { sub: string; tone: ToneOutfit }) {
   return <p className="break-words text-xs font-semibold leading-5 text-foreground/90 [overflow-wrap:anywhere]">{sub}</p>;
 }
 
+/** The structured body card: a leader line, a role line, quick facts
+ *  and explanatory points — each body's full information, the way the
+ *  SO/BO/HO concept cards read. */
+function WingDetailCard({ detail, tone }: { detail: HierarchyBodyDetail; tone: ToneOutfit }) {
+  const { head, role, facts, points, source } = detail;
+  return (
+    <div className={`overflow-hidden rounded-xl border ${tone.edge} bg-card`}>
+      {/* The leader line — who heads this body */}
+      {head ? (
+        <div className={`flex items-start gap-2.5 border-b ${tone.edge} ${tone.soft} px-3.5 py-2.5`}>
+          <span className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gradient-to-br ${tone.grad} text-white shadow-sm`} aria-hidden>
+            <UserRound className="h-3.5 w-3.5" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-[9px] font-black uppercase tracking-[0.14em] text-muted-foreground">Headed by</p>
+            <p className="mt-0.5 break-words text-[13px] font-black leading-5 [overflow-wrap:anywhere]">{head}</p>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="space-y-2.5 px-3.5 py-3">
+        {/* What this body is and does */}
+        {role ? (
+          <p className="break-words text-xs font-bold leading-5 text-foreground/90 [overflow-wrap:anywhere]">{role}</p>
+        ) : null}
+
+        {/* Quick facts — label / value pairs */}
+        {facts && facts.length > 0 ? (
+          <dl className="grid gap-1.5 sm:grid-cols-2">
+            {facts.map((fact) => (
+              <div key={fact.label} className={`rounded-lg border-l-[3px] ${tone.bar} bg-muted/30 px-2.5 py-1.5`}>
+                <dt className="text-[9px] font-black uppercase tracking-[0.12em] text-muted-foreground">{fact.label}</dt>
+                <dd className="mt-0.5 break-words text-[11px] font-bold leading-4 [overflow-wrap:anywhere]">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {/* Explanatory points */}
+        {points && points.length > 0 ? (
+          <ul className="space-y-1">
+            {points.map((point) => (
+              <li key={point} className="flex items-start gap-2">
+                <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${tone.bar}`} aria-hidden />
+                <span className="min-w-0 flex-1 break-words text-[11px] font-semibold leading-4 text-foreground/85 [overflow-wrap:anywhere]">
+                  {point}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {/* Provenance */}
+        {source ? (
+          <p className="flex items-center gap-1.5 border-t border-border/60 pt-2 text-[9px] font-bold leading-4 text-muted-foreground">
+            <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden />
+            <span className="min-w-0 break-words [overflow-wrap:anywhere]">{declause(source)}</span>
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "hierarchy" }> }) {
   const tone = TONES[diagram.tone];
   const [openBranches, setOpenBranches] = useState<Record<string, boolean>>({});
@@ -265,7 +352,9 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
 
   const branchKeys = diagram.branches.map((branch) => branch.label);
   const wingKeys = diagram.branches.flatMap((branch) =>
-    branch.children.filter((child) => child.sub).map((child) => `${branch.label}::${child.label}`)
+    branch.children
+      .filter((child) => child.sub || child.detail)
+      .map((child) => `${branch.label}::${child.label}`)
   );
   const allOpen =
     branchKeys.every((key) => openBranches[key]) && wingKeys.every((key) => openWings[key]);
@@ -353,9 +442,10 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
                   {branch.children.map((child) => {
                     const wingKey = `${branch.label}::${child.label}`;
                     const wingOpen = !!openWings[wingKey];
+                    const expandable = Boolean(child.sub || child.detail);
                     return (
                       <li key={wingKey} className="rounded-lg bg-muted/30">
-                        {child.sub ? (
+                        {expandable ? (
                           <>
                             <button
                               type="button"
@@ -377,8 +467,8 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
                               </span>
                             </button>
                             {wingOpen && (
-                              <div className="border-t border-border/60 bg-card px-3 py-2.5 pl-9">
-                                <WingDetail sub={child.sub} tone={tone} />
+                              <div className="border-t border-border/60 bg-card px-3 py-2.5 pl-3 sm:pl-9">
+                                <WingDetail sub={child.sub} detail={child.detail} tone={tone} />
                               </div>
                             )}
                           </>
@@ -403,7 +493,7 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
   );
 }
 
-/* ── Flow — numbered steps on a rail ──────────────────────────────────── */
+/* ── Flow — numbered steps on a rail ───────────────────────────────── */
 
 function FlowView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "flow" }> }) {
   const tone = TONES[diagram.tone];
@@ -434,7 +524,7 @@ function FlowView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "flow"
   );
 }
 
-/* ── Compare — side-by-side columns ───────────────────────────────────── */
+/* ── Compare — side-by-side columns ────────────────────────────── */
 
 function CompareView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "compare" }> }) {
   const tone = TONES[diagram.tone];
@@ -473,7 +563,7 @@ function CompareView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "co
   );
 }
 
-/* ── Timeline — dated rail ────────────────────────────────────────────── */
+/* ── Timeline — dated rail ────────────────────────────────────── */
 
 function TimelineView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "timeline" }> }) {
   const tone = TONES[diagram.tone];
@@ -502,7 +592,7 @@ function TimelineView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "t
   );
 }
 
-/* ── Matrix — reference table (handles both pack conventions) ─────────── */
+/* ── Matrix — reference table (handles both pack conventions) ───── */
 
 function MatrixView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "matrix" }> }) {
   const tone = TONES[diagram.tone];
@@ -558,7 +648,7 @@ function MatrixView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "mat
   );
 }
 
-/* ── Stat grid — big numbers ──────────────────────────────────────────── */
+/* ── Stat grid — big numbers ──────────────────────────────────── */
 
 function StatGridView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "statgrid" }> }) {
   const tone = TONES[diagram.tone];
@@ -580,7 +670,7 @@ function StatGridView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "s
   );
 }
 
-/* ── Official data strip — the emerald credibility bar ────────────────── */
+/* ── Official data strip — the emerald credibility bar ────────── */
 
 function OfficialDataStrip({
   stats,
@@ -612,7 +702,7 @@ function OfficialDataStrip({
   );
 }
 
-/* ── The board — all diagrams of one chapter ──────────────────────────── */
+/* ── The board — all diagrams of one chapter ────────────────── */
 
 export function ChapterDiagramBoard({ pack }: { pack: ChapterVisualPack }) {
   return (
@@ -670,7 +760,7 @@ export function SingleChapterDiagram({
   );
 }
 
-/* ── The official-data strip, on its own — for section blocks ────────── */
+/* ── The official-data strip, on its own — for section blocks ────── */
 
 export function ChapterOfficialDataStrip({ stats }: { stats: ChapterVisualPack["officialData"] }) {
   return <OfficialDataStrip stats={stats} />;
