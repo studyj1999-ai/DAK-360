@@ -4,11 +4,12 @@
 /**
  * Academy Workspace — the exam-first study home.
  *
- * Clicking Academy opens the exam picker first; each exam then shows
- * exactly three things: its Study Materials (chapters arranged paper by
- * paper, grouped by manual), its Syllabus sheet and its PYQ bank. All
- * content is local (src/data/academyLibrary.ts) so the Academy opens
- * instantly — no backend, no cold start, no loading screens.
+ * Clicking Academy opens the exam picker first; each exam then opens
+ * its own hub of five doors — Study Materials (the syllabus-ordered
+ * chapter list), the Syllabus sheet, Video classes, the PYQ bank and
+ * the GK & Maths notes. All content is local
+ * (src/data/academyLibrary.ts) so the Academy opens instantly — no
+ * backend, no cold start, no loading screens.
  */
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -75,7 +76,7 @@ function saveExamTrackId(id: ExamTrackId) {
 }
 
 export const academyWorkspaceLibraryDescription =
-  "Study pages arranged exam-wise: the Academy opens on the exam picker — MTS / Postman / Mail Guard (complete today) or PA / SA (its postal-knowledge LDCE syllabus is in with a study note and a YouTube class for every postal topic; its chapter series is being added gradually, and nothing is borrowed from another exam). Each exam shows its own study materials arranged paper by paper from the Post Office Guide Part I, POSB scheme rules and Postal Manual Volumes V, VI (Part III) and VII, plus its syllabus and PYQ bank. Every chapter opens instantly as a complete colorful lesson.";
+  "Study pages arranged exam-wise: the Academy opens on the exam picker — MTS / Postman / Mail Guard (complete today) or PA / SA (its postal-knowledge LDCE syllabus is in with a study note and a YouTube class for every postal topic; its chapter series is being added gradually, and nothing is borrowed from another exam). Each exam opens on its own hub of five doors — Study Materials (the syllabus-ordered chapter list, shown once), the Syllabus sheet, Video classes, the PYQ bank and the GK & Maths notes. Every chapter opens instantly as a complete colorful lesson.";
 
 export default function AcademyWorkspace({
   initialChapterId,
@@ -284,6 +285,7 @@ export default function AcademyWorkspace({
           readGkMathsTopicIds={gkMathsProgress.read}
           onOpenChapter={openChapter}
           onOpenGkMathsTopic={openGkMathsTopic}
+          onOpenSyllabus={() => pushView("syllabus")}
         />
       )}
       </section>
