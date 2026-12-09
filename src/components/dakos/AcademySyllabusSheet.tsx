@@ -514,7 +514,7 @@ function TopicRow({
     .filter((entry): entry is { book: AcademyBook; chapter: AcademyChapter } => entry !== null);
 
   return (
-    <div className="rounded-xl border border-transparent bg-card p-3 transition hover:border-border hover:shadow-sm">
+    <div className="rounded-xl border border-transparent bg-card p-3 transition-colors hover:bg-muted/30">
       <div className="flex items-start gap-3">
         <span
           className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md text-[10px] font-black text-white"
@@ -689,7 +689,7 @@ function PatternFactsCard({ pattern }: { pattern: PaSaPatternFacts }) {
   );
 }
 
-/* ── Small shared pieces ────────────────────────────────────────────────── */
+/* ── Small shared pieces ────────────────────────────────────────── */
 
 function SheetStat({ label, value }: { label: string; value: string }) {
   return (
