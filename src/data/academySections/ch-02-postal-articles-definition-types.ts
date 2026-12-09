@@ -21,9 +21,9 @@
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "A postal article is identified by its contents. That classification decides the postage, weight and size limit, packing rule, route and penalty. The wrapper alone never decides the answer.",
-  why: "This is the counter's first decision and the examiner's first trap. Learn the class before learning the rate: a letter, card, book packet and newspaper may look similar from outside but follow different rules.",
-  example: "A printed wedding invitation with only five complimentary words can travel as a book packet. Add a personal message and it becomes a letter in disguise, charged at letter or parcel postage, whichever is less, on delivery (Clauses 120 and 127).",
+  lead: "This chapter teaches postal-article classes and the rules attached to each class. The sections below place each article type, limit and penalty at its own point in the syllabus.",
+  why: "Classification is the counter's first decision. Once the class is fixed, the relevant postage, packing, transmission and penalty rule can be applied without mixing it with another article type.",
+  example: "Use the article-specific sections below to classify an item before checking its rate or transmission rule.",
 };
 
 export const sections: ChapterSection[] = [

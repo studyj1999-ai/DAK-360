@@ -17,9 +17,9 @@
 import type { ChapterBrief, ChapterSection } from "../academyChapters";
 
 export const brief: ChapterBrief = {
-  lead: "Who runs the Department of Posts, how the country is divided into Circles, Regions and Divisions, and the three classes of post office — Head, Sub and Branch — followed by the two special facilities of Section I: the night post office whose hours the Director-General may stretch to 8:30 PM, and the mobile post office that tours a city on a fixed schedule.",
-  why: "PO Guide Part I Clauses 1–4 and Postal Manual Vol V Rules 1–8 open the Paper I syllabus; every later chapter assumes you know which office does what — and the exams return to the clause-3 and clause-4 numbers year after year.",
-  example: "A Branch Office in a village accounts to a Sub-Office or a Head Office; the Head Office accounts to the Postal Accounts Office; the Division above them answers to a Region and the Circle. And when the village counter has closed, the late customer has two printed escapes — a night post office open till 8:30 PM, or the mobile van on its evening round.",
+  lead: "This chapter establishes the Department's structure and the office classes used throughout the postal syllabus. The detailed lessons below carry each definition, relationship and special facility once, in Guide order.",
+  why: "Later rules depend on knowing which authority, office or account relationship is involved. Organization, HO/SO/BO classification, night offices and mobile offices are kept together here instead of repeated in later lessons.",
+  example: "Use the detailed office cards and the accounting-flow diagram below when deciding which office handles a transaction or receives an account.",
 };
 
 export const sections: ChapterSection[] = [
@@ -515,22 +515,6 @@ export const sections: ChapterSection[] = [
           ["Money orders", "TMO issue up to 8:30 PM; payment up to 6:00 PM", "Booked only at Madras and Nagpur"],
         ],
         source: "PO Guide Part I, Section I, Clauses 3 and 4",
-      },
-      {
-        kind: "factgrid",
-        title: "Chapter 1 rapid revision",
-        facts: [
-          { label: "Postal Circles", value: "23 (+ the Base Circle)" },
-          { label: "Postal Services Board", value: "Chairperson + 7 Members" },
-          { label: "Head of a Circle", value: "CPMG" },
-          { label: "Head of a Region", value: "PMG" },
-          { label: "Classes of post offices", value: "3 — HO, SO, BO" },
-          { label: "Night PO ceiling", value: "8:30 PM" },
-          { label: "Night PO Sunday shift", value: "10:00 to 17:00" },
-          { label: "Mobile PO cities", value: "12" },
-          { label: "Mobile PO money orders", value: "Madras and Nagpur only" },
-        ],
-        source: "PO Guide Part I, Clauses 1–4 · India Post — Our Organisation (verified December 2026)",
       },
       {
         kind: "callout",
