@@ -2,7 +2,7 @@
 
 /**
  * DAK 360 — Chapter Diagrams & Official Data renderer
- * ─────────────────────────────────────────────────────────────────────
+ * ─────────────────────────────────────────────────────────────
  * The visual heart of the premium Academy upgrade: every chapter can
  * carry a pack of infographic diagrams (hierarchy trees, step flows,
  * compare columns, timeline rails, reference matrices, stat grids) plus
@@ -13,15 +13,18 @@
  * aware, no emoji, premium coaching-institute poster feel.
  */
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   ArrowDown,
   BookMarked,
+  ChevronDown,
+  ChevronRight,
   Columns3,
   GitBranch,
   History,
   LayoutGrid,
+  MousePointerClick,
   ShieldCheck,
   Table2,
   Workflow,
@@ -171,9 +174,13 @@ function AnimatedStat({ value }: { value: number }) {
 
 function DiagramShell({
   diagram,
+  figLabel,
   children,
 }: {
   diagram: ChapterDiagram;
+  /** Textbook figure number ("Fig 1.1") — the reading layer's plate
+   *  numbering, passed only from the single-diagram in-section render. */
+  figLabel?: string;
   children: React.ReactNode;
 }) {
   const tone = TONES[diagram.tone];
@@ -185,7 +192,7 @@ function DiagramShell({
       <div className={`bg-gradient-to-r ${tone.strip} border-b ${tone.edge} px-4 py-3 sm:px-5`}>
         <figcaption className="flex items-start gap-3">
           <span
-            className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${tone.grad} text-white shadow-md`}
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${tone.grad} text-white shadow-md`
             aria-hidden
           >
             <Icon className="h-4 w-4" />
@@ -198,6 +205,11 @@ function DiagramShell({
               {diagram.caption}
             </span>
           </span>
+          {figLabel && (
+            <span className="shrink-0 self-start rounded-md bg-foreground px-2 py-1 text-[9px] font-black tracking-[0.08em] text-background shadow-sm">
+              {figLabel}
+            </span>
+          )}
         </figcaption>
       </div>
       <div className="p-4 sm:p-5">{children}</div>
@@ -205,12 +217,71 @@ function DiagramShell({
   );
 }
 
-/* ── Hierarchy — root + branches + leaves ─────────────────────────────── */
+/* ── Hierarchy — an expandable command tree. The root is always
+      visible; every branch opens one tap at a time to reveal its
+      bodies (wings), and every body opens again to unfold its detail
+      — a "->" chain renders as connected steps, a "·" list as tags. */
+
+function WingDetail({ sub, tone }: { sub: string; tone: ToneOutfit }) {
+  const chain = sub.split(/\s*(?:->|→)\s*/).filter(Boolean);
+  if (chain.length > 1) {
+    return (
+      <div className="flex flex-wrap items-center gap-1.5">
+        {chain.map((step, i) => (
+          <span key={step} className="inline-flex max-w-full items-center gap-1.5">
+            {i > 0 && <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden />}
+            <span
+              className={`min-w-0 break-words rounded-lg border-l-[3px] ${tone.bar} bg-card px-2 py-1 text-[11px] font-bold leading-4 [overflow-wrap:anywhere]`}
+            >
+              {step}
+            </span>
+          </span>
+        ))}
+      </div>
+    );
+  }
+  const tags = sub.split(/\s*·\s*/).filter(Boolean);
+  if (tags.length > 1) {
+    return (
+      <div className="flex flex-wrap gap-1.5">
+        {tags.map((tag) => (
+          <span
+            key={tag}
+            className={`min-w-0 break-words rounded-lg border-l-[3px] ${tone.bar} bg-card px-2 py-1 text-[11px] font-bold leading-4 [overflow-wrap:anywhere]`}
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    );
+  }
+  return <p className="break-words text-xs font-semibold leading-5 text-foreground/90 [overflow-wrap:anywhere]">{sub}</p>;
+}
 
 function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "hierarchy" }> }) {
   const tone = TONES[diagram.tone];
+  const [openBranches, setOpenBranches] = useState<Record<string, boolean>>({});
+  const [openWings, setOpenWings] = useState<Record<string, boolean>>({});
+
+  const branchKeys = diagram.branches.map((branch) => branch.label);
+  const wingKeys = diagram.branches.flatMap((branch) =>
+    branch.children.filter((child) => child.sub).map((child) => `${branch.label}::${child.label}`)
+  );
+  const allOpen =
+    branchKeys.every((key) => openBranches[key]) && wingKeys.every((key) => openWings[key]);
+
+  const toggleBranch = (label: string) =>
+    setOpenBranches((state) => ({ ...state, [label]: !state[label] }));
+  const toggleWing = (key: string) =>
+    setOpenWings((state) => ({ ...state, [key]: !state[key] }));
+  const setAll = (open: boolean) => {
+    setOpenBranches(Object.fromEntries(branchKeys.map((key) => [key, open])));
+    setOpenWings(Object.fromEntries(wingKeys.map((key) => [key, open])));
+  };
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
+      {/* The root — always visible at the top of the tree */}
       <div className="flex justify-center">
         <span
           className={`inline-flex max-w-full min-w-0 flex-col items-center rounded-2xl bg-gradient-to-br ${tone.grad} px-5 py-2.5 text-center text-white shadow-lg break-words [overflow-wrap:anywhere]`}
@@ -226,35 +297,107 @@ function HierarchyView({ diagram }: { diagram: Extract<ChapterDiagram, { kind: "
       <div className="flex justify-center" aria-hidden>
         <ArrowDown className={`h-4 w-4 ${tone.text}`} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {diagram.branches.map((branch) => (
-          <div
-            key={branch.label}
-            className={`min-w-0 break-words rounded-xl border ${tone.edge} ${tone.soft} p-3.5 [overflow-wrap:anywhere]`}
-          >
-            <p className="text-[13px] font-black leading-5">{branch.label}</p>
-            {branch.sub && (
-              <p className="mt-0.5 text-[11px] font-semibold leading-4 text-muted-foreground">
-                {branch.sub}
-              </p>
-            )}
-            <ul className="mt-2.5 space-y-1.5">
-              {branch.children.map((child) => (
-                <li
-                  key={child.label}
-                  className={`min-w-0 break-words rounded-lg border-l-[3px] ${tone.bar} bg-card px-2.5 py-1.5 [overflow-wrap:anywhere]`}
+
+      {/* One-tap control for the whole tree */}
+      <div className="flex items-center justify-end">
+        <button
+          type="button"
+          onClick={() => setAll(!allOpen)}
+          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider transition hover:bg-muted"
+        >
+          <MousePointerClick className="h-3 w-3" aria-hidden />
+          {allOpen ? "Collapse all" : "Expand all"}
+        </button>
+      </div>
+
+      {/* The branches — every one expandable into its bodies */}
+      <div className="space-y-2.5">
+        {diagram.branches.map((branch) => {
+          const branchOpen = !!openBranches[branch.label];
+          const openBodies = branch.children.filter(
+            (child) => openWings[`${branch.label}::${child.label}`]
+          ).length;
+          return (
+            <div key={branch.label} className={`overflow-hidden rounded-xl border ${tone.edge} ${tone.soft}`}>
+              <button
+                type="button"
+                onClick={() => toggleBranch(branch.label)}
+                aria-expanded={branchOpen}
+                className="flex w-full items-center gap-3 p-3.5 text-left"
+              >
+                <span
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br ${tone.grad} text-[11px] font-black text-white shadow-sm`}
                 >
-                  <p className="text-xs font-bold leading-4">{child.label}</p>
-                  {child.sub && (
-                    <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
-                      {child.sub}
-                    </p>
+                  {branch.children.length}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block break-words text-[13px] font-black leading-5 [overflow-wrap:anywhere]">
+                    {branch.label}
+                  </span>
+                  {branch.sub && (
+                    <span className="mt-0.5 block break-words text-[11px] font-semibold leading-4 text-muted-foreground [overflow-wrap:anywhere]">
+                      {branch.sub}
+                    </span>
                   )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+                </span>
+                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-muted-foreground">
+                  {branchOpen ? `${openBodies}/${branch.children.length} open` : `${branch.children.length} bodies`}
+                </span>
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${branchOpen ? "rotate-180" : ""}`}
+                  aria-hidden
+                />
+              </button>
+              {branchOpen && (
+                <ul className="space-y-1.5 border-t bg-card px-3 py-3">
+                  {branch.children.map((child) => {
+                    const wingKey = `${branch.label}::${child.label}`;
+                    const wingOpen = !!openWings[wingKey];
+                    return (
+                      <li key={wingKey} className="rounded-lg bg-muted/30">
+                        {child.sub ? (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => toggleWing(wingKey)}
+                              aria-expanded={wingOpen}
+                              className="flex w-full items-center gap-2.5 p-2.5 text-left"
+                            >
+                              <ChevronRight
+                                className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${wingOpen ? "rotate-90" : ""}`}
+                                aria-hidden
+                              />
+                              <span className="min-w-0 flex-1 break-words text-xs font-bold leading-4 [overflow-wrap:anywhere]">
+                                {child.label}
+                              </span>
+                              <span
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${tone.chip}`}
+                              >
+                                {wingOpen ? "Hide" : "Detail"}
+                              </span>
+                            </button>
+                            {wingOpen && (
+                              <div className="border-t border-border/60 bg-card px-3 py-2.5 pl-9">
+                                <WingDetail sub={child.sub} tone={tone} />
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <div className="flex items-center gap-2.5 p-2.5">
+                            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${tone.bar}`} aria-hidden />
+                            <span className="min-w-0 flex-1 break-words text-xs font-bold leading-4 [overflow-wrap:anywhere]">
+                              {child.label}
+                            </span>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -500,7 +643,14 @@ export function ChapterDiagramBoard({ pack }: { pack: ChapterVisualPack }) {
 /* ── Single diagram — for structured chapter sections that place each
  *    visual exactly where it belongs in the chapter's own order ──────── */
 
-export function SingleChapterDiagram({ diagram }: { diagram: ChapterDiagram }) {
+export function SingleChapterDiagram({
+  diagram,
+  figLabel,
+}: {
+  diagram: ChapterDiagram;
+  /** Textbook plate number ("Fig 1.1") printed as a corner chip. */
+  figLabel?: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
@@ -508,7 +658,7 @@ export function SingleChapterDiagram({ diagram }: { diagram: ChapterDiagram }) {
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.35 }}
     >
-      <DiagramShell diagram={diagram}>
+      <DiagramShell diagram={diagram} figLabel={figLabel}>
         {diagram.kind === "hierarchy" && <HierarchyView diagram={diagram} />}
         {diagram.kind === "flow" && <FlowView diagram={diagram} />}
         {diagram.kind === "compare" && <CompareView diagram={diagram} />}
