@@ -139,14 +139,14 @@ const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
 
-// ─── Google Play listing ──────────────────────────────────────────
+// ─── Google Play listing ──────────────────────────────────────
 // The day the store release goes live, paste the listing URL here and the
 // Google Play row in Settings → About flips from the Soon mark to a live link
 // on its own. Expected shape (package chosen when packaging the store build):
 // https://play.google.com/store/apps/details?id=com.dak360.app
 const PLAY_STORE_URL: string | null = null;
 
-// ─── theme helpers — one source of truth for the whole app ──────────
+// ─── theme helpers — one source of truth for the whole app ──────
 
 function readTheme(): ThemeMode {
   if (typeof window === "undefined") return "system";
@@ -166,7 +166,7 @@ function applyTheme(mode: ThemeMode) {
   } catch { /* private mode */ }
 }
 
-// ─── the page ───────────────────────────────────────────────
+// ─── the page ───────────────────────────────────────
 
 interface SettingsProps {
   onNavigate?: (s: any) => void;
@@ -367,7 +367,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   );
 }
 
-// ─── Appearance — light · dark · system ─────────────────────────────────────
+// ─── Appearance — light · dark · system ─────────────────────────────
 
 function AppearanceTab({
   theme,
@@ -550,7 +550,7 @@ function AppearanceTab({
   );
 }
 
-// ─── Workspace — the role the app greets you by ─────────────────────────────
+// ─── Workspace — the role the app greets you by ─────────────────────────
 
 const AI_STYLE_META: { id: AiStyle; label: string; desc: string; icon: typeof Zap }[] = [
   { id: "brief", label: "Brief", desc: "The direct answer in a sentence or two — at most three bullets", icon: Zap },
@@ -585,7 +585,17 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "8 Dec 2026", current: true,
+    version: APP_VERSION_LABEL, date: "9 Dec 2026", current: true,
+    title: "The study home rebuilt — one study material, rigid cards, the expandable organisation tree",
+    changes: [
+      { kind: "new", text: "Each exam now opens on a clean five-door hub — Study Materials, Syllabus, Videos, PYQs and GK & Maths — and the two chapter lists are merged into one: the Study Materials view walks the official syllabus topic by topic in order, every topic linked straight to its lesson, shown exactly once" },
+      { kind: "new", text: "The organisation diagrams are now expandable trees — tap a wing such as Directorate & Special Wings to reveal its bodies, tap a body to unfold its detail, and command chains like Sub-Division → Head Office → Sub-Office → Branch Office render as connected steps; every hierarchy diagram in the Academy works the same way" },
+      { kind: "fixed", text: "Cards sit still: the hover lift is gone from the syllabus sheet's stat tiles and topic rows, and the video class rows are smaller, calmer and rigid" },
+      { kind: "content", text: "Papers III & IV are acknowledged inside Study Materials with a straight link to their official pattern in the Syllabus sheet — nothing about the syllabus is shown twice anywhere" },
+    ],
+  },
+  {
+    version: "v1.18", date: "8 Dec 2026",
     title: "The second textbook layer — the last thin topics, closed",
     changes: [
       { kind: "content", text: "The last fourteen thin Paper II topics gain the layers they were missing — the Guide's Refusal (Clauses 50–53), Change of address (Clauses 72–73), Deceased persons (Clause 89), Detention (Clause 90) and Rural facilities (Clause 91); Vol VI's Receipts for issued articles (Rule 92), the R.P. 53 book (Rule 93) and the Village postman (Rule 89(5)); and Vol VII's Portfolio (Rules 21–22), Mail Abstract (Rules 39, 46), Cage T.B. (Rule 41), Final duties (Rule 115) and the A and B orders (Rules 137, 142)" },
@@ -871,7 +881,7 @@ function WorkspaceTab({
   );
 }
 
-// ─── Notifications — the official-orders bell ───────────────────────────────
+// ─── Notifications — the official-orders bell ─────────────────────────
 
 function NotificationsTab() {
   const orders = useOfficialOrders();
@@ -939,7 +949,7 @@ function NotificationsTab() {
   );
 }
 
-// ─── Data — storage, offline cache, reset ───────────────────────────────────
+// ─── Data — storage, offline cache, reset ───────────────────────────
 
 function DataTab({ storageBytes }: { storageBytes: number | null }) {
   const [cleared, setCleared] = useState(false);
