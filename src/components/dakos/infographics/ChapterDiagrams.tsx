@@ -2,7 +2,7 @@
 
 /**
  * DAK 360 — Chapter Diagrams & Official Data renderer
- * ─────────────────────────────────────────────────────────────
+ * ─────────────────────────────────────────────────────────────────────
  * The visual heart of the premium Academy upgrade: every chapter can
  * carry a pack of infographic diagrams (hierarchy trees, step flows,
  * compare columns, timeline rails, reference matrices, stat grids) plus
@@ -192,7 +192,7 @@ function DiagramShell({
       <div className={`bg-gradient-to-r ${tone.strip} border-b ${tone.edge} px-4 py-3 sm:px-5`}>
         <figcaption className="flex items-start gap-3">
           <span
-            className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${tone.grad} text-white shadow-md`
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${tone.grad} text-white shadow-md`}
             aria-hidden
           >
             <Icon className="h-4 w-4" />
