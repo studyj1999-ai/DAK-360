@@ -1,5 +1,10 @@
 /**
- * DAK 360 — Chapter 2 — Postal Articles: Definition & Types
+ * DAK 360 — Legacy source: Products and Services (k.1) — Postal Articles
+ *
+ * Syllabus note: the official Paper-I topic (b), “Type of Post Offices”, is
+ * composed from Chapter 1 sections in academySyllabusMts.ts. This source file
+ * supplies topic (k.1), “Mails — postal articles”, and must not be used for
+ * the HO/SO/BO, night-office or mobile-office lesson.
  * ─────────────────────────────────────────────────────────────────────────────
  * Written in the study-book pattern used across the Academy:
  *   intuition opener → numbered teaching sections → quick-recall vault →
@@ -13,7 +18,8 @@
  *    Domestic Services (Letter, Letter Card, Postcard, Book Post, Periodical
  *    Post, Literature for the Blind, Registered Newspaper, Domestic Tariff).
  *  • DoP letter F. No. 27-19/2019-PO dated 27.03.2026 (registered newspapers).
- *  • Rates: src/data/rates.ts (Schedule I, verified 3 Nov 2026).
+ *  • Current products and rates: official India Post Mail Products pages,
+ *    last updated 30 Nov 2026.
  * Parcels are taught in Ch 9 and registration in Ch 3; they are only placed
  * on the map here.
  */
@@ -34,7 +40,7 @@ export const sections: ChapterSection[] = [
     blocks: [
       {
         kind: "para",
-        text: "The Guide calls anything carried by inland post a postal article and places it in one of ten classes (Clause 97). The contents decide the class. The class then controls the postage, packing, sorting and delivery treatment.",
+        text: "The PO Guide's historical Section II places inland postal articles into ten classes. The contents decide the class, and the class controls postage, packing, sorting and delivery treatment. For current practice, India Post publishes a separate domestic product catalogue under the Post Office Regulations, 2024. Keep the Guide answer and the current product answer separate.",
       },
       { kind: "diagram", diagramId: "ch02-class-tree" },
       { kind: "diagram", diagramId: "ch02-counter-classify" },
@@ -42,9 +48,9 @@ export const sections: ChapterSection[] = [
         kind: "compare",
         title: "The product list has changed",
         book: "Ten classes, including pattern and sample packets and three kinds of book packet (Clause 97).",
-        today: "India Post's domestic mail products are Letter, Letter Card, Post Card, Book Post, Literature for the Blind, Periodical Post, Registered Newspaper, India Post Parcel (Retail and Last Mile) and Gyan Post, under the Post Office Act, 2023 and Post Office Regulations, 2024. Pattern and sample packets are no longer listed.",
-        examAnswer: "If the question quotes the PO Guide, answer 'ten classes'. If it asks about today's products, name the current list.",
-        source: "PO Guide Part I, Clause 97 · indiapost.gov.in, Domestic Mail Services",
+        today: "India Post's current domestic catalogue lists Letter, Letter Card, Post Card, Book Post, Speed Post Parcel, Literature for the Blind, Periodical Post, Registered Newspaper, India Post Parcel (Retail), India Post Parcel Last Mile and Gyan Post. These are current product names, not a replacement for the Guide's historical ten-class answer.",
+        examAnswer: "If the question quotes the PO Guide, answer 'ten classes'. If it asks about current India Post offerings, use the current catalogue and identify the product named in the question.",
+        source: "PO Guide Part I, Clause 97 · India Post, Domestic Mail Services (last updated 30.11.2026)",
       },
       { kind: "diagram", diagramId: "ch02-law-timeline" },
       {

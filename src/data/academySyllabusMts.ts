@@ -3,10 +3,15 @@
  * syllabus: same topic names, same order, one chapter per topic.
  *
  *   Paper I  · PO Guide Part I (a)–(k) · Postal Manual Vol V (a) Definitions
- *              Topic (k) carries the product chapters (mail products, POSB
- *              schemes, money remittance, insurance, tariff) as its parts.
+ *              Each letter a–k is one syllabus topic chapter. Topic (k)
+ *              carries the product chapters (mail products, POSB schemes,
+ *              money remittance, insurance and tariff) as its parts.
  *   Paper II · PO Guide Part I (a)–(h) · Vol VI Part III (a)–(r)
  *              · Vol VII (a)–(l)
+ *
+ * Legacy-ID note: `ch-02-postal-articles-definition-types` supplies topic
+ * (k.1), “Mails — postal articles”. It is not topic (b), “Type of Post
+ * Offices”, which is composed from sections of legacy `ch-01` below.
  *
  * Nothing is rewritten here: every topic chapter is assembled from the
  * structured sections (or single blocks) of the source chapters in
@@ -990,8 +995,10 @@ const P1_GUIDE: TopicSpec[] = [
 ];
 
 /** Topic (k) in detail — each product family as its own part, in the
- *  syllabus's order: Mails, Banking & Remittances, Insurance, Stamps and
- *  Business. These are the "extra" product chapters, merged under (k). */
+ * syllabus's order: Mails, Banking & Remittances, Insurance, Stamps and
+ * Business. These are the "extra" product chapters, merged under (k).
+ * The first source is legacy ch-02; it is deliberately separate from topic
+ * (b)'s ch-01 office-type sections. */
 const P1_TOPIC_K_PARTS: Array<[string, string]> = [
   ["ch-02", "Mails — postal articles: letters, cards, Book Post and other classes"],
   ["ch-35", "Mails — Letter"],
