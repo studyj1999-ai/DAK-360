@@ -139,14 +139,14 @@ const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
 
-// ─── Google Play listing ──────────────────────────────────────────
+// ─── Google Play listing ──────────────────────────────────────
 // The day the store release goes live, paste the listing URL here and the
 // Google Play row in Settings → About flips from the Soon mark to a live link
 // on its own. Expected shape (package chosen when packaging the store build):
 // https://play.google.com/store/apps/details?id=com.dak360.app
 const PLAY_STORE_URL: string | null = null;
 
-// ─── theme helpers — one source of truth for the whole app ──────────
+// ─── theme helpers — one source of truth for the whole app ──────
 
 function readTheme(): ThemeMode {
   if (typeof window === "undefined") return "system";
@@ -166,7 +166,7 @@ function applyTheme(mode: ThemeMode) {
   } catch { /* private mode */ }
 }
 
-// ─── the page ───────────────────────────────────────────────
+// ─── the page ───────────────────────────────────────
 
 interface SettingsProps {
   onNavigate?: (s: any) => void;
@@ -367,7 +367,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   );
 }
 
-// ─── Appearance — light · dark · system ─────────────────────────────────────
+// ─── Appearance — light · dark · system ─────────────────────────
 
 function AppearanceTab({
   theme,
@@ -550,7 +550,7 @@ function AppearanceTab({
   );
 }
 
-// ─── Workspace — the role the app greets you by ─────────────────────────────
+// ─── Workspace — the role the app greets you by ─────────────────
 
 const AI_STYLE_META: { id: AiStyle; label: string; desc: string; icon: typeof Zap }[] = [
   { id: "brief", label: "Brief", desc: "The direct answer in a sentence or two — at most three bullets", icon: Zap },
@@ -586,6 +586,16 @@ interface ReleaseEntry {
 const RELEASES: ReleaseEntry[] = [
   {
     version: APP_VERSION_LABEL, date: "11 Dec 2026", current: true,
+    title: "The Study Materials index — a clean contents page, like a book",
+    changes: [
+      { kind: "fixed", text: "The Volume V name is gone from (b) Type of Post Offices — the definitions dictionary opens once, from its own Vol V block, and the topic row no longer carries a second Volume 5 chapter tag it never needed" },
+      { kind: "new", text: "Study Materials is rebuilt as a professional index: the full-screen hero card gives way to a slim facts strip — title, study-next button, the exam numbers and the progress bar in a small card — and the syllabus reads like a book's contents page, each block a clean list of lettered topics with dotted leaders, the chapter number and reading time on the right" },
+      { kind: "faster", text: "One calm line per topic replaces the tall description cards — the whole 63-topic index now scrolls in a fraction of the space, and finding a topic is a glance instead of a hunt" },
+      { kind: "content", text: "Each syllabus block keeps its colour identity in a quiet way — a thin card edge, the soft-tinted topic letters, the Part overline and the progress bar — and the paper headings are clean typographic titles with a thin spectrum rule instead of full colour bands" },
+    ],
+  },
+  {
+    version: "v1.19.1", date: "11 Dec 2026",
     title: "Every topic opens its own lesson — and the study path wears its colours",
     changes: [
       { kind: "fixed", text: "A leftover of the earlier chapter links made 39 of the 63 syllabus topics open the wrong lesson after the syllabus re-arrangement — every topic now opens exactly its own chapter: (b) Type of Post Offices opens its own lesson instead of the Organisation chapter again, Duties of Letter Box peon likewise, and each of the thirty Paper II topics opens its own lesson instead of sharing three chapters between them" },
@@ -612,7 +622,7 @@ const RELEASES: ReleaseEntry[] = [
       { kind: "content", text: "The last fourteen thin Paper II topics gain the layers they were missing — the Guide's Refusal (Clauses 50–53), Change of address (Clauses 72–73), Deceased persons (Clause 89), Detention (Clause 90) and Rural facilities (Clause 91); Vol VI's Receipts for issued articles (Rule 92), the R.P. 53 book (Rule 93) and the Village postman (Rule 89(5)); and Vol VII's Portfolio (Rules 21–22), Mail Abstract (Rules 39, 46), Cage T.B. (Rule 41), Final duties (Rule 115) and the A and B orders (Rules 137, 142)" },
       { kind: "new", text: "Thirteen explanation sections written to the textbook editorial standard — why the rule exists, how it works at the door, one worked case each: the economics of the open hand for refusal, the four gates of Clause 89, the priority Clause 90 protects, the counter that walks, the office's proof before the round, the notice nobody can deny, the key that rides apart, and the order family's fixed addresses" },
       { kind: "new", text: "Ten new recall diagrams in ten topic-keyed visual packs — the accept-or-refuse compare, the four-gates flow, the who-waits tree, the registered-on-the-road flow, the imprest cycle, the round's proof, the visit-book round, the two containers, balancing the abstract, and the order-family matrix — so no illustration can repeat in another topic" },
-      { kind: "content", text: "Zero thin topics remain: every one of the 74 syllabus topics of the MTS / Postman / Mail Guard map now carries at least six teaching blocks — the single-layer Academy gap, first measured at 24 topics in the v1.16 audit, is closed" },
+      { kind: "content", text: "Zero thin topics remain: every one of the 74 syllabus topics of the MTS / Postman / Mail Guard map now carries at least six teaching blocks — the single-layer Academy gap, first measured at 24 topics in v1.16 audit, is closed" },
     ],
   },
   {
@@ -703,7 +713,7 @@ const RELEASES: ReleaseEntry[] = [
     version: "v1.8", date: "6 Nov 2026",
     title: "Get DAK 360 — the front door of Settings",
     changes: [
-      { kind: "new", text: "Settings now opens on Get DAK 360 — the brand mark, the install row and the web app, before any tab; whoever comes in for any reason sees first that DAK 360 installs as a real app" },
+      { kind: "new", text: "Get DAK 360 — the brand mark, the install row and the web app, before any tab; whoever comes in for any reason sees first that DAK 360 installs as a real app" },
       { kind: "new", text: "The install row carries its three honest states — the Install button when the browser offers it, the per-platform path when it hasn't (Chrome ⋮, Safari Share ↑, the desktop address-bar icon), and a quiet check once installed" },
       { kind: "new", text: "The web app row — dak-360.vercel.app with one-tap copy and open, so the link travels by chat without a store in sight" },
       { kind: "fixed", text: "The landing emblem's rotating gold ring tightened — Ø202 now hugs the stamp's Ø189 red rim with a ~3px air gap, smaller and closer, the way a real rim wears its reeding; the navy halo pulled inside the ring" },
@@ -765,7 +775,7 @@ const RELEASES: ReleaseEntry[] = [
     version: "v1.3", date: "5 Nov 2026",
     title: "The changelog, managed like a real product",
     changes: [
-      { kind: "new", text: "Software update page — up-to-date status and \u201cWhat\u2019s new\u201d, laid out like a phone\u2019s settings" },
+      { kind: "new", text: "Software update page — up-to-date status and “What’s new”, laid out like a phone’s settings" },
       { kind: "new", text: "Every change now filed under one of five kinds — New, Faster, Fixed, Rates, Content" },
       { kind: "content", text: "v1.0–v1.2 histories rebuilt from the git record — real dates, real commits, no filler" },
     ],
@@ -892,7 +902,7 @@ function WorkspaceTab({
   );
 }
 
-// ─── Notifications — the official-orders bell ───────────────────────────────
+// ─── Notifications — the official-orders bell ───────────────────────
 
 function NotificationsTab() {
   const orders = useOfficialOrders();
@@ -960,7 +970,7 @@ function NotificationsTab() {
   );
 }
 
-// ─── Data — storage, offline cache, reset ───────────────────────────────────
+// ─── Data — storage, offline cache, reset ───────────────────────
 
 function DataTab({ storageBytes }: { storageBytes: number | null }) {
   const [cleared, setCleared] = useState(false);
@@ -1148,7 +1158,7 @@ function DataTab({ storageBytes }: { storageBytes: number | null }) {
   );
 }
 
-// ─── About — the app, the store roadmap, official links, the developer ────────
+// ─── About — the app, the store roadmap, official links, the developer ────
 
 function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
   // Live runtime versions reported by the deployed services (never hardcoded).
