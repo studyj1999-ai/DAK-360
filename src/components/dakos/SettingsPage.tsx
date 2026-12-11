@@ -139,7 +139,7 @@ const ROLE_KEY = "dakos-role";
 const START_SCREEN_KEY = "dakos-start-screen";
 const AI_STYLE_KEY = "dakos-ai-style";
 
-// ─── Google Play listing ──────────────────────────────────────────
+// ─── Google Play listing ──────────────────────────────────
 // The day the store release goes live, paste the listing URL here and the
 // Google Play row in Settings → About flips from the Soon mark to a live link
 // on its own. Expected shape (package chosen when packaging the store build):
@@ -166,7 +166,7 @@ function applyTheme(mode: ThemeMode) {
   } catch { /* private mode */ }
 }
 
-// ─── the page ───────────────────────────────────────────────
+// ─── the page ───────────────────────────────
 
 interface SettingsProps {
   onNavigate?: (s: any) => void;
@@ -367,7 +367,7 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
   );
 }
 
-// ─── Appearance — light · dark · system ─────────────────────────────────────
+// ─── Appearance — light · dark · system ─────────────────────────────
 
 function AppearanceTab({
   theme,
@@ -585,15 +585,24 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "9 Dec 2026", current: true,
+    version: APP_VERSION_LABEL, date: "11 Dec 2026", current: true,
+    title: "Every topic opens its own lesson — and the study path wears its colours",
+    changes: [
+      { kind: "fixed", text: "A leftover of the earlier chapter links made 39 of the 63 syllabus topics open the wrong lesson after the syllabus re-arrangement — every topic now opens exactly its own chapter: (b) Type of Post Offices opens its own lesson instead of the Organisation chapter again, Duties of Letter Box peon likewise, and each of the thirty Paper II topics opens its own lesson instead of sharing three chapters between them" },
+      { kind: "new", text: "The Study Materials starting page is redesigned in colour — an exam-at-a-glance hero carrying the topic count, total marks, questions and the 0.25 negative marking in glass tiles, a spectrum progress bar, and a jump strip of the seven syllabus blocks that scrolls straight to any block" },
+      { kind: "content", text: "Every syllabus block now wears its own colour family — the PO Guide rose, Vol V violet, Awareness emerald, Arithmetic amber, Paper II fuchsia, Vol VI orange and Vol VII teal — in its topic badges, lesson chips, card wash and progress bar, and the paper banners are full colour bands" },
+    ],
+  },
+  {
+    version: "v1.19", date: "9 Dec 2026",
     title: "The study home rebuilt — one study material, rigid cards, the official command tree",
     changes: [
-      { kind: "new", text: "Each exam now opens on a clean five-door hub — Study Materials, Syllabus, Videos, PYQs and GK & Maths — and the two chapter lists are merged into one: the Study Materials view walks the official syllabus topic by topic in order, every topic linked straight to its lesson, shown exactly once" },
+      { kind: "new", text: "Each exam now opens on a clean five-door hub — Study Materials, Syllabus, Videos, PYQs and GK &amp; Maths — and the two chapter lists are merged into one: the Study Materials view walks the official syllabus topic by topic in order, every topic linked straight to its lesson, shown exactly once" },
       { kind: "new", text: "The organisation diagram is now the full command tree, rebuilt from the official India Post website and verified December 2026: Ministry leadership, the Postal Services Board, directorates and national institutions, field command and the specialised units — every body expands into a proper card carrying its head (the PSB Chairperson, the Director General Postal Services, all seven Members with their portfolios and current office-holders), its role, its key facts and its source" },
       { kind: "new", text: "Every hierarchy diagram in the Academy gains the same expandable body cards — leader line, role, fact grid, explanatory points and provenance — so any pack can carry official-website verified detail" },
       { kind: "fixed", text: "Cards sit still: the hover lift is gone from the syllabus sheet's stat tiles and topic rows, and the video class rows are smaller, calmer and rigid" },
       { kind: "content", text: "Chapter 1 says everything once: the printed-Guide-vs-today comparisons are retired — today's official position stands alone (23 Circles, the Secretary (Posts) as PSB Chairperson, Head/Sub/Branch classes with Gramin Dak Sevaks), repeated same-meaning lines are merged into their single best home, and the ministry leadership, the Board and its training bodies each carry one clean card" },
-      { kind: "content", text: "Papers III & IV are acknowledged inside Study Materials with a straight link to their official pattern in the Syllabus sheet — nothing about the syllabus is shown twice anywhere" },
+      { kind: "content", text: "Papers III &amp; IV are acknowledged inside Study Materials with a straight link to their official pattern in the Syllabus sheet — nothing about the syllabus is shown twice anywhere" },
     ],
   },
   {
@@ -641,7 +650,7 @@ const RELEASES: ReleaseEntry[] = [
     changes: [
       { kind: "content", text: "Chapter 1 rebuilt from the master manuscript — PO Guide Part I Clauses 1-4 with PM Vol V Rules 1-8: the organisation command tree, the three office classes, the 23-circle table, the accounts relationship with its flow diagram, six credited photos" },
       { kind: "content", text: "Night Post Offices and Mobile Post Offices migrated in from Chapter 28 — every office type now taught in the office chapter itself; Chapter 28 keeps the business hours and the Sunday/holiday rules" },
-      { kind: "new", text: "The Syllabus Study Path — the roadmap's units linked straight to chapter lessons and GK & Maths notes, so the official syllabus itself becomes the way through the material" },
+      { kind: "new", text: "The Syllabus Study Path — the roadmap's units linked straight to chapter lessons and GK &amp; Maths notes, so the official syllabus itself becomes the way through the material" },
     ],
   },
   {
@@ -767,7 +776,7 @@ const RELEASES: ReleaseEntry[] = [
     changes: [
       { kind: "new", text: "DAK AI answer style — brief, balanced, detailed or exam focus, saved on the device" },
       { kind: "new", text: "Start screen choice — the welcome tour or straight into the dashboard" },
-      { kind: "new", text: "Backup export & restore — one JSON file carries progress to any device" },
+      { kind: "new", text: "Backup export &amp; restore — one JSON file carries progress to any device" },
       { kind: "new", text: "The developer card rebuilt — display typography and live library numbers" },
     ],
   },
@@ -951,7 +960,7 @@ function NotificationsTab() {
   );
 }
 
-// ─── Data — storage, offline cache, reset ───────────────────────────────────
+// ─── Data — storage, offline cache, reset ───────────────────────────────
 
 function DataTab({ storageBytes }: { storageBytes: number | null }) {
   const [cleared, setCleared] = useState(false);
