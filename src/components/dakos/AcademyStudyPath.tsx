@@ -12,6 +12,11 @@
  * lessons are marked read, and the path always knows what to
  * study next.
  *
+ * Each syllabus block wears its own colour family (the PO Guide
+ * rose, Vol V violet, Awareness emerald, Arithmetic amber, Paper II
+ * fuchsia, Vol VI orange, Vol VII teal) so the page reads like a
+ * colour-coded textbook from top to bottom.
+ *
  * Data: src/data/academyStudyPath.ts (arrangement) +
  * academyChapters / academyGkMathsNotes (the lessons themselves).
  */
@@ -24,10 +29,13 @@ import {
   ChevronRight,
   ClipboardList,
   Clock,
+  FileText,
+  Layers,
   PlayCircle,
   Route,
   Sparkles,
   Target,
+  Trophy,
 } from "lucide-react";
 import type { AcademyChapter } from "@/data/academyChapters";
 import {
@@ -49,22 +57,130 @@ import {
    official audience/duration/marks chips. */
 const PAPER_BANNERS: Record<
   "PAPER_I" | "PAPER_II",
-  { title: string; audience: string; duration: string; marks: string; accent: string }
+  { title: string; audience: string; duration: string; marks: string; band: string; hairline: string }
 > = {
   PAPER_I: {
     title: "Paper I — Basic Postal Knowledge and General Awareness",
     audience: "MTS · Postman · Mail Guard",
     duration: "60 minutes",
     marks: "100 marks · 50 questions",
-    accent: "from-violet-600 to-fuchsia-500",
+    band: "from-violet-600 via-fuchsia-500 to-rose-500",
+    hairline: "linear-gradient(90deg,#f0abfc,#e879f9,#f43f5e)",
   },
   PAPER_II: {
     title: "Paper II — Knowledge of Postal Operations",
     audience: "Postman · Mail Guard only",
     duration: "30 minutes",
     marks: "50 marks · 25 questions",
-    accent: "from-rose-500 to-orange-400",
+    band: "from-rose-500 via-orange-500 to-amber-400",
+    hairline: "linear-gradient(90deg,#fb7185,#fb923c,#fbbf24)",
   },
+};
+
+/* One colour family per syllabus block — badges, chips, card tints
+   and progress bars all speak it. Static Tailwind strings only. */
+interface SectionStyle {
+  /** Gradient of the block — letter badges, edges, progress bars. */
+  band: string;
+  /** Solid gradient chip carrying the part label. */
+  partChip: string;
+  /** Tinted questions chip. */
+  qChip: string;
+  /** The section card's soft colour wash. */
+  card: string;
+  /** A topic row's border + hover colour. */
+  unitBorder: string;
+  /** Lesson chip tint. */
+  chip: string;
+  /** Small dot colour for the hero jump strip. */
+  dot: string;
+  /** Short block name for the hero jump strip. */
+  shortName: string;
+}
+
+const SECTION_STYLE: Record<string, SectionStyle> = {
+  "p1a-guide": {
+    band: "from-rose-600 to-orange-500",
+    partChip: "bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow-sm",
+    qChip: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    card: "bg-gradient-to-br from-rose-50/80 via-card to-card dark:from-rose-950/30 dark:via-card dark:to-card",
+    unitBorder: "border-rose-200/70 hover:border-rose-400/80 dark:border-rose-500/20 dark:hover:border-rose-400/50",
+    chip: "bg-rose-500/10 text-rose-700 hover:bg-rose-500/20 dark:text-rose-300",
+    dot: "bg-rose-500",
+    shortName: "PO Guide (a–k)",
+  },
+  "p1a-manual5": {
+    band: "from-violet-600 to-purple-500",
+    partChip: "bg-gradient-to-r from-violet-600 to-purple-500 text-white shadow-sm",
+    qChip: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+    card: "bg-gradient-to-br from-violet-50/80 via-card to-card dark:from-violet-950/30 dark:via-card dark:to-card",
+    unitBorder: "border-violet-200/70 hover:border-violet-400/80 dark:border-violet-500/20 dark:hover:border-violet-400/50",
+    chip: "bg-violet-500/10 text-violet-700 hover:bg-violet-500/20 dark:text-violet-300",
+    dot: "bg-violet-500",
+    shortName: "Vol V — Definitions",
+  },
+  "p1b-gk": {
+    band: "from-emerald-600 to-teal-500",
+    partChip: "bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-sm",
+    qChip: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    card: "bg-gradient-to-br from-emerald-50/80 via-card to-card dark:from-emerald-950/30 dark:via-card dark:to-card",
+    unitBorder: "border-emerald-200/70 hover:border-emerald-400/80 dark:border-emerald-500/20 dark:hover:border-emerald-400/50",
+    chip: "bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
+    dot: "bg-emerald-500",
+    shortName: "General Awareness",
+  },
+  "p1b-maths": {
+    band: "from-amber-500 to-orange-500",
+    partChip: "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm",
+    qChip: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    card: "bg-gradient-to-br from-amber-50/80 via-card to-card dark:from-amber-950/30 dark:via-card dark:to-card",
+    unitBorder: "border-amber-200/70 hover:border-amber-400/80 dark:border-amber-500/20 dark:hover:border-amber-400/50",
+    chip: "bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300",
+    dot: "bg-amber-500",
+    shortName: "Basic Arithmetic",
+  },
+  "p2-guide": {
+    band: "from-fuchsia-600 to-pink-500",
+    partChip: "bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white shadow-sm",
+    qChip: "bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300",
+    card: "bg-gradient-to-br from-fuchsia-50/80 via-card to-card dark:from-fuchsia-950/30 dark:via-card dark:to-card",
+    unitBorder: "border-fuchsia-200/70 hover:border-fuchsia-400/80 dark:border-fuchsia-500/20 dark:hover:border-fuchsia-400/50",
+    chip: "bg-fuchsia-500/10 text-fuchsia-700 hover:bg-fuchsia-500/20 dark:text-fuchsia-300",
+    dot: "bg-fuchsia-500",
+    shortName: "PO Guide (P-II)",
+  },
+  "p2-manual6": {
+    band: "from-orange-500 to-red-500",
+    partChip: "bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-sm",
+    qChip: "bg-orange-500/10 text-orange-700 dark:text-orange-300",
+    card: "bg-gradient-to-br from-orange-50/80 via-card to-card dark:from-orange-950/30 dark:via-card dark:to-card",
+    unitBorder: "border-orange-200/70 hover:border-orange-400/80 dark:border-orange-500/20 dark:hover:border-orange-400/50",
+    chip: "bg-orange-500/10 text-orange-700 hover:bg-orange-500/20 dark:text-orange-300",
+    dot: "bg-orange-500",
+    shortName: "Vol VI Part III",
+  },
+  "p2-manual7": {
+    band: "from-teal-600 to-cyan-500",
+    partChip: "bg-gradient-to-r from-teal-600 to-cyan-500 text-white shadow-sm",
+    qChip: "bg-teal-500/10 text-teal-700 dark:text-teal-300",
+    card: "bg-gradient-to-br from-teal-50/80 via-card to-card dark:from-teal-950/30 dark:via-card dark:to-card",
+    unitBorder: "border-teal-200/70 hover:border-teal-400/80 dark:border-teal-500/20 dark:hover:border-teal-400/50",
+    chip: "bg-teal-500/10 text-teal-700 hover:bg-teal-500/20 dark:text-teal-300",
+    dot: "bg-teal-500",
+    shortName: "Vol VII — RMS",
+  },
+};
+
+/** Neutral fallback for any block added later without a colour. */
+const FALLBACK_STYLE: SectionStyle = {
+  band: "from-rose-600 to-orange-500",
+  partChip: "bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow-sm",
+  qChip: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
+  card: "bg-card",
+  unitBorder: "border-transparent hover:border-rose-300/70",
+  chip: "bg-muted text-muted-foreground hover:bg-muted/80",
+  dot: "bg-rose-500",
+  shortName: "Syllabus",
 };
 
 const FILTERS = [
@@ -148,6 +264,11 @@ export default function AcademyStudyPath({
     return filter === "done" ? done : !done;
   }
 
+  /** Smooth-scroll from the hero jump strip to a syllabus block. */
+  function jumpToSection(sectionId: string) {
+    document.getElementById(`path-sec-${sectionId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   /* A non-MTS track never opens this view, but the guard keeps the
      component honest on its own. */
   if (examTrack.id !== "mts-pm-mg") {
@@ -163,13 +284,22 @@ export default function AcademyStudyPath({
 
   return (
     <div className="mx-auto max-w-5xl space-y-5 px-1 pb-4">
-      {/* ── Hero — the path, the progress, the next step ─────────── */}
+      {/* ── Hero — the colourful starting page: the exam at a glance ── */}
       <section
         aria-labelledby="study-path-title"
-        className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-violet-600 via-fuchsia-500 to-rose-500 p-6 text-white shadow-xl sm:p-8"
+        className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-violet-700 via-fuchsia-600 to-rose-500 p-6 text-white shadow-xl sm:p-8"
       >
+        {/* Full-spectrum hairline — every block colour at the very top */}
+        <span
+          className="absolute inset-x-0 top-0 h-1.5"
+          style={{ background: "linear-gradient(90deg,#f43f5e,#fb923c,#fbbf24,#34d399,#22d3ee,#e879f9)" }}
+          aria-hidden="true"
+        />
         <div className="absolute -right-14 -top-16 h-56 w-56 rounded-full bg-fuchsia-300/30 blur-3xl" aria-hidden="true" />
         <div className="absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-rose-500/30 blur-3xl" aria-hidden="true" />
+        <div className="absolute -top-10 left-1/4 h-44 w-44 rounded-full bg-amber-300/25 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-16 right-1/3 h-44 w-44 rounded-full bg-emerald-300/20 blur-3xl" aria-hidden="true" />
+
         <div className="relative">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] backdrop-blur-sm">
             <Route className="h-3.5 w-3.5" aria-hidden="true" />
@@ -184,6 +314,34 @@ export default function AcademyStudyPath({
             syllabus is covered chapter by chapter.
           </p>
 
+          {/* Exam facts — four glass tiles */}
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
+              <p className="flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">
+                <Layers className="h-3 w-3" aria-hidden="true" /> Topics
+              </p>
+              <p className="mt-0.5 text-xl font-black">{studyPathUnitTotal}</p>
+            </div>
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
+              <p className="flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">
+                <Trophy className="h-3 w-3" aria-hidden="true" /> Total marks
+              </p>
+              <p className="mt-0.5 text-xl font-black">150</p>
+            </div>
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
+              <p className="flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">
+                <FileText className="h-3 w-3" aria-hidden="true" /> Questions
+              </p>
+              <p className="mt-0.5 text-xl font-black">50 + 25</p>
+            </div>
+            <div className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
+              <p className="flex items-center gap-1 text-[10px] font-black uppercase tracking-[0.12em] text-white/75">
+                <Target className="h-3 w-3" aria-hidden="true" /> Wrong answer
+              </p>
+              <p className="mt-0.5 text-xl font-black">−0.25</p>
+            </div>
+          </div>
+
           {/* Progress + continue */}
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0 flex-1 sm:max-w-xs">
@@ -195,7 +353,7 @@ export default function AcademyStudyPath({
               </div>
               <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/25">
                 <div
-                  className="h-full rounded-full bg-white transition-all"
+                  className="h-full rounded-full bg-gradient-to-r from-amber-300 via-emerald-300 to-cyan-300 transition-all"
                   style={{ width: `${stats.percent}%` }}
                 />
               </div>
@@ -227,6 +385,33 @@ export default function AcademyStudyPath({
                 All topics studied — revise from the top
               </button>
             )}
+          </div>
+
+          {/* Jump strip — one coloured chip per syllabus block */}
+          <div className="mt-5 border-t border-white/20 pt-4">
+            <p className="text-[10px] font-black uppercase tracking-[0.14em] text-white/70">
+              Jump to a syllabus block
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {studyPathSections.map((section) => {
+                const style = SECTION_STYLE[section.id] ?? FALLBACK_STYLE;
+                const done = section.units.filter(unitDone).length;
+                return (
+                  <button
+                    key={section.id}
+                    type="button"
+                    onClick={() => jumpToSection(section.id)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[10px] font-black text-white/90 backdrop-blur-sm transition hover:bg-white/20"
+                  >
+                    <span className={`h-2 w-2 rounded-full ${style.dot} shadow-sm`} aria-hidden="true" />
+                    {style.shortName}
+                    <span className="font-bold text-white/65">
+                      {done}/{section.units.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -271,6 +456,7 @@ export default function AcademyStudyPath({
 
       {/* ── The path — paper by paper, block by block ───────────── */}
       {studyPathSections.map((section) => {
+        const style = SECTION_STYLE[section.id] ?? FALLBACK_STYLE;
         const visibleUnits = section.units.filter(unitVisible);
         if (visibleUnits.length === 0 && filter !== "all") return null;
 
@@ -281,45 +467,45 @@ export default function AcademyStudyPath({
         return (
           <section
             key={section.id}
+            id={`path-sec-${section.id}`}
             aria-labelledby={`path-${section.id}`}
-            className="space-y-3"
+            className="space-y-3 scroll-mt-4"
           >
-            {/* Paper banner (printed once per paper change) */}
+            {/* Paper banner (printed once per paper change) — a full colour band */}
             {studyPathSections.indexOf(section) === 0 ||
             studyPathSections[studyPathSections.indexOf(section) - 1].paperCode !==
               section.paperCode ? (
-              <div className="relative overflow-hidden rounded-2xl border bg-card pl-6 pr-4 shadow-sm">
-                <span
-                  className={`absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b ${banner.accent}`}
-                  aria-hidden="true"
-                />
-                <div className="flex flex-wrap items-start justify-between gap-2 py-3.5">
+              <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-r ${banner.band} p-4 pl-6 text-white shadow-md sm:p-5 sm:pl-7`}>
+                <span className="absolute inset-x-0 top-0 h-1" style={{ background: banner.hairline }} aria-hidden="true" />
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="text-base font-black tracking-tight sm:text-lg">{banner.title}</h2>
-                    <p className="mt-0.5 text-[11px] font-bold text-muted-foreground">{banner.audience}</p>
+                    <p className="mt-0.5 text-[11px] font-bold text-white/80">{banner.audience}</p>
                   </div>
-                  <div className="flex gap-1.5 text-[10px] font-bold text-muted-foreground">
-                    <span className="rounded-lg border px-2 py-1">{banner.duration}</span>
-                    <span className="rounded-lg border px-2 py-1">{banner.marks}</span>
+                  <div className="flex gap-1.5 text-[10px] font-black">
+                    <span className="rounded-lg bg-white/15 px-2 py-1 backdrop-blur-sm">{banner.duration}</span>
+                    <span className="rounded-lg bg-white/15 px-2 py-1 backdrop-blur-sm">{banner.marks}</span>
                   </div>
                 </div>
               </div>
             ) : null}
 
-            {/* Section (one source book of the paper) */}
-            <article className="relative overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
+            {/* Section (one source book of the paper) — wearing its colour wash */}
+            <article className={`relative overflow-hidden rounded-[1.75rem] border shadow-sm ${style.card}`}>
               <span
-                className={`absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b ${banner.accent}`}
+                className={`absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b ${style.band}`}
                 aria-hidden="true"
               />
               <div className="space-y-3 p-5 pl-6 sm:p-6 sm:pl-7">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em]">
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.14em] ${style.partChip}`}
+                      >
                         {section.partLabel}
                       </span>
-                      <span className="rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
+                      <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${style.qChip}`}>
                         {section.questionsLabel}
                       </span>
                     </div>
@@ -336,7 +522,7 @@ export default function AcademyStudyPath({
                     </p>
                     <div className="mt-1 h-1.5 w-24 overflow-hidden rounded-full bg-muted">
                       <div
-                        className={`h-full rounded-full bg-gradient-to-r ${banner.accent} transition-all`}
+                        className={`h-full rounded-full bg-gradient-to-r ${style.band} transition-all`}
                         style={{ width: `${sectionPercent}%` }}
                       />
                     </div>
@@ -358,19 +544,17 @@ export default function AcademyStudyPath({
                     return (
                       <li
                         key={unit.id}
-                        className={`rounded-xl border bg-card transition ${
-                          isNext ? "border-rose-400/60 shadow-sm dark:border-rose-500/40" : "border-transparent"
-                        } ${done ? "bg-muted/30" : ""}`}
+                        className={`rounded-xl border bg-background/70 transition ${style.unitBorder} ${
+                          done ? "bg-muted/40" : ""
+                        }`}
                       >
                         <div className="flex items-start gap-3 p-3 sm:gap-3.5 sm:p-3.5">
-                          {/* Status badge — done check / next-up pulse / letter */}
+                          {/* Status badge — done check / next-up / the letter in its block colour */}
                           <span
                             className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[11px] font-black shadow-sm ${
                               done
                                 ? "bg-emerald-500 text-white"
-                                : isNext
-                                ? "bg-gradient-to-br from-rose-500 to-orange-400 text-white"
-                                : "bg-muted text-muted-foreground"
+                                : `bg-gradient-to-br ${style.band} text-white`
                             }`}
                             aria-hidden="true"
                           >
@@ -388,7 +572,7 @@ export default function AcademyStudyPath({
                                 ({unit.letter}) {unit.label}
                               </span>
                               {isNext ? (
-                                <span className="shrink-0 rounded-full bg-rose-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-rose-700 dark:text-rose-300">
+                                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${style.chip}`}>
                                   Next up
                                 </span>
                               ) : null}
@@ -414,7 +598,7 @@ export default function AcademyStudyPath({
                                   <button
                                     type="button"
                                     onClick={() => onOpenGkMathsTopic(unit.lesson.gkMathsTopicId!)}
-                                    className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] transition ${style.chip}`}
                                   >
                                     <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
                                     GK &amp; Maths note{topic ? ` · ${topic.label}` : ""}
@@ -434,7 +618,7 @@ export default function AcademyStudyPath({
                                     key={chapterId}
                                     type="button"
                                     onClick={() => openChapterById(chapterId)}
-                                    className="inline-flex items-center gap-1.5 rounded-lg border bg-background px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] transition ${style.chip}`}
                                   >
                                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                                     {entry.book.shortTitle} · Ch {indexInBook}
