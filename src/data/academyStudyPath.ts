@@ -80,7 +80,10 @@ const paper1GuideSection: StudyPathSection = {
       letter: "b",
       label: "Type of Post Offices",
       note: "Head Office, Sub-Office and Branch Office — the three tiers of a post office family and how money and mail flow between them.",
-      lesson: { kind: "chapter", chapterIds: ["mts-p1-b-types-of-post-offices", "mts-p1-vol5-a-definitions"] },
+      // Only this topic's own lesson here — the Volume V definitions
+      // dictionary opens once, from its own "Vol V — Definitions" block
+      // below (owner request: no second Volume 5 entrance on Chapter 2).
+      lesson: { kind: "chapter", chapterIds: ["mts-p1-b-types-of-post-offices"] },
     },
     {
       id: "p1a-guide-c",
