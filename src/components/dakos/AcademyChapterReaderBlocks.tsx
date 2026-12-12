@@ -346,7 +346,7 @@ export function SectionBlockView({
         <div className="p-4 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 flex-1 items-start gap-3">
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tone.iconBg}">
+              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tone.iconBg} `}>
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
