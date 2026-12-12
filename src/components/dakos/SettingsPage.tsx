@@ -585,7 +585,17 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "11 Dec 2026", current: true,
+    version: APP_VERSION_LABEL, date: "12 Dec 2026", current: true,
+    title: "Pure theory reading — one back, one outline, no PYQ clutter",
+    changes: [
+      { kind: "fixed", text: "The double backs are merged into one: the exam hub's own “All exams” button and the reader's second “Back to Paper I materials” bar are gone — every screen keeps exactly one back control (the workspace bar above it), and one click moves back exactly one level" },
+      { kind: "content", text: "The chapter is pure theory now: the year-tagged PYQ page is retired from the reading flow — solved practice stays woven inside the sections where it belongs, and the real PYQ bank keeps its own PYQs door; the glance stat counts Study pages instead of PYQ practice" },
+      { kind: "new", text: "The one-minute revision is finally on the page: every chapter now closes with the whole chapter in a nutshell — a recap card above the memory aids, so a finished chapter ends in one honest sixty-second re-read" },
+      { kind: "faster", text: "Every outline is shown once: the desktop-only pages rail is retired — “The path through this chapter” on the Introduction page is the single contents list, and the deep-dive “Study deeper” notes of the legacy chapters render once (on their official volumes page) instead of twice" },
+    ],
+  },
+  {
+    version: "v1.19.2", date: "11 Dec 2026",
     title: "The Study Materials index — a clean contents page, like a book",
     changes: [
       { kind: "fixed", text: "The Volume V name is gone from (b) Type of Post Offices — the definitions dictionary opens once, from its own Vol V block, and the topic row no longer carries a second Volume 5 chapter tag it never needed" },
@@ -607,210 +617,12 @@ const RELEASES: ReleaseEntry[] = [
     version: "v1.19", date: "9 Dec 2026",
     title: "The study home rebuilt — one study material, rigid cards, the official command tree",
     changes: [
-      { kind: "new", text: "Each exam now opens on a clean five-door hub — Study Materials, Syllabus, Videos, PYQs and GK & Maths — and the two chapter lists are merged into one: the Study Materials view walks the official syllabus topic by topic in order, every topic linked straight to its lesson, shown exactly once" },
+      { kind: "new", text: "Each exam now opens on a clean five-door hub — Study Materials, Syllabus, Videos, PYQs and GK &amp; Maths — and the two chapter lists are merged into one: the Study Materials view walks the official syllabus topic by topic in order, every topic linked straight to its lesson, shown exactly once" },
       { kind: "new", text: "The organisation diagram is now the full command tree, rebuilt from the official India Post website and verified December 2026: Ministry leadership, the Postal Services Board, directorates and national institutions, field command and the specialised units — every body expands into a proper card carrying its head (the PSB Chairperson, the Director General Postal Services, all seven Members with their portfolios and current office-holders), its role, its key facts and its source" },
       { kind: "new", text: "Every hierarchy diagram in the Academy gains the same expandable body cards — leader line, role, fact grid, explanatory points and provenance — so any pack can carry official-website verified detail" },
       { kind: "fixed", text: "Cards sit still: the hover lift is gone from the syllabus sheet's stat tiles and topic rows, and the video class rows are smaller, calmer and rigid" },
       { kind: "content", text: "Chapter 1 says everything once: the printed-Guide-vs-today comparisons are retired — today's official position stands alone (23 Circles, the Secretary (Posts) as PSB Chairperson, Head/Sub/Branch classes with Gramin Dak Sevaks), repeated same-meaning lines are merged into their single best home, and the ministry leadership, the Board and its training bodies each carry one clean card" },
-      { kind: "content", text: "Papers III & IV are acknowledged inside Study Materials with a straight link to their official pattern in the Syllabus sheet — nothing about the syllabus is shown twice anywhere" },
-    ],
-  },
-  {
-    version: "v1.18", date: "8 Dec 2026",
-    title: "The second textbook layer — the last thin topics, closed",
-    changes: [
-      { kind: "content", text: "The last fourteen thin Paper II topics gain the layers they were missing — the Guide's Refusal (Clauses 50–53), Change of address (Clauses 72–73), Deceased persons (Clause 89), Detention (Clause 90) and Rural facilities (Clause 91); Vol VI's Receipts for issued articles (Rule 92), the R.P. 53 book (Rule 93) and the Village postman (Rule 89(5)); and Vol VII's Portfolio (Rules 21–22), Mail Abstract (Rules 39, 46), Cage T.B. (Rule 41), Final duties (Rule 115) and the A and B orders (Rules 137, 142)" },
-      { kind: "new", text: "Thirteen explanation sections written to the textbook editorial standard — why the rule exists, how it works at the door, one worked case each: the economics of the open hand for refusal, the four gates of Clause 89, the priority Clause 90 protects, the counter that walks, the office's proof before the round, the notice nobody can deny, the key that rides apart, and the order family's fixed addresses" },
-      { kind: "new", text: "Ten new recall diagrams in ten topic-keyed visual packs — the accept-or-refuse compare, the four-gates flow, the who-waits tree, the registered-on-the-road flow, the imprest cycle, the round's proof, the visit-book round, the two containers, balancing the abstract, and the order-family matrix — so no illustration can repeat in another topic" },
-      { kind: "content", text: "Zero thin topics remain: every one of the 74 syllabus topics of the MTS / Postman / Mail Guard map now carries at least six teaching blocks — the single-layer Academy gap, first measured at 24 topics in v1.16 audit, is closed" },
-    ],
-  },
-  {
-    version: "v1.17", date: "8 Dec 2026",
-    title: "The textbook layer — why the rule exists, and the worked case at the door",
-    changes: [
-      { kind: "content", text: "Eleven Vol VI Part III topics gain the explanation layer between the rule and the drill: Knowledge of Postal Business (Rule 87), Supply of forms (Rule 88), Sale of stamps, Address to be noted (Rule 90), Damaged articles (Rule 91), Realisation of postage (Rule 95), Receipts for registered articles (Rule 96), Illiterate addressees and Pardanashin women (Rules 97-98), Insured articles to minors (Rule 99), e-M.O.s to minors (Rule 102) and Lunatics (Rules 103-104) — each now reads rule, then why it exists, then the worked case" },
-      { kind: "new", text: "The professional textbook editorial standard applied across the batch: connected explanatory paragraphs instead of fragmented cards, one dated amendment note (the 2021 revision of Rule 87 — Mobile Banking and the PMA after CSI integration) set apart from the standing rule, and cross-references where a foundation is already taught in its own topic (the Postman's Book, the attestation ladder, the payment ritual, the rural counter)" },
-      { kind: "content", text: "The Rule 88 and Guide Clause 91 stocks now stand side by side in one comparison table — the classic confusion between the V.P. forms supplied by every postman and the village postman's stamps-and-stationery counter; the imprest principle of the stamp stock (cash in, equal stock out) is explained with a balanced-evening worked example" },
-      { kind: "content", text: "Realisation of postage and Receipts for registered articles were split into properly sequenced sections — Rule 95, then Clause 48's three prohibitions, then the discipline explained, then the customs-due worked case; Rule 96 with its fine print, 'care of' covers and the R.P. 57 list procedure" },
-    ],
-  },
-  {
-    version: "v1.16", date: "8 Dec 2026",
-    title: "The thin topics, taught in full — with their own recall diagrams",
-    changes: [
-      { kind: "content", text: "The thirteen single-block Paper II topics (Head Postman and the Vol VI rules 87–91, 93, 99, 102–104; Vol VII Rules 23, 41 and 115; the Guide's change of address) each gain a drill section: a framing para, their own recall diagram, and an exam callout that compresses the flips the paper tests" },
-      { kind: "new", text: "Thirteen new infographic diagrams — trees, flows, compares and matrices — each keyed to its own topic's visual pack, so an illustration can never repeat in another topic and always renders immediately after the concept it explains" },
-      { kind: "content", text: "Every duplicated section heading is now topic-specific — the quick-recall vault, worked cases, exam traps, recap and practice-set families carry the topic's own name; Literature for the Blind is taught once, in its product chapter, with the Guide's infringement charge against the website's double-postage rule as a compare block" },
-      { kind: "new", text: "The Academy content audit (bun scripts/academy-content-audit.ts): a global registry of 1,250 concept units with exact-duplicate, near-duplicate, heading-duplication, concept-ID, diagram-integrity and weave-safety gates — the release ships only at zero critical issues" },
-    ],
-  },
-  {
-    version: "v1.15", date: "7 Dec 2026",
-    title: "One study material — the layers woven into the lesson",
-    changes: [
-      { kind: "content", text: "The chapter reader no longer appends separate study layers after the lesson — the diagram board, official-volume extracts, reference tables, deep-dive notes and rule cards are all woven into the section that teaches their topic (owner request: merge the many layers into one study material)" },
-      { kind: "new", text: "A deterministic matcher settles where each study item lives — clause and rule numbers first, word overlap second — so every classic item lands in exactly one section" },
-      { kind: "content", text: "All 505 tail items across 43 chapters now sit inside their teaching sections — nothing lost, nothing duplicated — one continuous, single-layered chapter from top to bottom" },
-    ],
-  },
-  {
-    version: "v1.14", date: "7 Dec 2026",
-    title: "Chapter 1 from the master manuscript — and the syllabus as the way in",
-    changes: [
-      { kind: "content", text: "Chapter 1 rebuilt from the master manuscript — PO Guide Part I Clauses 1-4 with PM Vol V Rules 1-8: the organisation command tree, the three office classes, the 23-circle table, the accounts relationship with its flow diagram, six credited photos" },
-      { kind: "content", text: "Night Post Offices and Mobile Post Offices migrated in from Chapter 28 — every office type now taught in the office chapter itself; Chapter 28 keeps the business hours and the Sunday/holiday rules" },
-      { kind: "new", text: "The Syllabus Study Path — the roadmap's units linked straight to chapter lessons and GK & Maths notes, so the official syllabus itself becomes the way through the material" },
-    ],
-  },
-  {
-    version: "v1.13", date: "23 Nov 2026",
-    title: "The Academy reads like the book — syllabus order, nothing repeated",
-    changes: [
-      { kind: "content", text: "Chapters re-authored as syllabus-ordered sections — every heading now comes from the syllabus topic, the guide or manual's own printed title, or the official website's page title; invented headings and every visible “Clause” label are gone" },
-      { kind: "content", text: "India Post website material woven in beside the book's text — today's organisation chart (the ministry and the Postal Services Board as on 08.10.2026), the 23-Circle governance text and the official network figures — while the 1985 Guide's sixteen-circle table stays as exam canon" },
-      { kind: "content", text: "Nothing dropped, nothing repeated: every rule, extract, table and diagram now sits inside its own section — the address chapter regains its printed two-column order, the four model addresses and the definite/indefinite examples; the delivery chapter gains the free delivery area, window, afternoon and special delivery" },
-      { kind: "fixed", text: "Rule cards on the remaining chapters carry the manual's own printed headings (Sealing, Letter Boxes, Postman's book…) instead of a generic label; the chapter list counts study cards honestly for re-authored chapters" },
-    ],
-  },
-  {
-    version: "v1.12", date: "6 Nov 2026",
-    title: "The postmaster's copy of the Door Book",
-    changes: [
-      { kind: "new", text: "The Developer Console opens on the Door Book — after admin login, the register itself: every name signed at the door, newest first, with first-seen times and the live count — the admin's eyes only" },
-      { kind: "new", text: "The names now travel to the postmaster's private register (a private ledger on the repository's doorbook branch) — the copy at the door says it honestly: kept privately, never shared, never sold" },
-      { kind: "fixed", text: "The Developer Console has one entrance — the sidebar's locked gate; its old doorway in Settings is gone, and the way back from the console reads Dashboard, matching the app's named-row pattern (owner request)" },
-    ],
-  },
-  {
-    version: "v1.11", date: "6 Nov 2026",
-    title: "The Door Book — every visitor signs at the door",
-    changes: [
-      { kind: "new", text: "A name register at the door of the app — Enter now opens the Door Book, a postal-heritage signing moment: your good name, validated gently (letters, 1–3 words; abuse and placeholders politely refused), remembered on your device" },
-      { kind: "new", text: "The dashboard greets you by name — Good morning, Padma — the personal touch over the old role label; every path into the app (Enter and the landing shortcuts) passes the register exactly once" },
-      { kind: "new", text: "One anonymous count per first signature — no names, no ids — so the door knows how many people walked in; you see your own visitor number the moment you sign" },
-    ],
-  },
-  {
-    version: "v1.10", date: "6 Nov 2026",
-    title: "The whole platform, told inside the app",
-    changes: [
-      { kind: "new", text: "Get DAK 360 front door — an Android APK row joins install and the web app: PWABuilder packages the live PWA into a real, signed APK, free and with no store account — a direct download for any Android phone" },
-      { kind: "content", text: "Built-with now names the whole platform — the Go 1.22 backend, Docker, Render, Vercel and GitHub join the list, the same deployment architecture the repository documents" },
-      { kind: "content", text: "The Engineering card says it in prose too — Next.js and TypeScript on Vercel, a Go backend in Docker on Render, the offline shell and the DAK AI pipeline, versioned on GitHub" },
-    ],
-  },
-  {
-    version: "v1.9", date: "6 Nov 2026",
-    title: "The way back, named and placed like every feature",
-    changes: [
-      { kind: "fixed", text: "The back button is gone from the main bar — the top strip carries only the section name, search and the bell; the way back is a named row in the page, the pattern every feature already used (owner request)" },
-      { kind: "fixed", text: "DAK AI — back moves out of the chat header into the standard “← Dashboard” row; the header keeps only New chat" },
-      { kind: "new", text: "Academy's exam shelf, Business, Bookings and Calculators each carry their own Dashboard back row at the top level — one named row at a time, the deeper levels keep their own (All exams, All tools, All booking tools, All calculators)" },
-    ],
-  },
-  {
-    version: "v1.8", date: "6 Nov 2026",
-    title: "Get DAK 360 — the front door of Settings",
-    changes: [
-      { kind: "new", text: "Get DAK 360 — the brand mark, the install row and the web app, before any tab; whoever comes in for any reason sees first that DAK 360 installs as a real app" },
-      { kind: "new", text: "The install row carries its three honest states — the Install button when the browser offers it, the per-platform path when it hasn't (Chrome ⋮, Safari Share ↑, the desktop address-bar icon), and a quiet check once installed" },
-      { kind: "new", text: "The web app row — dak-360.vercel.app with one-tap copy and open, so the link travels by chat without a store in sight" },
-      { kind: "fixed", text: "The landing emblem's rotating gold ring tightened — Ø202 now hugs the stamp's Ø189 red rim with a ~3px air gap, smaller and closer, the way a real rim wears its reeding; the navy halo pulled inside the ring" },
-      { kind: "content", text: "About carries one job now — the Play roadmap and the official links; the install row and the web-app link moved to the front door, so nothing appears twice" },
-    ],
-  },
-  {
-    version: "v1.7", date: "5 Nov 2026",
-    title: "The PWA, finished properly",
-    changes: [
-      { kind: "new", text: "DAK AI answers offline — the knowledge bank the server searches now runs on your device, so questions still get real answers with no connection, badged “Offline knowledge mode”" },
-      { kind: "new", text: "A branded offline page replaces the browser error screen on a cold load with no cache — with one tap to retry once the network returns" },
-      { kind: "fixed", text: "iPhone installs get the real DAK 360 post mark on the home screen — apple-touch-icon and standalone iOS tags were missing" },
-      { kind: "fixed", text: "Manifest completed for installers and store tooling — app id, language, categories and real screenshots in the install sheet" },
-      { kind: "content", text: "Install and Play copy made exact: the app installs from the page with no store and no account, offline included; Play is on the roadmap, not “coming soon”" },
-    ],
-  },
-  {
-    version: "v1.6", date: "5 Nov 2026",
-    title: "Install without a store — Play-ready",
-    changes: [
-      { kind: "new", text: "Settings → About — a Google Play row joins the install card. It carries the store link the day the listing goes live; until then it honestly says Soon instead of opening a dead page" },
-      { kind: "new", text: "App icons rebuilt as real PNGs — 512, 192 and a maskable — alongside the SVG original, which is what the Play Store and every phone installer expect" },
-      { kind: "content", text: "The install card now says it in words: the full app installs straight from the page — no store, no account, no download wait" },
-    ],
-  },
-  {
-    version: "v1.5", date: "5 Nov 2026",
-    title: "The calculator you pick is the calculator you see",
-    changes: [
-      { kind: "new", text: "Calculators — once you pick a scheme the big grid collapses into a one-line chip rail pinned under the back bar, so the selector and the calculation share the first screen instead of hiding the results below the fold" },
-      { kind: "new", text: "Scheme cards everywhere in Calculators are small and tight — icon and code, one line — and the active calculator wears its own colour strip" },
-      { kind: "faster", text: "Every calculator now opens on a representative amount (₹5 lakh MIS, ₹1 lakh TD, ₹1.5 lakh PPF) instead of the bare minimum, so the first result is meaningful" },
-      { kind: "fixed", text: "Booking Rates rows carry their price on the right spine — ₹2.50, ₹5 / 20 g, from ₹28 — one glance, the same pattern the savings rows always had" },
-      { kind: "fixed", text: "Switching calculators from the chip rail keeps the panel in view — no more scrolling blind" },
-    ],
-  },
-  {
-    version: "v1.4.1", date: "5 Nov 2026",
-    title: "PLI policies read as calm as RPLI",
-    changes: [
-      { kind: "fixed", text: "PLI policy cards — scheme names, pitch lines, bonus figures and age labels now sit in the same deep postal-maroon tone RPLI always had, instead of shouting bright red" },
-      { kind: "fixed", text: "Dark mode — the same texts lift to a soft red that stays readable on the graphite canvas" },
-      { kind: "content", text: "RPLI untouched in light mode — its greens keep the exact shades you already know" },
-    ],
-  },
-  {
-    version: "v1.4", date: "5 Nov 2026",
-    title: "Every section finds its way back",
-    changes: [
-      { kind: "new", text: "Back button in the top bar of every section — Academy, Business, Bookings, Calculators and the rest all return to the dashboard in one tap" },
-      { kind: "fixed", text: "Dashboard shortcut cards that promised more than they opened — removed; a card is only shown when it opens its exact destination" },
-      { kind: "fixed", text: "Version history list removed from Settings — the Software update card keeps the current build and what's new, phone-style" },
-      { kind: "fixed", text: "GitHub links removed — the app stays self-contained; nothing points outside the app from About" },
-      { kind: "content", text: "Built-with now lists the full real stack, not just the foundations" },
-    ],
-  },
-  {
-    version: "v1.3", date: "5 Nov 2026",
-    title: "The changelog, managed like a real product",
-    changes: [
-      { kind: "new", text: "Software update page — up-to-date status and “What’s new”, laid out like a phone’s settings" },
-      { kind: "new", text: "Every change now filed under one of five kinds — New, Faster, Fixed, Rates, Content" },
-      { kind: "content", text: "v1.0–v1.2 histories rebuilt from the git record — real dates, real commits, no filler" },
-    ],
-  },
-  {
-    version: "v1.2", date: "5 Nov 2026",
-    title: "Settings that actually do something",
-    changes: [
-      { kind: "new", text: "DAK AI answer style — brief, balanced, detailed or exam focus, saved on the device" },
-      { kind: "new", text: "Start screen choice — the welcome tour or straight into the dashboard" },
-      { kind: "new", text: "Backup export & restore — one JSON file carries progress to any device" },
-      { kind: "new", text: "The developer card rebuilt — display typography and live library numbers" },
-    ],
-  },
-  {
-    version: "v1.1", date: "4–5 Nov 2026",
-    title: "Match the official record",
-    changes: [
-      { kind: "new", text: "Full-app dark mode — deep graphite canvas, 290+ dark variants, sun/moon toggle" },
-      { kind: "rates", text: "Speed Post rebuilt on the official 24/48-hour guaranteed D+1/D+2 tiers from indiapost.gov.in" },
-      { kind: "content", text: "Franking solution in the payment chapter; PA/SA syllabus trimmed to postal topics" },
-      { kind: "fixed", text: "Three PLI/RPLI misinformation items corrected from official portal PDFs — AEA money-back schedule, Sumangal entry window, Yugal Suraksha spouse rule" },
-      { kind: "fixed", text: "Three-layer AI engine hardened for serverless — no more empty replies on cold starts" },
-    ],
-  },
-  {
-    version: "v1.0", date: "30 Oct 2026",
-    title: "First release",
-    changes: [
-      { kind: "new", text: "The complete app in one build — Academy, Bookings, Business, every finder and calculator" },
-      { kind: "new", text: "DAK AI with the three-layer engine and the knowledge bank" },
-      { kind: "new", text: "Four workspace roles — Aspirant, Employee, Customer, Admin" },
-      { kind: "new", text: "PWA — installable, works offline" },
-      { kind: "fixed", text: "Barcode and Article Finder camera on real devices" },
-      { kind: "content", text: "All POSB schemes brought to current rates; the colourful infographic chapter reader" },
+      { kind: "content", text: "Papers III &amp; IV are acknowledged inside Study Materials with a straight link to their official pattern in the Syllabus sheet — nothing about the syllabus is shown twice anywhere" },
     ],
   },
 ];
@@ -1209,15 +1021,15 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
             DAK 360 is India's premier, independent postal intelligence and departmental examination learning platform. Built around the core principle: <strong className="text-foreground">Dak Sewa books the article; DAK 360 builds the postal expert.</strong>
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            The platform bridges the complete official India Post statutory publications — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, Post Office Regulations 2024, POSB CBS rules — into structured, interactive study modules arranged strictly <strong className="text-foreground">paper by paper</strong>. Surrounding the Academy is a complete operational suite: domestic and speed post rate calculators, small savings intelligence across all 10 POSB schemes, PLI/RPLI quote engines, delivery office PIN locator, real-time article decoder, live official circulars, and the clause-grounded DAK AI assistant. Completely free, ad-free, and engineered to work offline on any mobile or desktop device.
+            The platform bridges the complete official India Post statutory publications — Post Office Guide Part I, Postal Manual Volumes V, VI (Part III) and VII, Post Office Regulations 2024, POSB CBS rules — into structured, interactive study modules arranged strictly <strong className="text-foreground">paper by paper</strong>. Surrounding the Academy is a complete operational suite: domestic and speed post rate calculators, small savings intelligence across all 10 POSB schemes, PLI/RPLI insurance quote engines, delivery office PIN locator, real-time article decoder, live official circulars, and the clause-grounded DAK AI assistant. Completely free, ad-free, and engineered to work offline on any mobile or desktop device.
           </p>
           <div className="flex flex-wrap gap-1.5 pt-1">
             {[
-              "Postal Academy (Paper I & II)",
+              "Postal Academy (Paper I &amp; II)",
               "POSB Small Savings (10 Schemes)",
-              "Domestic & Speed Post Rates",
-              "PLI & RPLI Insurance",
-              "PIN & Delivery Office Finder",
+              "Domestic &amp; Speed Post Rates",
+              "PLI &amp; RPLI Insurance",
+              "PIN &amp; Delivery Office Finder",
               "Article Barcode Decoder",
               "Official Circulars Feed",
               "DAK AI Assistant",
@@ -1286,7 +1098,8 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
                 const meta = CHANGE_KIND_META[c.kind];
                 return (
                   <li key={c.text} className="flex items-start gap-2.5">
-                    <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}>
+                    <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}
+>
                       {meta.label}
                     </span>
                     <span className="min-w-0 flex-1 text-[11px] leading-[1.65] text-muted-foreground">{c.text}</span>
@@ -1303,7 +1116,7 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
         </div>
       </section>
 
-      {/* store & links — the Play roadmap and the official record; the
+      {/* store &amp; links — the Play roadmap and the official record; the
           install row and the web app live at the front door now, so nothing
           appears twice */}
       <section className="overflow-hidden rounded-[1.75rem] border bg-card shadow-sm">
