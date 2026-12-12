@@ -90,15 +90,8 @@ export default function AcademyExamHome({
 
   return (
     <div className="mx-auto max-w-5xl space-y-5">
-      {/* ── Exam header ─────────────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-        <button
-          type="button"
-          onClick={onBackToExams}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-muted-foreground transition hover:bg-muted hover:text-foreground"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> All exams
-        </button>
+      {/* ── Exam header — one back control lives in the workspace BackBar, so only stats here ── */}
+      <div className="flex flex-wrap items-center justify-end gap-2 px-1">
         <span className="text-[10px] font-black uppercase tracking-[0.14em] text-muted-foreground">
           {comingSoon
             ? "Study materials not added yet"
