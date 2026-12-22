@@ -643,6 +643,7 @@ function WorkspaceTab({
   return (
     <>
     
+
     {/* Admin Quick Access — visible when role is ADMIN */}
     {onNavigate && (
       <section className="overflow-hidden rounded-[1.75rem] border border-amber-500/30 bg-gradient-to-br from-amber-50/50 to-orange-50/30 dark:from-amber-950/20 dark:to-orange-950/10 shadow-sm">
@@ -1097,7 +1098,8 @@ function AboutTab({ onNavigate }: { onNavigate?: (s: any) => void }) {
                 const meta = CHANGE_KIND_META[c.kind];
                 return (
                   <li key={c.text} className="flex items-start gap-2.5">
-                    <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}>
+                    <span className={`mt-0.5 shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.12em] ${meta.chip}`}
+>
                       {meta.label}
                     </span>
                     <span className="min-w-0 flex-1 text-[11px] leading-[1.65] text-muted-foreground">{c.text}</span>
