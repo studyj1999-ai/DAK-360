@@ -11,6 +11,12 @@
  * time, like the contents page of a book. Topics tick themselves
  * off as their lessons are marked read.
  *
+ * Each syllabus block opens with a real photograph from the
+ * internet — one picked and checked by hand for its subject,
+ * a true photograph with no stock watermarks, its source credited
+ * in a small chip on the picture itself — so the index reads
+ * like an illustrated contents page.
+ *
  * A slim header strip carries the exam facts and progress in two
  * lines — no full-screen hero — and each syllabus block keeps its
  * colour identity in a thin edge, its topic letters and its
@@ -130,6 +136,52 @@ const FALLBACK_STYLE: SectionStyle = {
   chip: "bg-muted text-muted-foreground",
   bar: "bg-muted-foreground/60",
   overline: "text-muted-foreground",
+};
+
+/* ── Real photographs — one per syllabus block, matched to the block's
+   source book: an India Post office for the Guide, a bundle of letters
+   for Volume V's definitions, India Gate for General Awareness, an
+   abacus for Arithmetic, a postman delivering for Paper II, the red
+   GPO letter box for the postmen's Volume VI and a steam locomotive
+   for the Railway Mail Service. Each was checked one by one — a real
+   photograph, no stock watermarks, no drawings — and carries its
+   source as a small chip on the picture. */
+const SECTION_PHOTO: Record<string, { src: string; alt: string; credit: string }> = {
+  "p1a-guide": {
+    src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1393c0e89285.jpg",
+    alt: "An India Post office building with its red postal signboard",
+    credit: "X",
+  },
+  "p1a-manual5": {
+    src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/48beec084103.jpeg",
+    alt: "A bundle of letters tied with twine",
+    credit: "Pexels",
+  },
+  "p1b-gk": {
+    src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/903e799890cd.jpg",
+    alt: "India Gate, New Delhi, in daylight",
+    credit: "Unsplash",
+  },
+  "p1b-maths": {
+    src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5f44a23dd188.jpg",
+    alt: "A wooden abacus with colourful beads on a desk",
+    credit: "The Longevity Store",
+  },
+  "p2-guide": {
+    src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a4b36c9b3cd8.jpg",
+    alt: "A postman handing a letter to a woman at her door, his bicycle beside him",
+    credit: "The Hindu",
+  },
+  "p2-manual6": {
+    src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/627c61d57f90.jpg",
+    alt: "The red letter box of a General Post Office in India",
+    credit: "Unsplash",
+  },
+  "p2-manual7": {
+    src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/af0e5ae57d31.jpeg",
+    alt: "A steam locomotive running on the rails",
+    credit: "Pexels",
+  },
 };
 
 const FILTERS = [
@@ -273,7 +325,7 @@ export default function AcademyStudyPath({
                 }}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-black transition hover:bg-muted"
               >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Revise from the top
               </button>
             )}
@@ -346,6 +398,7 @@ export default function AcademyStudyPath({
         const sectionPercent = Math.round((doneInSection / section.units.length) * 100);
         /* "Paper I · Part A" → the part stands under the paper header. */
         const partOverline = section.partLabel.split("·").pop()?.trim() ?? section.partLabel;
+        const photo = SECTION_PHOTO[section.id];
 
         return (
           <section
@@ -378,12 +431,33 @@ export default function AcademyStudyPath({
               </header>
             ) : null}
 
-            {/* Block — one source book of the paper, a clean contents list */}
+            {/* Block — one source book of the paper, a clean contents list,
+                opening with its real photograph. */}
             <article className="relative overflow-hidden rounded-xl border bg-card shadow-sm">
               <span
                 className={`absolute left-0 top-0 h-full w-[3px] ${style.edge}`}
                 aria-hidden="true"
               />
+              {photo ? (
+                <figure className="relative m-0">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-28 w-full bg-muted object-cover sm:h-36"
+                  />
+                  {/* The picture melts into the card — a scrim from the
+                      card's own colour — and its source sits as a chip. */}
+                  <span
+                    className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-card via-card/60 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <figcaption className="absolute bottom-1.5 right-2 rounded-full bg-black/40 px-2 py-0.5 text-[8px] font-bold text-white/85 backdrop-blur-sm">
+                    Photo · {photo.credit}
+                  </figcaption>
+                </figure>
+              ) : null}
               <div className="p-3 pl-4 sm:p-3.5 sm:pl-[1.1rem]">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <div className="flex min-w-0 items-baseline gap-2">
