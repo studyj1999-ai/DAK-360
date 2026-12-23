@@ -585,7 +585,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "12 Dec 2026", current: true,
+    version: APP_VERSION_LABEL, date: "23 Dec 2026", current: true,
+    title: "Study Materials in photographs — every syllabus block opens with a real picture",
+    changes: [
+      { kind: "new", text: "Each of the seven syllabus blocks now opens with a real photograph from the internet across its top — an India Post office for the Guide blocks, a bundle of letters tied with twine for Volume V's dictionary, India Gate for General Awareness, a wooden abacus for Arithmetic, a postman handing a letter at the door for Paper II delivery, the red GPO letter box for the postmen's Volume VI and a steam locomotive for the Railway Mail Service — the index reads like an illustrated contents page" },
+      { kind: "content", text: "Every picture was chosen and checked one by one: a true photograph of its subject, no stock watermarks, no drawings or app screenshots — and its source is credited in a small chip on the picture itself (X, Pexels, Unsplash, The Hindu and friends)" },
+      { kind: "faster", text: "The photographs load lazily after the index and never delay it — the topic list paints first, each picture fades in as it arrives, and the single-layered listing itself is unchanged: one line per topic, exactly as before" },
+    ],
+  },
+  {
+    version: "v1.20", date: "12 Dec 2026",
     title: "Pure theory reading — one back, one outline, no PYQ clutter",
     changes: [
       { kind: "fixed", text: "The double backs are merged into one: the exam hub's own “All exams” button and the reader's second “Back to Paper I materials” bar are gone — every screen keeps exactly one back control (the workspace bar above it), and one click moves back exactly one level" },
