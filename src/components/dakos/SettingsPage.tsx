@@ -585,7 +585,16 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "23 Dec 2026", current: true,
+    version: APP_VERSION_LABEL, date: "24 Dec 2026", current: true,
+    title: "Photographs inside every chapter — the lesson itself is illustrated",
+    changes: [
+      { kind: "new", text: "Forty real photographs from the internet are woven through the chapters themselves — the Mumbai GPO under the Head Office, the world's highest branch office at Hikkim under the Branch Office, a postman's bicycle in the rain, mail bags on the van floor, the SB passbook and account-opening form, KVP and NSC certificates, the red letter boxes of Bhopal and Shimla and stamps for Philately Day — every one placed exactly at the concept it belongs to, so the rule reads with its picture beside it" },
+      { kind: "content", text: "Every photograph is a true internet photograph — Wikimedia Commons, The Hindu, Moneycontrol, News24 and public image search — never an app screenshot or a generated picture, and each carries its credit chip with the source link; Commons photographs are served at reading size straight from the source" },
+      { kind: "faster", text: "The pictures arrive as you scroll — lazy-loaded, decoded off the main thread, capped at reading height — so the text of the lesson always paints first and the photographs fill in around it without ever pushing the page" },
+    ],
+  },
+  {
+    version: "v1.21", date: "23 Dec 2026",
     title: "Study Materials in photographs — every syllabus block opens with a real picture",
     changes: [
       { kind: "new", text: "Each of the seven syllabus blocks now opens with a real photograph from the internet across its top — an India Post office for the Guide blocks, a bundle of letters tied with twine for Volume V's dictionary, India Gate for General Awareness, a wooden abacus for Arithmetic, a postman handing a letter at the door for Paper II delivery, the red GPO letter box for the postmen's Volume VI and a steam locomotive for the Railway Mail Service — the index reads like an illustrated contents page" },
