@@ -32,6 +32,7 @@ import type {
 } from "@/data/academyChapters";
 import { getChapterVisualPack } from "@/data/academyDiagrams";
 import { getStudyPack } from "@/data/academyStudyPacks";
+import { SECTION_FIGURES } from "@/data/academySectionFigures";
 
 /* ── The woven items ─────────────────────────────────────────────────── */
 
@@ -40,7 +41,8 @@ export type WovenTailItem =
   | { kind: "extract"; heading: string; text: string; source: string; origin?: string }
   | { kind: "table"; title: string; columns: string[]; rows: string[][]; source: string }
   | { kind: "addendum"; heading: string; text: string }
-  | { kind: "rule"; rule: ImportantRule };
+  | { kind: "rule"; rule: ImportantRule }
+  | { kind: "figure"; src: string; alt: string; caption: string; credit: string; creditUrl: string };
 
 /* ── Tokenising and citation parsing ────────────────────────────────── */
 
@@ -202,6 +204,25 @@ export function weaveChapterTail(
     }
     perSection[best].push(item);
   };
+
+  /* 0. Section photographs — real internet photographs of the chapter's
+     subject, woven into the section that teaches it. Keyed by the source
+     chapter (packChapterId / tailSources / the chapter's own id), so both
+     direct chapters and composed syllabus topics see their pictures. */
+  const figureSourceIds = new Set<string>(tailIds);
+  figureSourceIds.add(chapter.id);
+  for (const section of sections) {
+    if (section.packChapterId) figureSourceIds.add(section.packChapterId);
+  }
+  for (const figId of figureSourceIds) {
+    for (const figure of SECTION_FIGURES[figId] ?? []) {
+      placed(
+        { kind: "figure", ...figure },
+        `${figure.alt} ${figure.caption}`,
+        citedNumbers(figure.caption),
+      );
+    }
+  }
 
   /* 1. Official extracts — verbatim volume text, matched by citation and
      topic words. */
