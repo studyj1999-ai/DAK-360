@@ -614,12 +614,29 @@ export function RuleCardView({ rule, tone, number }: { rule: ImportantRule; tone
 }
 
 /* ── The woven tail — one classic study item rendered inside the section
-   that teaches its topic: an unreferenced diagram, an official-volume
-   extract, a reference table, a deep-dive note or a rule card. */
+   that teaches its topic: an unreferenced diagram, a real photograph,
+   an official-volume extract, a reference table, a deep-dive note or a
+   rule card. */
 
 export function WovenTailItemView({ item, toneIndex }: { item: WovenTailItem; toneIndex: number }) {
   if (item.kind === "rule") {
     return <RuleCardView rule={item.rule} tone={toneIndex} />;
+  }
+  if (item.kind === "figure") {
+    return (
+      <SectionBlockView
+        block={{
+          kind: "figure",
+          src: item.src,
+          alt: item.alt,
+          caption: item.caption,
+          credit: item.credit,
+          creditUrl: item.creditUrl,
+        }}
+        toneIndex={toneIndex}
+        pack={null}
+      />
+    );
   }
   if (item.kind === "diagram") {
     return (
