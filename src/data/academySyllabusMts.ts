@@ -60,7 +60,10 @@ type Pick =
   /** Selected blocks of a section */
   | { from: string; s: number; b: number[]; heading?: string }
   /** New section written for this topic */
-  | { section: ChapterSection };
+  | { section: ChapterSection }
+  /** One section taught once: a base section with the matching sections of
+   *  other source chapters folded into it, so a topic never appears twice. */
+  | { merge: Array<{ from: string; s: number }>; heading?: string };
 
 interface TopicSpec {
   id: string;
@@ -88,6 +91,19 @@ const clean = (h: string) => h.replace(/^\d+\.\s*/, "");
 
 function resolvePick(pick: Pick): ChapterSection {
   if ("section" in pick) return pick.section;
+  if ("merge" in pick) {
+    const parts = pick.merge.map((part) => resolvePick(part));
+    const [first] = parts;
+    return {
+      ...first,
+      heading: pick.heading ?? first.heading,
+      source: uniqueBy(
+        parts.flatMap((part) => (part.source ?? "").split(" · ")).filter(Boolean),
+        (x) => x,
+      ).join(" · "),
+      blocks: parts.flatMap((part) => part.blocks),
+    };
+  }
   const chapter = SRC[short(pick.from)];
   const section = chapter.sections?.[pick.s];
   if (!section) throw new Error(`Syllabus map: ${pick.from} has no section ${pick.s}`);
@@ -138,14 +154,44 @@ function blockIdentity(block: ChapterSectionBlock): string {
   return JSON.stringify(clean(block));
 }
 
+/** Prose blocks compared by wording, so a merged section never says the
+ *  same thing twice in two boxes (tables, diagrams and drills are exact-only). */
+const PROSE_KINDS = new Set(["para", "definition", "concept", "callout", "quote", "card"]);
+
+function proseGrams(block: ChapterSectionBlock): string[] {
+  const words = JSON.stringify(
+    Object.fromEntries(
+      Object.entries(block as unknown as Record<string, unknown>).filter(
+        ([key]) => !["kind", "tone", "source", "origin", "icon"].includes(key),
+      ),
+    ),
+  )
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  const grams: string[] = [];
+  for (let i = 0; i + 3 < words.length; i++) grams.push(words.slice(i, i + 4).join(" "));
+  return grams;
+}
+
 function deduplicateSectionBlocks(sections: ChapterSection[]): ChapterSection[] {
   const seen = new Set<string>();
+  const read = new Set<string>();
   return sections.map((section) => ({
     ...section,
     blocks: section.blocks.filter((block) => {
       const key = blockIdentity(block);
       if (seen.has(key)) return false;
       seen.add(key);
+      if (PROSE_KINDS.has(block.kind)) {
+        const grams = proseGrams(block);
+        if (grams.length >= 6) {
+          const hits = grams.filter((gram) => read.has(gram)).length;
+          if (hits / grams.length >= 0.7) return false;
+        }
+        grams.forEach((gram) => read.add(gram));
+      }
       return true;
     }),
   }));
@@ -1003,7 +1049,7 @@ const P1_TOPIC_K_PARTS: Array<[string, string]> = [
   ["ch-02", "Mails — postal articles: letters, cards, Book Post and other classes"],
   ["ch-35", "Mails — Letter"],
   ["ch-36", "Mails — Letter Card, Post Card and Book Post"],
-  ["ch-37", "Mails — Literature for the Blind, Periodical Post, Registered Newspaper and Gyan Post"],
+  ["ch-37", "Mails — Periodical Post and Registered Newspaper"],
   ["ch-03", "Mails — Registration"],
   ["ch-39", "Mails — Speed Post (Document) and Speed Post Parcel"],
   ["ch-41", "Mails — 24/48 Speed Post"],
@@ -1041,11 +1087,12 @@ function sectionsOf(src: string, except: number[] = []): Pick[] {
 
 const TOPIC_K_EXCEPT: Record<string, number[]> = {
   "ch-10": [2], // Payment of a money order → Paper II, PO Guide (c)
-  "ch-02": [7], // Literature for the Blind — taught once, in the product topic (k.4, ch-37)
+  "ch-02": [7], // Periodical Post — taught once, in its own product part (ch-37)
 };
 
 const TOPIC_K_HEADINGS: Record<string, Record<number, string>> = {
   "ch-02": {
+    9: "Practice questions — postal articles",
     10: "Quick-recall vault — postal articles",
     11: "Worked counter cases — postal articles",
     12: "Exam traps — postal articles",
@@ -1077,17 +1124,67 @@ const TOPIC_K_HEADINGS: Record<string, Record<number, string>> = {
   "ch-15": { 2: "Premature closure, maturity and death — Monthly Income Scheme" },
 };
 
-const P1_TOPIC_K: TopicSpec[] = P1_TOPIC_K_PARTS.map(([src, title], i) => ({
-  id: `mts-p1-k${i + 1}-${short(src).replace(/^ch-\d+-/, "")}`,
-  letter: `k.${i + 1}`,
-  title,
-  paper: "Paper I",
-  subject: "Products and Services (k)",
-  examCode: "MTS",
-  source: src,
-  classicTail: true,
-  picks: sectionsOf(src, TOPIC_K_EXCEPT[src]),
-}));
+/** Each mail class is taught ONCE. The PO Guide chapter (ch-02) is the
+ *  home of Letter, Letter Card, Post Card, Book Post, Literature for the
+ *  Blind and Gyan Post; the India Post website pages for the same classes
+ *  (ch-35, ch-36, ch-37) are folded into those same sections instead of
+ *  repeating them as separate topics. Periodical Post stays its own part. */
+const TOPIC_K_MERGES: Record<number, Array<{ from: string; s: number }>> = {
+  2: [{ from: "ch-35", s: 0 }], // Letter
+  3: [{ from: "ch-36", s: 0 }], // Letter Card
+  4: [{ from: "ch-36", s: 1 }], // Post Card
+  5: [{ from: "ch-36", s: 2 }], // Book Post
+  6: [{ from: "ch-37", s: 0 }], // Literature for the Blind
+  8: [{ from: "ch-37", s: 2 }], // Gyan Post
+};
+/** Letter's envelope and infringement rules follow the Letter section. */
+const TOPIC_K_INSERT_AFTER: Record<number, Pick[]> = {
+  2: [
+    { from: "ch-35", s: 1 },
+    { from: "ch-35", s: 2 },
+  ],
+};
+/** Parts whose sections now live inside another part (their old topic ids
+ *  redirect there, so saved progress and links keep working). */
+const TOPIC_K_FOLDED = new Set(["ch-35", "ch-36"]);
+
+function topicKPicks(src: string): Pick[] {
+  if (src === "ch-02") {
+    return sectionsOf(src, TOPIC_K_EXCEPT[src]).flatMap((pick) => {
+      const s = (pick as { s: number }).s;
+      const merged: Pick = TOPIC_K_MERGES[s]
+        ? { merge: [{ from: src, s }, ...TOPIC_K_MERGES[s]], heading: (pick as { heading?: string }).heading }
+        : pick;
+      return [merged, ...(TOPIC_K_INSERT_AFTER[s] ?? [])];
+    });
+  }
+  if (src === "ch-37") return [{ from: src, s: 1 }];
+  return sectionsOf(src, TOPIC_K_EXCEPT[src]);
+}
+
+const topicKId = (src: string, i: number) => `mts-p1-k${i + 1}-${short(src).replace(/^ch-\d+-/, "")}`;
+
+const P1_TOPIC_K: TopicSpec[] = P1_TOPIC_K_PARTS.map(([src, title], i) => ({ src, title, id: topicKId(src, i) }))
+  .filter(({ src }) => !TOPIC_K_FOLDED.has(src))
+  .map(({ src, title, id }, i) => ({
+    id,
+    letter: `k.${i + 1}`,
+    title,
+    paper: "Paper I",
+    subject: "Products and Services (k)",
+    examCode: "MTS",
+    source: src,
+    classicTail: src !== "ch-37",
+    extraTails: src === "ch-02" ? ["ch-35", "ch-36", "ch-37"] : undefined,
+    picks: topicKPicks(src),
+  }));
+
+/** Old topic (k) ids of the parts folded into k.1. */
+const FOLDED_TOPIC_REDIRECTS: Record<string, string> = Object.fromEntries(
+  P1_TOPIC_K_PARTS.flatMap(([src], i) =>
+    TOPIC_K_FOLDED.has(src) ? [[topicKId(src, i), topicKId("ch-02", 0)]] : [],
+  ),
+);
 
 const P1_VOL5: TopicSpec[] = [
   { id: "mts-p1-vol5-a-definitions", letter: "a", title: "Definitions", paper: "Paper I", subject: "Postal Manual Volume V", examCode: "MTS", source: "ch-34", classicTail: true, picks: sectionsOf("ch-34") },
@@ -1355,7 +1452,7 @@ export const mtsSyllabusChapters: AcademyChapter[] = Object.values(mtsSyllabusSh
 /** Old chapter ids (bookmarks, progress, deep links) → the topic chapter
  *  that now carries their classic study pages. */
 export const LEGACY_CHAPTER_REDIRECTS: Record<string, string> = (() => {
-  const map: Record<string, string> = {};
+  const map: Record<string, string> = { ...FOLDED_TOPIC_REDIRECTS };
   for (const chapter of mtsSyllabusChapters) {
     for (const source of chapter.tailSources ?? []) {
       if (!map[source]) map[source] = chapter.id;

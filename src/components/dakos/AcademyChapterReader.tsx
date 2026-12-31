@@ -73,7 +73,7 @@ import {
 } from "@/data/academyLibrary";
 import { getChapterVisualPack } from "@/data/academyDiagrams";
 import { getStudyPack } from "@/data/academyStudyPacks";
-import { weaveChapterTail } from "@/components/dakos/academyChapterTail";
+import { chapterRecap, weaveChapterTail } from "@/components/dakos/academyChapterTail";
 import {
   ChapterDiagramBoard,
   OfficialVolumesBlock,
@@ -226,6 +226,9 @@ export default function AcademyChapterReader({
     [chapter, sections, sectionsMode]
   );
 
+  // The closing recap, minus every line the chapter already showed.
+  const recap = useMemo(() => chapterRecap(chapter), [chapter]);
+
   // Dictionary chapters (ch-34): the verbatim rule cards ARE the chapter.
   const dictionary: Vol5Definition[] = chapter.vol5Definitions ?? [];
   const hasDictionary = dictionary.length > 0;
@@ -282,11 +285,11 @@ export default function AcademyChapterReader({
     // (owner request): the section practice sets carry their own solved
     // MCQs, and the year-tagged PYQ bank lives in the PYQs door, not in
     // the reading flow.
-    if (chapter.examFocus.length > 0) list.push({ kind: "pointers", label: "Points to remember" });
-    if (chapter.memoryTricks.length > 0 || chapter.oneMinuteRevision)
-      list.push({ kind: "memory", label: chapter.memoryTricks.length > 0 ? "Memory aids" : "One-minute revision" });
+    if (recap.examFocus.length > 0) list.push({ kind: "pointers", label: "Points to remember" });
+    if (recap.memoryTricks.length > 0 || recap.oneMinuteRevision)
+      list.push({ kind: "memory", label: recap.memoryTricks.length > 0 ? "Memory aids" : "One-minute revision" });
     return list;
-  }, [chapter.syllabusTopic, chapter.examFocus.length, chapter.memoryTricks.length, chapter.oneMinuteRevision, dictionary.length, hasDictionary, rules.length, sections, sectionsMode, tailStudyPacks, tailVisualPacks]);
+  }, [chapter.syllabusTopic, recap.examFocus.length, recap.memoryTricks.length, recap.oneMinuteRevision, dictionary.length, hasDictionary, rules.length, sections, sectionsMode, tailStudyPacks, tailVisualPacks]);
 
   const totalPages = pages.length;
   const currentPage = Math.min(page, totalPages - 1);
@@ -576,7 +579,7 @@ export default function AcademyChapterReader({
             <ListOrdered className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{chapter.examFocus.length}</p>
+            <p className="text-sm sm:text-base font-black tabular-nums tracking-tight leading-none">{recap.examFocus.length}</p>
             <p className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">Exam pointers</p>
           </div>
         </div>
@@ -868,7 +871,7 @@ export default function AcademyChapterReader({
                   <div className="rounded-2xl border border-red-200/80 bg-red-50/50 p-5 shadow-sm dark:border-red-900/50 dark:bg-red-950/20 sm:p-6">
                     <p className="text-[10px] font-black uppercase tracking-[0.16em] text-red-700 dark:text-red-300">What the examiner checks</p>
                     <ul className="mt-3 space-y-2.5">
-                      {chapter.examFocus.map((focus, fi) => (
+                      {recap.examFocus.map((focus, fi) => (
                         <li key={focus} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold leading-6 text-foreground/90">
                           <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-red-500 text-[10px] font-black text-white shadow-sm" aria-hidden>
                             {fi + 1}
@@ -885,17 +888,17 @@ export default function AcademyChapterReader({
               {p.kind === "memory" && (
                 <>
                   <SectionHeading index={i + 1} label={p.label} icon={Lightbulb} />
-                  {chapter.oneMinuteRevision && (
+                  {recap.oneMinuteRevision && (
                     <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-5 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/25 sm:p-6">
                       <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">
                         <Timer className="h-3.5 w-3.5" aria-hidden /> One-minute revision
                       </p>
-                      <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/90">{chapter.oneMinuteRevision}</p>
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-foreground/90">{recap.oneMinuteRevision}</p>
                     </div>
                   )}
-                  {chapter.memoryTricks.length > 0 && (
+                  {recap.memoryTricks.length > 0 && (
                     <ul className="grid gap-3 sm:grid-cols-2">
-                      {chapter.memoryTricks.map((trick) => (
+                      {recap.memoryTricks.map((trick) => (
                         <li
                           key={trick}
                           className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-4 shadow-sm dark:border-amber-900/50 dark:bg-amber-950/25"

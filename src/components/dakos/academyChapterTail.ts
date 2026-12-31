@@ -33,6 +33,81 @@ import type {
 import { getChapterVisualPack } from "@/data/academyDiagrams";
 import { getStudyPack } from "@/data/academyStudyPacks";
 import { SECTION_FIGURES } from "@/data/academySectionFigures";
+import { mtsSyllabusChapters } from "@/data/academySyllabusMts";
+
+/* ── Repetition guard ───────────────────────────────────────────────────
+   One idea, one place. A woven item, a "Points to remember" line or a
+   memory aid is shown only when its wording is not already on the page
+   (or, for woven items and photographs, earlier in the syllabus). The
+   test is 4-word shingle containment: the share of the item's 4-word
+   runs that the reader has already read. */
+
+const REPEAT_THRESHOLD = 0.6;
+
+function plain(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function shingles(text: string): string[] {
+  const words = plain(text);
+  const out: string[] = [];
+  for (let i = 0; i + 3 < words.length; i++) out.push(words.slice(i, i + 4).join(" "));
+  return out;
+}
+
+/** True when most of `text` has already been read (`seen`). */
+function alreadyRead(text: string, seen: Set<string>): boolean {
+  const grams = shingles(text);
+  if (grams.length < 3) return false;
+  let hit = 0;
+  for (const gram of grams) if (seen.has(gram)) hit++;
+  return hit / grams.length >= REPEAT_THRESHOLD;
+}
+
+function markRead(text: string, seen: Set<string>): void {
+  for (const gram of shingles(text)) seen.add(gram);
+}
+
+/** Every word a block puts on screen (fuller than the matching text). */
+function blockFullText(block: ChapterSectionBlock): string {
+  if (block.kind === "quote") return `${block.label} ${block.text} ${block.decode}`;
+  if (block.kind === "qa") {
+    const record = block as unknown as Record<string, unknown>;
+    return JSON.stringify(record).replace(/["{}\[\]:,]/g, " ");
+  }
+  return blockText(block);
+}
+
+function wovenText(item: WovenTailItem): string {
+  switch (item.kind) {
+    case "extract":
+      return `${item.heading} ${item.text}`;
+    case "table":
+      return `${item.title} ${item.rows.map((row) => row.join(" ")).join(" ")}`;
+    case "addendum":
+      return `${item.heading} ${item.text}`;
+    case "rule":
+      return `${item.rule.ruleText} ${item.rule.plainExplanation}`;
+    case "figure":
+      return item.caption;
+    case "diagram":
+      return "";
+  }
+}
+
+interface ReadState {
+  /** Shingles of every lesson block in the whole syllabus — an extra box
+   *  never repeats a rule some topic already teaches in its lesson. */
+  taught?: Set<string>;
+  /** Shingles of woven items already shown earlier in the syllabus. */
+  woven: Set<string>;
+  /** Photographs already shown earlier in the syllabus. */
+  figures: Set<string>;
+}
 
 /* ── The woven items ─────────────────────────────────────────────────── */
 
@@ -157,12 +232,17 @@ function sectionCorpus(section: ChapterSection): SectionCorpus {
  * Dictionary chapters (whose rule cards ARE the chapter) get an empty
  * weave for rules — the dictionary page already carries them.
  */
-export function weaveChapterTail(
+function weaveWithState(
   chapter: AcademyChapter,
-  sections: ChapterSection[]
+  sections: ChapterSection[],
+  state: ReadState
 ): WovenTailItem[][] {
   const perSection: WovenTailItem[][] = sections.map(() => []);
   if (sections.length === 0) return perSection;
+
+  // What this chapter's own lesson already says.
+  const lesson = new Set<string>();
+  for (const section of sections) for (const block of section.blocks) markRead(blockFullText(block), lesson);
 
   const tailIds = chapter.tailSources ?? [chapter.id];
   const corpora = sections.map(sectionCorpus);
@@ -179,6 +259,17 @@ export function weaveChapterTail(
   if (fallback === -1) fallback = sections.length - 1;
 
   const placed = (item: WovenTailItem, matchText: string, cited: Set<number>) => {
+    if (item.kind === "figure") {
+      if (state.figures.has(item.src)) return;
+      state.figures.add(item.src);
+    } else if (item.kind !== "diagram") {
+      const text = wovenText(item);
+      const core = item.kind === "rule" ? item.rule.ruleText : item.kind === "extract" ? item.text : text;
+      const repeats = (seen: Set<string>) => alreadyRead(text, seen) || alreadyRead(core, seen);
+      if (repeats(lesson) || repeats(state.woven) || (state.taught && repeats(state.taught))) return;
+      markRead(text, state.woven);
+      markRead(text, lesson);
+    }
     const itemWords = wordTokens(matchText);
     let best = fallback;
     let bestScore = 0;
@@ -315,4 +406,65 @@ export function weaveChapterTail(
   }
 
   return perSection;
+}
+
+/* ── Syllabus-wide weave (cached) ──────────────────────────────────────
+   The MTS syllabus chapters are woven once, in syllabus order, sharing
+   one read-state — so a photograph or an official extract appears in
+   the first topic that teaches it and nowhere after. */
+
+let syllabusWeave: Map<string, WovenTailItem[][]> | null = null;
+
+function getSyllabusWeave(): Map<string, WovenTailItem[][]> {
+  if (syllabusWeave) return syllabusWeave;
+  const taught = new Set<string>();
+  for (const chapter of mtsSyllabusChapters)
+    for (const section of chapter.sections ?? [])
+      for (const block of section.blocks) markRead(blockFullText(block), taught);
+  const state: ReadState = { woven: new Set(), figures: new Set(), taught };
+  const map = new Map<string, WovenTailItem[][]>();
+  for (const chapter of mtsSyllabusChapters) {
+    map.set(chapter.id, weaveWithState(chapter, chapter.sections ?? [], state));
+  }
+  syllabusWeave = map;
+  return map;
+}
+
+export function weaveChapterTail(
+  chapter: AcademyChapter,
+  sections: ChapterSection[]
+): WovenTailItem[][] {
+  const cached = getSyllabusWeave().get(chapter.id);
+  if (cached && cached.length === sections.length && sections === chapter.sections) return cached;
+  return weaveWithState(chapter, sections, { woven: new Set(), figures: new Set() });
+}
+
+/** The chapter's closing recap — "Points to remember", memory aids and the
+ *  one-minute revision — minus every line the chapter already showed word
+ *  for word (in a section, a woven box or an earlier recap line). */
+export function chapterRecap(chapter: AcademyChapter): {
+  examFocus: string[];
+  memoryTricks: string[];
+  oneMinuteRevision: string;
+} {
+  const sections = chapter.sections ?? [];
+  const seen = new Set<string>();
+  for (const section of sections) for (const block of section.blocks) markRead(blockFullText(block), seen);
+  for (const items of weaveChapterTail(chapter, sections)) for (const item of items) markRead(wovenText(item), seen);
+  const keep = (lines: string[]) =>
+    lines.filter((line) => {
+      if (alreadyRead(line, seen)) return false;
+      markRead(line, seen);
+      return true;
+    });
+  const examFocus = keep(chapter.examFocus);
+  const memoryTricks = keep(chapter.memoryTricks);
+  // The one-minute revision is read sentence by sentence: only the
+  // sentences the chapter has not already said survive.
+  const oneMinuteRevision = (chapter.oneMinuteRevision ?? "")
+    .split(/(?<=[.;!?])\s+|\s+[·•|]\s+/)
+    .map((part) => part.trim())
+    .filter((part) => part && !alreadyRead(part, seen))
+    .join(" ");
+  return { examFocus, memoryTricks, oneMinuteRevision };
 }
