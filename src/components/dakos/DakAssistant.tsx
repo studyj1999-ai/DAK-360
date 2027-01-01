@@ -88,7 +88,7 @@ export default function DakAssistant({
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [userName, setUserName] = useState("Shankar");
+  const [userName, setUserName] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -262,7 +262,7 @@ export default function DakAssistant({
             <Bot className="h-5 w-5" />
           </span>
           <div className="max-w-[85%] rounded-2xl rounded-tl-xs border border-violet-100 bg-[#EEF2FF] p-3 text-xs sm:text-sm text-foreground shadow-2xs dark:border-violet-900/60 dark:bg-violet-950/40">
-            <p className="font-bold text-foreground">Hello {userName}! 👋</p>
+            <p className="font-bold text-foreground">{userName ? `Hello ${userName}!` : "Hello!"} 👋</p>
             <p className="mt-0.5 text-muted-foreground">
               How can I help you today?
             </p>

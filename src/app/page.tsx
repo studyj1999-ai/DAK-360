@@ -388,7 +388,7 @@ export default function Home() {
           {/* Static tricolor hairline — India Post identity, no animation */}
           <div aria-hidden className="absolute bottom-0 left-0 right-0 h-[2px]" style={{ background: "linear-gradient(90deg, #FF9933 0%, #FF9933 30%, rgba(255,255,255,0.9) 30%, rgba(255,255,255,0.9) 65%, #138808 65%, #138808 100%)", opacity: 0.8 }} />
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="lg:hidden h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(true)}>
+            <Button variant="ghost" size="icon" aria-label="Open menu" className="lg:hidden h-8 w-8 text-slate-200 hover:bg-white/10 hover:text-white" onClick={() => setMobileNavOpen(true)}>
               <Menu className="h-4 w-4" />
             </Button>
             {activeSection === "dashboard" ? (

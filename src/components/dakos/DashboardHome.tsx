@@ -20,6 +20,7 @@ import {
 import { getStoredName } from "@/lib/nameGuard";
 import { type UserRole } from "@/data/dakOSData";
 import { useOfficialOrders } from "@/lib/useOfficialOrders";
+import { recentOrdersForBell, orderNotificationId } from "@/lib/officialOrders";
 import {
   loadNotificationState,
   subscribeNotificationState,
@@ -84,12 +85,12 @@ export default function DashboardHome({
   unreadCount: propUnreadCount,
 }: Props) {
   const [name, setName] = useState<string | null>(null);
-  const [formattedDate, setFormattedDate] = useState("Tuesday, 1 December");
+  const [formattedDate, setFormattedDate] = useState("");
   const [greeting, setGreeting] = useState("Good afternoon");
 
   // Read unread notifications count for the Notifications card badge
   const official = useOfficialOrders();
-  const [unreadCount, setUnreadCount] = useState<number>(() => propUnreadCount ?? 5);
+  const [unreadCount, setUnreadCount] = useState<number>(() => propUnreadCount ?? 0);
 
   useEffect(() => {
     setName(getStoredName());
@@ -102,7 +103,7 @@ export default function DashboardHome({
       });
       setFormattedDate(dStr);
     } catch {
-      setFormattedDate("Tuesday, 1 December");
+      setFormattedDate(now.toDateString());
     }
 
     const hour = now.getHours();
@@ -122,19 +123,21 @@ export default function DashboardHome({
         const state = loadNotificationState();
         const readSet = new Set(state.read);
         const dismissedSet = new Set(state.dismissed);
-        const count = official.orders.filter(
-          (o) => !readSet.has(o.id) && !dismissedSet.has(o.id)
-        ).length;
-        setUnreadCount(count > 0 ? count : 5);
+        // Same items and ids as the top-bar bell, so both badges agree and
+        // reading an item in Notifications clears it here too.
+        const count = recentOrdersForBell(official.orders)
+          .map((o) => orderNotificationId(o))
+          .filter((id) => !readSet.has(id) && !dismissedSet.has(id)).length;
+        setUnreadCount(count);
       } catch {
-        setUnreadCount(5);
+        setUnreadCount(0);
       }
     };
     updateCount();
     return subscribeNotificationState(updateCount);
   }, [official.orders, propUnreadCount]);
 
-  const userName = name ? name.split(" ")[0] : "Shankar";
+  const userName = name ? name.split(" ")[0] : "";
 
   return (
     <DashboardErrorBoundary>
@@ -162,7 +165,7 @@ export default function DashboardHome({
 
                 {/* Main greeting — fully visible name with smooth wrap, avoiding ellipsis truncation */}
                 <h1 className="mt-1 text-base sm:text-lg md:text-xl font-black tracking-tight text-white leading-tight break-words">
-                  {greeting}, {userName}
+                  {userName ? `${greeting}, ${userName}` : greeting}
                 </h1>
 
                 {/* Subtitle */}
@@ -427,9 +430,11 @@ export default function DashboardHome({
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1.5 text-[10px] font-black text-white leading-none shadow-2xs">
-                    {unreadCount > 0 ? (unreadCount > 9 ? "9+" : unreadCount) : "5"}
-                  </span>
+                  {unreadCount > 0 && (
+                    <span className="grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1.5 text-[10px] font-black text-white leading-none shadow-2xs">
+                      {unreadCount > 9 ? "9+" : unreadCount}
+                    </span>
+                  )}
                   <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </div>
               </motion.button>

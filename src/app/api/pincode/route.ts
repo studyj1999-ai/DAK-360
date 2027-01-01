@@ -17,7 +17,9 @@ import { lookupPincode, lookupPostOfficeByName } from "@/lib/external-apis";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  const q = (new URL(request.url).searchParams.get("q") || "").trim();
+  const sp = new URL(request.url).searchParams;
+  // q is the app's parameter; pin / pincode are accepted for API callers.
+  const q = (sp.get("q") || sp.get("pin") || sp.get("pincode") || "").trim();
   const empty = {
     status: "error",
     message: "Enter a 6-digit PIN code or a post-office name.",

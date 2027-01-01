@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, isRateLimited } from "@/lib/rateLimit";
 import { chatWithEnglishGuard, type ChatMessage } from "@/lib/ai-fallback";
 import { buildGroundedMessages } from "@/server/rag/answer";
 
@@ -17,6 +18,9 @@ export const maxDuration = 60;
 const MAX_MESSAGE_CHARS = 4000;
 
 export async function POST(req: NextRequest) {
+  if (isRateLimited(`ai:${clientIp(req.headers)}`, 20, 60_000)) {
+    return NextResponse.json({ error: "Too many questions in a minute — please wait a moment." }, { status: 429 });
+  }
   try {
     const body = await req.json().catch(() => ({}));
     const messages: ChatMessage[] = (Array.isArray(body.messages) ? body.messages : [])

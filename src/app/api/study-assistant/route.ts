@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { clientIp, isRateLimited } from "@/lib/rateLimit";
 import {
   chatWithEnglishGuard,
   fetchLiveIndiaPostData,
@@ -52,11 +53,14 @@ RESPONSE STYLE:
 Use short headings and compact bullets only when they improve readability. Keep ordinary answers focused, use plain English, and avoid generic disclaimers. Always make the next step clear.`;
 
 export async function POST(req: NextRequest) {
+  if (isRateLimited(`study:${clientIp(req.headers)}`, 20, 60_000)) {
+    return NextResponse.json({ error: "Too many questions in a minute — please wait a moment." }, { status: 429 });
+  }
   try {
     const { message, history = [], role = "ASPIRANT", style = "balanced" } = await req.json();
     const roleKeyEarly = String(role).toUpperCase();
 
-    if (!message || typeof message !== "string") {
+    if (!message || typeof message !== "string" || message.length > 4000) {
       return NextResponse.json(
         { error: "Message is required" },
         { status: 400 }
@@ -328,10 +332,16 @@ export async function POST(req: NextRequest) {
 
     const messages: ChatMessage[] = [
       { role: "system", content: systemContent },
-      ...history.slice(-10).map((h: { role: string; content: string }) => ({
-        role: h.role as ChatMessage["role"],
-        content: h.content,
-      })),
+      // Only user/assistant turns from the client — a client-sent "system"
+      // turn must never override the server's instructions.
+      ...(Array.isArray(history) ? history : [])
+        .filter((h: { role?: unknown; content?: unknown }) =>
+          (h?.role === "user" || h?.role === "assistant") && typeof h?.content === "string")
+        .slice(-10)
+        .map((h: { role: "user" | "assistant"; content: string }) => ({
+          role: h.role as ChatMessage["role"],
+          content: h.content.slice(0, 4000),
+        })),
       { role: "user", content: message },
     ];
 

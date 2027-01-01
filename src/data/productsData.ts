@@ -106,7 +106,7 @@ export const products: Product[] = [
       { name: "Initial deposit (₹500 minimum)", required: true },
       { name: "Nomination form (Form 1 or 2)", required: false, notes: "Recommended" },
     ],
-    interestRate: "4.0% p.a. (Q3 FY27)",
+    interestRate: "4.0% p.a. (Q4 FY27)",
     interestRateValue: 4.0,
     compounding: "Yearly (calculated on min balance 10th-31st of each month)",
     minInvestment: "₹500",
@@ -162,7 +162,7 @@ export const products: Product[] = [
       { name: "Nomination form", required: false, notes: "Recommended" },
       { name: "Monthly deposit mandate (SB debit or cash)", required: true },
     ],
-    interestRate: "6.7% p.a. (Q3 FY27)",
+    interestRate: "6.7% p.a. (Q4 FY27)",
     interestRateValue: 6.7,
     compounding: "Quarterly",
     minInvestment: "₹100/month (multiples of ₹10)",
@@ -217,7 +217,7 @@ export const products: Product[] = [
       { name: "TD Account Opening Form", required: true },
       { name: "Lump-sum deposit (cheque/cash/NEFT)", required: true },
     ],
-    interestRate: "6.9%-7.5% p.a. (Q3 FY27, varies by tenure)",
+    interestRate: "6.9%-7.5% p.a. (Q4 FY27, varies by tenure)",
     interestRateValue: 7.5,
     compounding: "Quarterly",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -271,7 +271,7 @@ export const products: Product[] = [
       { name: "MIS Account Opening Form", required: true },
       { name: "Lump-sum deposit (₹1,000 to ₹9,00,000)", required: true },
     ],
-    interestRate: "7.4% p.a. (Q3 FY27)",
+    interestRate: "7.4% p.a. (Q4 FY27)",
     interestRateValue: 7.4,
     compounding: "Monthly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
@@ -325,7 +325,7 @@ export const products: Product[] = [
       { name: "Existing POSB Savings Account passbook", required: true },
       { name: "For retired employees: retirement certificate", required: false, notes: "If availing 55+/50+ relaxation" },
     ],
-    interestRate: "8.2% p.a. (Q3 FY27)",
+    interestRate: "8.2% p.a. (Q4 FY27)",
     interestRateValue: 8.2,
     compounding: "Quarterly (paid out, not compounded)",
     minInvestment: "₹1,000 (multiples of ₹1,000)",
@@ -382,7 +382,7 @@ export const products: Product[] = [
       { name: "NSC Purchase Form (NC-71)", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.7% p.a. (Q3 FY27, compounded annually)",
+    interestRate: "7.7% p.a. (Q4 FY27, compounded annually)",
     interestRateValue: 7.7,
     compounding: "Semi-annually",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -439,7 +439,7 @@ export const products: Product[] = [
       { name: "KVP Purchase Form", required: true },
       { name: "Lump-sum deposit (₹1,000+)", required: true },
     ],
-    interestRate: "7.5% p.a. (Q3 FY27, doubles in 115 months)",
+    interestRate: "7.5% p.a. (Q4 FY27, doubles in 115 months)",
     interestRateValue: 7.5,
     compounding: "Yearly",
     minInvestment: "₹1,000 (multiples of ₹100)",
@@ -479,7 +479,7 @@ export const products: Product[] = [
     color: "#dc2626",
     tagline: "For your daughter's education and marriage",
     overview:
-      "Sukanya Samriddhi Yojana (SSY) is a flagship government scheme for the girl child, launched on 22 January 2015 as part of the Beti Bachao Beti Padhao campaign. A guardian opens an account for a girl child below 10 years. The current interest rate is 8.2% p.a. (Q3 FY27) — among the highest in small savings schemes. Deposits can be made for 15 years; the account matures after 21 years. Annual deposit: ₹250 to ₹1,50,000. Investment qualifies for Section 80C. Interest is tax-free (EEE status: Exempt-Exempt-Exempt). Premature withdrawal allowed for higher education (up to 50% of balance) after the girl turns 18. Account can be transferred to another post office/bank. Normal closure at 21 years; for marriage, can be closed after the girl turns 18.",
+      "Sukanya Samriddhi Yojana (SSY) is a flagship government scheme for the girl child, launched on 22 January 2015 as part of the Beti Bachao Beti Padhao campaign. A guardian opens an account for a girl child below 10 years. The current interest rate is 8.2% p.a. (Q4 FY27) — among the highest in small savings schemes. Deposits can be made for 15 years; the account matures after 21 years. Annual deposit: ₹250 to ₹1,50,000. Investment qualifies for Section 80C. Interest is tax-free (EEE status: Exempt-Exempt-Exempt). Premature withdrawal allowed for higher education (up to 50% of balance) after the girl turns 18. Account can be transferred to another post office/bank. Normal closure at 21 years; for marriage, can be closed after the girl turns 18.",
     eligibility: [
       "Girl child below 10 years of age (born after 2 December 2003)",
       "Guardian (parent or legal guardian) opens the account",
@@ -495,7 +495,7 @@ export const products: Product[] = [
       { name: "SSA Account Opening Form (SB-9)", required: true },
       { name: "Initial deposit (₹250+)", required: true },
     ],
-    interestRate: "8.2% p.a. (Q3 FY27) — highest among small savings",
+    interestRate: "8.2% p.a. (Q4 FY27) — highest among small savings",
     interestRateValue: 8.2,
     compounding: "Yearly",
     minInvestment: "₹250/year",
@@ -517,7 +517,7 @@ export const products: Product[] = [
       { q: "Can SSA be transferred to another bank?", a: "Yes, SSA can be transferred between post offices and authorized banks free of cost. The interest rate remains the same." },
     ],
     references: [
-      { title: "SB Order — SSY interest rate, 8.2% (Q3 FY27)", source: "Directorate of Posts", date: "2026-10-01" },
+      { title: "SB Order — SSY interest rate, 8.2% (Q4 FY27)", source: "Directorate of Posts", date: "2026-10-01" },
       { title: "Sukanya Samriddhi Account Rules, 2016", source: "Ministry of Finance" },
       { title: "Beti Bachao Beti Padhao Campaign", source: "Ministry of Women and Child Development", date: "2015-01-22" },
     ],
@@ -535,7 +535,7 @@ export const products: Product[] = [
     tags: ["Savings", "Tax Benefit", "Long Term"],
     tagline: "15-year tax-free wealth creation with EEE status",
     overview: "The Public Provident Fund (PPF) is a 15-year long-term savings scheme offered by India Post, backed by the Government of India. It offers tax-free interest and maturity (EEE status — Exempt Exempt Exempt). PPF is one of the most popular tax-saving instruments under Section 80C of the Income Tax Act, with a maximum annual deposit of Rs. 1.5 lakh. The account can be extended in 5-year blocks after maturity. Loans are available from the 3rd to 6th year, and partial withdrawals are allowed from the 7th year onwards.",
-    interestRate: "7.1% p.a. (Q3 FY27, compounded yearly)",
+    interestRate: "7.1% p.a. (Q4 FY27, compounded yearly)",
     interestRateValue: 7.1,
     compounding: "yearly",
     minInvestment: "\u20B9500/year",
@@ -565,7 +565,7 @@ export const products: Product[] = [
     faqs: [
       {
         q: "What is the PPF interest rate for 2026-27?",
-        a: "7.1% per annum (compounded yearly), effective Q3 FY27. The rate is revised quarterly by the Ministry of Finance.",
+        a: "7.1% per annum (compounded yearly), effective Q4 FY27 (1 Jan – 31 Mar 2027). The rate is revised quarterly by the Ministry of Finance.",
       },
       {
         q: "Can I withdraw PPF before 15 years?",
@@ -613,7 +613,7 @@ export const products: Product[] = [
       { name: "Initial deposit (₹1,000 minimum)", required: true },
       { name: "Nomination form", required: false, notes: "Recommended" },
     ],
-    interestRate: "7.5% p.a. (Q3 FY27, compounded quarterly)",
+    interestRate: "7.5% p.a. (Q4 FY27, compounded quarterly)",
     interestRateValue: 7.5,
     compounding: "quarterly",
     minInvestment: "₹1,000",
@@ -836,7 +836,7 @@ export const products: Product[] = [
       { name: "Passport-size photograph (captured at branch)", required: false },
       { name: "Address proof (Aadhaar serves as address proof)", required: false },
     ],
-    interestRate: "4.0% p.a. — savings balance (Q3 FY27)",
+    interestRate: "4.0% p.a. — savings balance (Q4 FY27)",
     interestRateValue: 4.0,
     compounding: "Yearly",
     minInvestment: "₹0 (zero balance account available)",
@@ -1288,6 +1288,7 @@ export const historicalRates: HistoricalRate[] = [
   { quarter: "Q1 FY27", date: "2026-04-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
   { quarter: "Q2 FY27", date: "2026-07-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
   { quarter: "Q3 FY27", date: "2026-10-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
+  { quarter: "Q4 FY27", date: "2027-01-01", SB: 4.0, RD: 6.7, TD1: 6.9, TD2: 7.0, TD3: 7.1, TD5: 7.5, MIS: 7.4, SCSS: 8.2, NSC: 7.7, KVP: 7.5, PPF: 7.1, SSA: 8.2 },
 ];
 
 // ============================================================================
@@ -1421,7 +1422,7 @@ export function getComparisonTable(schemeCodes: SchemeCode[]): ComparisonRow[] {
   const selectedProducts = products.filter((p) => schemeCodes.includes(p.code as SchemeCode));
   const rows: ComparisonRow[] = [
     {
-      feature: "Interest Rate (Q3 FY27)",
+      feature: "Interest Rate (Q4 FY27)",
       values: Object.fromEntries(selectedProducts.map((p) => [p.code, p.interestRate])),
     },
     {
@@ -1712,7 +1713,7 @@ ${r.customerExplanation}`);
 4. Set up standing instruction for monthly deposits (RD/SSA)
 5. Download 'PostInfo' mobile app to track your investments
 
-*This recommendation is based on your inputs. For personalised advice, please consult our post office staff. Interest rates are as of Q3 FY27 and subject to quarterly revision by Government of India.*`);
+*This recommendation is based on your inputs. For personalised advice, please consult our post office staff. Interest rates are as of Q4 FY27 (1 Jan – 31 Mar 2027) and subject to quarterly revision by Government of India.*`);
 
   return parts.join("\n\n");
 }

@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { deviceHeaders } from "@/lib/deviceKey";
 
 /* ─────────────────────────────────────────────────────────────────────
  * Find Post Office — Live PIN/name lookup with robust GPS handling:
@@ -245,11 +246,11 @@ export function PostOfficeLookup() {
       } catch {}
 
       if (exists) {
-        fetch(`/api/bookmarks?itemType=post_office&itemId=${encodeURIComponent(key)}`, { method: "DELETE" }).catch(() => null);
+        fetch(`/api/bookmarks?itemType=post_office&itemId=${encodeURIComponent(key)}`, { method: "DELETE", headers: deviceHeaders() }).catch(() => null);
       } else {
         fetch("/api/bookmarks", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: deviceHeaders(true),
           body: JSON.stringify({
             itemType: "post_office",
             itemId: key,

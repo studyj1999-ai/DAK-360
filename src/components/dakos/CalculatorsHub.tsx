@@ -41,6 +41,8 @@ import {
   eligibilityVerdicts,
   estimateIndicativePremium,
 } from "@/lib/insuranceIntelligence";
+import { deviceHeaders } from "@/lib/deviceKey";
+import { CURRENT_SMALL_SAVINGS_SOURCE } from "@/data/currentSchemeRates";
 
 type CalcType = "SB" | "RD" | "TD" | "MIS" | "SCSS" | "PPF" | "NSC" | "KVP" | "SSY" | "MSSC" | "PLI" | "RPLI";
 type BeneficiaryType = "all" | "female" | "senior";
@@ -206,12 +208,12 @@ const CALCULATORS: CalcMeta[] = [
     name: "Mahila Samman Certificate (MSSC)",
     short: "MSSC",
     icon: "👩",
-    description: "2-year deposit exclusively for women & girls",
+    description: "Closed to new accounts since 31 Mar 2025 · for existing certificates",
     color: "from-fuchsia-500 to-purple-600",
     category: "women",
     categoryLabel: "Women & Girl Child (Special)",
     beneficiary: "female",
-    beneficiaryLabel: "♀ Women Only",
+    beneficiaryLabel: "♀ Women · closed to new",
     rateLabel: "7.5% p.a.",
   },
 
@@ -263,7 +265,7 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
     }
 
     // Try fetching from database if available
-    fetch("/api/quotes")
+    fetch("/api/quotes", { headers: deviceHeaders() })
       .then((res) => res.json())
       .then((data) => {
         if (data.status === "success" && Array.isArray(data.quotes) && data.quotes.length > 0) {
@@ -307,8 +309,9 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
     // Send to Supabase DB in background
     fetch("/api/quotes", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: deviceHeaders(true),
       body: JSON.stringify({
+        id: newItem.id,
         calcType: quote.calcType,
         title: quote.title,
         summary: quote.summary,
@@ -326,7 +329,7 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
       } catch (e) {}
       return next;
     });
-    fetch(`/api/quotes?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => null);
+    fetch(`/api/quotes?id=${encodeURIComponent(id)}`, { method: "DELETE", headers: deviceHeaders() }).catch(() => null);
   }, []);
 
 
@@ -367,7 +370,7 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
             <Badge variant="outline" className="text-[10px] py-0">PRODUCTIVITY HUB</Badge>
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">
-            10 savings scheme calculators + PLI/RPLI eligibility and official quote access · rates verified for Oct–Dec 2026
+            10 savings scheme calculators + PLI/RPLI eligibility and official quote access · rates for {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveFrom).toLocaleDateString("en-IN", { month: "short", year: "numeric" })} – {new Date(CURRENT_SMALL_SAVINGS_SOURCE.effectiveTo).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
           </p>
         </div>
       </header>
@@ -476,7 +479,7 @@ export default function CalculatorsHub({ onNavigate }: { onNavigate?: (s: string
 
           {beneficiaryFilter === "female" && (
             <div className="rounded-xl border border-pink-200 bg-pink-50/60 p-2.5 text-xs text-pink-900 dark:border-pink-900 dark:bg-pink-950/30 dark:text-pink-200">
-              ✨ <strong>Women &amp; Girl Child view:</strong> Showing exclusive high-interest schemes (SSY: 8.2% for girl child up to 10y, MSSC: 7.5% for women) along with all universal post office savings accounts.
+              ✨ <strong>Women &amp; Girl Child view:</strong> Showing exclusive high-interest schemes (SSY: 8.2% for girl child up to 10y, MSSC 7.5% — existing certificates only, closed to new accounts since 31 Mar 2025) along with all universal post office savings accounts.
             </div>
           )}
 

@@ -289,10 +289,10 @@ export default function SettingsPage({ onNavigate }: SettingsProps = {}) {
           </div>
           <div>
             <h1 className="text-base font-bold tracking-tight">Settings</h1>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · workspace · notifications · data · about</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Appearance · preferences & AI · updates · about</p>
           </div>
         </div>
-        <Badge variant="outline" className="text-[10px] py-0 border-primary/40 bg-primary/10 text-primary font-bold">v2.0 · Python &amp; Next.js 16</Badge>
+        <Badge variant="outline" className="text-[10px] py-0 border-primary/40 bg-primary/10 text-primary font-bold">{APP_VERSION_LABEL}</Badge>
       </header>
 
       {/* Get DAK 360 — the front door (owner request 6 Nov: whoever opens
@@ -585,7 +585,19 @@ interface ReleaseEntry {
 
 const RELEASES: ReleaseEntry[] = [
   {
-    version: APP_VERSION_LABEL, date: "24 Dec 2026", current: true,
+    version: APP_VERSION_LABEL, date: "1 Jan 2027", current: true,
+    title: "Whole-app check — private saved items, current rates, honest counts",
+    changes: [
+      { kind: "fixed", text: "Saved calculator quotes and saved bookmarks are now private to your device — before, every visitor's saved items were listed together and removing a bookmark never reached the server" },
+      { kind: "content", text: "Savings rates are set for 1 January – 31 March 2027 (Finance Ministry OM dated 31.12.2026 — all rates unchanged); Mahila Samman Savings Certificate is marked closed to new accounts since 31 March 2025" },
+      { kind: "fixed", text: "The dashboard's Notifications badge now matches the bell and clears when you read an item; it no longer shows a made-up count when nothing is new" },
+      { kind: "fixed", text: "Visitors who have not signed the Door Book are greeted without a name instead of someone else's; the Settings badge shows the real app version" },
+      { kind: "fixed", text: "DAK AI rejects instructions smuggled into chat history and limits bursts of questions, so the AI quota can't be drained; the Developer Console's PIN test now works" },
+      { kind: "content", text: "Chapter photographs with unclear licences were removed in the last clean-up; the Wikimedia Commons photographs remain, each with its credit" },
+    ],
+  },
+  {
+    version: "v1.22", date: "24 Dec 2026",
     title: "Photographs inside every chapter — the lesson itself is illustrated",
     changes: [
       { kind: "new", text: "Forty real photographs from the internet are woven through the chapters themselves — the Mumbai GPO under the Head Office, the world's highest branch office at Hikkim under the Branch Office, a postman's bicycle in the rain, mail bags on the van floor, the SB passbook and account-opening form, KVP and NSC certificates, the red letter boxes of Bhopal and Shimla and stamps for Philately Day — every one placed exactly at the concept it belongs to, so the rule reads with its picture beside it" },

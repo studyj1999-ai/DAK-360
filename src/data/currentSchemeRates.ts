@@ -10,17 +10,15 @@ export type CurrentSchemeRate = {
 };
 
 export const CURRENT_SMALL_SAVINGS_SOURCE = {
-  title: "Government of India — Small Savings Rates, Q3 FY 2026–27",
-  notificationUrl: "https://dea.gov.in/files/budget_division_documents/Q3ROI.pdf",
-  verifiedOn: "2026-10-31",
-  effectiveFrom: "2026-10-01",
-  effectiveTo: "2026-12-31",
-  nextPeriodStarts: "2027-01-01",
-  // Rates carried forward unchanged from Q2 FY27 (1 Jul – 30 Sep 2026).
-  // The Q3 notification keeps every small-savings rate at the same level;
-  // the numbers below are the same declared rates, re-verified for the
-  // new quarter.
-  note: "Rates unchanged from the previous quarter — re-verified for Q3 FY 2026–27.",
+  title: "Government of India — Small Savings Rates, Q4 FY 2026–27 (MoF DEA OM F.No.1/4/2019-NS dated 31.12.2026)",
+  notificationUrl: "https://dea.gov.in/",
+  verifiedOn: "2027-01-01",
+  effectiveFrom: "2027-01-01",
+  effectiveTo: "2027-03-31",
+  nextPeriodStarts: "2027-04-01",
+  // The OM of 31.12.2026 keeps every small-savings rate for
+  // 1 Jan – 31 Mar 2027 at the level notified for Q3 FY27.
+  note: "Current rates for 1 January – 31 March 2027 (Q4 FY 2026–27).",
 } as const;
 
 const INDIA_POST_SAVINGS_URL = "https://www.indiapost.gov.in/banking-services/savings";

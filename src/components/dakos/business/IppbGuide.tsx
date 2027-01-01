@@ -98,7 +98,7 @@ const ACCOUNTS: Array<{
     lines: [
       "Zero-balance account — no minimum balance penalty, ever.",
       "Opened at the counter with Aadhaar + PAN (or Form 60) + biometric authentication — about 2 minutes.",
-      "Savings interest 4.0% p.a. (Q3 FY27 rate book); balance cap ₹2,00,000 per RBI's payments-bank ceiling.",
+      "Savings interest 4.0% p.a. (Q4 FY27 rate book); balance cap ₹2,00,000 per RBI's payments-bank ceiling.",
       "QR card issued on the spot; works with UPI, AePS, NEFT, IMPS and doorstep banking.",
     ],
   },
@@ -169,7 +169,7 @@ const EXAM_FACTS = [
   "Doorstep banking rides 3 lakh+ Gramin Dak Sevaks carrying biometric devices.",
   "Accounts open in about 2 minutes — Aadhaar + biometric eKYC.",
   "AePS = Aadhaar Enabled Payment System — card-less banking with a fingerprint.",
-  "IPPB savings interest: 4.0% p.a. (Q3 FY27).",
+  "IPPB savings interest: 4.0% p.a. (Q4 FY27).",
   "POSB ↔ IPPB linkage moves money between post office and bank account instantly.",
   "IPPB distributes third-party insurance and mutual funds — it never underwrites them.",
 ];
@@ -392,7 +392,7 @@ export default function IppbGuide() {
             {[
               ["Maximum balance", "₹2,00,000 per customer — RBI payments-bank ceiling"],
               ["Minimum balance", "₹0 — zero-balance accounts, no penalty"],
-              ["Savings interest", "4.0% p.a. (Q3 FY27 rate book)"],
+              ["Savings interest", "4.0% p.a. (Q4 FY27 rate book)"],
               ["Lending", "None — payments banks cannot lend; loans only facilitated"],
               ["Doorstep visit", "₹20 + 18% GST (₹23.60) per request; cash limits ₹10,000/txn"],
               ["Nominee claim", "Form + death certificate → paid within 7 working days"],

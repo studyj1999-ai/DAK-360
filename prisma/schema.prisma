@@ -57,6 +57,7 @@ model AppCounter {
 
 model SavedQuote {
   id          String   @id @default(cuid())
+  deviceId    String   @default("")
   calcType    String
   title       String
   summary     String
@@ -67,17 +68,20 @@ model SavedQuote {
 
   @@index([calcType])
   @@index([createdAt])
+  @@index([deviceId])
 }
 
 model UserBookmark {
   id          String   @id @default(cuid())
+  deviceId    String   @default("")
   itemType    String   // 'circular' | 'academy' | 'scheme' | 'pincode'
   itemId      String
   title       String
   metadata    String?  // JSON stringified extra details
   createdAt   DateTime @default(now())
 
-  @@unique([itemType, itemId])
+  @@unique([deviceId, itemType, itemId])
+  @@index([deviceId])
   @@index([itemType])
   @@index([createdAt])
 }

@@ -60,6 +60,15 @@ export const FEED: FeedItem[] = [
     link: { label: 'PIB release', href: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171937' },
   },
   {
+    id: 'f6b',
+    tag: 'Notification',
+    title: 'Small savings rates unchanged for Jan–Mar 2027 (Q4 FY 2026-27)',
+    date: '31 December 2026',
+    sortDate: '2026-12-31',
+    summary:
+      'Ministry of Finance (DEA) OM F.No.1/4/2019-NS dated 31.12.2026: rates for 1 January – 31 March 2027 stay as notified for Q3. SB 4.0%, RD 6.7%, TD 6.9/7.0/7.1/7.5%, MIS 7.4%, SCSS & SSA 8.2%, NSC 7.7%, KVP 7.5% (115 months), PPF 7.1%.',
+  },
+  {
     id: 'f6',
     tag: 'Notification',
     title: 'Small savings rates unchanged for Oct–Dec 2026 (Q3 FY 2026-27)',

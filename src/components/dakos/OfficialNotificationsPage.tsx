@@ -27,6 +27,7 @@ import {
   resetNotificationState,
   subscribeNotificationState,
 } from "@/lib/notificationStore";
+import { deviceHeaders } from "@/lib/deviceKey";
 
 /* ─────────────────────────────────────────────────────────────────────
  * Official Notifications & Circulars Architecture
@@ -182,11 +183,11 @@ export default function OfficialNotificationsPage({ onBack }: { onBack?: () => v
       } catch {}
 
       if (isBookmarked) {
-        fetch(`/api/bookmarks?itemType=official_order&itemId=${encodeURIComponent(nid)}`, { method: "DELETE" }).catch(() => null);
+        fetch(`/api/bookmarks?itemType=official_order&itemId=${encodeURIComponent(nid)}`, { method: "DELETE", headers: deviceHeaders() }).catch(() => null);
       } else {
         fetch("/api/bookmarks", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: deviceHeaders(true),
           body: JSON.stringify({ itemType: "official_order", itemId: nid, title }),
         }).catch(() => null);
       }

@@ -65,6 +65,7 @@ export const postalCalendar2026: HolidayEntry[] = [
   { date: "2026-10-01", day: "Thursday", name: "Q3 FY27 — New Quarter", type: "Important Date", notes: "SB interest rates reviewed" },
   { date: "2026-10-09", day: "Friday", name: "World Post Day", type: "Important Date", notes: "India Post Foundation Day (1854)" },
   { date: "2026-10-09", day: "Friday", name: "National Postal Week Begins", type: "Important Date" },
+  { date: "2027-01-01", day: "Friday", name: "Q4 FY27 — New Quarter", type: "Important Date", notes: "Small savings rates unchanged for 1 Jan – 31 Mar 2027 (MoF OM 31.12.2026)" },
 ];
 
 export const calendarStats = {

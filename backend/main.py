@@ -11,7 +11,7 @@ import os
 import platform
 
 # Single source for the app release. Overridable via APP_VERSION env on deploy.
-APP_VERSION = os.environ.get("APP_VERSION", "1.15.0")
+APP_VERSION = os.environ.get("APP_VERSION", "1.23.0")
 PYTHON_VERSION = platform.python_version()
 
 app = FastAPI(
@@ -23,7 +23,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,  # "*" origins cannot be combined with credentials
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -202,13 +202,14 @@ def calculate_tariff(req: TariffRequest):
 @app.get("/api/v1/schemes/posb")
 def get_posb_schemes():
     return {
-        "quarter": "Q3 FY 2026-27 (1 Oct 2026 – 31 Dec 2026)",
+        "quarter": "Q4 FY 2026-27 (1 Jan 2027 – 31 Mar 2027)",
+        "notification": "MoF DEA OM F.No.1/4/2019-NS dated 31.12.2026",
         "ministry": "Ministry of Finance / Department of Posts",
         "schemes": [
             {"code": "SB", "name": "Post Office Savings Account", "rate": "4.0% p.a.", "min_deposit": 500, "compounding": "Annual", "tax_benefit": "80TTA up to ₹10,000"},
             {"code": "RD", "name": "5-Year Recurring Deposit", "rate": "6.7% p.a.", "min_deposit": 100, "compounding": "Quarterly", "maturity_years": 5},
             {"code": "TD-1", "name": "1-Year Time Deposit", "rate": "6.9% p.a.", "min_deposit": 1000, "compounding": "Quarterly, paid annual", "maturity_years": 1},
-            {"code": "TD-2", "name": "2-Year Time Deposit", "rate": "7.0% p.a.", "min_deposit": 1000, "compounding": "Quarterly, paid annual", "maturity_years": 2},
+            {"code": "TD-2", "name": "2-Year Time Deposit", "rate": "7.0% p.a.", "min_deposit": 1000, "compounding": "Quarterly, paid annual", "maturity_years": 2, "status": "Closed to new accounts since 31 Mar 2025"},
             {"code": "TD-3", "name": "3-Year Time Deposit", "rate": "7.1% p.a.", "min_deposit": 1000, "compounding": "Quarterly, paid annual", "maturity_years": 3},
             {"code": "TD-5", "name": "5-Year Time Deposit", "rate": "7.5% p.a.", "min_deposit": 1000, "compounding": "Quarterly, paid annual", "maturity_years": 5, "tax_benefit": "80C"},
             {"code": "MIS", "name": "Monthly Income Scheme", "rate": "7.4% p.a.", "min_deposit": 1000, "max_single": 900000, "max_joint": 1500000, "maturity_years": 5},
@@ -217,7 +218,7 @@ def get_posb_schemes():
             {"code": "SSA", "name": "Sukanya Samriddhi Account", "rate": "8.2% p.a.", "min_deposit": 250, "max_annual": 150000, "maturity_years": 21, "tax_benefit": "EEE status (80C)"},
             {"code": "KVP", "name": "Kisan Vikas Patra", "rate": "7.5% p.a.", "min_deposit": 1000, "doubling_period_months": 115},
             {"code": "NSC", "name": "National Savings Certificate (VIII Issue)", "rate": "7.7% p.a.", "min_deposit": 1000, "maturity_years": 5, "tax_benefit": "80C"},
-            {"code": "MSSC", "name": "Mahila Samman Savings Certificate", "rate": "7.5% p.a.", "min_deposit": 1000, "max_limit": 200000, "maturity_years": 2}
+            {"code": "MSSC", "name": "Mahila Samman Savings Certificate", "rate": "7.5% p.a.", "min_deposit": 1000, "max_limit": 200000, "maturity_years": 2, "status": "Closed to new accounts since 31 Mar 2025"}
         ]
     }
 
@@ -227,53 +228,29 @@ def get_posb_schemes():
 
 @app.get("/api/v1/academy/syllabus")
 def get_syllabus():
+    # Source structure only, as in the official MTS / Postman / Mail Guard
+    # syllabus. Marks and question counts are not stated here because they
+    # are not part of this index; the app's Academy holds the topic list.
     return {
-        "title": "India Post Departmental Examination Curriculum",
-        "cadres": ["Postal Assistant / Sorting Assistant", "Postman / Mail Guard", "MTS", "Inspector Posts"],
+        "title": "MTS / Postman / Mail Guard — Departmental Examination Syllabus",
         "papers": {
             "paper_1": {
-                "name": "Paper I: Basic Postal Knowledge & General Studies",
-                "total_marks": 100,
-                "duration_minutes": 60,
-                "parts": [
-                    {
-                        "part": "Part A",
-                        "title": "Basic Postal Knowledge",
-                        "marks": 60,
-                        "questions": 30,
-                        "syllabus_sources": [
-                            "Post Office Guide Part I (Clauses 1 to 14, 15 to 26, 27 to 37, 38 to 44, 45 to 55)",
-                            "Postal Manual Volume V (Rules 1 to 57 — Definitions & General Principles)"
-                        ]
-                    },
-                    {
-                        "part": "Part B",
-                        "title": "General Studies & Basic Arithmetic",
-                        "marks": 40,
-                        "questions": 20,
-                        "syllabus_sources": [
-                            "General Awareness & Current Affairs (10 marks)",
-                            "Basic Arithmetic & Mathematical Aptitude (10 marks)"
-                        ]
-                    }
-                ]
+                "name": "Paper I",
+                "syllabus_sources": [
+                    "Post Office Guide Part I — topics (a) to (k)",
+                    "Postal Manual Volume V — Definitions",
+                    "General Awareness and Basic Arithmetic",
+                ],
             },
             "paper_2": {
-                "name": "Paper II: Mail Operations & Field Rules",
-                "total_marks": 50,
-                "duration_minutes": 45,
-                "parts": [
-                    {
-                        "part": "Part A",
-                        "title": "Mail & Delivery Operations",
-                        "syllabus_sources": [
-                            "Postal Manual Volume VI Part III (Mails & Sorting)",
-                            "Postal Manual Volume VII (RMS Working Rules)"
-                        ]
-                    }
-                ]
-            }
-        }
+                "name": "Paper II",
+                "syllabus_sources": [
+                    "Post Office Guide Part I — topics (a) to (h)",
+                    "Postal Manual Volume VI Part III — topics (a) to (r)",
+                    "Postal Manual Volume VII — topics (a) to (l)",
+                ],
+            },
+        },
     }
 
 # ─────────────────────────────────────────────────────────────────────────────
