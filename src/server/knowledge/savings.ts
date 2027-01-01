@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════
  * DAK 360 — KNOWLEDGE BRAIN · Post Office Savings Bank schemes
  *
- * Interest rates: Q3 FY 2026-27 (1 Oct – 31 Dec 2026), notified by the
- * Ministry of Finance — verified 3 Nov 2026, unchanged since Q1 CY 2021.
+ * Interest rates come from src/data/currentSchemeRates.ts — the single
+ * rate source shared with the calculators and product pages.
  * Scheme rules: National Savings Schemes as amended (2023-2026).
  * MSSC status: fresh accounts closed since 31 March 2025 (Budget 2025-26
  * did not extend the window) — kept for study/exam use; the last
@@ -10,25 +10,26 @@
  * ═══════════════════════════════════════════════════════════════════ */
 
 import type { PosbRateRow, PosbScheme } from './types'
+import { pct, RATE_PERIOD_LABEL, RATE_PERIOD_SHORT } from '@/data/currentSchemeRates'
 
-export const POSB_RATES_QUARTER = '1 October – 31 December 2026'
+export const POSB_RATES_QUARTER = RATE_PERIOD_LABEL
 export const POSB_RATES_NOTE =
-  'Rates are notified quarterly by the Ministry of Finance and have remained unchanged since 1 April 2021. The table below is the current (Q3 FY 2026-27) notification.'
+  'Rates are notified quarterly by the Ministry of Finance and have remained unchanged since 1 April 2021. The table below is the current (' + RATE_PERIOD_SHORT + ') notification.'
 
 export const POSB_RATE_TABLE: PosbRateRow[] = [
-  { scheme: 'Savings Deposit (SB)', rate: '4.0% p.a.', freq: 'Annual, on minimum balance between the 10th and the last day of each month' },
-  { scheme: 'Time Deposit (TD) — 1 year', rate: '6.9% p.a.', freq: 'Annual (quarterly payout option)' },
-  { scheme: 'Time Deposit (TD) — 2 years', rate: '7.0% p.a.', freq: 'Annual (quarterly payout option)' },
-  { scheme: 'Time Deposit (TD) — 3 years', rate: '7.1% p.a.', freq: 'Annual (quarterly payout option)' },
-  { scheme: 'Time Deposit (TD) — 5 years', rate: '7.5% p.a.', freq: 'Annual · qualifies for §80C' },
-  { scheme: 'Recurring Deposit (RD) — 5 years', rate: '6.7% p.a.', freq: 'Quarterly compounding' },
-  { scheme: 'National Savings Certificate (NSC) — VIII issue, 5 years', rate: '7.7% p.a.', freq: 'Compounded annually, paid at maturity · §80C' },
-  { scheme: 'Kisan Vikas Patra (KVP)', rate: '7.5% p.a.', freq: 'Matures in 115 months (9 years 7 months)' },
-  { scheme: 'Monthly Income Scheme (POMIS) — 5 years', rate: '7.4% p.a.', freq: 'Monthly payout' },
-  { scheme: 'Senior Citizen Savings Scheme (SCSS) — 5 years', rate: '8.2% p.a.', freq: 'Quarterly payout · §80C' },
-  { scheme: 'Public Provident Fund (PPF) — 15 years', rate: '7.1% p.a.', freq: 'Compounded annually · §80C' },
-  { scheme: 'Sukanya Samriddhi Account (SSA)', rate: '8.2% p.a.', freq: 'Compounded annually · §80C' },
-  { scheme: 'Mahila Samman Savings Certificate (MSSC)', rate: '7.5% p.a. (quarterly compounding)', freq: 'Closed for fresh accounts since 31 March 2025 · existing certificates mature by 31 March 2027' },
+  { scheme: 'Savings Deposit (SB)', rate: `${pct('SB')} p.a.`, freq: 'Annual, on minimum balance between the 10th and the last day of each month' },
+  { scheme: 'Time Deposit (TD) — 1 year', rate: `${pct('TD', 12)} p.a.`, freq: 'Annual (quarterly payout option)' },
+  { scheme: 'Time Deposit (TD) — 2 years', rate: `${pct('TD', 24)} p.a.`, freq: 'Annual (quarterly payout option)' },
+  { scheme: 'Time Deposit (TD) — 3 years', rate: `${pct('TD', 36)} p.a.`, freq: 'Annual (quarterly payout option)' },
+  { scheme: 'Time Deposit (TD) — 5 years', rate: `${pct('TD', 60)} p.a.`, freq: 'Annual · qualifies for §80C' },
+  { scheme: 'Recurring Deposit (RD) — 5 years', rate: `${pct('RD')} p.a.`, freq: 'Quarterly compounding' },
+  { scheme: 'National Savings Certificate (NSC) — VIII issue, 5 years', rate: `${pct('NSC')} p.a.`, freq: 'Compounded annually, paid at maturity · §80C' },
+  { scheme: 'Kisan Vikas Patra (KVP)', rate: `${pct('KVP')} p.a.`, freq: 'Matures in 115 months (9 years 7 months)' },
+  { scheme: 'Monthly Income Scheme (POMIS) — 5 years', rate: `${pct('MIS')} p.a.`, freq: 'Monthly payout' },
+  { scheme: 'Senior Citizen Savings Scheme (SCSS) — 5 years', rate: `${pct('SCSS')} p.a.`, freq: 'Quarterly payout · §80C' },
+  { scheme: 'Public Provident Fund (PPF) — 15 years', rate: `${pct('PPF')} p.a.`, freq: 'Compounded annually · §80C' },
+  { scheme: 'Sukanya Samriddhi Account (SSA)', rate: `${pct('SSY')} p.a.`, freq: 'Compounded annually · §80C' },
+  { scheme: 'Mahila Samman Savings Certificate (MSSC)', rate: `${pct('MSSC')} p.a. (quarterly compounding)`, freq: 'Closed for fresh accounts since 31 March 2025 · existing certificates mature by 31 March 2027' },
 ]
 
 export const POSB_SCHEMES: PosbScheme[] = [
@@ -38,7 +39,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'SB',
     status: 'open',
     headline: 'The gateway account — every postal customer starts here.',
-    rate: '4.0% p.a.',
+    rate: `${pct('SB')} p.a.`,
     minOpen: '₹500 (₹500 minimum balance; ₹1,000 for cheque facility)',
     maxDeposit: 'No ceiling',
     tenure: 'No fixed tenure',
@@ -65,7 +66,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'RD',
     status: 'open',
     headline: 'Small monthly habits, compounded quarterly.',
-    rate: '6.7% p.a. (compounded quarterly)',
+    rate: `${pct('RD')} p.a. (compounded quarterly)`,
     minOpen: '₹100 per month (multiples of ₹10)',
     maxDeposit: 'No ceiling',
     tenure: '5 years (60 monthly deposits)',
@@ -92,7 +93,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'TD',
     status: 'open',
     headline: 'Four tenures, annual interest, 5-year variant saves tax.',
-    rate: '1 yr 6.9% · 2 yr 7.0% · 3 yr 7.1% · 5 yr 7.5% p.a.',
+    rate: `1 yr ${pct('TD', 12)} · 2 yr ${pct('TD', 24)} · 3 yr ${pct('TD', 36)} · 5 yr ${pct('TD', 60)} p.a.`,
     minOpen: '₹1,000 (multiples of ₹100)',
     maxDeposit: 'No ceiling',
     tenure: '1 / 2 / 3 / 5 years',
@@ -116,7 +117,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'NSC',
     status: 'open',
     headline: '₹1,000 grows to about ₹1,449 in 5 years at 7.7%.',
-    rate: '7.7% p.a. (compounded annually)',
+    rate: `${pct('NSC')} p.a. (compounded annually)`,
     minOpen: '₹1,000 (multiples of ₹100)',
     maxDeposit: 'No ceiling',
     tenure: '5 years',
@@ -141,7 +142,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'KVP',
     status: 'open',
     headline: 'Money doubles in 115 months.',
-    rate: '7.5% p.a.',
+    rate: `${pct('KVP')} p.a.`,
     minOpen: '₹1,000 (multiples of ₹100)',
     maxDeposit: 'No ceiling',
     tenure: '115 months (9 years 7 months)',
@@ -166,7 +167,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'MIS',
     status: 'open',
     headline: 'Fixed monthly income for 5 years.',
-    rate: '7.4% p.a. (paid monthly)',
+    rate: `${pct('MIS')} p.a. (paid monthly)`,
     minOpen: '₹1,000 (multiples of ₹100)',
     maxDeposit: '₹9 lakh single · ₹15 lakh joint (combined)',
     tenure: '5 years',
@@ -191,7 +192,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'SCSS',
     status: 'open',
     headline: 'The highest-return post office scheme for 60+.',
-    rate: '8.2% p.a. (paid quarterly)',
+    rate: `${pct('SCSS')} p.a. (paid quarterly)`,
     minOpen: '₹1,000 (multiples of ₹1,000)',
     maxDeposit: '₹30 lakh (combined across all accounts)',
     tenure: '5 years (extendable by 3 years)',
@@ -216,7 +217,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'PPF',
     status: 'open',
     headline: 'The sovereign savings staple — EEE tax status.',
-    rate: '7.1% p.a. (compounded annually)',
+    rate: `${pct('PPF')} p.a. (compounded annually)`,
     minOpen: '₹500 per year',
     maxDeposit: '₹1.5 lakh per year (all accounts combined)',
     tenure: '15 years (extendable in blocks of 5, with or without deposit)',
@@ -241,7 +242,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'SSA',
     status: 'open',
     headline: 'For the girl child — highest small-savings rate.',
-    rate: '8.2% p.a. (compounded annually)',
+    rate: `${pct('SSY')} p.a. (compounded annually)`,
     minOpen: '₹250 per year',
     maxDeposit: '₹1.5 lakh per year',
     tenure: '21 years from opening, or until marriage after 18',
@@ -266,7 +267,7 @@ export const POSB_SCHEMES: PosbScheme[] = [
     short: 'MSSC',
     status: 'closed',
     headline: 'Two-year women-only certificate at 7.5% — window closed 31 March 2025.',
-    rate: '7.5% p.a. (compounded quarterly)',
+    rate: `${pct('MSSC')} p.a. (compounded quarterly)`,
     minOpen: '₹1,000 (multiples of ₹100)',
     maxDeposit: '₹2 lakh in aggregate (all MSSC accounts combined)',
     tenure: '2 years from the date of opening',
@@ -304,6 +305,6 @@ export const POSB_COMMON_RULES = [
 ]
 
 export const POSB_SOURCE = {
-  rates: 'Ministry of Finance quarterly small savings notification for 1 Oct – 31 Dec 2026 (Q3 FY 2026-27) — all rates unchanged',
+  rates: `Ministry of Finance (DEA) OM F.No.1/4/2019-NS dated 31.12.2026 — rates for ${RATE_PERIOD_LABEL} (${RATE_PERIOD_SHORT})`,
   rules: 'National Small Savings Rules and scheme-specific rules as amended (SCSS cap ₹30 lakh from 1 Apr 2023; SSA min ₹250; KVP 115 months; MSSC window closed 31 Mar 2025)',
 }

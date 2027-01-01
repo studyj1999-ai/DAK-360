@@ -1033,7 +1033,7 @@ export default function BookingRateFinder() {
           The item list, the prohibited list, the international 2026 change and
           the post-office finder moved to the Send Checker page, so this tool
           answers only the price question and the Send Checker answers only the
-          rules question. See business/SendDesk.tsx. */}
+          rules question. See SendChecker.tsx. */}
 
       {/* reference sources — secondary, not the action */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-[10px] text-muted-foreground">

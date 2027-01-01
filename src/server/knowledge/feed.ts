@@ -3,7 +3,7 @@
  * Sourced updates, Nov 2026. Newest: the Pan-India IMS rollout
  * (OM 25-09/2026-LI, effective 25 Nov 2026) and the PostGPT
  * employee AI assistant. Earlier: 24/48 Speed Post launch, the
- * notified document definition, Q3 FY 2026-27 rate continuation.
+ * notified document definition, Q4 FY 2026-27 rate continuation.
  * ═══════════════════════════════════════════════════════════════════ */
 
 import type { FeedItem } from './types'
@@ -78,13 +78,13 @@ export const FEED: FeedItem[] = [
     link: { label: 'PIB release', href: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2171937' },
   },
   {
-    id: 'f6',
+    id: 'f6b',
     tag: 'Notification',
-    title: 'Small savings rates unchanged for Oct–Dec 2026 (Q3 FY 2026-27)',
-    date: '30 September 2026',
-    sortDate: '2026-09-30',
+    title: 'Small savings rates unchanged for Jan–Mar 2027 (Q4 FY 2026-27)',
+    date: '31 December 2026',
+    sortDate: '2026-12-31',
     summary:
-      'The Ministry of Finance kept all small savings rates unchanged for the October–December 2026 quarter — the streak running since 1 April 2021. SCSS & SSA stay at 8.2%, NSC 7.7%, 5-yr TD & KVP 7.5%, PPF 7.1%.',
+      'Ministry of Finance (DEA) OM F.No.1/4/2019-NS dated 31.12.2026: rates for 1 January – 31 March 2027 stay as notified for Q3. SB 4.0%, RD 6.7%, TD 6.9/7.0/7.1/7.5%, MIS 7.4%, SCSS & SSA 8.2%, NSC 7.7%, KVP 7.5% (115 months), PPF 7.1%.',
   },
   {
     id: 'f7',
@@ -104,14 +104,5 @@ export const FEED: FeedItem[] = [
     summary:
       'Alongside the parcel reform effective 01.08.2026, the Department notified 24 Speed Post (24-hour delivery) and 48 Speed Post (48-hour) — retail ₹38–₹186 (24) and ₹61–₹121 (48), contractual ₹38–₹100 and ₹48–₹72, GST extra. Features: money-back guarantee, OTP secure delivery, Sunday delivery. Regular retail Speed Post document rates are unchanged. The same notification defined “document” for the first time — everything without resale value beyond letters (banking kits, PAN/Aadhaar, greeting items ≤500 g) stays in the cheaper document category.',
     link: { label: 'Official 24/48 Speed Post page', href: 'https://www.indiapost.gov.in/speedpost/homepage' },
-  },
-  {
-    id: 'f-rates-q3',
-    tag: 'Notification',
-    title: 'Small savings rates unchanged for October–December 2026',
-    date: '30 September 2026',
-    sortDate: '2026-09-30',
-    summary:
-      'The Ministry of Finance kept all small savings rates unchanged for Q3 FY 2026-27 — the run of stable rates continues since 1 April 2021: SB 4.0%, TD 6.9–7.5%, RD 6.7%, NSC 7.7%, KVP 7.5% (115 months), MIS 7.4%, SCSS 8.2%, PPF 7.1%, SSA 8.2%.',
   },
 ]

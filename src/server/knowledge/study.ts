@@ -514,12 +514,12 @@ export const CHAPTERS: Chapter[] = [
     subjectId: 'banking',
     title: 'Small Savings Schemes — Complete Rate Card & Rules',
     minutes: 18,
-    summary: 'All nine POSB schemes with current interest rates (Oct–Dec 2026), min/max limits, tax treatment and the classic exam questions.',
+    summary: 'All nine POSB schemes with current interest rates (Jan–Mar 2027), min/max limits, tax treatment and the classic exam questions.',
     blocks: [
       { type: 'h', text: 'The quarterly rate card' },
       {
         type: 'p',
-        text: 'Interest rates are notified by the Ministry of Finance every quarter and have stayed unchanged since 1 April 2021. Current notification: 1 October – 31 December 2026 (Q3 FY 2026-27).',
+        text: 'Interest rates are notified by the Ministry of Finance every quarter and have stayed unchanged since 1 April 2021. Current notification: 1 January – 31 March 2027 (Q4 FY 2026-27).',
       },
       {
         type: 'table',
@@ -583,7 +583,7 @@ export const CHAPTERS: Chapter[] = [
         tone: 'exam',
         text: 'PYQ PATTERN — (1) highest rate: SCSS/SSA 8.2%; (2) KVP 115 months; (3) MIS caps ₹9L/₹15L; (4) SCSS ₹30L; (5) PPF loan window 3rd–6th year; (6) SSA two-account rule; (7) 10th vs 5th day interest rules; (8) §80C list: 5-yr TD, NSC, SCSS, PPF, SSA (+ accrued NSC interest).',
       },
-      { type: 'qa', q: 'Which scheme pays the highest interest among small savings schemes?', a: 'SCSS and SSA, both at 8.2% p.a. (Oct–Dec 2026).' },
+      { type: 'qa', q: 'Which scheme pays the highest interest among small savings schemes?', a: 'SCSS and SSA, both at 8.2% p.a. (Jan–Mar 2027).' },
       { type: 'qa', q: 'A customer wants monthly income from a ₹9 lakh deposit. Which product and how much?', a: 'Monthly Income Scheme — ₹9,00,000 × 7.4% ÷ 12 = ₹5,550 per month for 5 years.' },
       { type: 'qa', q: 'When does an SSA account stop accepting deposits?', a: 'After 15 years from opening — the account matures at 21 years with interest continuing.' },
     ],

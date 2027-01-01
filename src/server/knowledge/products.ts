@@ -350,7 +350,7 @@ export const PRODUCTS: Product[] = [
     what: 'The 160-year-old savings bank of India Post: Savings Account, RD, TD, NSC, KVP, MIS, SCSS, PPF and SSA — with rates notified quarterly (unchanged since April 2021). The tenth certificate, MSSC, closed for fresh accounts on 31 March 2025.',
     features: [
       'Savings 4.0% · TD up to 7.5% (5-yr) · NSC 7.7% · KVP 7.5% (115 months)',
-      'MIS 7.4% monthly · SCSS 8.2% · PPF 7.1% · SSA 8.2% (Oct–Dec 2026)',
+      'MIS 7.4% monthly · SCSS 8.2% · PPF 7.1% · SSA 8.2% (Jan–Mar 2027)',
       '§80C on 5-yr TD, NSC, SCSS, PPF, SSA',
       'eBanking and IPPB linkage',
     ],

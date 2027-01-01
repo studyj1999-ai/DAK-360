@@ -59,3 +59,14 @@ export function getCurrentSchemeRate(code: string, tenureMonths?: number): Curre
 
   return current;
 }
+
+/** Short and long labels for the current rate quarter — the one place to
+ * change when a new quarter is notified. */
+export const RATE_PERIOD_SHORT = "Q4 FY27";
+export const RATE_PERIOD_LABEL = "1 January – 31 March 2027";
+
+/** "7.4%" for a scheme code; TD takes a tenure in months (12/24/36/60). */
+export function pct(code: CurrentSchemeRate["code"], tenureMonths?: number): string {
+  const r = code === "TD" && tenureMonths ? CURRENT_TD_RATES[tenureMonths] : CURRENT_SCHEME_RATES[code].rate;
+  return `${r.toFixed(1)}%`;
+}
